@@ -585,7 +585,7 @@ the arrows stay legible on linear and log axes.
 | `color` | color string or per-vector array | next palette color |
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 or per-vector array | `1.2` |
-| `head` | number ≥ 0 (SVG user units) | `6` |
+| `head` | number ≥ 0 or per-vector array (SVG user units) | `6` |
 | `headwidth` | number ≥ 0, head width relative to `head` | `0.9` |
 | `scale` | positive number | automatic |
 | `pivot` | `"tail"`, `"middle"`, or `"tip"` | `"tail"` |
@@ -826,7 +826,7 @@ Stem plot with vertical lines and markers at each point.
 | `markeredgecolor` | color string | no outline |
 | `markeredgewidth` | number ≥ 0 | `1` when an outline is present |
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
-| `linewidth` | number ≥ 0 | `1.5` |
+| `linewidth` | number ≥ 0 or one value per point | `1.5` |
 | `color` | color string | next palette color |
 | `alpha` | number in [0, 1] | `1` |
 | `label` | string | no legend entry |
@@ -1425,7 +1425,10 @@ fig:savefig("grid.svg")
 ```
 
 The subplot figure supports `title`, `savefig`, `to_svg`, `axes_at`, and
-`share_limits("x" or "y"[, index])`. `gap` and `margin` are configurable.
+`share_limits("x" or "y"[, index])`. `gap` and `margin` are configurable, as
+are extra `wspace`/`hspace` gaps and independent `left`/`right`/`top`/`bottom`
+margins. Scenes export the resolved layout values as `wspace`, `hspace`,
+`left`, `right`, `top`, and `bottom`.
 
 ## Automatic ranging and ticks
 
@@ -1548,6 +1551,9 @@ includes, but is not limited to:
 - scatter markerangle arrays with wrong lengths or non-numeric values
 - non-boolean boxplot showmedians values
 - invalid legend title font weights
+- negative subplot wspace/hspace/margins
+- quiver head arrays with wrong lengths or negative values
+- stem linewidth arrays with wrong lengths or negative values
 - box/violin width arrays with wrong lengths or out-of-range values
 - errorbar markersize/elinewidth arrays with wrong lengths or invalid values
 - eventplot linewidth arrays with wrong lengths or negative values

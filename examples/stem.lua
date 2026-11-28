@@ -44,7 +44,7 @@ fig:stem(x, y, {
   markerfacecolor = "#ffffff",
   markeredgecolor = "#8c564b",
   markeredgewidth = 1.2,
-  linewidth = 1.6,
+  linewidth = { 1, 1.4, 1.8, 2.2, 2.6, 2.2, 1.8, 1.4, 1, 0.8 },
   linestyle = "dashed",
   color = "#8c564b",
   label = "samples",

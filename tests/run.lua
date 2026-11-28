@@ -329,6 +329,11 @@ local test_files = {
   "test_scatter_markerangle.lua",
   "test_box_showmedians.lua",
   "test_legend_title_weight.lua",
+  "test_subplots_wspace.lua",
+  "test_subplots_hspace.lua",
+  "test_subplots_margins.lua",
+  "test_quiver_head_array.lua",
+  "test_stem_linewidths.lua",
   "test_export.lua",
 }
 

@@ -373,6 +373,7 @@ check_streamplot "$STREAM_CLIP" solid 0.95 positive explicit
 # Cartesian examples must stay Cartesian: no polar marker, no polar layer.
 for svg in \
   examples/output/line.svg \
+  examples/output/subplots.svg \
   examples/output/histogram.svg \
   examples/output/errorbar.svg \
   examples/output/ecdf-complementary.svg \
@@ -416,6 +417,16 @@ do
     fail "$svg unexpectedly contains polar output"
   fi
 done
+
+# Subplot grids expose spacing and independent margins.
+SUBPLOTS=examples/output/subplots.svg
+subplot_cells=$(grep -o 'class="subplot"' "$SUBPLOTS" | wc -l | tr -d ' ')
+[ "$subplot_cells" -eq 4 ] ||
+  fail "$SUBPLOTS should draw four subplot cells"
+grep -q 'data-subplots="2x2"' "$SUBPLOTS" ||
+  fail "$SUBPLOTS should advertise its 2x2 grid"
+grep -q 'data-row="1" data-col="1" transform="translate(18 56)"' "$SUBPLOTS" ||
+  fail "$SUBPLOTS should apply its left/top margins"
 
 # Marker decimation, minor ticks, and minor grid share the line example.
 LINE=examples/output/line.svg
@@ -822,6 +833,10 @@ stem_lines=$(grep -o 'class="stem-line"' "$STEM" | wc -l | tr -d ' ')
 stem_markers=$(grep -o 'class="stem-marker"' "$STEM" | wc -l | tr -d ' ')
 [ "$stem_lines" -gt 0 ] && [ "$stem_lines" -eq "$stem_markers" ] ||
   fail "$STEM should draw one marker per stem line"
+stem_widths=$(grep -o 'class="stem-line"[^>]*stroke-width="[^"]*"' "$STEM" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$stem_widths" -ge 3 ] ||
+  fail "$STEM should vary stem line widths"
 grep -q 'stroke-dasharray="6 4"' "$STEM" ||
   fail "$STEM should use the dashed stem style"
 grep -q '<polygon class="stem-marker"' "$STEM" ||
@@ -874,6 +889,10 @@ quiver_colors=$(grep -o 'class="quiver-shaft"[^>]*stroke="[^"]*"' "$QUIVER_CART"
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$quiver_colors" -ge 2 ] ||
   fail "$QUIVER_CART should vary colors per arrow"
+quiver_head_shapes=$(grep -o 'class="quiver-head" points="[^"]*"' "$QUIVER_CART" |
+  sort -u | wc -l | tr -d ' ')
+[ "$quiver_head_shapes" -ge 3 ] ||
+  fail "$QUIVER_CART should vary head sizes per arrow"
 quiver_widths=$(grep -o 'class="quiver-shaft"[^>]*stroke-width="[^"]*"' "$QUIVER_CART" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$quiver_widths" -ge 2 ] ||
@@ -1278,7 +1297,7 @@ done
 # Rasterize the Cartesian feature examples too, so a reviewer can inspect
 # marker density, minor grids, asymmetric caps, vector glyphs, hexagons,
 # extent/origin placement, explicit contour coordinates, and equal aspect.
-for svg in "$LINE" "$ERRORBAR" "$ECDF" "$AXLINE" "$CONTROLS" "$HIST_H" \
+for svg in "$LINE" "$SUBPLOTS" "$ERRORBAR" "$ECDF" "$AXLINE" "$CONTROLS" "$HIST_H" \
   "$STEM" "$STEM_H" "$QUIVER_CART" "$QUIVER_UV" "$HEXBIN" "$HIST2D" \
   "$SCATTER_COLORS" "$VIOLIN" "$VIOLIN_H" "$STACK_BASELINE" "$BAR_ERRORS" \
   "$STEP_FILL" "$HIST_EDGES" \

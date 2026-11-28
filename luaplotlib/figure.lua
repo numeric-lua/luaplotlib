@@ -1098,8 +1098,19 @@ function Figure:quiver(x, y, u, v, opts)
   elseif opts.linewidth ~= nil then
     linewidth = util.check_number(opts.linewidth, "quiver linewidth", 0)
   end
+  local heads
   local head = 6
-  if opts.head ~= nil then
+  if type(opts.head) == "table" then
+    if #opts.head ~= count then
+      fail("quiver head array must match the number of vectors")
+    end
+    heads = {}
+    for index = 1, count do
+      heads[index] = util.check_number(opts.head[index],
+        "quiver head[" .. index .. "]", 0)
+    end
+    head = heads[1]
+  elseif opts.head ~= nil then
     head = util.check_number(opts.head, "quiver head", 0)
   end
   local headwidth = 0.9
@@ -1150,6 +1161,7 @@ function Figure:quiver(x, y, u, v, opts)
   style.linewidth = linewidth
   style.linewidths = point_linewidths
   style.head = head
+  style.heads = heads
   style.headwidth = headwidth
   style.colors = point_colors
 
@@ -4125,8 +4137,21 @@ function Figure:stem(x, y, opts)
   local xv = data.sequence(x, "stem x")
   local yv = data.sequence(y, "stem y")
   if #xv ~= #yv then fail("stem x and y must have the same length") end
+  local linewidths
   local linewidth = opts.linewidth or 1.5
-  linewidth = util.check_number(linewidth, "stem linewidth", 0)
+  if type(linewidth) == "table" then
+    if #linewidth ~= #xv then
+      fail("stem linewidth array must match the number of points")
+    end
+    linewidths = {}
+    for index = 1, #linewidth do
+      linewidths[index] = util.check_number(linewidth[index],
+        "stem linewidth[" .. index .. "]", 0)
+    end
+    linewidth = linewidths[1]
+  else
+    linewidth = util.check_number(linewidth, "stem linewidth", 0)
+  end
   local markersize = opts.markersize or 4
   markersize = util.check_number(markersize, "stem markersize", 0.1)
   local marker = "circle"
@@ -4145,6 +4170,7 @@ function Figure:stem(x, y, opts)
   end
   local style = checked_style(self, opts, "stem")
   style.linewidth = linewidth
+  style.linewidths = linewidths
   style.linestyle = linestyle
   style.marker = marker
   style.markersize = markersize

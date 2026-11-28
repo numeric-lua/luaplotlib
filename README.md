@@ -602,6 +602,23 @@ axes. Contour labels accept `label_fontsize`, `label_color`, and a
 for non-circular markers. Boxplot `showmedians = false` hides median lines.
 Legend `title_fontweight` styles only the title.
 
+Subplot spacing/margins, per-vector quiver heads, and per-point stem widths are
+also available:
+
+```lua
+plt.subplots(2, 2, {
+  wspace = 18, hspace = 24,
+  left = 18, right = 22, top = 14, bottom = 24,
+})
+fig:quiver(x, y, u, v, { head = { 4, 6, 8 } })
+fig:stem(x, y, { linewidth = { 1, 1.5, 2, 2.5 } })
+```
+
+`wspace`/`hspace` add extra horizontal/vertical gaps between subplot cells.
+`left`, `right`, `top`, and `bottom` override the uniform subplot margin.
+Quiver `head` accepts one length per vector, and stem `linewidth` one width per
+point.
+
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:
 
@@ -865,13 +882,13 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
   hatch fills, plus hatched `axhspan`/`axvspan` bands
 - Histograms with optional hatch fills, per-bin outline colors/widths, and
   styled stems with custom bases,
-  markers, marker face/edge styling, vertical or horizontal orientation, and
-  optional median lines
+  markers, marker face/edge styling, vertical or horizontal orientation,
+  per-point stem widths, and optional median lines
 - Stacked areas with `zero`, `sym`, and `wiggle` baselines
 - Cartesian and polar quiver vector fields with data-space or screen-space
   (`uv`) angles, automatic/explicit scaling, pivots, adjustable head width,
-  per-vector colors/line widths, normalization, deterministic arrow caps, and
-  legend/scene metadata
+  per-vector colors/line widths/head lengths, normalization, deterministic
+  arrow caps, and legend/scene metadata
 - Hexagonal and rectangular 2-D binning with minimum counts, value limits,
   explicit or count-based rectangular edges, linear or log count colors,
   explicit or uniform colorbar ticks, and renderer-agnostic cell/count export
@@ -921,7 +938,8 @@ head/line widths, per-bar/bin outline colors/widths, pie opacity, polar error/ve
 legend marker ordering, polar bar outlines/opacity, pie text weight, legend
 title alignment, tick/annotation/legend weights, per-bar heights,
 per-row event line styles, grid layering, contour label styling, marker
-rotation, box median visibility, legend title weight, event
+rotation, box median visibility, legend title weight, subplot spacing/margins,
+per-vector quiver heads, per-point stem widths, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
 When
@@ -1082,8 +1100,8 @@ See
   marker-first reversal uses estimated/measured label widths and can leave
   extra space in sparse columns. Polar bar arrays must match the full bar
   count, pie/text weights support normal/bold only, `barh` height arrays must
-  match the full bar count, and marker rotation affects only non-circular
-  marker shapes.
+  match the full bar count, marker rotation affects only non-circular marker
+  shapes, and subplot spacing/margins must leave at least 40 pixels per cell.
 - **Hexbin uses a regular x-grid.** `gridsize` is a single integer across x and
   rows are derived to keep regular cells; tuple grids, log-count normalization,
   and callback reductions are not supported.

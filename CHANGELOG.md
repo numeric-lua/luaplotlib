@@ -165,24 +165,29 @@
 - `fig:scatter` and `fig:polar_scatter` accept `markerangle` as one angle or
   one per point, rotating non-circular markers;
 - `fig:boxplot` accepts `showmedians = false` to hide median lines;
-- `fig:legend` accepts `title_fontweight` for normal/bold legend titles.
+- `fig:legend` accepts `title_fontweight` for normal/bold legend titles;
+- `plt.subplots` accepts `wspace`/`hspace` for extra horizontal/vertical gaps;
+- `plt.subplots` accepts independent `left`/`right`/`top`/`bottom` margins;
+- `fig:quiver` accepts `head` as one length or one per vector;
+- `fig:stem` accepts `linewidth` as one value per point.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
   explicit 2-D edges, log hist2d colors, per-point markers/alpha/edges/
   widths/rotations/error colors/sizes, per-sample box/violin widths, box
   colors/opacity/edges/medians, violin opacity/edges, per-row event
-  widths/opacity/styles, box visibility, quiver head/line widths, polar
-  error/vector/bar arrays, grid layering, contour label styling,
-  axis-label/tick/annotation/legend typography and weight, independent legend
-  title sizes/weights/alignment, marker-first ordering, legend spacing,
-  errorbar/stem marker styling and x/y limits, horizontal stems/violins,
-  notched/whisker boxplots, quiver angle modes and per-vector colors,
-  tick/title styling, event line styles and per-event colors, filled steps,
-  explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 620
-  tests. Existing Cartesian APIs remain compatible, polar rendering is
-  unchanged, and there are no new runtime dependencies.
+  widths/opacity/styles, box visibility, quiver heads/line widths, stem
+  widths, polar error/vector/bar arrays, subplot spacing/margins, grid
+  layering, contour label styling, axis-label/tick/annotation/legend
+  typography and weight, independent legend title sizes/weights/alignment,
+  marker-first ordering, legend spacing, errorbar/stem marker styling and x/y
+  limits, horizontal stems/violins, notched/whisker boxplots, quiver angle
+  modes and per-vector colors, tick/title styling, event line styles and
+  per-event colors, filled steps, explicit histogram edges, per-bin
+  outlines/widths, log hexbin colors, and fill/span/histogram hatches. The
+  dependency-free suite grows from 410 to 630 tests. Existing Cartesian APIs
+  remain compatible, polar rendering is unchanged, and there are no new
+  runtime dependencies.
 
 ## 4.28.0
 

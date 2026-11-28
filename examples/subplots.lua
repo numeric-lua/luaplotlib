@@ -2,6 +2,8 @@ local plt = require("luaplotlib")
 
 local fig, axes = plt.subplots(2, 2, {
   width = 860, height = 620, title = "Subplots",
+  wspace = 18, hspace = 24,
+  left = 18, right = 22, top = 14, bottom = 24,
 })
 local x = {}
 for i = 1, 40 do x[i] = (i - 1) / 10 end

@@ -1137,7 +1137,8 @@ local function render_quiver(series, map_x, map_y, buf)
     local tail_y = anchor_y - uy * length * pivot
     local tip_x = tail_x + ux * length
     local tip_y = tail_y + uy * length
-    local head = math.min(style.head or 0, length)
+    local entry_head = style.heads and style.heads[entry.index] or style.head
+    local head = math.min(entry_head or 0, length)
     local neck_x = tip_x - ux * head
     local neck_y = tip_y - uy * head
     local angle = math.deg(math.atan2(entry.dy, entry.dx))
@@ -1819,7 +1820,8 @@ local function render_stem(series, map_x, map_y, buf)
       buf[#buf + 1] = string.format(
         '   <line class="stem-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
         util.fmt(x1), util.fmt(y1), util.fmt(x2), util.fmt(y2),
-        style.color, util.fmt(style.linewidth or 1.5), dash, line_opacity)
+        style.color, util.fmt(style.linewidths and style.linewidths[i] or
+          style.linewidth or 1.5), dash, line_opacity)
     end
     if style.marker ~= nil then
       buf[#buf + 1] = markers.svg(style.marker, "stem-marker", value,

@@ -2645,6 +2645,7 @@ local function copy_style(style)
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     markerangles = style.markerangles and copy_array(style.markerangles) or nil,
     headwidth = style.headwidth,
+    heads = style.heads and copy_array(style.heads) or nil,
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
     elinewidths = style.elinewidths and copy_array(style.elinewidths) or nil,
     ecolors = style.ecolors and copy_array(style.ecolors) or nil,

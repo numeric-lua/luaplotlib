@@ -26,7 +26,9 @@ end
 function SubplotFigure.new(rows, cols, opts)
   opts = util.check_options(opts, {
     width = true, height = true, dpi = true, title = true,
-    gap = true, margin = true, xscale = true, yscale = true,
+    gap = true, margin = true, wspace = true, hspace = true,
+    left = true, right = true, top = true, bottom = true,
+    xscale = true, yscale = true,
     sharex = true, sharey = true, width_ratios = true, height_ratios = true,
   }, "subplots")
 
@@ -53,10 +55,22 @@ function SubplotFigure.new(rows, cols, opts)
   if type(margin) ~= "number" or margin < 0 then
     util.fail("subplots margin must be non-negative", 3)
   end
+  local wspace = opts.wspace or 0
+  local hspace = opts.hspace or 0
+  local left = opts.left or margin
+  local right = opts.right or margin
+  local top_margin = opts.top or margin
+  local bottom = opts.bottom or margin
+  for name, value in pairs({ wspace = wspace, hspace = hspace, left = left,
+      right = right, top = top_margin, bottom = bottom }) do
+    if type(value) ~= "number" or value < 0 then
+      util.fail("subplots " .. name .. " must be non-negative", 3)
+    end
+  end
 
   local title = opts.title
   if title ~= nil then util.check_string(title, "subplots title", true) end
-  local top = margin + (title ~= nil and TITLE_SPACE or 0)
+  local top = top_margin + (title ~= nil and TITLE_SPACE or 0)
   local function ratios(name, count)
     local list = opts[name]
     if list == nil then
@@ -77,21 +91,23 @@ function SubplotFigure.new(rows, cols, opts)
   end
   local col_ratios, col_total = ratios("width_ratios", cols)
   local row_ratios, row_total = ratios("height_ratios", rows)
-  local available_width = width - 2 * margin - (cols - 1) * gap
-  local available_height = height - top - margin - (rows - 1) * gap
+  local hstep = gap + wspace
+  local vstep = gap + hspace
+  local available_width = width - left - right - (cols - 1) * hstep
+  local available_height = height - top - bottom - (rows - 1) * vstep
   local col_widths, x_positions = {}, {}
-  local x = margin
+  local x = left
   for col = 1, cols do
     col_widths[col] = available_width * col_ratios[col] / col_total
     x_positions[col] = x
-    x = x + col_widths[col] + gap
+    x = x + col_widths[col] + hstep
   end
   local row_heights, y_positions = {}, {}
   local y = top
   for row = 1, rows do
     row_heights[row] = available_height * row_ratios[row] / row_total
     y_positions[row] = y
-    y = y + row_heights[row] + gap
+    y = y + row_heights[row] + vstep
   end
   for row = 1, rows do
     for col = 1, cols do
@@ -122,6 +138,8 @@ function SubplotFigure.new(rows, cols, opts)
     _title_color = "#222222",
     _title_fontweight = "normal",
     _gap = gap, _margin = margin, _top = top,
+    _wspace = wspace, _hspace = hspace,
+    _left = left, _right = right, _bottom = bottom,
     _cell_width = col_widths[1], _cell_height = row_heights[1],
     _x_positions = x_positions, _y_positions = y_positions,
     _col_widths = col_widths, _row_heights = row_heights,
@@ -373,7 +391,10 @@ function SubplotFigure:to_scene()
     title_align = self._title_loc or "center",
     title_fontsize = self._title_fontsize or 20,
     title_color = self._title_color or "#222222",
-    title_fontweight = self._title_fontweight or "normal", axes = axes,
+    title_fontweight = self._title_fontweight or "normal",
+    wspace = self._wspace or 0, hspace = self._hspace or 0,
+    left = self._left or 0, right = self._right or 0,
+    top = self._top or 0, bottom = self._bottom or 0, axes = axes,
   }
 end
 
