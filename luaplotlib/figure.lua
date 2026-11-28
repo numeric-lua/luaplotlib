@@ -48,6 +48,7 @@ local POLAR_SCATTER_OPTIONS = {
   edgecolor = true,
   linewidth = true,
   marker = true,
+  markerangle = true,
   degrees = true,
   theta_unit = true,
 }
@@ -178,6 +179,7 @@ local SCATTER_OPTIONS = {
   edgecolor = true,
   linewidth = true,
   marker = true,
+  markerangle = true,
   c = true,
   vmin = true,
   vmax = true,
@@ -385,6 +387,9 @@ local CONTOUR_OPTIONS = {
   linewidth = true,
   label = true,
   labels = true,
+  label_fontsize = true,
+  label_color = true,
+  label_format = true,
   linestyle = true,
   x = true,
   y = true,
@@ -430,6 +435,7 @@ local BOX_OPTIONS = {
   showmeans = true,
   meanline = true,
   notch = true,
+  showmedians = true,
   whis = true,
   showfliers = true,
   showbox = true,
@@ -1328,6 +1334,24 @@ function Figure:polar_scatter(theta, r, opts)
     radius = util.check_number(radius_arg, "polar scatter size", 0.1)
   end
 
+  local markerangles
+  if opts.markerangle ~= nil then
+    if type(opts.markerangle) == "table" then
+      if #opts.markerangle ~= #tv then
+        fail("polar scatter markerangle array must match the number of points")
+      end
+      markerangles = {}
+      for index = 1, #opts.markerangle do
+        markerangles[index] = util.check_number(opts.markerangle[index],
+          "polar scatter markerangle[" .. index .. "]")
+      end
+    else
+      local angle = util.check_number(opts.markerangle,
+        "polar scatter markerangle")
+      markerangles = {}
+      for index = 1, #tv do markerangles[index] = angle end
+    end
+  end
   local point_linewidths
   local linewidth = 1
   if type(opts.linewidth) == "table" then
@@ -1404,6 +1428,7 @@ function Figure:polar_scatter(theta, r, opts)
   style.alphas = point_alphas
   style.linewidth = linewidth
   style.linewidths = point_linewidths
+  style.markerangles = markerangles
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
@@ -2269,6 +2294,23 @@ function Figure:scatter(x, y, opts)
     radius = util.check_number(radius_arg, "scatter size", 0.1)
   end
 
+  local markerangles
+  if opts.markerangle ~= nil then
+    if type(opts.markerangle) == "table" then
+      if #opts.markerangle ~= #xv then
+        fail("scatter markerangle array must match the number of points")
+      end
+      markerangles = {}
+      for index = 1, #opts.markerangle do
+        markerangles[index] = util.check_number(opts.markerangle[index],
+          "scatter markerangle[" .. index .. "]")
+      end
+    else
+      local angle = util.check_number(opts.markerangle, "scatter markerangle")
+      markerangles = {}
+      for index = 1, #xv do markerangles[index] = angle end
+    end
+  end
   local point_linewidths
   local linewidth = 1
   if type(opts.linewidth) == "table" then
@@ -2381,6 +2423,7 @@ function Figure:scatter(x, y, opts)
   style.alphas = point_alphas
   style.linewidth = linewidth
   style.linewidths = point_linewidths
+  style.markerangles = markerangles
 
   if colorbar then self._colorbar = true end
   self._series[#self._series + 1] = {
@@ -4606,6 +4649,17 @@ function Figure:contour(values, opts)
   local linestyle = opts.linestyle or "solid"
   if not LINESTYLES[linestyle] then fail("invalid contour linestyle") end
   if opts.labels ~= nil then util.check_boolean(opts.labels, "contour labels") end
+  local label_fontsize = 10
+  if opts.label_fontsize ~= nil then
+    label_fontsize = util.check_number(opts.label_fontsize,
+      "contour label_fontsize", 0.1)
+  end
+  local label_color = opts.label_color and
+    util.check_color(opts.label_color, "contour label_color") or nil
+  local label_format = opts.label_format
+  if label_format ~= nil then
+    util.check_string(label_format, "contour label_format", false)
+  end
 
   local x_coords, y_coords = {}, {}
   for column = 1, cols do x_coords[column] = column - 1 end
@@ -4675,6 +4729,8 @@ function Figure:contour(values, opts)
     self._series[#self._series + 1] = {
       kind = "contour", segments = segments, level = level, rows = rows,
       cols = cols, level_label = opts.labels and level or nil,
+      label_fontsize = label_fontsize, label_color = label_color,
+      label_format = label_format,
       x_coords = explicit_coords and x_coords or nil,
       y_coords = explicit_coords and y_coords or nil,
       style = { color = color, label = opts.label, linewidth = linewidth,
@@ -4722,6 +4778,9 @@ function Figure:boxplot(values, opts)
   if opts.notch ~= nil then
     util.check_boolean(opts.notch, "boxplot notch")
   end
+  local showmedians = opts.showmedians
+  if showmedians == nil then showmedians = true end
+  util.check_boolean(showmedians, "boxplot showmedians")
   local whis = 1.5
   if opts.whis ~= nil then
     whis = util.check_number(opts.whis, "boxplot whis", 0)
@@ -4841,6 +4900,7 @@ function Figure:boxplot(values, opts)
       orientation = orientation, mean = mean,
       showmeans = showmeans, meanline = meanline,
       notch = notch, notch_low = notch_low, notch_high = notch_high,
+      showmedians = showmedians,
       whis = whis, showfliers = showfliers,
       showbox = showbox, showwhiskers = showwhiskers, showcaps = showcaps,
       q1 = q1, median = median, q3 = q3,
@@ -5680,13 +5740,19 @@ function Figure:grid(enabled, opts)
   if opts ~= nil then
     opts = util.check_options(opts, { color = true, linewidth = true,
       linestyle = true, alpha = true, axis = true, minor = true,
-      minor_color = true, minor_linewidth = true, minor_linestyle = true,
-      minor_alpha = true }, "grid")
+      zorder = true, minor_color = true, minor_linewidth = true,
+      minor_linestyle = true, minor_alpha = true }, "grid")
     if opts.axis ~= nil then
       if opts.axis ~= "x" and opts.axis ~= "y" and opts.axis ~= "both" then
         fail("grid axis must be x, y, or both")
       end
       self._grid_opts.axis = opts.axis
+    end
+    if opts.zorder ~= nil then
+      if opts.zorder ~= "back" and opts.zorder ~= "front" then
+        fail("grid zorder must be 'back' or 'front'")
+      end
+      self._grid_opts.zorder = opts.zorder
     end
     if opts.minor ~= nil then
       util.check_boolean(opts.minor, "grid minor")
@@ -5789,6 +5855,7 @@ function Figure:legend(opts)
       fontsize = true,
       fontweight = true,
       title_fontsize = true,
+      title_fontweight = true,
       title_align = true,
       markerfirst = true,
       ncol = true,
@@ -5847,6 +5914,14 @@ function Figure:legend(opts)
       end
       fontweight = opts.fontweight
     end
+    local title_fontweight = self._legend_opts.title_fontweight or "bold"
+    if opts.title_fontweight ~= nil then
+      if opts.title_fontweight ~= "normal" and
+          opts.title_fontweight ~= "bold" then
+        fail("legend title_fontweight must be 'normal' or 'bold'")
+      end
+      title_fontweight = opts.title_fontweight
+    end
     local title_align = self._legend_opts.title_align or "left"
     if opts.title_align ~= nil then
       if opts.title_align ~= "left" and opts.title_align ~= "center" and
@@ -5871,6 +5946,7 @@ function Figure:legend(opts)
       handlelength = handlelength,
       fontsize = fontsize,
       title_fontsize = title_fontsize,
+      title_fontweight = title_fontweight,
       fontweight = fontweight,
       title_align = title_align,
       markerfirst = markerfirst,

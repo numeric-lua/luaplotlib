@@ -1,0 +1,21 @@
+local plt = require("luaplotlib")
+
+test("legend title is bold by default and accepts normal weight", function()
+  local fig = plt.figure()
+  fig:plot({ 1, 2 }, { 1, 2 }, { label = "line" })
+  fig:legend({ title = "series" })
+  assert_contains(fig:to_svg(), 'data-title-fontweight="bold"')
+  assert_match(fig:to_svg(), 'class="legend%-title"[^>]*font%-weight="bold"')
+
+  fig:legend({ title = "series", title_fontweight = "normal" })
+  assert_contains(fig:to_svg(), 'data-title-fontweight="normal"')
+  assert_match(fig:to_svg(), 'class="legend%-title"[^>]*font%-weight="normal"')
+  assert_equal(fig:to_scene().legend_style.title_fontweight, "normal")
+end)
+
+test("legend title weight validates allowed values", function()
+  local fig = plt.figure()
+  assert_error("title_fontweight must be 'normal' or 'bold'", function()
+    fig:legend({ title = "x", title_fontweight = "heavy" })
+  end)
+end)

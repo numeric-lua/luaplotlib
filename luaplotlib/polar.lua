@@ -574,8 +574,9 @@ local function render_scatter(series, figure, cfg, geom, buf)
           string.format(' stroke-opacity="%s"', opacity)
       end
     end
+    local angle = style.markerangles and style.markerangles[index] or 0
     buf[#buf + 1] = markers.svg(marker, "point", x, y, radius, color,
-      fade, point_outline)
+      fade, point_outline, angle)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -2448,14 +2449,15 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
   local opts = plan.opts
 
   buf[#buf + 1] = string.format(
-    '  <g class="polar-legend" data-loc="%s" data-placement="%s" data-x="%s" data-y="%s" data-width="%s" data-height="%s" data-text-width="%s" data-framealpha="%s" data-borderpad="%s" data-handlelength="%s" data-fontsize="%s" data-title-fontsize="%s" data-markerfirst="%s" data-title-align="%s" data-fontweight="%s">',
+    '  <g class="polar-legend" data-loc="%s" data-placement="%s" data-x="%s" data-y="%s" data-width="%s" data-height="%s" data-text-width="%s" data-framealpha="%s" data-borderpad="%s" data-handlelength="%s" data-fontsize="%s" data-title-fontsize="%s" data-markerfirst="%s" data-title-align="%s" data-fontweight="%s" data-title-fontweight="%s">',
     util.escape_xml(plan.loc), plan.placement, util.fmt(x), util.fmt(y),
     util.fmt(plan.width), util.fmt(plan.height),
     util.fmt(plan.text_width or 0), util.fmt(opts.framealpha or 0.92),
     util.fmt(plan.borderpad or 8), util.fmt(plan.handlelength or 20),
     util.fmt(plan.fontsize or 11), util.fmt(plan.title_fontsize or 11),
     opts.markerfirst == false and "false" or "true",
-    opts.title_align or "left", opts.fontweight or "normal")
+    opts.title_align or "left", opts.fontweight or "normal",
+    opts.title_fontweight or "bold")
   local framealpha = opts.framealpha or 0.92
   local facecolor = opts.facecolor or "#ffffff"
   local edgecolor = opts.edgecolor or "#bbbbbb"
@@ -2477,10 +2479,11 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
       title_anchor = "end"
     end
     buf[#buf + 1] = string.format(
-      '   <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="bold" fill="%s" text-anchor="%s">%s</text>',
+      '   <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s" text-anchor="%s">%s</text>',
       util.fmt(title_x),
       util.fmt(y + border + (plan.title_fontsize or 11) + 3),
-      util.fmt(plan.title_fontsize or 11), TEXT_COLOR, title_anchor,
+      util.fmt(plan.title_fontsize or 11),
+      opts.title_fontweight or "bold", TEXT_COLOR, title_anchor,
       util.escape_xml(opts.title))
   end
   for index, entry in ipairs(plan.entries) do
@@ -2640,6 +2643,7 @@ local function copy_style(style)
     edgecolors = style.edgecolors and copy_array(style.edgecolors) or nil,
     linewidths = style.linewidths and copy_array(style.linewidths) or nil,
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
+    markerangles = style.markerangles and copy_array(style.markerangles) or nil,
     headwidth = style.headwidth,
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
     elinewidths = style.elinewidths and copy_array(style.elinewidths) or nil,
@@ -2826,6 +2830,7 @@ function M.to_scene(figure)
       fontsize = opts.fontsize or 11,
       title_fontsize = opts.title_fontsize or opts.fontsize or 11,
       fontweight = opts.fontweight or "normal",
+      title_fontweight = opts.title_fontweight or "bold",
       title_align = opts.title_align or "left",
       markerfirst = opts.markerfirst ~= false,
       title = opts.title,

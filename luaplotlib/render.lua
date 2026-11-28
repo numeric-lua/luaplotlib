@@ -665,11 +665,12 @@ local function render_legend(fig, geom, buf)
   local edgecolor = opts.edgecolor or "#bbbbbb"
   buf[#buf + 1] = ' <g class="legend">'
   buf[#buf + 1] = string.format(
-    '  <g class="legend-meta" data-loc="%s" data-framealpha="%s" data-borderpad="%s" data-handlelength="%s" data-fontsize="%s" data-title-fontsize="%s" data-markerfirst="%s" data-title-align="%s" data-fontweight="%s"/>',
+    '  <g class="legend-meta" data-loc="%s" data-framealpha="%s" data-borderpad="%s" data-handlelength="%s" data-fontsize="%s" data-title-fontsize="%s" data-markerfirst="%s" data-title-align="%s" data-fontweight="%s" data-title-fontweight="%s"/>',
     util.escape_xml(loc), util.fmt(framealpha), util.fmt(border),
     util.fmt(handle), util.fmt(fontsize), util.fmt(title_size),
     opts.markerfirst == false and "false" or "true",
-    opts.title_align or "left", opts.fontweight or "normal")
+    opts.title_align or "left", opts.fontweight or "normal",
+    opts.title_fontweight or "bold")
   if opts.frame ~= false then
     buf[#buf + 1] = string.format(
       '  <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="3" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="1"/>',
@@ -687,10 +688,10 @@ local function render_legend(fig, geom, buf)
       title_anchor = "end"
     end
     buf[#buf + 1] = string.format(
-      '  <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="bold" fill="%s" text-anchor="%s">%s</text>',
+      '  <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s" text-anchor="%s">%s</text>',
       util.fmt(title_x), util.fmt(y + border + title_size + 3),
-      util.fmt(title_size), TEXT_COLOR, title_anchor,
-      util.escape_xml(opts.title))
+      util.fmt(title_size), opts.title_fontweight or "bold", TEXT_COLOR,
+      title_anchor, util.escape_xml(opts.title))
   end
   for i, entry in ipairs(entries) do
     local column = math.floor((i - 1) / rows) + 1
@@ -1057,9 +1058,10 @@ local function render_scatter(series, map_x, map_y, buf)
           string.format(' stroke-opacity="%s"', opacity)
       end
     end
+    local angle = style.markerangles and style.markerangles[i] or 0
     buf[#buf + 1] = markers.svg(marker, "point",
       map_x(series.x[i]), map_y(series.y[i]), radius, color, fade,
-      point_outline)
+      point_outline, angle)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -1844,9 +1846,18 @@ local function render_contour(series, map_x, map_y, buf)
     local segment = series.segments[1]
     local x = (map_x(segment[1]) + map_x(segment[3])) / 2
     local y = (map_y(segment[2]) + map_y(segment[4])) / 2
+    local label_text
+    if series.label_format ~= nil then
+      local ok, formatted = pcall(string.format, series.label_format,
+        series.level_label)
+      label_text = ok and formatted or util.fmt(series.level_label)
+    else
+      label_text = util.fmt(series.level_label)
+    end
     buf[#buf + 1] = string.format(
-      '   <text class="contour-label" x="%s" y="%s" font-size="10" fill="%s">%s</text>',
-      util.fmt(x), util.fmt(y), series.style.color, util.fmt(series.level_label))
+      '   <text class="contour-label" x="%s" y="%s" font-size="%s" fill="%s">%s</text>',
+      util.fmt(x), util.fmt(y), util.fmt(series.label_fontsize or 10),
+      series.label_color or series.style.color, util.escape_xml(label_text))
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -2015,12 +2026,13 @@ local function render_box(series, map_x, map_y, buf)
     (q3_screen - q1_screen))
 
   buf[#buf + 1] = string.format(
-    '  <g class="series series-box" data-position="%s" data-orientation="%s" data-width="%s" data-mean="%s" data-showmeans="%s" data-meanline="%s" data-notch="%s" data-whis="%s" data-showfliers="%s" data-showbox="%s" data-showwhiskers="%s" data-showcaps="%s">',
+    '  <g class="series series-box" data-position="%s" data-orientation="%s" data-width="%s" data-mean="%s" data-showmeans="%s" data-meanline="%s" data-showmedians="%s" data-notch="%s" data-whis="%s" data-showfliers="%s" data-showbox="%s" data-showwhiskers="%s" data-showcaps="%s">',
     util.fmt(series.position), horizontal and "horizontal" or "vertical",
     util.fmt(series.width), util.fmt(series.mean),
     series.showmeans and "true" or "false",
-    series.meanline and "true" or "false", series.notch and "true" or "false",
-    util.fmt(series.whis or 1.5),
+    series.meanline and "true" or "false",
+    series.showmedians == false and "false" or "true",
+    series.notch and "true" or "false", util.fmt(series.whis or 1.5),
     series.showfliers == false and "false" or "true",
     series.showbox == false and "false" or "true",
     series.showwhiskers == false and "false" or "true",
@@ -2058,11 +2070,13 @@ local function render_box(series, map_x, map_y, buf)
   end
 
   if horizontal then
-    buf[#buf + 1] = string.format(
-      '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>',
-      util.fmt(median_screen), util.fmt(math.min(position_a, position_b)),
-      util.fmt(median_screen), util.fmt(math.max(position_a, position_b)),
-      edge)
+    if series.showmedians ~= false then
+      buf[#buf + 1] = string.format(
+        '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>',
+        util.fmt(median_screen), util.fmt(math.min(position_a, position_b)),
+        util.fmt(median_screen), util.fmt(math.max(position_a, position_b)),
+        edge)
+    end
     if series.showwhiskers ~= false then
       buf[#buf + 1] = string.format(
         '   <line class="box-whisker" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.5"/>',
@@ -2084,11 +2098,13 @@ local function render_box(series, map_x, map_y, buf)
         util.fmt(cap_b), edge)
     end
   else
-    buf[#buf + 1] = string.format(
-      '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>',
-      util.fmt(math.min(position_a, position_b)), util.fmt(median_screen),
-      util.fmt(math.max(position_a, position_b)), util.fmt(median_screen),
-      edge)
+    if series.showmedians ~= false then
+      buf[#buf + 1] = string.format(
+        '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>',
+        util.fmt(math.min(position_a, position_b)), util.fmt(median_screen),
+        util.fmt(math.max(position_a, position_b)), util.fmt(median_screen),
+        edge)
+    end
     if series.showwhiskers ~= false then
       buf[#buf + 1] = string.format(
         '   <line class="box-whisker" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.5"/>',
@@ -2809,7 +2825,9 @@ function M.to_svg(fig)
     util.fmt(fig.dpi), util.escape_xml(xscale), util.escape_xml(yscale),
     minorticks.enabled and minor_axis or "none", minor_subdivisions,
     grid_minor and "true" or "false",
-    aspect_metadata .. labelpad_metadata .. tickstyle_metadata)
+    aspect_metadata .. labelpad_metadata .. tickstyle_metadata ..
+    ((fig._grid and fig._grid_opts and fig._grid_opts.zorder == "front") and
+      ' data-grid-zorder="front"' or ""))
   add(' <title>' .. util.escape_xml(fig._title or "luaplotlib figure") .. '</title>')
   add(' <desc>Generated by luaplotlib, a pure-Lua SVG plotting library.</desc>')
   printf(' <rect class="background" x="0" y="0" width="%s" height="%s" fill="%s"/>',
@@ -2823,7 +2841,8 @@ function M.to_svg(fig)
   add(' </defs>')
   add(' <g class="figure" font-family="' .. FONT_FAMILY .. '" font-size="12" fill="' .. TEXT_COLOR .. '">')
 
-  if fig._grid then
+  local function draw_grid()
+    if not fig._grid then return end
     local grid_opts = fig._grid_opts or {}
     local major, minor = grid.styles(grid_opts)
     local function dash_for(style)
@@ -2879,7 +2898,9 @@ function M.to_svg(fig)
       add('  </g>')
     end
   end
-
+  local grid_zorder = fig._grid and fig._grid_opts and
+    (fig._grid_opts.zorder or "back") or "back"
+  if grid_zorder ~= "front" then draw_grid() end
   add('  <g class="series-layer" clip-path="url(#' .. clip_id .. ')">')
   for _, series in ipairs(fig._series) do
     if series.kind == "image" then
@@ -3022,6 +3043,8 @@ function M.to_svg(fig)
     end
     add('  </g>')
   end
+
+  if grid_zorder == "front" then draw_grid() end
 
   if #(fig._annotations or {}) > 0 then
     add('  <g class="annotation-layer" clip-path="url(#' .. clip_id .. ')">')

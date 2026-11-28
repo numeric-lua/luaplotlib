@@ -542,6 +542,7 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | `color` | color string | next palette color |
 | `label` | string | no legend entry |
 | `marker` | marker name, or array of marker names | `"circle"` |
+| `markerangle` | number or one angle per point, degrees | `0` |
 | `size` | number > 0 or array of numbers | `4` |
 | `markersize` | number > 0 | alias/precedence after `size` |
 | `s` | number > 0 | additional size alias |
@@ -933,6 +934,7 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `width` | number in [0.01, 1] or per-sample array | `0.6` |
 | `showmeans` | boolean, draw the sample mean | `false` |
 | `meanline` | boolean, draw a dashed mean line instead of a marker | `false` |
+| `showmedians` | boolean | `true` |
 | `notch` | boolean | `false` |
 | `whis` | number ≥ 0, IQR fence multiplier | `1.5` |
 | `showfliers` | boolean | `true` |
@@ -956,7 +958,8 @@ circles. `showfliers = false` hides outlier markers and excludes them from
 automatic ranges while keeping the outlier array in scenes. `notch = true`
 replaces the box with a `box-notch` polygon narrowed
 around the median by `1.57 * IQR / sqrt(n)`, clamped to the quartiles.
-`showmeans = true` adds a `box-mean-marker` circle at the sample mean;
+`showmedians = false` hides the median lines. `showmeans = true` adds a
+`box-mean-marker` circle at the sample mean;
 combining it with `meanline = true` draws a dashed `box-mean-line` across the
 box instead. The group exposes `data-width`, `data-mean`, `data-showmeans`, and
 `data-meanline`, `data-notch`, `data-whis`, `data-showfliers`, `data-showbox`,
@@ -1016,7 +1019,9 @@ vectors for the matrix columns and rows; they must have `cols` and `rows`
 entries respectively. When either is supplied, contour geometry and automatic
 ranging use the coordinate values instead of the default index grid, and
 `to_scene()` exports the coordinate arrays. `opts.labels = true` places one
-level label per contour level; `opts.linestyle` accepts the shared line styles.
+level label per contour level; `label_fontsize`, `label_color`, and
+`label_format` style and format those labels, and `opts.linestyle` accepts the
+shared line styles.
 
 ### `fig:bar(labels_or_x, values, opts)`
 
@@ -1344,8 +1349,9 @@ Minor tick marks are off by default. On linear axes each major interval is
 divided into five parts by default; `opts.subdivisions` accepts an integer in
 [2, 10] to choose a different count. On logarithmic axes the 2–9 mantissas of
 each decade are always used, regardless of `subdivisions`. Values that coincide
-with a major tick are omitted. `opts.axis` can be `"x"`, `"y"`, or `"both"` and
-is independent from the minor grid setting. Minor marks and minor grid lines
+with a major tick are omitted. `opts.axis` can be `"x"`, `"y"`, or `"both"` and is independent from the
+minor grid setting. `opts.zorder = "front"` draws grid lines above series but
+below annotations and axes; the default is `"back"`. Minor marks and minor grid lines
 use the same subdivision count. The SVG root exposes `data-minor-subdivisions`
 and the scene reports `minor_subdivisions`; marks use the `minor-tick-mark`
 class. Minor marks are skipped for categorical axes.
@@ -1370,6 +1376,7 @@ No options are required.
 | `handlelength` | number ≥ 0 | `20` |
 | `fontsize` | number > 0 | `11` |
 | `fontweight` | `"normal"` or `"bold"` | `"normal"` |
+| `title_fontweight` | `"normal"` or `"bold"` | `"bold"` |
 | `title_fontsize` | number > 0 | `fontsize` |
 | `title_align` | `"left"`, `"center"`, or `"right"` | `"left"` |
 | `markerfirst` | boolean | `true` |
@@ -1381,8 +1388,8 @@ The accepted locations are the four corners, `"upper center"`,
 `framealpha`, `facecolor`, and `edgecolor` style the frame independently.
 `borderpad` expands the frame around its contents, `handlelength` sets the
 swatch length, and `fontsize` scales labels and frame geometry on Cartesian and
-polar legends. `fontweight` styles entry labels; `title_fontsize` styles only
-the title, independently of labels.
+polar legends. `fontweight` styles entry labels; `title_fontweight` and
+`title_fontsize` style only the title, independently of labels.
 `markerfirst = false` places the label before its swatch, and `title_align`
 aligns the legend title independently of the entries. Only series with a non-empty
 `label` appear. Swatches reflect the series type
@@ -1536,6 +1543,11 @@ includes, but is not limited to:
 - invalid tick/annotation/legend font weights
 - barh height arrays with wrong lengths or values outside [0.01, 1]
 - eventplot linestyle arrays with wrong lengths or invalid styles
+- invalid grid zorder values
+- contour label font sizes, colors, or formats
+- scatter markerangle arrays with wrong lengths or non-numeric values
+- non-boolean boxplot showmedians values
+- invalid legend title font weights
 - box/violin width arrays with wrong lengths or out-of-range values
 - errorbar markersize/elinewidth arrays with wrong lengths or invalid values
 - eventplot linewidth arrays with wrong lengths or negative values
@@ -1668,11 +1680,12 @@ Returns a renderer-agnostic scene table:
   legend_style = { loc = "upper right", frame = true, framealpha = 0.92,
                    facecolor = "#ffffff", edgecolor = "#bbbbbb",
                    borderpad = 8, handlelength = 20, fontsize = 11,
-                   fontweight = "normal", title_fontsize = 11,
-                   title_align = "left", markerfirst = true,
+                   fontweight = "normal", title_fontweight = "bold",
+                   title_fontsize = 11, title_align = "left",
+                   markerfirst = true,
                    ncol = 1, title = nil },
   grid_style = { color = "#d9d9d9", linewidth = 1, linestyle = "solid",
-                 alpha = 1, axis = "both" },
+                 alpha = 1, axis = "both", zorder = "back" },
   minor_grid_style = { color = "#d9d9d9", linewidth = 0.65,
                        linestyle = "solid", alpha = 0.6 },
   category_axis = "x", category_ticks = nil,
@@ -1731,7 +1744,7 @@ Returns a renderer-agnostic scene table:
     { kind = "violin", position = 1, width = 0.5, mean = 3,
       orientation = "vertical", showmeans = true, meanline = false,
       q1 = 2, median = 3, q3 = 4, notch = false,
-      notch_low = nil, notch_high = nil,
+      notch_low = nil, notch_high = nil, showmedians = true,
       whis = 1.5, showfliers = true,
       showbox = true, showwhiskers = true, showcaps = true,
       style = {...} },
@@ -1786,7 +1799,7 @@ and, when requested, `legend_style`. Error-bar scenes always carry
 carry `angles`;
 marker-capable line, errorbar, and stem styles may include `markerfacecolor`,
 `markeredgecolor`, and `markeredgewidth`. Scatter styles may include per-point
-`markers`, `alphas`, `edgecolors`, and `linewidths` arrays. Errorbar styles may
+`markers`, `alphas`, `edgecolors`, `linewidths`, and `markerangles` arrays. Errorbar styles may
 include per-point `ecolors`, `markersizes`, and `elinewidths`, polar errorbar
 styles use the same arrays, and eventplot styles may include per-row
 `linewidths`; bar/barh/hist/fill/span styles may
@@ -1819,7 +1832,8 @@ a separate `pie` block with `radius`, `inner_radius`, `shadow`, `rotatelabels`,
 sizes/colors/weights, and
 per-slice `value`, `percent`, `start_angle`, `end_angle`, `color`, `label`, and
 `explode` fields. Contour scenes export `x`/`y` coordinate
-arrays when the figure supplied them and keep the per-level `segments`. Aspect
+arrays when the figure supplied them and keep the per-level `segments`,
+`level_label`, `label_fontsize`, `label_color`, and `label_format`. Aspect
 constraints appear at the root as `aspect`, `aspect_mode`, and
 `aspect_adjustable = "box"`.
 

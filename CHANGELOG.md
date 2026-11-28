@@ -157,21 +157,30 @@
 - `fig:legend` accepts `fontweight` for entry labels, independent of the bold
   title;
 - `fig:barh` accepts `height` as one value per bar, exported as `heights`;
-- `fig:eventplot` accepts `linestyle` as one value per row, including `"none"`.
+- `fig:eventplot` accepts `linestyle` as one value per row, including `"none"`;
+- `fig:grid` accepts `zorder = "back" | "front"`. Front places grid lines above
+  series but below annotations/axes, with root and scene metadata;
+- `fig:contour` accepts `label_fontsize`, `label_color`, and `label_format` for
+  the per-level labels;
+- `fig:scatter` and `fig:polar_scatter` accept `markerangle` as one angle or
+  one per point, rotating non-circular markers;
+- `fig:boxplot` accepts `showmedians = false` to hide median lines;
+- `fig:legend` accepts `title_fontweight` for normal/bold legend titles.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
-  explicit 2-D edges, log hist2d colors, per-point markers/alpha/edges/widths/
-  error colors/sizes, per-sample box/violin widths, box colors/opacity/edges,
-  violin opacity/edges, per-row event widths/opacity/styles, box visibility,
-  quiver head/line widths, polar error/vector/bar arrays,
+  explicit 2-D edges, log hist2d colors, per-point markers/alpha/edges/
+  widths/rotations/error colors/sizes, per-sample box/violin widths, box
+  colors/opacity/edges/medians, violin opacity/edges, per-row event
+  widths/opacity/styles, box visibility, quiver head/line widths, polar
+  error/vector/bar arrays, grid layering, contour label styling,
   axis-label/tick/annotation/legend typography and weight, independent legend
-  title sizes/alignment, marker-first ordering, legend spacing, errorbar/stem
-  marker styling and x/y limits, horizontal stems/violins,
+  title sizes/weights/alignment, marker-first ordering, legend spacing,
+  errorbar/stem marker styling and x/y limits, horizontal stems/violins,
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 608
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 620
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies.
 

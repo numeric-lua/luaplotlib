@@ -582,6 +582,26 @@ accept `fontweight`, and legend labels can be bold independently of the bold
 legend title. `barh` accepts one height per bar, and eventplot accepts one line
 style per row, including hidden rows with `"none"`.
 
+Grid layering, contour labels, marker rotation, box medians, and legend title
+weight are also additive:
+
+```lua
+fig:grid(true, { minor = true, zorder = "front" })
+fig:contour(values, {
+  labels = true, label_fontsize = 11,
+  label_color = "#7c2d12", label_format = "%.2f",
+})
+fig:scatter(x, y, { marker = "square", markerangle = per_point_angles })
+fig:boxplot(samples, { showmedians = false })
+fig:legend({ title = "series", title_fontweight = "normal" })
+```
+
+Grid `zorder = "front"` draws grid lines above series but below annotations and
+axes. Contour labels accept `label_fontsize`, `label_color`, and a
+`label_format` string. Scatter `markerangle` accepts one angle or one per point
+for non-circular markers. Boxplot `showmedians = false` hides median lines.
+Legend `title_fontweight` styles only the title.
+
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:
 
@@ -795,8 +815,8 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
 - `figure({width, height, dpi, xscale, yscale})` and `fig:to_svg()` /
   `fig:savefig(path)`
 - Line plots with colors, dashes, marker face/edge styling, labels, and alpha
-- Scatter plots with per-point markers, colors, edge colors, outline widths,
-  sizes, and alpha, or numeric `c` values mapped through the heat palette and
+- Scatter plots with per-point markers, rotations, colors, edge colors,
+  outline widths, sizes, and alpha, or numeric `c` values mapped through the heat palette and
   an optional colorbar
 - Histograms with configurable counts/ranges or explicit bin edges,
   `bar`/`step`/`stepfilled` outlines, widths, and hatches, plus rectangular
@@ -832,7 +852,8 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
 - Linear or base-10 logarithmic `xscale` / `yscale` with automatic decade ticks
   and optional minor tick marks
 - Auto-ranging, 5% data margins, and "nice" 1/2/2.5/5 based linear ticks
-- Explicit `xlim` / `ylim`, optional major/minor grid, aligned and styled
+- Explicit `xlim` / `ylim`, optional major/minor grid with back/front layering,
+  aligned and styled
   titles, axis labels, tick labels, annotations, and legend labels with
   configurable weight, label padding/size/color, and legends with nine
   locations, frame alpha/colors, border padding, configurable handle lengths,
@@ -844,7 +865,8 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
   hatch fills, plus hatched `axhspan`/`axvspan` bands
 - Histograms with optional hatch fills, per-bin outline colors/widths, and
   styled stems with custom bases,
-  markers, marker face/edge styling, and vertical or horizontal orientation
+  markers, marker face/edge styling, vertical or horizontal orientation, and
+  optional median lines
 - Stacked areas with `zero`, `sym`, and `wiggle` baselines
 - Cartesian and polar quiver vector fields with data-space or screen-space
   (`uv`) angles, automatic/explicit scaling, pivots, adjustable head width,
@@ -898,7 +920,8 @@ box component visibility/colors/opacity/edges, violin edges, quiver
 head/line widths, per-bar/bin outline colors/widths, pie opacity, polar error/vector arrays, bold titles/labels,
 legend marker ordering, polar bar outlines/opacity, pie text weight, legend
 title alignment, tick/annotation/legend weights, per-bar heights,
-per-row event line styles, event
+per-row event line styles, grid layering, contour label styling, marker
+rotation, box median visibility, legend title weight, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
 When
@@ -1058,8 +1081,9 @@ See
   restricted to `histtype = "bar"`. Font weight supports normal/bold only;
   marker-first reversal uses estimated/measured label widths and can leave
   extra space in sparse columns. Polar bar arrays must match the full bar
-  count, pie/text weights support normal/bold only, and `barh` height arrays
-  must match the full bar count.
+  count, pie/text weights support normal/bold only, `barh` height arrays must
+  match the full bar count, and marker rotation affects only non-circular
+  marker shapes.
 - **Hexbin uses a regular x-grid.** `gridsize` is a single integer across x and
   rows are derived to keep regular cells; tuple grids, log-count normalization,
   and callback reductions are not supported.

@@ -35,6 +35,7 @@ local function copy_style(style)
     edgecolors = style.edgecolors and copy_array(style.edgecolors) or nil,
     linewidths = style.linewidths and copy_array(style.linewidths) or nil,
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
+    markerangles = style.markerangles and copy_array(style.markerangles) or nil,
     headwidth = style.headwidth,
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
     elinewidths = style.elinewidths and copy_array(style.elinewidths) or nil,
@@ -194,6 +195,7 @@ function M.from_figure(figure)
       linestyle = major.linestyle,
       alpha = major.alpha,
       axis = major.axis,
+      zorder = figure._grid_opts.zorder or "back",
     }
     if figure._grid_opts and figure._grid_opts.minor then
       scene.minor_grid_style = {
@@ -218,6 +220,7 @@ function M.from_figure(figure)
       fontsize = opts.fontsize or 11,
       title_fontsize = opts.title_fontsize or opts.fontsize or 11,
       fontweight = opts.fontweight or "normal",
+      title_fontweight = opts.title_fontweight or "bold",
       title_align = opts.title_align or "left",
       markerfirst = opts.markerfirst ~= false,
       ncol = opts.ncol or 1,
@@ -717,6 +720,7 @@ function M.from_figure(figure)
       copy.q1 = series.q1
       copy.median = series.median
       copy.q3 = series.q3
+      copy.showmedians = series.showmedians ~= false
       copy.notch = series.notch and true or false
       copy.notch_low = series.notch_low
       copy.notch_high = series.notch_high
@@ -760,6 +764,10 @@ function M.from_figure(figure)
         copy.segments[index] = copy_array(segment)
       end
       copy.level = series.level
+      copy.level_label = series.level_label
+      copy.label_fontsize = series.label_fontsize or 10
+      copy.label_color = series.label_color
+      copy.label_format = series.label_format
       copy.rows = series.rows
       copy.cols = series.cols
       local xmin, xmax = 0, series.cols

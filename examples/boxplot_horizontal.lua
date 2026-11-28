@@ -37,6 +37,7 @@ fig:boxplot({
   whis = 1.0,
   showfliers = false,
   showcaps = false,
+  showmedians = false,
 })
 fig:title("Horizontal box-and-whisker summary")
 fig:xlabel("measured value")

@@ -32,7 +32,7 @@ fig:title("Four minor ticks per major interval")
 fig:xlabel("x")
 fig:ylabel("amplitude")
 fig:minorticks(true, { subdivisions = 4 })
-fig:grid(true, { minor = true })
+fig:grid(true, { minor = true, zorder = "front" })
 fig:legend()
 
 local path = root .. "/examples/output/minor-subdivisions.svg"

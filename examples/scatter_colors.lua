@@ -41,6 +41,7 @@ end
 
 local marker_names = { "circle", "square", "triangle", "diamond" }
 local edge_names = { "#ffffff", "#0f172a" }
+local marker_angles = {}
 local width_names = { 0.5, 1.2 }
 local markers, alphas, edges, widths = {}, {}, {}, {}
 for index = 1, #x do
@@ -48,6 +49,7 @@ for index = 1, #x do
   alphas[index] = 0.35 + 0.65 * (((index - 1) % 10) / 9)
   edges[index] = edge_names[(index - 1) % #edge_names + 1]
   widths[index] = width_names[(index - 1) % #width_names + 1]
+  marker_angles[index] = ((index - 1) % 8) * 15
 end
 
 local fig = plt.figure({ width = 800, height = 540 })
@@ -58,6 +60,7 @@ fig:scatter(x, y, {
   size = 5.2,
   marker = markers,
   alpha = alphas,
+  markerangle = marker_angles,
   label = "phase-colored samples",
   colorbar = true,
   colorbar_label = "phase signal",

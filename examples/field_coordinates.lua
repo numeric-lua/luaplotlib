@@ -84,6 +84,9 @@ contour:contour(values, {
   y = ys,
   levels = { 0.2, 0.4, 0.6, 0.8 },
   labels = true,
+  label_fontsize = 11,
+  label_color = "#7c2d12",
+  label_format = "%.2f",
   color = "#2f5f8f",
 })
 contour:title("luaplotlib: contour x/y coordinates")

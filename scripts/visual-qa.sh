@@ -473,6 +473,10 @@ grep -q 'class="legend-title"[^>]*text-anchor="middle"' "$LINE" ||
   fail "$LINE should anchor its legend title in the center"
 grep -q 'data-fontweight="bold"' "$LINE" ||
   fail "$LINE should expose bold legend labels"
+grep -q 'data-title-fontweight="normal"' "$LINE" ||
+  fail "$LINE should expose a normal-weight legend title"
+grep -q 'class="legend-title"[^>]*font-weight="normal"' "$LINE" ||
+  fail "$LINE should render a normal-weight legend title"
 grep -q 'class="legend"[^>]*' "$LINE" ||
   fail "$LINE has no legend"
 grep -q 'class="title"[^>]*font-weight="bold"' "$LINE" ||
@@ -490,6 +494,8 @@ grep -q 'data-minor-subdivisions="4"' "$MINOR_SUB" ||
   fail "$MINOR_SUB does not use four minor subdivisions"
 grep -q 'data-minorticks="both"' "$MINOR_SUB" ||
   fail "$MINOR_SUB should enable minor ticks"
+grep -q 'data-grid-zorder="front"' "$MINOR_SUB" ||
+  fail "$MINOR_SUB should place its grid in front"
 minor_marks=$(grep -o 'class="minor-tick-mark"' "$MINOR_SUB" | wc -l |
   tr -d ' ')
 [ "$minor_marks" -gt 0 ] || fail "$MINOR_SUB has no minor tick marks"
@@ -640,6 +646,11 @@ box_alphas=$(grep -o 'class="box box-notch"[^>]*fill-opacity="[^"]*"' "$BOX_H" |
   sed -E 's/.*fill-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$box_alphas" -eq 3 ] ||
   fail "$BOX_H should use three box fill opacities"
+grep -q 'data-showmedians="false"' "$BOX_H" ||
+  fail "$BOX_H should hide its median lines"
+box_medians=$(grep -o 'class="box-median"' "$BOX_H" | wc -l | tr -d ' ' || true)
+[ "$box_medians" -eq 0 ] ||
+  fail "$BOX_H should draw no median lines"
 
 # Image colorbars accept a title and explicit tick values.
 IMSHOW=examples/output/imshow-colorbar.svg
@@ -934,6 +945,8 @@ grep -q 'class="colorbar"' "$HEATMAP_EXTENT" ||
 
 # Explicit contour coordinates must produce real isolines and labels.
 CONTOUR_COORDS=examples/output/contour-coords.svg
+grep -q 'class="contour-label"[^>]*font-size="11" fill="#7c2d12">0.20</text>' \
+  "$CONTOUR_COORDS" || fail "$CONTOUR_COORDS should style contour labels"
 grep -q 'class="contour"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS has no contour series"
 contour_segments=$(grep -o 'class="contour-segment"' "$CONTOUR_COORDS" |
@@ -1020,6 +1033,10 @@ scatter_widths=$(grep -o 'class="point"[^>]*stroke-width="[^"]*"' "$SCATTER_COLO
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$scatter_widths" -ge 2 ] ||
   fail "$SCATTER_COLORS should vary per-point outline widths"
+scatter_rotations=$(grep -o 'class="marker-rotation"' "$SCATTER_COLORS" |
+  wc -l | tr -d ' ')
+[ "$scatter_rotations" -gt 10 ] ||
+  fail "$SCATTER_COLORS should rotate marker shapes"
 grep -q 'class="colorbar scatter-colorbar"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS has no scatter colorbar"
 scatter_ticks=$(grep -o 'data-ticks="[0-9]*"' "$SCATTER_COLORS" | head -1 |

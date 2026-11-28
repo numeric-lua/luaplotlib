@@ -324,6 +324,11 @@ local test_files = {
   "test_legend_fontweight.lua",
   "test_barh_heights.lua",
   "test_eventplot_linestyles.lua",
+  "test_grid_zorder.lua",
+  "test_contour_label_style.lua",
+  "test_scatter_markerangle.lua",
+  "test_box_showmedians.lua",
+  "test_legend_title_weight.lua",
   "test_export.lua",
 }
 

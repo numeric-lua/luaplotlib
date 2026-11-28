@@ -1,0 +1,21 @@
+local plt = require("luaplotlib")
+
+test("boxplot medians are visible by default and can be hidden", function()
+  local fig = plt.figure()
+  fig:boxplot({ 1, 2, 3, 4, 5 })
+  assert_contains(fig:to_svg(), 'data-showmedians="true"')
+  assert_contains(fig:to_svg(), 'class="box-median"')
+
+  local hidden = plt.figure()
+  hidden:boxplot({ 1, 2, 3, 4, 5 }, { showmedians = false })
+  assert_contains(hidden:to_svg(), 'data-showmedians="false"')
+  assert_not_contains(hidden:to_svg(), 'class="box-median"')
+  assert_equal(hidden:to_scene().series[1].showmedians, false)
+end)
+
+test("boxplot showmedians validates the boolean", function()
+  local fig = plt.figure()
+  assert_error("showmedians must be a boolean", function()
+    fig:boxplot({ 1, 2 }, { showmedians = "yes" })
+  end)
+end)
