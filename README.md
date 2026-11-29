@@ -633,6 +633,23 @@ fig:stem(x, y, { markersize = { 3, 4.5, 6 } })
 variants. `errorbar.capsize` and `stem.markersize` accept scalars or one value
 per point.
 
+Polar error caps, marker outlines, and marker fills also accept per-point
+arrays:
+
+```lua
+fig:polar_errorbar(theta, r, rerr, { capsize = { 3, 5, 8 } })
+fig:polar_quiver(theta, r, u, v, { headwidth = { 0.8, 1.2 } })
+fig:errorbar(x, y, yerr, nil, { markeredgewidth = { 0.8, 1.4, 2 } })
+fig:stem(x, y, {
+  markeredgewidth = { 0.8, 1.2, 1.8 },
+  markerfacecolor = { "#ffffff", "#fde68a" },
+})
+```
+
+Polar errorbar `capsize`, Cartesian errorbar `markeredgewidth`, and stem
+`markeredgewidth`/`markerfacecolor` accept scalars or one value per point.
+Polar quiver `headwidth` accepts one ratio per vector.
+
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:
 
@@ -878,8 +895,8 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
 - Symmetric or asymmetric vertical/horizontal error bars with independent lower
   and upper extents, optional `errorevery` decimation, configurable caps, and
   lower/upper and left/right limit arrowheads plus per-point error colors,
-  cap sizes, marker sizes, and error line widths; polar errorbars support the
-  same per-point arrays
+  cap sizes, marker sizes/outline widths, and error line widths; polar
+  errorbars support per-point caps, colors, sizes, and widths
 - Linear or base-10 logarithmic `xscale` / `yscale` with automatic decade ticks
   and optional minor tick marks
 - Auto-ranging, 5% data margins, and "nice" 1/2/2.5/5 based linear ticks
@@ -953,8 +970,8 @@ legend marker ordering, polar bar outlines/opacity, pie text weight, legend
 title alignment, tick/annotation/legend weights, per-bar heights,
 per-row event line styles, grid layering, contour label styling, marker
 rotation, box median visibility, legend title weight, subplot spacing/margins,
-per-vector quiver heads/head widths, per-point error caps and stem
-widths/marker sizes, event
+per-vector quiver heads/head widths, per-point error caps/marker outlines and
+stem widths/marker sizes/fills, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
 When
@@ -1117,7 +1134,8 @@ See
   count, pie/text weights support normal/bold only, `barh` height arrays must
   match the full bar count, marker rotation affects only non-circular marker
   shapes, subplot spacing/margins must leave at least 40 pixels per cell, and
-  quiver/errorbar/stem style arrays must match their full vector/point count.
+  quiver/errorbar/stem style arrays must match their full vector/point count,
+  and stem marker face/edge arrays apply to marker shapes only.
 - **Hexbin uses a regular x-grid.** `gridsize` is a single integer across x and
   rows are derived to keep regular cells; tuple grids, log-count normalization,
   and callback reductions are not supported.

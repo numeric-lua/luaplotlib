@@ -40,6 +40,10 @@ local function copy_style(style)
     headwidths = style.headwidths and copy_array(style.headwidths) or nil,
     heads = style.heads and copy_array(style.heads) or nil,
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
+    markerfacecolors = style.markerfacecolors and
+      copy_array(style.markerfacecolors) or nil,
+    markeredgewidths = style.markeredgewidths and
+      copy_array(style.markeredgewidths) or nil,
     elinewidths = style.elinewidths and copy_array(style.elinewidths) or nil,
     ecolors = style.ecolors and copy_array(style.ecolors) or nil,
     hatch = style.hatch,

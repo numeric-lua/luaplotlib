@@ -55,7 +55,7 @@ fig:errorbar(x, y, yerr, xerr, {
   elinewidth = { 1, 1, 2, 2, 3, 3 },
   markerfacecolor = "#ffffff",
   markeredgecolor = "#1f77b4",
-  markeredgewidth = 1.2,
+  markeredgewidth = { 0.8, 1, 1.2, 1.4, 1.6, 1.8 },
   errorevery = 2,
   lolims = { true, false, true, false, false, false },
   uplims = { false, false, false, false, true, false },

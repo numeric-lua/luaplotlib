@@ -138,8 +138,8 @@ quiver_field_widths=$(grep -o 'class="polar-quiver-shaft"[^>]*stroke-width="[^"]
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$quiver_field_widths" -ge 2 ] ||
   fail "$QUIVER should vary widths per arrow"
-grep -q 'data-headwidth="1.2"' "$QUIVER" ||
-  fail "$QUIVER should expose its head width"
+grep -q 'data-headwidth="1.1"' "$QUIVER" ||
+  fail "$QUIVER should expose its first head width"
 quiver_field_heads=$(grep -o 'class="polar-quiver-head" points="[^"]*"' "$QUIVER" |
   sort -u | wc -l | tr -d ' ')
 [ "$quiver_field_heads" -ge 3 ] ||
@@ -155,6 +155,12 @@ polar_err_widths=$(grep -o 'class="polar-errorbar[^"]*"[^>]*stroke-width="[^"]*"
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_err_widths" -ge 2 ] ||
   fail "$POLAR_ANNOT should vary polar error widths"
+polar_cap_lengths=$(grep -o 'class="polar-errorbar-cap" x1="[^"]*" y1="[^"]*" x2="[^"]*" y2="[^"]*"' "$POLAR_ANNOT" |
+  sed -E 's/.*x1="([^"]*)" y1="([^"]*)" x2="([^"]*)" y2="([^"]*)"/\1 \2 \3 \4/' |
+  awk '{ dx=$3-$1; dy=$4-$2; printf "%.2f\n", sqrt(dx*dx+dy*dy) }' |
+  sort -u | wc -l | tr -d ' ')
+[ "$polar_cap_lengths" -ge 2 ] ||
+  fail "$POLAR_ANNOT should vary polar cap sizes"
 polar_err_sizes=$(grep -o 'class="marker"[^>]*r="[^"]*"' "$POLAR_ANNOT" |
   sed -E 's/.*r="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_err_sizes" -ge 2 ] ||
@@ -736,6 +742,10 @@ errorbar_cap_widths=$(grep -o 'class="errorbar-cap" x1="[^"]*"[^>]*x2="[^"]*"' "
   awk '{ d=$2-$1; if (d<0) d=-d; print d }' | sort -u | wc -l | tr -d ' ')
 [ "$errorbar_cap_widths" -ge 3 ] ||
   fail "$ERRORBAR should vary cap widths per point"
+errorbar_marker_widths=$(grep -o 'class="marker"[^>]*stroke-width="[^"]*"' "$ERRORBAR" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$errorbar_marker_widths" -ge 3 ] ||
+  fail "$ERRORBAR should vary marker outline widths"
 grep -q 'data-xlolims="true" data-xuplims="true"' "$ERRORBAR" ||
   fail "$ERRORBAR should expose x limit flags"
 errorbar_colors=$(grep -o 'class="errorbar"[^>]*stroke="[^"]*"' "$ERRORBAR" |
@@ -854,9 +864,17 @@ stem_widths=$(grep -o 'class="stem-line"[^>]*stroke-width="[^"]*"' "$STEM" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$stem_widths" -ge 3 ] ||
   fail "$STEM should vary stem line widths"
-stem_sizes=$(grep -o 'class="stem-marker"[^>]*' "$STEM" | sort -u | wc -l | tr -d ' ')
+stem_sizes=$(grep -o 'class="stem-marker" points="[^"]*"' "$STEM" | sort -u | wc -l | tr -d ' ')
 [ "$stem_sizes" -ge 3 ] ||
   fail "$STEM should vary stem marker sizes"
+stem_edge_widths=$(grep -o 'class="stem-marker"[^>]*stroke-width="[^"]*"' "$STEM" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$stem_edge_widths" -ge 3 ] ||
+  fail "$STEM should vary marker edge widths"
+stem_fills=$(grep -o 'class="stem-marker"[^>]*fill="[^"]*"' "$STEM" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$stem_fills" -ge 2 ] ||
+  fail "$STEM should vary marker face colors"
 grep -q 'stroke-dasharray="6 4"' "$STEM" ||
   fail "$STEM should use the dashed stem style"
 grep -q '<polygon class="stem-marker"' "$STEM" ||

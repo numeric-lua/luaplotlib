@@ -339,6 +339,11 @@ local test_files = {
   "test_errorbar_capsizes.lua",
   "test_stem_markersizes.lua",
   "test_quiver_headwidth_array.lua",
+  "test_polar_errorbar_capsizes.lua",
+  "test_polar_quiver_headwidth_array.lua",
+  "test_errorbar_marker_widths.lua",
+  "test_stem_marker_widths.lua",
+  "test_stem_marker_colors.lua",
   "test_export.lua",
 }
 

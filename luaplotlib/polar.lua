@@ -735,6 +735,8 @@ local function render_quiver(series, figure, cfg, geom, buf)
       local tip_y = tail_y + uy * length
       local entry_head = style.heads and style.heads[index] or style.head
       local head = math.min(entry_head or 0, length)
+      local entry_headwidth = style.headwidths and
+        style.headwidths[index] or style.headwidth
       local neck_x = tip_x - ux * head
       local neck_y = tip_y - uy * head
       local angle = math.deg(math.atan2(dy, dx))
@@ -751,7 +753,7 @@ local function render_quiver(series, figure, cfg, geom, buf)
           stroke_opacity)
       end
       if head > 1e-9 then
-        local half = head * (style.headwidth or 0.9) / 2
+        local half = head * (entry_headwidth or 0.9) / 2
         local px, py = -uy * half, ux * half
         buf[#buf + 1] = string.format(
           '    <polygon class="polar-quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
@@ -1557,7 +1559,7 @@ end
 
 local function render_errorbar(series, figure, cfg, geom, buf)
   local style = series.style
-  local cap = style.capsize or 4
+  local base_cap = style.capsize or 4
   local base_width = style.elinewidth or 1
   local base_color = style.ecolor or style.color
   local opacity = ""
@@ -1574,6 +1576,7 @@ local function render_errorbar(series, figure, cfg, geom, buf)
     '  <g class="series series-polar-errorbar"%s>', label)
   for index = 1, #series.theta do
     local width = style.elinewidths and style.elinewidths[index] or base_width
+    local cap = style.capsizes and style.capsizes[index] or base_cap
     local color = style.ecolors and style.ecolors[index] or base_color
     local theta = series.theta[index]
     local value = series.r[index]
@@ -2650,11 +2653,16 @@ local function copy_style(style)
     headwidths = style.headwidths and copy_array(style.headwidths) or nil,
     heads = style.heads and copy_array(style.heads) or nil,
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
+    markerfacecolors = style.markerfacecolors and
+      copy_array(style.markerfacecolors) or nil,
+    markeredgewidths = style.markeredgewidths and
+      copy_array(style.markeredgewidths) or nil,
+    capsize = style.capsize,
+    capsizes = style.capsizes and copy_array(style.capsizes) or nil,
     elinewidths = style.elinewidths and copy_array(style.elinewidths) or nil,
     ecolors = style.ecolors and copy_array(style.ecolors) or nil,
     hatch = style.hatch,
     radius = style.radius,
-    capsize = style.capsize,
     elinewidth = style.elinewidth,
     ecolor = style.ecolor,
     head = style.head,

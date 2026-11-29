@@ -639,6 +639,19 @@ local function checked_markers(value, count, context)
   return markers, markers[1] or "circle"
 end
 
+local function checked_marker_widths(value, count, context)
+  if type(value) ~= "table" then return nil end
+  if #value ~= count then
+    fail(context .. " markeredgewidth array must match the number of points")
+  end
+  local widths = {}
+  for index = 1, #value do
+    widths[index] = util.check_number(value[index],
+      context .. " markeredgewidth[" .. index .. "]", 0)
+  end
+  return widths
+end
+
 local function checked_marker_style(opts, context, style)
   if opts.markerfacecolor ~= nil then
     style.markerfacecolor = util.check_color(opts.markerfacecolor,
@@ -1670,8 +1683,19 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   elseif opts.markersize ~= nil then
     markersize = util.check_number(opts.markersize, "polar errorbar markersize", 0.1)
   end
+  local capsizes
   local capsize = 4
-  if opts.capsize ~= nil then
+  if type(opts.capsize) == "table" then
+    if #opts.capsize ~= #tv then
+      fail("polar errorbar capsize array must match the number of points")
+    end
+    capsizes = {}
+    for index = 1, #opts.capsize do
+      capsizes[index] = util.check_number(opts.capsize[index],
+        "polar errorbar capsize[" .. index .. "]", 0)
+    end
+    capsize = capsizes[1]
+  elseif opts.capsize ~= nil then
     capsize = util.check_number(opts.capsize, "polar errorbar capsize", 0)
   end
   local elinewidths
@@ -1704,6 +1728,15 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
     for key, value in pairs(opts) do style_opts[key] = value end
     style_opts.ecolor = ecolors[1]
   end
+  local markeredgewidths = checked_marker_widths(opts.markeredgewidth, #tv,
+    "polar errorbar")
+  if markeredgewidths ~= nil then
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.markeredgewidth = markeredgewidths[1]
+  end
 
   local style = checked_style(self, style_opts, "polar errorbar")
   style.linewidth = linewidth
@@ -1712,7 +1745,9 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   style.markersize = markersize
   style.markersizes = markersizes
   checked_marker_style(style_opts, "errorbar", style)
+  style.markeredgewidths = markeredgewidths
   style.capsize = capsize
+  style.capsizes = capsizes
   style.elinewidth = elinewidth
   style.elinewidths = elinewidths
   style.ecolors = ecolors
@@ -1784,8 +1819,19 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   elseif opts.head ~= nil then
     head = util.check_number(opts.head, "polar quiver head", 0)
   end
+  local headwidths
   local headwidth = 0.9
-  if opts.headwidth ~= nil then
+  if type(opts.headwidth) == "table" then
+    if #opts.headwidth ~= count then
+      fail("polar quiver headwidth array must match the number of vectors")
+    end
+    headwidths = {}
+    for index = 1, count do
+      headwidths[index] = util.check_number(opts.headwidth[index],
+        "polar quiver headwidth[" .. index .. "]", 0)
+    end
+    headwidth = headwidths[1]
+  elseif opts.headwidth ~= nil then
     headwidth = util.check_number(opts.headwidth,
       "polar quiver headwidth", 0)
   end
@@ -1833,6 +1879,7 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   style.head = head
   style.heads = heads
   style.headwidth = headwidth
+  style.headwidths = headwidths
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
@@ -4211,14 +4258,40 @@ function Figure:stem(x, y, opts)
   if orientation ~= "vertical" and orientation ~= "horizontal" then
     fail("stem orientation must be 'vertical' or 'horizontal'")
   end
-  local style = checked_style(self, opts, "stem")
+  local style_opts = opts
+  local markerfacecolors
+  if type(opts.markerfacecolor) == "table" then
+    if #opts.markerfacecolor ~= #xv then
+      fail("stem markerfacecolor array must match the number of points")
+    end
+    markerfacecolors = {}
+    for index = 1, #opts.markerfacecolor do
+      markerfacecolors[index] = util.check_color(opts.markerfacecolor[index],
+        "stem markerfacecolor[" .. index .. "]")
+    end
+    style_opts = {}
+    for key, value in pairs(opts) do style_opts[key] = value end
+    style_opts.markerfacecolor = markerfacecolors[1]
+  end
+  local markeredgewidths = checked_marker_widths(opts.markeredgewidth, #xv,
+    "stem")
+  if markeredgewidths ~= nil then
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.markeredgewidth = markeredgewidths[1]
+  end
+  local style = checked_style(self, style_opts, "stem")
   style.linewidth = linewidth
   style.linewidths = linewidths
   style.linestyle = linestyle
   style.marker = marker
   style.markersize = markersize
   style.markersizes = markersizes
-  checked_marker_style(opts, "stem", style)
+  checked_marker_style(style_opts, "stem", style)
+  style.markeredgewidths = markeredgewidths
+  style.markerfacecolors = markerfacecolors
   self._series[#self._series + 1] = {
     kind = "stem", x = xv, y = yv, base = base,
     orientation = orientation, style = style,
@@ -5394,6 +5467,15 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
     for key, value in pairs(opts) do style_opts[key] = value end
     style_opts.ecolor = point_ecolors[1]
   end
+  local markeredgewidths = checked_marker_widths(opts.markeredgewidth, #xv,
+    "errorbar")
+  if markeredgewidths ~= nil then
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.markeredgewidth = markeredgewidths[1]
+  end
   local style = checked_style(self, style_opts, "errorbar")
   style.linewidth = linewidth
   style.linestyle = linestyle
@@ -5401,6 +5483,7 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
   style.markersize = markersize
   style.markersizes = markersizes
   checked_marker_style(style_opts, "errorbar", style)
+  style.markeredgewidths = markeredgewidths
   style.capsize = capsize
   style.capsizes = capsizes
   style.elinewidth = elinewidth

@@ -992,24 +992,24 @@ local function render_line(series, map_x, map_y, buf)
 
   if draw_marker then
     local marker_opacity = ""
-    local marker_outline = ""
+    local marker_stroke_opacity = ""
     if style.alpha < 1 then
       local alpha = util.fmt(style.alpha)
       marker_opacity = string.format(' fill-opacity="%s"', alpha)
-      if style.markeredgecolor ~= nil then
-        marker_outline = marker_outline ..
-          string.format(' stroke-opacity="%s"', alpha)
-      end
+      marker_stroke_opacity = string.format(' stroke-opacity="%s"', alpha)
     end
     local marker_fill = style.markerfacecolor or color
-    if style.markeredgecolor ~= nil then
-      marker_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-        style.markeredgecolor, util.fmt(style.markeredgewidth or 1),
-        marker_outline)
-    end
     for _, i in ipairs(marker_indices) do
       local marker_size = style.markersizes and style.markersizes[i] or
         style.markersize
+      local marker_outline = ""
+      if style.markeredgecolor ~= nil then
+        local edge_width = style.markeredgewidths and
+          style.markeredgewidths[i] or style.markeredgewidth or 1
+        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s',
+          style.markeredgecolor, util.fmt(edge_width),
+          marker_stroke_opacity)
+      end
       buf[#buf + 1] = markers.svg(style.marker, "marker",
         map_x(series.x[i]), map_y(series.y[i]), marker_size,
         marker_fill, marker_opacity, marker_outline)
@@ -1800,11 +1800,6 @@ local function render_stem(series, map_x, map_y, buf)
     end
   end
   local marker_fill = style.markerfacecolor or style.color
-  if style.markeredgecolor ~= nil then
-    marker_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-      style.markeredgecolor, util.fmt(style.markeredgewidth or 1),
-      marker_outline)
-  end
   buf[#buf + 1] = string.format(
     '  <g class="series series-stem" data-base="%s" data-marker="%s" data-linestyle="%s" data-orientation="%s">',
     util.fmt(series.base or 0), style.marker or "none",
@@ -1829,9 +1824,17 @@ local function render_stem(series, map_x, map_y, buf)
     if style.marker ~= nil then
       local marker_size = style.markersizes and style.markersizes[i] or
         style.markersize or 4
+      local point_fill = style.markerfacecolors and
+        style.markerfacecolors[i] or marker_fill
+      local point_outline = marker_outline
+      if style.markeredgecolor ~= nil then
+        local edge_width = style.markeredgewidths and
+          style.markeredgewidths[i] or style.markeredgewidth or 1
+        point_outline = string.format(' stroke="%s" stroke-width="%s"%s',
+          style.markeredgecolor, util.fmt(edge_width), marker_outline)
+      end
       buf[#buf + 1] = markers.svg(style.marker, "stem-marker", value,
-        position, marker_size, marker_fill, marker_opacity,
-        marker_outline)
+        position, marker_size, point_fill, marker_opacity, point_outline)
     end
   end
   buf[#buf + 1] = '  </g>'
