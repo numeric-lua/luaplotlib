@@ -87,6 +87,8 @@ contour:contour(values, {
   label_fontsize = 11,
   label_color = "#7c2d12",
   label_format = "%.2f",
+  linewidth = { 1, 1.5, 2, 2.5 },
+  linestyle = { "solid", "dashed", "dotted", "solid" },
   color = "#2f5f8f",
 })
 contour:title("luaplotlib: contour x/y coordinates")

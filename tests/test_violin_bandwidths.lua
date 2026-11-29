@@ -1,0 +1,22 @@
+local plt = require("luaplotlib")
+
+test("violinplot accepts one KDE bandwidth per sample", function()
+  local fig = plt.figure()
+  fig:violinplot({ { 1, 2, 3, 4 }, { 2, 3, 4, 5 } },
+    { bandwidth = { 0.2, 0.9 } })
+  local scene = fig:to_scene()
+  assert_equal(scene.series[1].bandwidth, 0.2)
+  assert_equal(scene.series[2].bandwidth, 0.9)
+  assert_match(fig:to_svg(), 'data%-bandwidth="0.2"')
+  assert_match(fig:to_svg(), 'data%-bandwidth="0.9"')
+end)
+
+test("violinplot bandwidth arrays validate length and values", function()
+  local fig = plt.figure()
+  assert_error("match the number of samples", function()
+    fig:violinplot({ { 1, 2 }, { 3, 4 } }, { bandwidth = { 0.2 } })
+  end)
+  assert_error("bandwidth%[2%] must be >= 1e%-06", function()
+    fig:violinplot({ { 1, 2 }, { 3, 4 } }, { bandwidth = { 0.2, 0 } })
+  end)
+end)

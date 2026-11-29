@@ -184,7 +184,12 @@
 - `fig:bar` accepts `bottom` as a scalar or one origin per bar;
 - `fig:bar` accepts `align = "center" | "edge"`;
 - `fig:barh` accepts `left` as a scalar or one origin per bar;
-- `fig:barh` accepts `align = "center" | "edge"`.
+- `fig:barh` accepts `align = "center" | "edge"`;
+- `fig:violinplot` accepts `bandwidth` as one value per sample;
+- `fig:contour` accepts `linewidth` as one value per level;
+- `fig:contour` accepts `linestyle` as one value per level;
+- `fig:quiver` accepts `alpha` as one value per vector;
+- `fig:polar_quiver` accepts `alpha` as one value per vector.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
@@ -193,8 +198,9 @@
   colors/opacity/edges/medians, violin opacity/edges, per-row event
   widths/opacity/styles, box visibility, quiver heads/head widths/line widths,
   stem widths/marker sizes/marker edges/fills, bar widths/bottoms/alignment,
-  barh left origins/alignment, polar error/vector/bar arrays, polar error caps
-  and polar quiver head/headwidth arrays, errorbar marker outlines, subplot
+  barh left origins/alignment, violin bandwidths, contour level widths/styles,
+  quiver opacity, polar error/vector/bar arrays, polar error caps and polar
+  quiver head/headwidth arrays, errorbar marker outlines, subplot
   spacing/margins, grid layering, contour label styling,
   axis-label/tick/annotation/legend typography and weight, independent legend
   title sizes/weights/alignment, marker-first ordering, legend spacing,
@@ -202,7 +208,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 660
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 670
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies.
 

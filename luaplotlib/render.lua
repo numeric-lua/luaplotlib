@@ -1148,6 +1148,14 @@ local function render_quiver(series, map_x, map_y, buf)
     local color = style.colors and style.colors[entry.index] or style.color
     local entry_linewidth = style.linewidths and
       style.linewidths[entry.index] or style.linewidth
+    local entry_alpha = style.alphas and style.alphas[entry.index] or
+      style.alpha
+    local entry_stroke, entry_fill = "", ""
+    if entry_alpha < 1 then
+      local alpha = util.fmt(entry_alpha)
+      entry_stroke = string.format(' stroke-opacity="%s"', alpha)
+      entry_fill = string.format(' fill-opacity="%s"', alpha)
+    end
     local length = entry.length * scale
     local base_length = entry.length
     local ux, uy = entry.dx / base_length, entry.dy / base_length
@@ -1170,7 +1178,7 @@ local function render_quiver(series, map_x, map_y, buf)
         '    <line class="quiver-shaft" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
         util.fmt(tail_x), util.fmt(tail_y), util.fmt(neck_x),
         util.fmt(neck_y), color, util.fmt(entry_linewidth),
-        stroke_opacity)
+        entry_stroke)
     end
     if head > 1e-9 then
       local entry_headwidth = style.headwidths and
@@ -1182,7 +1190,7 @@ local function render_quiver(series, map_x, map_y, buf)
         util.fmt(tip_x), util.fmt(tip_y),
         util.fmt(neck_x + px), util.fmt(neck_y + py),
         util.fmt(neck_x - px), util.fmt(neck_y - py),
-        color, fill_opacity)
+        color, entry_fill)
     end
     buf[#buf + 1] = '   </g>'
   end

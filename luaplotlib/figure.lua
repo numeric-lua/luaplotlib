@@ -1185,6 +1185,22 @@ function Figure:quiver(x, y, u, v, opts)
     for key, value in pairs(opts) do style_opts[key] = value end
     style_opts.color = point_colors[1]
   end
+  local alphas
+  if type(opts.alpha) == "table" then
+    if #opts.alpha ~= count then
+      fail("quiver alpha array must match the number of vectors")
+    end
+    alphas = {}
+    for index = 1, count do
+      alphas[index] = util.check_alpha(opts.alpha[index],
+        "quiver alpha[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.alpha = alphas[1]
+  end
   local style = checked_style(self, style_opts, "quiver")
   style.linewidth = linewidth
   style.linewidths = point_linewidths
@@ -1193,6 +1209,7 @@ function Figure:quiver(x, y, u, v, opts)
   style.headwidth = headwidth
   style.headwidths = headwidths
   style.colors = point_colors
+  style.alphas = alphas
 
   self._series[#self._series + 1] = {
     kind = "quiver",
@@ -1876,10 +1893,27 @@ function Figure:polar_quiver(theta, r, u, v, opts)
     for key, value in pairs(opts) do style_opts[key] = value end
     style_opts.color = point_colors[1]
   end
+  local alphas
+  if type(opts.alpha) == "table" then
+    if #opts.alpha ~= count then
+      fail("polar quiver alpha array must match the number of vectors")
+    end
+    alphas = {}
+    for index = 1, count do
+      alphas[index] = util.check_alpha(opts.alpha[index],
+        "polar quiver alpha[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.alpha = alphas[1]
+  end
   local style = checked_style(self, style_opts, "polar quiver")
   style.linewidth = linewidth
   style.linewidths = linewidths
   style.colors = point_colors
+  style.alphas = alphas
   style.head = head
   style.heads = heads
   style.headwidth = headwidth
@@ -4853,11 +4887,37 @@ function Figure:contour(values, opts)
   local color = opts.color and util.check_color(opts.color, "contour color") or
     colors.next(self._color_serial)
   if opts.color == nil then self._color_serial = self._color_serial + 1 end
+  local linewidths
   local linewidth = opts.linewidth
-  if linewidth == nil then linewidth = 1.5 end
-  linewidth = util.check_number(linewidth, "contour linewidth", 0)
+  if type(linewidth) == "table" then
+    if #linewidth ~= #levels then
+      fail("contour linewidth array must match the number of levels")
+    end
+    linewidths = {}
+    for index = 1, #linewidth do
+      linewidths[index] = util.check_number(linewidth[index],
+        "contour linewidth[" .. index .. "]", 0)
+    end
+    linewidth = linewidths[1]
+  else
+    if linewidth == nil then linewidth = 1.5 end
+    linewidth = util.check_number(linewidth, "contour linewidth", 0)
+  end
+  local linestyles
   local linestyle = opts.linestyle or "solid"
-  if not LINESTYLES[linestyle] then fail("invalid contour linestyle") end
+  if type(linestyle) == "table" then
+    if #linestyle ~= #levels then
+      fail("contour linestyle array must match the number of levels")
+    end
+    linestyles = {}
+    for index = 1, #linestyle do
+      if not LINESTYLES[linestyle[index]] then
+        fail("invalid contour linestyle")
+      end
+      linestyles[index] = linestyle[index]
+    end
+    linestyle = linestyles[1]
+  elseif not LINESTYLES[linestyle] then fail("invalid contour linestyle") end
   if opts.labels ~= nil then util.check_boolean(opts.labels, "contour labels") end
   local label_fontsize = 10
   if opts.label_fontsize ~= nil then
@@ -4896,7 +4956,7 @@ function Figure:contour(values, opts)
     end
   end
 
-  for _, level in ipairs(levels) do
+  for level_index, level in ipairs(levels) do
     if type(level) ~= "number" then fail("contour levels must be numeric") end
     local segments = {}
     local function crossing(a, b, x0, y0, x1, y1)
@@ -4943,8 +5003,10 @@ function Figure:contour(values, opts)
       label_format = label_format,
       x_coords = explicit_coords and x_coords or nil,
       y_coords = explicit_coords and y_coords or nil,
-      style = { color = color, label = opts.label, linewidth = linewidth,
-        linestyle = linestyle, alpha = 1 },
+      style = { color = color, label = opts.label,
+        linewidth = linewidths and linewidths[level_index] or linewidth,
+        linestyle = linestyles and linestyles[level_index] or linestyle,
+        alpha = 1 },
     }
   end
   return self
@@ -5166,8 +5228,19 @@ function Figure:violinplot(values, opts)
   if opts.points ~= nil then
     points = util.check_integer(opts.points, "violinplot points", 10, 500)
   end
+  local bandwidths
   local explicit_bandwidth
-  if opts.bandwidth ~= nil then
+  if type(opts.bandwidth) == "table" then
+    if #opts.bandwidth ~= sample_count then
+      fail("violinplot bandwidth array must match the number of samples")
+    end
+    bandwidths = {}
+    for index = 1, sample_count do
+      bandwidths[index] = util.check_number(opts.bandwidth[index],
+        "violinplot bandwidth[" .. index .. "]", 0.000001)
+    end
+    explicit_bandwidth = bandwidths[1]
+  elseif opts.bandwidth ~= nil then
     explicit_bandwidth = util.check_number(opts.bandwidth,
       "violinplot bandwidth", 0.000001)
   end
@@ -5303,7 +5376,7 @@ function Figure:violinplot(values, opts)
     local mean = 0
     for _, value in ipairs(sorted) do mean = mean + value end
     mean = mean / #sorted
-    local bandwidth = explicit_bandwidth
+    local bandwidth = bandwidths and bandwidths[index] or explicit_bandwidth
     if bandwidth == nil then
       local variance = 0
       if #sorted > 1 then

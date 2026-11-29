@@ -47,6 +47,7 @@ fig:violinplot(samples, {
   colors = { "#4c78a8", "#f58518", "#54a24b" },
   width = 0.62,
   points = 80,
+  bandwidth = { 0.3, 0.6, 0.4 },
   alpha = 0.55,
   edgecolor = "#1f2937",
   linewidth = 1.2,

@@ -668,6 +668,23 @@ fig:barh(labels, values, {
 `bar.bottom` and `barh.left` accept a scalar or one origin per bar.
 `bar.align`/`barh.align` choose center or edge anchoring.
 
+KDE bandwidth, contour styles, and vector opacity are also array-aware:
+
+```lua
+fig:violinplot(samples, { bandwidth = { 0.25, 0.5, 0.35 } })
+fig:contour(values, {
+  levels = { 0.2, 0.5, 0.8 },
+  linewidth = { 1, 1.8, 2.6 },
+  linestyle = { "solid", "dashed", "dotted" },
+})
+fig:quiver(x, y, u, v, { alpha = { 0.4, 0.7, 1 } })
+fig:polar_quiver(theta, r, u, v, { alpha = { 0.4, 0.7, 1 } })
+```
+
+Violin `bandwidth` accepts one value per sample. Contour `linewidth` and
+`linestyle` accept one value per level. Cartesian and polar quiver `alpha`
+accept one value per vector.
+
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:
 
@@ -936,7 +953,8 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
 - Stacked areas with `zero`, `sym`, and `wiggle` baselines
 - Cartesian and polar quiver vector fields with data-space or screen-space
   (`uv`) angles, automatic/explicit scaling, pivots, adjustable head width,
-  per-vector colors/line widths/head lengths/head widths, normalization,
+  per-vector colors/line widths/opacity/head lengths/head widths,
+  normalization,
   deterministic arrow caps, and legend/scene metadata
 - Hexagonal and rectangular 2-D binning with minimum counts, value limits,
   explicit or count-based rectangular edges, linear or log count colors,
@@ -990,7 +1008,7 @@ per-row event line styles, grid layering, contour label styling, marker
 rotation, box median visibility, legend title weight, subplot spacing/margins,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
 stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left
-origins/alignment, event
+origins/alignment, violin bandwidths, contour level styles, quiver opacity, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
 When
@@ -1156,7 +1174,8 @@ See
   quiver/errorbar/stem style arrays must match their full vector/point count,
   and stem marker face/edge arrays apply to marker shapes only. Bar width
   arrays require a single, non-grouped series; `bar.bottom` cannot be combined
-  with `stacked = true`.
+  with `stacked = true`. Violin bandwidth, contour style, and quiver alpha
+  arrays must match their full sample/level/vector count.
 - **Hexbin uses a regular x-grid.** `gridsize` is a single integer across x and
   rows are derived to keep regular cells; tuple grids, log-count normalization,
   and callback reductions are not supported.

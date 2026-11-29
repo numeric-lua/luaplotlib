@@ -341,7 +341,7 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `linewidth` | number ≥ 0 or per-vector array | `1.2` |
 | `head` | number ≥ 0 or per-vector array, SVG user units | `5` |
 | `headwidth` | number ≥ 0 or per-vector array, relative to `head` | `0.9` |
-| `alpha` | number in [0, 1] | `1` |
+| `alpha` | number or per-vector array in [0, 1] | `1` |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 
 Large fields are decimated deterministically: when the input has more vectors
@@ -596,7 +596,7 @@ the arrows stay legible on linear and log axes.
 | `max_arrows` | integer in [1, 4096] | `512` |
 | `normalize` | boolean | `false` |
 | `angles` | `"xy"` or `"uv"` | `"xy"` |
-| `alpha` | number in [0, 1] | `1` |
+| `alpha` | number or per-vector array in [0, 1] | `1` |
 
 With `scale` omitted, the largest glyph is automatically drawn 18 SVG units
 long. An explicit `scale` multiplies the screen-space displacement produced by
@@ -983,7 +983,7 @@ each sample's extrema and normalized to the widest body.
 | `positions` | numeric array matching the samples | `1, 2, ...` |
 | `width` | number or per-sample array in [0.01, 1], fraction of the minimum position spacing | `0.5` |
 | `points` | integer in [10, 500], KDE samples per body | `50` |
-| `bandwidth` | positive number | Silverman's rule |
+| `bandwidth` | positive number or per-sample array | Silverman's rule |
 | `showextrema` | boolean | `true` |
 | `showmedians` | boolean | `true` |
 | `showquartiles` | boolean | `true` |
@@ -1024,8 +1024,8 @@ entries respectively. When either is supplied, contour geometry and automatic
 ranging use the coordinate values instead of the default index grid, and
 `to_scene()` exports the coordinate arrays. `opts.labels = true` places one
 level label per contour level; `label_fontsize`, `label_color`, and
-`label_format` style and format those labels, and `opts.linestyle` accepts the
-shared line styles.
+`label_format` style and format those labels. `linewidth` and `linestyle`
+accept one value per level, and `opts.linestyle` uses the shared line styles.
 
 ### `fig:bar(labels_or_x, values, opts)`
 
@@ -1573,6 +1573,9 @@ includes, but is not limited to:
 - bar width arrays on grouped or multi-series calls
 - bar bottom/barh left arrays with wrong lengths or stacked bar conflicts
 - invalid bar/barh align values
+- violin bandwidth arrays with wrong lengths or non-positive values
+- contour linewidth/linestyle arrays with wrong lengths or invalid styles
+- quiver/polar quiver alpha arrays with wrong lengths or out-of-range values
 - box/violin width arrays with wrong lengths or out-of-range values
 - errorbar markersize/elinewidth arrays with wrong lengths or invalid values
 - eventplot linewidth arrays with wrong lengths or negative values

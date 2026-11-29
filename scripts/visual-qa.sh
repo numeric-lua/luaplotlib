@@ -144,6 +144,10 @@ quiver_field_heads=$(grep -o 'class="polar-quiver-head" points="[^"]*"' "$QUIVER
   sort -u | wc -l | tr -d ' ')
 [ "$quiver_field_heads" -ge 3 ] ||
   fail "$QUIVER should vary head sizes per arrow"
+quiver_field_alphas=$(grep -o 'class="polar-quiver-shaft"[^>]*stroke-opacity="[^"]*"' "$QUIVER" |
+  sed -E 's/.*stroke-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$quiver_field_alphas" -ge 3 ] ||
+  fail "$QUIVER should vary opacity per arrow"
 
 # Polar errorbars use Cartesian-parity per-point styling arrays.
 POLAR_ANNOT=examples/output/polar-annotations.svg
@@ -936,6 +940,10 @@ quiver_widths=$(grep -o 'class="quiver-shaft"[^>]*stroke-width="[^"]*"' "$QUIVER
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$quiver_widths" -ge 2 ] ||
   fail "$QUIVER_CART should vary widths per arrow"
+quiver_alphas=$(grep -o 'class="quiver-shaft"[^>]*stroke-opacity="[^"]*"' "$QUIVER_CART" |
+  sed -E 's/.*stroke-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$quiver_alphas" -ge 3 ] ||
+  fail "$QUIVER_CART should vary opacity per arrow"
 grep -q 'class="legend"' "$QUIVER_CART" ||
   fail "$QUIVER_CART has no legend"
 angled=$(grep -o 'class="quiver-arrow"[^>]*data-angle="[^"]*"' "$QUIVER_CART" |
@@ -1005,6 +1013,14 @@ grep -q 'class="colorbar"' "$HEATMAP_EXTENT" ||
 CONTOUR_COORDS=examples/output/contour-coords.svg
 grep -q 'class="contour-label"[^>]*font-size="11" fill="#7c2d12">0.20</text>' \
   "$CONTOUR_COORDS" || fail "$CONTOUR_COORDS should style contour labels"
+contour_widths=$(grep -o 'class="contour-segment"[^>]*stroke-width="[^"]*"' "$CONTOUR_COORDS" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$contour_widths" -ge 3 ] ||
+  fail "$CONTOUR_COORDS should vary contour line widths"
+grep -q 'class="contour-segment"[^>]*stroke-dasharray="6 4"' "$CONTOUR_COORDS" ||
+  fail "$CONTOUR_COORDS should draw dashed contour levels"
+grep -q 'class="contour-segment"[^>]*stroke-dasharray="2 3"' "$CONTOUR_COORDS" ||
+  fail "$CONTOUR_COORDS should draw dotted contour levels"
 grep -q 'class="contour"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS has no contour series"
 contour_segments=$(grep -o 'class="contour-segment"' "$CONTOUR_COORDS" |
@@ -1106,6 +1122,10 @@ scatter_labels=$(grep -o 'class="colorbar-label"' "$SCATTER_COLORS" | wc -l |
 
 # Violin bodies, medians, quartiles, and extrema must stay consistent.
 VIOLIN=examples/output/violinplot.svg
+violin_bandwidths=$(grep -o 'data-bandwidth="[^"]*"' "$VIOLIN" |
+  sed -E 's/.*="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$violin_bandwidths" -ge 3 ] ||
+  fail "$VIOLIN should vary per-sample KDE bandwidths"
 grep -q 'class="series series-violin"' "$VIOLIN" ||
   fail "$VIOLIN has no violin series"
 violin_groups=$(grep -o 'class="series series-violin"' "$VIOLIN" | wc -l |

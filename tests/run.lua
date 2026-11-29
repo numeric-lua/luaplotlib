@@ -349,6 +349,11 @@ local test_files = {
   "test_bar_align_edge.lua",
   "test_barh_left_array.lua",
   "test_barh_align_edge.lua",
+  "test_violin_bandwidths.lua",
+  "test_contour_linewidths.lua",
+  "test_contour_linestyles.lua",
+  "test_quiver_alphas.lua",
+  "test_polar_quiver_alphas.lua",
   "test_export.lua",
 }
 

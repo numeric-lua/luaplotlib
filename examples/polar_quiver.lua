@@ -42,6 +42,7 @@ local rings, sectors = 8, 20
 local theta, r, u, v = {}, {}, {}, {}
 local arrow_colors, arrow_widths, arrow_heads = {}, {}, {}
 local arrow_headwidths = {}
+local arrow_alphas = {}
 for ring = 1, rings do
   local radius = 1.5 + (5.2 - 1.5) * (ring - 1) / (rings - 1)
   for sector = 1, sectors do
@@ -55,6 +56,7 @@ for ring = 1, rings do
     arrow_widths[index] = 0.8 + 0.15 * (ring % 3)
     arrow_heads[index] = 2 + (ring % 3)
     arrow_headwidths[index] = 1.0 + 0.1 * (ring % 3)
+    arrow_alphas[index] = 0.45 + 0.1 * (ring % 6)
   end
 end
 
@@ -66,6 +68,7 @@ fig:polar_quiver(theta, r, u, v, {
   linewidth = arrow_widths,
   head = arrow_heads,
   headwidth = arrow_headwidths,
+  alpha = arrow_alphas,
 })
 fig:title("luaplotlib: polar quiver vector field")
 fig:legend({ loc = "best" })

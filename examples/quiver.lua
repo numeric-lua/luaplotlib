@@ -38,6 +38,7 @@ local arrow_colors = {}
 local arrow_widths = {}
 local arrow_heads = {}
 local arrow_headwidths = {}
+local arrow_alphas = {}
 local index = 0
 for row = 0, 6 do
   for column = 0, 8 do
@@ -53,6 +54,7 @@ for row = 0, 6 do
     arrow_widths[index] = 0.8 + 0.25 * ((row + column) % 3)
     arrow_heads[index] = 4 + ((row + column) % 4)
     arrow_headwidths[index] = 0.7 + 0.2 * ((row + column) % 4)
+    arrow_alphas[index] = 0.45 + 0.1 * ((row + column) % 6)
   end
 end
 
@@ -64,6 +66,7 @@ fig:quiver(x, y, u, v, {
   head = arrow_heads,
   headwidth = arrow_headwidths,
   linewidth = arrow_widths,
+  alpha = arrow_alphas,
   max_arrows = 128,
 })
 fig:title("luaplotlib: Cartesian quiver")
