@@ -818,6 +818,14 @@ grep -q 'class="annotation-background" x="[^"]*" y="[^"]*" width="[^"]*" height=
   "$ANNOTATIONS" || fail "$ANNOTATIONS background styling is incomplete"
 grep -q 'class="annotation-text"[^>]*transform="rotate(-12 ' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS has no rotated annotation"
+grep -q 'class="annotation-arrow"[^>]*stroke-dasharray="6 4"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should dash its arrow"
+grep -q 'class="annotation-arrow"[^>]*stroke-linecap="square"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should use square arrow caps"
+grep -q 'class="annotation-arrow"[^>]*stroke-opacity="0.75"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should fade its arrow"
+grep -q 'class="annotation-arrow-head"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should draw a styled arrow head"
 
 # axline must be clipped, omit polar output, and rotate y tick labels.
 AXLINE=examples/output/axline.svg

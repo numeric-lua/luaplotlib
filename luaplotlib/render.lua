@@ -2433,23 +2433,42 @@ local function render_annotation(annotation, index, map_x, map_y, xscale, yscale
     local length = math.sqrt(dx * dx + dy * dy)
     if length > 0.0005 then
       local arrow = annotation.arrow
+      local ux, uy = dx / length, dy / length
+      local shrink = math.min(arrow.shrink or 0, length - 0.0005)
+      local tip_x = target_x - ux * shrink
+      local tip_y = target_y - uy * shrink
+      local effective_length = length - shrink
+      local dash = ""
+      if arrow.linestyle == "dashed" then dash = ' stroke-dasharray="6 4"'
+      elseif arrow.linestyle == "dotted" then dash = ' stroke-dasharray="2 3"' end
+      local opacity = ""
+      if (arrow.alpha or 1) < 1 then
+        opacity = string.format(
+          ' stroke-opacity="%s" fill-opacity="%s"',
+          util.fmt(arrow.alpha), util.fmt(arrow.alpha))
+      end
       buf[#buf + 1] = string.format(
-        '    <line class="annotation-arrow" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"/>',
-        util.fmt(text_x), util.fmt(text_y), util.fmt(target_x), util.fmt(target_y),
-        arrow.color or color, util.fmt(arrow.linewidth or 1.5))
+        '    <line class="annotation-arrow" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="%s"%s%s/>',
+        util.fmt(text_x), util.fmt(text_y), util.fmt(tip_x), util.fmt(tip_y),
+        arrow.color or color, util.fmt(arrow.linewidth or 1.5),
+        arrow.capstyle or "round", dash, opacity)
       local head = arrow.head or 8
+      if head > effective_length then head = effective_length end
       if head > 0 then
-        if head > length then head = length end
-        local ux, uy = dx / length, dy / length
-        local base_x, base_y = target_x - ux * head, target_y - uy * head
-        local half = head * 0.5
+        local base_x, base_y = tip_x - ux * head, tip_y - uy * head
+        local half = head * (arrow.headwidth or 0.5)
         local px, py = -uy * half, ux * half
+        local fill_opacity = ""
+        if (arrow.alpha or 1) < 1 then
+          fill_opacity = string.format(' fill-opacity="%s"',
+            util.fmt(arrow.alpha))
+        end
         buf[#buf + 1] = string.format(
-          '    <polygon class="annotation-arrow-head" points="%s,%s %s,%s %s,%s" fill="%s"/>',
-          util.fmt(target_x), util.fmt(target_y),
+          '    <polygon class="annotation-arrow-head" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
+          util.fmt(tip_x), util.fmt(tip_y),
           util.fmt(base_x + px), util.fmt(base_y + py),
           util.fmt(base_x - px), util.fmt(base_y - py),
-          arrow.color or color)
+          arrow.color or color, fill_opacity)
       end
     end
   end

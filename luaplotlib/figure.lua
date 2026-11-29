@@ -496,6 +496,11 @@ local ARROW_OPTIONS = {
   width = true,
   head = true,
   headsize = true,
+  headwidth = true,
+  linestyle = true,
+  alpha = true,
+  capstyle = true,
+  shrink = true,
 }
 
 local ANNOTATION_ALIGNS = {
@@ -746,6 +751,11 @@ local function checked_arrow(value, color)
       color = color,
       linewidth = DEFAULT_ARROW_LINEWIDTH,
       head = DEFAULT_ARROW_HEAD,
+      headwidth = 0.5,
+      linestyle = "solid",
+      alpha = 1,
+      capstyle = "round",
+      shrink = 0,
     }
   end
   if type(value) ~= "table" then
@@ -771,11 +781,38 @@ local function checked_arrow(value, color)
   if head_value ~= nil then
     head = util.check_number(head_value, "annotate arrow head", 0)
   end
+  local headwidth = 0.5
+  if value.headwidth ~= nil then
+    headwidth = util.check_number(value.headwidth,
+      "annotate arrow headwidth", 0)
+  end
+  local linestyle = value.linestyle or "solid"
+  if linestyle ~= "solid" and linestyle ~= "dashed" and
+      linestyle ~= "dotted" then
+    fail("annotate arrow linestyle must be solid, dashed, or dotted")
+  end
+  local alpha = 1
+  if value.alpha ~= nil then
+    alpha = util.check_alpha(value.alpha, "annotate arrow alpha")
+  end
+  local capstyle = value.capstyle or "round"
+  if capstyle ~= "round" and capstyle ~= "butt" and capstyle ~= "square" then
+    fail("annotate arrow capstyle must be round, butt, or square")
+  end
+  local shrink = 0
+  if value.shrink ~= nil then
+    shrink = util.check_number(value.shrink, "annotate arrow shrink", 0)
+  end
 
   return {
     color = arrow_color,
     linewidth = linewidth,
     head = head,
+    headwidth = headwidth,
+    linestyle = linestyle,
+    alpha = alpha,
+    capstyle = capstyle,
+    shrink = shrink,
   }
 end
 

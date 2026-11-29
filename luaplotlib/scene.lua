@@ -135,6 +135,11 @@ local function copy_annotation(annotation)
       color = annotation.arrow.color,
       linewidth = annotation.arrow.linewidth,
       head = annotation.arrow.head,
+      headwidth = annotation.arrow.headwidth or 0.5,
+      linestyle = annotation.arrow.linestyle or "solid",
+      alpha = annotation.arrow.alpha or 1,
+      capstyle = annotation.arrow.capstyle or "round",
+      shrink = annotation.arrow.shrink or 0,
     }
   end
 

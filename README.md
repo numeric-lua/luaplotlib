@@ -750,6 +750,22 @@ fig:pie(values, {
 `labelsize`, `labelcolor`, `labelweight`, `pctsize`, and `pctcolor` accept one
 value per slice.
 
+Annotation leader arrows now expose their full stroke styling:
+
+```lua
+fig:annotate("peak", 2.5, 3.1, {
+  xytext = { 3.4, 4.2 },
+  arrow = {
+    head = 9, headwidth = 0.8, linestyle = "dashed",
+    alpha = 0.75, capstyle = "square", shrink = 4,
+  },
+})
+```
+
+`headwidth` scales the arrowhead width relative to `head`; `linestyle`,
+`alpha`, and `capstyle` style the leader; `shrink` leaves a gap before the
+target point.
+
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:
 
@@ -991,8 +1007,8 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
   collision-aware contour labels, explicit colorbar ticks, measured-text
   label-aware legends, polar annotations with canvas clamping, and polar scene
   export
-- Text annotations with optional leader arrows, rotation, and background boxes
-  at Cartesian or polar data coordinates
+- Text annotations with optional styled leader arrows, rotation, and
+  background boxes at Cartesian or polar data coordinates
 - Symmetric or asymmetric vertical/horizontal error bars with independent lower
   and upper extents, optional `errorevery` decimation, configurable caps, and
   lower/upper and left/right limit arrowheads plus per-point error colors,
@@ -1075,7 +1091,7 @@ rotation, box median visibility, legend title weight, subplot spacing/margins,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
 stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left
 origins/alignment, violin bandwidths, contour level styles, quiver opacity,
-boxplot flier styles, pie slice styles/distances/typography, 3-D camera/aspect and series
+boxplot flier styles, pie slice styles/distances/typography, annotation arrow styles, 3-D camera/aspect and series
 sizes, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
@@ -1245,7 +1261,8 @@ See
   arrays require a single, non-grouped series; `bar.bottom` cannot be combined
   with `stacked = true`. Violin bandwidth, contour style, and quiver alpha
   arrays must match their full sample/level/vector count, including boxplot
-  flier and pie slice style arrays.
+  flier and pie slice style arrays. Annotation arrows are straight leaders;
+  curved connection styles are not implemented.
 - **Hexbin uses a regular x-grid.** `gridsize` is a single integer across x and
   rows are derived to keep regular cells; tuple grids, log-count normalization,
   and callback reductions are not supported.

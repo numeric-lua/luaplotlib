@@ -209,7 +209,12 @@
 - `fig:pie` accepts `labelcolor` as one color per slice;
 - `fig:pie` accepts `labelweight` as one weight per slice;
 - `fig:pie` accepts `pctsize` as one value per slice;
-- `fig:pie` accepts `pctcolor` as one color per slice.
+- `fig:pie` accepts `pctcolor` as one color per slice;
+- annotation arrows accept `headwidth`;
+- annotation arrows accept `linestyle`;
+- annotation arrows accept `alpha`;
+- annotation arrows accept `capstyle`;
+- annotation arrows accept `shrink`.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
@@ -220,18 +225,18 @@
   stem widths/marker sizes/marker edges/fills, bar widths/bottoms/alignment,
   barh left origins/alignment, violin bandwidths, contour level widths/styles,
   quiver opacity, boxplot flier markers/sizes/colors, pie slice
-  outlines/widths/hatches/distances/typography, 3-D camera distance, box
-  aspect and series sizes, polar error/vector/bar arrays, polar contour
-  styles, polar error caps and polar quiver head/headwidth arrays, errorbar
-  marker outlines, subplot spacing/margins, grid layering, contour label
-  styling,
+  outlines/widths/hatches/distances/typography, annotation arrow
+  styles, 3-D camera distance, box aspect and series sizes, polar
+  error/vector/bar arrays, polar contour styles, polar error caps and polar
+  quiver head/headwidth arrays, errorbar marker outlines, subplot
+  spacing/margins, grid layering, contour label styling,
   axis-label/tick/annotation/legend typography and weight, independent legend
   title sizes/weights/alignment, marker-first ordering, legend spacing,
   errorbar/stem marker styling and x/y limits, horizontal stems/violins,
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 704
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 710
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

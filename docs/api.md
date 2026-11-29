@@ -1260,8 +1260,12 @@ optional, and the other background options require `backgroundcolor`.
 Background boxes work for Cartesian and polar annotations and are exported in
 scenes. `arrow = true` draws a leader line from the text to `(x, y)` using the
 annotation color. It also accepts a table with `color`, `linewidth` (or
-`width`), and `head` (or `headsize`) values; `head` is the arrowhead length in
-SVG user units and defaults to `8`. Set `arrow = false` or omit it for plain
+`width`), `head` (or `headsize`), `headwidth`, `linestyle`, `alpha`,
+`capstyle`, and `shrink` values. `head` is the arrowhead length in SVG user
+units and defaults to `8`; `headwidth` multiplies that length for the head
+width (default `0.5`). `linestyle` accepts solid/dashed/dotted, `capstyle`
+accepts round/butt/square, `alpha` fades the line and head, and `shrink` leaves
+a non-negative gap before the target point. Set `arrow = false` or omit it for plain
 text. If `arrow` is enabled without `xytext`, the label is offset slightly
 up-right so the leader line is visible.
 
@@ -1596,6 +1600,7 @@ includes, but is not limited to:
 - non-positive 3-D distance, box-aspect values, or series sizes
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
 - pie text style arrays with wrong lengths or invalid colors/weights
+- invalid annotation arrow head widths, line styles, opacity, caps, or shrink
 - box/violin width arrays with wrong lengths or out-of-range values
 - errorbar markersize/elinewidth arrays with wrong lengths or invalid values
 - eventplot linewidth arrays with wrong lengths or negative values

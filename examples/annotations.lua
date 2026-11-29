@@ -48,7 +48,10 @@ fig:annotate("maximum", 2.5, 3.125, {
   color = "#333333",
   fontweight = "bold",
   fontsize = 13,
-  arrow = { color = "#d62728", linewidth = 1.5, head = 9 },
+  arrow = {
+    color = "#d62728", linewidth = 2, head = 9, headwidth = 0.8,
+    linestyle = "dashed", alpha = 0.75, capstyle = "square", shrink = 4,
+  },
   backgroundcolor = "#ffffff",
   backgroundedgecolor = "#d62728",
   backgroundalpha = 0.9,
