@@ -4610,25 +4610,87 @@ function Figure:pie(values, opts)
       fail("pie hatch must be a string or a table")
     end
   end
+  local labelsizes
   local labelsize = 12
-  if opts.labelsize ~= nil then
+  if type(opts.labelsize) == "table" then
+    if #opts.labelsize ~= #values_v then
+      fail("pie labelsize array must have one entry per slice")
+    end
+    labelsizes = {}
+    for index = 1, #opts.labelsize do
+      labelsizes[index] = util.check_number(opts.labelsize[index],
+        "pie labelsize[" .. index .. "]", 0.1)
+    end
+    labelsize = labelsizes[1]
+  elseif opts.labelsize ~= nil then
     labelsize = util.check_number(opts.labelsize, "pie labelsize", 0.1)
   end
-  local labelcolor = opts.labelcolor and
-    util.check_color(opts.labelcolor, "pie labelcolor") or "#222222"
+  local labelcolors
+  local labelcolor = "#222222"
+  if type(opts.labelcolor) == "table" then
+    if #opts.labelcolor ~= #values_v then
+      fail("pie labelcolor array must have one entry per slice")
+    end
+    labelcolors = {}
+    for index = 1, #opts.labelcolor do
+      labelcolors[index] = util.check_color(opts.labelcolor[index],
+        "pie labelcolor[" .. index .. "]")
+    end
+    labelcolor = labelcolors[1]
+  elseif opts.labelcolor ~= nil then
+    labelcolor = util.check_color(opts.labelcolor, "pie labelcolor")
+  end
+  local labelweights
   local labelweight = "normal"
-  if opts.labelweight ~= nil then
+  if type(opts.labelweight) == "table" then
+    if #opts.labelweight ~= #values_v then
+      fail("pie labelweight array must have one entry per slice")
+    end
+    labelweights = {}
+    for index = 1, #opts.labelweight do
+      if opts.labelweight[index] ~= "normal" and
+          opts.labelweight[index] ~= "bold" then
+        fail("pie labelweight must be 'normal' or 'bold'")
+      end
+      labelweights[index] = opts.labelweight[index]
+    end
+    labelweight = labelweights[1]
+  elseif opts.labelweight ~= nil then
     if opts.labelweight ~= "normal" and opts.labelweight ~= "bold" then
       fail("pie labelweight must be 'normal' or 'bold'")
     end
     labelweight = opts.labelweight
   end
+  local pctsizes
   local pctsize = 12
-  if opts.pctsize ~= nil then
+  if type(opts.pctsize) == "table" then
+    if #opts.pctsize ~= #values_v then
+      fail("pie pctsize array must have one entry per slice")
+    end
+    pctsizes = {}
+    for index = 1, #opts.pctsize do
+      pctsizes[index] = util.check_number(opts.pctsize[index],
+        "pie pctsize[" .. index .. "]", 0.1)
+    end
+    pctsize = pctsizes[1]
+  elseif opts.pctsize ~= nil then
     pctsize = util.check_number(opts.pctsize, "pie pctsize", 0.1)
   end
-  local pctcolor = opts.pctcolor and
-    util.check_color(opts.pctcolor, "pie pctcolor") or "#ffffff"
+  local pctcolors
+  local pctcolor = "#ffffff"
+  if type(opts.pctcolor) == "table" then
+    if #opts.pctcolor ~= #values_v then
+      fail("pie pctcolor array must have one entry per slice")
+    end
+    pctcolors = {}
+    for index = 1, #opts.pctcolor do
+      pctcolors[index] = util.check_color(opts.pctcolor[index],
+        "pie pctcolor[" .. index .. "]")
+    end
+    pctcolor = pctcolors[1]
+  elseif opts.pctcolor ~= nil then
+    pctcolor = util.check_color(opts.pctcolor, "pie pctcolor")
+  end
   local pctweight = "normal"
   if opts.pctweight ~= nil then
     if opts.pctweight ~= "normal" and opts.pctweight ~= "bold" then
@@ -4712,8 +4774,11 @@ function Figure:pie(values, opts)
     autopct = autopct, shadow = shadow, legend = legend,
     edgecolor = edgecolor, edgecolors = edgecolors,
     linewidth = linewidth, linewidths = linewidths, hatches = hatches,
-    labelsize = labelsize, labelcolor = labelcolor, labelweight = labelweight,
-    pctsize = pctsize, pctcolor = pctcolor, pctweight = pctweight,
+    labelsize = labelsize, labelsizes = labelsizes,
+    labelcolor = labelcolor, labelcolors = labelcolors,
+    labelweight = labelweight, labelweights = labelweights,
+    pctsize = pctsize, pctsizes = pctsizes,
+    pctcolor = pctcolor, pctcolors = pctcolors, pctweight = pctweight,
     labeldistance = labeldistance, labeldistances = labeldistances,
     pctdistance = pctdistance, pctdistances = pctdistances,
     rotatelabels = rotatelabels, counterclock = counterclock,

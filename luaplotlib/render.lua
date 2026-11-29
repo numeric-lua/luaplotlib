@@ -2580,8 +2580,10 @@ function M.to_pie_svg(fig)
         local pct_weight_attr = pct_weight ~= "normal" and
           string.format(' font-weight="%s"', pct_weight) or ""
         add(string.format('  <text class="pie-percent" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',
-          util.fmt(tx), util.fmt(ty + 4), util.fmt(pie.pctsize or 12),
-          pie.pctcolor or "#ffffff", pct_weight_attr,
+          util.fmt(tx), util.fmt(ty + 4), util.fmt(pie.pctsizes and
+            pie.pctsizes[index] or pie.pctsize or 12),
+          pie.pctcolors and pie.pctcolors[index] or pie.pctcolor or "#ffffff",
+          pct_weight_attr,
           util.escape_xml(text)))
       end
       local label_distance = pie.labeldistances and pie.labeldistances[index] or
@@ -2605,12 +2607,16 @@ function M.to_pie_svg(fig)
         transform = string.format(' transform="rotate(%s %s %s)"',
           util.fmt(rotation), util.fmt(lx), util.fmt(ly + 4))
       end
-      local label_weight = pie.labelweight or "normal"
+      local label_weight = pie.labelweights and pie.labelweights[index] or
+        pie.labelweight or "normal"
       local label_weight_attr = label_weight ~= "normal" and
         string.format(' font-weight="%s"', label_weight) or ""
       add(string.format('  <text class="pie-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s>%s</text>',
-        util.fmt(lx), util.fmt(ly + 4), util.fmt(pie.labelsize or 12),
-        pie.labelcolor or "#222222", anchor, label_weight_attr, transform,
+        util.fmt(lx), util.fmt(ly + 4), util.fmt(pie.labelsizes and
+          pie.labelsizes[index] or pie.labelsize or 12),
+        pie.labelcolors and pie.labelcolors[index] or
+          pie.labelcolor or "#222222",
+        anchor, label_weight_attr, transform,
         util.escape_xml(slice.label)))
     end
   end

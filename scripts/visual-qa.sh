@@ -1381,14 +1381,27 @@ pie_rotated_labels=$(grep -o 'class="pie-label"[^>]*transform="rotate(' \
   fail "$PIE_ROTATED should rotate all five pie labels"
 grep -q 'class="pie-slice"[^>]*stroke="#1f2937" stroke-width="1.2"' \
   "$PIE_ROTATED" || fail "$PIE_ROTATED should style its wedge edges"
-grep -q 'data-labelsize="14" data-labelcolor="#1f2937" data-pctsize="11" data-pctcolor="#f8fafc"' \
+grep -q 'data-labelsize="12" data-labelcolor="#1f2937" data-pctsize="10" data-pctcolor="#f8fafc"' \
   "$PIE_ROTATED" || fail "$PIE_ROTATED should expose styled slice text"
-grep -q 'class="pie-label"[^>]*font-size="14" fill="#1f2937"' "$PIE_ROTATED" ||
-  fail "$PIE_ROTATED should style its slice labels"
-grep -q 'class="pie-percent"[^>]*font-size="11" fill="#f8fafc"' "$PIE_ROTATED" ||
-  fail "$PIE_ROTATED should style its percentage labels"
+pie_label_sizes=$(grep -o 'class="pie-label"[^>]*font-size="[^"]*"' "$PIE_ROTATED" |
+  sed -E 's/.*font-size="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$pie_label_sizes" -ge 4 ] ||
+  fail "$PIE_ROTATED should vary label sizes"
+pie_label_colors=$(grep -o 'class="pie-label"[^>]*fill="[^"]*"' "$PIE_ROTATED" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$pie_label_colors" -ge 3 ] ||
+  fail "$PIE_ROTATED should vary label colors"
+pie_pct_sizes=$(grep -o 'class="pie-percent"[^>]*font-size="[^"]*"' "$PIE_ROTATED" |
+  sed -E 's/.*font-size="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$pie_pct_sizes" -ge 4 ] ||
+  fail "$PIE_ROTATED should vary percentage sizes"
+pie_pct_colors=$(grep -o 'class="pie-percent"[^>]*fill="[^"]*"' "$PIE_ROTATED" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$pie_pct_colors" -ge 2 ] ||
+  fail "$PIE_ROTATED should vary percentage colors"
 grep -q 'class="pie-label"[^>]*font-weight="bold"' "$PIE_ROTATED" ||
   fail "$PIE_ROTATED should render bold slice labels"
+
 grep -q 'class="pie-percent"[^>]*font-weight="bold"' "$PIE_ROTATED" ||
   fail "$PIE_ROTATED should render bold percentage labels"
 

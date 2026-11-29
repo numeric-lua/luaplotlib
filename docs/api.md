@@ -116,9 +116,12 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `edgecolors` | one outline color per slice | `edgecolor` |
 | `linewidth` | number ≥ 0 or one value per slice | `1.5` |
 | `hatch` | hatch string or one per slice | none |
-| `labelsize` / `pctsize` | number > 0 | `12` |
-| `labelcolor` / `pctcolor` | color string | `#222222` / `#ffffff` |
-| `labelweight` / `pctweight` | `"normal"` or `"bold"` | `"normal"` |
+| `labelsize` | number > 0 or one per slice | `12` |
+| `labelcolor` | color string or one per slice | `#222222` |
+| `labelweight` | `"normal"`/`"bold"` or one per slice | `"normal"` |
+| `pctsize` | number > 0 or one per slice | `12` |
+| `pctcolor` | color string or one per slice | `#ffffff` |
+| `pctweight` | `"normal"` or `"bold"` | `"normal"` |
 | `labeldistance` | number or one value per slice in [0.01, 2] | `1.08` |
 | `pctdistance` | number or one value per slice in [0.01, 2] | `0.64` |
 | `rotatelabels` | boolean | `false` |
@@ -134,7 +137,9 @@ defaulting to the existing white 1.5-pixel stroke; each slice may use its own
 outline color and width. `hatch` accepts one pattern per slice and generates a
 pattern per slice color. `labelsize`/`labelcolor` style slice
 labels, while `pctsize`/`pctcolor` style percentage annotations independently.
-`labelweight`/`pctweight` select normal or bold text.
+`labelsize`, `labelcolor`, `labelweight`, `pctsize`, and `pctcolor` accept one
+value per slice; `pctweight` remains a shared normal/bold choice. Scenes export
+the corresponding arrays.
 `labeldistance`/`pctdistance` place the slice labels and percentage text as
 radius multipliers and accept one value per slice. Scenes export `edgecolors`,
 `linewidths`, `hatches`, `labeldistances`, and `pctdistances`. `rotatelabels = true` rotates each label
@@ -1590,6 +1595,7 @@ includes, but is not limited to:
 - boxplot flier style arrays with wrong lengths or invalid marker/color values
 - non-positive 3-D distance, box-aspect values, or series sizes
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
+- pie text style arrays with wrong lengths or invalid colors/weights
 - box/violin width arrays with wrong lengths or out-of-range values
 - errorbar markersize/elinewidth arrays with wrong lengths or invalid values
 - eventplot linewidth arrays with wrong lengths or negative values

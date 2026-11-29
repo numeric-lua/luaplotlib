@@ -249,10 +249,20 @@ function M.from_figure(figure)
       hatches = figure._pie.hatches and
         copy_array(figure._pie.hatches) or nil,
       labelsize = figure._pie.labelsize or 12,
+      labelsizes = figure._pie.labelsizes and
+        copy_array(figure._pie.labelsizes) or nil,
       labelcolor = figure._pie.labelcolor or "#222222",
+      labelcolors = figure._pie.labelcolors and
+        copy_array(figure._pie.labelcolors) or nil,
       labelweight = figure._pie.labelweight or "normal",
+      labelweights = figure._pie.labelweights and
+        copy_array(figure._pie.labelweights) or nil,
       pctsize = figure._pie.pctsize or 12,
+      pctsizes = figure._pie.pctsizes and
+        copy_array(figure._pie.pctsizes) or nil,
       pctcolor = figure._pie.pctcolor or "#ffffff",
+      pctcolors = figure._pie.pctcolors and
+        copy_array(figure._pie.pctcolors) or nil,
       pctweight = figure._pie.pctweight or "normal",
       counterclock = figure._pie.counterclock and true or false,
       alphas = figure._pie.alphas and copy_array(figure._pie.alphas) or nil,

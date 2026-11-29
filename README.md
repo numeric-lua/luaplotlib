@@ -735,6 +735,21 @@ fig:pie(values, {
 `edgecolors`, `linewidth`, `hatch`, `labeldistance`, and `pctdistance` accept
 one value per slice. Hatch patterns are generated per slice color.
 
+Slice text can also vary independently:
+
+```lua
+fig:pie(values, {
+  labelsize = { 12, 14, 16 },
+  labelcolor = { "#1f2937", "#7c2d12", "#14532d" },
+  labelweight = { "normal", "bold", "normal" },
+  pctsize = { 10, 12, 14 },
+  pctcolor = { "#f8fafc", "#1f2937", "#f8fafc" },
+})
+```
+
+`labelsize`, `labelcolor`, `labelweight`, `pctsize`, and `pctcolor` accept one
+value per slice.
+
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:
 
@@ -960,8 +975,8 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
   configurable outline widths and hatches, and symmetric/asymmetric error bars
 - Pie and donut charts with exploded slices, soft shadows, per-slice opacity,
   configurable clockwise/counterclockwise direction, per-slice wedge colors,
-  outlines/widths, hatches, styled/weighted/rotated labels, and per-slice
-  label/percentage distances
+  outlines/widths, hatches, per-slice label/percentage typography, weights,
+  rotations, and distances
 - Empirical CDFs with post-step rendering and an optional complementary curve
 - Vertical or horizontal box-and-whisker plots with optional notches, mean
   markers, or mean lines
@@ -1060,7 +1075,7 @@ rotation, box median visibility, legend title weight, subplot spacing/margins,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
 stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left
 origins/alignment, violin bandwidths, contour level styles, quiver opacity,
-boxplot flier styles, pie slice styles/distances, 3-D camera/aspect and series
+boxplot flier styles, pie slice styles/distances/typography, 3-D camera/aspect and series
 sizes, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
