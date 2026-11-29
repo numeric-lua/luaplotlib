@@ -214,7 +214,12 @@
 - annotation arrows accept `linestyle`;
 - annotation arrows accept `alpha`;
 - annotation arrows accept `capstyle`;
-- annotation arrows accept `shrink`.
+- annotation arrows accept `shrink`;
+- 3-D `plot` accepts `linestyle`;
+- 3-D `scatter` accepts the shared `marker` shapes;
+- 3-D `surface`/`mesh` accept `alpha`;
+- `plt.figure3d` accepts `showbox = false`;
+- `plt.figure3d` accepts `nticks` in [2, 10].
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
@@ -226,17 +231,17 @@
   barh left origins/alignment, violin bandwidths, contour level widths/styles,
   quiver opacity, boxplot flier markers/sizes/colors, pie slice
   outlines/widths/hatches/distances/typography, annotation arrow
-  styles, 3-D camera distance, box aspect and series sizes, polar
-  error/vector/bar arrays, polar contour styles, polar error caps and polar
-  quiver head/headwidth arrays, errorbar marker outlines, subplot
-  spacing/margins, grid layering, contour label styling,
+  styles, 3-D camera distance, box aspect, series styles, tick count and box
+  visibility, polar error/vector/bar arrays, polar contour styles, polar
+  error caps and polar quiver head/headwidth arrays, errorbar marker
+  outlines, subplot spacing/margins, grid layering, contour label styling,
   axis-label/tick/annotation/legend typography and weight, independent legend
   title sizes/weights/alignment, marker-first ordering, legend spacing,
   errorbar/stem marker styling and x/y limits, horizontal stems/violins,
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 710
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 715
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

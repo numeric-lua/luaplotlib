@@ -224,6 +224,7 @@ local test_files = {
   "test_style.lua",
   "test_axes3d.lua",
   "test_axes3d_controls.lua",
+  "test_axes3d_styles.lua",
   "test_pie_linewidths.lua",
   "test_pie_edgecolors.lua",
   "test_pie_hatches.lua",

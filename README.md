@@ -720,6 +720,19 @@ fig:surface(x, y, z, { linewidth = 0.8 })
 zoom out. `box_aspect` scales x/y/z independently. `plot`, `scatter`, and
 `surface` accept their per-series line width, marker size, and wireframe width.
 
+3-D curves, markers, surfaces, and axes are configurable:
+
+```lua
+local fig = plt.figure3d({ nticks = 3, showbox = false })
+fig:plot(x, y, z, { linestyle = "dashed", linewidth = 3 })
+fig:scatter(x, y, z, { marker = "square", markersize = 6 })
+fig:surface(x, y, z, { linewidth = 0.8, alpha = 0.6 })
+```
+
+`plot` accepts solid/dashed/dotted line styles, `scatter` accepts the shared
+marker names, and `surface` accepts opacity. `showbox = false` hides the box
+and ticks; `nticks` controls the tick count on all three axes.
+
 Pie slice styling and label distances also accept per-slice arrays:
 
 ```lua
@@ -1220,8 +1233,9 @@ See
   polar frame circle.
 - **Linear, log, and date-x axes.** Twin axes are supported.
 - **3-D is basic.** Line, scatter, surface, and mesh rendering are available
-  with orthographic elevation/azimuth, camera distance, box aspect, and
-  per-series line/marker/wire sizes; lighting and perspective controls are not.
+  with orthographic elevation/azimuth, camera distance, box aspect, tick count,
+  optional box/ticks, and per-series line/marker/wire styles; lighting and
+  perspective controls are not.
 - **Basic layout.** Margins are adaptive, `xtick_rotation`/`ytick_rotation`
   help crowded labels, minor ticks subdivide major intervals, custom
   ticks/formatters are available, and subplot gap/margin are configurable.

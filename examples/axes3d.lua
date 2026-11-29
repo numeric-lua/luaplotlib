@@ -25,6 +25,7 @@ local fig = plt.figure3d({
   elev = 28, azim = -52,
   dist = 1.5,
   box_aspect = { 1.25, 1, 0.8 },
+  nticks = 3,
 })
 fig:title("luaplotlib: 3-D camera and series styles")
 
@@ -39,7 +40,9 @@ for r = 1, rows do
     zs[r][c] = 0.45 * math.sin(2.2 * x) * math.cos(1.6 * y)
   end
 end
-fig:surface(xs, ys, zs, { color = "#94a3b8", linewidth = 0.8 })
+fig:surface(xs, ys, zs, {
+  color = "#94a3b8", linewidth = 0.8, alpha = 0.65,
+})
 
 local hx, hy, hz = {}, {}, {}
 for i = 1, 64 do
@@ -48,9 +51,26 @@ for i = 1, 64 do
   hy[i] = 1.15 * math.sin(t)
   hz[i] = 1.1 + 0.35 * math.sin(2 * t)
 end
-fig:plot(hx, hy, hz, { color = "#1f77b4", linewidth = 3 })
-fig:scatter({ 0 }, { 0 }, { 1.1 }, { color = "#d62728", markersize = 8 })
+fig:plot(hx, hy, hz, {
+  color = "#1f77b4", linewidth = 3, linestyle = "dashed",
+})
+fig:scatter({ 0 }, { 0 }, { 1.1 }, {
+  color = "#d62728", markersize = 8, marker = "square",
+})
 
 local path = root .. "/examples/output/axes3d.svg"
 fig:savefig(path)
 print("wrote " .. path)
+
+local clean = plt.figure3d({
+  width = 620, height = 440, elev = 24, azim = -45,
+  dist = 1.35, nticks = 3, showbox = false,
+})
+clean:title("3-D series without the box")
+clean:plot(hx, hy, hz, { color = "#0f766e", linewidth = 3 })
+clean:scatter({ 0 }, { 0 }, { 1.1 }, {
+  color = "#be123c", markersize = 9, marker = "diamond",
+})
+local clean_path = root .. "/examples/output/axes3d-clean.svg"
+clean:savefig(clean_path)
+print("wrote " .. clean_path)

@@ -1598,6 +1598,7 @@ includes, but is not limited to:
 - polar contour style arrays with wrong lengths or invalid styles
 - boxplot flier style arrays with wrong lengths or invalid marker/color values
 - non-positive 3-D distance, box-aspect values, or series sizes
+- invalid 3-D line styles, marker names, opacity, tick counts, or box flags
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
 - pie text style arrays with wrong lengths or invalid colors/weights
 - invalid annotation arrow head widths, line styles, opacity, caps, or shrink
@@ -1685,9 +1686,12 @@ colorbar. Heatmap legend swatches use `legend-swatch-step`.
 
 `opts.dist` (default `1`) scales projected geometry without changing data
 limits; larger values zoom out. `opts.box_aspect` is a three-element table of
-positive x/y/z scale factors. `plot` accepts `linewidth`, `scatter` accepts
-`markersize`, and `surface`/`mesh` accept a wireframe `linewidth`. Scenes export
-`dist`, `box_aspect`, and the per-series sizes.
+positive x/y/z scale factors. `opts.nticks` (2–10, default `5`) controls the
+tick count on all axes, and `opts.showbox = false` hides the box and ticks.
+`plot` accepts `linewidth` and `linestyle`, `scatter` accepts `markersize` and
+the shared `marker` names, and `surface`/`mesh` accept a wireframe `linewidth`
+and `alpha`. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
+per-series style fields.
 
 ## Limitations
 
@@ -1703,7 +1707,8 @@ positive x/y/z scale factors. `plot` accepts `linewidth`, `scatter` accepts
   drop that degenerate branch. Legend placement uses estimated text metrics,
   not a full text-measurement engine.
 - 3-D axes support line/scatter/surface/mesh with orthographic view, distance,
-  and box-aspect controls, not lighting or perspective.
+  box aspect, tick count, optional box/ticks, line/marker styles, and opacity,
+  not lighting or perspective.
 - Basic fixed/adaptive margins; crowded category labels can overlap.
 - Fill masks are boolean tables; callbacks and numeric alpha masks are not
   supported. Interpolation uses the midpoint between adjacent samples.

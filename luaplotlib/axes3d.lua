@@ -1,5 +1,12 @@
 -- Minimal true 3-D axes: orthographic projection, box, ticks, line/scatter.
 local util = require("luaplotlib.util")
+local markers = require("luaplotlib.markers")
+
+local MARKERS = {
+  circle = true, square = true, triangle = true, diamond = true,
+  cross = true, x = true,
+}
+local LINESTYLES = { solid = true, dashed = true, dotted = true }
 
 local Axes3D = {}
 Axes3D.__index = Axes3D
@@ -24,10 +31,21 @@ function Axes3D.new(opts)
       error("figure3d box_aspect entries must be positive")
     end
   end
+  local nticks = opts.nticks or 5
+  if type(nticks) ~= "number" or nticks % 1 ~= 0 or nticks < 2 or
+      nticks > 10 then
+    error("figure3d nticks must be an integer in [2, 10]")
+  end
+  local showbox = opts.showbox
+  if showbox == nil then showbox = true end
+  if type(showbox) ~= "boolean" then
+    error("figure3d showbox must be a boolean")
+  end
   return setmetatable({
     width = opts.width or 720, height = opts.height or 520, dpi = opts.dpi or 100,
     elev = opts.elev or 30, azim = opts.azim or -60,
     dist = dist, _box_aspect = { box_aspect[1], box_aspect[2], box_aspect[3] },
+    nticks = nticks, showbox = showbox,
     title = nil, _xlabel = "x", _ylabel = "y", _zlabel = "z",
     _series = {}, _xlim = nil, _ylim = nil, _zlim = nil,
   }, Axes3D)
@@ -42,9 +60,13 @@ function Axes3D:plot(x, y, z, opts)
   if type(linewidth) ~= "number" or linewidth < 0 then
     error("plot3 linewidth must be non-negative")
   end
+  local linestyle = opts.linestyle or "solid"
+  if not LINESTYLES[linestyle] then
+    error("plot3 linestyle must be solid, dashed, or dotted")
+  end
   self._series[#self._series + 1] = { kind = "line", x = xv, y = yv, z = zv,
     color = opts.color or "#1f77b4", label = opts.label,
-    linewidth = linewidth }
+    linewidth = linewidth, linestyle = linestyle }
   return self
 end
 
@@ -57,9 +79,13 @@ function Axes3D:scatter(x, y, z, opts)
   if type(markersize) ~= "number" or markersize <= 0 then
     error("scatter3 markersize must be positive")
   end
+  local marker = opts.marker or "circle"
+  if not MARKERS[marker] then
+    error("scatter3 marker must be circle, square, triangle, diamond, cross, or x")
+  end
   self._series[#self._series + 1] = { kind = "scatter", x = xv, y = yv,
     z = zv, color = opts.color or "#ff7f0e", label = opts.label,
-    markersize = markersize }
+    markersize = markersize, marker = marker }
   return self
 end
 
@@ -122,10 +148,14 @@ function Axes3D:surface(x, y, z, opts)
   if type(linewidth) ~= "number" or linewidth < 0 then
     error("surface linewidth must be non-negative")
   end
+  local alpha = opts.alpha or 1
+  if type(alpha) ~= "number" or alpha < 0 or alpha > 1 then
+    error("surface alpha must be in [0, 1]")
+  end
   self._series[#self._series + 1] = {
     kind = "surface", x = xx, y = yy, z = zz, rows = rows, cols = cols,
     color = opts.color or "#1f77b4", label = opts.label,
-    linewidth = linewidth,
+    linewidth = linewidth, alpha = alpha,
   }
   return self
 end
@@ -201,7 +231,7 @@ function Axes3D:to_svg()
     util.escape_xml(self._title or "3-D plot")))
   add('<rect class="background" width="'..self.width..'" height="'..self.height..'" fill="#ffffff"/>')
   if self._title then add(string.format('<text x="%s" y="28" font-size="18" text-anchor="middle">%s</text>', cx, util.escape_xml(self._title))) end
-  add(string.format('<g class="axes3d" data-dist="%s" data-box-aspect="%s,%s,%s" stroke="#333333" fill="none">', util.fmt(self.dist or 1), util.fmt(aspect[1]), util.fmt(aspect[2]), util.fmt(aspect[3])))
+  add(string.format('<g class="axes3d" data-dist="%s" data-box-aspect="%s,%s,%s" data-nticks="%d" data-showbox="%s" stroke="#333333" fill="none">', util.fmt(self.dist or 1), util.fmt(aspect[1]), util.fmt(aspect[2]), util.fmt(aspect[3]), self.nticks or 5, self.showbox == false and "false" or "true"))
   local corners = {}
   for _, x in ipairs({b.minx,b.maxx}) do for _, y in ipairs({b.miny,b.maxy}) do for _, z in ipairs({b.minz,b.maxz}) do
     corners[#corners+1] = {x,y,z}
@@ -209,10 +239,12 @@ function Axes3D:to_svg()
   local pairs = {
     {1,2},{3,4},{5,6},{7,8},{1,3},{2,4},{5,7},{6,8},{1,5},{2,6},{3,7},{4,8}
   }
-  for _, p in ipairs(pairs) do
-    local a, c = corners[p[1]], corners[p[2]]
-    local x1,y1 = project(a[1],a[2],a[3]); local x2,y2=project(c[1],c[2],c[3])
-    add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke-width="1"/>',x1,y1,x2,y2))
+  if self.showbox ~= false then
+    for _, p in ipairs(pairs) do
+      local a, c = corners[p[1]], corners[p[2]]
+      local x1,y1 = project(a[1],a[2],a[3]); local x2,y2=project(c[1],c[2],c[3])
+      add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke-width="1"/>',x1,y1,x2,y2))
+    end
   end
   add('</g>')
   local ordered = {}
@@ -244,14 +276,18 @@ function Axes3D:to_svg()
         for c = 1, s.cols - 1 do
           local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
           local x2,y2 = project(s.x[r][c+1], s.y[r][c+1], s.z[r][c+1])
-          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',x1,y1,x2,y2,s.color,util.fmt(s.linewidth or 1)))
+          local opacity = (s.alpha or 1) < 1 and
+            string.format(' stroke-opacity="%s"', util.fmt(s.alpha)) or ""
+          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',x1,y1,x2,y2,s.color,util.fmt(s.linewidth or 1),opacity))
         end
       end
       for c = 1, s.cols do
         for r = 1, s.rows - 1 do
           local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
           local x2,y2 = project(s.x[r+1][c], s.y[r+1][c], s.z[r+1][c])
-          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',x1,y1,x2,y2,s.color,util.fmt(s.linewidth or 1)))
+          local opacity = (s.alpha or 1) < 1 and
+            string.format(' stroke-opacity="%s"', util.fmt(s.alpha)) or ""
+          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',x1,y1,x2,y2,s.color,util.fmt(s.linewidth or 1),opacity))
         end
       end
       add('</g>')
@@ -259,10 +295,14 @@ function Axes3D:to_svg()
     for i=1,#s.x do
       local px,py=project(s.x[i],s.y[i],s.z[i])
       if s.kind=="scatter" then
-        add(string.format('<circle cx="%s" cy="%s" r="%s" fill="%s"/>',px,py,util.fmt(s.markersize or 3),s.color))
+        add(markers.svg(s.marker or "circle", "scatter3d-marker", px, py,
+          s.markersize or 3, s.color, "", ""))
       elseif i>1 then
         local qx,qy=project(s.x[i-1],s.y[i-1],s.z[i-1])
-        add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',qx,qy,px,py,s.color,util.fmt(s.linewidth or 2)))
+        local dash = ""
+        if s.linestyle == "dashed" then dash = ' stroke-dasharray="6 4"'
+        elseif s.linestyle == "dotted" then dash = ' stroke-dasharray="1.5 3"' end
+        add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',qx,qy,px,py,s.color,util.fmt(s.linewidth or 2),dash))
       end
     end
     add('</g>')
@@ -275,9 +315,13 @@ function Axes3D:to_svg()
   end
   local function ticks_for(lo, hi)
     local result = {}
-    for i = 0, 4 do result[#result+1] = lo + (hi - lo) * i / 4 end
+    local count = self.nticks or 5
+    for i = 0, count - 1 do
+      result[#result+1] = lo + (hi - lo) * i / (count - 1)
+    end
     return result
   end
+  if self.showbox ~= false then
   add('<g class="axes3d-ticks" font-size="10" fill="#333333" stroke="#333333">')
   for _, value in ipairs(ticks_for(b.minx, b.maxx)) do
     local p = tick(value, b.minx, b.maxx)
@@ -299,6 +343,7 @@ function Axes3D:to_svg()
     add(string.format('<text x="%s" y="%s" text-anchor="middle" stroke="none">%s</text>',x2,y2+12,util.fmt_tick(value)))
   end
   add('</g>')
+  end
   add(string.format('<text class="xlabel" x="%s" y="%s" font-size="12" text-anchor="middle">%s</text>',cx,self.height-46,util.escape_xml(self._xlabel or "x")))
   add(string.format('<text class="ylabel" x="%s" y="%s" font-size="12" text-anchor="middle">%s</text>',cx-180,self.height-70,util.escape_xml(self._ylabel or "y")))
   add(string.format('<text class="zlabel" x="%s" y="%s" font-size="12" text-anchor="middle">%s</text>',cx+180,self.height-70,util.escape_xml(self._zlabel or "z")))
@@ -341,7 +386,8 @@ function Axes3D:to_scene()
   local series = {}
   for _, item in ipairs(self._series) do
     local copy = { kind = item.kind, color = item.color, label = item.label,
-      style = item.style, linewidth = item.linewidth, markersize = item.markersize }
+      style = item.style, linewidth = item.linewidth, markersize = item.markersize,
+      linestyle = item.linestyle, marker = item.marker, alpha = item.alpha }
     if item.kind == "surface" then
       copy.rows = item.rows; copy.cols = item.cols
       copy.x = copy2d(item.x, item.rows, item.cols)
@@ -356,6 +402,7 @@ function Axes3D:to_scene()
     version = 1, type = "luaplotlib3d", width = self.width,
     height = self.height, elev = self.elev, azim = self.azim,
     dist = self.dist or 1, box_aspect = copy1d(self._box_aspect or {1,1,1}),
+    nticks = self.nticks or 5, showbox = self.showbox ~= false,
     xlim = { b.minx, b.maxx }, ylim = { b.miny, b.maxy },
     zlim = { b.minz, b.maxz }, xlabel = self._xlabel,
     ylabel = self._ylabel, zlabel = self._zlabel, title = self._title,

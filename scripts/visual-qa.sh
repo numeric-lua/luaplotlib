@@ -405,6 +405,7 @@ for svg in \
   examples/output/line.svg \
   examples/output/subplots.svg \
   examples/output/axes3d.svg \
+  examples/output/axes3d-clean.svg \
   examples/output/histogram.svg \
   examples/output/errorbar.svg \
   examples/output/ecdf-complementary.svg \
@@ -460,12 +461,33 @@ grep -q 'class="series series-line"' "$AXES3D" ||
   fail "$AXES3D should draw a 3-D curve"
 grep -q 'stroke-width="3"' "$AXES3D" ||
   fail "$AXES3D should use the configured curve width"
-grep -q '<circle cx="[^"]*" cy="[^"]*" r="8"' "$AXES3D" ||
+grep -q '<rect class="scatter3d-marker"[^>]*width="16" height="16"' "$AXES3D" ||
   fail "$AXES3D should use the configured scatter size"
 grep -q 'class="series series-surface"' "$AXES3D" ||
   fail "$AXES3D should draw a surface"
 grep -q 'stroke-width="0.8"' "$AXES3D" ||
   fail "$AXES3D should use the configured surface wire width"
+grep -q 'data-nticks="3"' "$AXES3D" ||
+  fail "$AXES3D should expose its tick count"
+grep -q 'class="series series-line"[^>]*>.*' "$AXES3D" ||
+  fail "$AXES3D should draw its curve"
+grep -q 'stroke-dasharray="6 4"' "$AXES3D" ||
+  fail "$AXES3D should dash its curve"
+grep -q '<rect class="scatter3d-marker"' "$AXES3D" ||
+  fail "$AXES3D should use square scatter markers"
+grep -q 'stroke-opacity="0.65"' "$AXES3D" ||
+  fail "$AXES3D should fade its surface"
+grep -q 'class="series series-surface"' "$AXES3D" ||
+  fail "$AXES3D should draw its surface"
+
+AXES3D_CLEAN=examples/output/axes3d-clean.svg
+grep -q 'data-showbox="false"' "$AXES3D_CLEAN" ||
+  fail "$AXES3D_CLEAN should hide its box"
+if grep -q 'class="axes3d-ticks"' "$AXES3D_CLEAN"; then
+  fail "$AXES3D_CLEAN should hide its ticks with the box"
+fi
+grep -q '<polygon class="scatter3d-marker"' "$AXES3D_CLEAN" ||
+  fail "$AXES3D_CLEAN should use diamond scatter markers"
 
 # Subplot grids expose spacing and independent margins.
 SUBPLOTS=examples/output/subplots.svg
@@ -1459,7 +1481,7 @@ done
 # Rasterize the Cartesian feature examples too, so a reviewer can inspect
 # marker density, minor grids, asymmetric caps, vector glyphs, hexagons,
 # extent/origin placement, explicit contour coordinates, and equal aspect.
-for svg in "$LINE" "$AXES3D" "$SUBPLOTS" "$ERRORBAR" "$ECDF" "$AXLINE" "$CONTROLS" "$HIST_H" \
+for svg in "$LINE" "$AXES3D" "$AXES3D_CLEAN" "$SUBPLOTS" "$ERRORBAR" "$ECDF" "$AXLINE" "$CONTROLS" "$HIST_H" \
   "$STEM" "$STEM_H" "$QUIVER_CART" "$QUIVER_UV" "$HEXBIN" "$HIST2D" \
   "$SCATTER_COLORS" "$VIOLIN" "$VIOLIN_H" "$STACK_BASELINE" "$BAR_ERRORS" \
   "$STEP_FILL" "$HIST_EDGES" \
