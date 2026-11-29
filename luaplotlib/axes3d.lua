@@ -11,9 +11,23 @@ end
 
 function Axes3D.new(opts)
   opts = opts or {}
+  local dist = opts.dist or 1
+  if type(dist) ~= "number" or dist <= 0 then
+    error("figure3d dist must be positive")
+  end
+  local box_aspect = opts.box_aspect or { 1, 1, 1 }
+  if type(box_aspect) ~= "table" or #box_aspect ~= 3 then
+    error("figure3d box_aspect must contain three entries")
+  end
+  for index = 1, 3 do
+    if type(box_aspect[index]) ~= "number" or box_aspect[index] <= 0 then
+      error("figure3d box_aspect entries must be positive")
+    end
+  end
   return setmetatable({
     width = opts.width or 720, height = opts.height or 520, dpi = opts.dpi or 100,
     elev = opts.elev or 30, azim = opts.azim or -60,
+    dist = dist, _box_aspect = { box_aspect[1], box_aspect[2], box_aspect[3] },
     title = nil, _xlabel = "x", _ylabel = "y", _zlabel = "z",
     _series = {}, _xlim = nil, _ylim = nil, _zlim = nil,
   }, Axes3D)
@@ -24,8 +38,13 @@ function Axes3D:plot(x, y, z, opts)
     sequence(z, "plot3 z")
   if #xv ~= #yv or #xv ~= #zv then error("plot3 vectors must match") end
   opts = opts or {}
+  local linewidth = opts.linewidth or 2
+  if type(linewidth) ~= "number" or linewidth < 0 then
+    error("plot3 linewidth must be non-negative")
+  end
   self._series[#self._series + 1] = { kind = "line", x = xv, y = yv, z = zv,
-    color = opts.color or "#1f77b4", label = opts.label }
+    color = opts.color or "#1f77b4", label = opts.label,
+    linewidth = linewidth }
   return self
 end
 
@@ -34,8 +53,13 @@ function Axes3D:scatter(x, y, z, opts)
     sequence(z, "scatter3 z")
   if #xv ~= #yv or #xv ~= #zv then error("scatter3 vectors must match") end
   opts = opts or {}
+  local markersize = opts.markersize or 3
+  if type(markersize) ~= "number" or markersize <= 0 then
+    error("scatter3 markersize must be positive")
+  end
   self._series[#self._series + 1] = { kind = "scatter", x = xv, y = yv,
-    z = zv, color = opts.color or "#ff7f0e", label = opts.label }
+    z = zv, color = opts.color or "#ff7f0e", label = opts.label,
+    markersize = markersize }
   return self
 end
 
@@ -44,6 +68,23 @@ function Axes3D:view(elev, azim)
     error("view expects numeric elev and azim")
   end
   self.elev, self.azim = elev, azim
+  return self
+end
+
+function Axes3D:set_dist(value)
+  if type(value) ~= "number" or value <= 0 then
+    error("figure3d set_dist expects a positive number")
+  end
+  self.dist = value
+  return self
+end
+
+function Axes3D:box_aspect(x, y, z)
+  if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" or
+      x <= 0 or y <= 0 or z <= 0 then
+    error("figure3d box_aspect expects three positive numbers")
+  end
+  self._box_aspect = { x, y, z }
   return self
 end
 
@@ -77,9 +118,14 @@ function Axes3D:surface(x, y, z, opts)
     end
   end
   opts = opts or {}
+  local linewidth = opts.linewidth or 1
+  if type(linewidth) ~= "number" or linewidth < 0 then
+    error("surface linewidth must be non-negative")
+  end
   self._series[#self._series + 1] = {
     kind = "surface", x = xx, y = yy, z = zz, rows = rows, cols = cols,
     color = opts.color or "#1f77b4", label = opts.label,
+    linewidth = linewidth,
   }
   return self
 end
@@ -134,12 +180,13 @@ end
 function Axes3D:to_svg()
   local b = bounds(self)
   local cx, cy = self.width / 2, self.height / 2 + 20
-  local scale = math.min(self.width, self.height) * 0.28
+  local scale = math.min(self.width, self.height) * 0.28 / (self.dist or 1)
+  local aspect = self._box_aspect or { 1, 1, 1 }
   local yaw, pitch = math.rad(self.azim), math.rad(self.elev)
   local function project(x, y, z)
-    local nx = (x - b.minx) / (b.maxx - b.minx) * 2 - 1
-    local ny = (y - b.miny) / (b.maxy - b.miny) * 2 - 1
-    local nz = (z - b.minz) / (b.maxz - b.minz) * 2 - 1
+    local nx = ((x - b.minx) / (b.maxx - b.minx) * 2 - 1) * aspect[1]
+    local ny = ((y - b.miny) / (b.maxy - b.miny) * 2 - 1) * aspect[2]
+    local nz = ((z - b.minz) / (b.maxz - b.minz) * 2 - 1) * aspect[3]
     local rx = nx * math.cos(yaw) - ny * math.sin(yaw)
     local ry = nx * math.sin(yaw) + ny * math.cos(yaw)
     local sx = rx
@@ -152,9 +199,9 @@ function Axes3D:to_svg()
   add(string.format('<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="%s" viewBox="0 0 %s %s" role="img" aria-label="%s">',
     self.width, self.height, self.width, self.height,
     util.escape_xml(self._title or "3-D plot")))
-  add('<rect width="'..self.width..'" height="'..self.height..'" fill="#ffffff"/>')
+  add('<rect class="background" width="'..self.width..'" height="'..self.height..'" fill="#ffffff"/>')
   if self._title then add(string.format('<text x="%s" y="28" font-size="18" text-anchor="middle">%s</text>', cx, util.escape_xml(self._title))) end
-  add('<g class="axes3d" stroke="#333333" fill="none">')
+  add(string.format('<g class="axes3d" data-dist="%s" data-box-aspect="%s,%s,%s" stroke="#333333" fill="none">', util.fmt(self.dist or 1), util.fmt(aspect[1]), util.fmt(aspect[2]), util.fmt(aspect[3])))
   local corners = {}
   for _, x in ipairs({b.minx,b.maxx}) do for _, y in ipairs({b.miny,b.maxy}) do for _, z in ipairs({b.minz,b.maxz}) do
     corners[#corners+1] = {x,y,z}
@@ -172,9 +219,21 @@ function Axes3D:to_svg()
   for _, s in ipairs(self._series) do ordered[#ordered+1] = s end
   table.sort(ordered, function(a, b)
     local function depth(s)
-      local total = 0
-      for i=1,#s.z do total = total + s.z[i] end
-      return total / #s.z
+      local total, count = 0, 0
+      if s.kind == "surface" then
+        for r = 1, s.rows do
+          for c = 1, s.cols do
+            total = total + s.z[r][c]
+            count = count + 1
+          end
+        end
+      else
+        for i = 1, #s.z do
+          total = total + s.z[i]
+          count = count + 1
+        end
+      end
+      return count > 0 and total / count or 0
     end
     return depth(a) < depth(b)
   end)
@@ -185,14 +244,14 @@ function Axes3D:to_svg()
         for c = 1, s.cols - 1 do
           local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
           local x2,y2 = project(s.x[r][c+1], s.y[r][c+1], s.z[r][c+1])
-          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1"/>',x1,y1,x2,y2,s.color))
+          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',x1,y1,x2,y2,s.color,util.fmt(s.linewidth or 1)))
         end
       end
       for c = 1, s.cols do
         for r = 1, s.rows - 1 do
           local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
           local x2,y2 = project(s.x[r+1][c], s.y[r+1][c], s.z[r+1][c])
-          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1"/>',x1,y1,x2,y2,s.color))
+          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',x1,y1,x2,y2,s.color,util.fmt(s.linewidth or 1)))
         end
       end
       add('</g>')
@@ -200,10 +259,10 @@ function Axes3D:to_svg()
     for i=1,#s.x do
       local px,py=project(s.x[i],s.y[i],s.z[i])
       if s.kind=="scatter" then
-        add(string.format('<circle cx="%s" cy="%s" r="3" fill="%s"/>',px,py,s.color))
+        add(string.format('<circle cx="%s" cy="%s" r="%s" fill="%s"/>',px,py,util.fmt(s.markersize or 3),s.color))
       elseif i>1 then
         local qx,qy=project(s.x[i-1],s.y[i-1],s.z[i-1])
-        add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>',qx,qy,px,py,s.color))
+        add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',qx,qy,px,py,s.color,util.fmt(s.linewidth or 2)))
       end
     end
     add('</g>')
@@ -282,7 +341,7 @@ function Axes3D:to_scene()
   local series = {}
   for _, item in ipairs(self._series) do
     local copy = { kind = item.kind, color = item.color, label = item.label,
-      style = item.style }
+      style = item.style, linewidth = item.linewidth, markersize = item.markersize }
     if item.kind == "surface" then
       copy.rows = item.rows; copy.cols = item.cols
       copy.x = copy2d(item.x, item.rows, item.cols)
@@ -296,6 +355,7 @@ function Axes3D:to_scene()
   return {
     version = 1, type = "luaplotlib3d", width = self.width,
     height = self.height, elev = self.elev, azim = self.azim,
+    dist = self.dist or 1, box_aspect = copy1d(self._box_aspect or {1,1,1}),
     xlim = { b.minx, b.maxx }, ylim = { b.miny, b.maxy },
     zlim = { b.minz, b.maxz }, xlabel = self._xlabel,
     ylabel = self._ylabel, zlabel = self._zlabel, title = self._title,

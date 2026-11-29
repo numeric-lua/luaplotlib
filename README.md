@@ -704,6 +704,22 @@ Polar contour `linewidth`/`linestyle` accept one value per level. Boxplot
 `flier_marker`, `flier_markersize`, and `flier_color` accept one value per
 sample.
 
+The basic 3-D renderer also exposes camera and series sizing controls:
+
+```lua
+local fig = plt.figure3d({
+  elev = 28, azim = -52, dist = 1.2,
+  box_aspect = { 1.2, 1, 0.8 },
+})
+fig:plot(x, y, z, { linewidth = 3 })
+fig:scatter(x, y, z, { markersize = 6 })
+fig:surface(x, y, z, { linewidth = 0.8 })
+```
+
+`dist` scales the projected scene without changing data limits; larger values
+zoom out. `box_aspect` scales x/y/z independently. `plot`, `scatter`, and
+`surface` accept their per-series line width, marker size, and wireframe width.
+
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:
 
@@ -1028,7 +1044,7 @@ rotation, box median visibility, legend title weight, subplot spacing/margins,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
 stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left
 origins/alignment, violin bandwidths, contour level styles, quiver opacity,
-boxplot flier styles, event
+boxplot flier styles, 3-D camera/aspect and series sizes, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
 When
@@ -1155,8 +1171,9 @@ See
   magnitude as speed, and their screen-space arrow glyphs are clipped to the
   polar frame circle.
 - **Linear, log, and date-x axes.** Twin axes are supported.
-- **3-D is basic.** Line, scatter, surface, and mesh rendering are available;
-  full camera/lighting controls are not.
+- **3-D is basic.** Line, scatter, surface, and mesh rendering are available
+  with orthographic elevation/azimuth, camera distance, box aspect, and
+  per-series line/marker/wire sizes; lighting and perspective controls are not.
 - **Basic layout.** Margins are adaptive, `xtick_rotation`/`ytick_rotation`
   help crowded labels, minor ticks subdivide major intervals, custom
   ticks/formatters are available, and subplot gap/margin are configurable.

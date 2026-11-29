@@ -194,7 +194,12 @@
 - `fig:polar_contour` accepts `linestyle` as one value per level;
 - `fig:boxplot` accepts `flier_marker` as one marker per sample;
 - `fig:boxplot` accepts `flier_markersize` as one size per sample;
-- `fig:boxplot` accepts `flier_color` as one color per sample.
+- `fig:boxplot` accepts `flier_color` as one color per sample;
+- `plt.figure3d` accepts `dist` and `set_dist()` for camera zoom;
+- `plt.figure3d` accepts `box_aspect` and `box_aspect()` for axis scaling;
+- 3-D `plot` accepts `linewidth`;
+- 3-D `scatter` accepts `markersize`;
+- 3-D `surface`/`mesh` accept a wireframe `linewidth`.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
@@ -204,19 +209,22 @@
   widths/opacity/styles, box visibility, quiver heads/head widths/line widths,
   stem widths/marker sizes/marker edges/fills, bar widths/bottoms/alignment,
   barh left origins/alignment, violin bandwidths, contour level widths/styles,
-  quiver opacity, boxplot flier markers/sizes/colors, polar error/vector/bar
-  arrays, polar contour styles, polar error caps and polar quiver
-  head/headwidth arrays, errorbar marker outlines, subplot spacing/margins,
-  grid layering, contour label styling,
+  quiver opacity, boxplot flier markers/sizes/colors, 3-D camera distance,
+  box aspect and series sizes, polar error/vector/bar arrays, polar contour
+  styles, polar error caps and polar quiver head/headwidth arrays, errorbar
+  marker outlines, subplot spacing/margins, grid layering, contour label
+  styling,
   axis-label/tick/annotation/legend typography and weight, independent legend
   title sizes/weights/alignment, marker-first ordering, legend spacing,
   errorbar/stem marker styling and x/y limits, horizontal stems/violins,
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 680
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 684
   tests. Existing Cartesian APIs remain compatible, polar rendering is
-  unchanged, and there are no new runtime dependencies.
+  unchanged, and there are no new runtime dependencies. Surface depth sorting
+  now averages all rows/columns, which also makes mixed surface/line scenes
+  render correctly.
 
 ## 4.28.0
 

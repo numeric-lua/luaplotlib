@@ -223,6 +223,7 @@ local test_files = {
   "test_twiny.lua",
   "test_style.lua",
   "test_axes3d.lua",
+  "test_axes3d_controls.lua",
   "test_quiver.lua",
   "test_hexbin.lua",
   "test_hist2d.lua",

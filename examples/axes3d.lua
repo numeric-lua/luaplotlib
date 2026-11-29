@@ -1,0 +1,56 @@
+-- 3-D camera, box aspect, curve width, scatter size, and surface wire width.
+--
+--   luajit examples/axes3d.lua
+
+local script = (arg and arg[0]) or "examples/axes3d.lua"
+local normalized = script:gsub("\\", "/")
+local dir = normalized:match("^(.*)/[^/]+$") or "."
+local root
+if dir == "." then
+  root = ".."
+elseif dir == "examples" or dir == "./examples" then
+  root = "."
+elseif dir:match("/examples$") then
+  root = dir:gsub("/examples$", "")
+  if root == "" then root = "." end
+else
+  root = dir
+end
+
+package.path = root .. "/?.lua;" .. root .. "/?/init.lua;" .. package.path
+local plt = require("luaplotlib")
+
+local fig = plt.figure3d({
+  width = 760, height = 560,
+  elev = 28, azim = -52,
+  dist = 1.5,
+  box_aspect = { 1.25, 1, 0.8 },
+})
+fig:title("luaplotlib: 3-D camera and series styles")
+
+local rows, cols = 7, 9
+local xs, ys, zs = {}, {}, {}
+for c = 1, cols do xs[c] = -1.5 + (c - 1) * 0.375 end
+for r = 1, rows do ys[r] = -1.2 + (r - 1) * 0.4 end
+for r = 1, rows do
+  zs[r] = {}
+  for c = 1, cols do
+    local x, y = xs[c], ys[r]
+    zs[r][c] = 0.45 * math.sin(2.2 * x) * math.cos(1.6 * y)
+  end
+end
+fig:surface(xs, ys, zs, { color = "#94a3b8", linewidth = 0.8 })
+
+local hx, hy, hz = {}, {}, {}
+for i = 1, 64 do
+  local t = (i - 1) / 63 * 4 * math.pi
+  hx[i] = 1.15 * math.cos(t)
+  hy[i] = 1.15 * math.sin(t)
+  hz[i] = 1.1 + 0.35 * math.sin(2 * t)
+end
+fig:plot(hx, hy, hz, { color = "#1f77b4", linewidth = 3 })
+fig:scatter({ 0 }, { 0 }, { 1.1 }, { color = "#d62728", markersize = 8 })
+
+local path = root .. "/examples/output/axes3d.svg"
+fig:savefig(path)
+print("wrote " .. path)

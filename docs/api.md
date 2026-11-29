@@ -1583,6 +1583,7 @@ includes, but is not limited to:
 - quiver/polar quiver alpha arrays with wrong lengths or out-of-range values
 - polar contour style arrays with wrong lengths or invalid styles
 - boxplot flier style arrays with wrong lengths or invalid marker/color values
+- non-positive 3-D distance, box-aspect values, or series sizes
 - box/violin width arrays with wrong lengths or out-of-range values
 - errorbar markersize/elinewidth arrays with wrong lengths or invalid values
 - eventplot linewidth arrays with wrong lengths or negative values
@@ -1661,8 +1662,15 @@ colorbar. Heatmap legend swatches use `legend-swatch-step`.
 
 `plt.figure3d(opts)` returns an orthographic 3-D figure with `plot(x,y,z)`,
 `scatter(x,y,z)`, `surface(x,y,z)`, `mesh(x,y,z)`, `view(elev,azim)`,
-`xlim/ylim/zlim`, labels, title, `to_scene()`, and `savefig(path)`. Surface 1-D `x` maps
-across columns and 1-D `y` across rows. `.png`/`.pdf` require `rsvg-convert`.
+`set_dist(value)`, `box_aspect(x,y,z)`, `xlim/ylim/zlim`, labels, title,
+`to_scene()`, and `savefig(path)`. Surface 1-D `x` maps across columns and 1-D
+`y` across rows. `.png`/`.pdf` require `rsvg-convert`.
+
+`opts.dist` (default `1`) scales projected geometry without changing data
+limits; larger values zoom out. `opts.box_aspect` is a three-element table of
+positive x/y/z scale factors. `plot` accepts `linewidth`, `scatter` accepts
+`markersize`, and `surface`/`mesh` accept a wireframe `linewidth`. Scenes export
+`dist`, `box_aspect`, and the per-series sizes.
 
 ## Limitations
 
@@ -1677,7 +1685,8 @@ across columns and 1-D `y` across rows. `.png`/`.pdf` require `rsvg-convert`.
   polar frame circle. Contour levels that exactly equal a matrix sample can
   drop that degenerate branch. Legend placement uses estimated text metrics,
   not a full text-measurement engine.
-- 3-D axes support line/scatter/surface/mesh, not full camera/lighting.
+- 3-D axes support line/scatter/surface/mesh with orthographic view, distance,
+  and box-aspect controls, not lighting or perspective.
 - Basic fixed/adaptive margins; crowded category labels can overlap.
 - Fill masks are boolean tables; callbacks and numeric alpha masks are not
   supported. Interpolation uses the midpoint between adjacent samples.

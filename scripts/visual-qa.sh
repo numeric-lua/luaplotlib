@@ -404,6 +404,7 @@ check_streamplot "$STREAM_CLIP" solid 0.95 positive explicit
 for svg in \
   examples/output/line.svg \
   examples/output/subplots.svg \
+  examples/output/axes3d.svg \
   examples/output/histogram.svg \
   examples/output/errorbar.svg \
   examples/output/ecdf-complementary.svg \
@@ -448,6 +449,23 @@ do
     fail "$svg unexpectedly contains polar output"
   fi
 done
+
+# 3-D camera and per-series sizes are exposed structurally.
+AXES3D=examples/output/axes3d.svg
+grep -q 'data-dist="1.5"' "$AXES3D" ||
+  fail "$AXES3D should expose its camera distance"
+grep -q 'data-box-aspect="1.25,1,0.8"' "$AXES3D" ||
+  fail "$AXES3D should expose its box aspect"
+grep -q 'class="series series-line"' "$AXES3D" ||
+  fail "$AXES3D should draw a 3-D curve"
+grep -q 'stroke-width="3"' "$AXES3D" ||
+  fail "$AXES3D should use the configured curve width"
+grep -q '<circle cx="[^"]*" cy="[^"]*" r="8"' "$AXES3D" ||
+  fail "$AXES3D should use the configured scatter size"
+grep -q 'class="series series-surface"' "$AXES3D" ||
+  fail "$AXES3D should draw a surface"
+grep -q 'stroke-width="0.8"' "$AXES3D" ||
+  fail "$AXES3D should use the configured surface wire width"
 
 # Subplot grids expose spacing and independent margins.
 SUBPLOTS=examples/output/subplots.svg
@@ -1395,7 +1413,7 @@ done
 # Rasterize the Cartesian feature examples too, so a reviewer can inspect
 # marker density, minor grids, asymmetric caps, vector glyphs, hexagons,
 # extent/origin placement, explicit contour coordinates, and equal aspect.
-for svg in "$LINE" "$SUBPLOTS" "$ERRORBAR" "$ECDF" "$AXLINE" "$CONTROLS" "$HIST_H" \
+for svg in "$LINE" "$AXES3D" "$SUBPLOTS" "$ERRORBAR" "$ECDF" "$AXLINE" "$CONTROLS" "$HIST_H" \
   "$STEM" "$STEM_H" "$QUIVER_CART" "$QUIVER_UV" "$HEXBIN" "$HIST2D" \
   "$SCATTER_COLORS" "$VIOLIN" "$VIOLIN_H" "$STACK_BASELINE" "$BAR_ERRORS" \
   "$STEP_FILL" "$HIST_EDGES" \
