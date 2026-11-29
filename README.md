@@ -668,6 +668,21 @@ fig:barh(labels, values, {
 `bar.bottom` and `barh.left` accept a scalar or one origin per bar.
 `bar.align`/`barh.align` choose center or edge anchoring.
 
+Horizontal bars now support horizontal uncertainty:
+
+```lua
+fig:barh(labels, values, {
+  xerr = { 0.5, 1.0, 0.7 },
+  ecolor = { "#1f2937", "#7c2d12", "#0f766e" },
+  elinewidth = { 1, 2, 1.5 },
+  capsize = { 3, 5, 4 },
+  errorevery = 2,
+})
+```
+
+`xerr` supports symmetric/asymmetric forms. `ecolor`, `elinewidth`, and
+`capsize` accept one value per bar; `errorevery` decimates the drawn errors.
+
 KDE bandwidth, contour styles, and vector opacity are also array-aware:
 
 ```lua
@@ -1001,7 +1016,9 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
   limits, and colorbars
 - Vertical and horizontal bars with numeric positions or categorical labels,
   including multi-series grouped and stacked bars, per-bar color lists,
-  configurable outline widths and hatches, and symmetric/asymmetric error bars
+  configurable outline widths and hatches, and symmetric/asymmetric error bars;
+  horizontal bars support per-bar x errors, colors, widths, caps, and
+  decimation
 - Pie and donut charts with exploded slices, soft shadows, per-slice opacity,
   configurable clockwise/counterclockwise direction, per-slice wedge colors,
   outlines/widths, hatches, per-slice label/percentage typography, weights,
@@ -1273,7 +1290,8 @@ See
   quiver/errorbar/stem style arrays must match their full vector/point count,
   and stem marker face/edge arrays apply to marker shapes only. Bar width
   arrays require a single, non-grouped series; `bar.bottom` cannot be combined
-  with `stacked = true`. Violin bandwidth, contour style, and quiver alpha
+  with `stacked = true`. `barh` x-error style arrays must match the full bar
+  count. Violin bandwidth, contour style, and quiver alpha
   arrays must match their full sample/level/vector count, including boxplot
   flier and pie slice style arrays. Annotation arrows are straight leaders;
   curved connection styles are not implemented.

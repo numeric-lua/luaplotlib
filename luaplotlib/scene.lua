@@ -666,6 +666,20 @@ function M.from_figure(figure)
       copy.heights = series.heights and copy_array(series.heights) or nil
       copy.lefts = series.lefts and copy_array(series.lefts) or nil
       copy.align = series.align or "center"
+      if series.xerr_lower ~= nil then
+        copy.xerr_lower = copy_array(series.xerr_lower)
+        copy.xerr_upper = copy_array(series.xerr_upper)
+        copy.xerr = copy_array(series.xerr_upper)
+        copy.xerr_asymmetric = series.xerr_asymmetric and true or false
+        copy.ecolor = series.ecolor
+        copy.ecolors = series.ecolors and copy_array(series.ecolors) or nil
+        copy.elinewidth = series.elinewidth
+        copy.elinewidths = series.elinewidths and
+          copy_array(series.elinewidths) or nil
+        copy.capsize = series.capsize
+        copy.capsizes = series.capsizes and copy_array(series.capsizes) or nil
+        copy.errorevery = series.errorevery or 1
+      end
       copy.bar_colors = series.bar_colors and copy_array(series.bar_colors) or nil
       copy.show_values = series.show_values and true or false
       if copy.lefts == nil and (state.xmin == nil or 0 < state.xmin) then
@@ -676,6 +690,13 @@ function M.from_figure(figure)
         local x = left + copy.x[index]
         if state.xmin == nil or left < state.xmin then state.xmin = left end
         if state.xmax == nil or x > state.xmax then state.xmax = x end
+        if copy.xerr_lower ~= nil and
+            (index - 1) % (copy.errorevery or 1) == 0 then
+          local lower = x - copy.xerr_lower[index]
+          local upper = x + copy.xerr_upper[index]
+          if state.xmin == nil or lower < state.xmin then state.xmin = lower end
+          if state.xmax == nil or upper > state.xmax then state.xmax = upper end
+        end
         local y = copy.y[index]
         local bar_height = copy.heights and copy.heights[index] or copy.height
         local low, high

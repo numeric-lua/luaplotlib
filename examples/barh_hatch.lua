@@ -30,6 +30,11 @@ fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   height = { 0.5, 0.8, 0.6, 0.9 },
   left = { 0, 0.5, 1, 0.2 },
   align = "edge",
+  xerr = { 0.5, 1.0, 0.7, 0.4 },
+  ecolor = { "#1f2937", "#7c2d12", "#0f766e", "#b45309" },
+  elinewidth = { 1, 2, 1.5, 2.5 },
+  capsize = { 3, 5, 4, 6 },
+  errorevery = 2,
   label = "effort",
 })
 fig:title("Horizontal bars with hatching")

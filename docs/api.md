@@ -489,10 +489,13 @@ figure that already has Cartesian series or annotations.
 Horizontal bars for a single numeric series. Category labels are placed on the
 y axis; `bar_colors`, `edgecolors` (one outline color per bar), `show_values`,
 `linewidth` and `height` (one value per bar), `left` (one origin per bar), and
-`align = "center" | "edge"` behave like `bar`. With `align = "edge"` the lower
-edge of each horizontal bar is anchored at its y coordinate instead of its
-center. The series exposes `data-align` and `data-left`; scenes export `lefts`
-and `align`.
+`align = "center" | "edge"` behave like `bar`. `xerr` adds horizontal error
+bars using the same symmetric/asymmetric forms as `errorbar`; `ecolor`,
+`elinewidth`, and `capsize` accept one value per bar, and `errorevery` decimates
+the drawn errors. With `align = "edge"` the lower edge of each horizontal bar is
+anchored at its y coordinate instead of its center. The series exposes `data-align`, `data-left`, and `data-xerr`; scenes export
+`lefts`, `align`, `xerr_lower`, `xerr_upper`, `ecolors`, `elinewidths`,
+`capsizes`, and `errorevery`.
 
 ### `fig:errorbar(x, y, yerr[, xerr][, opts])`
 
@@ -1591,6 +1594,7 @@ includes, but is not limited to:
 - stem markerfacecolor arrays with wrong lengths or invalid colors
 - bar width arrays on grouped or multi-series calls
 - bar bottom/barh left arrays with wrong lengths or stacked bar conflicts
+- barh xerr arrays or x-error style arrays with wrong lengths/invalid values
 - invalid bar/barh align values
 - violin bandwidth arrays with wrong lengths or non-positive values
 - contour linewidth/linestyle arrays with wrong lengths or invalid styles

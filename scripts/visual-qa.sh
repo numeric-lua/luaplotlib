@@ -1278,12 +1278,32 @@ barh_edge_colors=$(grep -o 'class="barh"[^>]*stroke="[^"]*"' "$BARH_HATCH" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$barh_edge_colors" -ge 3 ] ||
   fail "$BARH_HATCH should vary bar edge colors"
-grep -q 'class="series series-barh" data-align="edge" data-left="true"' "$BARH_HATCH" ||
-  fail "$BARH_HATCH should use edge alignment and per-bar left origins"
+grep -q 'class="series series-barh" data-align="edge" data-left="true" data-xerr="true"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should use edge alignment, left origins, and x errors"
 barh_lefts=$(grep -o 'class="barh" x="[^"]*"' "$BARH_HATCH" |
   sort -u | wc -l | tr -d ' ')
 [ "$barh_lefts" -ge 3 ] ||
   fail "$BARH_HATCH should vary bar left origins"
+barh_errors=$(grep -o 'class="barh-error"' "$BARH_HATCH" | wc -l | tr -d ' ')
+[ "$barh_errors" -eq 2 ] ||
+  fail "$BARH_HATCH should decimate horizontal error bars"
+barh_caps=$(grep -o 'class="barh-error-cap"' "$BARH_HATCH" | wc -l | tr -d ' ')
+[ "$barh_caps" -eq 4 ] ||
+  fail "$BARH_HATCH should draw two caps per visible error bar"
+barh_ecolors=$(grep -o 'class="barh-error"[^>]*stroke="[^"]*"' "$BARH_HATCH" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$barh_ecolors" -eq 2 ] ||
+  fail "$BARH_HATCH should vary error colors"
+barh_ewidths=$(grep -o 'class="barh-error"[^>]*stroke-width="[^"]*"' "$BARH_HATCH" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$barh_ewidths" -eq 2 ] ||
+  fail "$BARH_HATCH should vary error widths"
+barh_capsizes=$(grep -o 'class="barh-error-cap" x1="[^"]*" y1="[^"]*" x2="[^"]*" y2="[^"]*"' "$BARH_HATCH" |
+  sed -E 's/.*y1="([^"]*)" x2="[^"]*" y2="([^"]*)"/\1 \2/' |
+  awk '{ d=$2-$1; if (d<0) d=-d; printf "%.2f\n", d }' |
+  sort -u | wc -l | tr -d ' ')
+[ "$barh_capsizes" -eq 2 ] ||
+  fail "$BARH_HATCH should vary error cap sizes"
 barh_widths=$(grep -o 'class="barh"[^>]*stroke-width="[^"]*"' "$BARH_HATCH" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$barh_widths" -ge 3 ] ||

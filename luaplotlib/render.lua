@@ -317,7 +317,15 @@ local function data_extents(fig, xscale, yscale)
       for i = 1, #series.x do
         local left = series.lefts and series.lefts[i] or 0
         include_x(left, series_index, i, "barh left")
-        include_x(left + series.x[i], series_index, i, "barh value")
+        local endpoint = left + series.x[i]
+        include_x(endpoint, series_index, i, "barh value")
+        if series.xerr_lower ~= nil and
+            (i - 1) % (series.errorevery or 1) == 0 then
+          include_x(endpoint - series.xerr_lower[i], series_index, i,
+            "barh xerr")
+          include_x(endpoint + series.xerr_upper[i], series_index, i,
+            "barh xerr")
+        end
         local bar_height = series.heights and series.heights[i] or
           series.height
         local y0, y1
@@ -1598,6 +1606,7 @@ local function render_barh(series, map_x, map_y, baseline, buf)
   local barh_meta = ""
   if series.align == "edge" then barh_meta = barh_meta .. ' data-align="edge"' end
   if series.lefts ~= nil then barh_meta = barh_meta .. ' data-left="true"' end
+  if series.xerr_lower ~= nil then barh_meta = barh_meta .. ' data-xerr="true"' end
   buf[#buf + 1] = '  <g class="series series-barh"' .. barh_meta .. '>'
   for i = 1, #series.x do
     local value = series.x[i]
@@ -1625,6 +1634,31 @@ local function render_barh(series, map_x, map_y, baseline, buf)
       '   <rect class="barh" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s/>',
       util.fmt(left), util.fmt(top), util.fmt(width), util.fmt(height), fill,
       point_edge, util.fmt(point_width), opacity)
+    if series.xerr_lower ~= nil and
+        (i - 1) % (series.errorevery or 1) == 0 then
+      local endpoint = start + value
+      local lower = map_x(endpoint - series.xerr_lower[i])
+      local upper = map_x(endpoint + series.xerr_upper[i])
+      local error_left, error_right = math.min(lower, upper), math.max(lower, upper)
+      local error_color = series.ecolors and series.ecolors[i] or
+        series.ecolor or style.color
+      local error_width = series.elinewidths and series.elinewidths[i] or
+        series.elinewidth or 1
+      local cap = series.capsizes and series.capsizes[i] or
+        series.capsize or 4
+      buf[#buf + 1] = string.format(
+        '   <line class="barh-error" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+        util.fmt(error_left), util.fmt(center), util.fmt(error_right),
+        util.fmt(center), error_color, util.fmt(error_width))
+      if cap > 0 then
+        for _, x in ipairs({ error_left, error_right }) do
+          buf[#buf + 1] = string.format(
+            '   <line class="barh-error-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+            util.fmt(x), util.fmt(center - cap), util.fmt(x),
+            util.fmt(center + cap), error_color, util.fmt(error_width))
+        end
+      end
+    end
     if series.show_values then
       local endpoint = start + value
       local text_x = endpoint >= 0 and (value_x + 4) or (value_x - 4)

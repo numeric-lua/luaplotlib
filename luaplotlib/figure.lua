@@ -364,6 +364,11 @@ local BARH_OPTIONS = {
   edgecolors = true,
   bar_colors = true,
   show_values = true,
+  xerr = true,
+  ecolor = true,
+  elinewidth = true,
+  capsize = true,
+  errorevery = true,
 }
 
 local BROKEN_BARH_OPTIONS = {
@@ -4935,6 +4940,68 @@ function Figure:barh(labels_or_y, values, opts)
   if opts.show_values ~= nil then
     util.check_boolean(opts.show_values, "barh show_values")
   end
+  local xerr_lower, xerr_upper, xerr_asymmetric
+  if opts.xerr ~= nil then
+    xerr_lower, xerr_upper, xerr_asymmetric =
+      error_components(opts.xerr, #values_v, "barh xerr")
+  end
+  local barh_ecolors
+  local barh_ecolor
+  if opts.ecolor ~= nil then
+    if type(opts.ecolor) == "table" then
+      if #opts.ecolor ~= #values_v then
+        fail("barh ecolor array must match the number of bars")
+      end
+      barh_ecolors = {}
+      for i = 1, #opts.ecolor do
+        barh_ecolors[i] = util.check_color(opts.ecolor[i],
+          "barh ecolor[" .. i .. "]")
+      end
+      barh_ecolor = barh_ecolors[1]
+    else
+      barh_ecolor = util.check_color(opts.ecolor, "barh ecolor")
+    end
+  end
+  local barh_elinewidths
+  local barh_elinewidth = 1
+  if type(opts.elinewidth) == "table" then
+    if #opts.elinewidth ~= #values_v then
+      fail("barh elinewidth array must match the number of bars")
+    end
+    barh_elinewidths = {}
+    for i = 1, #opts.elinewidth do
+      barh_elinewidths[i] = util.check_number(opts.elinewidth[i],
+        "barh elinewidth[" .. i .. "]", 0)
+    end
+    barh_elinewidth = barh_elinewidths[1]
+  elseif opts.elinewidth ~= nil then
+    barh_elinewidth = util.check_number(opts.elinewidth,
+      "barh elinewidth", 0)
+  end
+  local barh_capsizes
+  local barh_capsize = 4
+  if type(opts.capsize) == "table" then
+    if #opts.capsize ~= #values_v then
+      fail("barh capsize array must match the number of bars")
+    end
+    barh_capsizes = {}
+    for i = 1, #opts.capsize do
+      barh_capsizes[i] = util.check_number(opts.capsize[i],
+        "barh capsize[" .. i .. "]", 0)
+    end
+    barh_capsize = barh_capsizes[1]
+  elseif opts.capsize ~= nil then
+    barh_capsize = util.check_number(opts.capsize, "barh capsize", 0)
+  end
+  local barh_errorevery = 1
+  if opts.errorevery ~= nil then
+    barh_errorevery = util.check_integer(opts.errorevery,
+      "barh errorevery", 1)
+  end
+  if opts.xerr == nil and (opts.ecolor ~= nil or opts.elinewidth ~= nil or
+      opts.capsize ~= nil or opts.errorevery ~= nil) then
+    fail("barh ecolor, elinewidth, capsize, and errorevery require xerr")
+  end
   local lefts
   if opts.left ~= nil then
     if type(opts.left) == "table" then
@@ -4958,6 +5025,12 @@ function Figure:barh(labels_or_y, values, opts)
   self._series[#self._series + 1] = {
     kind = "barh", x = values_v, y = positions, height = height,
     heights = heights, lefts = lefts, align = align,
+    xerr_lower = xerr_lower, xerr_upper = xerr_upper,
+    xerr_asymmetric = xerr_asymmetric,
+    ecolor = barh_ecolor, ecolors = barh_ecolors,
+    elinewidth = barh_elinewidth, elinewidths = barh_elinewidths,
+    capsize = barh_capsize, capsizes = barh_capsizes,
+    errorevery = barh_errorevery,
     bar_colors = bar_colors, show_values = opts.show_values == true,
     style = { color = color, label = opts.label, alpha = alpha,
       edgecolor = edgecolor, edgecolors = edgecolors,
