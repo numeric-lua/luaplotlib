@@ -230,6 +230,8 @@ local BAR_OPTIONS = {
   series_labels = true,
   colors = true,
   width = true,
+  bottom = true,
+  align = true,
   linewidth = true,
   alpha = true,
   edgecolor = true,
@@ -351,6 +353,8 @@ local BARH_OPTIONS = {
   label = true,
   labels = true,
   height = true,
+  left = true,
+  align = true,
   linewidth = true,
   hatch = true,
   alpha = true,
@@ -3571,9 +3575,42 @@ function Figure:bar(labels_or_x, values, opts, ...)
     util.check_color(opts.color, "bar color")
   end
 
+  local width_fractions
   local width_fraction = 0.8
-  if opts.width ~= nil then
+  if type(opts.width) == "table" then
+    if #opts.width ~= #xv then
+      fail("bar width array must match the number of bars")
+    end
+    width_fractions = {}
+    for index = 1, #opts.width do
+      width_fractions[index] = util.check_number(opts.width[index],
+        "bar width[" .. index .. "]", 0.01, 1)
+    end
+    width_fraction = width_fractions[1]
+  elseif opts.width ~= nil then
     width_fraction = util.check_number(opts.width, "bar width", 0.01, 1)
+  end
+  local align = opts.align or "center"
+  if align ~= "center" and align ~= "edge" then
+    fail("bar align must be 'center' or 'edge'")
+  end
+  local bottoms
+  if opts.bottom ~= nil then
+    if opts.stacked then fail("bar stacked and bottom cannot both be set") end
+    if type(opts.bottom) == "table" then
+      if #opts.bottom ~= #xv then
+        fail("bar bottom array must match the number of bars")
+      end
+      bottoms = {}
+      for index = 1, #opts.bottom do
+        bottoms[index] = util.check_number(opts.bottom[index],
+          "bar bottom[" .. index .. "]")
+      end
+    else
+      local bottom = util.check_number(opts.bottom, "bar bottom")
+      bottoms = {}
+      for index = 1, #xv do bottoms[index] = bottom end
+    end
   end
   local bar_linewidths_series
   local bar_linewidth = 1
@@ -3745,6 +3782,9 @@ function Figure:bar(labels_or_x, values, opts, ...)
     mode = "single"
   end
 
+  if width_fractions ~= nil and (series_count > 1 or mode ~= "single") then
+    fail("bar width arrays require a single, non-grouped series")
+  end
   local group_width = (spacing or 1) * width_fraction
   local bar_width = group_width
   if mode == "grouped" and series_count > 1 then
@@ -3859,6 +3899,9 @@ function Figure:bar(labels_or_x, values, opts, ...)
       x = positions,
       y = series_values[i],
       width = bar_width,
+      widths = width_fractions,
+      bottom = bottoms,
+      align = align,
       category = kind == "categories",
       style = styles[i],
       mode = mode,
@@ -3870,7 +3913,11 @@ function Figure:bar(labels_or_x, values, opts, ...)
     if mode == "grouped" then
       entry.offset = 0
       if series_count > 1 then
-        entry.offset = (i - (series_count + 1) / 2) * bar_width
+        if align == "edge" then
+          entry.offset = -group_width / 2 + (i - 1) * bar_width
+        else
+          entry.offset = (i - (series_count + 1) / 2) * bar_width
+        end
       end
     elseif mode == "stacked" then
       entry.bottom = stacked_bottoms[i]
@@ -4651,9 +4698,29 @@ function Figure:barh(labels_or_y, values, opts)
   if opts.show_values ~= nil then
     util.check_boolean(opts.show_values, "barh show_values")
   end
+  local lefts
+  if opts.left ~= nil then
+    if type(opts.left) == "table" then
+      if #opts.left ~= #values_v then
+        fail("barh left array must match the number of bars")
+      end
+      lefts = {}
+      for i = 1, #opts.left do
+        lefts[i] = util.check_number(opts.left[i], "barh left[" .. i .. "]")
+      end
+    else
+      local left = util.check_number(opts.left, "barh left")
+      lefts = {}
+      for i = 1, #values_v do lefts[i] = left end
+    end
+  end
+  local align = opts.align or "center"
+  if align ~= "center" and align ~= "edge" then
+    fail("barh align must be 'center' or 'edge'")
+  end
   self._series[#self._series + 1] = {
     kind = "barh", x = values_v, y = positions, height = height,
-    heights = heights,
+    heights = heights, lefts = lefts, align = align,
     bar_colors = bar_colors, show_values = opts.show_values == true,
     style = { color = color, label = opts.label, alpha = alpha,
       edgecolor = edgecolor, edgecolors = edgecolors,

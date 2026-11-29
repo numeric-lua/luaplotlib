@@ -413,6 +413,7 @@ for svg in \
   examples/output/stack-baseline.svg \
   examples/output/bar-errors.svg \
   examples/output/bar-linewidth.svg \
+  examples/output/bar-layout.svg \
   examples/output/barh-hatch.svg \
   examples/output/broken-barh.svg \
   examples/output/pie-explode.svg \
@@ -1190,6 +1191,12 @@ barh_edge_colors=$(grep -o 'class="barh"[^>]*stroke="[^"]*"' "$BARH_HATCH" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$barh_edge_colors" -ge 3 ] ||
   fail "$BARH_HATCH should vary bar edge colors"
+grep -q 'class="series series-barh" data-align="edge" data-left="true"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should use edge alignment and per-bar left origins"
+barh_lefts=$(grep -o 'class="barh" x="[^"]*"' "$BARH_HATCH" |
+  sort -u | wc -l | tr -d ' ')
+[ "$barh_lefts" -ge 3 ] ||
+  fail "$BARH_HATCH should vary bar left origins"
 barh_widths=$(grep -o 'class="barh"[^>]*stroke-width="[^"]*"' "$BARH_HATCH" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$barh_widths" -ge 3 ] ||
@@ -1230,6 +1237,20 @@ if grep -Eqi 'nan|inf' "$BAR_ERRORS"; then
 fi
 
 # Bar outlines use the requested three-pixel stroke.
+BAR_LAYOUT=examples/output/bar-layout.svg
+grep -q 'class="series series-bar"' "$BAR_LAYOUT" ||
+  fail "$BAR_LAYOUT has no bar series"
+grep -q 'data-align="edge"' "$BAR_LAYOUT" ||
+  fail "$BAR_LAYOUT should use edge alignment"
+bar_layout_widths=$(grep -o 'class="bar" x="[^"]*" y="[^"]*" width="[^"]*"' "$BAR_LAYOUT" |
+  sed -E 's/.*width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$bar_layout_widths" -ge 3 ] ||
+  fail "$BAR_LAYOUT should vary per-bar widths"
+bar_layout_bottoms=$(grep -o 'class="bar" x="[^"]*" y="[^"]*"' "$BAR_LAYOUT" |
+  sed -E 's/.*y="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$bar_layout_bottoms" -ge 3 ] ||
+  fail "$BAR_LAYOUT should vary per-bar bottoms"
+
 BAR_WIDTH=examples/output/bar-linewidth.svg
 bar_width_rects=$(grep -o 'class="bar"' "$BAR_WIDTH" | wc -l | tr -d ' ')
 [ "$bar_width_rects" -eq 8 ] ||
@@ -1339,7 +1360,7 @@ for svg in "$LINE" "$SUBPLOTS" "$ERRORBAR" "$ECDF" "$AXLINE" "$CONTROLS" "$HIST_
   "$STEM" "$STEM_H" "$QUIVER_CART" "$QUIVER_UV" "$HEXBIN" "$HIST2D" \
   "$SCATTER_COLORS" "$VIOLIN" "$VIOLIN_H" "$STACK_BASELINE" "$BAR_ERRORS" \
   "$STEP_FILL" "$HIST_EDGES" \
-  "$BAR_WIDTH" "$BARS_GROUPED" "$BARH_HATCH" "$ANNOTATIONS" "$BROKEN_BARH" \
+  "$BAR_LAYOUT" "$BAR_WIDTH" "$BARS_GROUPED" "$BARH_HATCH" "$ANNOTATIONS" "$BROKEN_BARH" \
   "$PIE_EXPLODE" "$PIE_ROTATED" "$PIE_COUNTER" "$HEATMAP_EXTENT" \
   "$CONTOUR_COORDS" \
   "$ASPECT" "$MINOR_SUB" "$EVENT" "$HIST_STYLES" "$BOX_H" "$IMSHOW"; do

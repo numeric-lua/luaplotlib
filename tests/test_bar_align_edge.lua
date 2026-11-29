@@ -1,0 +1,22 @@
+local plt = require("luaplotlib")
+
+test("bar align edge places the left edge on numeric x", function()
+  local centered = plt.figure()
+  centered:bar({ 2 }, { 3 }, { width = 0.5 })
+  centered:xlim(1.5, 2.5)
+  local edged = plt.figure()
+  edged:bar({ 2 }, { 3 }, { width = 0.5, align = "edge" })
+  edged:xlim(1.5, 2.5)
+  local function x(fig)
+    return tonumber(fig:to_svg():match('class="bar" x="([%d%.%-]+)"'))
+  end
+  assert_true(x(edged) > x(centered))
+  assert_equal(edged:to_scene().series[1].align, "edge")
+end)
+
+test("bar align validates allowed values", function()
+  local fig = plt.figure()
+  assert_error("align must be 'center' or 'edge'", function()
+    fig:bar({ 1 }, { 2 }, { align = "right" })
+  end)
+end)

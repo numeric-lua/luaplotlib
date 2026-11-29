@@ -311,13 +311,24 @@ local function data_extents(fig, xscale, yscale)
         include_y(series.rows or 1, series_index, 1, "contour")
       end
     elseif series.kind == "barh" then
-      include_x(0, series_index, 1, "barh baseline")
+      if series.lefts == nil then
+        include_x(0, series_index, 1, "barh baseline")
+      end
       for i = 1, #series.x do
-        include_x(series.x[i], series_index, i, "barh value")
-        local half_height = (series.heights and series.heights[i] or
-          series.height) / 2
-        include_y(series.y[i] - half_height, series_index, i, "barh")
-        include_y(series.y[i] + half_height, series_index, i, "barh")
+        local left = series.lefts and series.lefts[i] or 0
+        include_x(left, series_index, i, "barh left")
+        include_x(left + series.x[i], series_index, i, "barh value")
+        local bar_height = series.heights and series.heights[i] or
+          series.height
+        local y0, y1
+        if series.align == "edge" then
+          y0, y1 = series.y[i] - bar_height, series.y[i]
+        else
+          y0 = series.y[i] - bar_height / 2
+          y1 = series.y[i] + bar_height / 2
+        end
+        include_y(y0, series_index, i, "barh")
+        include_y(y1, series_index, i, "barh")
       end
     elseif series.kind == "broken_barh" then
       for index = 1, #series.ranges do
@@ -369,12 +380,18 @@ local function data_extents(fig, xscale, yscale)
         end
       end
     elseif series.kind == "bar" then
-      local half = series.width / 2
       local offset = series.offset or 0
       for i = 1, #series.x do
         local center = series.x[i] + offset
-        local left = center - half
-        local right = center + half
+        local width = series.widths and series.widths[i] or series.width
+        local left, right
+        if series.align == "edge" then
+          left = center
+          right = center + width
+        else
+          left = center - width / 2
+          right = center + width / 2
+        end
         if x_log then
           -- The bar position is data and must be positive. Its left edge is
           -- derived geometry, so it may be clipped to the axis instead of
@@ -393,8 +410,10 @@ local function data_extents(fig, xscale, yscale)
           -- and negative stacks are accumulated separately by the figure.
           local bottom = series.bottom[i]
           local top = bottom + series.y[i]
-          if not y_log then
+          if not y_log and series.mode == "stacked" then
             include_y(0, series_index, i, "bar baseline")
+          end
+          if not y_log then
             include_y(bottom, series_index, i, "bar stack")
             include_y(top, series_index, i, "bar stack top")
           else
@@ -1568,18 +1587,27 @@ local function render_barh(series, map_x, map_y, baseline, buf)
     opacity = string.format(' fill-opacity="%s" stroke-opacity="%s"', a, a)
   end
   local edge = style.edgecolor or "#ffffff"
-  buf[#buf + 1] = '  <g class="series series-barh">'
+  local barh_meta = ""
+  if series.align == "edge" then barh_meta = barh_meta .. ' data-align="edge"' end
+  if series.lefts ~= nil then barh_meta = barh_meta .. ' data-left="true"' end
+  buf[#buf + 1] = '  <g class="series series-barh"' .. barh_meta .. '>'
   for i = 1, #series.x do
     local value = series.x[i]
+    local start = series.lefts and series.lefts[i] or 0
     local center = map_y(series.y[i])
     local bar_height = series.heights and series.heights[i] or series.height
-    local top = center - math.abs(map_y(series.y[i] + bar_height / 2) -
-      map_y(series.y[i] - bar_height / 2)) / 2
     local height = math.abs(map_y(series.y[i] + bar_height / 2) -
       map_y(series.y[i] - bar_height / 2))
-    local value_x = map_x(value)
-    local left = math.min(baseline, value_x)
-    local width = math.abs(value_x - baseline)
+    local top
+    if series.align == "edge" then
+      top = center - height
+    else
+      top = center - height / 2
+    end
+    local value_x = map_x(start + value)
+    local origin_x = map_x(start)
+    local left = math.min(origin_x, value_x)
+    local width = math.abs(value_x - origin_x)
     local fill = series.bar_colors and series.bar_colors[i] or style.color
     if style.hatch then fill = "url(#" .. hatch_id(style.hatch, fill) .. ")" end
     local point_edge = style.edgecolors and style.edgecolors[i] or edge
@@ -1590,8 +1618,9 @@ local function render_barh(series, map_x, map_y, baseline, buf)
       util.fmt(left), util.fmt(top), util.fmt(width), util.fmt(height), fill,
       point_edge, util.fmt(point_width), opacity)
     if series.show_values then
-      local text_x = value >= 0 and (value_x + 4) or (value_x - 4)
-      local anchor = value >= 0 and "start" or "end"
+      local endpoint = start + value
+      local text_x = endpoint >= 0 and (value_x + 4) or (value_x - 4)
+      local anchor = endpoint >= 0 and "start" or "end"
       buf[#buf + 1] = string.format(
         '   <text class="barh-value" x="%s" y="%s" font-size="10" text-anchor="%s" fill="%s">%s</text>',
         util.fmt(text_x), util.fmt(center + 3), anchor, TEXT_COLOR,
@@ -2244,12 +2273,24 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
   end
   local color_meta = series.bar_colors ~= nil and
     ' data-per-bar-colors="true"' or ""
+  if series.align == "edge" then
+    color_meta = color_meta .. ' data-align="edge"'
+  end
   buf[#buf + 1] = string.format('  <g class="series series-bar"%s%s%s>',
     label, yerr_meta, color_meta)
   for i = 1, #series.x do
     local value = series.y[i]
-    local x1 = map_x(series.x[i] + offset - series.width / 2)
-    local x2 = map_x(series.x[i] + offset + series.width / 2)
+    local width = series.widths and series.widths[i] or series.width
+    local left_data, right_data
+    if series.align == "edge" then
+      left_data = series.x[i] + offset
+      right_data = left_data + width
+    else
+      left_data = series.x[i] + offset - width / 2
+      right_data = series.x[i] + offset + width / 2
+    end
+    local x1 = map_x(left_data)
+    local x2 = map_x(right_data)
     local base_y
     local value_y
     if series.bottom ~= nil then

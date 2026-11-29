@@ -476,8 +476,11 @@ figure that already has Cartesian series or annotations.
 
 Horizontal bars for a single numeric series. Category labels are placed on the
 y axis; `bar_colors`, `edgecolors` (one outline color per bar), `show_values`,
-`linewidth` and `height` (one value per bar), and the one-per-call `hatch`
-pattern behave like `bar`.
+`linewidth` and `height` (one value per bar), `left` (one origin per bar), and
+`align = "center" | "edge"` behave like `bar`. With `align = "edge"` the lower
+edge of each horizontal bar is anchored at its y coordinate instead of its
+center. The series exposes `data-align` and `data-left`; scenes export `lefts`
+and `align`.
 
 ### `fig:errorbar(x, y, yerr[, xerr][, opts])`
 
@@ -1048,7 +1051,9 @@ fig:bar({ "Q1", "Q2" }, {
 
 | Option | Type | Default |
 | --- | --- | --- |
-| `width` | number in [0.01, 1] | `0.8` |
+| `width` | number or per-bar array in [0.01, 1] | `0.8` |
+| `bottom` | number or per-bar array, data y origin | `0` |
+| `align` | `"center"` or `"edge"` | `"center"` |
 | `linewidth` | number or per-bar/array-of-arrays outline widths | `1` |
 | `color` | color string | next palette color |
 | `colors` | table of color strings, one per series | palette colors |
@@ -1066,7 +1071,11 @@ fig:bar({ "Q1", "Q2" }, {
 | `capsize` | number ≥ 0, SVG user units | `4` |
 
 `width` is a fraction of the smallest spacing between x positions (or 1 for a
-single bar / categorical position). `linewidth` may be one value, a flat list
+single bar / categorical position). A width array is accepted only for a
+single, non-grouped series. `bottom` floats every bar from a per-bar data
+origin and cannot be combined with `stacked = true`; `align = "edge"` anchors
+the left edge at x instead of centering there. The series exposes `data-align`;
+scenes export `widths`, `bottom`, and `align`. `linewidth` may be one value, a flat list
 with one value per bar, or one list per series; each value controls that bar's
 outline stroke without changing its fill or the automatic range. In grouped mode that width is shared by all series in a group,
 so every group stays centered on its category position. In
@@ -1561,6 +1570,9 @@ includes, but is not limited to:
 - polar quiver headwidth arrays with wrong lengths or negative values
 - errorbar/stem markeredgewidth arrays with wrong lengths or negative values
 - stem markerfacecolor arrays with wrong lengths or invalid colors
+- bar width arrays on grouped or multi-series calls
+- bar bottom/barh left arrays with wrong lengths or stacked bar conflicts
+- invalid bar/barh align values
 - box/violin width arrays with wrong lengths or out-of-range values
 - errorbar markersize/elinewidth arrays with wrong lengths or invalid values
 - eventplot linewidth arrays with wrong lengths or negative values

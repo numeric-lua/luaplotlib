@@ -650,6 +650,24 @@ Polar errorbar `capsize`, Cartesian errorbar `markeredgewidth`, and stem
 `markeredgewidth`/`markerfacecolor` accept scalars or one value per point.
 Polar quiver `headwidth` accepts one ratio per vector.
 
+Bar layout controls are additive:
+
+```lua
+fig:bar({ 1, 2, 3 }, values, {
+  width = { 0.35, 0.6, 0.8 },
+  bottom = { 0.5, 1.2, 0 },
+  align = "edge",
+})
+fig:barh(labels, values, {
+  left = { 0, 0.5, 1 },
+  align = "edge",
+})
+```
+
+`bar.width` accepts one fraction per bar for a single, non-grouped series.
+`bar.bottom` and `barh.left` accept a scalar or one origin per bar.
+`bar.align`/`barh.align` choose center or edge anchoring.
+
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:
 
@@ -971,7 +989,8 @@ title alignment, tick/annotation/legend weights, per-bar heights,
 per-row event line styles, grid layering, contour label styling, marker
 rotation, box median visibility, legend title weight, subplot spacing/margins,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
-stem widths/marker sizes/fills, event
+stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left
+origins/alignment, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
 When
@@ -1135,7 +1154,9 @@ See
   match the full bar count, marker rotation affects only non-circular marker
   shapes, subplot spacing/margins must leave at least 40 pixels per cell, and
   quiver/errorbar/stem style arrays must match their full vector/point count,
-  and stem marker face/edge arrays apply to marker shapes only.
+  and stem marker face/edge arrays apply to marker shapes only. Bar width
+  arrays require a single, non-grouped series; `bar.bottom` cannot be combined
+  with `stacked = true`.
 - **Hexbin uses a regular x-grid.** `gridsize` is a single integer across x and
   rows are derived to keep regular cells; tuple grids, log-count normalization,
   and callback reductions are not supported.

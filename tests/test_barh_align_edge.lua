@@ -1,0 +1,20 @@
+local plt = require("luaplotlib")
+
+test("barh align edge anchors the lower edge at y", function()
+  local centered = plt.figure()
+  centered:barh({ "a" }, { 2 }, { height = 0.4 })
+  local edged = plt.figure()
+  edged:barh({ "a" }, { 2 }, { height = 0.4, align = "edge" })
+  local function y(fig)
+    return tonumber(fig:to_svg():match('class="barh" x="[^"]*" y="([%d%.%-]+)"'))
+  end
+  assert_true(y(edged) < y(centered))
+  assert_equal(edged:to_scene().series[1].align, "edge")
+end)
+
+test("barh align validates allowed values", function()
+  local fig = plt.figure()
+  assert_error("align must be 'center' or 'edge'", function()
+    fig:barh({ "a" }, { 2 }, { align = "top" })
+  end)
+end)

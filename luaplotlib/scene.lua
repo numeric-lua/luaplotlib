@@ -639,17 +639,27 @@ function M.from_figure(figure)
       copy.y = copy_array(series.y)
       copy.height = series.height
       copy.heights = series.heights and copy_array(series.heights) or nil
+      copy.lefts = series.lefts and copy_array(series.lefts) or nil
+      copy.align = series.align or "center"
       copy.bar_colors = series.bar_colors and copy_array(series.bar_colors) or nil
       copy.show_values = series.show_values and true or false
-      if state.xmin == nil or 0 < state.xmin then state.xmin = 0 end
+      if copy.lefts == nil and (state.xmin == nil or 0 < state.xmin) then
+        state.xmin = 0
+      end
       for index = 1, #copy.x do
-        local x = copy.x[index]
-        local y = copy.y[index]
-        if state.xmin == nil or x < state.xmin then state.xmin = x end
+        local left = copy.lefts and copy.lefts[index] or 0
+        local x = left + copy.x[index]
+        if state.xmin == nil or left < state.xmin then state.xmin = left end
         if state.xmax == nil or x > state.xmax then state.xmax = x end
-        local half_height = (copy.heights and copy.heights[index] or
-          copy.height) / 2
-        local low, high = y - half_height, y + half_height
+        local y = copy.y[index]
+        local bar_height = copy.heights and copy.heights[index] or copy.height
+        local low, high
+        if copy.align == "edge" then
+          low, high = y - bar_height, y
+        else
+          low = y - bar_height / 2
+          high = y + bar_height / 2
+        end
         if state.ymin == nil or low < state.ymin then state.ymin = low end
         if state.ymax == nil or high > state.ymax then state.ymax = high end
       end
@@ -805,6 +815,8 @@ function M.from_figure(figure)
       copy.x = copy_array(series.x)
       copy.y = copy_array(series.y)
       copy.width = series.width
+      copy.widths = series.widths and copy_array(series.widths) or nil
+      copy.align = series.align or "center"
       copy.category = series.category
       if series.bar_colors ~= nil then
         copy.bar_colors = copy_array(series.bar_colors)
@@ -841,7 +853,13 @@ function M.from_figure(figure)
       for index = 1, #copy.x do
         local x = copy.x[index] + offset
         local y = copy.y[index]
-        local left, right = x - copy.width / 2, x + copy.width / 2
+        local width = copy.widths and copy.widths[index] or copy.width
+        local left, right
+        if copy.align == "edge" then
+          left, right = x, x + width
+        else
+          left, right = x - width / 2, x + width / 2
+        end
         if state.xmin == nil or left < state.xmin then state.xmin = left end
         if state.xmax == nil or right > state.xmax then state.xmax = right end
         if copy.bottom ~= nil then

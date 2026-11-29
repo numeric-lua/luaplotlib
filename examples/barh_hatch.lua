@@ -28,6 +28,8 @@ fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   linewidth = { 1, 2, 3, 4 },
   hatch = "/",
   height = { 0.5, 0.8, 0.6, 0.9 },
+  left = { 0, 0.5, 1, 0.2 },
+  align = "edge",
   label = "effort",
 })
 fig:title("Horizontal bars with hatching")

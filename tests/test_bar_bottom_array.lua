@@ -1,0 +1,21 @@
+local plt = require("luaplotlib")
+
+test("bar accepts one bottom per bar", function()
+  local fig = plt.figure()
+  fig:bar({ 1, 2 }, { 2, 3 }, { bottom = { 1, 4 } })
+  local scene = fig:to_scene().series[1]
+  assert_equal(scene.bottom[1], 1)
+  assert_equal(scene.bottom[2], 4)
+  assert_equal(scene.top[2], 7)
+  assert_contains(fig:to_svg(), 'class="bar"')
+end)
+
+test("bar bottom arrays validate length and stacked conflict", function()
+  local fig = plt.figure()
+  assert_error("match the number of bars", function()
+    fig:bar({ 1, 2 }, { 2, 3 }, { bottom = { 1 } })
+  end)
+  assert_error("stacked and bottom cannot both", function()
+    fig:bar({ 1, 2 }, { 2, 3 }, { stacked = true, bottom = 1 })
+  end)
+end)

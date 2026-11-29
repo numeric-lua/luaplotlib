@@ -11,6 +11,7 @@ test:
 
 examples:
 	@$(LUA) examples/line.lua
+	@$(LUA) examples/bar_layout.lua
 	@$(LUA) examples/subplots.lua
 	@$(LUA) examples/histogram.lua
 	@$(LUA) examples/errorbar.lua

@@ -344,6 +344,11 @@ local test_files = {
   "test_errorbar_marker_widths.lua",
   "test_stem_marker_widths.lua",
   "test_stem_marker_colors.lua",
+  "test_bar_width_array.lua",
+  "test_bar_bottom_array.lua",
+  "test_bar_align_edge.lua",
+  "test_barh_left_array.lua",
+  "test_barh_align_edge.lua",
   "test_export.lua",
 }
 
