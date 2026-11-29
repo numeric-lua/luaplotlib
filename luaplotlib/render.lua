@@ -1154,7 +1154,9 @@ local function render_quiver(series, map_x, map_y, buf)
         stroke_opacity)
     end
     if head > 1e-9 then
-      local half = head * (style.headwidth or 0.9) / 2
+      local entry_headwidth = style.headwidths and
+        style.headwidths[entry.index] or style.headwidth
+      local half = head * (entry_headwidth or 0.9) / 2
       local px, py = -uy * half, ux * half
       buf[#buf + 1] = string.format(
         '    <polygon class="quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
@@ -1338,7 +1340,7 @@ end
 
 local function render_errorbar(series, map_x, map_y, buf)
   local style = series.style
-  local cap = style.capsize or 4
+  local base_cap = style.capsize or 4
   local base_width = style.elinewidth or 1
   local base_color = style.ecolor or style.color
   local label = ""
@@ -1368,6 +1370,7 @@ local function render_errorbar(series, map_x, map_y, buf)
     if (i - 1) % every == 0 then
       local color = style.ecolors and style.ecolors[i] or base_color
       local width = style.elinewidths and style.elinewidths[i] or base_width
+      local cap = style.capsizes and style.capsizes[i] or base_cap
       local x = map_x(series.x[i])
       local y = series.y[i]
       local yerr_lower = (series.yerr_lower or series.yerr)[i]
@@ -1824,8 +1827,10 @@ local function render_stem(series, map_x, map_y, buf)
           style.linewidth or 1.5), dash, line_opacity)
     end
     if style.marker ~= nil then
+      local marker_size = style.markersizes and style.markersizes[i] or
+        style.markersize or 4
       buf[#buf + 1] = markers.svg(style.marker, "stem-marker", value,
-        position, style.markersize or 4, marker_fill, marker_opacity,
+        position, marker_size, marker_fill, marker_opacity,
         marker_outline)
     end
   end

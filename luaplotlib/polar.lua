@@ -705,8 +705,9 @@ local function render_quiver(series, figure, cfg, geom, buf)
   end
 
   buf[#buf + 1] = string.format(
-    '  <g class="series series-polar-quiver" data-count="%d" data-drawn="%d" data-stride="%d" data-max-arrows="%d" data-scale="%s" data-scale-mode="%s" data-pivot="%s" data-normalize="%s"%s>',
-    #series.theta, drawn, stride, series.max_arrows, util.fmt(scale),
+    '  <g class="series series-polar-quiver" data-count="%d" data-drawn="%d" data-stride="%d" data-max-arrows="%d" data-headwidth="%s" data-scale="%s" data-scale-mode="%s" data-pivot="%s" data-normalize="%s"%s>',
+    #series.theta, drawn, stride, series.max_arrows,
+    util.fmt(style.headwidth or 0.9), util.fmt(scale),
     automatic and "auto" or "explicit", series.pivot,
     series.normalize and "true" or "false", label)
 
@@ -732,7 +733,8 @@ local function render_quiver(series, figure, cfg, geom, buf)
       local tail_y = y - uy * length * pivot
       local tip_x = tail_x + ux * length
       local tip_y = tail_y + uy * length
-      local head = math.min(style.head or 0, length)
+      local entry_head = style.heads and style.heads[index] or style.head
+      local head = math.min(entry_head or 0, length)
       local neck_x = tip_x - ux * head
       local neck_y = tip_y - uy * head
       local angle = math.deg(math.atan2(dy, dx))
@@ -749,7 +751,7 @@ local function render_quiver(series, figure, cfg, geom, buf)
           stroke_opacity)
       end
       if head > 1e-9 then
-        local half = head * 0.45
+        local half = head * (style.headwidth or 0.9) / 2
         local px, py = -uy * half, ux * half
         buf[#buf + 1] = string.format(
           '    <polygon class="polar-quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
@@ -2645,6 +2647,7 @@ local function copy_style(style)
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     markerangles = style.markerangles and copy_array(style.markerangles) or nil,
     headwidth = style.headwidth,
+    headwidths = style.headwidths and copy_array(style.headwidths) or nil,
     heads = style.heads and copy_array(style.heads) or nil,
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
     elinewidths = style.elinewidths and copy_array(style.elinewidths) or nil,

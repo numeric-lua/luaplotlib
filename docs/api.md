@@ -339,7 +339,8 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `color` | color string or per-vector array | next palette color |
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 or per-vector array | `1.2` |
-| `head` | number ≥ 0, SVG user units | `5` |
+| `head` | number ≥ 0 or per-vector array, SVG user units | `5` |
+| `headwidth` | number ≥ 0, head width relative to `head` | `0.9` |
 | `alpha` | number in [0, 1] | `1` |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 
@@ -348,8 +349,8 @@ than `max_arrows`, the renderer keeps indices 1, 1+stride, 1+2*stride, ... with
 `stride = ceil(count / max_arrows)`, so at most `max_arrows` glyphs are drawn.
 Zero-magnitude vectors have no direction and are skipped. The series group
 reports `data-count`, `data-drawn`, `data-stride`, `data-max-arrows`,
-`data-scale`, `data-scale-mode` (`"auto"` or `"explicit"`), `data-pivot`, and
-`data-normalize`; each `polar-quiver-arrow` group reports `data-index`,
+`data-headwidth`, `data-scale`, `data-scale-mode` (`"auto"` or `"explicit"`),
+`data-pivot`, and `data-normalize`; each `polar-quiver-arrow` group reports `data-index`,
 `data-magnitude`, `data-theta`, `data-r`, and the screen-space `data-angle`.
 Arrows are clipped to the polar circle and drawn in series order above
 heatmaps and contours. Labelled quivers participate in `fig:legend()` with an
@@ -496,7 +497,7 @@ upper sides.
 | `markeredgecolor` | color string | no outline |
 | `markeredgewidth` | number ≥ 0 | `1` when an outline is present |
 | `alpha` | number in [0, 1] | `1` |
-| `capsize` | number ≥ 0, in SVG user units | `4` |
+| `capsize` | number ≥ 0 or per-point array, in SVG user units | `4` |
 | `elinewidth` | number ≥ 0 or per-point array | `1` |
 | `ecolor` | color string or per-point array | same as `color` |
 
@@ -586,7 +587,7 @@ the arrows stay legible on linear and log axes.
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 or per-vector array | `1.2` |
 | `head` | number ≥ 0 or per-vector array (SVG user units) | `6` |
-| `headwidth` | number ≥ 0, head width relative to `head` | `0.9` |
+| `headwidth` | number ≥ 0 or per-vector array, relative to `head` | `0.9` |
 | `scale` | positive number | automatic |
 | `pivot` | `"tail"`, `"middle"`, or `"tip"` | `"tail"` |
 | `max_arrows` | integer in [1, 4096] | `512` |
@@ -821,7 +822,7 @@ Stem plot with vertical lines and markers at each point.
 | `base` | finite number, data y coordinate | `0` |
 | `orientation` | `"vertical"` or `"horizontal"` | `"vertical"` |
 | `marker` | marker name, `true`, or `false` | `"circle"` |
-| `markersize` | number > 0 | `4` |
+| `markersize` | number > 0 or per-point array | `4` |
 | `markerfacecolor` | color string | series color |
 | `markeredgecolor` | color string | no outline |
 | `markeredgewidth` | number ≥ 0 | `1` when an outline is present |
@@ -1553,7 +1554,11 @@ includes, but is not limited to:
 - invalid legend title font weights
 - negative subplot wspace/hspace/margins
 - quiver head arrays with wrong lengths or negative values
-- stem linewidth arrays with wrong lengths or negative values
+- stem linewidth or markersize arrays with wrong lengths or invalid values
+- errorbar capsize arrays with wrong lengths or negative values
+- quiver/polar quiver head arrays with wrong lengths or negative values
+- quiver headwidth arrays with wrong lengths or negative values
+- polar quiver headwidth values that are negative
 - box/violin width arrays with wrong lengths or out-of-range values
 - errorbar markersize/elinewidth arrays with wrong lengths or invalid values
 - eventplot linewidth arrays with wrong lengths or negative values
@@ -1806,7 +1811,8 @@ carry `angles`;
 marker-capable line, errorbar, and stem styles may include `markerfacecolor`,
 `markeredgecolor`, and `markeredgewidth`. Scatter styles may include per-point
 `markers`, `alphas`, `edgecolors`, `linewidths`, and `markerangles` arrays. Errorbar styles may
-include per-point `ecolors`, `markersizes`, and `elinewidths`, polar errorbar
+include per-point `ecolors`, `markersizes`, `capsizes`, `headwidths`, and
+`elinewidths`, polar errorbar
 styles use the same arrays, and eventplot styles may include per-row
 `linewidths`; bar/barh/hist/fill/span styles may
 include per-bar/bin `edgecolors` and `linewidths`; include `hatch` when a pattern is active. Step scenes export `fill` and

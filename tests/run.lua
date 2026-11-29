@@ -334,6 +334,11 @@ local test_files = {
   "test_subplots_margins.lua",
   "test_quiver_head_array.lua",
   "test_stem_linewidths.lua",
+  "test_polar_quiver_head_array.lua",
+  "test_polar_quiver_headwidth.lua",
+  "test_errorbar_capsizes.lua",
+  "test_stem_markersizes.lua",
+  "test_quiver_headwidth_array.lua",
   "test_export.lua",
 }
 

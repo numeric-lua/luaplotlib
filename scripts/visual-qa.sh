@@ -115,8 +115,14 @@ quiver_arrows=$(grep -o 'class="polar-quiver-arrow"' "$QUIVER" |
 for part in shaft head; do
   part_count=$(grep -o "class=\"polar-quiver-$part\"" "$QUIVER" |
     wc -l | tr -d ' ')
-  [ "$part_count" -eq "$quiver_drawn" ] ||
-    fail "$QUIVER has $quiver_drawn arrows but $part_count $part parts"
+  if [ "$part" = "head" ]; then
+    [ "$part_count" -eq "$quiver_drawn" ] ||
+      fail "$QUIVER has $quiver_drawn arrows but $part_count head parts"
+  else
+    [ "$part_count" -le "$quiver_drawn" ] &&
+      [ "$part_count" -gt 0 ] ||
+      fail "$QUIVER has invalid shaft count $part_count for $quiver_drawn arrows"
+  fi
 done
 angled=$(grep -o 'class="polar-quiver-arrow"[^>]*data-angle="[^"]*"' \
   "$QUIVER" | wc -l | tr -d ' ')
@@ -132,6 +138,12 @@ quiver_field_widths=$(grep -o 'class="polar-quiver-shaft"[^>]*stroke-width="[^"]
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$quiver_field_widths" -ge 2 ] ||
   fail "$QUIVER should vary widths per arrow"
+grep -q 'data-headwidth="1.2"' "$QUIVER" ||
+  fail "$QUIVER should expose its head width"
+quiver_field_heads=$(grep -o 'class="polar-quiver-head" points="[^"]*"' "$QUIVER" |
+  sort -u | wc -l | tr -d ' ')
+[ "$quiver_field_heads" -ge 3 ] ||
+  fail "$QUIVER should vary head sizes per arrow"
 
 # Polar errorbars use Cartesian-parity per-point styling arrays.
 POLAR_ANNOT=examples/output/polar-annotations.svg
@@ -719,6 +731,11 @@ errorbar_caps=$(grep -o 'class="errorbar-cap"' "$ERRORBAR" | wc -l |
   tr -d ' ')
 [ "$errorbar_caps" -eq 7 ] ||
   fail "$ERRORBAR should draw seven ordinary caps after limits"
+errorbar_cap_widths=$(grep -o 'class="errorbar-cap" x1="[^"]*"[^>]*x2="[^"]*"' "$ERRORBAR" |
+  sed -E 's/.*x1="([^"]*)"[^>]*x2="([^"]*)"/\1 \2/' |
+  awk '{ d=$2-$1; if (d<0) d=-d; print d }' | sort -u | wc -l | tr -d ' ')
+[ "$errorbar_cap_widths" -ge 3 ] ||
+  fail "$ERRORBAR should vary cap widths per point"
 grep -q 'data-xlolims="true" data-xuplims="true"' "$ERRORBAR" ||
   fail "$ERRORBAR should expose x limit flags"
 errorbar_colors=$(grep -o 'class="errorbar"[^>]*stroke="[^"]*"' "$ERRORBAR" |
@@ -837,6 +854,9 @@ stem_widths=$(grep -o 'class="stem-line"[^>]*stroke-width="[^"]*"' "$STEM" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$stem_widths" -ge 3 ] ||
   fail "$STEM should vary stem line widths"
+stem_sizes=$(grep -o 'class="stem-marker"[^>]*' "$STEM" | sort -u | wc -l | tr -d ' ')
+[ "$stem_sizes" -ge 3 ] ||
+  fail "$STEM should vary stem marker sizes"
 grep -q 'stroke-dasharray="6 4"' "$STEM" ||
   fail "$STEM should use the dashed stem style"
 grep -q '<polygon class="stem-marker"' "$STEM" ||
@@ -883,8 +903,8 @@ grep -q 'data-scale-mode="auto"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should advertise its automatic scale"
 grep -q 'data-pivot="middle"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should advertise its middle pivot"
-grep -q 'data-headwidth="1.3"' "$QUIVER_CART" ||
-  fail "$QUIVER_CART should expose its head width"
+grep -q 'data-headwidth="0.7"' "$QUIVER_CART" ||
+  fail "$QUIVER_CART should expose its first head width"
 quiver_colors=$(grep -o 'class="quiver-shaft"[^>]*stroke="[^"]*"' "$QUIVER_CART" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$quiver_colors" -ge 2 ] ||

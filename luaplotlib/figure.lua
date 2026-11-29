@@ -1113,8 +1113,19 @@ function Figure:quiver(x, y, u, v, opts)
   elseif opts.head ~= nil then
     head = util.check_number(opts.head, "quiver head", 0)
   end
+  local headwidths
   local headwidth = 0.9
-  if opts.headwidth ~= nil then
+  if type(opts.headwidth) == "table" then
+    if #opts.headwidth ~= count then
+      fail("quiver headwidth array must match the number of vectors")
+    end
+    headwidths = {}
+    for index = 1, count do
+      headwidths[index] = util.check_number(opts.headwidth[index],
+        "quiver headwidth[" .. index .. "]", 0)
+    end
+    headwidth = headwidths[1]
+  elseif opts.headwidth ~= nil then
     headwidth = util.check_number(opts.headwidth, "quiver headwidth", 0)
   end
   local scale = nil
@@ -1163,6 +1174,7 @@ function Figure:quiver(x, y, u, v, opts)
   style.head = head
   style.heads = heads
   style.headwidth = headwidth
+  style.headwidths = headwidths
   style.colors = point_colors
 
   self._series[#self._series + 1] = {
@@ -1757,9 +1769,25 @@ function Figure:polar_quiver(theta, r, u, v, opts)
     linewidth = util.check_number(opts.linewidth,
       "polar quiver linewidth", 0)
   end
+  local heads
   local head = 5
-  if opts.head ~= nil then
+  if type(opts.head) == "table" then
+    if #opts.head ~= count then
+      fail("polar quiver head array must match the number of vectors")
+    end
+    heads = {}
+    for index = 1, count do
+      heads[index] = util.check_number(opts.head[index],
+        "polar quiver head[" .. index .. "]", 0)
+    end
+    head = heads[1]
+  elseif opts.head ~= nil then
     head = util.check_number(opts.head, "polar quiver head", 0)
+  end
+  local headwidth = 0.9
+  if opts.headwidth ~= nil then
+    headwidth = util.check_number(opts.headwidth,
+      "polar quiver headwidth", 0)
   end
   local scale = nil
   if opts.scale ~= nil then
@@ -1803,6 +1831,8 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   style.linewidths = linewidths
   style.colors = point_colors
   style.head = head
+  style.heads = heads
+  style.headwidth = headwidth
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
@@ -4152,8 +4182,21 @@ function Figure:stem(x, y, opts)
   else
     linewidth = util.check_number(linewidth, "stem linewidth", 0)
   end
+  local markersizes
   local markersize = opts.markersize or 4
-  markersize = util.check_number(markersize, "stem markersize", 0.1)
+  if type(markersize) == "table" then
+    if #markersize ~= #xv then
+      fail("stem markersize array must match the number of points")
+    end
+    markersizes = {}
+    for index = 1, #markersize do
+      markersizes[index] = util.check_number(markersize[index],
+        "stem markersize[" .. index .. "]", 0.1)
+    end
+    markersize = markersizes[1]
+  else
+    markersize = util.check_number(markersize, "stem markersize", 0.1)
+  end
   local marker = "circle"
   if opts.marker ~= nil then marker = checked_marker(opts.marker, "stem") end
   local linestyle = opts.linestyle or "solid"
@@ -4174,6 +4217,7 @@ function Figure:stem(x, y, opts)
   style.linestyle = linestyle
   style.marker = marker
   style.markersize = markersize
+  style.markersizes = markersizes
   checked_marker_style(opts, "stem", style)
   self._series[#self._series + 1] = {
     kind = "stem", x = xv, y = yv, base = base,
@@ -5293,8 +5337,19 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
   elseif opts.markersize ~= nil then
     markersize = util.check_number(opts.markersize, "errorbar markersize", 0.1)
   end
+  local capsizes
   local capsize = 4
-  if opts.capsize ~= nil then
+  if type(opts.capsize) == "table" then
+    if #opts.capsize ~= #xv then
+      fail("errorbar capsize array must match the number of points")
+    end
+    capsizes = {}
+    for index = 1, #opts.capsize do
+      capsizes[index] = util.check_number(opts.capsize[index],
+        "errorbar capsize[" .. index .. "]", 0)
+    end
+    capsize = capsizes[1]
+  elseif opts.capsize ~= nil then
     capsize = util.check_number(opts.capsize, "errorbar capsize", 0)
   end
   local elinewidths
@@ -5347,6 +5402,7 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
   style.markersizes = markersizes
   checked_marker_style(style_opts, "errorbar", style)
   style.capsize = capsize
+  style.capsizes = capsizes
   style.elinewidth = elinewidth
   style.elinewidths = elinewidths
   if style_opts.ecolor ~= nil then

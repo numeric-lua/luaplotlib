@@ -40,7 +40,7 @@ local fig = plt.figure({ width = 800, height = 500 })
 fig:stem(x, y, {
   base = 0.5,
   marker = "diamond",
-  markersize = 5,
+  markersize = { 3.5, 4, 4.5, 5, 5.5, 6, 5.5, 5, 4.5, 4 },
   markerfacecolor = "#ffffff",
   markeredgecolor = "#8c564b",
   markeredgewidth = 1.2,

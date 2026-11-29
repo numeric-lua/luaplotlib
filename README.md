@@ -619,6 +619,20 @@ fig:stem(x, y, { linewidth = { 1, 1.5, 2, 2.5 } })
 Quiver `head` accepts one length per vector, and stem `linewidth` one width per
 point.
 
+Per-vector and per-point styling now also covers quiver heads/head widths,
+errorbar caps, and stem marker sizes:
+
+```lua
+fig:quiver(x, y, u, v, { head = { 4, 6 }, headwidth = { 0.8, 1.4 } })
+fig:polar_quiver(theta, r, u, v, { head = { 3, 5 }, headwidth = 1.2 })
+fig:errorbar(x, y, yerr, nil, { capsize = { 3, 6, 9 } })
+fig:stem(x, y, { markersize = { 3, 4.5, 6 } })
+```
+
+`head` and `headwidth` accept scalars or one value per vector in both quiver
+variants. `errorbar.capsize` and `stem.markersize` accept scalars or one value
+per point.
+
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:
 
@@ -864,8 +878,8 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
 - Symmetric or asymmetric vertical/horizontal error bars with independent lower
   and upper extents, optional `errorevery` decimation, configurable caps, and
   lower/upper and left/right limit arrowheads plus per-point error colors,
-  marker sizes, and error line widths; polar errorbars support the same
-  per-point arrays
+  cap sizes, marker sizes, and error line widths; polar errorbars support the
+  same per-point arrays
 - Linear or base-10 logarithmic `xscale` / `yscale` with automatic decade ticks
   and optional minor tick marks
 - Auto-ranging, 5% data margins, and "nice" 1/2/2.5/5 based linear ticks
@@ -887,8 +901,8 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
 - Stacked areas with `zero`, `sym`, and `wiggle` baselines
 - Cartesian and polar quiver vector fields with data-space or screen-space
   (`uv`) angles, automatic/explicit scaling, pivots, adjustable head width,
-  per-vector colors/line widths/head lengths, normalization, deterministic
-  arrow caps, and legend/scene metadata
+  per-vector colors/line widths/head lengths/head widths, normalization,
+  deterministic arrow caps, and legend/scene metadata
 - Hexagonal and rectangular 2-D binning with minimum counts, value limits,
   explicit or count-based rectangular edges, linear or log count colors,
   explicit or uniform colorbar ticks, and renderer-agnostic cell/count export
@@ -939,7 +953,8 @@ legend marker ordering, polar bar outlines/opacity, pie text weight, legend
 title alignment, tick/annotation/legend weights, per-bar heights,
 per-row event line styles, grid layering, contour label styling, marker
 rotation, box median visibility, legend title weight, subplot spacing/margins,
-per-vector quiver heads, per-point stem widths, event
+per-vector quiver heads/head widths, per-point error caps and stem
+widths/marker sizes, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
 When
@@ -1101,7 +1116,8 @@ See
   extra space in sparse columns. Polar bar arrays must match the full bar
   count, pie/text weights support normal/bold only, `barh` height arrays must
   match the full bar count, marker rotation affects only non-circular marker
-  shapes, and subplot spacing/margins must leave at least 40 pixels per cell.
+  shapes, subplot spacing/margins must leave at least 40 pixels per cell, and
+  quiver/errorbar/stem style arrays must match their full vector/point count.
 - **Hexbin uses a regular x-grid.** `gridsize` is a single integer across x and
   rows are derived to keep regular cells; tuple grids, log-count normalization,
   and callback reductions are not supported.

@@ -37,6 +37,7 @@ local x, y, u, v = {}, {}, {}, {}
 local arrow_colors = {}
 local arrow_widths = {}
 local arrow_heads = {}
+local arrow_headwidths = {}
 local index = 0
 for row = 0, 6 do
   for column = 0, 8 do
@@ -51,6 +52,7 @@ for row = 0, 6 do
       "#1f77b4" or "#f28e2b"
     arrow_widths[index] = 0.8 + 0.25 * ((row + column) % 3)
     arrow_heads[index] = 4 + ((row + column) % 4)
+    arrow_headwidths[index] = 0.7 + 0.2 * ((row + column) % 4)
   end
 end
 
@@ -60,7 +62,7 @@ fig:quiver(x, y, u, v, {
   color = arrow_colors,
   pivot = "middle",
   head = arrow_heads,
-  headwidth = 1.3,
+  headwidth = arrow_headwidths,
   linewidth = arrow_widths,
   max_arrows = 128,
 })
