@@ -246,15 +246,17 @@ same orientation as `fig:polar_heatmap` (rows run outward, columns sweep with
 data theta) and must be at least 2x2. Marching squares runs over the matrix
 corners, so a contour from the same matrix overlays the heatmap extent. The
 projected segments are sampled in `(theta, r)` space and rendered as curved
-paths, clipped to the polar circle. Contours render above heatmaps and below
+paths, clipped to the polar circle. `linewidth` and `linestyle` may provide one
+value per level; scenes export the resolved `linewidth`/`linestyle` on each
+level. Contours render above heatmaps and below
 line/scatter/bar/error-bar series.
 
 | Option | Type | Default |
 | --- | --- | --- |
 | `levels` | positive integer ≤ 50 or non-empty number array | `5` |
 | `color` | color string | next palette color |
-| `linewidth` | number ≥ 0 | `1.5` |
-| `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `linewidth` | number ≥ 0 or one value per level | `1.5` |
+| `linestyle` | style or one style per level | `"solid"` |
 | `alpha` | number in [0, 1] | `1` |
 | `labels` | boolean | `false` |
 | `label` | string | no legend entry |
@@ -942,6 +944,9 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `notch` | boolean | `false` |
 | `whis` | number ≥ 0, IQR fence multiplier | `1.5` |
 | `showfliers` | boolean | `true` |
+| `flier_marker` | marker name or one per sample | `"circle"` |
+| `flier_markersize` | number > 0 or one per sample | `3` |
+| `flier_color` | color string or one per sample | box edge color |
 | `showbox`, `showwhiskers`, `showcaps` | boolean | `true` |
 | `colors` | one color per sample | `color` |
 | `edgecolors` | one outline color per sample | sample color |
@@ -1576,6 +1581,8 @@ includes, but is not limited to:
 - violin bandwidth arrays with wrong lengths or non-positive values
 - contour linewidth/linestyle arrays with wrong lengths or invalid styles
 - quiver/polar quiver alpha arrays with wrong lengths or out-of-range values
+- polar contour style arrays with wrong lengths or invalid styles
+- boxplot flier style arrays with wrong lengths or invalid marker/color values
 - box/violin width arrays with wrong lengths or out-of-range values
 - errorbar markersize/elinewidth arrays with wrong lengths or invalid values
 - eventplot linewidth arrays with wrong lengths or negative values

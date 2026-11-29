@@ -22,9 +22,9 @@ local plt = require("luaplotlib")
 
 local fig = plt.figure({ width = 820, height = 480 })
 fig:boxplot({
-  { 4.1, 4.4, 4.8, 5.0, 5.3, 5.7, 6.0, 6.4 },
-  { 3.2, 3.8, 4.1, 4.6, 5.0, 5.4, 6.1, 8.9 },
-  { 5.2, 5.5, 5.9, 6.2, 6.5, 6.8, 7.1, 7.6 },
+  { 4.1, 4.4, 4.8, 5.0, 5.3, 5.7, 6.0, 6.4, 9.2 },
+  { 3.2, 3.8, 4.1, 4.6, 5.0, 5.4, 6.1, 8.9, 10.4 },
+  { 5.2, 5.5, 5.9, 6.2, 6.5, 6.8, 7.1, 7.6, 9.5 },
 }, {
   labels = { "control", "treatment", "follow-up" },
   orientation = "horizontal",
@@ -35,7 +35,10 @@ fig:boxplot({
   showmeans = true,
   notch = true,
   whis = 1.0,
-  showfliers = false,
+  showfliers = true,
+  flier_marker = { "circle", "square", "diamond" },
+  flier_markersize = { 3, 5, 7 },
+  flier_color = { "#1e3a8a", "#7c2d12", "#14532d" },
   showcaps = false,
   showmedians = false,
 })

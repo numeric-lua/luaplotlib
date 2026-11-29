@@ -58,7 +58,8 @@ fig:polar_heatmap(values, {
 fig:polar_contour(values, {
   levels = { -0.6, -0.2, 0.2, 0.6 },
   color = "#111111",
-  linewidth = 1.4,
+  linewidth = { 1.0, 1.4, 2.0, 2.6 },
+  linestyle = { "solid", "dashed", "dotted", "solid" },
   labels = true,
   label = "isolines",
 })

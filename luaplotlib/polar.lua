@@ -1493,12 +1493,6 @@ end
 local function render_contour(contour, figure, cfg, geom, buf, occupied)
   local style = contour.style
   local plans = {}
-  local dash = ""
-  if style.linestyle == "dashed" then
-    dash = ' stroke-dasharray="6 4"'
-  elseif style.linestyle == "dotted" then
-    dash = ' stroke-dasharray="1.5 3"'
-  end
   local opacity = style.alpha < 1 and
     string.format(' stroke-opacity="%s"', util.fmt(style.alpha)) or ""
   local label = ""
@@ -1515,6 +1509,14 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
     util.fmt(contour.theta_min), util.fmt(contour.theta_max), label)
 
   for _, level_data in ipairs(contour.levels) do
+    local level_style = level_data.linestyle or style.linestyle
+    local dash = ""
+    if level_style == "dashed" then
+      dash = ' stroke-dasharray="6 4"'
+    elseif level_style == "dotted" then
+      dash = ' stroke-dasharray="1.5 3"'
+    end
+    local level_width = level_data.linewidth or style.linewidth
     buf[#buf + 1] = string.format(
       '   <g class="polar-contour-level" data-level="%s">',
       util.fmt(level_data.level))
@@ -1544,7 +1546,7 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
       buf[#buf + 1] = string.format(
         '    <path class="polar-contour-line" d="M %s L %s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"%s%s/>',
         points[1], table.concat(points, " L ", 2), style.color,
-        util.fmt(style.linewidth), dash, opacity)
+        util.fmt(level_width), dash, opacity)
     end
     local plan = contour_label_plan(figure, cfg, geom, contour, level_data,
       occupied)
@@ -2768,6 +2770,8 @@ local function contour_scene_levels(contour, outer, figure, cfg)
       level = level_data.level,
       segments = segments,
       label = label,
+      linewidth = level_data.linewidth,
+      linestyle = level_data.linestyle,
     }
   end
   return levels

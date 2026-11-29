@@ -2201,16 +2201,15 @@ local function render_box(series, map_x, map_y, buf)
   end
 
   if series.showfliers ~= false then
+    local flier_marker = series.flier_marker or "circle"
+    local flier_size = series.flier_size or 3
+    local flier_color = series.flier_color or "#ffffff"
+    local outline = string.format(' stroke="%s" stroke-width="1.5"', edge)
     for _, value in ipairs(series.outliers) do
-      if horizontal then
-        buf[#buf + 1] = string.format(
-          '   <circle class="box-outlier" cx="%s" cy="%s" r="3" fill="none" stroke="%s" stroke-width="1.5"/>',
-          util.fmt(map_x(value)), util.fmt(center), edge)
-      else
-        buf[#buf + 1] = string.format(
-          '   <circle class="box-outlier" cx="%s" cy="%s" r="3" fill="none" stroke="%s" stroke-width="1.5"/>',
-          util.fmt(center), util.fmt(map_y(value)), edge)
-      end
+      local x = horizontal and map_x(value) or center
+      local y = horizontal and center or map_y(value)
+      buf[#buf + 1] = markers.svg(flier_marker, "box-outlier",
+        x, y, flier_size, flier_color, "", outline)
     end
   end
   buf[#buf + 1] = '  </g>'

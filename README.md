@@ -685,6 +685,25 @@ Violin `bandwidth` accepts one value per sample. Contour `linewidth` and
 `linestyle` accept one value per level. Cartesian and polar quiver `alpha`
 accept one value per vector.
 
+Polar contours and boxplot fliers are array-aware too:
+
+```lua
+fig:polar_contour(values, {
+  levels = { -0.6, 0.2, 0.6 },
+  linewidth = { 1, 1.8, 2.6 },
+  linestyle = { "solid", "dashed", "dotted" },
+})
+fig:boxplot(samples, {
+  flier_marker = { "circle", "square", "diamond" },
+  flier_markersize = { 3, 5, 7 },
+  flier_color = { "#1e3a8a", "#7c2d12", "#14532d" },
+})
+```
+
+Polar contour `linewidth`/`linestyle` accept one value per level. Boxplot
+`flier_marker`, `flier_markersize`, and `flier_color` accept one value per
+sample.
+
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:
 
@@ -1008,7 +1027,8 @@ per-row event line styles, grid layering, contour label styling, marker
 rotation, box median visibility, legend title weight, subplot spacing/margins,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
 stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left
-origins/alignment, violin bandwidths, contour level styles, quiver opacity, event
+origins/alignment, violin bandwidths, contour level styles, quiver opacity,
+boxplot flier styles, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
 When
@@ -1175,7 +1195,8 @@ See
   and stem marker face/edge arrays apply to marker shapes only. Bar width
   arrays require a single, non-grouped series; `bar.bottom` cannot be combined
   with `stacked = true`. Violin bandwidth, contour style, and quiver alpha
-  arrays must match their full sample/level/vector count.
+  arrays must match their full sample/level/vector count, including boxplot
+  flier style arrays.
 - **Hexbin uses a regular x-grid.** `gridsize` is a single integer across x and
   rows are derived to keep regular cells; tuple grids, log-count normalization,
   and callback reductions are not supported.

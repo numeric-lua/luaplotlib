@@ -53,6 +53,14 @@ rotated_count=$(grep -o \
   'class="polar-contour-label"[^>]*transform="rotate([^"]*)"' "$CONTOUR" |
   wc -l | tr -d ' ')
 [ "$label_count" -gt 0 ] || fail "$CONTOUR has no contour labels"
+polar_contour_widths=$(grep -o 'class="polar-contour-line"[^>]*stroke-width="[^"]*"' "$CONTOUR" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$polar_contour_widths" -ge 3 ] ||
+  fail "$CONTOUR should vary contour line widths"
+grep -q 'class="polar-contour-line"[^>]*stroke-dasharray="6 4"' "$CONTOUR" ||
+  fail "$CONTOUR should draw dashed contour levels"
+grep -q 'class="polar-contour-line"[^>]*stroke-dasharray="1.5 3"' "$CONTOUR" ||
+  fail "$CONTOUR should draw dotted contour levels"
 [ "$rotated_count" -eq "$label_count" ] ||
   fail "$CONTOUR has $label_count contour labels but only $rotated_count are rotated"
 
@@ -654,15 +662,26 @@ grep -q 'data-notch="true"' "$BOX_H" ||
 box_notches=$(grep -o 'class="box box-notch"' "$BOX_H" | wc -l | tr -d ' ')
 [ "$box_notches" -eq 3 ] ||
   fail "$BOX_H should draw three notched box polygons"
+box_outliers=$(grep -o 'class="box-outlier"' "$BOX_H" | wc -l | tr -d ' ')
+[ "$box_outliers" -ge 3 ] ||
+  fail "$BOX_H should draw styled fliers"
+box_flier_colors=$(grep -o 'class="box-outlier"[^>]*fill="[^"]*"' "$BOX_H" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$box_flier_colors" -ge 2 ] ||
+  fail "$BOX_H should vary flier colors"
+grep -q '<rect class="box-outlier"' "$BOX_H" ||
+  fail "$BOX_H should draw square fliers"
+grep -q '<polygon class="box-outlier"' "$BOX_H" ||
+  fail "$BOX_H should draw diamond fliers"
 box_widths=$(grep -o 'class="series series-box"[^>]*data-width="[^"]*"' "$BOX_H" |
   sed -E 's/.*data-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$box_widths" -eq 3 ] ||
   fail "$BOX_H should use three distinct box widths"
-grep -q 'data-whis="1" data-showfliers="false"' "$BOX_H" ||
+grep -q 'data-whis="1" data-showfliers="true"' "$BOX_H" ||
   fail "$BOX_H should expose whisker and flier controls"
 box_fliers=$(grep -o 'class="box-outlier"' "$BOX_H" | wc -l | tr -d ' ' || true)
-[ "$box_fliers" -eq 0 ] ||
-  fail "$BOX_H should hide its outliers"
+[ "$box_fliers" -ge 3 ] ||
+  fail "$BOX_H should draw styled outliers"
 grep -q 'data-showcaps="false"' "$BOX_H" ||
   fail "$BOX_H should hide its caps"
 box_caps=$(grep -o 'class="box-cap"' "$BOX_H" | wc -l | tr -d ' ' || true)

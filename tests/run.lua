@@ -354,6 +354,11 @@ local test_files = {
   "test_contour_linestyles.lua",
   "test_quiver_alphas.lua",
   "test_polar_quiver_alphas.lua",
+  "test_polar_contour_linewidths.lua",
+  "test_polar_contour_linestyles.lua",
+  "test_box_flier_sizes.lua",
+  "test_box_flier_colors.lua",
+  "test_box_flier_markers.lua",
   "test_export.lua",
 }
 

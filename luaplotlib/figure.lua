@@ -445,6 +445,9 @@ local BOX_OPTIONS = {
   showbox = true,
   showwhiskers = true,
   showcaps = true,
+  flier_marker = true,
+  flier_markersize = true,
+  flier_color = true,
   colors = true,
   edgecolors = true,
   alpha = true,
@@ -2202,12 +2205,36 @@ function Figure:polar_contour(values, opts)
       "polar contour levels[" .. index .. "]")
   end
 
+  local linewidths
   local linewidth = 1.5
-  if opts.linewidth ~= nil then
+  if type(opts.linewidth) == "table" then
+    if #opts.linewidth ~= #checked_levels then
+      fail("polar contour linewidth array must match the number of levels")
+    end
+    linewidths = {}
+    for index = 1, #opts.linewidth do
+      linewidths[index] = util.check_number(opts.linewidth[index],
+        "polar contour linewidth[" .. index .. "]", 0)
+    end
+    linewidth = linewidths[1]
+  elseif opts.linewidth ~= nil then
     linewidth = util.check_number(opts.linewidth, "polar contour linewidth", 0)
   end
+  local linestyles
   local linestyle = opts.linestyle or "solid"
-  if type(linestyle) ~= "string" or not LINESTYLES[linestyle] then
+  if type(linestyle) == "table" then
+    if #linestyle ~= #checked_levels then
+      fail("polar contour linestyle array must match the number of levels")
+    end
+    linestyles = {}
+    for index = 1, #linestyle do
+      if not LINESTYLES[linestyle[index]] then
+        fail("polar contour linestyle must be one of solid, dashed, dotted, or none")
+      end
+      linestyles[index] = linestyle[index]
+    end
+    linestyle = linestyles[1]
+  elseif not LINESTYLES[linestyle] then
     fail("polar contour linestyle must be one of solid, dashed, dotted, or none")
   end
   local alpha = 1
@@ -2281,6 +2308,8 @@ function Figure:polar_contour(values, opts)
     level_data[#level_data + 1] = {
       level = level,
       segments = segments,
+      linewidth = linewidths and linewidths[level_index] or linewidth,
+      linestyle = linestyles and linestyles[level_index] or linestyle,
     }
   end
 
@@ -5112,6 +5141,50 @@ function Figure:boxplot(values, opts)
   elseif opts.alpha ~= nil then
     alpha_value = util.check_alpha(opts.alpha, "boxplot alpha")
   end
+  local flier_markers, flier_sizes, flier_colors
+  local flier_marker = "circle"
+  if type(opts.flier_marker) == "table" then
+    if #opts.flier_marker ~= #samples then
+      fail("boxplot flier_marker array must match the number of samples")
+    end
+    flier_markers = {}
+    for index = 1, #samples do
+      flier_markers[index] = checked_marker(opts.flier_marker[index],
+        "boxplot flier_marker")
+    end
+    flier_marker = flier_markers[1]
+  elseif opts.flier_marker ~= nil then
+    flier_marker = checked_marker(opts.flier_marker, "boxplot flier_marker")
+  end
+  local flier_size = 3
+  if type(opts.flier_markersize) == "table" then
+    if #opts.flier_markersize ~= #samples then
+      fail("boxplot flier_markersize array must match the number of samples")
+    end
+    flier_sizes = {}
+    for index = 1, #samples do
+      flier_sizes[index] = util.check_number(opts.flier_markersize[index],
+        "boxplot flier_markersize[" .. index .. "]", 0.1)
+    end
+    flier_size = flier_sizes[1]
+  elseif opts.flier_markersize ~= nil then
+    flier_size = util.check_number(opts.flier_markersize,
+      "boxplot flier_markersize", 0.1)
+  end
+  if type(opts.flier_color) == "table" then
+    if #opts.flier_color ~= #samples then
+      fail("boxplot flier_color array must match the number of samples")
+    end
+    flier_colors = {}
+    for index = 1, #samples do
+      flier_colors[index] = util.check_color(opts.flier_color[index],
+        "boxplot flier_color[" .. index .. "]")
+    end
+  elseif opts.flier_color ~= nil then
+    local color = util.check_color(opts.flier_color, "boxplot flier_color")
+    flier_colors = {}
+    for index = 1, #samples do flier_colors[index] = color end
+  end
   local color = opts.color and util.check_color(opts.color, "boxplot color") or
     colors.next(self._color_serial)
   if opts.color == nil then self._color_serial = self._color_serial + 1 end
@@ -5169,6 +5242,9 @@ function Figure:boxplot(values, opts)
     self._series[#self._series + 1] = {
       kind = "box", position = index,
       width = widths and widths[index] or width,
+      flier_marker = flier_markers and flier_markers[index] or flier_marker,
+      flier_size = flier_sizes and flier_sizes[index] or flier_size,
+      flier_color = flier_colors and flier_colors[index] or nil,
       orientation = orientation, mean = mean,
       showmeans = showmeans, meanline = meanline,
       notch = notch, notch_low = notch_low, notch_high = notch_high,

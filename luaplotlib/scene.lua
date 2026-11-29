@@ -738,6 +738,9 @@ function M.from_figure(figure)
       copy.median = series.median
       copy.q3 = series.q3
       copy.showmedians = series.showmedians ~= false
+      copy.flier_marker = series.flier_marker or "circle"
+      copy.flier_size = series.flier_size or 3
+      copy.flier_color = series.flier_color
       copy.notch = series.notch and true or false
       copy.notch_low = series.notch_low
       copy.notch_high = series.notch_high

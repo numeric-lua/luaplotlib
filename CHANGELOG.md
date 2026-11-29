@@ -189,7 +189,12 @@
 - `fig:contour` accepts `linewidth` as one value per level;
 - `fig:contour` accepts `linestyle` as one value per level;
 - `fig:quiver` accepts `alpha` as one value per vector;
-- `fig:polar_quiver` accepts `alpha` as one value per vector.
+- `fig:polar_quiver` accepts `alpha` as one value per vector;
+- `fig:polar_contour` accepts `linewidth` as one value per level;
+- `fig:polar_contour` accepts `linestyle` as one value per level;
+- `fig:boxplot` accepts `flier_marker` as one marker per sample;
+- `fig:boxplot` accepts `flier_markersize` as one size per sample;
+- `fig:boxplot` accepts `flier_color` as one color per sample.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
@@ -199,16 +204,17 @@
   widths/opacity/styles, box visibility, quiver heads/head widths/line widths,
   stem widths/marker sizes/marker edges/fills, bar widths/bottoms/alignment,
   barh left origins/alignment, violin bandwidths, contour level widths/styles,
-  quiver opacity, polar error/vector/bar arrays, polar error caps and polar
-  quiver head/headwidth arrays, errorbar marker outlines, subplot
-  spacing/margins, grid layering, contour label styling,
+  quiver opacity, boxplot flier markers/sizes/colors, polar error/vector/bar
+  arrays, polar contour styles, polar error caps and polar quiver
+  head/headwidth arrays, errorbar marker outlines, subplot spacing/margins,
+  grid layering, contour label styling,
   axis-label/tick/annotation/legend typography and weight, independent legend
   title sizes/weights/alignment, marker-first ordering, legend spacing,
   errorbar/stem marker styling and x/y limits, horizontal stems/violins,
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 670
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 680
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies.
 
