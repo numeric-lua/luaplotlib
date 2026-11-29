@@ -720,6 +720,21 @@ fig:surface(x, y, z, { linewidth = 0.8 })
 zoom out. `box_aspect` scales x/y/z independently. `plot`, `scatter`, and
 `surface` accept their per-series line width, marker size, and wireframe width.
 
+Pie slice styling and label distances also accept per-slice arrays:
+
+```lua
+fig:pie(values, {
+  edgecolors = { "#12354d", "#7c2d12", "#14532d" },
+  linewidth = { 1, 2, 3 },
+  hatch = { "/", ".", "x" },
+  labeldistance = { 1.1, 1.25, 1.4 },
+  pctdistance = { 0.45, 0.55, 0.65 },
+})
+```
+
+`edgecolors`, `linewidth`, `hatch`, `labeldistance`, and `pctdistance` accept
+one value per slice. Hatch patterns are generated per slice color.
+
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:
 
@@ -944,13 +959,14 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
   including multi-series grouped and stacked bars, per-bar color lists,
   configurable outline widths and hatches, and symmetric/asymmetric error bars
 - Pie and donut charts with exploded slices, soft shadows, per-slice opacity,
-  configurable clockwise/counterclockwise direction, wedge outlines,
-  styled/weighted/rotated labels, and distance-tuned percentage annotations
+  configurable clockwise/counterclockwise direction, per-slice wedge colors,
+  outlines/widths, hatches, styled/weighted/rotated labels, and per-slice
+  label/percentage distances
 - Empirical CDFs with post-step rendering and an optional complementary curve
 - Vertical or horizontal box-and-whisker plots with optional notches, mean
   markers, or mean lines
 - Vertical or horizontal Gaussian-kernel violin plots with per-sample widths,
-  colors, edge colors, and opacity, configurable bandwidth, positions,
+  colors, edge colors, and opacity, per-sample bandwidths, positions,
   quartiles, medians, extrema, and optional mean marks
 - Vertical or horizontal event lanes with per-row offsets, lengths, colors,
   axis labels, line styles, and scene export
@@ -1044,7 +1060,8 @@ rotation, box median visibility, legend title weight, subplot spacing/margins,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
 stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left
 origins/alignment, violin bandwidths, contour level styles, quiver opacity,
-boxplot flier styles, 3-D camera/aspect and series sizes, event
+boxplot flier styles, pie slice styles/distances, 3-D camera/aspect and series
+sizes, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
 When
@@ -1213,7 +1230,7 @@ See
   arrays require a single, non-grouped series; `bar.bottom` cannot be combined
   with `stacked = true`. Violin bandwidth, contour style, and quiver alpha
   arrays must match their full sample/level/vector count, including boxplot
-  flier style arrays.
+  flier and pie slice style arrays.
 - **Hexbin uses a regular x-grid.** `gridsize` is a single integer across x and
   rows are derived to keep regular cells; tuple grids, log-count normalization,
   and callback reductions are not supported.

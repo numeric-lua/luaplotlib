@@ -29,8 +29,11 @@ fig:pie({ 34, 26, 22, 18 }, {
   explode = { 0.08, 0.04, 0.0, 0.12 },
   shadow = true,
   autopct = true,
-  labeldistance = 1.14,
-  pctdistance = 0.55,
+  labeldistance = { 1.12, 1.22, 1.16, 1.3 },
+  pctdistance = { 0.4, 0.5, 0.45, 0.6 },
+  edgecolors = { "#12354d", "#7c2d12", "#14532d", "#581c87" },
+  linewidth = { 1, 2, 3, 4 },
+  hatch = { "/", ".", "x", "/" },
 })
 fig:title("Effort by phase")
 

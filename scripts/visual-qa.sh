@@ -1346,6 +1346,31 @@ pie_percent=$(grep -o 'class="pie-percent"' "$PIE_EXPLODE" | wc -l |
   tr -d ' ')
 [ "$pie_percent" -eq 4 ] ||
   fail "$PIE_EXPLODE should label every slice percentage"
+pie_widths=$(grep -o 'class="pie-slice"[^>]*stroke-width="[^"]*"' "$PIE_EXPLODE" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$pie_widths" -eq 4 ] ||
+  fail "$PIE_EXPLODE should vary slice outline widths"
+pie_edges=$(grep -o 'class="pie-slice"[^>]*stroke="[^"]*"' "$PIE_EXPLODE" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$pie_edges" -ge 3 ] ||
+  fail "$PIE_EXPLODE should vary slice outline colors"
+pie_patterns=$(grep -o '<pattern id="hatch-' "$PIE_EXPLODE" | wc -l | tr -d ' ')
+[ "$pie_patterns" -eq 4 ] ||
+  fail "$PIE_EXPLODE should define one hatch pattern per slice"
+pie_hatched=$(grep -o 'class="pie-slice"[^>]*fill="url(#hatch-' "$PIE_EXPLODE" |
+  wc -l | tr -d ' ')
+[ "$pie_hatched" -eq 4 ] ||
+  fail "$PIE_EXPLODE should fill every slice with its hatch"
+pie_label_lengths=$(grep -o 'class="pie-label-line" x1="[^"]*" y1="[^"]*" x2="[^"]*" y2="[^"]*"' "$PIE_EXPLODE" |
+  sed -E 's/.*x1="([^"]*)" y1="([^"]*)" x2="([^"]*)" y2="([^"]*)"/\1 \2 \3 \4/' |
+  awk '{ dx=$3-$1; dy=$4-$2; printf "%.2f\n", sqrt(dx*dx+dy*dy) }' |
+  sort -u | wc -l | tr -d ' ')
+[ "$pie_label_lengths" -ge 3 ] ||
+  fail "$PIE_EXPLODE should vary slice label distances"
+pie_pct_positions=$(grep -o 'class="pie-percent" x="[^"]*" y="[^"]*"' "$PIE_EXPLODE" |
+  sort -u | wc -l | tr -d ' ')
+[ "$pie_pct_positions" -eq 4 ] ||
+  fail "$PIE_EXPLODE should vary percentage distances"
 
 PIE_ROTATED=examples/output/pie-rotated.svg
 grep -q 'data-rotatelabels="true"' "$PIE_ROTATED" ||
@@ -1381,7 +1406,7 @@ pie_alphas=$(grep -o 'class="pie-slice"[^>]*fill-opacity="[^"]*"' "$PIE_COUNTER"
   sed -E 's/.*fill-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$pie_alphas" -ge 3 ] ||
   fail "$PIE_COUNTER should vary slice opacity"
-grep -q 'data-labeldistance="1.14" data-pctdistance="0.55"' "$PIE_EXPLODE" ||
+grep -q 'data-labeldistance="1.12" data-pctdistance="0.4"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should expose its label and percentage distances"
 
 # Equal aspect must produce a square plot box.

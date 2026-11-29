@@ -241,7 +241,13 @@ function M.from_figure(figure)
       inner_radius = figure._pie.inner_radius,
       shadow = figure._pie.shadow and true or false,
       edgecolor = figure._pie.edgecolor or "#ffffff",
+      edgecolors = figure._pie.edgecolors and
+        copy_array(figure._pie.edgecolors) or nil,
       linewidth = figure._pie.linewidth or 1.5,
+      linewidths = figure._pie.linewidths and
+        copy_array(figure._pie.linewidths) or nil,
+      hatches = figure._pie.hatches and
+        copy_array(figure._pie.hatches) or nil,
       labelsize = figure._pie.labelsize or 12,
       labelcolor = figure._pie.labelcolor or "#222222",
       labelweight = figure._pie.labelweight or "normal",
@@ -251,7 +257,11 @@ function M.from_figure(figure)
       counterclock = figure._pie.counterclock and true or false,
       alphas = figure._pie.alphas and copy_array(figure._pie.alphas) or nil,
       labeldistance = figure._pie.labeldistance or 1.08,
+      labeldistances = figure._pie.labeldistances and
+        copy_array(figure._pie.labeldistances) or nil,
       pctdistance = figure._pie.pctdistance or 0.64,
+      pctdistances = figure._pie.pctdistances and
+        copy_array(figure._pie.pctdistances) or nil,
       rotatelabels = figure._pie.rotatelabels and true or false,
       slices = {},
     }

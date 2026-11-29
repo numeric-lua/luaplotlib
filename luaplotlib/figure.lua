@@ -335,7 +335,9 @@ local PIE_OPTIONS = {
   explode = true,
   shadow = true,
   edgecolor = true,
+  edgecolors = true,
   linewidth = true,
+  hatch = true,
   labelsize = true,
   labelcolor = true,
   labelweight = true,
@@ -4558,9 +4560,55 @@ function Figure:pie(values, opts)
   end
   local edgecolor = opts.edgecolor and
     util.check_color(opts.edgecolor, "pie edgecolor") or "#ffffff"
+  local edgecolors
+  if opts.edgecolors ~= nil then
+    if type(opts.edgecolors) ~= "table" or
+        #opts.edgecolors ~= #values_v then
+      fail("pie edgecolors must have one entry per slice")
+    end
+    edgecolors = {}
+    for index = 1, #opts.edgecolors do
+      edgecolors[index] = util.check_color(opts.edgecolors[index],
+        "pie edgecolors[" .. index .. "]")
+    end
+  end
+  local linewidths
   local linewidth = 1.5
-  if opts.linewidth ~= nil then
+  if type(opts.linewidth) == "table" then
+    if #opts.linewidth ~= #values_v then
+      fail("pie linewidth array must have one entry per slice")
+    end
+    linewidths = {}
+    for index = 1, #opts.linewidth do
+      linewidths[index] = util.check_number(opts.linewidth[index],
+        "pie linewidth[" .. index .. "]", 0)
+    end
+    linewidth = linewidths[1]
+  elseif opts.linewidth ~= nil then
     linewidth = util.check_number(opts.linewidth, "pie linewidth", 0)
+  end
+  local hatches
+  if opts.hatch ~= nil then
+    if type(opts.hatch) == "string" then
+      if not HATCH_TYPES[opts.hatch] then
+        fail("pie hatch must be /, \\, |, -, +, x, ., or o")
+      end
+      hatches = {}
+      for index = 1, #values_v do hatches[index] = opts.hatch end
+    elseif type(opts.hatch) == "table" then
+      if #opts.hatch ~= #values_v then
+        fail("pie hatch array must have one entry per slice")
+      end
+      hatches = {}
+      for index = 1, #opts.hatch do
+        if not HATCH_TYPES[opts.hatch[index]] then
+          fail("pie hatch must be /, \\, |, -, +, x, ., or o")
+        end
+        hatches[index] = opts.hatch[index]
+      end
+    else
+      fail("pie hatch must be a string or a table")
+    end
   end
   local labelsize = 12
   if opts.labelsize ~= nil then
@@ -4588,13 +4636,35 @@ function Figure:pie(values, opts)
     end
     pctweight = opts.pctweight
   end
+  local labeldistances
   local labeldistance = 1.08
-  if opts.labeldistance ~= nil then
+  if type(opts.labeldistance) == "table" then
+    if #opts.labeldistance ~= #values_v then
+      fail("pie labeldistance array must have one entry per slice")
+    end
+    labeldistances = {}
+    for index = 1, #opts.labeldistance do
+      labeldistances[index] = util.check_number(opts.labeldistance[index],
+        "pie labeldistance[" .. index .. "]", 0.01, 2)
+    end
+    labeldistance = labeldistances[1]
+  elseif opts.labeldistance ~= nil then
     labeldistance = util.check_number(opts.labeldistance,
       "pie labeldistance", 0.01, 2)
   end
+  local pctdistances
   local pctdistance = 0.64
-  if opts.pctdistance ~= nil then
+  if type(opts.pctdistance) == "table" then
+    if #opts.pctdistance ~= #values_v then
+      fail("pie pctdistance array must have one entry per slice")
+    end
+    pctdistances = {}
+    for index = 1, #opts.pctdistance do
+      pctdistances[index] = util.check_number(opts.pctdistance[index],
+        "pie pctdistance[" .. index .. "]", 0.01, 2)
+    end
+    pctdistance = pctdistances[1]
+  elseif opts.pctdistance ~= nil then
     pctdistance = util.check_number(opts.pctdistance,
       "pie pctdistance", 0.01, 2)
   end
@@ -4640,10 +4710,12 @@ function Figure:pie(values, opts)
   self._pie = {
     slices = slices, radius = radius, inner_radius = inner,
     autopct = autopct, shadow = shadow, legend = legend,
-    edgecolor = edgecolor, linewidth = linewidth,
+    edgecolor = edgecolor, edgecolors = edgecolors,
+    linewidth = linewidth, linewidths = linewidths, hatches = hatches,
     labelsize = labelsize, labelcolor = labelcolor, labelweight = labelweight,
     pctsize = pctsize, pctcolor = pctcolor, pctweight = pctweight,
-    labeldistance = labeldistance, pctdistance = pctdistance,
+    labeldistance = labeldistance, labeldistances = labeldistances,
+    pctdistance = pctdistance, pctdistances = pctdistances,
     rotatelabels = rotatelabels, counterclock = counterclock,
     alphas = alphas,
   }

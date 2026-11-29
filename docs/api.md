@@ -113,12 +113,14 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `shadow` | boolean | `false` |
 | `alpha` | number or one value per slice in [0, 1] | `1` |
 | `edgecolor` | color string | `#ffffff` |
-| `linewidth` | number ≥ 0 | `1.5` |
+| `edgecolors` | one outline color per slice | `edgecolor` |
+| `linewidth` | number ≥ 0 or one value per slice | `1.5` |
+| `hatch` | hatch string or one per slice | none |
 | `labelsize` / `pctsize` | number > 0 | `12` |
 | `labelcolor` / `pctcolor` | color string | `#222222` / `#ffffff` |
 | `labelweight` / `pctweight` | `"normal"` or `"bold"` | `"normal"` |
-| `labeldistance` | number in [0.01, 2], radius multiplier | `1.08` |
-| `pctdistance` | number in [0.01, 2], radius multiplier | `0.64` |
+| `labeldistance` | number or one value per slice in [0.01, 2] | `1.08` |
+| `pctdistance` | number or one value per slice in [0.01, 2] | `0.64` |
 | `rotatelabels` | boolean | `false` |
 | `autopct` | `false`, `true`, or a format string | `false` |
 | `legend` | boolean | `true` |
@@ -127,12 +129,15 @@ Pie and donut charts. Values must be non-negative with a positive total.
 keeps the existing clockwise order. `alpha` applies per-slice fill opacity. `explode` shifts each wedge outward by that
 fraction of the radius along its mid-angle, and `shadow` draws a soft offset wedge behind each slice. Exploded
 wedges keep their labels, leader lines, and percentage text attached to the
-shifted slice. `edgecolor`/`linewidth` style each wedge outline, defaulting to
-the existing white 1.5-pixel stroke. `labelsize`/`labelcolor` style slice
+shifted slice. `edgecolor`/`edgecolors` and `linewidth` style wedge outlines,
+defaulting to the existing white 1.5-pixel stroke; each slice may use its own
+outline color and width. `hatch` accepts one pattern per slice and generates a
+pattern per slice color. `labelsize`/`labelcolor` style slice
 labels, while `pctsize`/`pctcolor` style percentage annotations independently.
 `labelweight`/`pctweight` select normal or bold text.
 `labeldistance`/`pctdistance` place the slice labels and percentage text as
-radius multipliers. `rotatelabels = true` rotates each label
+radius multipliers and accept one value per slice. Scenes export `edgecolors`,
+`linewidths`, `hatches`, `labeldistances`, and `pctdistances`. `rotatelabels = true` rotates each label
 to its slice angle while keeping left-half labels upright. `to_scene()` exports
 `pie.shadow`, the two distances, `rotatelabels`, `counterclock`, and each
 slice's `explode` value.
@@ -1584,6 +1589,7 @@ includes, but is not limited to:
 - polar contour style arrays with wrong lengths or invalid styles
 - boxplot flier style arrays with wrong lengths or invalid marker/color values
 - non-positive 3-D distance, box-aspect values, or series sizes
+- pie slice style arrays with wrong lengths or invalid colors/hatches/distances
 - box/violin width arrays with wrong lengths or out-of-range values
 - errorbar markersize/elinewidth arrays with wrong lengths or invalid values
 - eventplot linewidth arrays with wrong lengths or negative values
