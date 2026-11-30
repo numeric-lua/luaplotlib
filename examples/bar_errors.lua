@@ -41,9 +41,11 @@ fig:bar({ "Q1", "Q2", "Q3", "Q4" }, {
     { 0.8, 1.1, 0.9, 1.4 },
     { lower = { 0.6, 0.5, 0.8, 0.7 }, upper = { 1.2, 1.4, 1.0, 1.5 } },
   },
-  ecolor = "#1f2937",
-  elinewidth = 1.3,
-  capsize = 5,
+  ecolor = { "#1f2937", "#7c2d12", "#14532d", "#581c87" },
+  elinewidth = { 1, 1.5, 2, 2.5 },
+  capsize = { 3, 5, 4, 6 },
+  erroralpha = { 0.5, 0.7, 0.85, 1 },
+  errorevery = 2,
   show_values = false,
 })
 fig:title("luaplotlib: bars with asymmetric errors")

@@ -1335,10 +1335,30 @@ bar_error_caps=$(grep -o 'class="bar-error-cap"' "$BAR_ERRORS" | wc -l |
   tr -d ' ')
 [ "$bar_rects" -eq 8 ] ||
   fail "$BAR_ERRORS should draw eight bars"
-[ "$bar_error_lines" -eq "$bar_rects" ] ||
-  fail "$BAR_ERRORS should draw one error line per bar"
-[ "$bar_error_caps" -eq $((bar_rects * 2)) ] ||
-  fail "$BAR_ERRORS should draw two caps per bar"
+[ "$bar_error_lines" -eq 4 ] ||
+  fail "$BAR_ERRORS should decimate to four error lines"
+[ "$bar_error_caps" -eq 8 ] ||
+  fail "$BAR_ERRORS should draw two caps per visible error line"
+grep -q 'data-errorevery="2"' "$BAR_ERRORS" ||
+  fail "$BAR_ERRORS should advertise error decimation"
+bar_error_colors=$(grep -o 'class="bar-error"[^>]*stroke="[^"]*"' "$BAR_ERRORS" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$bar_error_colors" -eq 2 ] ||
+  fail "$BAR_ERRORS should vary error colors"
+bar_error_widths=$(grep -o 'class="bar-error"[^>]*stroke-width="[^"]*"' "$BAR_ERRORS" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$bar_error_widths" -eq 2 ] ||
+  fail "$BAR_ERRORS should vary error widths"
+bar_error_alphas=$(grep -o 'class="bar-error"[^>]*stroke-opacity="[^"]*"' "$BAR_ERRORS" |
+  sed -E 's/.*stroke-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$bar_error_alphas" -eq 2 ] ||
+  fail "$BAR_ERRORS should vary error opacity"
+bar_cap_sizes=$(grep -o 'class="bar-error-cap" x1="[^"]*"[^>]*x2="[^"]*"' "$BAR_ERRORS" |
+  sed -E 's/.*x1="([^"]*)"[^>]*x2="([^"]*)"/\1 \2/' |
+  awk '{ d=$2-$1; if (d<0) d=-d; printf "%.2f\n", d }' |
+  sort -u | wc -l | tr -d ' ')
+[ "$bar_cap_sizes" -eq 2 ] ||
+  fail "$BAR_ERRORS should vary cap sizes"
 if grep -Eqi 'nan|inf' "$BAR_ERRORS"; then
   fail "$BAR_ERRORS contains non-finite geometry"
 fi

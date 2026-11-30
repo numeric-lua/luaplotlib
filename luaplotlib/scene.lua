@@ -877,8 +877,16 @@ function M.from_figure(figure)
         copy.yerr = copy_array(series.yerr_upper)
         copy.yerr_asymmetric = series.yerr_asymmetric and true or false
         copy.ecolor = series.ecolor
+        copy.ecolors = series.ecolors and copy_array(series.ecolors) or nil
         copy.elinewidth = series.elinewidth
+        copy.elinewidths = series.elinewidths and
+          copy_array(series.elinewidths) or nil
         copy.capsize = series.capsize
+        copy.capsizes = series.capsizes and copy_array(series.capsizes) or nil
+        copy.erroralpha = series.erroralpha or 1
+        copy.erroralphas = series.erroralphas and
+          copy_array(series.erroralphas) or nil
+        copy.errorevery = series.errorevery or 1
       end
       copy.grouped = mode == "grouped"
       copy.stacked = mode == "stacked"

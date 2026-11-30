@@ -2308,6 +2308,10 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
   local yerr_meta = ""
   if series.yerr_lower ~= nil then
     yerr_meta = ' data-yerr="true"'
+    if (series.errorevery or 1) > 1 then
+      yerr_meta = yerr_meta .. string.format(' data-errorevery="%d"',
+        series.errorevery)
+    end
     if series.yerr_asymmetric then
       yerr_meta = yerr_meta .. ' data-yerr-mode="asymmetric"'
     end
@@ -2357,29 +2361,41 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
       '   <rect class="bar" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s/>',
       util.fmt(x1), util.fmt(top), util.fmt(x2 - x1), util.fmt(height),
       fill, point_edge, util.fmt(point_width), opacity)
-    if series.yerr_lower ~= nil then
+    if series.yerr_lower ~= nil and
+        (i - 1) % (series.errorevery or 1) == 0 then
       local reference = value
       if series.bottom ~= nil then reference = series.bottom[i] + value end
       local upper_y = map_y(reference + series.yerr_upper[i])
       local lower_y = map_y(reference - series.yerr_lower[i])
       local center_x = (x1 + x2) / 2
-      local error_color = series.ecolor or style.color
-      local error_width = series.elinewidth or 1
-      local cap = series.capsize or 4
+      local error_color = series.ecolors and series.ecolors[i] or
+        series.ecolor or style.color
+      local error_width = series.elinewidths and series.elinewidths[i] or
+        series.elinewidth or 1
+      local cap = series.capsizes and series.capsizes[i] or
+        series.capsize or 4
+      local error_alpha = series.erroralphas and series.erroralphas[i] or
+        series.erroralpha or 1
+      local error_opacity = ""
+      if error_alpha < 1 then
+        error_opacity = string.format(' stroke-opacity="%s"',
+          util.fmt(error_alpha))
+      end
       buf[#buf + 1] = string.format(
-        '   <line class="bar-error" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+        '   <line class="bar-error" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(center_x), util.fmt(upper_y), util.fmt(center_x),
-        util.fmt(lower_y), error_color, util.fmt(error_width))
+        util.fmt(lower_y), error_color, util.fmt(error_width),
+        error_opacity)
       buf[#buf + 1] = string.format(
-        '   <line class="bar-error-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+        '   <line class="bar-error-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(center_x - cap), util.fmt(upper_y),
         util.fmt(center_x + cap), util.fmt(upper_y), error_color,
-        util.fmt(error_width))
+        util.fmt(error_width), error_opacity)
       buf[#buf + 1] = string.format(
-        '   <line class="bar-error-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+        '   <line class="bar-error-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(center_x - cap), util.fmt(lower_y),
         util.fmt(center_x + cap), util.fmt(lower_y), error_color,
-        util.fmt(error_width))
+        util.fmt(error_width), error_opacity)
     end
     if series.show_values then
       local center_x = (x1 + x2) / 2

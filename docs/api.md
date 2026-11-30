@@ -1084,9 +1084,11 @@ fig:bar({ "Q1", "Q2" }, {
 | `grouped` | boolean | `true` for multiple series |
 | `stacked` | boolean | `false` |
 | `yerr` | error specification (see below) | no error bars |
-| `ecolor` | color string | series fill color |
-| `elinewidth` | number ≥ 0 | `1` |
-| `capsize` | number ≥ 0, SVG user units | `4` |
+| `ecolor` | color string or one per bar | series fill color |
+| `elinewidth` | number ≥ 0 or one per bar | `1` |
+| `capsize` | number ≥ 0 or one per bar, SVG user units | `4` |
+| `erroralpha` | number or one per bar in [0, 1] | `1` |
+| `errorevery` | positive integer | `1` (every bar) |
 
 `width` is a fraction of the smallest spacing between x positions (or 1 for a
 single bar / categorical position). A width array is accepted only for a
@@ -1098,7 +1100,10 @@ with one value per bar, or one list per series; each value controls that bar's
 outline stroke without changing its fill or the automatic range. In grouped mode that width is shared by all series in a group,
 so every group stays centered on its category position. In
 stacked mode positive and negative values accumulate separately from zero.
-`stacked = true` and `grouped = true` are mutually exclusive. `label` applies to
+`ecolor`, `elinewidth`, `capsize`, and `erroralpha` accept flat per-bar arrays
+that apply to every value series; `errorevery` decimates the drawn error lines
+and caps without changing the exported error arrays. `stacked = true` and
+`grouped = true` are mutually exclusive. `label` applies to
 a single series; use `labels` (or descriptor labels) for multiple series. The
 `labels` and `colors` tables must have exactly one entry per value series.
 `bar_colors` is a flat list with one color per bar for a single series, or a
@@ -1595,6 +1600,7 @@ includes, but is not limited to:
 - bar width arrays on grouped or multi-series calls
 - bar bottom/barh left arrays with wrong lengths or stacked bar conflicts
 - barh xerr arrays or x-error style arrays with wrong lengths/invalid values
+- bar yerr style arrays with wrong lengths or out-of-range opacity
 - invalid bar/barh align values
 - violin bandwidth arrays with wrong lengths or non-positive values
 - contour linewidth/linestyle arrays with wrong lengths or invalid styles

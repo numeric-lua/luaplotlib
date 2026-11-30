@@ -245,6 +245,8 @@ local BAR_OPTIONS = {
   ecolor = true,
   elinewidth = true,
   capsize = true,
+  errorevery = true,
+  erroralpha = true,
 }
 
 local FILL_OPTIONS = {
@@ -3900,6 +3902,9 @@ function Figure:bar(labels_or_x, values, opts, ...)
 
   local yerr_components
   local bar_ecolor, bar_elinewidth, bar_capsize
+  local bar_ecolors, bar_elinewidths, bar_capsizes
+  local bar_erroralphas, bar_erroralpha
+  local bar_errorevery = 1
   if opts.yerr ~= nil then
     local raw_yerr
     if series_count == 1 then
@@ -3918,21 +3923,69 @@ function Figure:bar(labels_or_x, values, opts, ...)
         lower = lower, upper = upper, asymmetric = asymmetric,
       }
     end
-    if opts.ecolor ~= nil then
+    if type(opts.ecolor) == "table" then
+      if #opts.ecolor ~= #xv then
+        fail("bar ecolor array must match the number of bars")
+      end
+      bar_ecolors = {}
+      for i = 1, #opts.ecolor do
+        bar_ecolors[i] = util.check_color(opts.ecolor[i],
+          "bar ecolor[" .. i .. "]")
+      end
+      bar_ecolor = bar_ecolors[1]
+    elseif opts.ecolor ~= nil then
       bar_ecolor = util.check_color(opts.ecolor, "bar ecolor")
     end
     bar_elinewidth = 1
-    if opts.elinewidth ~= nil then
+    if type(opts.elinewidth) == "table" then
+      if #opts.elinewidth ~= #xv then
+        fail("bar elinewidth array must match the number of bars")
+      end
+      bar_elinewidths = {}
+      for i = 1, #opts.elinewidth do
+        bar_elinewidths[i] = util.check_number(opts.elinewidth[i],
+          "bar elinewidth[" .. i .. "]", 0)
+      end
+      bar_elinewidth = bar_elinewidths[1]
+    elseif opts.elinewidth ~= nil then
       bar_elinewidth = util.check_number(opts.elinewidth,
         "bar elinewidth", 0)
     end
     bar_capsize = 4
-    if opts.capsize ~= nil then
+    if type(opts.capsize) == "table" then
+      if #opts.capsize ~= #xv then
+        fail("bar capsize array must match the number of bars")
+      end
+      bar_capsizes = {}
+      for i = 1, #opts.capsize do
+        bar_capsizes[i] = util.check_number(opts.capsize[i],
+          "bar capsize[" .. i .. "]", 0)
+      end
+      bar_capsize = bar_capsizes[1]
+    elseif opts.capsize ~= nil then
       bar_capsize = util.check_number(opts.capsize, "bar capsize", 0)
     end
+    if type(opts.erroralpha) == "table" then
+      if #opts.erroralpha ~= #xv then
+        fail("bar erroralpha array must match the number of bars")
+      end
+      bar_erroralphas = {}
+      for i = 1, #opts.erroralpha do
+        bar_erroralphas[i] = util.check_alpha(opts.erroralpha[i],
+          "bar erroralpha[" .. i .. "]")
+      end
+      bar_erroralpha = bar_erroralphas[1]
+    elseif opts.erroralpha ~= nil then
+      bar_erroralpha = util.check_alpha(opts.erroralpha, "bar erroralpha")
+    end
+    if opts.errorevery ~= nil then
+      bar_errorevery = util.check_integer(opts.errorevery,
+        "bar errorevery", 1)
+    end
   elseif opts.ecolor ~= nil or opts.elinewidth ~= nil or
-      opts.capsize ~= nil then
-    fail("bar ecolor, elinewidth, and capsize require yerr")
+      opts.capsize ~= nil or opts.errorevery ~= nil or
+      opts.erroralpha ~= nil then
+    fail("bar ecolor, elinewidth, capsize, errorevery, and erroralpha require yerr")
   end
 
   local styles = {}
@@ -4035,8 +4088,14 @@ function Figure:bar(labels_or_x, values, opts, ...)
       entry.yerr_upper = errors.upper
       entry.yerr_asymmetric = errors.asymmetric
       entry.ecolor = bar_ecolor or styles[i].color
+      entry.ecolors = bar_ecolors
       entry.elinewidth = bar_elinewidth
+      entry.elinewidths = bar_elinewidths
       entry.capsize = bar_capsize
+      entry.capsizes = bar_capsizes
+      entry.erroralpha = bar_erroralpha
+      entry.erroralphas = bar_erroralphas
+      entry.errorevery = bar_errorevery
     end
     self._series[#self._series + 1] = entry
   end
