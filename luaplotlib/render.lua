@@ -651,41 +651,48 @@ local function render_legend(fig, geom, buf)
   local opts = fig._legend_opts or { loc = "upper right", frame = true, ncol = 1 }
   local border = opts.borderpad or 8
   local handle = opts.handlelength or 20
+  local labelspacing = opts.labelspacing or 9
+  local columnspacing = opts.columnspacing or border
+  local handletextpad = opts.handletextpad or 8
+  local borderaxespad = opts.borderaxespad or border
+  local titlepad = opts.titlepad or 0
   local fontsize = opts.fontsize or 11
   local title_size = opts.title_fontsize or fontsize
-  local row_height = fontsize + 9
+  local row_height = fontsize + labelspacing
   local char_width = fontsize * 6.5 / 11
   local ncol = math.max(1, math.min(opts.ncol or 1, #entries))
   local rows = math.ceil(#entries / ncol)
   local col_width = math.min(geom.plot_width - border,
-    math.max(88, border + handle + 8 + 16 + max_chars * char_width))
+    math.max(88, border + handle + handletextpad + 16 +
+      max_chars * char_width))
   local box_width = math.min(geom.plot_width - border,
-    col_width * ncol + (ncol - 1) * border)
-  local title_height = opts.title and math.max(row_height, title_size + 9) or 0
+    col_width * ncol + (ncol - 1) * columnspacing)
+  local title_height = opts.title and
+    math.max(row_height, title_size + 9 + titlepad) or 0
   local box_height = 2 * border - 4 + title_height + rows * row_height
   local loc = opts.loc or "upper right"
   local center_x = geom.left + (geom.plot_width - box_width) / 2
   local center_y = geom.top + (geom.plot_height - box_height) / 2
   local x, y
   if loc == "upper left" then
-    x, y = geom.left + border, geom.top + border
+    x, y = geom.left + borderaxespad, geom.top + borderaxespad
   elseif loc == "upper center" then
-    x, y = center_x, geom.top + border
+    x, y = center_x, geom.top + borderaxespad
   elseif loc == "lower left" then
-    x, y = geom.left + border, geom.bottom - box_height - border
+    x, y = geom.left + borderaxespad, geom.bottom - box_height - borderaxespad
   elseif loc == "lower center" then
-    x, y = center_x, geom.bottom - box_height - border
+    x, y = center_x, geom.bottom - box_height - borderaxespad
   elseif loc == "lower right" then
-    x, y = geom.right - box_width - border,
-      geom.bottom - box_height - border
+    x, y = geom.right - box_width - borderaxespad,
+      geom.bottom - box_height - borderaxespad
   elseif loc == "center left" then
-    x, y = geom.left + border, center_y
+    x, y = geom.left + borderaxespad, center_y
   elseif loc == "center right" then
-    x, y = geom.right - box_width - border, center_y
+    x, y = geom.right - box_width - borderaxespad, center_y
   elseif loc == "center" then
     x, y = center_x, center_y
   else
-    x, y = geom.right - box_width - border, geom.top + border
+    x, y = geom.right - box_width - borderaxespad, geom.top + borderaxespad
   end
   x = clamp(x, geom.left + 4, math.max(geom.left + 4, geom.right - box_width - 4))
   y = clamp(y, geom.top + 4, math.max(geom.top + 4, geom.bottom - box_height - 4))
@@ -699,12 +706,14 @@ local function render_legend(fig, geom, buf)
     string.format(' fill-opacity="%s"', util.fmt(opts.labelalpha)) or ""
   buf[#buf + 1] = ' <g class="legend">'
   buf[#buf + 1] = string.format(
-    '  <g class="legend-meta" data-loc="%s" data-framealpha="%s" data-borderpad="%s" data-handlelength="%s" data-fontsize="%s" data-title-fontsize="%s" data-markerfirst="%s" data-title-align="%s" data-fontweight="%s" data-title-fontweight="%s"/>',
+    '  <g class="legend-meta" data-loc="%s" data-framealpha="%s" data-borderpad="%s" data-handlelength="%s" data-fontsize="%s" data-title-fontsize="%s" data-markerfirst="%s" data-title-align="%s" data-fontweight="%s" data-title-fontweight="%s" data-labelspacing="%s" data-columnspacing="%s" data-handletextpad="%s" data-borderaxespad="%s" data-titlepad="%s"/>',
     util.escape_xml(loc), util.fmt(framealpha), util.fmt(border),
     util.fmt(handle), util.fmt(fontsize), util.fmt(title_size),
     opts.markerfirst == false and "false" or "true",
     opts.title_align or "left", opts.fontweight or "normal",
-    opts.title_fontweight or "bold")
+    opts.title_fontweight or "bold", util.fmt(labelspacing),
+    util.fmt(columnspacing), util.fmt(handletextpad),
+    util.fmt(borderaxespad), util.fmt(titlepad))
   if opts.frame ~= false then
     buf[#buf + 1] = string.format(
       '  <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="3" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"/>',
@@ -732,7 +741,7 @@ local function render_legend(fig, geom, buf)
   for i, entry in ipairs(entries) do
     local column = math.floor((i - 1) / rows) + 1
     local row = (i - 1) % rows + 1
-    local entry_x = x + border + (column - 1) * (col_width + border)
+    local entry_x = x + border + (column - 1) * (col_width + columnspacing)
     local entry_y = y + (2 * border - 4) + title_height +
       (row - 1) * row_height
     if opts.markerfirst == false then
@@ -751,7 +760,8 @@ local function render_legend(fig, geom, buf)
         string.format(' font-weight="%s"', opts.fontweight) or ""
       buf[#buf + 1] = string.format(
         '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s>%s</text>',
-        util.fmt(entry_x + handle + 8), util.fmt(entry_y + fontsize * 0.36),
+        util.fmt(entry_x + handle + handletextpad),
+        util.fmt(entry_y + fontsize * 0.36),
         util.fmt(fontsize), opts.labelcolor or TEXT_COLOR,
         label_opacity, weight_attr, util.escape_xml(entry.label))
     end

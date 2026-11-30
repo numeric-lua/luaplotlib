@@ -6620,6 +6620,11 @@ function Figure:legend(opts)
       edgecolor = true,
       borderpad = true,
       handlelength = true,
+      labelspacing = true,
+      columnspacing = true,
+      handletextpad = true,
+      borderaxespad = true,
+      titlepad = true,
       fontsize = true,
       fontweight = true,
       labelcolor = true,
@@ -6670,6 +6675,30 @@ function Figure:legend(opts)
     if opts.handlelength ~= nil then
       handlelength = util.check_number(opts.handlelength,
         "legend handlelength", 0)
+    end
+    local labelspacing = self._legend_opts.labelspacing or 9
+    if opts.labelspacing ~= nil then
+      labelspacing = util.check_number(opts.labelspacing,
+        "legend labelspacing", 0)
+    end
+    local columnspacing = self._legend_opts.columnspacing
+    if opts.columnspacing ~= nil then
+      columnspacing = util.check_number(opts.columnspacing,
+        "legend columnspacing", 0)
+    end
+    local handletextpad = self._legend_opts.handletextpad or 8
+    if opts.handletextpad ~= nil then
+      handletextpad = util.check_number(opts.handletextpad,
+        "legend handletextpad", 0)
+    end
+    local borderaxespad = self._legend_opts.borderaxespad
+    if opts.borderaxespad ~= nil then
+      borderaxespad = util.check_number(opts.borderaxespad,
+        "legend borderaxespad", 0)
+    end
+    local titlepad = self._legend_opts.titlepad or 0
+    if opts.titlepad ~= nil then
+      titlepad = util.check_number(opts.titlepad, "legend titlepad", 0)
     end
     local fontsize = self._legend_opts.fontsize or 11
     if opts.fontsize ~= nil then
@@ -6738,6 +6767,11 @@ function Figure:legend(opts)
       edgecolor = edgecolor,
       borderpad = borderpad,
       handlelength = handlelength,
+      labelspacing = labelspacing,
+      columnspacing = columnspacing,
+      handletextpad = handletextpad,
+      borderaxespad = borderaxespad,
+      titlepad = titlepad,
       fontsize = fontsize,
       labelcolor = labelcolor,
       labelalpha = labelalpha,

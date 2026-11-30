@@ -1414,6 +1414,11 @@ No options are required.
 | `edgecolor` | color string | `#bbbbbb` |
 | `borderpad` | number ≥ 0 | `8` |
 | `handlelength` | number ≥ 0 | `20` |
+| `labelspacing` | number ≥ 0, vertical row gap | `9` |
+| `columnspacing` | number ≥ 0, horizontal column gap | `borderpad` |
+| `handletextpad` | number ≥ 0 | `8` |
+| `borderaxespad` | number ≥ 0, axes inset | `borderpad` |
+| `titlepad` | number ≥ 0 | `0` |
 | `fontsize` | number > 0 | `11` |
 | `fontweight` | `"normal"` or `"bold"` | `"normal"` |
 | `labelcolor` | color string | `#222222` |
@@ -1611,7 +1616,7 @@ includes, but is not limited to:
 - bar yerr style arrays with wrong lengths or out-of-range opacity
 - invalid bar/barh error line styles or cap styles
 - invalid colorbar width/tick/title sizes or colors
-- invalid legend label/title colors, opacity, or frame widths
+- invalid legend label/title colors, opacity, frame widths, or spacing values
 - invalid bar/barh align values
 - violin bandwidth arrays with wrong lengths or non-positive values
 - contour linewidth/linestyle arrays with wrong lengths or invalid styles

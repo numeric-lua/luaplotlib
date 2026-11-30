@@ -2090,15 +2090,20 @@ local function legend_dimensions(figure, geom, entries)
   }
   local border = opts.borderpad or 8
   local handle = opts.handlelength or 20
+  local labelspacing = opts.labelspacing or 9
+  local columnspacing = opts.columnspacing or border
+  local handletextpad = opts.handletextpad or 8
+  local titlepad = opts.titlepad or 0
   local fontsize = opts.fontsize or LEGEND_FONT_SIZE
   local title_size = opts.title_fontsize or fontsize
-  local row_height = fontsize + 9
+  local row_height = fontsize + labelspacing
   local requested_ncol = math.max(1, math.min(opts.ncol or 1, #entries))
   local title_width = 0
   local title_height = 0
   if opts.title ~= nil and opts.title ~= "" then
     title_width = text.measure(opts.title, title_size) + 2 * border
-    title_height = math.max(fontsize + 9, title_size + 11)
+    title_height = math.max(fontsize + labelspacing,
+      title_size + 11 + titlepad)
   end
 
   local max_width = math.max(40, geom.width - 16)
@@ -2107,21 +2112,25 @@ local function legend_dimensions(figure, geom, entries)
   while true do
     rows = math.ceil(#entries / ncol)
     local entry_width = math.max(60,
-      handle + 8 + max_text + LEGEND_PAD)
-    box_width = entry_width * ncol + (ncol - 1) * border
+      handle + handletextpad + max_text + LEGEND_PAD)
+    box_width = entry_width * ncol + (ncol - 1) * columnspacing
     if title_width > box_width then box_width = title_width end
     if box_width <= max_width or ncol == 1 then break end
     ncol = ncol - 1
   end
   if box_width > max_width then box_width = max_width end
   col_width = math.max(30,
-    math.floor((box_width - (ncol - 1) * border) / ncol))
+    math.floor((box_width - (ncol - 1) * columnspacing) / ncol))
 
   local box_height = 2 * border - 4 + title_height + rows * row_height
   return {
     opts = opts,
     borderpad = border,
     handlelength = handle,
+    labelspacing = labelspacing,
+    columnspacing = columnspacing,
+    handletextpad = handletextpad,
+    titlepad = titlepad,
     fontsize = fontsize,
     title_fontsize = title_size,
     row_height = row_height,
@@ -2289,10 +2298,11 @@ local function legend_plan(figure, cfg, geom, extra_boxes)
   -- matter when the legend is too large to fit inside the circle.
   local left, top = geom.cx - geom.radius, geom.cy - geom.radius
   local available = geom.radius * 2
-  add(left + 8, top + 8)
-  add(left + 8, top + available - height - 8)
-  add(left + available - width - 8, top + 8)
-  add(left + available - width - 8, top + available - height - 8)
+  local inset = opts.borderaxespad or 8
+  add(left + inset, top + inset)
+  add(left + inset, top + available - height - inset)
+  add(left + available - width - inset, top + inset)
+  add(left + available - width - inset, top + available - height - inset)
   add(geom.cx - width / 2, math.max(4, top - 24 - height))
   add(geom.cx - width / 2, math.min(geom.height - height - 4,
     top + available + 24))
@@ -2488,7 +2498,7 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
   local opts = plan.opts
 
   buf[#buf + 1] = string.format(
-    '  <g class="polar-legend" data-loc="%s" data-placement="%s" data-x="%s" data-y="%s" data-width="%s" data-height="%s" data-text-width="%s" data-framealpha="%s" data-borderpad="%s" data-handlelength="%s" data-fontsize="%s" data-title-fontsize="%s" data-markerfirst="%s" data-title-align="%s" data-fontweight="%s" data-title-fontweight="%s">',
+    '  <g class="polar-legend" data-loc="%s" data-placement="%s" data-x="%s" data-y="%s" data-width="%s" data-height="%s" data-text-width="%s" data-framealpha="%s" data-borderpad="%s" data-handlelength="%s" data-fontsize="%s" data-title-fontsize="%s" data-markerfirst="%s" data-title-align="%s" data-fontweight="%s" data-title-fontweight="%s" data-labelspacing="%s" data-columnspacing="%s" data-handletextpad="%s" data-borderaxespad="%s" data-titlepad="%s">',
     util.escape_xml(plan.loc), plan.placement, util.fmt(x), util.fmt(y),
     util.fmt(plan.width), util.fmt(plan.height),
     util.fmt(plan.text_width or 0), util.fmt(opts.framealpha or 0.92),
@@ -2496,7 +2506,12 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
     util.fmt(plan.fontsize or 11), util.fmt(plan.title_fontsize or 11),
     opts.markerfirst == false and "false" or "true",
     opts.title_align or "left", opts.fontweight or "normal",
-    opts.title_fontweight or "bold")
+    opts.title_fontweight or "bold",
+    util.fmt(opts.labelspacing or 9),
+    util.fmt(opts.columnspacing or opts.borderpad or 8),
+    util.fmt(opts.handletextpad or 8),
+    util.fmt(opts.borderaxespad or opts.borderpad or 8),
+    util.fmt(opts.titlepad or 0))
   local framealpha = opts.framealpha or 0.92
   local facecolor = opts.facecolor or "#ffffff"
   local edgecolor = opts.edgecolor or "#bbbbbb"
@@ -2535,7 +2550,8 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
     local row = (index - 1) % plan.rows + 1
     local border = plan.borderpad or 8
     local handle = plan.handlelength or 20
-    local entry_x = x + border + (column - 1) * (plan.col_width + border)
+    local entry_x = x + border +
+      (column - 1) * (plan.col_width + (plan.columnspacing or border))
     local entry_y = y + (2 * border - 4) + plan.title_height +
       (row - 1) * (plan.row_height or 20)
     if opts.markerfirst == false then
@@ -2555,7 +2571,7 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
         string.format(' font-weight="%s"', opts.fontweight) or ""
       buf[#buf + 1] = string.format(
         '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s>%s</text>',
-        util.fmt(entry_x + handle + 8),
+        util.fmt(entry_x + handle + (plan.handletextpad or 8)),
         util.fmt(entry_y + (plan.fontsize or 11) * 0.36),
         util.fmt(plan.fontsize or 11), opts.labelcolor or TEXT_COLOR,
         label_opacity, weight_attr, util.escape_xml(entry.label))
@@ -2892,6 +2908,11 @@ function M.to_scene(figure)
       edgecolor = opts.edgecolor or "#bbbbbb",
       borderpad = opts.borderpad or 8,
       handlelength = opts.handlelength or 20,
+      labelspacing = opts.labelspacing or 9,
+      columnspacing = opts.columnspacing or opts.borderpad or 8,
+      handletextpad = opts.handletextpad or 8,
+      borderaxespad = opts.borderaxespad or opts.borderpad or 8,
+      titlepad = opts.titlepad or 0,
       fontsize = opts.fontsize or 11,
       title_fontsize = opts.title_fontsize or opts.fontsize or 11,
       fontweight = opts.fontweight or "normal",

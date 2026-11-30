@@ -244,7 +244,12 @@
 - `fig:legend` accepts `labelalpha`;
 - `fig:legend` accepts `titlecolor`;
 - `fig:legend` accepts `titlealpha`;
-- `fig:legend` accepts `framelinewidth`.
+- `fig:legend` accepts `framelinewidth`;
+- `fig:legend` accepts `labelspacing`;
+- `fig:legend` accepts `columnspacing`;
+- `fig:legend` accepts `handletextpad`;
+- `fig:legend` accepts `borderaxespad`;
+- `fig:legend` accepts `titlepad`.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
@@ -257,7 +262,8 @@
   quiver opacity, boxplot flier markers/sizes/colors, pie slice
   outlines/widths/hatches/distances/typography, annotation arrow
   styles, vertical/horizontal bar error strokes, colorbar width/typography,
-  legend text/frame styling, 3-D camera distance, box aspect, series styles,
+  legend text/frame/spacing styling, 3-D camera distance, box aspect, series
+  styles,
   tick count and box visibility, polar error/vector/bar arrays, polar contour
   styles, polar error caps and polar quiver head/headwidth arrays, errorbar
   marker outlines, subplot spacing/margins, grid layering, contour label
@@ -268,7 +274,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 752
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 757
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

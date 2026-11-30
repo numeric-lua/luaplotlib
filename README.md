@@ -742,6 +742,20 @@ fig:legend({
 the legend title; `framelinewidth` controls the frame stroke. The options work
 for Cartesian and polar legends.
 
+Legend layout spacing is configurable:
+
+```lua
+fig:legend({
+  ncol = 2,
+  labelspacing = 14, columnspacing = 24,
+  handletextpad = 12, borderaxespad = 16, titlepad = 6,
+})
+```
+
+`labelspacing` adds vertical space between rows, `columnspacing` separates
+columns, `handletextpad` separates swatches from labels, `borderaxespad` sets
+the inset from the axes, and `titlepad` adds space below the title.
+
 KDE bandwidth, contour styles, and vector opacity are also array-aware:
 
 ```lua
@@ -1352,7 +1366,7 @@ See
   with `stacked = true`. `bar`/`barh` error style arrays must match the full bar count.
   Error line styles/caps are shared by all bars in a call. Colorbar styling is
   figure-wide rather than per-colorbar. Legend label/title colors apply to all
-  entries in a call. Violin bandwidth, contour style, and quiver alpha
+  entries in a call. Spacing values are absolute SVG user units. Violin bandwidth, contour style, and quiver alpha
   arrays must match their full sample/level/vector count, including boxplot
   flier and pie slice style arrays. Annotation arrows are straight leaders;
   curved connection styles are not implemented.

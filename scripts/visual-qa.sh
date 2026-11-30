@@ -521,6 +521,8 @@ grep -q 'class="minor-tick-mark"' "$LINE" ||
   fail "$LINE has no minor tick marks"
 grep -q 'class="legend-meta" data-loc="upper center" data-framealpha="0.85"' \
   "$LINE" || fail "$LINE should use a centered, translucent legend"
+grep -q 'data-labelspacing="14" data-columnspacing="24" data-handletextpad="12" data-borderaxespad="16" data-titlepad="6"' \
+  "$LINE" || fail "$LINE should expose legend spacing controls"
 grep -q 'fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8"' "$LINE" ||
   fail "$LINE should style its legend frame"
 grep -q 'class="legend-frame"[^>]*stroke="#94a3b8" stroke-width="2"' "$LINE" ||
