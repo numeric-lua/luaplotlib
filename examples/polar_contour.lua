@@ -63,6 +63,10 @@ fig:polar_contour(values, {
   labels = true,
   label = "isolines",
 })
+fig:colorbar_style({
+  width = 20, ticksize = 12, tickcolor = "#0f766e",
+  labelsize = 13, labelcolor = "#7c2d12",
+})
 fig:title("luaplotlib: polar contours and colorbar")
 fig:legend({ loc = "best" })
 fig:savefig(outdir .. "/polar-contour.svg")

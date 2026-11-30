@@ -1044,6 +1044,10 @@ function Figure.new(opts)
     _series = {},
     _annotations = {},
     _color_serial = 0,
+    _colorbar_style = {
+      width = 16, ticksize = 10, tickcolor = "#222222",
+      labelsize = 11, labelcolor = "#222222",
+    },
     _title = nil,
     _title_loc = "center",
     _title_fontsize = 18,
@@ -6143,6 +6147,34 @@ function Figure:annotate(text, x, y, opts)
     arrow = checked_arrow(opts.arrow, color),
     background = checked_annotation_background(opts, "annotate"),
   }
+  return self
+end
+
+function Figure:colorbar_style(opts)
+  opts = util.check_options(opts, {
+    width = true, ticksize = true, tickcolor = true,
+    labelsize = true, labelcolor = true,
+  }, "colorbar_style")
+  if opts.width ~= nil then
+    self._colorbar_style.width = util.check_number(opts.width,
+      "colorbar width", 4)
+  end
+  if opts.ticksize ~= nil then
+    self._colorbar_style.ticksize = util.check_number(opts.ticksize,
+      "colorbar ticksize", 0.1)
+  end
+  if opts.tickcolor ~= nil then
+    self._colorbar_style.tickcolor = util.check_color(opts.tickcolor,
+      "colorbar tickcolor")
+  end
+  if opts.labelsize ~= nil then
+    self._colorbar_style.labelsize = util.check_number(opts.labelsize,
+      "colorbar labelsize", 0.1)
+  end
+  if opts.labelcolor ~= nil then
+    self._colorbar_style.labelcolor = util.check_color(opts.labelcolor,
+      "colorbar labelcolor")
+  end
   return self
 end
 

@@ -29,7 +29,10 @@ local function layout(fig)
   local left = math.min(72, math.max(36, width * 0.14)) +
     (fig._ylabel_pad or 0) + tick_extra + label_extra
   local right = width - math.min(28, math.max(12, width * 0.04))
-  if fig._colorbar then right = right - 62 end
+  if fig._colorbar then
+    local cb = fig._colorbar_style or { width = 16 }
+    right = right - (cb.width + 46)
+  end
   if fig._twin then right = right - 58 end
   local top = math.min(48, math.max(24, height * 0.10))
   if fig._twiny then top = top + 52 end
@@ -816,8 +819,10 @@ local function render_image(series, map_x, map_y, buf)
   buf[#buf + 1] = '  </g>'
 end
 
-local function render_colorbar(series, geom, buf)
+local function render_colorbar(series, geom, buf, cb)
   local colors = require("luaplotlib.colors")
+  cb = cb or { width = 16, ticksize = 10, tickcolor = "#222222" }
+  local width = cb.width or 16
   local x = geom.right + 14
   local y = geom.top
   local height = geom.plot_height
@@ -827,17 +832,21 @@ local function render_colorbar(series, geom, buf)
     local value = series.vmin + (series.vmax - series.vmin) *
       ((index - 0.5) / steps)
     buf[#buf + 1] = string.format(
-      '   <rect x="%s" y="%s" width="16" height="%s" fill="%s"/>',
+      '   <rect x="%s" y="%s" width="%s" height="%s" fill="%s"/>',
       util.fmt(x), util.fmt(y + height * (index - 1) / steps),
+      util.fmt(width),
       util.fmt(height / steps + 0.5), colors.heat(value, series.vmin,
         series.vmax))
   end
   buf[#buf + 1] = string.format(
-    '   <text x="%s" y="%s" font-size="10" text-anchor="start">%s</text>',
-    util.fmt(x + 22), util.fmt(y + 10), util.fmt_tick(series.vmax))
+    '   <text x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start">%s</text>',
+    util.fmt(x + width + 6), util.fmt(y + 10), util.fmt(cb.ticksize or 10),
+    cb.tickcolor or "#222222", util.fmt_tick(series.vmax))
   buf[#buf + 1] = string.format(
-    '   <text x="%s" y="%s" font-size="10" text-anchor="start">%s</text>',
-    util.fmt(x + 22), util.fmt(y + height), util.fmt_tick(series.vmin))
+    '   <text x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start">%s</text>',
+    util.fmt(x + width + 6), util.fmt(y + height),
+    util.fmt(cb.ticksize or 10), cb.tickcolor or "#222222",
+    util.fmt_tick(series.vmin))
   buf[#buf + 1] = '  </g>'
 end
 
@@ -1269,12 +1278,13 @@ end
 -- scatter series.  `class_name` preserves the existing feature-specific
 -- classes and `extra_attributes` carries additive norm metadata.
 local function render_value_colorbar(series, geom, buf, class_name,
-    extra_attributes)
+    extra_attributes, cb)
   local colors = require("luaplotlib.colors")
+  cb = cb or {}
   local values, source = colorbar_values(series)
   local x = geom.right + 14
   local y = geom.top
-  local width = 16
+  local width = cb.width or 16
   local height = geom.plot_height
   local color_vmin = series.color_vmin or series.vmin
   local color_vmax = series.color_vmax or series.vmax
@@ -1313,26 +1323,29 @@ local function render_value_colorbar(series, geom, buf, class_name,
     buf[#buf + 1] = string.format(
       '   <line class="colorbar-tick" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1" data-value="%s" data-fraction="%s"/>',
       util.fmt(x + width), util.fmt(tick_y), util.fmt(x + width + 4),
-      util.fmt(tick_y), AXIS_COLOR, util.fmt(value), util.fmt(fraction))
+      util.fmt(tick_y), cb.tickcolor or AXIS_COLOR, util.fmt(value),
+      util.fmt(fraction))
     buf[#buf + 1] = string.format(
-      '   <text class="colorbar-label" x="%s" y="%s" font-size="10" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s">%s</text>',
-      util.fmt(x + width + 8), util.fmt(tick_y + 3.5), TEXT_COLOR,
+      '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s">%s</text>',
+      util.fmt(x + width + 8), util.fmt(tick_y + 3.5),
+      util.fmt(cb.ticksize or 10), cb.tickcolor or TEXT_COLOR,
       util.fmt(value), util.fmt(fraction), util.escape_xml(label))
   end
   if series.colorbar_label ~= nil and series.colorbar_label ~= "" then
     local label_x = x + width + 8 + maximum_label + 14
     local label_y = y + height / 2
     buf[#buf + 1] = string.format(
-      '   <text class="colorbar-title" x="%s" y="%s" font-size="11" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)">%s</text>',
-      util.fmt(label_x), util.fmt(label_y), TEXT_COLOR,
+      '   <text class="colorbar-title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)">%s</text>',
+      util.fmt(label_x), util.fmt(label_y), util.fmt(cb.labelsize or 11),
+      cb.labelcolor or TEXT_COLOR,
       util.fmt(label_x), util.fmt(label_y),
       util.escape_xml(series.colorbar_label))
   end
   buf[#buf + 1] = '  </g>'
 end
 
-local function render_hexbin_colorbar(series, geom, buf)
-  render_value_colorbar(series, geom, buf, "colorbar hexbin-colorbar")
+local function render_hexbin_colorbar(series, geom, buf, cb)
+  render_value_colorbar(series, geom, buf, "colorbar hexbin-colorbar", nil, cb)
 end
 
 local function render_hist2d(series, map_x, map_y, buf)
@@ -3410,19 +3423,20 @@ function M.to_svg(fig)
       if series.colorbar_ticks ~= nil or
           series.colorbar_tick_values ~= nil or
           (series.colorbar_label ~= nil and series.colorbar_label ~= "") then
-        render_value_colorbar(series, geom, buf, "colorbar imshow-colorbar")
+        render_value_colorbar(series, geom, buf, "colorbar imshow-colorbar",
+          nil, fig._colorbar_style)
       else
-        render_colorbar(series, geom, buf)
+        render_colorbar(series, geom, buf, fig._colorbar_style)
       end
     elseif series.kind == "hexbin" and series.colorbar then
-      render_hexbin_colorbar(series, geom, buf)
+      render_hexbin_colorbar(series, geom, buf, fig._colorbar_style)
     elseif series.kind == "hist2d" and series.colorbar then
       local norm = series.density and "density" or "count"
       render_value_colorbar(series, geom, buf, "colorbar hist2d-colorbar",
-        ' data-norm="' .. norm .. '"')
+        ' data-norm="' .. norm .. '"', fig._colorbar_style)
     elseif series.kind == "scatter" and series.colorbar then
       render_value_colorbar(series, geom, buf, "colorbar scatter-colorbar",
-        ' data-norm="linear"')
+        ' data-norm="linear"', fig._colorbar_style)
     end
   end
   render_legend(fig, geom, buf)

@@ -714,6 +714,19 @@ fig:barh(labels, values, {
 round/butt/square for both bar variants. `barh.erroralpha` accepts one value
 per bar.
 
+Colorbars can be styled once per figure:
+
+```lua
+fig:colorbar_style({
+  width = 22, ticksize = 12, tickcolor = "#7c2d12",
+  labelsize = 14, labelcolor = "#1f2937",
+})
+```
+
+`width` controls the bar thickness and reserved margin; `ticksize`/`tickcolor`
+style tick labels and marks; `labelsize`/`labelcolor` style the colorbar title.
+The same settings apply to Cartesian and polar colorbars.
+
 KDE bandwidth, contour styles, and vector opacity are also array-aware:
 
 ```lua
@@ -1322,7 +1335,8 @@ See
   and stem marker face/edge arrays apply to marker shapes only. Bar width
   arrays require a single, non-grouped series; `bar.bottom` cannot be combined
   with `stacked = true`. `bar`/`barh` error style arrays must match the full bar count.
-  Error line styles/caps are shared by all bars in a call. Violin bandwidth, contour style, and quiver alpha
+  Error line styles/caps are shared by all bars in a call. Colorbar styling is
+  figure-wide rather than per-colorbar. Violin bandwidth, contour style, and quiver alpha
   arrays must match their full sample/level/vector count, including boxplot
   flier and pie slice style arrays. Annotation arrows are straight leaders;
   curved connection styles are not implemented.

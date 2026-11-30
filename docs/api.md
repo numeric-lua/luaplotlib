@@ -1605,6 +1605,7 @@ includes, but is not limited to:
 - barh xerr arrays or x-error style arrays with wrong lengths/invalid values
 - bar yerr style arrays with wrong lengths or out-of-range opacity
 - invalid bar/barh error line styles or cap styles
+- invalid colorbar width/tick/title sizes or colors
 - invalid bar/barh align values
 - violin bandwidth arrays with wrong lengths or non-positive values
 - contour linewidth/linestyle arrays with wrong lengths or invalid styles
@@ -1689,6 +1690,24 @@ with classes `polar-line`, `polar-scatter`, `polar-bar`,
 `polar-spoke`, `polar-circle`, `theta-tick`, `r-tick`, `annotation-text`,
 `polar-legend`, and `polar-colorbar` for the grid, annotations, legend, and
 colorbar. Heatmap legend swatches use `legend-swatch-step`.
+
+## Colorbar styling
+
+`fig:colorbar_style(opts)` configures every colorbar in the figure. It returns
+the figure for chaining.
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `width` | number ≥ 4, SVG user units | `16` |
+| `ticksize` | number > 0 | `10` |
+| `tickcolor` | color string | `#222222` |
+| `labelsize` | number > 0 | `11` |
+| `labelcolor` | color string | `#222222` |
+
+`width` also adjusts the reserved right margin. Tick marks and tick labels use
+`ticksize`/`tickcolor`; the rotated colorbar title uses
+`labelsize`/`labelcolor`. The same settings apply to Cartesian value colorbars
+and the polar heatmap/contour colorbar, and scenes export `colorbar_style`.
 
 ## 3-D axes
 

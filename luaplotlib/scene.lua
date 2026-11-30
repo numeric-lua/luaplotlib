@@ -156,6 +156,13 @@ function M.from_figure(figure)
   local scene = {
     version = 1,
     type = "luaplotlib",
+    colorbar_style = {
+      width = (figure._colorbar_style or {}).width or 16,
+      ticksize = (figure._colorbar_style or {}).ticksize or 10,
+      tickcolor = (figure._colorbar_style or {}).tickcolor or "#222222",
+      labelsize = (figure._colorbar_style or {}).labelsize or 11,
+      labelcolor = (figure._colorbar_style or {}).labelcolor or "#222222",
+    },
     width = figure.width,
     height = figure.height,
     dpi = figure.dpi,

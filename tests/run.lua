@@ -240,6 +240,7 @@ local test_files = {
   "test_barh_error_linestyle.lua",
   "test_barh_error_capstyle.lua",
   "test_barh_erroralpha.lua",
+  "test_colorbar_style.lua",
   "test_pie_linewidths.lua",
   "test_pie_edgecolors.lua",
   "test_pie_hatches.lua",

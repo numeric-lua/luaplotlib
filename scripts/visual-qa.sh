@@ -47,6 +47,12 @@ grep -q 'class="polar-colorbar"' "$CONTOUR" ||
   fail "$CONTOUR has no colorbar"
 grep -q 'data-tick-source="explicit"' "$CONTOUR" ||
   fail "$CONTOUR should use explicit colorbar ticks"
+grep -q 'data-width="20"' "$CONTOUR" ||
+  fail "$CONTOUR should expose its custom colorbar width"
+grep -q 'class="colorbar-label"[^>]*font-size="12" fill="#0f766e"' "$CONTOUR" ||
+  fail "$CONTOUR should style polar colorbar tick labels"
+grep -q 'class="colorbar-title"[^>]*font-size="13" fill="#7c2d12"' "$CONTOUR" ||
+  fail "$CONTOUR should style its polar colorbar title"
 
 label_count=$(grep -o 'class="polar-contour-label"' "$CONTOUR" | wc -l | tr -d ' ')
 rotated_count=$(grep -o \
@@ -765,6 +771,12 @@ imshow_faded=$(grep -o 'class="heatmap-cell"[^>]*fill-opacity="0.8"' "$IMSHOW" |
   wc -l | tr -d ' ')
 [ "$imshow_faded" -gt 0 ] ||
   fail "$IMSHOW heatmap cells should carry the alpha opacity"
+grep -q 'data-width="22"' "$IMSHOW" ||
+  fail "$IMSHOW should expose its custom colorbar width"
+grep -q 'class="colorbar-label"[^>]*font-size="12" fill="#7c2d12"' "$IMSHOW" ||
+  fail "$IMSHOW should style colorbar tick labels"
+grep -q 'class="colorbar-title"[^>]*font-size="14" fill="#1f2937"' "$IMSHOW" ||
+  fail "$IMSHOW should style its colorbar title"
 
 # Asymmetric error bars must expose both modes.
 ERRORBAR=examples/output/errorbar.svg
