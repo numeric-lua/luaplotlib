@@ -239,7 +239,12 @@
 - `fig:colorbar_style` accepts `ticksize`;
 - `fig:colorbar_style` accepts `tickcolor`;
 - `fig:colorbar_style` accepts `labelsize`;
-- `fig:colorbar_style` accepts `labelcolor`.
+- `fig:colorbar_style` accepts `labelcolor`;
+- `fig:legend` accepts `labelcolor`;
+- `fig:legend` accepts `labelalpha`;
+- `fig:legend` accepts `titlecolor`;
+- `fig:legend` accepts `titlealpha`;
+- `fig:legend` accepts `framelinewidth`.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
@@ -252,17 +257,18 @@
   quiver opacity, boxplot flier markers/sizes/colors, pie slice
   outlines/widths/hatches/distances/typography, annotation arrow
   styles, vertical/horizontal bar error strokes, colorbar width/typography,
-  3-D camera distance, box aspect, series styles, tick count and box
-  visibility, polar error/vector/bar arrays, polar contour styles, polar
-  error caps and polar quiver head/headwidth arrays, errorbar marker
-  outlines, subplot spacing/margins, grid layering, contour label styling,
+  legend text/frame styling, 3-D camera distance, box aspect, series styles,
+  tick count and box visibility, polar error/vector/bar arrays, polar contour
+  styles, polar error caps and polar quiver head/headwidth arrays, errorbar
+  marker outlines, subplot spacing/margins, grid layering, contour label
+  styling,
   axis-label/tick/annotation/legend typography and weight, independent legend
   title sizes/weights/alignment, marker-first ordering, legend spacing,
   errorbar/stem marker styling and x/y limits, horizontal stems/violins,
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 748
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 752
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

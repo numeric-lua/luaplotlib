@@ -727,6 +727,21 @@ fig:colorbar_style({
 style tick labels and marks; `labelsize`/`labelcolor` style the colorbar title.
 The same settings apply to Cartesian and polar colorbars.
 
+Legend text and frame styling are also configurable:
+
+```lua
+fig:legend({
+  title = "series",
+  labelcolor = "#0f172a", labelalpha = 0.85,
+  titlecolor = "#1f2937", titlealpha = 0.9,
+  framelinewidth = 2,
+})
+```
+
+`labelcolor`/`labelalpha` style entry labels; `titlecolor`/`titlealpha` style
+the legend title; `framelinewidth` controls the frame stroke. The options work
+for Cartesian and polar legends.
+
 KDE bandwidth, contour styles, and vector opacity are also array-aware:
 
 ```lua
@@ -1336,7 +1351,8 @@ See
   arrays require a single, non-grouped series; `bar.bottom` cannot be combined
   with `stacked = true`. `bar`/`barh` error style arrays must match the full bar count.
   Error line styles/caps are shared by all bars in a call. Colorbar styling is
-  figure-wide rather than per-colorbar. Violin bandwidth, contour style, and quiver alpha
+  figure-wide rather than per-colorbar. Legend label/title colors apply to all
+  entries in a call. Violin bandwidth, contour style, and quiver alpha
   arrays must match their full sample/level/vector count, including boxplot
   flier and pie slice style arrays. Annotation arrows are straight leaders;
   curved connection styles are not implemented.

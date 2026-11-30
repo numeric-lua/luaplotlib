@@ -2500,11 +2500,16 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
   local framealpha = opts.framealpha or 0.92
   local facecolor = opts.facecolor or "#ffffff"
   local edgecolor = opts.edgecolor or "#bbbbbb"
+  local title_opacity = (opts.titlealpha or 1) < 1 and
+    string.format(' fill-opacity="%s"', util.fmt(opts.titlealpha)) or ""
+  local label_opacity = (opts.labelalpha or 1) < 1 and
+    string.format(' fill-opacity="%s"', util.fmt(opts.labelalpha)) or ""
   if opts.frame ~= false then
     buf[#buf + 1] = string.format(
-      '   <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="3" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="1"/>',
+      '   <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="3" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"/>',
       util.fmt(x), util.fmt(y), util.fmt(plan.width), util.fmt(plan.height),
-      facecolor, util.fmt(framealpha), edgecolor)
+      facecolor, util.fmt(framealpha), edgecolor,
+      util.fmt(opts.framelinewidth or 1))
   end
   if opts.title then
     local border = plan.borderpad or 8
@@ -2518,12 +2523,12 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
       title_anchor = "end"
     end
     buf[#buf + 1] = string.format(
-      '   <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s" text-anchor="%s">%s</text>',
+      '   <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s"%s text-anchor="%s">%s</text>',
       util.fmt(title_x),
       util.fmt(y + border + (plan.title_fontsize or 11) + 3),
       util.fmt(plan.title_fontsize or 11),
-      opts.title_fontweight or "bold", TEXT_COLOR, title_anchor,
-      util.escape_xml(opts.title))
+      opts.title_fontweight or "bold", opts.titlecolor or TEXT_COLOR,
+      title_opacity, title_anchor, util.escape_xml(opts.title))
   end
   for index, entry in ipairs(plan.entries) do
     local column = math.floor((index - 1) / plan.rows) + 1
@@ -2537,11 +2542,11 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
       buf[#buf + 1] = string.format(
-        '   <text x="%s" y="%s" font-size="%s" fill="%s"%s>%s</text>',
+        '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s>%s</text>',
         util.fmt(entry_x),
         util.fmt(entry_y + (plan.fontsize or 11) * 0.36),
-        util.fmt(plan.fontsize or 11), TEXT_COLOR, weight_attr,
-        util.escape_xml(entry.label))
+        util.fmt(plan.fontsize or 11), opts.labelcolor or TEXT_COLOR,
+        label_opacity, weight_attr, util.escape_xml(entry.label))
       polar_swatch(entry, entry_x + plan.col_width - handle - 4,
         entry_y, buf, handle)
     else
@@ -2549,11 +2554,11 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
       buf[#buf + 1] = string.format(
-        '   <text x="%s" y="%s" font-size="%s" fill="%s"%s>%s</text>',
+        '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s>%s</text>',
         util.fmt(entry_x + handle + 8),
         util.fmt(entry_y + (plan.fontsize or 11) * 0.36),
-        util.fmt(plan.fontsize or 11), TEXT_COLOR, weight_attr,
-        util.escape_xml(entry.label))
+        util.fmt(plan.fontsize or 11), opts.labelcolor or TEXT_COLOR,
+        label_opacity, weight_attr, util.escape_xml(entry.label))
     end
   end
   buf[#buf + 1] = '  </g>'
@@ -2890,6 +2895,11 @@ function M.to_scene(figure)
       fontsize = opts.fontsize or 11,
       title_fontsize = opts.title_fontsize or opts.fontsize or 11,
       fontweight = opts.fontweight or "normal",
+      labelcolor = opts.labelcolor or "#222222",
+      labelalpha = opts.labelalpha or 1,
+      framelinewidth = opts.framelinewidth or 1,
+      titlecolor = opts.titlecolor or "#222222",
+      titlealpha = opts.titlealpha or 1,
       title_fontweight = opts.title_fontweight or "bold",
       title_align = opts.title_align or "left",
       markerfirst = opts.markerfirst ~= false,

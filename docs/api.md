@@ -1416,8 +1416,13 @@ No options are required.
 | `handlelength` | number ≥ 0 | `20` |
 | `fontsize` | number > 0 | `11` |
 | `fontweight` | `"normal"` or `"bold"` | `"normal"` |
+| `labelcolor` | color string | `#222222` |
+| `labelalpha` | number in [0, 1] | `1` |
+| `framelinewidth` | number ≥ 0 | `1` |
 | `title_fontweight` | `"normal"` or `"bold"` | `"bold"` |
 | `title_fontsize` | number > 0 | `fontsize` |
+| `titlecolor` | color string | `#222222` |
+| `titlealpha` | number in [0, 1] | `1` |
 | `title_align` | `"left"`, `"center"`, or `"right"` | `"left"` |
 | `markerfirst` | boolean | `true` |
 | `ncol` | integer in [1, 6] | `1` |
@@ -1606,6 +1611,7 @@ includes, but is not limited to:
 - bar yerr style arrays with wrong lengths or out-of-range opacity
 - invalid bar/barh error line styles or cap styles
 - invalid colorbar width/tick/title sizes or colors
+- invalid legend label/title colors, opacity, or frame widths
 - invalid bar/barh align values
 - violin bandwidth arrays with wrong lengths or non-positive values
 - contour linewidth/linestyle arrays with wrong lengths or invalid styles

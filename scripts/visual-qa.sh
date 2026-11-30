@@ -523,6 +523,12 @@ grep -q 'class="legend-meta" data-loc="upper center" data-framealpha="0.85"' \
   "$LINE" || fail "$LINE should use a centered, translucent legend"
 grep -q 'fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8"' "$LINE" ||
   fail "$LINE should style its legend frame"
+grep -q 'class="legend-frame"[^>]*stroke="#94a3b8" stroke-width="2"' "$LINE" ||
+  fail "$LINE should use a two-pixel legend frame"
+grep -q 'font-size="13" fill="#0f172a" fill-opacity="0.85" font-weight="bold"' "$LINE" ||
+  fail "$LINE should style its legend labels"
+grep -q 'class="legend-title"[^>]*fill="#1f2937" fill-opacity="0.9"' "$LINE" ||
+  fail "$LINE should style its legend title"
 marker_line=$(grep -o '<circle class="marker"[^>]*/>' "$LINE" | head -1)
 [ -n "$marker_line" ] || fail "$LINE has no circle markers"
 printf '%s\n' "$marker_line" | grep -q 'fill="#ffffff"' ||

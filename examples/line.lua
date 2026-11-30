@@ -92,6 +92,11 @@ fig:legend({
   title_align = "center",
   markerfirst = false,
   fontweight = "bold",
+  labelcolor = "#0f172a",
+  labelalpha = 0.85,
+  titlecolor = "#1f2937",
+  titlealpha = 0.9,
+  framelinewidth = 2,
 })
 
 local path = outdir .. "/line.svg"

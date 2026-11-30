@@ -693,6 +693,10 @@ local function render_legend(fig, geom, buf)
   local framealpha = opts.framealpha or 0.92
   local facecolor = opts.facecolor or "#ffffff"
   local edgecolor = opts.edgecolor or "#bbbbbb"
+  local title_opacity = (opts.titlealpha or 1) < 1 and
+    string.format(' fill-opacity="%s"', util.fmt(opts.titlealpha)) or ""
+  local label_opacity = (opts.labelalpha or 1) < 1 and
+    string.format(' fill-opacity="%s"', util.fmt(opts.labelalpha)) or ""
   buf[#buf + 1] = ' <g class="legend">'
   buf[#buf + 1] = string.format(
     '  <g class="legend-meta" data-loc="%s" data-framealpha="%s" data-borderpad="%s" data-handlelength="%s" data-fontsize="%s" data-title-fontsize="%s" data-markerfirst="%s" data-title-align="%s" data-fontweight="%s" data-title-fontweight="%s"/>',
@@ -703,9 +707,10 @@ local function render_legend(fig, geom, buf)
     opts.title_fontweight or "bold")
   if opts.frame ~= false then
     buf[#buf + 1] = string.format(
-      '  <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="3" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="1"/>',
+      '  <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="3" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"/>',
       util.fmt(x), util.fmt(y), util.fmt(box_width), util.fmt(box_height),
-      facecolor, util.fmt(framealpha), edgecolor)
+      facecolor, util.fmt(framealpha), edgecolor,
+      util.fmt(opts.framelinewidth or 1))
   end
   if opts.title then
     local title_x, title_anchor = x + border, "start"
@@ -718,9 +723,10 @@ local function render_legend(fig, geom, buf)
       title_anchor = "end"
     end
     buf[#buf + 1] = string.format(
-      '  <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s" text-anchor="%s">%s</text>',
+      '  <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s"%s text-anchor="%s">%s</text>',
       util.fmt(title_x), util.fmt(y + border + title_size + 3),
-      util.fmt(title_size), opts.title_fontweight or "bold", TEXT_COLOR,
+      util.fmt(title_size), opts.title_fontweight or "bold",
+      opts.titlecolor or TEXT_COLOR, title_opacity,
       title_anchor, util.escape_xml(opts.title))
   end
   for i, entry in ipairs(entries) do
@@ -733,10 +739,10 @@ local function render_legend(fig, geom, buf)
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
       buf[#buf + 1] = string.format(
-        '  <text x="%s" y="%s" font-size="%s" fill="%s"%s>%s</text>',
+        '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s>%s</text>',
         util.fmt(entry_x), util.fmt(entry_y + fontsize * 0.36),
-        util.fmt(fontsize), TEXT_COLOR, weight_attr,
-        util.escape_xml(entry.label))
+        util.fmt(fontsize), opts.labelcolor or TEXT_COLOR,
+        label_opacity, weight_attr, util.escape_xml(entry.label))
       swatch(buf, entry.kind, entry.color,
         entry_x + col_width - handle - 4, entry_y, handle)
     else
@@ -744,10 +750,10 @@ local function render_legend(fig, geom, buf)
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
       buf[#buf + 1] = string.format(
-        '  <text x="%s" y="%s" font-size="%s" fill="%s"%s>%s</text>',
+        '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s>%s</text>',
         util.fmt(entry_x + handle + 8), util.fmt(entry_y + fontsize * 0.36),
-        util.fmt(fontsize), TEXT_COLOR, weight_attr,
-        util.escape_xml(entry.label))
+        util.fmt(fontsize), opts.labelcolor or TEXT_COLOR,
+        label_opacity, weight_attr, util.escape_xml(entry.label))
     end
   end
   buf[#buf + 1] = ' </g>'

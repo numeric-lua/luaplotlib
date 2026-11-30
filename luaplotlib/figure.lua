@@ -6622,8 +6622,13 @@ function Figure:legend(opts)
       handlelength = true,
       fontsize = true,
       fontweight = true,
+      labelcolor = true,
+      labelalpha = true,
+      framelinewidth = true,
       title_fontsize = true,
       title_fontweight = true,
+      titlecolor = true,
+      titlealpha = true,
       title_align = true,
       markerfirst = true,
       ncol = true,
@@ -6670,6 +6675,27 @@ function Figure:legend(opts)
     if opts.fontsize ~= nil then
       fontsize = util.check_number(opts.fontsize, "legend fontsize", 0.1)
     end
+    local labelcolor = self._legend_opts.labelcolor or "#222222"
+    if opts.labelcolor ~= nil then
+      labelcolor = util.check_color(opts.labelcolor, "legend labelcolor")
+    end
+    local labelalpha = self._legend_opts.labelalpha or 1
+    if opts.labelalpha ~= nil then
+      labelalpha = util.check_alpha(opts.labelalpha, "legend labelalpha")
+    end
+    local framelinewidth = self._legend_opts.framelinewidth or 1
+    if opts.framelinewidth ~= nil then
+      framelinewidth = util.check_number(opts.framelinewidth,
+        "legend framelinewidth", 0)
+    end
+    local titlecolor = self._legend_opts.titlecolor or "#222222"
+    if opts.titlecolor ~= nil then
+      titlecolor = util.check_color(opts.titlecolor, "legend titlecolor")
+    end
+    local titlealpha = self._legend_opts.titlealpha or 1
+    if opts.titlealpha ~= nil then
+      titlealpha = util.check_alpha(opts.titlealpha, "legend titlealpha")
+    end
     local title_fontsize = self._legend_opts.title_fontsize
     if opts.title_fontsize ~= nil then
       title_fontsize = util.check_number(opts.title_fontsize,
@@ -6713,6 +6739,11 @@ function Figure:legend(opts)
       borderpad = borderpad,
       handlelength = handlelength,
       fontsize = fontsize,
+      labelcolor = labelcolor,
+      labelalpha = labelalpha,
+      framelinewidth = framelinewidth,
+      titlecolor = titlecolor,
+      titlealpha = titlealpha,
       title_fontsize = title_fontsize,
       title_fontweight = title_fontweight,
       fontweight = fontweight,
