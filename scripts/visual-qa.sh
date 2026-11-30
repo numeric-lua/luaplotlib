@@ -1304,6 +1304,14 @@ barh_capsizes=$(grep -o 'class="barh-error-cap" x1="[^"]*" y1="[^"]*" x2="[^"]*"
   sort -u | wc -l | tr -d ' ')
 [ "$barh_capsizes" -eq 2 ] ||
   fail "$BARH_HATCH should vary error cap sizes"
+grep -q 'class="barh-error"[^>]*stroke-dasharray="2 3"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should dot its error lines"
+grep -q 'class="barh-error-cap"[^>]*stroke-linecap="butt"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should use butt error caps"
+barh_ealphas=$(grep -o 'class="barh-error"[^>]*stroke-opacity="[^"]*"' "$BARH_HATCH" |
+  sed -E 's/.*stroke-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$barh_ealphas" -eq 2 ] ||
+  fail "$BARH_HATCH should vary error opacity"
 barh_widths=$(grep -o 'class="barh"[^>]*stroke-width="[^"]*"' "$BARH_HATCH" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$barh_widths" -ge 3 ] ||
@@ -1359,6 +1367,10 @@ bar_cap_sizes=$(grep -o 'class="bar-error-cap" x1="[^"]*"[^>]*x2="[^"]*"' "$BAR_
   sort -u | wc -l | tr -d ' ')
 [ "$bar_cap_sizes" -eq 2 ] ||
   fail "$BAR_ERRORS should vary cap sizes"
+grep -q 'class="bar-error"[^>]*stroke-dasharray="6 4"' "$BAR_ERRORS" ||
+  fail "$BAR_ERRORS should dash its error lines"
+grep -q 'class="bar-error-cap"[^>]*stroke-linecap="square"' "$BAR_ERRORS" ||
+  fail "$BAR_ERRORS should use square error caps"
 if grep -Eqi 'nan|inf' "$BAR_ERRORS"; then
   fail "$BAR_ERRORS contains non-finite geometry"
 fi

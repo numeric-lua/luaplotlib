@@ -1646,16 +1646,33 @@ local function render_barh(series, map_x, map_y, baseline, buf)
         series.elinewidth or 1
       local cap = series.capsizes and series.capsizes[i] or
         series.capsize or 4
+      local error_alpha = series.erroralphas and series.erroralphas[i] or
+        series.erroralpha or 1
+      local error_opacity = ""
+      if error_alpha < 1 then
+        error_opacity = string.format(' stroke-opacity="%s"',
+          util.fmt(error_alpha))
+      end
+      local error_dash = ""
+      if series.elinestyle == "dashed" then
+        error_dash = ' stroke-dasharray="6 4"'
+      elseif series.elinestyle == "dotted" then
+        error_dash = ' stroke-dasharray="2 3"'
+      end
+      local error_cap = string.format(' stroke-linecap="%s"',
+        series.errorcapstyle or "round")
       buf[#buf + 1] = string.format(
-        '   <line class="barh-error" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+        '   <line class="barh-error" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
         util.fmt(error_left), util.fmt(center), util.fmt(error_right),
-        util.fmt(center), error_color, util.fmt(error_width))
+        util.fmt(center), error_color, util.fmt(error_width),
+        error_opacity, error_dash, error_cap)
       if cap > 0 then
         for _, x in ipairs({ error_left, error_right }) do
           buf[#buf + 1] = string.format(
-            '   <line class="barh-error-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+            '   <line class="barh-error-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
             util.fmt(x), util.fmt(center - cap), util.fmt(x),
-            util.fmt(center + cap), error_color, util.fmt(error_width))
+            util.fmt(center + cap), error_color, util.fmt(error_width),
+            error_opacity, error_cap)
         end
       end
     end
@@ -2381,21 +2398,29 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
         error_opacity = string.format(' stroke-opacity="%s"',
           util.fmt(error_alpha))
       end
+      local error_dash = ""
+      if series.elinestyle == "dashed" then
+        error_dash = ' stroke-dasharray="6 4"'
+      elseif series.elinestyle == "dotted" then
+        error_dash = ' stroke-dasharray="2 3"'
+      end
+      local error_cap = string.format(' stroke-linecap="%s"',
+        series.errorcapstyle or "round")
       buf[#buf + 1] = string.format(
-        '   <line class="bar-error" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
+        '   <line class="bar-error" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
         util.fmt(center_x), util.fmt(upper_y), util.fmt(center_x),
         util.fmt(lower_y), error_color, util.fmt(error_width),
-        error_opacity)
+        error_opacity, error_dash, error_cap)
       buf[#buf + 1] = string.format(
-        '   <line class="bar-error-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
+        '   <line class="bar-error-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
         util.fmt(center_x - cap), util.fmt(upper_y),
         util.fmt(center_x + cap), util.fmt(upper_y), error_color,
-        util.fmt(error_width), error_opacity)
+        util.fmt(error_width), error_opacity, error_cap)
       buf[#buf + 1] = string.format(
-        '   <line class="bar-error-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
+        '   <line class="bar-error-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
         util.fmt(center_x - cap), util.fmt(lower_y),
         util.fmt(center_x + cap), util.fmt(lower_y), error_color,
-        util.fmt(error_width), error_opacity)
+        util.fmt(error_width), error_opacity, error_cap)
     end
     if series.show_values then
       local center_x = (x1 + x2) / 2

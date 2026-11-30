@@ -1,0 +1,16 @@
+local plt = require("luaplotlib")
+
+test("bar accepts an error cap style", function()
+  local fig = plt.figure()
+  fig:bar({ 1 }, { 2 }, { yerr = 0.2, errorcapstyle = "square" })
+  assert_contains(fig:to_svg(), 'class="bar-error-cap"')
+  assert_match(fig:to_svg(), 'class="bar%-error%-cap"[^>]*stroke%-linecap="square"')
+  assert_equal(fig:to_scene().series[1].errorcapstyle, "square")
+end)
+
+test("bar error cap styles validate", function()
+  local fig = plt.figure()
+  assert_error("capstyle must be round", function()
+    fig:bar({ 1 }, { 2 }, { yerr = 0.2, errorcapstyle = "flat" })
+  end)
+end)

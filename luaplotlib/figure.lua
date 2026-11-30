@@ -247,6 +247,8 @@ local BAR_OPTIONS = {
   capsize = true,
   errorevery = true,
   erroralpha = true,
+  elinestyle = true,
+  errorcapstyle = true,
 }
 
 local FILL_OPTIONS = {
@@ -371,6 +373,9 @@ local BARH_OPTIONS = {
   elinewidth = true,
   capsize = true,
   errorevery = true,
+  erroralpha = true,
+  elinestyle = true,
+  errorcapstyle = true,
 }
 
 local BROKEN_BARH_OPTIONS = {
@@ -3905,6 +3910,8 @@ function Figure:bar(labels_or_x, values, opts, ...)
   local bar_ecolors, bar_elinewidths, bar_capsizes
   local bar_erroralphas, bar_erroralpha
   local bar_errorevery = 1
+  local bar_elinestyle = "solid"
+  local bar_errorcapstyle = "round"
   if opts.yerr ~= nil then
     local raw_yerr
     if series_count == 1 then
@@ -3982,10 +3989,21 @@ function Figure:bar(labels_or_x, values, opts, ...)
       bar_errorevery = util.check_integer(opts.errorevery,
         "bar errorevery", 1)
     end
+    bar_elinestyle = opts.elinestyle or "solid"
+    if bar_elinestyle ~= "solid" and bar_elinestyle ~= "dashed" and
+        bar_elinestyle ~= "dotted" then
+      fail("bar elinestyle must be solid, dashed, or dotted")
+    end
+    bar_errorcapstyle = opts.errorcapstyle or "round"
+    if bar_errorcapstyle ~= "round" and bar_errorcapstyle ~= "butt" and
+        bar_errorcapstyle ~= "square" then
+      fail("bar errorcapstyle must be round, butt, or square")
+    end
   elseif opts.ecolor ~= nil or opts.elinewidth ~= nil or
       opts.capsize ~= nil or opts.errorevery ~= nil or
-      opts.erroralpha ~= nil then
-    fail("bar ecolor, elinewidth, capsize, errorevery, and erroralpha require yerr")
+      opts.erroralpha ~= nil or opts.elinestyle ~= nil or
+      opts.errorcapstyle ~= nil then
+    fail("bar error style options require yerr")
   end
 
   local styles = {}
@@ -4096,6 +4114,8 @@ function Figure:bar(labels_or_x, values, opts, ...)
       entry.erroralpha = bar_erroralpha
       entry.erroralphas = bar_erroralphas
       entry.errorevery = bar_errorevery
+      entry.elinestyle = bar_elinestyle
+      entry.errorcapstyle = bar_errorcapstyle
     end
     self._series[#self._series + 1] = entry
   end
@@ -5057,9 +5077,36 @@ function Figure:barh(labels_or_y, values, opts)
     barh_errorevery = util.check_integer(opts.errorevery,
       "barh errorevery", 1)
   end
+  local barh_erroralphas
+  local barh_erroralpha = 1
+  if type(opts.erroralpha) == "table" then
+    if #opts.erroralpha ~= #values_v then
+      fail("barh erroralpha array must match the number of bars")
+    end
+    barh_erroralphas = {}
+    for i = 1, #opts.erroralpha do
+      barh_erroralphas[i] = util.check_alpha(opts.erroralpha[i],
+        "barh erroralpha[" .. i .. "]")
+    end
+    barh_erroralpha = barh_erroralphas[1]
+  elseif opts.erroralpha ~= nil then
+    barh_erroralpha = util.check_alpha(opts.erroralpha, "barh erroralpha")
+  end
+  local barh_elinestyle = opts.elinestyle or "solid"
+  if barh_elinestyle ~= "solid" and barh_elinestyle ~= "dashed" and
+      barh_elinestyle ~= "dotted" then
+    fail("barh elinestyle must be solid, dashed, or dotted")
+  end
+  local barh_errorcapstyle = opts.errorcapstyle or "round"
+  if barh_errorcapstyle ~= "round" and barh_errorcapstyle ~= "butt" and
+      barh_errorcapstyle ~= "square" then
+    fail("barh errorcapstyle must be round, butt, or square")
+  end
   if opts.xerr == nil and (opts.ecolor ~= nil or opts.elinewidth ~= nil or
-      opts.capsize ~= nil or opts.errorevery ~= nil) then
-    fail("barh ecolor, elinewidth, capsize, and errorevery require xerr")
+      opts.capsize ~= nil or opts.errorevery ~= nil or
+      opts.erroralpha ~= nil or opts.elinestyle ~= nil or
+      opts.errorcapstyle ~= nil) then
+    fail("barh error style options require xerr")
   end
   local lefts
   if opts.left ~= nil then
@@ -5090,6 +5137,8 @@ function Figure:barh(labels_or_y, values, opts)
     elinewidth = barh_elinewidth, elinewidths = barh_elinewidths,
     capsize = barh_capsize, capsizes = barh_capsizes,
     errorevery = barh_errorevery,
+    erroralpha = barh_erroralpha, erroralphas = barh_erroralphas,
+    elinestyle = barh_elinestyle, errorcapstyle = barh_errorcapstyle,
     bar_colors = bar_colors, show_values = opts.show_values == true,
     style = { color = color, label = opts.label, alpha = alpha,
       edgecolor = edgecolor, edgecolors = edgecolors,

@@ -697,7 +697,22 @@ fig:bar(x, heights, {
 ```
 
 `ecolor`, `elinewidth`, `capsize`, and `erroralpha` accept flat per-bar arrays
-for vertical bars; `errorevery` decimates them.
+for vertical bars; `errorevery` decimates them. Error strokes can also be
+styled directly:
+
+```lua
+fig:bar(x, heights, {
+  yerr = 0.4, elinestyle = "dashed", errorcapstyle = "square",
+})
+fig:barh(labels, values, {
+  xerr = 0.4, elinestyle = "dotted", errorcapstyle = "butt",
+  erroralpha = { 0.5, 0.8 },
+})
+```
+
+`elinestyle` accepts solid/dashed/dotted and `errorcapstyle` accepts
+round/butt/square for both bar variants. `barh.erroralpha` accepts one value
+per bar.
 
 KDE bandwidth, contour styles, and vector opacity are also array-aware:
 
@@ -1306,7 +1321,8 @@ See
   quiver/errorbar/stem style arrays must match their full vector/point count,
   and stem marker face/edge arrays apply to marker shapes only. Bar width
   arrays require a single, non-grouped series; `bar.bottom` cannot be combined
-  with `stacked = true`. `bar`/`barh` error style arrays must match the full bar count. Violin bandwidth, contour style, and quiver alpha
+  with `stacked = true`. `bar`/`barh` error style arrays must match the full bar count.
+  Error line styles/caps are shared by all bars in a call. Violin bandwidth, contour style, and quiver alpha
   arrays must match their full sample/level/vector count, including boxplot
   flier and pie slice style arrays. Annotation arrows are straight leaders;
   curved connection styles are not implemented.

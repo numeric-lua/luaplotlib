@@ -35,6 +35,9 @@ fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   elinewidth = { 1, 2, 1.5, 2.5 },
   capsize = { 3, 5, 4, 6 },
   errorevery = 2,
+  erroralpha = { 0.5, 0.75, 0.6, 1 },
+  elinestyle = "dotted",
+  errorcapstyle = "butt",
   label = "effort",
 })
 fig:title("Horizontal bars with hatching")

@@ -492,10 +492,11 @@ y axis; `bar_colors`, `edgecolors` (one outline color per bar), `show_values`,
 `align = "center" | "edge"` behave like `bar`. `xerr` adds horizontal error
 bars using the same symmetric/asymmetric forms as `errorbar`; `ecolor`,
 `elinewidth`, and `capsize` accept one value per bar, and `errorevery` decimates
-the drawn errors. With `align = "edge"` the lower edge of each horizontal bar is
+the drawn errors. `erroralpha` accepts one value per bar, `elinestyle` styles
+the main error stroke, and `errorcapstyle` styles the caps. With `align = "edge"` the lower edge of each horizontal bar is
 anchored at its y coordinate instead of its center. The series exposes `data-align`, `data-left`, and `data-xerr`; scenes export
 `lefts`, `align`, `xerr_lower`, `xerr_upper`, `ecolors`, `elinewidths`,
-`capsizes`, and `errorevery`.
+`capsizes`, `erroralphas`, `errorevery`, `elinestyle`, and `errorcapstyle`.
 
 ### `fig:errorbar(x, y, yerr[, xerr][, opts])`
 
@@ -1089,6 +1090,8 @@ fig:bar({ "Q1", "Q2" }, {
 | `capsize` | number ≥ 0 or one per bar, SVG user units | `4` |
 | `erroralpha` | number or one per bar in [0, 1] | `1` |
 | `errorevery` | positive integer | `1` (every bar) |
+| `elinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `errorcapstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 
 `width` is a fraction of the smallest spacing between x positions (or 1 for a
 single bar / categorical position). A width array is accepted only for a
@@ -1601,6 +1604,7 @@ includes, but is not limited to:
 - bar bottom/barh left arrays with wrong lengths or stacked bar conflicts
 - barh xerr arrays or x-error style arrays with wrong lengths/invalid values
 - bar yerr style arrays with wrong lengths or out-of-range opacity
+- invalid bar/barh error line styles or cap styles
 - invalid bar/barh align values
 - violin bandwidth arrays with wrong lengths or non-positive values
 - contour linewidth/linestyle arrays with wrong lengths or invalid styles
