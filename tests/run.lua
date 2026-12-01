@@ -241,6 +241,7 @@ local test_files = {
   "test_barh_error_capstyle.lua",
   "test_barh_erroralpha.lua",
   "test_colorbar_style.lua",
+  "test_colorbar_frame_style.lua",
   "test_legend_text_style.lua",
   "test_legend_spacing_controls.lua",
   "test_bar_value_style.lua",

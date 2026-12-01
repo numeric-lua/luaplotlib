@@ -66,6 +66,8 @@ fig:polar_contour(values, {
 fig:colorbar_style({
   width = 20, ticksize = 12, tickcolor = "#0f766e",
   labelsize = 13, labelcolor = "#7c2d12",
+  framecolor = "#0f766e", framelinewidth = 2,
+  ticklength = 8, labelpad = 6, titlepad = 18,
 })
 fig:title("luaplotlib: polar contours and colorbar")
 fig:legend({ loc = "best" })

@@ -53,6 +53,8 @@ grep -q 'class="colorbar-label"[^>]*font-size="12" fill="#0f766e"' "$CONTOUR" ||
   fail "$CONTOUR should style polar colorbar tick labels"
 grep -q 'class="colorbar-title"[^>]*font-size="13" fill="#7c2d12"' "$CONTOUR" ||
   fail "$CONTOUR should style its polar colorbar title"
+grep -q 'class="colorbar-frame"[^>]*stroke="#0f766e" stroke-width="2"' "$CONTOUR" ||
+  fail "$CONTOUR should style its polar colorbar frame"
 
 label_count=$(grep -o 'class="polar-contour-label"' "$CONTOUR" | wc -l | tr -d ' ')
 rotated_count=$(grep -o \
@@ -786,6 +788,10 @@ grep -q 'class="colorbar-label"[^>]*font-size="12" fill="#7c2d12"' "$IMSHOW" ||
   fail "$IMSHOW should style colorbar tick labels"
 grep -q 'class="colorbar-title"[^>]*font-size="14" fill="#1f2937"' "$IMSHOW" ||
   fail "$IMSHOW should style its colorbar title"
+grep -q 'class="colorbar-frame"[^>]*stroke="#7c2d12" stroke-width="2"' "$IMSHOW" ||
+  fail "$IMSHOW should style its colorbar frame"
+grep -q 'class="colorbar-tick" x1="[^"]*" y1="[^"]*" x2="[^"]*" y2="[^"]*"' "$IMSHOW" ||
+  fail "$IMSHOW should draw colorbar ticks"
 
 # Asymmetric error bars must expose both modes.
 ERRORBAR=examples/output/errorbar.svg

@@ -1626,6 +1626,7 @@ includes, but is not limited to:
 - invalid bar value-label colors, sizes, weights, offsets, or formats
 - invalid bar/barh error line styles or cap styles
 - invalid colorbar width/tick/title sizes or colors
+- invalid colorbar frame widths/colors or spacing values
 - invalid legend label/title colors, opacity, frame widths, or spacing values
 - invalid bar/barh align values
 - violin bandwidth arrays with wrong lengths or non-positive values
@@ -1724,10 +1725,17 @@ the figure for chaining.
 | `tickcolor` | color string | `#222222` |
 | `labelsize` | number > 0 | `11` |
 | `labelcolor` | color string | `#222222` |
+| `framecolor` | color string | `#333333` |
+| `framelinewidth` | number ≥ 0 | `1` |
+| `ticklength` | number ≥ 0 | `4` |
+| `labelpad` | number ≥ 0 | `4` |
+| `titlepad` | number ≥ 0 | `14` |
 
 `width` also adjusts the reserved right margin. Tick marks and tick labels use
 `ticksize`/`tickcolor`; the rotated colorbar title uses
-`labelsize`/`labelcolor`. The same settings apply to Cartesian value colorbars
+`labelsize`/`labelcolor`. `framecolor`/`framelinewidth` style the frame,
+`ticklength` sets tick mark length, `labelpad` separates ticks from labels, and
+`titlepad` separates labels from the title. The same settings apply to Cartesian value colorbars
 and the polar heatmap/contour colorbar, and scenes export `colorbar_style`.
 
 ## 3-D axes

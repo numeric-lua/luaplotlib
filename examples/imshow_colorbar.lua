@@ -43,6 +43,8 @@ fig:imshow(matrix, {
 fig:colorbar_style({
   width = 22, ticksize = 12, tickcolor = "#7c2d12",
   labelsize = 14, labelcolor = "#1f2937",
+  framecolor = "#7c2d12", framelinewidth = 2,
+  ticklength = 7, labelpad = 6, titlepad = 20,
 })
 fig:title("Image with explicit colorbar ticks")
 fig:xlabel("column")

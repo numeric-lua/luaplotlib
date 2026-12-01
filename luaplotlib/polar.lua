@@ -1758,6 +1758,9 @@ local function render_colorbar(figure, geom, buf)
   if heatmap == nil then return end
   local cb = figure._colorbar_style or {}
   local width = cb.width or COLORBAR_WIDTH
+  local ticklength = cb.ticklength or 4
+  local labelpad = cb.labelpad or 4
+  local titlepad = cb.titlepad or 14
   local x, y, width, height = colorbar_geometry(geom, width)
   local vmin, vmax = heatmap.vmin, heatmap.vmax
   local values = colorbar_ticks(heatmap)
@@ -1780,9 +1783,10 @@ local function render_colorbar(figure, geom, buf)
       colors.heat(value, vmin, vmax))
   end
   buf[#buf + 1] = string.format(
-    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="1"/>',
+    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"/>',
     util.fmt(x - 0.5), util.fmt(y - 0.5), util.fmt(width + 1),
-    util.fmt(height + 1), AXIS_COLOR)
+    util.fmt(height + 1), cb.framecolor or AXIS_COLOR,
+    util.fmt(cb.framelinewidth or 1))
 
   local max_label = 0
   for _, value in ipairs(values) do
@@ -1793,17 +1797,18 @@ local function render_colorbar(figure, geom, buf)
     if measured > max_label then max_label = measured end
     buf[#buf + 1] = string.format(
       '   <line class="colorbar-tick" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1" data-value="%s" data-fraction="%s"/>',
-      util.fmt(x + width), util.fmt(tick_y), util.fmt(x + width + 4),
-      util.fmt(tick_y), cb.tickcolor or AXIS_COLOR, util.fmt(value),
-      util.fmt(fraction))
+      util.fmt(x + width), util.fmt(tick_y),
+      util.fmt(x + width + ticklength), util.fmt(tick_y),
+      cb.tickcolor or AXIS_COLOR, util.fmt(value), util.fmt(fraction))
     buf[#buf + 1] = string.format(
       '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s">%s</text>',
-      util.fmt(x + width + 8), util.fmt(tick_y + 3.5),
+      util.fmt(x + width + ticklength + labelpad), util.fmt(tick_y + 3.5),
       util.fmt(cb.ticksize or 10), cb.tickcolor or TEXT_COLOR,
       util.fmt(value), util.fmt(fraction), util.escape_xml(label))
   end
   if heatmap.colorbar_label ~= nil and heatmap.colorbar_label ~= "" then
-    local label_x = x + width + 8 + max_label + 14
+    local label_x = x + width + ticklength + labelpad + max_label +
+      titlepad
     local label_y = y + height / 2
     buf[#buf + 1] = string.format(
       '   <text class="colorbar-title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)">%s</text>',
@@ -2852,6 +2857,11 @@ function M.to_scene(figure)
       tickcolor = (figure._colorbar_style or {}).tickcolor or "#222222",
       labelsize = (figure._colorbar_style or {}).labelsize or 11,
       labelcolor = (figure._colorbar_style or {}).labelcolor or "#222222",
+      framecolor = (figure._colorbar_style or {}).framecolor or "#333333",
+      framelinewidth = (figure._colorbar_style or {}).framelinewidth or 1,
+      ticklength = (figure._colorbar_style or {}).ticklength or 4,
+      labelpad = (figure._colorbar_style or {}).labelpad or 4,
+      titlepad = (figure._colorbar_style or {}).titlepad or 14,
     },
     orientation = "polar",
     width = figure.width,

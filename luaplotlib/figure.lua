@@ -1057,6 +1057,8 @@ function Figure.new(opts)
     _colorbar_style = {
       width = 16, ticksize = 10, tickcolor = "#222222",
       labelsize = 11, labelcolor = "#222222",
+      framecolor = "#333333", framelinewidth = 1,
+      ticklength = 4, labelpad = 4, titlepad = 14,
     },
     _title = nil,
     _title_loc = "center",
@@ -6216,6 +6218,8 @@ function Figure:colorbar_style(opts)
   opts = util.check_options(opts, {
     width = true, ticksize = true, tickcolor = true,
     labelsize = true, labelcolor = true,
+    framecolor = true, framelinewidth = true,
+    ticklength = true, labelpad = true, titlepad = true,
   }, "colorbar_style")
   if opts.width ~= nil then
     self._colorbar_style.width = util.check_number(opts.width,
@@ -6236,6 +6240,26 @@ function Figure:colorbar_style(opts)
   if opts.labelcolor ~= nil then
     self._colorbar_style.labelcolor = util.check_color(opts.labelcolor,
       "colorbar labelcolor")
+  end
+  if opts.framecolor ~= nil then
+    self._colorbar_style.framecolor = util.check_color(opts.framecolor,
+      "colorbar framecolor")
+  end
+  if opts.framelinewidth ~= nil then
+    self._colorbar_style.framelinewidth = util.check_number(
+      opts.framelinewidth, "colorbar framelinewidth", 0)
+  end
+  if opts.ticklength ~= nil then
+    self._colorbar_style.ticklength = util.check_number(opts.ticklength,
+      "colorbar ticklength", 0)
+  end
+  if opts.labelpad ~= nil then
+    self._colorbar_style.labelpad = util.check_number(opts.labelpad,
+      "colorbar labelpad", 0)
+  end
+  if opts.titlepad ~= nil then
+    self._colorbar_style.titlepad = util.check_number(opts.titlepad,
+      "colorbar titlepad", 0)
   end
   return self
 end

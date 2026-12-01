@@ -720,12 +720,16 @@ Colorbars can be styled once per figure:
 fig:colorbar_style({
   width = 22, ticksize = 12, tickcolor = "#7c2d12",
   labelsize = 14, labelcolor = "#1f2937",
+  framecolor = "#7c2d12", framelinewidth = 2,
+  ticklength = 7, labelpad = 6, titlepad = 20,
 })
 ```
 
 `width` controls the bar thickness and reserved margin; `ticksize`/`tickcolor`
 style tick labels and marks; `labelsize`/`labelcolor` style the colorbar title.
-The same settings apply to Cartesian and polar colorbars.
+`framecolor`/`framelinewidth` style its frame; `ticklength`, `labelpad`, and
+`titlepad` control tick and title spacing. The same settings apply to Cartesian
+and polar colorbars.
 
 Legend text and frame styling are also configurable:
 
