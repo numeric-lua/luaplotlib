@@ -1637,6 +1637,7 @@ includes, but is not limited to:
 - non-positive 3-D distance, box-aspect values, or series sizes
 - invalid 3-D line styles, marker names, opacity, tick counts, or box flags
 - invalid 3-D title/label/tick sizes, colors, weights, or box widths
+- invalid Cartesian spine/tick colors, widths, or lengths
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
 - pie text style arrays with wrong lengths or invalid colors/weights
 - invalid annotation arrow head widths, line styles, opacity, caps, or shrink
@@ -1738,6 +1739,22 @@ the figure for chaining.
 `ticklength` sets tick mark length, `labelpad` separates ticks from labels, and
 `titlepad` separates labels from the title. The same settings apply to Cartesian value colorbars
 and the polar heatmap/contour colorbar, and scenes export `colorbar_style`.
+
+## Axes styling
+
+`fig:axes_style(opts)` styles Cartesian spines and tick marks.
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `spinecolor` | color string | `#333333` |
+| `spinelinewidth` | number ≥ 0 | `1` |
+| `tickcolor` | color string | `#333333` |
+| `tickwidth` | number ≥ 0 | `1` |
+| `ticklength` | number ≥ 0 | `5` |
+
+Major tick length and the corresponding label offsets use `ticklength`; minor
+ticks use 60% of it. Twin axes inherit the same style. Scenes export
+`axes_style`.
 
 ## 3-D axes
 

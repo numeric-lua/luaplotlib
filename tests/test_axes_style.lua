@@ -1,0 +1,55 @@
+local plt = require("luaplotlib")
+
+local function fig_with_axes()
+  local fig = plt.figure()
+  fig:plot({ 1, 2 }, { 1, 2 })
+  return fig
+end
+
+test("axes_style accepts spine color and width", function()
+  local fig = fig_with_axes()
+  fig:axes_style({ spinecolor = "#ff0000", spinelinewidth = 3 })
+  assert_match(fig:to_svg(), 'class="spine"[^>]*stroke="#ff0000" stroke%-width="3"')
+  local style = fig:to_scene().axes_style
+  assert_equal(style.spinecolor, "#ff0000")
+  assert_equal(style.spinelinewidth, 3)
+  assert_error("spinecolor must be a", function()
+    fig:axes_style({ spinecolor = "123" })
+  end)
+  assert_error("spinelinewidth must be >= 0", function()
+    fig:axes_style({ spinelinewidth = -1 })
+  end)
+end)
+
+test("axes_style accepts tick color and width", function()
+  local fig = fig_with_axes()
+  fig:axes_style({ tickcolor = "#00ff00", tickwidth = 2 })
+  assert_match(fig:to_svg(), 'class="tick%-mark"[^>]*stroke="#00ff00" stroke%-width="2"')
+  local style = fig:to_scene().axes_style
+  assert_equal(style.tickcolor, "#00ff00")
+  assert_equal(style.tickwidth, 2)
+  assert_error("tickcolor must be a", function()
+    fig:axes_style({ tickcolor = "123" })
+  end)
+  assert_error("tickwidth must be >= 0", function()
+    fig:axes_style({ tickwidth = -1 })
+  end)
+end)
+
+test("axes_style accepts tick length and moves labels", function()
+  local base = fig_with_axes()
+  local long = fig_with_axes()
+  long:axes_style({ ticklength = 12 })
+  local function tick_x2(fig)
+    return tonumber(fig:to_svg():match('class="tick%-mark" x1="[^"]*" y1="[^"]*" x2="[^"]*" y2="([%d%.%-]+)"'))
+  end
+  local function label_y(fig)
+    return tonumber(fig:to_svg():match('class="tick%-label" x="[^"]*" y="([%d%.%-]+)"'))
+  end
+  assert_equal(tick_x2(long) - tick_x2(base), 7)
+  assert_true(label_y(long) > label_y(base))
+  assert_equal(long:to_scene().axes_style.ticklength, 12)
+  assert_error("ticklength must be >= 0", function()
+    long:axes_style({ ticklength = -1 })
+  end)
+end)

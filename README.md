@@ -853,6 +853,19 @@ fig:facecolor("#f8fafc")
 axis labels; `box_style` and `tick_style` style the 3-D frame and ticks;
 `facecolor` sets the canvas color.
 
+Cartesian spines and tick marks can be styled together:
+
+```lua
+fig:axes_style({
+  spinecolor = "#475569", spinelinewidth = 1.5,
+  tickcolor = "#64748b", tickwidth = 1.4, ticklength = 7,
+})
+```
+
+`spinecolor`/`spinelinewidth` style the axes spines;
+`tickcolor`/`tickwidth` style major and minor tick marks; `ticklength`
+controls major tick length and label offsets.
+
 Pie slice styling and label distances also accept per-slice arrays:
 
 ```lua
@@ -1358,7 +1371,8 @@ See
   with orthographic elevation/azimuth, camera distance, box aspect, tick count,
   optional box/ticks, and per-series line/marker/wire styles; lighting and
   perspective controls are not. 3-D typography/box styles apply to the whole
-  axes rather than individual ticks or spines.
+  axes rather than individual ticks or spines. Cartesian `axes_style` styling
+  is figure-wide.
 - **Basic layout.** Margins are adaptive, `xtick_rotation`/`ytick_rotation`
   help crowded labels, minor ticks subdivide major intervals, custom
   ticks/formatters are available, and subplot gap/margin are configurable.

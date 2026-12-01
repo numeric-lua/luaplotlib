@@ -558,6 +558,10 @@ grep -q 'data-ticklabelsize="12" data-ticklabelcolor="#334155"' "$LINE" ||
   fail "$LINE should expose tick label styling"
 grep -q 'data-ticklabelweight="bold"' "$LINE" ||
   fail "$LINE should expose bold tick labels"
+grep -q 'class="spine"[^>]*stroke="#475569" stroke-width="1.5"' "$LINE" ||
+  fail "$LINE should style its axes spines"
+grep -q 'class="tick-mark"[^>]*stroke="#64748b" stroke-width="1.4"' "$LINE" ||
+  fail "$LINE should style its tick marks"
 grep -q 'class="tick-label"[^>]*font-weight="bold"' "$LINE" ||
   fail "$LINE should render bold tick labels"
 grep -q 'class="tick-label"[^>]*font-size="12" fill="#334155"' "$LINE" ||

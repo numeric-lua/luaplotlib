@@ -1054,6 +1054,10 @@ function Figure.new(opts)
     _series = {},
     _annotations = {},
     _color_serial = 0,
+    _axes_style = {
+      spinecolor = "#333333", spinelinewidth = 1,
+      tickcolor = "#333333", tickwidth = 1, ticklength = 5,
+    },
     _colorbar_style = {
       width = 16, ticksize = 10, tickcolor = "#222222",
       labelsize = 11, labelcolor = "#222222",
@@ -6211,6 +6215,34 @@ function Figure:annotate(text, x, y, opts)
     arrow = checked_arrow(opts.arrow, color),
     background = checked_annotation_background(opts, "annotate"),
   }
+  return self
+end
+
+function Figure:axes_style(opts)
+  opts = util.check_options(opts, {
+    spinecolor = true, spinelinewidth = true,
+    tickcolor = true, tickwidth = true, ticklength = true,
+  }, "axes_style")
+  if opts.spinecolor ~= nil then
+    self._axes_style.spinecolor = util.check_color(opts.spinecolor,
+      "axes spinecolor")
+  end
+  if opts.spinelinewidth ~= nil then
+    self._axes_style.spinelinewidth = util.check_number(opts.spinelinewidth,
+      "axes spinelinewidth", 0)
+  end
+  if opts.tickcolor ~= nil then
+    self._axes_style.tickcolor = util.check_color(opts.tickcolor,
+      "axes tickcolor")
+  end
+  if opts.tickwidth ~= nil then
+    self._axes_style.tickwidth = util.check_number(opts.tickwidth,
+      "axes tickwidth", 0)
+  end
+  if opts.ticklength ~= nil then
+    self._axes_style.ticklength = util.check_number(opts.ticklength,
+      "axes ticklength", 0)
+  end
   return self
 end
 

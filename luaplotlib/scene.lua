@@ -156,6 +156,13 @@ function M.from_figure(figure)
   local scene = {
     version = 1,
     type = "luaplotlib",
+    axes_style = {
+      spinecolor = (figure._axes_style or {}).spinecolor or "#333333",
+      spinelinewidth = (figure._axes_style or {}).spinelinewidth or 1,
+      tickcolor = (figure._axes_style or {}).tickcolor or "#333333",
+      tickwidth = (figure._axes_style or {}).tickwidth or 1,
+      ticklength = (figure._axes_style or {}).ticklength or 5,
+    },
     colorbar_style = {
       width = (figure._colorbar_style or {}).width or 16,
       ticksize = (figure._colorbar_style or {}).ticksize or 10,

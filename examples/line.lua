@@ -76,6 +76,10 @@ fig:ylim(-1.25, 1.25)
 fig:ticklabelsize(12)
 fig:ticklabelcolor("#334155")
 fig:ticklabelweight("bold")
+fig:axes_style({
+  spinecolor = "#475569", spinelinewidth = 1.5,
+  tickcolor = "#64748b", tickwidth = 1.4, ticklength = 7,
+})
 fig:minorticks(true)
 fig:grid(true, { minor = true })
 fig:legend({

@@ -3303,24 +3303,32 @@ function M.to_svg(fig)
     add('  </g>')
   end
 
+  local axes_style = fig._axes_style or {}
+  local spine_color = axes_style.spinecolor or AXIS_COLOR
+  local spine_width = util.fmt(axes_style.spinelinewidth or 1)
+  local tick_color = axes_style.tickcolor or AXIS_COLOR
+  local tick_width = util.fmt(axes_style.tickwidth or 1)
+  local tick_length = axes_style.ticklength or 5
+
   if twin ~= nil then
     add('  <g class="twin-axis">')
-    printf('   <path class="spine" d="M %s %s L %s %s" fill="none" stroke="%s" stroke-width="1"/>',
+    printf('   <path class="spine" d="M %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"/>',
       util.fmt(geom.right), util.fmt(geom.top), util.fmt(geom.right),
-      util.fmt(geom.bottom), AXIS_COLOR)
+      util.fmt(geom.bottom), spine_color, spine_width)
     for _, tick in ipairs(twin_y_display) do
       local y = map_y2(tick.value)
-      printf('   <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1"/>',
-        util.fmt(geom.right), util.fmt(y), util.fmt(geom.right + 5),
-        util.fmt(y), AXIS_COLOR)
+      printf('   <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+        util.fmt(geom.right), util.fmt(y),
+        util.fmt(geom.right + tick_length), util.fmt(y), tick_color,
+        tick_width)
       local rotation = fig._ytick_rotation or 0
       local transform = ""
       if rotation ~= 0 then
         transform = string.format(' transform="rotate(%d %s %s)"', rotation,
-          util.fmt(geom.right + 9), util.fmt(y + 4))
+          util.fmt(geom.right + tick_length + 4), util.fmt(y + 4))
       end
       printf('   <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start"%s%s>%s</text>',
-        util.fmt(geom.right + 9), util.fmt(y + 4),
+        util.fmt(geom.right + tick_length + 4), util.fmt(y + 4),
         util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
         transform, tick_weight_attr, util.escape_xml(tick.label))
     end
@@ -3342,17 +3350,17 @@ function M.to_svg(fig)
 
   if twiny ~= nil then
     add('  <g class="twiny-axis">')
-    printf('   <path class="spine" d="M %s %s L %s %s" fill="none" stroke="%s" stroke-width="1"/>',
+    printf('   <path class="spine" d="M %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"/>',
       util.fmt(geom.left), util.fmt(geom.top), util.fmt(geom.right),
-      util.fmt(geom.top), AXIS_COLOR)
+      util.fmt(geom.top), spine_color, spine_width)
     for _, value in ipairs(twiny_xaxis.ticks) do
       local x = map_x2(value)
-      printf('   <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1"/>',
-        util.fmt(x), util.fmt(geom.top), util.fmt(x), util.fmt(geom.top - 5),
-        AXIS_COLOR)
+      printf('   <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+        util.fmt(x), util.fmt(geom.top), util.fmt(x),
+        util.fmt(geom.top - tick_length), tick_color, tick_width)
       local label = format_value(value, twiny._xtick_format)
       printf('   <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',
-        util.fmt(x), util.fmt(geom.top - 9),
+        util.fmt(x), util.fmt(geom.top - tick_length - 4),
         util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
         tick_weight_attr, util.escape_xml(label))
     end
@@ -3365,34 +3373,36 @@ function M.to_svg(fig)
   end
 
   add('  <g class="axes">')
-  printf('   <path class="spine" d="M %s %s L %s %s L %s %s" fill="none" stroke="%s" stroke-width="1"/>',
+  printf('   <path class="spine" d="M %s %s L %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"/>',
     util.fmt(geom.left), util.fmt(geom.top), util.fmt(geom.left),
-    util.fmt(geom.bottom), util.fmt(geom.right), util.fmt(geom.bottom), AXIS_COLOR)
+    util.fmt(geom.bottom), util.fmt(geom.right), util.fmt(geom.bottom),
+    spine_color, spine_width)
 
   add('   <g class="ticks x-ticks">')
   for _, tick in ipairs(x_display) do
     local x = map_x(tick.value)
-    printf('    <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1"/>',
-      util.fmt(x), util.fmt(geom.bottom), util.fmt(x), util.fmt(geom.bottom + 5), AXIS_COLOR)
+    printf('    <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+      util.fmt(x), util.fmt(geom.bottom), util.fmt(x),
+      util.fmt(geom.bottom + tick_length), tick_color, tick_width)
     local rotation = fig._xtick_rotation or 0
     local transform = ""
     local anchor = "middle"
     if rotation ~= 0 then
       transform = string.format(' transform="rotate(%d %s %s)"', rotation,
-        util.fmt(x), util.fmt(geom.bottom + 19))
+        util.fmt(x), util.fmt(geom.bottom + tick_length + 14))
       anchor = rotation > 0 and "end" or "start"
     end
     printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s>%s</text>',
-      util.fmt(x), util.fmt(geom.bottom + 19),
+      util.fmt(x), util.fmt(geom.bottom + tick_length + 14),
       util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
       anchor, transform, tick_weight_attr, util.escape_xml(tick.label))
   end
   if minorticks.enabled and minor_axis ~= "y" then
     for _, value in ipairs(x_minor) do
       local x = map_x(value)
-      printf('    <line class="minor-tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1"/>',
+      printf('    <line class="minor-tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
         util.fmt(x), util.fmt(geom.bottom), util.fmt(x),
-        util.fmt(geom.bottom + 3), AXIS_COLOR)
+        util.fmt(geom.bottom + tick_length * 0.6), tick_color, tick_width)
     end
   end
   add('   </g>')
@@ -3400,25 +3410,26 @@ function M.to_svg(fig)
   add('   <g class="ticks y-ticks">')
   for _, tick in ipairs(y_display) do
     local y = map_y(tick.value)
-    printf('    <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1"/>',
-      util.fmt(geom.left - 5), util.fmt(y), util.fmt(geom.left), util.fmt(y), AXIS_COLOR)
+    printf('    <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+      util.fmt(geom.left - tick_length), util.fmt(y), util.fmt(geom.left),
+      util.fmt(y), tick_color, tick_width)
     local rotation = fig._ytick_rotation or 0
     local transform = ""
     if rotation ~= 0 then
       transform = string.format(' transform="rotate(%d %s %s)"', rotation,
-        util.fmt(geom.left - 9), util.fmt(y + 4))
+        util.fmt(geom.left - tick_length - 4), util.fmt(y + 4))
     end
     printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="end"%s%s>%s</text>',
-      util.fmt(geom.left - 9), util.fmt(y + 4),
+      util.fmt(geom.left - tick_length - 4), util.fmt(y + 4),
       util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
       transform, tick_weight_attr, util.escape_xml(tick.label))
   end
   if minorticks.enabled and minor_axis ~= "x" then
     for _, value in ipairs(y_minor) do
       local y = map_y(value)
-      printf('    <line class="minor-tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1"/>',
-        util.fmt(geom.left - 3), util.fmt(y), util.fmt(geom.left),
-        util.fmt(y), AXIS_COLOR)
+      printf('    <line class="minor-tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+        util.fmt(geom.left - tick_length * 0.6), util.fmt(y),
+        util.fmt(geom.left), util.fmt(y), tick_color, tick_width)
     end
   end
   add('   </g>')
