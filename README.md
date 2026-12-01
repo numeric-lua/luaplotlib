@@ -866,6 +866,20 @@ fig:axes_style({
 `tickcolor`/`tickwidth` style major and minor tick marks; `ticklength`
 controls major tick length and label offsets.
 
+Polar frames, grids, and tick labels have their own styling:
+
+```lua
+fig:polar_axes_style({
+  frame_color = "#0f766e", frame_width = 2,
+  grid_color = "#94a3b8", grid_width = 1.2,
+  tick_color = "#334155",
+})
+```
+
+`frame_color`/`frame_width` style the outer circle;
+`grid_color`/`grid_width` style spokes and radial circles; `tick_color` styles
+angular and radial tick labels.
+
 Pie slice styling and label distances also accept per-slice arrays:
 
 ```lua
@@ -1371,8 +1385,8 @@ See
   with orthographic elevation/azimuth, camera distance, box aspect, tick count,
   optional box/ticks, and per-series line/marker/wire styles; lighting and
   perspective controls are not. 3-D typography/box styles apply to the whole
-  axes rather than individual ticks or spines. Cartesian `axes_style` styling
-  is figure-wide.
+  axes rather than individual ticks or spines. Cartesian `axes_style` and polar
+  `polar_axes_style` styling are figure-wide.
 - **Basic layout.** Margins are adaptive, `xtick_rotation`/`ytick_rotation`
   help crowded labels, minor ticks subdivide major intervals, custom
   ticks/formatters are available, and subplot gap/margin are configurable.

@@ -1638,6 +1638,7 @@ includes, but is not limited to:
 - invalid 3-D line styles, marker names, opacity, tick counts, or box flags
 - invalid 3-D title/label/tick sizes, colors, weights, or box widths
 - invalid Cartesian spine/tick colors, widths, or lengths
+- invalid polar frame/grid colors, widths, or tick colors
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
 - pie text style arrays with wrong lengths or invalid colors/weights
 - invalid annotation arrow head widths, line styles, opacity, caps, or shrink
@@ -1755,6 +1756,22 @@ and the polar heatmap/contour colorbar, and scenes export `colorbar_style`.
 Major tick length and the corresponding label offsets use `ticklength`; minor
 ticks use 60% of it. Twin axes inherit the same style. Scenes export
 `axes_style`.
+
+## Polar axes styling
+
+`fig:polar_axes_style(opts)` styles the polar frame, grid, and tick labels.
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `frame_color` | color string | `#333333` |
+| `frame_width` | number ≥ 0 | `1` |
+| `grid_color` | color string | `#d9d9d9` |
+| `grid_width` | number ≥ 0 | `1` |
+| `tick_color` | color string | `#222222` |
+
+The frame is the outer `polar-frame` circle; the grid covers spokes and radial
+circles; angular and radial labels share `tick_color`. Scenes export
+`polar_axes_style`.
 
 ## 3-D axes
 

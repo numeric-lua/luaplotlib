@@ -167,6 +167,12 @@ quiver_field_alphas=$(grep -o 'class="polar-quiver-shaft"[^>]*stroke-opacity="[^
 
 # Polar errorbars use Cartesian-parity per-point styling arrays.
 POLAR_ANNOT=examples/output/polar-annotations.svg
+grep -q 'class="polar-frame"[^>]*stroke="#0f766e" stroke-width="2"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should style its polar frame"
+grep -q 'class="polar-grid" stroke="#94a3b8" stroke-width="1.2"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should style its polar grid"
+grep -q 'class="theta-tick"[^>]*fill="#334155"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should style its polar theta ticks"
 polar_err_colors=$(grep -o 'class="polar-errorbar[^"]*"[^>]*stroke="[^"]*"' "$POLAR_ANNOT" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_err_colors" -ge 2 ] ||

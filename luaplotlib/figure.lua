@@ -1054,6 +1054,11 @@ function Figure.new(opts)
     _series = {},
     _annotations = {},
     _color_serial = 0,
+    _polar_axes_style = {
+      frame_color = "#333333", frame_width = 1,
+      grid_color = "#d9d9d9", grid_width = 1,
+      tick_color = "#222222",
+    },
     _axes_style = {
       spinecolor = "#333333", spinelinewidth = 1,
       tickcolor = "#333333", tickwidth = 1, ticklength = 5,
@@ -6215,6 +6220,34 @@ function Figure:annotate(text, x, y, opts)
     arrow = checked_arrow(opts.arrow, color),
     background = checked_annotation_background(opts, "annotate"),
   }
+  return self
+end
+
+function Figure:polar_axes_style(opts)
+  opts = util.check_options(opts, {
+    frame_color = true, frame_width = true,
+    grid_color = true, grid_width = true, tick_color = true,
+  }, "polar_axes_style")
+  if opts.frame_color ~= nil then
+    self._polar_axes_style.frame_color = util.check_color(opts.frame_color,
+      "polar frame_color")
+  end
+  if opts.frame_width ~= nil then
+    self._polar_axes_style.frame_width = util.check_number(opts.frame_width,
+      "polar frame_width", 0)
+  end
+  if opts.grid_color ~= nil then
+    self._polar_axes_style.grid_color = util.check_color(opts.grid_color,
+      "polar grid_color")
+  end
+  if opts.grid_width ~= nil then
+    self._polar_axes_style.grid_width = util.check_number(opts.grid_width,
+      "polar grid_width", 0)
+  end
+  if opts.tick_color ~= nil then
+    self._polar_axes_style.tick_color = util.check_color(opts.tick_color,
+      "polar tick_color")
+  end
   return self
 end
 

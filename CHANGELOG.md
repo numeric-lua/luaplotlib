@@ -269,7 +269,12 @@
 - `fig:axes_style` accepts `spinelinewidth`;
 - `fig:axes_style` accepts `tickcolor`;
 - `fig:axes_style` accepts `tickwidth`;
-- `fig:axes_style` accepts `ticklength`.
+- `fig:axes_style` accepts `ticklength`;
+- `fig:polar_axes_style` accepts `frame_color`;
+- `fig:polar_axes_style` accepts `frame_width`;
+- `fig:polar_axes_style` accepts `grid_color`;
+- `fig:polar_axes_style` accepts `grid_width`;
+- `fig:polar_axes_style` accepts `tick_color`.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
@@ -283,8 +288,8 @@
   outlines/widths/hatches/distances/typography, annotation arrow
   styles, vertical/horizontal bar error strokes, colorbar width/typography,
   legend text/frame/spacing styling, bar value labels, colorbar frame/tick/title
-  spacing, Cartesian axes spine/tick styling, 3-D camera distance, box aspect,
-  series and typography/frame styles,
+  spacing, Cartesian axes spine/tick styling, polar frame/grid/tick styling,
+  3-D camera distance, box aspect, series and typography/frame styles,
   tick count and box visibility, polar error/vector/bar arrays, polar contour
   styles, polar error caps and polar quiver head/headwidth arrays, errorbar
   marker outlines, subplot spacing/margins, grid layering, contour label
@@ -295,7 +300,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 774
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 777
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

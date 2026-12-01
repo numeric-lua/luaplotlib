@@ -1685,8 +1685,11 @@ end
 
 local function render_grid(figure, cfg, geom, buf)
   local state = figure._polar
+  local axes_style = figure._polar_axes_style or {}
   buf[#buf + 1] = string.format(
-    '  <g class="polar-grid" stroke="%s" stroke-width="1">', GRID_COLOR)
+    '  <g class="polar-grid" stroke="%s" stroke-width="%s">',
+    axes_style.grid_color or GRID_COLOR,
+    util.fmt(axes_style.grid_width or 1))
   for _, angle in ipairs(cfg.theta_angles) do
     local display = state.theta_zero + state.theta_direction * angle
     local x = geom.cx + geom.radius * math.cos(display)
@@ -1722,7 +1725,8 @@ local function render_theta_labels(figure, cfg, geom, buf)
     end
     buf[#buf + 1] = string.format(
       '   <text class="theta-tick" x="%s" y="%s" font-size="11" fill="%s" text-anchor="%s">%s</text>',
-      util.fmt(x), util.fmt(y), TEXT_COLOR, anchor,
+      util.fmt(x), util.fmt(y),
+      (figure._polar_axes_style or {}).tick_color or TEXT_COLOR, anchor,
       util.escape_xml(cfg.theta_labels[index]))
   end
   buf[#buf + 1] = '  </g>'
@@ -1737,14 +1741,15 @@ local function radius_label_baseline(geom, fraction)
   return y, false
 end
 
-local function render_radius_labels(cfg, geom, buf)
+local function render_radius_labels(figure, cfg, geom, buf)
   buf[#buf + 1] = '  <g class="r-ticks">'
   for index, value in ipairs(cfg.rticks) do
     local fraction = value / cfg.rmax
     local y, clamped = radius_label_baseline(geom, fraction)
     buf[#buf + 1] = string.format(
       '   <text class="r-tick" x="%s" y="%s" font-size="10" fill="%s" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" data-fraction="%s" data-clamped="%s">%s</text>',
-      util.fmt(geom.cx + 6), util.fmt(y), TEXT_COLOR,
+      util.fmt(geom.cx + 6), util.fmt(y),
+      (figure._polar_axes_style or {}).tick_color or TEXT_COLOR,
       util.fmt(fraction), clamped and "true" or "false",
       util.escape_xml(cfg.rlabels[index]))
   end
@@ -2635,9 +2640,12 @@ function M.to_svg(figure)
     util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(geom.radius),
     util.fmt(cfg.rmax)))
   render_grid(figure, cfg, geom, buf)
+  local polar_axes_style = figure._polar_axes_style or {}
   add(string.format(
-    '  <circle class="polar-frame" cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="1"/>',
-    util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(geom.radius), AXIS_COLOR))
+    '  <circle class="polar-frame" cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="%s"/>',
+    util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(geom.radius),
+    polar_axes_style.frame_color or AXIS_COLOR,
+    util.fmt(polar_axes_style.frame_width or 1)))
   render_theta_labels(figure, cfg, geom, buf)
   add('  <g class="series-layer" clip-path="url(#' .. clip_id .. ')">')
   for _, heatmap in ipairs(state.heatmaps or {}) do
@@ -2670,7 +2678,7 @@ function M.to_svg(figure)
   add('  </g>')
   -- Radial labels sit inside the circle.  Draw them after the clipped series
   -- layer so bars and filled heatmap cells cannot hide the numbers.
-  render_radius_labels(cfg, geom, buf)
+  render_radius_labels(figure, cfg, geom, buf)
   render_annotations(figure, cfg, geom, buf)
   render_colorbar(figure, geom, buf)
   add('  </g>')
@@ -2851,6 +2859,13 @@ function M.to_scene(figure)
   local scene = {
     version = 1,
     type = "luaplotlib",
+    polar_axes_style = {
+      frame_color = (figure._polar_axes_style or {}).frame_color or "#333333",
+      frame_width = (figure._polar_axes_style or {}).frame_width or 1,
+      grid_color = (figure._polar_axes_style or {}).grid_color or "#d9d9d9",
+      grid_width = (figure._polar_axes_style or {}).grid_width or 1,
+      tick_color = (figure._polar_axes_style or {}).tick_color or "#222222",
+    },
     colorbar_style = {
       width = (figure._colorbar_style or {}).width or 16,
       ticksize = (figure._colorbar_style or {}).ticksize or 10,
