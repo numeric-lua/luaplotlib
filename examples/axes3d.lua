@@ -27,7 +27,13 @@ local fig = plt.figure3d({
   box_aspect = { 1.25, 1, 0.8 },
   nticks = 3,
 })
-fig:title("luaplotlib: 3-D camera and series styles")
+fig:facecolor("#f8fafc")
+fig:title("luaplotlib: 3-D camera and series styles", {
+  fontsize = 20, color = "#1f2937", fontweight = "bold",
+})
+fig:axes_label_style({ fontsize = 13, color = "#334155" })
+fig:box_style({ color = "#64748b", linewidth = 1.2 })
+fig:tick_style({ fontsize = 11, color = "#475569" })
 
 local rows, cols = 7, 9
 local xs, ys, zs = {}, {}, {}

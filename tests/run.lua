@@ -225,6 +225,7 @@ local test_files = {
   "test_axes3d.lua",
   "test_axes3d_controls.lua",
   "test_axes3d_styles.lua",
+  "test_axes3d_text_style.lua",
   "test_barh_xerr.lua",
   "test_barh_ecolors.lua",
   "test_barh_elinewidths.lua",

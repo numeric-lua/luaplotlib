@@ -497,6 +497,16 @@ if grep -q 'class="axes3d-ticks"' "$AXES3D_CLEAN"; then
 fi
 grep -q '<polygon class="scatter3d-marker"' "$AXES3D_CLEAN" ||
   fail "$AXES3D_CLEAN should use diamond scatter markers"
+grep -q 'class="background"[^>]*fill="#f8fafc"' "$AXES3D" ||
+  fail "$AXES3D should style its canvas"
+grep -q 'font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold"' "$AXES3D" ||
+  fail "$AXES3D should style its title"
+grep -q 'class="xlabel"[^>]*font-size="13" fill="#334155"' "$AXES3D" ||
+  fail "$AXES3D should style its axis labels"
+grep -q 'class="axes3d"[^>]*stroke="#64748b" stroke-width="1.2"' "$AXES3D" ||
+  fail "$AXES3D should style its box"
+grep -q 'class="axes3d-ticks" font-size="11" fill="#475569" stroke="#475569"' "$AXES3D" ||
+  fail "$AXES3D should style its ticks"
 
 # Subplot grids expose spacing and independent margins.
 SUBPLOTS=examples/output/subplots.svg

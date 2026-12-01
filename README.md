@@ -839,6 +839,20 @@ fig:surface(x, y, z, { linewidth = 0.8, alpha = 0.6 })
 marker names, and `surface` accepts opacity. `showbox = false` hides the box
 and ticks; `nticks` controls the tick count on all three axes.
 
+3-D text, box, and canvas styling are configurable:
+
+```lua
+fig:title("3-D", { fontsize = 20, color = "#1f2937", fontweight = "bold" })
+fig:axes_label_style({ fontsize = 13, color = "#334155" })
+fig:box_style({ color = "#64748b", linewidth = 1.2 })
+fig:tick_style({ fontsize = 11, color = "#475569" })
+fig:facecolor("#f8fafc")
+```
+
+`title` accepts `fontsize`/`color`/`fontweight`; `axes_label_style` styles all
+axis labels; `box_style` and `tick_style` style the 3-D frame and ticks;
+`facecolor` sets the canvas color.
+
 Pie slice styling and label distances also accept per-slice arrays:
 
 ```lua
@@ -1343,7 +1357,8 @@ See
 - **3-D is basic.** Line, scatter, surface, and mesh rendering are available
   with orthographic elevation/azimuth, camera distance, box aspect, tick count,
   optional box/ticks, and per-series line/marker/wire styles; lighting and
-  perspective controls are not.
+  perspective controls are not. 3-D typography/box styles apply to the whole
+  axes rather than individual ticks or spines.
 - **Basic layout.** Margins are adaptive, `xtick_rotation`/`ytick_rotation`
   help crowded labels, minor ticks subdivide major intervals, custom
   ticks/formatters are available, and subplot gap/margin are configurable.

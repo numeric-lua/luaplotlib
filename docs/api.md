@@ -1636,6 +1636,7 @@ includes, but is not limited to:
 - boxplot flier style arrays with wrong lengths or invalid marker/color values
 - non-positive 3-D distance, box-aspect values, or series sizes
 - invalid 3-D line styles, marker names, opacity, tick counts, or box flags
+- invalid 3-D title/label/tick sizes, colors, weights, or box widths
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
 - pie text style arrays with wrong lengths or invalid colors/weights
 - invalid annotation arrow head widths, line styles, opacity, caps, or shrink
@@ -1754,6 +1755,18 @@ tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 the shared `marker` names, and `surface`/`mesh` accept a wireframe `linewidth`
 and `alpha`. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
 per-series style fields.
+
+3-D text and frame styling:
+
+- `title(text, { fontsize, color, fontweight })` styles the title.
+- `axes_label_style({ fontsize, color })` styles all axis labels.
+- `box_style({ color, linewidth })` styles the 3-D box.
+- `tick_style({ fontsize, color })` styles tick marks and labels.
+- `facecolor(color)` sets the SVG canvas background.
+
+Scenes export `title_fontsize`, `title_color`, `title_fontweight`,
+`label_fontsize`, `label_color`, `box_color`, `box_linewidth`,
+`tick_fontsize`, `tick_color`, and `facecolor`.
 
 ## Limitations
 
