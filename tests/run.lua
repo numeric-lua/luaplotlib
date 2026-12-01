@@ -243,6 +243,7 @@ local test_files = {
   "test_colorbar_style.lua",
   "test_legend_text_style.lua",
   "test_legend_spacing_controls.lua",
+  "test_bar_value_style.lua",
   "test_pie_linewidths.lua",
   "test_pie_edgecolors.lua",
   "test_pie_hatches.lua",

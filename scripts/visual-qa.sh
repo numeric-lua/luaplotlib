@@ -434,6 +434,7 @@ for svg in \
   examples/output/bar-errors.svg \
   examples/output/bar-linewidth.svg \
   examples/output/bar-layout.svg \
+  examples/output/bar-values.svg \
   examples/output/barh-hatch.svg \
   examples/output/broken-barh.svg \
   examples/output/pie-explode.svg \
@@ -1396,6 +1397,12 @@ if grep -Eqi 'nan|inf' "$BAR_ERRORS"; then
 fi
 
 # Bar outlines use the requested three-pixel stroke.
+BAR_VALUES=examples/output/bar-values.svg
+bar_value_count=$(grep -o 'class="bar-value"' "$BAR_VALUES" | wc -l | tr -d ' ')
+[ "$bar_value_count" -eq 4 ] ||
+  fail "$BAR_VALUES should label four bars"
+grep -q 'class="bar-value"[^>]*font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">3.2%</text>'   "$BAR_VALUES" || fail "$BAR_VALUES should style and format its values"
+
 BAR_LAYOUT=examples/output/bar-layout.svg
 grep -q 'class="series series-bar"' "$BAR_LAYOUT" ||
   fail "$BAR_LAYOUT has no bar series"
@@ -1557,7 +1564,7 @@ for svg in "$LINE" "$AXES3D" "$AXES3D_CLEAN" "$SUBPLOTS" "$ERRORBAR" "$ECDF" "$A
   "$STEM" "$STEM_H" "$QUIVER_CART" "$QUIVER_UV" "$HEXBIN" "$HIST2D" \
   "$SCATTER_COLORS" "$VIOLIN" "$VIOLIN_H" "$STACK_BASELINE" "$BAR_ERRORS" \
   "$STEP_FILL" "$HIST_EDGES" \
-  "$BAR_LAYOUT" "$BAR_WIDTH" "$BARS_GROUPED" "$BARH_HATCH" "$ANNOTATIONS" "$BROKEN_BARH" \
+  "$BAR_VALUES" "$BAR_LAYOUT" "$BAR_WIDTH" "$BARS_GROUPED" "$BARH_HATCH" "$ANNOTATIONS" "$BROKEN_BARH" \
   "$PIE_EXPLODE" "$PIE_ROTATED" "$PIE_COUNTER" "$HEATMAP_EXTENT" \
   "$CONTOUR_COORDS" \
   "$ASPECT" "$MINOR_SUB" "$EVENT" "$HIST_STYLES" "$BOX_H" "$IMSHOW"; do

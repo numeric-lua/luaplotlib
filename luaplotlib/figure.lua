@@ -240,6 +240,11 @@ local BAR_OPTIONS = {
   grouped = true,
   bar_colors = true,
   show_values = true,
+  valuecolor = true,
+  valuesize = true,
+  valueweight = true,
+  valueoffset = true,
+  valueformat = true,
   hatch = true,
   yerr = true,
   ecolor = true,
@@ -368,6 +373,11 @@ local BARH_OPTIONS = {
   edgecolors = true,
   bar_colors = true,
   show_values = true,
+  valuecolor = true,
+  valuesize = true,
+  valueweight = true,
+  valueoffset = true,
+  valueformat = true,
   xerr = true,
   ecolor = true,
   elinewidth = true,
@@ -3853,6 +3863,29 @@ function Figure:bar(labels_or_x, values, opts, ...)
   if opts.show_values ~= nil then
     util.check_boolean(opts.show_values, "bar show_values")
   end
+  local valuecolor = opts.valuecolor and
+    util.check_color(opts.valuecolor, "bar valuecolor") or "#222222"
+  local valuesize = 10
+  if opts.valuesize ~= nil then
+    valuesize = util.check_number(opts.valuesize, "bar valuesize", 0.1)
+  end
+  local valueweight = "normal"
+  if opts.valueweight ~= nil then
+    if opts.valueweight ~= "normal" and opts.valueweight ~= "bold" then
+      fail("bar valueweight must be 'normal' or 'bold'")
+    end
+    valueweight = opts.valueweight
+  end
+  local valueoffset = 4
+  if opts.valueoffset ~= nil then
+    valueoffset = util.check_number(opts.valueoffset, "bar valueoffset", 0)
+  end
+  local valueformat = opts.valueformat
+  if valueformat ~= nil then
+    if type(valueformat) ~= "string" and type(valueformat) ~= "function" then
+      fail("bar valueformat must be a format string or function")
+    end
+  end
   local hatch = opts.hatch
   if hatch ~= nil then
     if type(hatch) ~= "table" then
@@ -4091,6 +4124,9 @@ function Figure:bar(labels_or_x, values, opts, ...)
       series_count = series_count,
       bar_colors = bar_colors_series and bar_colors_series[i] or nil,
       show_values = opts.show_values == true,
+      valuecolor = valuecolor, valuesize = valuesize,
+      valueweight = valueweight, valueoffset = valueoffset,
+      valueformat = valueformat,
     }
     if mode == "grouped" then
       entry.offset = 0
@@ -5023,6 +5059,29 @@ function Figure:barh(labels_or_y, values, opts)
   if opts.show_values ~= nil then
     util.check_boolean(opts.show_values, "barh show_values")
   end
+  local valuecolor = opts.valuecolor and
+    util.check_color(opts.valuecolor, "barh valuecolor") or "#222222"
+  local valuesize = 10
+  if opts.valuesize ~= nil then
+    valuesize = util.check_number(opts.valuesize, "barh valuesize", 0.1)
+  end
+  local valueweight = "normal"
+  if opts.valueweight ~= nil then
+    if opts.valueweight ~= "normal" and opts.valueweight ~= "bold" then
+      fail("barh valueweight must be 'normal' or 'bold'")
+    end
+    valueweight = opts.valueweight
+  end
+  local valueoffset = 4
+  if opts.valueoffset ~= nil then
+    valueoffset = util.check_number(opts.valueoffset, "barh valueoffset", 0)
+  end
+  local valueformat = opts.valueformat
+  if valueformat ~= nil then
+    if type(valueformat) ~= "string" and type(valueformat) ~= "function" then
+      fail("barh valueformat must be a format string or function")
+    end
+  end
   local xerr_lower, xerr_upper, xerr_asymmetric
   if opts.xerr ~= nil then
     xerr_lower, xerr_upper, xerr_asymmetric =
@@ -5144,6 +5203,9 @@ function Figure:barh(labels_or_y, values, opts)
     erroralpha = barh_erroralpha, erroralphas = barh_erroralphas,
     elinestyle = barh_elinestyle, errorcapstyle = barh_errorcapstyle,
     bar_colors = bar_colors, show_values = opts.show_values == true,
+    valuecolor = valuecolor, valuesize = valuesize,
+    valueweight = valueweight, valueoffset = valueoffset,
+    valueformat = valueformat,
     style = { color = color, label = opts.label, alpha = alpha,
       edgecolor = edgecolor, edgecolors = edgecolors,
       linewidth = linewidth, linewidths = linewidths, hatch = hatch },

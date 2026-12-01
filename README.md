@@ -756,6 +756,20 @@ fig:legend({
 columns, `handletextpad` separates swatches from labels, `borderaxespad` sets
 the inset from the axes, and `titlepad` adds space below the title.
 
+Bar value labels are configurable for both orientations:
+
+```lua
+fig:bar(x, heights, {
+  show_values = true, valueformat = "%.1f%%",
+  valuecolor = "#0f172a", valuesize = 13,
+  valueweight = "bold", valueoffset = 8,
+})
+```
+
+`valuecolor`, `valuesize`, and `valueweight` style the labels;
+`valueoffset` controls the gap from the bar; `valueformat` accepts a
+`string.format` string or a function.
+
 KDE bandwidth, contour styles, and vector opacity are also array-aware:
 
 ```lua
@@ -1091,7 +1105,7 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
   including multi-series grouped and stacked bars, per-bar color lists,
   configurable outline widths and hatches, and symmetric/asymmetric error bars;
   vertical and horizontal bars support per-bar error colors, widths, caps,
-  opacity, and decimation
+  opacity, decimation, and styled/formatted value labels
 - Pie and donut charts with exploded slices, soft shadows, per-slice opacity,
   configurable clockwise/counterclockwise direction, per-slice wedge colors,
   outlines/widths, hatches, per-slice label/percentage typography, weights,
@@ -1366,7 +1380,8 @@ See
   with `stacked = true`. `bar`/`barh` error style arrays must match the full bar count.
   Error line styles/caps are shared by all bars in a call. Colorbar styling is
   figure-wide rather than per-colorbar. Legend label/title colors apply to all
-  entries in a call. Spacing values are absolute SVG user units. Violin bandwidth, contour style, and quiver alpha
+  entries in a call. Spacing values are absolute SVG user units.
+  Bar value labels use estimated text metrics for positive/negative offsets. Violin bandwidth, contour style, and quiver alpha
   arrays must match their full sample/level/vector count, including boxplot
   flier and pie slice style arrays. Annotation arrows are straight leaders;
   curved connection styles are not implemented.

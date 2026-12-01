@@ -704,6 +704,11 @@ function M.from_figure(figure)
       end
       copy.bar_colors = series.bar_colors and copy_array(series.bar_colors) or nil
       copy.show_values = series.show_values and true or false
+      copy.valuecolor = series.valuecolor or "#222222"
+      copy.valuesize = series.valuesize or 10
+      copy.valueweight = series.valueweight or "normal"
+      copy.valueoffset = series.valueoffset or 4
+      copy.valueformat = series.valueformat
       if copy.lefts == nil and (state.xmin == nil or 0 < state.xmin) then
         state.xmin = 0
       end
@@ -893,6 +898,12 @@ function M.from_figure(figure)
         copy.bar_colors = copy_array(series.bar_colors)
       end
       copy.mode = mode
+      copy.show_values = series.show_values and true or false
+      copy.valuecolor = series.valuecolor or "#222222"
+      copy.valuesize = series.valuesize or 10
+      copy.valueweight = series.valueweight or "normal"
+      copy.valueoffset = series.valueoffset or 4
+      copy.valueformat = series.valueformat
       if series.yerr_lower ~= nil then
         copy.yerr_lower = copy_array(series.yerr_lower)
         copy.yerr_upper = copy_array(series.yerr_upper)

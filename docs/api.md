@@ -1084,6 +1084,12 @@ fig:bar({ "Q1", "Q2" }, {
 | `edgecolors` | flat per-bar list or one list per series | `edgecolor` |
 | `grouped` | boolean | `true` for multiple series |
 | `stacked` | boolean | `false` |
+| `show_values` | boolean | `false` |
+| `valuecolor` | color string | `#222222` |
+| `valuesize` | number > 0 | `10` |
+| `valueweight` | `"normal"` or `"bold"` | `"normal"` |
+| `valueoffset` | number ≥ 0, SVG user units | `4` |
+| `valueformat` | `string.format` pattern or function | tick formatting |
 | `yerr` | error specification (see below) | no error bars |
 | `ecolor` | color string or one per bar | series fill color |
 | `elinewidth` | number ≥ 0 or one per bar | `1` |
@@ -1097,8 +1103,11 @@ fig:bar({ "Q1", "Q2" }, {
 single bar / categorical position). A width array is accepted only for a
 single, non-grouped series. `bottom` floats every bar from a per-bar data
 origin and cannot be combined with `stacked = true`; `align = "edge"` anchors
-the left edge at x instead of centering there. The series exposes `data-align`;
-scenes export `widths`, `bottom`, and `align`. `linewidth` may be one value, a flat list
+the left edge at x instead of centering there. `show_values` draws one label per bar, styled by
+`valuecolor`/`valuesize`/`valueweight` and positioned `valueoffset` units from
+the bar. `valueformat` may be a `string.format` pattern or a function. The
+series exposes `data-align`; scenes export `widths`, `bottom`, `align`, and the
+value-label options. `linewidth` may be one value, a flat list
 with one value per bar, or one list per series; each value controls that bar's
 outline stroke without changing its fill or the automatic range. In grouped mode that width is shared by all series in a group,
 so every group stays centered on its category position. In
@@ -1614,6 +1623,7 @@ includes, but is not limited to:
 - bar bottom/barh left arrays with wrong lengths or stacked bar conflicts
 - barh xerr arrays or x-error style arrays with wrong lengths/invalid values
 - bar yerr style arrays with wrong lengths or out-of-range opacity
+- invalid bar value-label colors, sizes, weights, offsets, or formats
 - invalid bar/barh error line styles or cap styles
 - invalid colorbar width/tick/title sizes or colors
 - invalid legend label/title colors, opacity, frame widths, or spacing values

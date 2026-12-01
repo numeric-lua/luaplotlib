@@ -1624,6 +1624,25 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
   buf[#buf + 1] = '  </g>'
 end
 
+local function bar_value_text(series, value)
+  local formatter = series.valueformat
+  if type(formatter) == "function" then
+    local ok, text = pcall(formatter, value)
+    if ok and text ~= nil then return tostring(text) end
+  elseif type(formatter) == "string" then
+    local ok, text = pcall(string.format, formatter, value)
+    if ok then return text end
+  end
+  return util.fmt_tick(value)
+end
+
+local function bar_value_attrs(series)
+  local weight = (series.valueweight or "normal") ~= "normal" and
+    string.format(' font-weight="%s"', series.valueweight) or ""
+  return series.valuecolor or TEXT_COLOR, series.valuesize or 10,
+    series.valueoffset or 4, weight
+end
+
 local function render_barh(series, map_x, map_y, baseline, buf)
   local style = series.style
   local opacity = ""
@@ -1707,12 +1726,16 @@ local function render_barh(series, map_x, map_y, baseline, buf)
     end
     if series.show_values then
       local endpoint = start + value
-      local text_x = endpoint >= 0 and (value_x + 4) or (value_x - 4)
+      local value_color, value_size, value_offset, value_weight =
+        bar_value_attrs(series)
+      local text_x = endpoint >= 0 and (value_x + value_offset) or
+        (value_x - value_offset)
       local anchor = endpoint >= 0 and "start" or "end"
       buf[#buf + 1] = string.format(
-        '   <text class="barh-value" x="%s" y="%s" font-size="10" text-anchor="%s" fill="%s">%s</text>',
-        util.fmt(text_x), util.fmt(center + 3), anchor, TEXT_COLOR,
-        util.fmt_tick(value))
+        '   <text class="barh-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s>%s</text>',
+        util.fmt(text_x), util.fmt(center + 3), util.fmt(value_size),
+        anchor, value_color, value_weight, util.escape_xml(
+          bar_value_text(series, value)))
     end
   end
   buf[#buf + 1] = '  </g>'
@@ -2454,12 +2477,15 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
     if series.show_values then
       local center_x = (x1 + x2) / 2
       local value_y = value_y or top
-      local text_y = top - 4
-      if top > base_y then text_y = top + 14 end
+      local value_color, value_size, value_offset, value_weight =
+        bar_value_attrs(series)
+      local text_y = top - value_offset
+      if top > base_y then text_y = top + value_offset + value_size end
       buf[#buf + 1] = string.format(
-        '   <text class="bar-value" x="%s" y="%s" font-size="10" text-anchor="middle" fill="%s">%s</text>',
-        util.fmt(center_x), util.fmt(text_y), TEXT_COLOR,
-        util.fmt_tick(value))
+        '   <text class="bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s>%s</text>',
+        util.fmt(center_x), util.fmt(text_y), util.fmt(value_size),
+        value_color, value_weight, util.escape_xml(
+          bar_value_text(series, value)))
     end
   end
   buf[#buf + 1] = '  </g>'

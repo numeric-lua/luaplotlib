@@ -12,6 +12,7 @@ test:
 examples:
 	@$(LUA) examples/line.lua
 	@$(LUA) examples/axes3d.lua
+	@$(LUA) examples/bar_values.lua
 	@$(LUA) examples/bar_layout.lua
 	@$(LUA) examples/subplots.lua
 	@$(LUA) examples/histogram.lua
