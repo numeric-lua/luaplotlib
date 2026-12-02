@@ -279,7 +279,12 @@
 - `fig:polar_axes_style` accepts `grid_linestyle`;
 - `fig:polar_axes_style` accepts `grid_alpha`;
 - `fig:polar_axes_style` accepts `tick_fontsize`;
-- `fig:polar_axes_style` accepts `tick_weight`.
+- `fig:polar_axes_style` accepts `tick_weight`;
+- `fig:pie` accepts `leader_color` as one color per slice;
+- `fig:pie` accepts `leader_width` as one width per slice;
+- `fig:pie` accepts `leader_linestyle` as one style per slice;
+- `fig:pie` accepts `leader_alpha` as one opacity per slice;
+- `fig:pie` accepts `leader_visible` as one boolean per slice.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
@@ -294,7 +299,7 @@
   styles, vertical/horizontal bar error strokes, colorbar width/typography,
   legend text/frame/spacing styling, bar value labels, colorbar frame/tick/title
   spacing, Cartesian axes spine/tick styling, polar frame/grid/tick styling
-  and typography, 3-D camera distance, box aspect, series and
+  and typography, pie leader styling, 3-D camera distance, box aspect, series and
   typography/frame styles,
   tick count and box visibility, polar error/vector/bar arrays, polar contour
   styles, polar error caps and polar quiver head/headwidth arrays, errorbar
@@ -306,7 +311,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 781
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 785
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

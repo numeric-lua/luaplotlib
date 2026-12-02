@@ -1512,6 +1512,22 @@ pie_pct_positions=$(grep -o 'class="pie-percent" x="[^"]*" y="[^"]*"' "$PIE_EXPL
   sort -u | wc -l | tr -d ' ')
 [ "$pie_pct_positions" -eq 4 ] ||
   fail "$PIE_EXPLODE should vary percentage distances"
+pie_leader_colors=$(grep -o 'class="pie-label-line"[^>]*stroke="[^"]*"' "$PIE_EXPLODE" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$pie_leader_colors" -eq 4 ] ||
+  fail "$PIE_EXPLODE should vary leader colors"
+pie_leader_widths=$(grep -o 'class="pie-label-line"[^>]*stroke-width="[^"]*"' "$PIE_EXPLODE" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$pie_leader_widths" -eq 4 ] ||
+  fail "$PIE_EXPLODE should vary leader widths"
+grep -q 'class="pie-label-line"[^>]*stroke-dasharray="6 4"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should dash one leader"
+grep -q 'class="pie-label-line"[^>]*stroke-dasharray="2 3"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should dot one leader"
+pie_leader_alphas=$(grep -o 'class="pie-label-line"[^>]*stroke-opacity="[^"]*"' "$PIE_EXPLODE" |
+  sed -E 's/.*stroke-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$pie_leader_alphas" -ge 3 ] ||
+  fail "$PIE_EXPLODE should vary leader opacity"
 
 PIE_ROTATED=examples/output/pie-rotated.svg
 grep -q 'data-rotatelabels="true"' "$PIE_ROTATED" ||

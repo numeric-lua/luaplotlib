@@ -306,6 +306,21 @@ function M.from_figure(figure)
       pctdistance = figure._pie.pctdistance or 0.64,
       pctdistances = figure._pie.pctdistances and
         copy_array(figure._pie.pctdistances) or nil,
+      leader_color = figure._pie.leader_color or "#777777",
+      leader_colors = figure._pie.leader_colors and
+        copy_array(figure._pie.leader_colors) or nil,
+      leader_width = figure._pie.leader_width or 1,
+      leader_widths = figure._pie.leader_widths and
+        copy_array(figure._pie.leader_widths) or nil,
+      leader_linestyle = figure._pie.leader_linestyle or "solid",
+      leader_styles = figure._pie.leader_styles and
+        copy_array(figure._pie.leader_styles) or nil,
+      leader_alpha = figure._pie.leader_alpha or 1,
+      leader_alphas = figure._pie.leader_alphas and
+        copy_array(figure._pie.leader_alphas) or nil,
+      leader_visible = figure._pie.leader_visible ~= false,
+      leader_visibles = figure._pie.leader_visibles and
+        copy_array(figure._pie.leader_visibles) or nil,
       rotatelabels = figure._pie.rotatelabels and true or false,
       slices = {},
     }

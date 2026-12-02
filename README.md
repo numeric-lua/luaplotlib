@@ -898,6 +898,21 @@ fig:pie(values, {
 `edgecolors`, `linewidth`, `hatch`, `labeldistance`, and `pctdistance` accept
 one value per slice. Hatch patterns are generated per slice color.
 
+Leader lines can be styled per slice:
+
+```lua
+fig:pie(values, {
+  leader_color = { "#1f2937", "#7c2d12", "#14532d" },
+  leader_width = { 1, 2, 1.5 },
+  leader_linestyle = { "solid", "dashed", "dotted" },
+  leader_alpha = { 0.5, 0.75, 1 },
+  leader_visible = { true, true, false },
+})
+```
+
+`leader_color`, `leader_width`, `leader_linestyle`, `leader_alpha`, and
+`leader_visible` accept one value per slice.
+
 Slice text can also vary independently:
 
 ```lua
@@ -1256,7 +1271,7 @@ rotation, box median visibility, legend title weight, subplot spacing/margins,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
 stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left
 origins/alignment, violin bandwidths, contour level styles, quiver opacity,
-boxplot flier styles, pie slice styles/distances/typography, annotation arrow styles, 3-D camera/aspect and series
+boxplot flier styles, pie slice styles/distances/typography/leaders, annotation arrow styles, 3-D camera/aspect and series
 sizes, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
@@ -1434,7 +1449,8 @@ See
   entries in a call. Spacing values are absolute SVG user units.
   Bar value labels use estimated text metrics for positive/negative offsets. Violin bandwidth, contour style, and quiver alpha
   arrays must match their full sample/level/vector count, including boxplot
-  flier and pie slice style arrays. Annotation arrows are straight leaders;
+  flier and pie slice style arrays; hidden leader lines also remove only the connector,
+  not the label. Annotation arrows are straight leaders;
   curved connection styles are not implemented.
 - **Hexbin uses a regular x-grid.** `gridsize` is a single integer across x and
   rows are derived to keep regular cells; tuple grids, log-count normalization,

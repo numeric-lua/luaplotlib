@@ -124,6 +124,11 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `pctweight` | `"normal"` or `"bold"` | `"normal"` |
 | `labeldistance` | number or one value per slice in [0.01, 2] | `1.08` |
 | `pctdistance` | number or one value per slice in [0.01, 2] | `0.64` |
+| `leader_color` | color string or one per slice | `#777777` |
+| `leader_width` | number ≥ 0 or one per slice | `1` |
+| `leader_linestyle` | style or one per slice | `"solid"` |
+| `leader_alpha` | number or one per slice in [0, 1] | `1` |
+| `leader_visible` | boolean or one per slice | `true` |
 | `rotatelabels` | boolean | `false` |
 | `autopct` | `false`, `true`, or a format string | `false` |
 | `legend` | boolean | `true` |
@@ -141,8 +146,10 @@ labels, while `pctsize`/`pctcolor` style percentage annotations independently.
 value per slice; `pctweight` remains a shared normal/bold choice. Scenes export
 the corresponding arrays.
 `labeldistance`/`pctdistance` place the slice labels and percentage text as
-radius multipliers and accept one value per slice. Scenes export `edgecolors`,
-`linewidths`, `hatches`, `labeldistances`, and `pctdistances`. `rotatelabels = true` rotates each label
+radius multipliers and accept one value per slice. Leader lines accept
+per-slice color, width, style, opacity, and visibility; hiding a leader removes
+only the connector. Scenes export `edgecolors`, `linewidths`, `hatches`,
+`labeldistances`, `pctdistances`, and the leader arrays. `rotatelabels = true` rotates each label
 to its slice angle while keeping left-half labels upright. `to_scene()` exports
 `pie.shadow`, the two distances, `rotatelabels`, `counterclock`, and each
 slice's `explode` value.
@@ -1641,6 +1648,7 @@ includes, but is not limited to:
 - invalid polar frame/grid colors, widths, styles, opacity, or tick typography
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
 - pie text style arrays with wrong lengths or invalid colors/weights
+- pie leader arrays with wrong lengths or invalid colors/styles/opacity
 - invalid annotation arrow head widths, line styles, opacity, caps, or shrink
 - box/violin width arrays with wrong lengths or out-of-range values
 - errorbar markersize/elinewidth arrays with wrong lengths or invalid values

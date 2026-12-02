@@ -34,6 +34,10 @@ fig:pie({ 34, 26, 22, 18 }, {
   edgecolors = { "#12354d", "#7c2d12", "#14532d", "#581c87" },
   linewidth = { 1, 2, 3, 4 },
   hatch = { "/", ".", "x", "/" },
+  leader_color = { "#1f2937", "#7c2d12", "#14532d", "#581c87" },
+  leader_width = { 1, 2, 1.5, 2.5 },
+  leader_linestyle = { "solid", "dashed", "dotted", "solid" },
+  leader_alpha = { 0.5, 0.75, 0.6, 1 },
 })
 fig:title("Effort by phase")
 

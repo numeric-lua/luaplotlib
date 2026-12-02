@@ -2744,8 +2744,31 @@ function M.to_pie_svg(fig)
         pie.labeldistance or 1.08
       local lx, ly = pie_point(slice_cx, slice_cy, radius * label_distance, middle)
       local edge_x, edge_y = pie_point(slice_cx, slice_cy, radius, middle)
-      add(string.format('  <line class="pie-label-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="#777777" stroke-width="1"/>',
-        util.fmt(edge_x), util.fmt(edge_y), util.fmt(lx), util.fmt(ly)))
+      local leader_visible = pie.leader_visible
+      if pie.leader_visibles ~= nil then
+        leader_visible = pie.leader_visibles[index]
+      end
+      if leader_visible ~= false then
+        local leader_color = pie.leader_colors and
+          pie.leader_colors[index] or pie.leader_color or "#777777"
+        local leader_width = pie.leader_widths and
+          pie.leader_widths[index] or pie.leader_width or 1
+        local leader_style = pie.leader_styles and
+          pie.leader_styles[index] or pie.leader_linestyle or "solid"
+        local leader_dash = ""
+        if leader_style == "dashed" then
+          leader_dash = ' stroke-dasharray="6 4"'
+        elseif leader_style == "dotted" then
+          leader_dash = ' stroke-dasharray="2 3"'
+        end
+        local leader_alpha = pie.leader_alphas and
+          pie.leader_alphas[index] or pie.leader_alpha or 1
+        local leader_opacity = leader_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(leader_alpha)) or ""
+        add(string.format('  <line class="pie-label-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
+          util.fmt(edge_x), util.fmt(edge_y), util.fmt(lx), util.fmt(ly),
+          leader_color, util.fmt(leader_width), leader_dash, leader_opacity))
+      end
       local anchor = math.cos(math.rad(middle)) >= 0 and "start" or "end"
       local rotation = 0
       if pie.rotatelabels then

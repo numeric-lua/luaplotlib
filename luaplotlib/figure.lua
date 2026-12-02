@@ -355,6 +355,11 @@ local PIE_OPTIONS = {
   pctweight = true,
   labeldistance = true,
   pctdistance = true,
+  leader_color = true,
+  leader_width = true,
+  leader_linestyle = true,
+  leader_alpha = true,
+  leader_visible = true,
   rotatelabels = true,
   legend = true,
 }
@@ -4905,6 +4910,92 @@ function Figure:pie(values, opts)
     pctdistance = util.check_number(opts.pctdistance,
       "pie pctdistance", 0.01, 2)
   end
+  local leader_colors
+  local leader_color = "#777777"
+  if type(opts.leader_color) == "table" then
+    if #opts.leader_color ~= #values_v then
+      fail("pie leader_color array must have one entry per slice")
+    end
+    leader_colors = {}
+    for index = 1, #opts.leader_color do
+      leader_colors[index] = util.check_color(opts.leader_color[index],
+        "pie leader_color[" .. index .. "]")
+    end
+    leader_color = leader_colors[1]
+  elseif opts.leader_color ~= nil then
+    leader_color = util.check_color(opts.leader_color,
+      "pie leader_color")
+  end
+  local leader_widths
+  local leader_width = 1
+  if type(opts.leader_width) == "table" then
+    if #opts.leader_width ~= #values_v then
+      fail("pie leader_width array must have one entry per slice")
+    end
+    leader_widths = {}
+    for index = 1, #opts.leader_width do
+      leader_widths[index] = util.check_number(opts.leader_width[index],
+        "pie leader_width[" .. index .. "]", 0)
+    end
+    leader_width = leader_widths[1]
+  elseif opts.leader_width ~= nil then
+    leader_width = util.check_number(opts.leader_width,
+      "pie leader_width", 0)
+  end
+  local leader_styles
+  local leader_linestyle = "solid"
+  if type(opts.leader_linestyle) == "table" then
+    if #opts.leader_linestyle ~= #values_v then
+      fail("pie leader_linestyle array must have one entry per slice")
+    end
+    leader_styles = {}
+    for index = 1, #opts.leader_linestyle do
+      local style = opts.leader_linestyle[index]
+      if style ~= "solid" and style ~= "dashed" and style ~= "dotted" then
+        fail("pie leader_linestyle must be solid, dashed, or dotted")
+      end
+      leader_styles[index] = style
+    end
+    leader_linestyle = leader_styles[1]
+  elseif opts.leader_linestyle ~= nil then
+    leader_linestyle = opts.leader_linestyle
+    if leader_linestyle ~= "solid" and leader_linestyle ~= "dashed" and
+        leader_linestyle ~= "dotted" then
+      fail("pie leader_linestyle must be solid, dashed, or dotted")
+    end
+  end
+  local leader_alphas
+  local leader_alpha = 1
+  if type(opts.leader_alpha) == "table" then
+    if #opts.leader_alpha ~= #values_v then
+      fail("pie leader_alpha array must have one entry per slice")
+    end
+    leader_alphas = {}
+    for index = 1, #opts.leader_alpha do
+      leader_alphas[index] = util.check_alpha(opts.leader_alpha[index],
+        "pie leader_alpha[" .. index .. "]")
+    end
+    leader_alpha = leader_alphas[1]
+  elseif opts.leader_alpha ~= nil then
+    leader_alpha = util.check_alpha(opts.leader_alpha, "pie leader_alpha")
+  end
+  local leader_visibles
+  local leader_visible = true
+  if type(opts.leader_visible) == "table" then
+    if #opts.leader_visible ~= #values_v then
+      fail("pie leader_visible array must have one entry per slice")
+    end
+    leader_visibles = {}
+    for index = 1, #opts.leader_visible do
+      util.check_boolean(opts.leader_visible[index],
+        "pie leader_visible[" .. index .. "]")
+      leader_visibles[index] = opts.leader_visible[index]
+    end
+    leader_visible = leader_visibles[1]
+  elseif opts.leader_visible ~= nil then
+    util.check_boolean(opts.leader_visible, "pie leader_visible")
+    leader_visible = opts.leader_visible
+  end
   local rotatelabels = opts.rotatelabels == true
   if opts.rotatelabels ~= nil then
     util.check_boolean(opts.rotatelabels, "pie rotatelabels")
@@ -4956,6 +5047,11 @@ function Figure:pie(values, opts)
     pctcolor = pctcolor, pctcolors = pctcolors, pctweight = pctweight,
     labeldistance = labeldistance, labeldistances = labeldistances,
     pctdistance = pctdistance, pctdistances = pctdistances,
+    leader_color = leader_color, leader_colors = leader_colors,
+    leader_width = leader_width, leader_widths = leader_widths,
+    leader_linestyle = leader_linestyle, leader_styles = leader_styles,
+    leader_alpha = leader_alpha, leader_alphas = leader_alphas,
+    leader_visible = leader_visible, leader_visibles = leader_visibles,
     rotatelabels = rotatelabels, counterclock = counterclock,
     alphas = alphas,
   }
