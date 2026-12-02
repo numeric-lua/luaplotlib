@@ -179,6 +179,16 @@ grep -q 'class="polar-grid"[^>]*stroke-dasharray="2 3"[^>]*stroke-opacity="0.7"'
   fail "$POLAR_ANNOT should dot and fade its polar grid"
 grep -q 'class="theta-tick"[^>]*font-size="12"[^>]*font-weight="bold"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style polar tick typography"
+grep -q 'class="polar-errorbar polar-errorbar-r"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should dash polar error strokes"
+grep -q 'class="polar-errorbar-cap"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should use square polar error caps"
+grep -q 'class="polar-errorbar polar-errorbar-r"[^>]*stroke-opacity="0.75"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should fade polar error strokes"
+polar_marker_faces=$(grep -o 'class="marker"[^>]*fill="[^"]*"' "$POLAR_ANNOT" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$polar_marker_faces" -ge 3 ] ||
+  fail "$POLAR_ANNOT should vary polar marker faces"
 polar_err_colors=$(grep -o 'class="polar-errorbar[^"]*"[^>]*stroke="[^"]*"' "$POLAR_ANNOT" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_err_colors" -ge 2 ] ||

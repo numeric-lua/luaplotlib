@@ -96,6 +96,9 @@ local POLAR_ERRORBAR_OPTIONS = {
   capsize = true,
   elinewidth = true,
   ecolor = true,
+  elinestyle = true,
+  errorcapstyle = true,
+  erroralpha = true,
   thetaerr = true,
   degrees = true,
   theta_unit = true,
@@ -1853,6 +1856,52 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
     style_opts.markeredgewidth = markeredgewidths[1]
   end
 
+  local markerfacecolors
+  if type(opts.markerfacecolor) == "table" then
+    if #opts.markerfacecolor ~= #tv then
+      fail("polar errorbar markerfacecolor array must match the number of points")
+    end
+    markerfacecolors = {}
+    for index = 1, #opts.markerfacecolor do
+      markerfacecolors[index] = util.check_color(opts.markerfacecolor[index],
+        "polar errorbar markerfacecolor[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.markerfacecolor = markerfacecolors[1]
+  end
+  local markeredgecolors
+  if type(opts.markeredgecolor) == "table" then
+    if #opts.markeredgecolor ~= #tv then
+      fail("polar errorbar markeredgecolor array must match the number of points")
+    end
+    markeredgecolors = {}
+    for index = 1, #opts.markeredgecolor do
+      markeredgecolors[index] = util.check_color(opts.markeredgecolor[index],
+        "polar errorbar markeredgecolor[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.markeredgecolor = markeredgecolors[1]
+  end
+  local elinestyle = opts.elinestyle or "solid"
+  if elinestyle ~= "solid" and elinestyle ~= "dashed" and
+      elinestyle ~= "dotted" then
+    fail("polar errorbar elinestyle must be solid, dashed, or dotted")
+  end
+  local errorcapstyle = opts.errorcapstyle or "round"
+  if errorcapstyle ~= "round" and errorcapstyle ~= "butt" and
+      errorcapstyle ~= "square" then
+    fail("polar errorbar errorcapstyle must be round, butt, or square")
+  end
+  local erroralpha = 1
+  if opts.erroralpha ~= nil then
+    erroralpha = util.check_alpha(opts.erroralpha, "polar errorbar erroralpha")
+  end
   local style = checked_style(self, style_opts, "polar errorbar")
   style.linewidth = linewidth
   style.linestyle = linestyle
@@ -1861,6 +1910,11 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   style.markersizes = markersizes
   checked_marker_style(style_opts, "errorbar", style)
   style.markeredgewidths = markeredgewidths
+  style.markerfacecolors = markerfacecolors
+  style.markeredgecolors = markeredgecolors
+  style.elinestyle = elinestyle
+  style.errorcapstyle = errorcapstyle
+  style.erroralpha = erroralpha
   style.capsize = capsize
   style.capsizes = capsizes
   style.elinewidth = elinewidth

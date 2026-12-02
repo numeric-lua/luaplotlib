@@ -52,6 +52,10 @@ fig:polar_errorbar(marks, values, { 0.35, 0.4, 0.3 }, {
   markersize = { 3, 5, 7 },
   elinewidth = { 1, 2, 3 },
   capsize = { 3, 5, 8 },
+  elinestyle = "dashed", errorcapstyle = "square", erroralpha = 0.75,
+  markerfacecolor = { "#fef3c7", "#dbeafe", "#dcfce7" },
+  markeredgecolor = { "#b45309", "#1d4ed8", "#15803d" },
+  markeredgewidth = 1.5,
   label = "uncertainty",
 })
 

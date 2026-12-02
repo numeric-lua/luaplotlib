@@ -232,6 +232,7 @@ local test_files = {
   "test_pie_leader_style.lua",
   "test_pie_shadow_style.lua",
   "test_errorbar_error_style.lua",
+  "test_polar_errorbar_style.lua",
   "test_barh_xerr.lua",
   "test_barh_ecolors.lua",
   "test_barh_elinewidths.lua",

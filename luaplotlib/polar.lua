@@ -1576,6 +1576,21 @@ local function render_errorbar(series, figure, cfg, geom, buf)
   if style.alpha < 1 then
     opacity = string.format(' stroke-opacity="%s"', util.fmt(style.alpha))
   end
+  local error_dash = ""
+  if style.elinestyle == "dashed" then
+    error_dash = ' stroke-dasharray="6 4"'
+  elseif style.elinestyle == "dotted" then
+    error_dash = ' stroke-dasharray="2 3"'
+  end
+  local error_opacity = ""
+  if (style.erroralpha or 1) < 1 then
+    error_opacity = string.format(' stroke-opacity="%s"',
+      util.fmt(style.erroralpha))
+  end
+  local error_cap = string.format(' stroke-linecap="%s"',
+    style.errorcapstyle or "round")
+  local main_attrs = error_opacity .. error_dash .. error_cap
+  local cap_attrs = error_opacity .. error_cap
   local label = ""
   if style.label ~= nil then
     label = string.format(' data-label="%s"', util.escape_xml(style.label))
@@ -1597,7 +1612,7 @@ local function render_errorbar(series, figure, cfg, geom, buf)
       buf[#buf + 1] = string.format(
         '   <line class="polar-errorbar polar-errorbar-r" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(x0), util.fmt(y0), util.fmt(x1), util.fmt(y1), color,
-        util.fmt(width), opacity)
+        util.fmt(width), main_attrs)
       if cap > 0 then
         local dx, dy = x1 - x0, y1 - y0
         local length = math.sqrt(dx * dx + dy * dy)
@@ -1608,7 +1623,7 @@ local function render_errorbar(series, figure, cfg, geom, buf)
               '   <line class="polar-errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
               util.fmt(endpoint[1] - px), util.fmt(endpoint[2] - py),
               util.fmt(endpoint[1] + px), util.fmt(endpoint[2] + py), color,
-              util.fmt(width), opacity)
+              util.fmt(width), cap_attrs)
           end
         end
       end
@@ -1621,7 +1636,7 @@ local function render_errorbar(series, figure, cfg, geom, buf)
         buf[#buf + 1] = string.format(
           '   <circle class="polar-errorbar polar-errorbar-theta" cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="%s"%s/>',
           util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(radius), color,
-          util.fmt(width), opacity)
+          util.fmt(width), main_attrs)
       else
         local x0, y0 = M.point(figure, cfg, geom, theta - angular, value)
         local x1, y1 = M.point(figure, cfg, geom, theta + angular, value)
@@ -1630,7 +1645,7 @@ local function render_errorbar(series, figure, cfg, geom, buf)
           '   <path class="polar-errorbar polar-errorbar-theta" d="M %s %s A %s %s 0 %d %d %s %s" fill="none" stroke="%s" stroke-width="%s"%s/>',
           util.fmt(x0), util.fmt(y0), util.fmt(radius), util.fmt(radius),
           large, sweep, util.fmt(x1), util.fmt(y1), color, util.fmt(width),
-          opacity)
+          main_attrs)
         if cap > 0 then
           for _, point in ipairs({ { x0, y0 }, { x1, y1 } }) do
             local ux = (point[1] - geom.cx) / radius
@@ -1639,7 +1654,7 @@ local function render_errorbar(series, figure, cfg, geom, buf)
               '   <line class="polar-errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
               util.fmt(point[1] - ux * cap), util.fmt(point[2] - uy * cap),
               util.fmt(point[1] + ux * cap), util.fmt(point[2] + uy * cap),
-              color, util.fmt(width), opacity)
+              color, util.fmt(width), cap_attrs)
           end
         end
       end
@@ -1667,8 +1682,11 @@ local function render_errorbar(series, figure, cfg, geom, buf)
 
   if style.marker ~= nil then
     local marker_opacity = ""
+    local marker_stroke_opacity = ""
     if style.alpha < 1 then
       marker_opacity = string.format(' fill-opacity="%s"',
+        util.fmt(style.alpha))
+      marker_stroke_opacity = string.format(' stroke-opacity="%s"',
         util.fmt(style.alpha))
     end
     for index = 1, #series.theta do
@@ -1676,8 +1694,19 @@ local function render_errorbar(series, figure, cfg, geom, buf)
         series.r[index])
       local marker_size = style.markersizes and style.markersizes[index] or
         style.markersize or 4
+      local marker_fill = style.markerfacecolors and
+        style.markerfacecolors[index] or style.markerfacecolor or style.color
+      local marker_edge = style.markeredgecolors and
+        style.markeredgecolors[index] or style.markeredgecolor
+      local marker_outline = ""
+      if marker_edge ~= nil then
+        local edge_width = style.markeredgewidths and
+          style.markeredgewidths[index] or style.markeredgewidth or 1
+        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s',
+          marker_edge, util.fmt(edge_width), marker_stroke_opacity)
+      end
       buf[#buf + 1] = markers.svg(style.marker, "marker", x, y,
-        marker_size, style.color, marker_opacity, "")
+        marker_size, marker_fill, marker_opacity, marker_outline)
     end
   end
   buf[#buf + 1] = '  </g>'
@@ -2748,8 +2777,13 @@ local function copy_style(style)
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
     markerfacecolors = style.markerfacecolors and
       copy_array(style.markerfacecolors) or nil,
+    markeredgecolors = style.markeredgecolors and
+      copy_array(style.markeredgecolors) or nil,
     markeredgewidths = style.markeredgewidths and
       copy_array(style.markeredgewidths) or nil,
+    elinestyle = style.elinestyle,
+    errorcapstyle = style.errorcapstyle,
+    erroralpha = style.erroralpha,
     capsize = style.capsize,
     capsizes = style.capsizes and copy_array(style.capsizes) or nil,
     elinewidths = style.elinewidths and copy_array(style.elinewidths) or nil,

@@ -294,12 +294,18 @@
 - `fig:errorbar` accepts `errorcapstyle`;
 - `fig:errorbar` accepts `erroralpha`;
 - `fig:errorbar` accepts per-point `markerfacecolor` arrays;
-- `fig:errorbar` accepts per-point `markeredgecolor` arrays.
+- `fig:errorbar` accepts per-point `markeredgecolor` arrays;
+- `fig:polar_errorbar` accepts `elinestyle`;
+- `fig:polar_errorbar` accepts `errorcapstyle`;
+- `fig:polar_errorbar` accepts `erroralpha`;
+- `fig:polar_errorbar` accepts per-point `markerfacecolor` arrays;
+- `fig:polar_errorbar` accepts per-point `markeredgecolor` arrays.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
   explicit 2-D edges, log hist2d colors, per-point markers/alpha/edges/
-  widths/rotations/error colors/caps/sizes/styles/opacity/marker colors,
+  widths/rotations/error colors/caps/sizes/styles/opacity/marker colors on
+  Cartesian and polar axes,
   per-sample box/violin widths, box
   colors/opacity/edges/medians, violin opacity/edges, per-row event
   widths/opacity/styles, box visibility, quiver heads/head widths/line widths,
@@ -322,7 +328,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 792
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 795
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

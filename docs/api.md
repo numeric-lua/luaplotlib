@@ -323,6 +323,9 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `marker` | marker name, `true`, or `false` | `"circle"` |
 | `markersize` | number > 0 or per-point array | `4` |
+| `markerfacecolor` | color string or per-point array | series color |
+| `markeredgecolor` | color string or per-point array | no outline |
+| `markeredgewidth` | number ≥ 0 or per-point array | `1` |
 | `alpha` | number in [0, 1] | `1` |
 | `capsize` | number ≥ 0 or per-point array | `4` |
 | `elinewidth` | number ≥ 0 or per-point array | `1` |
@@ -330,13 +333,10 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `elinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `errorcapstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `erroralpha` | number in [0, 1] | `1` |
-| `lolims` / `uplims` | boolean or one boolean per point | `false` |
-| `xlolims` / `xuplims` | boolean or one boolean per point | `false` |
-| `errorevery` | positive integer | `1` (every point) |
-| `lolims` | boolean or one boolean per point | `false` |
-| `uplims` | boolean or one boolean per point | `false` |
-
-The connecting line is drawn unless `linestyle = "none"`. Automatic radial
+The connecting line is drawn unless `linestyle = "none"`. `elinestyle`,
+`errorcapstyle`, and `erroralpha` style only the error strokes/caps.
+`markerfacecolor`, `markeredgecolor`, and `markeredgewidth` accept one value
+per point when given arrays. Automatic radial
 limits include `abs(r) + rerr`, so error bars are never clipped by the default
 frame. Explicit `rmax` values that do not cover the error extents raise an
 error when rendered.
@@ -1646,6 +1646,7 @@ includes, but is not limited to:
 - bar yerr style arrays with wrong lengths or out-of-range opacity
 - invalid bar value-label colors, sizes, weights, offsets, or formats
 - invalid errorbar error styles/caps/opacity or per-point marker color arrays
+- invalid polar errorbar error styles/caps/opacity or marker color arrays
 - invalid bar/barh error line styles or cap styles
 - invalid colorbar width/tick/title sizes or colors
 - invalid colorbar frame widths/colors or spacing values

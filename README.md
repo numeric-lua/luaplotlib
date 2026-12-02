@@ -483,7 +483,8 @@ fig:errorbar(x, y, yerr, {
 ```
 
 `elinestyle`/`errorcapstyle` style error strokes and caps; `erroralpha` fades
-them. `markerfacecolor` and `markeredgecolor` accept one color per point.
+them. `markerfacecolor` and `markeredgecolor` accept one color per point. The
+same options are available for `polar_errorbar`.
 
 Box component visibility, quiver head shape, legend titles, and per-bar/bin
 outline colors are additive:
