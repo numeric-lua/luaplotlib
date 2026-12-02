@@ -1056,8 +1056,11 @@ function Figure.new(opts)
     _color_serial = 0,
     _polar_axes_style = {
       frame_color = "#333333", frame_width = 1,
+      frame_linestyle = "solid",
       grid_color = "#d9d9d9", grid_width = 1,
-      tick_color = "#222222",
+      grid_linestyle = "solid", grid_alpha = 1,
+      tick_color = "#222222", tick_fontsize = nil,
+      tick_weight = "normal",
     },
     _axes_style = {
       spinecolor = "#333333", spinelinewidth = 1,
@@ -6225,8 +6228,10 @@ end
 
 function Figure:polar_axes_style(opts)
   opts = util.check_options(opts, {
-    frame_color = true, frame_width = true,
-    grid_color = true, grid_width = true, tick_color = true,
+    frame_color = true, frame_width = true, frame_linestyle = true,
+    grid_color = true, grid_width = true, grid_linestyle = true,
+    grid_alpha = true, tick_color = true, tick_fontsize = true,
+    tick_weight = true,
   }, "polar_axes_style")
   if opts.frame_color ~= nil then
     self._polar_axes_style.frame_color = util.check_color(opts.frame_color,
@@ -6247,6 +6252,36 @@ function Figure:polar_axes_style(opts)
   if opts.tick_color ~= nil then
     self._polar_axes_style.tick_color = util.check_color(opts.tick_color,
       "polar tick_color")
+  end
+  if opts.frame_linestyle ~= nil then
+    if opts.frame_linestyle ~= "solid" and
+        opts.frame_linestyle ~= "dashed" and
+        opts.frame_linestyle ~= "dotted" then
+      fail("polar frame_linestyle must be solid, dashed, or dotted")
+    end
+    self._polar_axes_style.frame_linestyle = opts.frame_linestyle
+  end
+  if opts.grid_linestyle ~= nil then
+    if opts.grid_linestyle ~= "solid" and
+        opts.grid_linestyle ~= "dashed" and
+        opts.grid_linestyle ~= "dotted" then
+      fail("polar grid_linestyle must be solid, dashed, or dotted")
+    end
+    self._polar_axes_style.grid_linestyle = opts.grid_linestyle
+  end
+  if opts.grid_alpha ~= nil then
+    self._polar_axes_style.grid_alpha = util.check_alpha(opts.grid_alpha,
+      "polar grid_alpha")
+  end
+  if opts.tick_fontsize ~= nil then
+    self._polar_axes_style.tick_fontsize = util.check_number(
+      opts.tick_fontsize, "polar tick_fontsize", 0.1)
+  end
+  if opts.tick_weight ~= nil then
+    if opts.tick_weight ~= "normal" and opts.tick_weight ~= "bold" then
+      fail("polar tick_weight must be normal or bold")
+    end
+    self._polar_axes_style.tick_weight = opts.tick_weight
   end
   return self
 end

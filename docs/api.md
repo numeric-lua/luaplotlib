@@ -1638,7 +1638,7 @@ includes, but is not limited to:
 - invalid 3-D line styles, marker names, opacity, tick counts, or box flags
 - invalid 3-D title/label/tick sizes, colors, weights, or box widths
 - invalid Cartesian spine/tick colors, widths, or lengths
-- invalid polar frame/grid colors, widths, or tick colors
+- invalid polar frame/grid colors, widths, styles, opacity, or tick typography
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
 - pie text style arrays with wrong lengths or invalid colors/weights
 - invalid annotation arrow head widths, line styles, opacity, caps, or shrink
@@ -1765,12 +1765,19 @@ ticks use 60% of it. Twin axes inherit the same style. Scenes export
 | --- | --- | --- |
 | `frame_color` | color string | `#333333` |
 | `frame_width` | number ≥ 0 | `1` |
+| `frame_linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `grid_color` | color string | `#d9d9d9` |
 | `grid_width` | number ≥ 0 | `1` |
+| `grid_linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `grid_alpha` | number in [0, 1] | `1` |
 | `tick_color` | color string | `#222222` |
+| `tick_fontsize` | number > 0 | angular `11`, radial `10` |
+| `tick_weight` | `"normal"` or `"bold"` | `"normal"` |
 
 The frame is the outer `polar-frame` circle; the grid covers spokes and radial
-circles; angular and radial labels share `tick_color`. Scenes export
+circles; angular and radial labels share `tick_color`. `frame_linestyle` and
+`grid_linestyle` control dashes, `grid_alpha` fades the grid, and
+`tick_fontsize`/`tick_weight` style both label sets. Scenes export
 `polar_axes_style`.
 
 ## 3-D axes

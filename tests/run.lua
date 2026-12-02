@@ -228,6 +228,7 @@ local test_files = {
   "test_axes3d_text_style.lua",
   "test_axes_style.lua",
   "test_polar_axes_style.lua",
+  "test_polar_axes_style_extra.lua",
   "test_barh_xerr.lua",
   "test_barh_ecolors.lua",
   "test_barh_elinewidths.lua",

@@ -1686,10 +1686,21 @@ end
 local function render_grid(figure, cfg, geom, buf)
   local state = figure._polar
   local axes_style = figure._polar_axes_style or {}
+  local grid_dash = ""
+  if axes_style.grid_linestyle == "dashed" then
+    grid_dash = ' stroke-dasharray="6 4"'
+  elseif axes_style.grid_linestyle == "dotted" then
+    grid_dash = ' stroke-dasharray="2 3"'
+  end
+  local grid_opacity = ""
+  if (axes_style.grid_alpha or 1) < 1 then
+    grid_opacity = string.format(' stroke-opacity="%s"',
+      util.fmt(axes_style.grid_alpha))
+  end
   buf[#buf + 1] = string.format(
-    '  <g class="polar-grid" stroke="%s" stroke-width="%s">',
+    '  <g class="polar-grid" stroke="%s" stroke-width="%s"%s%s>',
     axes_style.grid_color or GRID_COLOR,
-    util.fmt(axes_style.grid_width or 1))
+    util.fmt(axes_style.grid_width or 1), grid_dash, grid_opacity)
   for _, angle in ipairs(cfg.theta_angles) do
     local display = state.theta_zero + state.theta_direction * angle
     local x = geom.cx + geom.radius * math.cos(display)
@@ -1723,10 +1734,14 @@ local function render_theta_labels(figure, cfg, geom, buf)
     elseif cosine < -0.25 then
       anchor = "end"
     end
+    local axes_style = figure._polar_axes_style or {}
+    local weight = (axes_style.tick_weight or "normal") ~= "normal" and
+      string.format(' font-weight="%s"', axes_style.tick_weight) or ""
     buf[#buf + 1] = string.format(
-      '   <text class="theta-tick" x="%s" y="%s" font-size="11" fill="%s" text-anchor="%s">%s</text>',
+      '   <text class="theta-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s>%s</text>',
       util.fmt(x), util.fmt(y),
-      (figure._polar_axes_style or {}).tick_color or TEXT_COLOR, anchor,
+      util.fmt(axes_style.tick_fontsize or 11),
+      axes_style.tick_color or TEXT_COLOR, anchor, weight,
       util.escape_xml(cfg.theta_labels[index]))
   end
   buf[#buf + 1] = '  </g>'
@@ -1746,11 +1761,15 @@ local function render_radius_labels(figure, cfg, geom, buf)
   for index, value in ipairs(cfg.rticks) do
     local fraction = value / cfg.rmax
     local y, clamped = radius_label_baseline(geom, fraction)
+    local axes_style = figure._polar_axes_style or {}
+    local weight = (axes_style.tick_weight or "normal") ~= "normal" and
+      string.format(' font-weight="%s"', axes_style.tick_weight) or ""
     buf[#buf + 1] = string.format(
-      '   <text class="r-tick" x="%s" y="%s" font-size="10" fill="%s" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" data-fraction="%s" data-clamped="%s">%s</text>',
+      '   <text class="r-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" data-fraction="%s" data-clamped="%s"%s>%s</text>',
       util.fmt(geom.cx + 6), util.fmt(y),
-      (figure._polar_axes_style or {}).tick_color or TEXT_COLOR,
-      util.fmt(fraction), clamped and "true" or "false",
+      util.fmt(axes_style.tick_fontsize or 10),
+      axes_style.tick_color or TEXT_COLOR,
+      util.fmt(fraction), clamped and "true" or "false", weight,
       util.escape_xml(cfg.rlabels[index]))
   end
   buf[#buf + 1] = '  </g>'
@@ -2641,11 +2660,17 @@ function M.to_svg(figure)
     util.fmt(cfg.rmax)))
   render_grid(figure, cfg, geom, buf)
   local polar_axes_style = figure._polar_axes_style or {}
+  local frame_dash = ""
+  if polar_axes_style.frame_linestyle == "dashed" then
+    frame_dash = ' stroke-dasharray="6 4"'
+  elseif polar_axes_style.frame_linestyle == "dotted" then
+    frame_dash = ' stroke-dasharray="2 3"'
+  end
   add(string.format(
-    '  <circle class="polar-frame" cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="%s"/>',
+    '  <circle class="polar-frame" cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="%s"%s/>',
     util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(geom.radius),
     polar_axes_style.frame_color or AXIS_COLOR,
-    util.fmt(polar_axes_style.frame_width or 1)))
+    util.fmt(polar_axes_style.frame_width or 1), frame_dash))
   render_theta_labels(figure, cfg, geom, buf)
   add('  <g class="series-layer" clip-path="url(#' .. clip_id .. ')">')
   for _, heatmap in ipairs(state.heatmaps or {}) do
@@ -2862,9 +2887,16 @@ function M.to_scene(figure)
     polar_axes_style = {
       frame_color = (figure._polar_axes_style or {}).frame_color or "#333333",
       frame_width = (figure._polar_axes_style or {}).frame_width or 1,
+      frame_linestyle = (figure._polar_axes_style or {}).frame_linestyle or
+        "solid",
       grid_color = (figure._polar_axes_style or {}).grid_color or "#d9d9d9",
       grid_width = (figure._polar_axes_style or {}).grid_width or 1,
+      grid_linestyle = (figure._polar_axes_style or {}).grid_linestyle or
+        "solid",
+      grid_alpha = (figure._polar_axes_style or {}).grid_alpha or 1,
       tick_color = (figure._polar_axes_style or {}).tick_color or "#222222",
+      tick_fontsize = (figure._polar_axes_style or {}).tick_fontsize,
+      tick_weight = (figure._polar_axes_style or {}).tick_weight or "normal",
     },
     colorbar_style = {
       width = (figure._colorbar_style or {}).width or 16,

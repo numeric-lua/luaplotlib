@@ -64,9 +64,10 @@ fig:polar_annotate("maximum", math.pi / 2, 4.2, {
 })
 
 fig:polar_axes_style({
-  frame_color = "#0f766e", frame_width = 2,
-  grid_color = "#94a3b8", grid_width = 1.2,
-  tick_color = "#334155",
+  frame_color = "#0f766e", frame_width = 2, frame_linestyle = "dashed",
+  grid_color = "#94a3b8", grid_width = 1.2, grid_linestyle = "dotted",
+  grid_alpha = 0.7,
+  tick_color = "#334155", tick_fontsize = 12, tick_weight = "bold",
 })
 fig:title("luaplotlib: polar annotations and error bars")
 fig:legend({ loc = "best" })

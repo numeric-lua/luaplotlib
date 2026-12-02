@@ -870,15 +870,18 @@ Polar frames, grids, and tick labels have their own styling:
 
 ```lua
 fig:polar_axes_style({
-  frame_color = "#0f766e", frame_width = 2,
-  grid_color = "#94a3b8", grid_width = 1.2,
-  tick_color = "#334155",
+  frame_color = "#0f766e", frame_width = 2, frame_linestyle = "dashed",
+  grid_color = "#94a3b8", grid_width = 1.2, grid_linestyle = "dotted",
+  grid_alpha = 0.7,
+  tick_color = "#334155", tick_fontsize = 12, tick_weight = "bold",
 })
 ```
 
 `frame_color`/`frame_width` style the outer circle;
 `grid_color`/`grid_width` style spokes and radial circles; `tick_color` styles
-angular and radial tick labels.
+angular and radial tick labels. `frame_linestyle` and `grid_linestyle` accept
+solid/dashed/dotted, `grid_alpha` fades the grid, and
+`tick_fontsize`/`tick_weight` style tick typography.
 
 Pie slice styling and label distances also accept per-slice arrays:
 
@@ -1386,7 +1389,8 @@ See
   optional box/ticks, and per-series line/marker/wire styles; lighting and
   perspective controls are not. 3-D typography/box styles apply to the whole
   axes rather than individual ticks or spines. Cartesian `axes_style` and polar
-  `polar_axes_style` styling are figure-wide.
+  `polar_axes_style` styling are figure-wide. Polar tick font size applies to
+  both angular and radial labels.
 - **Basic layout.** Margins are adaptive, `xtick_rotation`/`ytick_rotation`
   help crowded labels, minor ticks subdivide major intervals, custom
   ticks/formatters are available, and subplot gap/margin are configurable.
