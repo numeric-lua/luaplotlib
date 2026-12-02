@@ -1,5 +1,7 @@
 ## Unreleased
 
+## 4.29.0
+
 - `fig:bar` accepts nested `bar_colors` for grouped/stacked multi-series bars:
   each series can now have its own per-bar color list while a single series
   keeps the existing flat list. Bar scenes export the resolved colors;

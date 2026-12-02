@@ -1395,7 +1395,7 @@ Generated output and scratch files are ignored. There are no committed SVGs.
 
 ## Status
 
-`4.28.0`. The SVG/HTML backend supports line/scatter/histogram/hist2d/bar/barh/
+`4.29.0`. The SVG/HTML backend supports line/scatter/histogram/hist2d/bar/barh/
 fill/step/stem/stack/fillx/pcolormesh/hexbin/violin/pie/donut/error-bar/box/
 heatmap/contour/contourf plots, Cartesian quiver fields, image extents/origins,
 explicit
