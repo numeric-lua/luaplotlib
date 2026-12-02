@@ -60,8 +60,13 @@ end
 fig:plot(hx, hy, hz, {
   color = "#1f77b4", linewidth = 3, linestyle = "dashed",
 })
-fig:scatter({ 0 }, { 0 }, { 1.1 }, {
-  color = "#d62728", markersize = 8, marker = "square",
+fig:scatter({ -0.6, 0, 0.6 }, { -0.6, 0, 0.6 }, { 0.7, 1.1, 1.4 }, {
+  colors = { "#d62728", "#f59e0b", "#10b981" },
+  sizes = { 5, 10, 7 },
+  markers = { "square", "circle", "diamond" },
+  alpha = { 0.65, 0.9, 1 },
+  edgecolors = { "#7f1d1d", "#92400e", "#065f46" },
+  edgewidth = 1.5,
 })
 
 local path = root .. "/examples/output/axes3d.svg"

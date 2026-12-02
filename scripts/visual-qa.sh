@@ -492,8 +492,8 @@ grep -q 'class="series series-line"' "$AXES3D" ||
   fail "$AXES3D should draw a 3-D curve"
 grep -q 'stroke-width="3"' "$AXES3D" ||
   fail "$AXES3D should use the configured curve width"
-grep -q '<rect class="scatter3d-marker"[^>]*width="16" height="16"' "$AXES3D" ||
-  fail "$AXES3D should use the configured scatter size"
+grep -q '<rect class="scatter3d-marker"[^>]*width="10" height="10"' "$AXES3D" ||
+  fail "$AXES3D should use per-point scatter sizes"
 grep -q 'class="series series-surface"' "$AXES3D" ||
   fail "$AXES3D should draw a surface"
 grep -q 'stroke-width="0.8"' "$AXES3D" ||
@@ -506,6 +506,16 @@ grep -q 'stroke-dasharray="6 4"' "$AXES3D" ||
   fail "$AXES3D should dash its curve"
 grep -q '<rect class="scatter3d-marker"' "$AXES3D" ||
   fail "$AXES3D should use square scatter markers"
+grep -q '<circle class="scatter3d-marker"[^>]*r="10"' "$AXES3D" ||
+  fail "$AXES3D should vary scatter marker shapes"
+axes3d_faces=$(grep -o 'class="scatter3d-marker"[^>]*fill="#[0-9a-f]*"' "$AXES3D" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$axes3d_faces" -eq 3 ] ||
+  fail "$AXES3D should vary scatter marker colors"
+grep -q 'class="scatter3d-marker"[^>]*fill-opacity="0.65"' "$AXES3D" ||
+  fail "$AXES3D should fade scatter markers"
+grep -q 'class="scatter3d-marker"[^>]*stroke="#7f1d1d" stroke-width="1.5"' "$AXES3D" ||
+  fail "$AXES3D should outline scatter markers"
 grep -q 'stroke-opacity="0.65"' "$AXES3D" ||
   fail "$AXES3D should fade its surface"
 grep -q 'class="series series-surface"' "$AXES3D" ||

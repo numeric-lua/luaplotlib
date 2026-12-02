@@ -853,6 +853,22 @@ fig:surface(x, y, z, { linewidth = 0.8, alpha = 0.6 })
 marker names, and `surface` accepts opacity. `showbox = false` hides the box
 and ticks; `nticks` controls the tick count on all three axes.
 
+3-D scatter styles can vary per point:
+
+```lua
+fig:scatter(x, y, z, {
+  colors = { "#d62728", "#f59e0b", "#10b981" },
+  sizes = { 5, 10, 7 },
+  markers = { "square", "circle", "diamond" },
+  alpha = { 0.65, 0.9, 1 },
+  edgecolors = { "#7f1d1d", "#92400e", "#065f46" },
+  edgewidth = 1.5,
+})
+```
+
+`colors`, `sizes`, `markers`, `alpha`, and `edgecolors` accept one value per
+point; `edgewidth` sets the shared outline width.
+
 3-D text, box, and canvas styling are configurable:
 
 ```lua
@@ -1430,7 +1446,8 @@ See
   with orthographic elevation/azimuth, camera distance, box aspect, tick count,
   optional box/ticks, and per-series line/marker/wire styles; lighting and
   perspective controls are not. 3-D typography/box styles apply to the whole
-  axes rather than individual ticks or spines. Cartesian `axes_style` and polar
+  axes rather than individual ticks or spines. Per-point 3-D scatter options
+  require arrays matching the point count. Cartesian `axes_style` and polar
   `polar_axes_style` styling are figure-wide. Polar tick font size applies to
   both angular and radial labels.
 - **Basic layout.** Margins are adaptive, `xtick_rotation`/`ytick_rotation`

@@ -1660,6 +1660,7 @@ includes, but is not limited to:
 - non-positive 3-D distance, box-aspect values, or series sizes
 - invalid 3-D line styles, marker names, opacity, tick counts, or box flags
 - invalid 3-D title/label/tick sizes, colors, weights, or box widths
+- invalid 3-D per-point scatter arrays or non-positive sizes
 - invalid Cartesian spine/tick colors, widths, or lengths
 - invalid polar frame/grid colors, widths, styles, opacity, or tick typography
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
@@ -1817,9 +1818,10 @@ circles; angular and radial labels share `tick_color`. `frame_linestyle` and
 limits; larger values zoom out. `opts.box_aspect` is a three-element table of
 positive x/y/z scale factors. `opts.nticks` (2–10, default `5`) controls the
 tick count on all axes, and `opts.showbox = false` hides the box and ticks.
-`plot` accepts `linewidth` and `linestyle`, `scatter` accepts `markersize` and
-the shared `marker` names, and `surface`/`mesh` accept a wireframe `linewidth`
-and `alpha`. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
+`plot` accepts `linewidth` and `linestyle`, `scatter` accepts `markersize`,
+`marker`, `colors`, `sizes`, `markers`, `alpha`, `edgecolors`, and `edgewidth`,
+and `surface`/`mesh` accept a wireframe `linewidth` and `alpha`. Scatter color,
+size, marker, alpha, and edge-color arrays must match the point count. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
 per-series style fields.
 
 3-D text and frame styling:
@@ -1848,8 +1850,8 @@ Scenes export `title_fontsize`, `title_color`, `title_fontweight`,
   drop that degenerate branch. Legend placement uses estimated text metrics,
   not a full text-measurement engine.
 - 3-D axes support line/scatter/surface/mesh with orthographic view, distance,
-  box aspect, tick count, optional box/ticks, line/marker styles, and opacity,
-  not lighting or perspective.
+  box aspect, tick count, optional box/ticks, line/marker styles, per-point
+  scatter styling, and opacity, not lighting or perspective.
 - Basic fixed/adaptive margins; crowded category labels can overlap.
 - Fill masks are boolean tables; callbacks and numeric alpha masks are not
   supported. Interpolation uses the midpoint between adjacent samples.

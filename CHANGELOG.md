@@ -299,7 +299,12 @@
 - `fig:polar_errorbar` accepts `errorcapstyle`;
 - `fig:polar_errorbar` accepts `erroralpha`;
 - `fig:polar_errorbar` accepts per-point `markerfacecolor` arrays;
-- `fig:polar_errorbar` accepts per-point `markeredgecolor` arrays.
+- `fig:polar_errorbar` accepts per-point `markeredgecolor` arrays;
+- 3-D `scatter` accepts per-point `colors`;
+- 3-D `scatter` accepts `sizes`;
+- 3-D `scatter` accepts `markers`;
+- 3-D `scatter` accepts per-point `alpha`;
+- 3-D `scatter` accepts per-point `edgecolors` plus `edgewidth`.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
@@ -316,8 +321,8 @@
   styles, vertical/horizontal bar error strokes, colorbar width/typography,
   legend text/frame/spacing styling, bar value labels, colorbar frame/tick/title
   spacing, Cartesian axes spine/tick styling, polar frame/grid/tick styling
-  and typography, pie leader/shadow styling, 3-D camera distance, box aspect, series and
-  typography/frame styles,
+  and typography, pie leader/shadow styling, 3-D camera distance, box aspect, per-point 3-D
+  scatter, series and typography/frame styles,
   tick count and box visibility, polar error/vector/bar arrays, polar contour
   styles, polar error caps and polar quiver head/headwidth arrays, errorbar
   marker outlines, subplot spacing/margins, grid layering, contour label
@@ -328,7 +333,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 795
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 800
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

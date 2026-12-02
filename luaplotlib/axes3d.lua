@@ -89,9 +89,69 @@ function Axes3D:scatter(x, y, z, opts)
   if not MARKERS[marker] then
     error("scatter3 marker must be circle, square, triangle, diamond, cross, or x")
   end
+  local markersizes = opts.sizes
+  if markersizes ~= nil then
+    if #markersizes ~= #xv then
+      error("scatter3 sizes must have one entry per point")
+    end
+    for index = 1, #markersizes do
+      if type(markersizes[index]) ~= "number" or markersizes[index] <= 0 then
+        error("scatter3 sizes must be positive")
+      end
+    end
+  end
+  local markers = opts.markers
+  if markers ~= nil then
+    if #markers ~= #xv then
+      error("scatter3 markers must have one entry per point")
+    end
+    for index = 1, #markers do
+      if not MARKERS[markers[index]] then
+        error("scatter3 markers must be circle, square, triangle, diamond, cross, or x")
+      end
+    end
+  end
+  local colors = opts.colors
+  if colors ~= nil then
+    if #colors ~= #xv then
+      error("scatter3 colors must have one entry per point")
+    end
+  end
+  local alphas
+  local alpha = opts.alpha or 1
+  if type(alpha) == "table" then
+    if #alpha ~= #xv then
+      error("scatter3 alpha must have one entry per point")
+    end
+    alphas = {}
+    for index = 1, #alpha do
+      local value = alpha[index]
+      if type(value) ~= "number" or value < 0 or value > 1 then
+        error("scatter3 alpha must be in [0, 1]")
+      end
+      alphas[index] = value
+    end
+    alpha = alphas[1]
+  elseif type(alpha) ~= "number" or alpha < 0 or alpha > 1 then
+    error("scatter3 alpha must be in [0, 1]")
+  end
+  local edgecolors = opts.edgecolors
+  local edgecolor = opts.edgecolor
+  if edgecolors ~= nil then
+    if #edgecolors ~= #xv then
+      error("scatter3 edgecolors must have one entry per point")
+    end
+    edgecolor = edgecolors[1]
+  end
+  local edgewidth = opts.edgewidth or 1
+  if type(edgewidth) ~= "number" or edgewidth < 0 then
+    error("scatter3 edgewidth must be non-negative")
+  end
   self._series[#self._series + 1] = { kind = "scatter", x = xv, y = yv,
     z = zv, color = opts.color or "#ff7f0e", label = opts.label,
-    markersize = markersize, marker = marker }
+    markersize = markersize, markersizes = markersizes, marker = marker,
+    markers = markers, colors = colors, alpha = alpha, alphas = alphas,
+    edgecolor = edgecolor, edgecolors = edgecolors, edgewidth = edgewidth }
   return self
 end
 
@@ -377,8 +437,22 @@ function Axes3D:to_svg()
     for i=1,#s.x do
       local px,py=project(s.x[i],s.y[i],s.z[i])
       if s.kind=="scatter" then
-        add(markers.svg(s.marker or "circle", "scatter3d-marker", px, py,
-          s.markersize or 3, s.color, "", ""))
+        local color = s.colors and s.colors[i] or s.color
+        local size = s.markersizes and s.markersizes[i] or s.markersize or 3
+        local marker = s.markers and s.markers[i] or s.marker or "circle"
+        local alpha = s.alphas and s.alphas[i] or s.alpha or 1
+        local fill_opacity = alpha < 1 and
+          string.format(' fill-opacity="%s"', util.fmt(alpha)) or ""
+        local stroke_opacity = alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
+        local edge = s.edgecolors and s.edgecolors[i] or s.edgecolor
+        local outline = ""
+        if edge ~= nil then
+          outline = string.format(' stroke="%s" stroke-width="%s"%s',
+            edge, util.fmt(s.edgewidth or 1), stroke_opacity)
+        end
+        add(markers.svg(marker, "scatter3d-marker", px, py, size, color,
+          fill_opacity, outline))
       elseif i>1 then
         local qx,qy=project(s.x[i-1],s.y[i-1],s.z[i-1])
         local dash = ""
@@ -471,7 +545,10 @@ function Axes3D:to_scene()
   for _, item in ipairs(self._series) do
     local copy = { kind = item.kind, color = item.color, label = item.label,
       style = item.style, linewidth = item.linewidth, markersize = item.markersize,
-      linestyle = item.linestyle, marker = item.marker, alpha = item.alpha }
+      markersizes = item.markersizes, linestyle = item.linestyle,
+      marker = item.marker, markers = item.markers, colors = item.colors,
+      alpha = item.alpha, alphas = item.alphas, edgecolor = item.edgecolor,
+      edgecolors = item.edgecolors, edgewidth = item.edgewidth }
     if item.kind == "surface" then
       copy.rows = item.rows; copy.cols = item.cols
       copy.x = copy2d(item.x, item.rows, item.cols)

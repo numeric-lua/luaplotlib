@@ -226,6 +226,7 @@ local test_files = {
   "test_axes3d_controls.lua",
   "test_axes3d_styles.lua",
   "test_axes3d_text_style.lua",
+  "test_axes3d_scatter_arrays.lua",
   "test_axes_style.lua",
   "test_polar_axes_style.lua",
   "test_polar_axes_style_extra.lua",
