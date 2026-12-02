@@ -490,8 +490,8 @@ grep -q 'data-box-aspect="1.25,1,0.8"' "$AXES3D" ||
   fail "$AXES3D should expose its box aspect"
 grep -q 'class="series series-line"' "$AXES3D" ||
   fail "$AXES3D should draw a 3-D curve"
-grep -q 'stroke-width="3"' "$AXES3D" ||
-  fail "$AXES3D should use the configured curve width"
+grep -q 'stroke-width="4"' "$AXES3D" ||
+  fail "$AXES3D should vary curve widths"
 grep -q '<rect class="scatter3d-marker"[^>]*width="10" height="10"' "$AXES3D" ||
   fail "$AXES3D should use per-point scatter sizes"
 grep -q 'class="series series-surface"' "$AXES3D" ||
@@ -504,6 +504,16 @@ grep -q 'class="series series-line"[^>]*>.*' "$AXES3D" ||
   fail "$AXES3D should draw its curve"
 grep -q 'stroke-dasharray="6 4"' "$AXES3D" ||
   fail "$AXES3D should dash its curve"
+[ "$(grep -o 'class="line3d-marker"' "$AXES3D" | wc -l | tr -d ' ')" -eq 4 ] ||
+  fail "$AXES3D should draw four styled line markers"
+grep -q '<polygon class="line3d-marker"' "$AXES3D" ||
+  fail "$AXES3D should vary line marker shapes"
+grep -q 'class="line3d-marker"[^>]*fill-opacity="0.55"' "$AXES3D" ||
+  fail "$AXES3D should fade line markers"
+axes3d_line_colors=$(grep -o 'stroke="#[0-9a-f]*" stroke-width="[0-9.]*"' "$AXES3D" |
+  sed -E 's/.*stroke="([^"]*)".*/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$axes3d_line_colors" -ge 8 ] ||
+  fail "$AXES3D should vary line colors"
 grep -q '<rect class="scatter3d-marker"' "$AXES3D" ||
   fail "$AXES3D should use square scatter markers"
 grep -q '<circle class="scatter3d-marker"[^>]*r="10"' "$AXES3D" ||

@@ -57,9 +57,32 @@ for i = 1, 64 do
   hy[i] = 1.15 * math.sin(t)
   hz[i] = 1.1 + 0.35 * math.sin(2 * t)
 end
+local curve_colors = {
+  "#1d4ed8", "#0ea5e9", "#14b8a6", "#84cc16",
+  "#f59e0b", "#ef4444", "#a855f7",
+}
+local colors, widths, styles, alphas = {}, {}, {}, {}
+for i = 1, #hx do
+  local fraction = (i - 1) / (#hx - 1)
+  colors[i] = curve_colors[(i - 1) % #curve_colors + 1]
+  widths[i] = 2 + 2 * fraction
+  styles[i] = i % 3 == 0 and "dotted" or
+    (i % 2 == 0 and "dashed" or "solid")
+  alphas[i] = 0.45 + 0.55 * fraction
+end
 fig:plot(hx, hy, hz, {
-  color = "#1f77b4", linewidth = 3, linestyle = "dashed",
+  colors = colors, linewidths = widths,
+  linestyles = styles, alpha = alphas,
 })
+fig:plot({ -1.2, -0.6, 0, 0.6 }, { 1.15, 1.2, 1.25, 1.3 },
+  { 0.2, 0.5, 0.8, 1.1 }, {
+    colors = { "#b91c1c", "#c2410c", "#4d7c0f", "#0f766e" },
+    linewidths = { 1, 2, 3, 4 },
+    linestyles = { "solid", "dashed", "dotted", "solid" },
+    alpha = { 0.55, 0.7, 0.85, 1 },
+    markers = { "circle", "square", "diamond", "triangle" },
+    markersize = 4,
+  })
 fig:scatter({ -0.6, 0, 0.6 }, { -0.6, 0, 0.6 }, { 0.7, 1.1, 1.4 }, {
   colors = { "#d62728", "#f59e0b", "#10b981" },
   sizes = { 5, 10, 7 },

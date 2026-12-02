@@ -869,6 +869,22 @@ fig:scatter(x, y, z, {
 `colors`, `sizes`, `markers`, `alpha`, and `edgecolors` accept one value per
 point; `edgewidth` sets the shared outline width.
 
+3-D curves accept per-point segment styles and optional markers:
+
+```lua
+fig:plot(x, y, z, {
+  colors = { "#1d4ed8", "#0ea5e9", "#14b8a6" },
+  linewidths = { 2, 3, 4 },
+  linestyles = { "solid", "dashed", "dotted" },
+  alpha = { 0.55, 0.7, 0.85 },
+  markers = { "circle", "square", "diamond" },
+  markersize = 4,
+})
+```
+
+Each segment uses the style at its end point; `markers` draws one marker per
+point and must match the point count.
+
 3-D text, box, and canvas styling are configurable:
 
 ```lua
@@ -1446,8 +1462,9 @@ See
   with orthographic elevation/azimuth, camera distance, box aspect, tick count,
   optional box/ticks, and per-series line/marker/wire styles; lighting and
   perspective controls are not. 3-D typography/box styles apply to the whole
-  axes rather than individual ticks or spines. Per-point 3-D scatter options
-  require arrays matching the point count. Cartesian `axes_style` and polar
+  axes rather than individual ticks or spines. Per-point 3-D line/scatter options
+  require arrays matching the point count; line segment `i` uses the style at
+  point `i`. Cartesian `axes_style` and polar
   `polar_axes_style` styling are figure-wide. Polar tick font size applies to
   both angular and radial labels.
 - **Basic layout.** Margins are adaptive, `xtick_rotation`/`ytick_rotation`

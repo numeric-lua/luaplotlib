@@ -70,9 +70,72 @@ function Axes3D:plot(x, y, z, opts)
   if not LINESTYLES[linestyle] then
     error("plot3 linestyle must be solid, dashed, or dotted")
   end
+  local colors = opts.colors
+  if colors ~= nil then
+    if #colors ~= #xv then
+      error("plot3 colors must have one entry per point")
+    end
+  end
+  local linewidths = opts.linewidths
+  if linewidths ~= nil then
+    if #linewidths ~= #xv then
+      error("plot3 linewidths must have one entry per point")
+    end
+    for index = 1, #linewidths do
+      if type(linewidths[index]) ~= "number" or linewidths[index] < 0 then
+        error("plot3 linewidths must be non-negative")
+      end
+    end
+  end
+  local linestyles = opts.linestyles
+  if linestyles ~= nil then
+    if #linestyles ~= #xv then
+      error("plot3 linestyles must have one entry per point")
+    end
+    for index = 1, #linestyles do
+      if not LINESTYLES[linestyles[index]] then
+        error("plot3 linestyles must be solid, dashed, or dotted")
+      end
+    end
+  end
+  local alphas
+  local alpha = opts.alpha or 1
+  if type(alpha) == "table" then
+    if #alpha ~= #xv then
+      error("plot3 alpha must have one entry per point")
+    end
+    alphas = {}
+    for index = 1, #alpha do
+      local value = alpha[index]
+      if type(value) ~= "number" or value < 0 or value > 1 then
+        error("plot3 alpha must be in [0, 1]")
+      end
+      alphas[index] = value
+    end
+    alpha = alphas[1]
+  elseif type(alpha) ~= "number" or alpha < 0 or alpha > 1 then
+    error("plot3 alpha must be in [0, 1]")
+  end
+  local markers = opts.markers
+  if markers ~= nil then
+    if #markers ~= #xv then
+      error("plot3 markers must have one entry per point")
+    end
+    for index = 1, #markers do
+      if not MARKERS[markers[index]] then
+        error("plot3 markers must be circle, square, triangle, diamond, cross, or x")
+      end
+    end
+  end
+  local markersize = opts.markersize or 3
+  if type(markersize) ~= "number" or markersize <= 0 then
+    error("plot3 markersize must be positive")
+  end
   self._series[#self._series + 1] = { kind = "line", x = xv, y = yv, z = zv,
     color = opts.color or "#1f77b4", label = opts.label,
-    linewidth = linewidth, linestyle = linestyle }
+    linewidth = linewidth, linestyle = linestyle, colors = colors,
+    linewidths = linewidths, linestyles = linestyles, alpha = alpha,
+    alphas = alphas, markers = markers, markersize = markersize }
   return self
 end
 
@@ -453,12 +516,27 @@ function Axes3D:to_svg()
         end
         add(markers.svg(marker, "scatter3d-marker", px, py, size, color,
           fill_opacity, outline))
-      elseif i>1 then
-        local qx,qy=project(s.x[i-1],s.y[i-1],s.z[i-1])
-        local dash = ""
-        if s.linestyle == "dashed" then dash = ' stroke-dasharray="6 4"'
-        elseif s.linestyle == "dotted" then dash = ' stroke-dasharray="1.5 3"' end
-        add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',qx,qy,px,py,s.color,util.fmt(s.linewidth or 2),dash))
+      else
+        local color = s.colors and s.colors[i] or s.color
+        local width = s.linewidths and s.linewidths[i] or s.linewidth or 2
+        local linestyle = s.linestyles and s.linestyles[i] or
+          s.linestyle or "solid"
+        local alpha = s.alphas and s.alphas[i] or s.alpha or 1
+        local opacity = alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
+        if i > 1 then
+          local qx,qy=project(s.x[i-1],s.y[i-1],s.z[i-1])
+          local dash = ""
+          if linestyle == "dashed" then dash = ' stroke-dasharray="6 4"'
+          elseif linestyle == "dotted" then dash = ' stroke-dasharray="1.5 3"' end
+          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',qx,qy,px,py,color,util.fmt(width),dash,opacity))
+        end
+        if s.markers ~= nil then
+          local fill_opacity = alpha < 1 and
+            string.format(' fill-opacity="%s"', util.fmt(alpha)) or ""
+          add(markers.svg(s.markers[i], "line3d-marker", px, py,
+            s.markersize or 3, color, fill_opacity, ""))
+        end
       end
     end
     add('</g>')
@@ -547,6 +625,7 @@ function Axes3D:to_scene()
       style = item.style, linewidth = item.linewidth, markersize = item.markersize,
       markersizes = item.markersizes, linestyle = item.linestyle,
       marker = item.marker, markers = item.markers, colors = item.colors,
+      linewidths = item.linewidths, linestyles = item.linestyles,
       alpha = item.alpha, alphas = item.alphas, edgecolor = item.edgecolor,
       edgecolors = item.edgecolors, edgewidth = item.edgewidth }
     if item.kind == "surface" then
