@@ -472,6 +472,19 @@ Box and violin widths accept one value per sample. Errorbar `markersize` and
 `elinewidth` accept one value per point, applied to marker radii and error
 strokes/caps. Eventplot `linewidth` accepts one value per row.
 
+Error strokes and marker colors can vary independently:
+
+```lua
+fig:errorbar(x, y, yerr, {
+  elinestyle = "dashed", errorcapstyle = "square", erroralpha = 0.75,
+  markerfacecolor = { "#ffffff", "#fef3c7" },
+  markeredgecolor = { "#1f77b4", "#b45309" },
+})
+```
+
+`elinestyle`/`errorcapstyle` style error strokes and caps; `erroralpha` fades
+them. `markerfacecolor` and `markeredgecolor` accept one color per point.
+
 Box component visibility, quiver head shape, legend titles, and per-bar/bin
 outline colors are additive:
 

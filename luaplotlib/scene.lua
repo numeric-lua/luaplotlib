@@ -42,8 +42,13 @@ local function copy_style(style)
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
     markerfacecolors = style.markerfacecolors and
       copy_array(style.markerfacecolors) or nil,
+    markeredgecolors = style.markeredgecolors and
+      copy_array(style.markeredgecolors) or nil,
     markeredgewidths = style.markeredgewidths and
       copy_array(style.markeredgewidths) or nil,
+    elinestyle = style.elinestyle,
+    errorcapstyle = style.errorcapstyle,
+    erroralpha = style.erroralpha,
     elinewidths = style.elinewidths and copy_array(style.elinewidths) or nil,
     ecolors = style.ecolors and copy_array(style.ecolors) or nil,
     hatch = style.hatch,

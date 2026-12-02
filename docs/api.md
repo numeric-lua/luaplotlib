@@ -79,8 +79,8 @@ Draw a connected line series.
 | `marker` | marker name, `true`/`false`, or array of marker names | `false` |
 | `markersize` | number > 0 | `4` |
 | `markevery` | positive integer stride or table of 1-based point indices | draw every marker |
-| `markerfacecolor` | color string | series color |
-| `markeredgecolor` | color string | no outline |
+| `markerfacecolor` | color string or per-point array | series color |
+| `markeredgecolor` | color string or per-point array | no outline |
 | `markeredgewidth` | number ≥ 0 | `1` when an outline is present |
 | `alpha` | number in [0, 1] | `1` |
 
@@ -327,6 +327,9 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `capsize` | number ≥ 0 or per-point array | `4` |
 | `elinewidth` | number ≥ 0 or per-point array | `1` |
 | `ecolor` | color string or per-point array | same as `color` |
+| `elinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `errorcapstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
+| `erroralpha` | number in [0, 1] | `1` |
 | `lolims` / `uplims` | boolean or one boolean per point | `false` |
 | `xlolims` / `xuplims` | boolean or one boolean per point | `false` |
 | `errorevery` | positive integer | `1` (every point) |
@@ -562,7 +565,10 @@ Errorbar markers accept the same `markerfacecolor`, `markeredgecolor`, and
 vertex and marker but draws error bars only at
 the first point and every nth point after it. The group exposes
 `data-errorevery`, `data-error-points`, and limit flags; scenes export
-`errorevery` plus the four limit arrays. `ecolor`, `markersize`, and `elinewidth` may contain one value per point. `lolims`/`uplims`
+`errorevery` plus the four limit arrays. `ecolor`, `markersize`,
+`elinewidth`, `markerfacecolor`, and `markeredgecolor` may contain one value
+per point. `elinestyle`/`errorcapstyle` style error strokes and caps, and
+`erroralpha` fades them independently from marker `alpha`. `lolims`/`uplims`
 replace vertical caps with down/up arrowheads; `xlolims`/`xuplims` replace horizontal caps with
 left/right arrowheads. Automatic limits cover the drawn error extents plus
 every point position.
@@ -1639,6 +1645,7 @@ includes, but is not limited to:
 - barh xerr arrays or x-error style arrays with wrong lengths/invalid values
 - bar yerr style arrays with wrong lengths or out-of-range opacity
 - invalid bar value-label colors, sizes, weights, offsets, or formats
+- invalid errorbar error styles/caps/opacity or per-point marker color arrays
 - invalid bar/barh error line styles or cap styles
 - invalid colorbar width/tick/title sizes or colors
 - invalid colorbar frame widths/colors or spacing values

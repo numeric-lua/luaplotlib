@@ -289,12 +289,18 @@
 - `fig:pie` accepts `shadow_color`;
 - `fig:pie` accepts `shadow_alpha`;
 - `fig:pie` accepts `shadow_dx`;
-- `fig:pie` accepts `shadow_dy`.
+- `fig:pie` accepts `shadow_dy`;
+- `fig:errorbar` accepts `elinestyle`;
+- `fig:errorbar` accepts `errorcapstyle`;
+- `fig:errorbar` accepts `erroralpha`;
+- `fig:errorbar` accepts per-point `markerfacecolor` arrays;
+- `fig:errorbar` accepts per-point `markeredgecolor` arrays.
   Existing examples and visual QA cover per-bar colors/outlines/widths/heights,
   annotation backgrounds/rotation/weight, label padding, pie distances/
   rotation/edges/text/opacity/weight and direction, complete hist2d grids,
   explicit 2-D edges, log hist2d colors, per-point markers/alpha/edges/
-  widths/rotations/error colors/caps/sizes, per-sample box/violin widths, box
+  widths/rotations/error colors/caps/sizes/styles/opacity/marker colors,
+  per-sample box/violin widths, box
   colors/opacity/edges/medians, violin opacity/edges, per-row event
   widths/opacity/styles, box visibility, quiver heads/head widths/line widths,
   stem widths/marker sizes/marker edges/fills, bar widths/bottoms/alignment,
@@ -316,7 +322,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 788
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 792
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

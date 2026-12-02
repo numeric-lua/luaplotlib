@@ -1050,17 +1050,19 @@ local function render_line(series, map_x, map_y, buf)
       marker_opacity = string.format(' fill-opacity="%s"', alpha)
       marker_stroke_opacity = string.format(' stroke-opacity="%s"', alpha)
     end
-    local marker_fill = style.markerfacecolor or color
     for _, i in ipairs(marker_indices) do
       local marker_size = style.markersizes and style.markersizes[i] or
         style.markersize
+      local marker_fill = style.markerfacecolors and
+        style.markerfacecolors[i] or style.markerfacecolor or color
+      local marker_edge = style.markeredgecolors and
+        style.markeredgecolors[i] or style.markeredgecolor
       local marker_outline = ""
-      if style.markeredgecolor ~= nil then
+      if marker_edge ~= nil then
         local edge_width = style.markeredgewidths and
           style.markeredgewidths[i] or style.markeredgewidth or 1
         marker_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-          style.markeredgecolor, util.fmt(edge_width),
-          marker_stroke_opacity)
+          marker_edge, util.fmt(edge_width), marker_stroke_opacity)
       end
       buf[#buf + 1] = markers.svg(style.marker, "marker",
         map_x(series.x[i]), map_y(series.y[i]), marker_size,
@@ -1412,6 +1414,26 @@ local function render_errorbar(series, map_x, map_y, buf)
   local base_cap = style.capsize or 4
   local base_width = style.elinewidth or 1
   local base_color = style.ecolor or style.color
+  local error_dash = ""
+  if style.elinestyle == "dashed" then
+    error_dash = ' stroke-dasharray="6 4"'
+  elseif style.elinestyle == "dotted" then
+    error_dash = ' stroke-dasharray="2 3"'
+  end
+  local error_opacity = ""
+  if (style.erroralpha or 1) < 1 then
+    error_opacity = string.format(' stroke-opacity="%s"',
+      util.fmt(style.erroralpha))
+  end
+  local error_cap = string.format(' stroke-linecap="%s"',
+    style.errorcapstyle or "round")
+  local main_attrs = error_opacity .. error_dash .. error_cap
+  local cap_attrs = error_opacity .. error_cap
+  local fill_opacity = ""
+  if (style.erroralpha or 1) < 1 then
+    fill_opacity = string.format(' fill-opacity="%s"',
+      util.fmt(style.erroralpha))
+  end
   local label = ""
   if style.label ~= nil then
     label = string.format(' data-label="%s"', attribute(style.label))
@@ -1451,64 +1473,64 @@ local function render_errorbar(series, map_x, map_y, buf)
       local top = map_y(y + yerr_upper)
       local bottom = map_y(y - yerr_lower)
       buf[#buf + 1] = string.format(
-        '   <line class="errorbar" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+        '   <line class="errorbar" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(x), util.fmt(top), util.fmt(x), util.fmt(bottom), color,
-        util.fmt(width))
+        util.fmt(width), main_attrs)
       if series.uplims and series.uplims[i] then
         buf[#buf + 1] = string.format(
-          '   <polygon class="errorbar-limit-upper" points="%s,%s %s,%s %s,%s" fill="%s"/>',
+          '   <polygon class="errorbar-limit-upper" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
           util.fmt(x), util.fmt(top), util.fmt(x - cap * 0.5),
           util.fmt(top + cap), util.fmt(x + cap * 0.5),
-          util.fmt(top + cap), color)
+          util.fmt(top + cap), color, fill_opacity)
       else
         buf[#buf + 1] = string.format(
-          '   <line class="errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+          '   <line class="errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
           util.fmt(x - cap), util.fmt(top), util.fmt(x + cap), util.fmt(top),
-          color, util.fmt(width))
+          color, util.fmt(width), cap_attrs)
       end
       if series.lolims and series.lolims[i] then
         buf[#buf + 1] = string.format(
-          '   <polygon class="errorbar-limit-lower" points="%s,%s %s,%s %s,%s" fill="%s"/>',
+          '   <polygon class="errorbar-limit-lower" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
           util.fmt(x), util.fmt(bottom), util.fmt(x - cap * 0.5),
           util.fmt(bottom - cap), util.fmt(x + cap * 0.5),
-          util.fmt(bottom - cap), color)
+          util.fmt(bottom - cap), color, fill_opacity)
       else
         buf[#buf + 1] = string.format(
-          '   <line class="errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+          '   <line class="errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
           util.fmt(x - cap), util.fmt(bottom), util.fmt(x + cap),
-          util.fmt(bottom), color, util.fmt(width))
+          util.fmt(bottom), color, util.fmt(width), cap_attrs)
       end
       if series.xerr then
         local left = map_x(series.x[i] - xerr_lower)
         local right = map_x(series.x[i] + xerr_upper)
         local center = map_y(y)
         buf[#buf + 1] = string.format(
-          '   <line class="errorbar" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+          '   <line class="errorbar" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
           util.fmt(left), util.fmt(center), util.fmt(right), util.fmt(center),
-          color, util.fmt(width))
+          color, util.fmt(width), main_attrs)
         if series.xlolims and series.xlolims[i] then
           buf[#buf + 1] = string.format(
-            '   <polygon class="errorbar-limit-left" points="%s,%s %s,%s %s,%s" fill="%s"/>',
+            '   <polygon class="errorbar-limit-left" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
             util.fmt(left), util.fmt(center), util.fmt(left + cap),
             util.fmt(center - cap * 0.5), util.fmt(left + cap),
-            util.fmt(center + cap * 0.5), color)
+            util.fmt(center + cap * 0.5), color, fill_opacity)
         else
           buf[#buf + 1] = string.format(
-            '   <line class="errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+            '   <line class="errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
             util.fmt(left), util.fmt(center - cap), util.fmt(left),
-            util.fmt(center + cap), color, util.fmt(width))
+            util.fmt(center + cap), color, util.fmt(width), cap_attrs)
         end
         if series.xuplims and series.xuplims[i] then
           buf[#buf + 1] = string.format(
-            '   <polygon class="errorbar-limit-right" points="%s,%s %s,%s %s,%s" fill="%s"/>',
+            '   <polygon class="errorbar-limit-right" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
             util.fmt(right), util.fmt(center), util.fmt(right - cap),
             util.fmt(center - cap * 0.5), util.fmt(right - cap),
-            util.fmt(center + cap * 0.5), color)
+            util.fmt(center + cap * 0.5), color, fill_opacity)
         else
           buf[#buf + 1] = string.format(
-            '   <line class="errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
+            '   <line class="errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
             util.fmt(right), util.fmt(center - cap), util.fmt(right),
-            util.fmt(center + cap), color, util.fmt(width))
+            util.fmt(center + cap), color, util.fmt(width), cap_attrs)
         end
       end
     end

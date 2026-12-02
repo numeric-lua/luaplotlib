@@ -501,6 +501,9 @@ local ERRORBAR_OPTIONS = {
   elinewidth = true,
   ecolor = true,
   errorevery = true,
+  elinestyle = true,
+  errorcapstyle = true,
+  erroralpha = true,
   lolims = true,
   uplims = true,
   xlolims = true,
@@ -6227,6 +6230,20 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
     errorevery = util.check_integer(opts.errorevery,
       "errorbar errorevery", 1)
   end
+  local elinestyle = opts.elinestyle or "solid"
+  if elinestyle ~= "solid" and elinestyle ~= "dashed" and
+      elinestyle ~= "dotted" then
+    fail("errorbar elinestyle must be solid, dashed, or dotted")
+  end
+  local errorcapstyle = opts.errorcapstyle or "round"
+  if errorcapstyle ~= "round" and errorcapstyle ~= "butt" and
+      errorcapstyle ~= "square" then
+    fail("errorbar errorcapstyle must be round, butt, or square")
+  end
+  local erroralpha = 1
+  if opts.erroralpha ~= nil then
+    erroralpha = util.check_alpha(opts.erroralpha, "errorbar erroralpha")
+  end
   local lolims = checked_limit_flags(opts.lolims, #xv, "errorbar lolims")
   local uplims = checked_limit_flags(opts.uplims, #xv, "errorbar uplims")
   local xlolims = checked_limit_flags(opts.xlolims, #xv,
@@ -6258,6 +6275,38 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
     end
     style_opts.markeredgewidth = markeredgewidths[1]
   end
+  local markerfacecolors
+  if type(opts.markerfacecolor) == "table" then
+    if #opts.markerfacecolor ~= #xv then
+      fail("errorbar markerfacecolor array must match the number of points")
+    end
+    markerfacecolors = {}
+    for index = 1, #opts.markerfacecolor do
+      markerfacecolors[index] = util.check_color(opts.markerfacecolor[index],
+        "errorbar markerfacecolor[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.markerfacecolor = markerfacecolors[1]
+  end
+  local markeredgecolors
+  if type(opts.markeredgecolor) == "table" then
+    if #opts.markeredgecolor ~= #xv then
+      fail("errorbar markeredgecolor array must match the number of points")
+    end
+    markeredgecolors = {}
+    for index = 1, #opts.markeredgecolor do
+      markeredgecolors[index] = util.check_color(opts.markeredgecolor[index],
+        "errorbar markeredgecolor[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.markeredgecolor = markeredgecolors[1]
+  end
   local style = checked_style(self, style_opts, "errorbar")
   style.linewidth = linewidth
   style.linestyle = linestyle
@@ -6266,6 +6315,11 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
   style.markersizes = markersizes
   checked_marker_style(style_opts, "errorbar", style)
   style.markeredgewidths = markeredgewidths
+  style.markerfacecolors = markerfacecolors
+  style.markeredgecolors = markeredgecolors
+  style.elinestyle = elinestyle
+  style.errorcapstyle = errorcapstyle
+  style.erroralpha = erroralpha
   style.capsize = capsize
   style.capsizes = capsizes
   style.elinewidth = elinewidth
