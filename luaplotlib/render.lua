@@ -2711,12 +2711,16 @@ function M.to_pie_svg(fig)
       if pie.hatches ~= nil then
         slice_fill = "url(#" .. hatch_id(pie.hatches[index], slice.color) .. ")"
       end
-      if pie.shadow then
-        add(string.format('  <path class="pie-shadow" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="#000000" fill-opacity="0.18"/>',
-          util.fmt(slice_cx + 4), util.fmt(slice_cy + 4),
-          util.fmt(x1 + 4), util.fmt(y1 + 4), util.fmt(radius),
-          util.fmt(radius), large, arc_sweep, util.fmt(x2 + 4),
-          util.fmt(y2 + 4)))
+      local shadow_on = pie.shadow
+      if pie.shadows ~= nil then shadow_on = pie.shadows[index] end
+      if shadow_on then
+        local dx, dy = pie.shadow_dx or 4, pie.shadow_dy or 4
+        add(string.format('  <path class="pie-shadow" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" fill-opacity="%s"/>',
+          util.fmt(slice_cx + dx), util.fmt(slice_cy + dy),
+          util.fmt(x1 + dx), util.fmt(y1 + dy), util.fmt(radius),
+          util.fmt(radius), large, arc_sweep, util.fmt(x2 + dx),
+          util.fmt(y2 + dy), pie.shadow_color or "#000000",
+          util.fmt(pie.shadow_alpha or 0.18)))
       end
       add(string.format('  <path class="pie-slice" data-explode="%s" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(slice.explode or 0), util.fmt(slice_cx), util.fmt(slice_cy),

@@ -343,6 +343,10 @@ local PIE_OPTIONS = {
   inner_radius = true,
   explode = true,
   shadow = true,
+  shadow_color = true,
+  shadow_alpha = true,
+  shadow_dx = true,
+  shadow_dy = true,
   edgecolor = true,
   edgecolors = true,
   linewidth = true,
@@ -4734,9 +4738,38 @@ function Figure:pie(values, opts)
   else
     fail("pie explode must be a number or a table")
   end
-  local shadow = opts.shadow == true
-  if opts.shadow ~= nil then
+  local shadows
+  local shadow = false
+  if type(opts.shadow) == "table" then
+    if #opts.shadow ~= #values_v then
+      fail("pie shadow array must have one entry per slice")
+    end
+    shadows = {}
+    for index = 1, #opts.shadow do
+      util.check_boolean(opts.shadow[index],
+        "pie shadow[" .. index .. "]")
+      shadows[index] = opts.shadow[index]
+    end
+    shadow = shadows[1]
+  elseif opts.shadow ~= nil then
     util.check_boolean(opts.shadow, "pie shadow")
+    shadow = opts.shadow == true
+  end
+  local shadow_color = "#000000"
+  if opts.shadow_color ~= nil then
+    shadow_color = util.check_color(opts.shadow_color, "pie shadow_color")
+  end
+  local shadow_alpha = 0.18
+  if opts.shadow_alpha ~= nil then
+    shadow_alpha = util.check_alpha(opts.shadow_alpha, "pie shadow_alpha")
+  end
+  local shadow_dx = 4
+  if opts.shadow_dx ~= nil then
+    shadow_dx = util.check_number(opts.shadow_dx, "pie shadow_dx")
+  end
+  local shadow_dy = 4
+  if opts.shadow_dy ~= nil then
+    shadow_dy = util.check_number(opts.shadow_dy, "pie shadow_dy")
   end
   local edgecolor = opts.edgecolor and
     util.check_color(opts.edgecolor, "pie edgecolor") or "#ffffff"
@@ -5037,7 +5070,9 @@ function Figure:pie(values, opts)
   end
   self._pie = {
     slices = slices, radius = radius, inner_radius = inner,
-    autopct = autopct, shadow = shadow, legend = legend,
+    autopct = autopct, shadow = shadow, shadows = shadows, legend = legend,
+    shadow_color = shadow_color, shadow_alpha = shadow_alpha,
+    shadow_dx = shadow_dx, shadow_dy = shadow_dy,
     edgecolor = edgecolor, edgecolors = edgecolors,
     linewidth = linewidth, linewidths = linewidths, hatches = hatches,
     labelsize = labelsize, labelsizes = labelsizes,

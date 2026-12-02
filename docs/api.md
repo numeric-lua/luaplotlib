@@ -110,7 +110,11 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `radius` | number in [0.05, 0.5] | `0.34` |
 | `inner_radius` | number in [0, 0.95] | `0` (`0.55` for donut) |
 | `explode` | number or per-slice array in [0, 0.5] | `0` |
-| `shadow` | boolean | `false` |
+| `shadow` | boolean or one boolean per slice | `false` |
+| `shadow_color` | color string | `#000000` |
+| `shadow_alpha` | number in [0, 1] | `0.18` |
+| `shadow_dx` | number, SVG user units | `4` |
+| `shadow_dy` | number, SVG user units | `4` |
 | `alpha` | number or one value per slice in [0, 1] | `1` |
 | `edgecolor` | color string | `#ffffff` |
 | `edgecolors` | one outline color per slice | `edgecolor` |
@@ -135,7 +139,11 @@ Pie and donut charts. Values must be non-negative with a positive total.
 
 `counterclock = true` lays slices out in increasing-angle order; the default
 keeps the existing clockwise order. `alpha` applies per-slice fill opacity. `explode` shifts each wedge outward by that
-fraction of the radius along its mid-angle, and `shadow` draws a soft offset wedge behind each slice. Exploded
+fraction of the radius along its mid-angle, and `shadow` draws an offset wedge
+behind each slice. `shadow` may provide one boolean per slice;
+`shadow_color`, `shadow_alpha`, `shadow_dx`, and `shadow_dy` control that
+offset copy. Scenes export `shadows`, `shadow_color`, `shadow_alpha`,
+`shadow_dx`, and `shadow_dy`. Exploded
 wedges keep their labels, leader lines, and percentage text attached to the
 shifted slice. `edgecolor`/`edgecolors` and `linewidth` style wedge outlines,
 defaulting to the existing white 1.5-pixel stroke; each slice may use its own
@@ -1649,6 +1657,7 @@ includes, but is not limited to:
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
 - pie text style arrays with wrong lengths or invalid colors/weights
 - pie leader arrays with wrong lengths or invalid colors/styles/opacity
+- invalid pie shadow colors, opacity, offsets, or per-slice visibility arrays
 - invalid annotation arrow head widths, line styles, opacity, caps, or shrink
 - box/violin width arrays with wrong lengths or out-of-range values
 - errorbar markersize/elinewidth arrays with wrong lengths or invalid values

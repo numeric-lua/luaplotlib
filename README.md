@@ -913,6 +913,19 @@ fig:pie(values, {
 `leader_color`, `leader_width`, `leader_linestyle`, `leader_alpha`, and
 `leader_visible` accept one value per slice.
 
+Pie shadows are configurable too:
+
+```lua
+fig:pie(values, {
+  shadow = { true, true, false },
+  shadow_color = "#334155", shadow_alpha = 0.25,
+  shadow_dx = 6, shadow_dy = 6,
+})
+```
+
+`shadow` accepts one boolean per slice; `shadow_color`, `shadow_alpha`,
+`shadow_dx`, and `shadow_dy` control appearance and offset.
+
 Slice text can also vary independently:
 
 ```lua
@@ -1271,7 +1284,7 @@ rotation, box median visibility, legend title weight, subplot spacing/margins,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
 stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left
 origins/alignment, violin bandwidths, contour level styles, quiver opacity,
-boxplot flier styles, pie slice styles/distances/typography/leaders, annotation arrow styles, 3-D camera/aspect and series
+boxplot flier styles, pie slice styles/distances/typography/leaders/shadows, annotation arrow styles, 3-D camera/aspect and series
 sizes, event
 opacity, image-alpha, and equal-aspect metadata, and confirms that Cartesian
 examples stay Cartesian.
@@ -1450,7 +1463,7 @@ See
   Bar value labels use estimated text metrics for positive/negative offsets. Violin bandwidth, contour style, and quiver alpha
   arrays must match their full sample/level/vector count, including boxplot
   flier and pie slice style arrays; hidden leader lines also remove only the connector,
-  not the label. Annotation arrows are straight leaders;
+  not the label. Pie shadows are flat offset copies without blur. Annotation arrows are straight leaders;
   curved connection styles are not implemented.
 - **Hexbin uses a regular x-grid.** `gridsize` is a single integer across x and
   rows are derived to keep regular cells; tuple grids, log-count normalization,

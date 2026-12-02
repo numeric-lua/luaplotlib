@@ -1477,10 +1477,12 @@ grep -q 'data-pie="true"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE is not a pie SVG"
 pie_slices=$(grep -o 'class="pie-slice"' "$PIE_EXPLODE" | wc -l | tr -d ' ')
 pie_shadows=$(grep -o 'class="pie-shadow"' "$PIE_EXPLODE" | wc -l | tr -d ' ')
-[ "$pie_slices" -eq 4 ] && [ "$pie_shadows" -eq 4 ] ||
-  fail "$PIE_EXPLODE should draw four slices and four shadows"
+[ "$pie_slices" -eq 4 ] && [ "$pie_shadows" -eq 3 ] ||
+  fail "$PIE_EXPLODE should draw four slices and three shadows"
 grep -q 'data-explode="0"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should keep at least one slice unshifted"
+grep -q 'class="pie-shadow"[^>]*fill="#334155" fill-opacity="0.25"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should style its shadows"
 grep -q 'data-explode="0.12"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should shift its largest slice"
 pie_percent=$(grep -o 'class="pie-percent"' "$PIE_EXPLODE" | wc -l |

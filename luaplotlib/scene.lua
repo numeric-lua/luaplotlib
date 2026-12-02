@@ -274,6 +274,11 @@ function M.from_figure(figure)
       radius = figure._pie.radius,
       inner_radius = figure._pie.inner_radius,
       shadow = figure._pie.shadow and true or false,
+      shadows = figure._pie.shadows and copy_array(figure._pie.shadows) or nil,
+      shadow_color = figure._pie.shadow_color or "#000000",
+      shadow_alpha = figure._pie.shadow_alpha or 0.18,
+      shadow_dx = figure._pie.shadow_dx or 4,
+      shadow_dy = figure._pie.shadow_dy or 4,
       edgecolor = figure._pie.edgecolor or "#ffffff",
       edgecolors = figure._pie.edgecolors and
         copy_array(figure._pie.edgecolors) or nil,
