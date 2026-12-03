@@ -901,10 +901,16 @@ Stacked filled areas. `opts.labels` and `opts.colors` match the series list.
 | `labels` | one legend label per series | no legend entries |
 | `colors` | one color per series | palette colors |
 | `baseline` | `"zero"`, `"sym"`, or `"wiggle"` | `"zero"` |
-| `alpha` | number in [0, 1] | `0.8` |
+| `alpha` | number or one per series in [0, 1] | `0.8` |
+| `alphas` | one opacity per series (alias array form) | `alpha` |
 | `edgecolor` | color string | series color |
+| `edgecolors` | one outline color per series | `edgecolor` |
+| `linewidths` | number ≥ 0 or one per series | `1` |
+| `linestyles` | style or one per series | `"solid"` |
+| `hatches` | pattern, `"none"`, or `false` per series | no hatch |
 
-`zero` starts every stack at y=0. `sym` shifts each complete stack so it is
+`alphas`/`alpha` arrays, `edgecolors`, `linewidths`, `linestyles`, and
+`hatches` provide one value per layer. `zero` starts every stack at y=0. `sym` shifts each complete stack so it is
 centered on zero. `wiggle` shifts each stack by the average of its cumulative
 layer boundaries, which centers the visual mass while preserving every layer's
 thickness. Each fill polygon carries `data-stack="true"`, `data-baseline`, and
@@ -1682,6 +1688,7 @@ includes, but is not limited to:
 - invalid violin outline widths/styles, summary colors, or mark sizes
 - invalid stem per-point color/style/marker/opacity arrays
 - invalid per-bin histogram colors/hatches/styles/opacity arrays
+- invalid stackplot per-series opacity, edge, width, style, or hatch arrays
 - invalid errorbar error styles/caps/opacity or per-point marker color arrays
 - invalid polar errorbar error styles/caps/opacity or marker color arrays
 - invalid bar/barh error line styles or cap styles

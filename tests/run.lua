@@ -234,6 +234,7 @@ local test_files = {
   "test_violin_outline_style.lua",
   "test_violin_mark_style.lua",
   "test_hist_bin_styles.lua",
+  "test_stackplot_styles.lua",
   "test_axes_style.lua",
   "test_polar_axes_style.lua",
   "test_polar_axes_style_extra.lua",

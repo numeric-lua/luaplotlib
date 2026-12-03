@@ -17,6 +17,8 @@
   marks, and mean markers.
 - `fig:hist` accepts per-bin `colors`, `hatches`, `linestyles`, `alpha` arrays
   (including `hatches` entries of `false`/`"none"`), and `edgealphas`.
+- `fig:stackplot` accepts per-series `alphas`, `edgecolors`, `linewidths`,
+  `linestyles`, and `hatches` (including `false`/`"none"`).
 
 ## 4.29.0
 
@@ -358,7 +360,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 823
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 826
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

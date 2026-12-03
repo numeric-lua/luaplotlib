@@ -317,7 +317,12 @@ local STACK_OPTIONS = {
   labels = true,
   colors = true,
   alpha = true,
+  alphas = true,
   edgecolor = true,
+  edgecolors = true,
+  linewidths = true,
+  linestyles = true,
+  hatches = true,
   baseline = true,
 }
 
@@ -4855,6 +4860,78 @@ function Figure:stackplot(x, series, opts)
       #colors_list ~= #series) then
     fail("stackplot colors must match the number of series")
   end
+  local function per_series_list(value, name)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #series then
+      fail(name .. " must match the number of series")
+    end
+    return value
+  end
+  local alphas = per_series_list(opts.alphas, "stackplot alphas")
+  local alpha = opts.alpha or 0.8
+  if type(alpha) == "table" then
+    if #alpha ~= #series then
+      fail("stackplot alpha must match the number of series")
+    end
+    if alphas ~= nil then
+      fail("stackplot alphas cannot be combined with alpha arrays")
+    end
+    alphas = alpha
+  else
+    alpha = util.check_alpha(alpha, "stackplot alpha")
+  end
+  if alphas ~= nil then
+    local checked = {}
+    for index = 1, #alphas do
+      checked[index] = util.check_alpha(alphas[index],
+        "stackplot alphas[" .. index .. "]")
+    end
+    alphas = checked
+  end
+  local edgecolors = per_series_list(opts.edgecolors, "stackplot edgecolors")
+  if edgecolors ~= nil then
+    local checked = {}
+    for index = 1, #edgecolors do
+      checked[index] = util.check_color(edgecolors[index],
+        "stackplot edgecolors[" .. index .. "]")
+    end
+    edgecolors = checked
+  end
+  local linewidths = per_series_list(opts.linewidths, "stackplot linewidths")
+  if linewidths ~= nil then
+    local checked = {}
+    for index = 1, #linewidths do
+      checked[index] = util.check_number(linewidths[index],
+        "stackplot linewidths[" .. index .. "]", 0)
+    end
+    linewidths = checked
+  end
+  local linestyles = per_series_list(opts.linestyles, "stackplot linestyles")
+  if linestyles ~= nil then
+    local checked = {}
+    for index = 1, #linestyles do
+      local value = linestyles[index]
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail("stackplot linestyles must be solid, dashed, or dotted")
+      end
+      checked[index] = value
+    end
+    linestyles = checked
+  end
+  local hatches = per_series_list(opts.hatches, "stackplot hatches")
+  if hatches ~= nil then
+    local checked = {}
+    for index = 1, #hatches do
+      local value = hatches[index]
+      if value == "none" then value = false end
+      if value ~= false and (type(value) ~= "string" or
+          not HATCH_TYPES[value]) then
+        fail("stackplot hatches must be /, \\, |, -, +, x, ., o, none, or false")
+      end
+      checked[index] = value
+    end
+    hatches = checked
+  end
   local baseline = opts.baseline or "zero"
   if baseline ~= "zero" and baseline ~= "sym" and baseline ~= "wiggle" then
     fail("stackplot baseline must be 'zero', 'sym', or 'wiggle'")
@@ -4900,6 +4977,8 @@ function Figure:stackplot(x, series, opts)
     local color = colors_list and util.check_color(colors_list[index],
       "stackplot colors[" .. index .. "]") or colors.next(self._color_serial)
     if colors_list == nil then self._color_serial = self._color_serial + 1 end
+    local style_hatch = nil
+    if hatches ~= nil then style_hatch = hatches[index] end
     self._series[#self._series + 1] = {
       kind = "fill",
       x = xv,
@@ -4909,9 +4988,13 @@ function Figure:stackplot(x, series, opts)
       stack_index = index,
       stack_shift = shifts,
       style = { color = color, label = labels and labels[index],
-        alpha = opts.alpha or 0.8,
-        edgecolor = opts.edgecolor and util.check_color(opts.edgecolor,
-          "stackplot edgecolor") or nil },
+        alpha = alphas and alphas[index] or alpha,
+        edgecolor = edgecolors and edgecolors[index] or
+          (opts.edgecolor and util.check_color(opts.edgecolor,
+            "stackplot edgecolor") or nil),
+        linewidth = linewidths and linewidths[index] or nil,
+        linestyle = linestyles and linestyles[index] or "solid",
+        hatch = style_hatch },
     }
     bottom = top
   end

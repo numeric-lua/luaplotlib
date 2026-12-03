@@ -1879,8 +1879,19 @@ end
 local function render_fill(series, map_x, map_y, buf)
   local style = series.style
   local opacity = ""
-  if style.alpha < 1 then opacity = string.format(' fill-opacity="%s"',
-    util.fmt(style.alpha)) end
+  local stroke_opacity = ""
+  if style.alpha < 1 then
+    opacity = string.format(' fill-opacity="%s"', util.fmt(style.alpha))
+    stroke_opacity = string.format(' stroke-opacity="%s"',
+      util.fmt(style.alpha))
+  end
+  local width = style.linewidth or 1
+  local dash = ""
+  if style.linestyle == "dashed" then
+    dash = ' stroke-dasharray="6 4"'
+  elseif style.linestyle == "dotted" then
+    dash = ' stroke-dasharray="2 3"'
+  end
   if series.where == nil and not series.interpolate then
     local points = fill_polygon_points({
       kind = "fill", x = series.x, y1 = series.y1, y2 = series.y2,
@@ -1893,8 +1904,9 @@ local function render_fill(series, map_x, map_y, buf)
     local fill = style.color
     if style.hatch then fill = "url(#" .. hatch_id(style.hatch, fill) .. ")" end
     buf[#buf + 1] = string.format(
-      '  <polygon class="fill-between"%s points="%s" fill="%s"%s stroke="%s" stroke-width="1"/>',
-      stack, points, fill, opacity, style.edgecolor or style.color)
+      '  <polygon class="fill-between"%s points="%s" fill="%s"%s stroke="%s" stroke-width="%s"%s%s/>',
+      stack, points, fill, opacity, style.edgecolor or style.color,
+      util.fmt(width), dash, stroke_opacity)
     return
   end
 
@@ -1906,9 +1918,10 @@ local function render_fill(series, map_x, map_y, buf)
     local fill = style.color
     if style.hatch then fill = "url(#" .. hatch_id(style.hatch, fill) .. ")" end
     buf[#buf + 1] = string.format(
-      '   <polygon class="fill-between" data-index="%d" points="%s" fill="%s"%s stroke="%s" stroke-width="1"/>',
+      '   <polygon class="fill-between" data-index="%d" points="%s" fill="%s"%s stroke="%s" stroke-width="%s"%s%s/>',
       index, fill_polygon_points(run, map_x, map_y), fill, opacity,
-      style.edgecolor or style.color)
+      style.edgecolor or style.color, util.fmt(width), dash,
+      stroke_opacity)
   end
   buf[#buf + 1] = '  </g>'
 end

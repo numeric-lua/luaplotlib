@@ -615,6 +615,22 @@ fig:hist(values, {
 `hatches` accepts a pattern, `false`, or `"none"` per bin. All per-bin options
 require `histtype = "bar"`.
 
+Stacked layers can be styled independently:
+
+```lua
+fig:stackplot(x, series, {
+  alphas = { 0.55, 0.68, 0.82 },
+  edgecolors = { "#1e3a8a", "#7c2d12", "#14532d" },
+  linewidths = { 1, 2, 3 },
+  linestyles = { "solid", "dashed", "dotted" },
+  hatches = { "/", false, "." },
+})
+```
+
+`alphas` (or an `alpha` array), `edgecolors`, `linewidths`, `linestyles`, and
+`hatches` accept one value per stacked series; hatch entries may be `false` or
+`"none"`.
+
 Polar error/vector arrays, bold titles/labels, and legend layout controls are
 also available:
 
@@ -1509,7 +1525,7 @@ opacity/edges, quiver head widths/line widths, event opacity, bar/bin outline
 colors/widths, pie opacity,
 pie text styling, axis-label/legend typography, independent legend title sizes,
 legend spacing, per-point scatter outline widths,
-error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin histogram styles,
+error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin histogram and stack styles,
 error-bar decimation, complementary ECDFs, per-bar
 multi-series colors, label padding, pie label/pct
 distances, hist2d empty cells, image alpha, aligned titles, expanded legend

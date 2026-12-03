@@ -1449,6 +1449,24 @@ for index in 1 2 3; do
   grep -q "data-baseline=\"wiggle\" data-index=\"$index\"" "$STACK_BASELINE" ||
     fail "$STACK_BASELINE is missing stack layer $index"
 done
+stack_alphas=$(grep -o 'class="fill-between"[^>]*fill-opacity="[^"]*"' "$STACK_BASELINE" |
+  sed -E 's/.*fill-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$stack_alphas" -eq 3 ] ||
+  fail "$STACK_BASELINE should vary layer opacity"
+stack_edges=$(grep -o 'class="fill-between"[^>]*stroke="#[0-9a-f]*"' "$STACK_BASELINE" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$stack_edges" -eq 3 ] ||
+  fail "$STACK_BASELINE should vary layer edge colors"
+stack_widths=$(grep -o 'class="fill-between"[^>]*stroke-width="[^"]*"' "$STACK_BASELINE" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$stack_widths" -eq 3 ] ||
+  fail "$STACK_BASELINE should vary layer outline widths"
+grep -q 'class="fill-between"[^>]*stroke-dasharray="6 4"' "$STACK_BASELINE" ||
+  fail "$STACK_BASELINE should dash one layer"
+stack_hatches=$(grep -o 'class="fill-between"[^>]*fill="url(#hatch-' "$STACK_BASELINE" |
+  wc -l | tr -d ' ')
+[ "$stack_hatches" -eq 2 ] ||
+  fail "$STACK_BASELINE should hatch two layers"
 
 # Horizontal bars expose hatch patterns in defs and fills.
 BARH_HATCH=examples/output/barh-hatch.svg

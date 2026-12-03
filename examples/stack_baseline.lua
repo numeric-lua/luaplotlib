@@ -46,8 +46,11 @@ fig:stackplot(x, series, {
   labels = { "surface", "mid layer", "deep layer" },
   colors = { "#4c78a8", "#f58518", "#54a24b" },
   baseline = "wiggle",
-  alpha = 0.78,
-  edgecolor = "#ffffff",
+  alphas = { 0.55, 0.68, 0.82 },
+  edgecolors = { "#1e3a8a", "#7c2d12", "#14532d" },
+  linewidths = { 1, 2, 3 },
+  linestyles = { "solid", "dashed", "dotted" },
+  hatches = { "/", false, "." },
 })
 fig:title("luaplotlib: wiggle stack baseline")
 fig:xlabel("distance")
