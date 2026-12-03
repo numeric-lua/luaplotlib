@@ -231,6 +231,7 @@ local test_files = {
   "test_legend_handle_style.lua",
   "test_stem_style_arrays.lua",
   "test_boxplot_outline_style.lua",
+  "test_violin_outline_style.lua",
   "test_axes_style.lua",
   "test_polar_axes_style.lua",
   "test_polar_axes_style_extra.lua",

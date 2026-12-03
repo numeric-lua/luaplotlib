@@ -1048,10 +1048,15 @@ each sample's extrema and normalized to the widest body.
 | `alpha` | number or one value per sample in [0, 1] | `0.65` |
 | `edgecolor` | color string | sample color |
 | `edgecolors` | one outline color per sample | sample color |
-| `linewidth` | number ≥ 0 | `1` |
+| `linewidth` | number ≥ 0 or one per sample | `1` |
+| `linestyle` | style or one per sample | `"solid"` |
+| `mediancolor` | color string or one per sample | outline color |
+| `meanlinecolor` | color string or one per sample | outline color |
+| `quartilecolor` | color string or one per sample | outline color |
 
-`width` may be one scalar or one fraction per sample, and `alpha`/`edgecolors`
-may be one value or one per sample. Each violin is a separate
+`width` may be one scalar or one fraction per sample, and
+`alpha`/`edgecolors`/`linewidth`/`linestyle`/`mediancolor`/`meanlinecolor`/
+`quartilecolor` may be one value or one per sample. Each violin is a separate
 series with class `series-violin` and exposes `data-width`. Bodies are
 `violin-body` polygons; medians are `violin-median` lines, quartiles are
 `violin-quartile` dashed lines, the center is a `violin-center` line, and
@@ -1662,6 +1667,7 @@ includes, but is not limited to:
 - bar yerr style arrays with wrong lengths or out-of-range opacity
 - invalid bar value-label colors, sizes, weights, offsets, or formats
 - invalid boxplot outline widths/styles, median/mean colors, or cap styles
+- invalid violin outline widths/styles or median/mean/quartile colors
 - invalid stem per-point color/style/marker/opacity arrays
 - invalid errorbar error styles/caps/opacity or per-point marker color arrays
 - invalid polar errorbar error styles/caps/opacity or marker color arrays

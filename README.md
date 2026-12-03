@@ -533,6 +533,21 @@ fig:boxplot(samples, {
 `meanlinecolor` override the median and mean-line colors; `capstyle` controls
 whisker end caps.
 
+Violin outlines and summary marks accept the same per-sample treatment:
+
+```lua
+fig:violinplot(samples, {
+  linewidth = { 1, 2, 3 },
+  linestyle = { "solid", "dashed", "dotted" },
+  mediancolor = { "#dc2626", "#ea580c", "#ca8a04" },
+  meanlinecolor = { "#1d4ed8", "#0f766e", "#7c3aed" },
+  quartilecolor = { "#111827", "#374151", "#6b7280" },
+})
+```
+
+`linewidth`/`linestyle` style body outlines; `mediancolor`, `meanlinecolor`,
+and `quartilecolor` style the corresponding summary lines.
+
 Per-sample box colors/opacity, violin opacity, quiver widths, and event opacity
 are also available:
 

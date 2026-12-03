@@ -1344,6 +1344,24 @@ violin_extrema=$(grep -o 'class="violin-extrema"' "$VIOLIN" | wc -l |
   fail "$VIOLIN should draw two extrema per violin"
 grep -q 'data-points="80"' "$VIOLIN" ||
   fail "$VIOLIN should use 80 KDE points"
+violin_widths=$(grep -o 'class="violin-body"[^>]*stroke-width="[^"]*"' "$VIOLIN" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$violin_widths" -eq 3 ] ||
+  fail "$VIOLIN should vary body outline widths"
+grep -q 'class="violin-body"[^>]*stroke-dasharray="6 4"' "$VIOLIN" ||
+  fail "$VIOLIN should dash one body outline"
+violin_median_colors=$(grep -o 'class="violin-median"[^>]*stroke="[^"]*"' "$VIOLIN" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$violin_median_colors" -eq 3 ] ||
+  fail "$VIOLIN should vary median colors"
+violin_mean_colors=$(grep -o 'class="violin-mean-line"[^>]*stroke="[^"]*"' "$VIOLIN" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$violin_mean_colors" -eq 3 ] ||
+  fail "$VIOLIN should vary mean-line colors"
+violin_quartile_colors=$(grep -o 'class="violin-quartile"[^>]*stroke="[^"]*"' "$VIOLIN" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$violin_quartile_colors" -eq 3 ] ||
+  fail "$VIOLIN should vary quartile colors"
 
 VIOLIN_H=examples/output/violin-horizontal.svg
 grep -q 'class="series series-violin"[^>]*data-orientation="horizontal"' \
@@ -1368,12 +1386,12 @@ violin_edges=$(grep -o 'class="violin-body"[^>]*stroke="[^"]*"' "$VIOLIN_H" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_edges" -eq 3 ] ||
   fail "$VIOLIN_H should use three violin edge colors"
-violin_means=$(grep -o 'class="violin-mean-marker"' "$VIOLIN" | wc -l |
+violin_means=$(grep -o 'class="violin-mean-line"' "$VIOLIN" | wc -l |
   tr -d ' ')
 [ "$violin_means" -eq 3 ] ||
-  fail "$VIOLIN should draw one mean marker per violin"
+  fail "$VIOLIN should draw one mean line per violin"
 grep -q 'data-showmeans="true"' "$VIOLIN" ||
-  fail "$VIOLIN should advertise its mean markers"
+  fail "$VIOLIN should advertise its mean lines"
 if grep -Eqi 'nan|inf' "$VIOLIN"; then
   fail "$VIOLIN contains non-finite geometry"
 fi

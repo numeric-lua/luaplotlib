@@ -336,6 +336,10 @@ local VIOLIN_OPTIONS = {
   edgecolor = true,
   edgecolors = true,
   linewidth = true,
+  linestyle = true,
+  mediancolor = true,
+  meanlinecolor = true,
+  quartilecolor = true,
 }
 
 local PIE_OPTIONS = {
@@ -6222,10 +6226,82 @@ function Figure:violinplot(values, opts)
   else
     alpha = util.check_alpha(alpha, "violinplot alpha")
   end
+  local linewidths
   local linewidth = 1
-  if opts.linewidth ~= nil then
+  if type(opts.linewidth) == "table" then
+    if #opts.linewidth ~= sample_count then
+      fail("violinplot linewidth array must match the number of samples")
+    end
+    linewidths = {}
+    for index = 1, sample_count do
+      linewidths[index] = util.check_number(opts.linewidth[index],
+        "violinplot linewidth[" .. index .. "]", 0)
+    end
+    linewidth = linewidths[1]
+  elseif opts.linewidth ~= nil then
     linewidth = util.check_number(opts.linewidth,
       "violinplot linewidth", 0)
+  end
+  local linestyles
+  local linestyle = "solid"
+  if type(opts.linestyle) == "table" then
+    if #opts.linestyle ~= sample_count then
+      fail("violinplot linestyle array must match the number of samples")
+    end
+    linestyles = {}
+    for index = 1, sample_count do
+      local value = opts.linestyle[index]
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail("violinplot linestyle must be solid, dashed, or dotted")
+      end
+      linestyles[index] = value
+    end
+    linestyle = linestyles[1]
+  elseif opts.linestyle ~= nil then
+    linestyle = opts.linestyle
+    if linestyle ~= "solid" and linestyle ~= "dashed" and
+        linestyle ~= "dotted" then
+      fail("violinplot linestyle must be solid, dashed, or dotted")
+    end
+  end
+  local mediancolors
+  if type(opts.mediancolor) == "table" then
+    if #opts.mediancolor ~= sample_count then
+      fail("violinplot mediancolor array must match the number of samples")
+    end
+    mediancolors = {}
+    for index = 1, sample_count do
+      mediancolors[index] = util.check_color(opts.mediancolor[index],
+        "violinplot mediancolor[" .. index .. "]")
+    end
+  elseif opts.mediancolor ~= nil then
+    util.check_color(opts.mediancolor, "violinplot mediancolor")
+  end
+  local meanlinecolors
+  if type(opts.meanlinecolor) == "table" then
+    if #opts.meanlinecolor ~= sample_count then
+      fail("violinplot meanlinecolor array must match the number of samples")
+    end
+    meanlinecolors = {}
+    for index = 1, sample_count do
+      meanlinecolors[index] = util.check_color(opts.meanlinecolor[index],
+        "violinplot meanlinecolor[" .. index .. "]")
+    end
+  elseif opts.meanlinecolor ~= nil then
+    util.check_color(opts.meanlinecolor, "violinplot meanlinecolor")
+  end
+  local quartilecolors
+  if type(opts.quartilecolor) == "table" then
+    if #opts.quartilecolor ~= sample_count then
+      fail("violinplot quartilecolor array must match the number of samples")
+    end
+    quartilecolors = {}
+    for index = 1, sample_count do
+      quartilecolors[index] = util.check_color(opts.quartilecolor[index],
+        "violinplot quartilecolor[" .. index .. "]")
+    end
+  elseif opts.quartilecolor ~= nil then
+    util.check_color(opts.quartilecolor, "violinplot quartilecolor")
   end
 
   local ticks = {}
@@ -6334,7 +6410,14 @@ function Figure:violinplot(values, opts)
       alpha = alpha_list and alpha_list[index] or alpha,
       edgecolor = edgecolor,
     }, "violinplot")
-    style.linewidth = linewidth
+    style.linewidth = linewidths and linewidths[index] or linewidth
+    style.linestyle = linestyles and linestyles[index] or linestyle
+    style.mediancolor = mediancolors and mediancolors[index] or
+      opts.mediancolor
+    style.meanlinecolor = meanlinecolors and meanlinecolors[index] or
+      opts.meanlinecolor
+    style.quartilecolor = quartilecolors and quartilecolors[index] or
+      opts.quartilecolor
     style.edgecolor = edgecolor
 
     self._series[#self._series + 1] = {

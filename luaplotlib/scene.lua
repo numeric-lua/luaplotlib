@@ -29,6 +29,7 @@ local function copy_style(style)
     linestyle = style.linestyle,
     mediancolor = style.mediancolor,
     meanlinecolor = style.meanlinecolor,
+    quartilecolor = style.quartilecolor,
     capstyle = style.capstyle,
     marker = style.marker,
     markersize = style.markersize,
