@@ -1362,6 +1362,22 @@ violin_quartile_colors=$(grep -o 'class="violin-quartile"[^>]*stroke="[^"]*"' "$
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_quartile_colors" -eq 3 ] ||
   fail "$VIOLIN should vary quartile colors"
+violin_center_colors=$(grep -o 'class="violin-center"[^>]*stroke="[^"]*"' "$VIOLIN" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$violin_center_colors" -eq 3 ] ||
+  fail "$VIOLIN should vary center colors"
+violin_center_widths=$(grep -o 'class="violin-center"[^>]*stroke-width="[^"]*"' "$VIOLIN" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$violin_center_widths" -eq 3 ] ||
+  fail "$VIOLIN should vary center widths"
+violin_extrema_colors=$(grep -o 'class="violin-extrema"[^>]*fill="[^"]*"' "$VIOLIN" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$violin_extrema_colors" -eq 3 ] ||
+  fail "$VIOLIN should vary extrema colors"
+violin_extrema_sizes=$(grep -o 'class="violin-extrema"[^>]*r="[^"]*"' "$VIOLIN" |
+  sed -E 's/.*r="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$violin_extrema_sizes" -eq 3 ] ||
+  fail "$VIOLIN should vary extrema sizes"
 
 VIOLIN_H=examples/output/violin-horizontal.svg
 grep -q 'class="series series-violin"[^>]*data-orientation="horizontal"' \

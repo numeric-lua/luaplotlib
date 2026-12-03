@@ -2092,6 +2092,11 @@ local function render_violin(series, map_x, map_y, buf)
   local median_color = style.mediancolor or style.edgecolor or style.color
   local mean_color = style.meanlinecolor or style.edgecolor or style.color
   local quartile_color = style.quartilecolor or style.edgecolor or style.color
+  local center_color = style.centercolor or style.edgecolor or style.color
+  local center_width = style.centerwidth or 1
+  local extrema_color = style.extremacolor or style.edgecolor or style.color
+  local extrema_size = style.extremasize or 2.5
+  local mean_marker_color = style.meancolor or style.edgecolor or style.color
   local label = ""
   if style.label ~= nil then
     label = string.format(' data-label="%s"', attribute(style.label))
@@ -2112,16 +2117,16 @@ local function render_violin(series, map_x, map_y, buf)
   local center = position_map(series.position)
   if horizontal then
     buf[#buf + 1] = string.format(
-      '   <line class="violin-center" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1"/>',
+      '   <line class="violin-center" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
       util.fmt(value_map(series.minimum)), util.fmt(center),
       util.fmt(value_map(series.maximum)), util.fmt(center),
-      style.edgecolor or style.color)
+      center_color, util.fmt(center_width))
   else
     buf[#buf + 1] = string.format(
-      '   <line class="violin-center" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1"/>',
+      '   <line class="violin-center" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
       util.fmt(center), util.fmt(value_map(series.minimum)),
       util.fmt(center), util.fmt(value_map(series.maximum)),
-      style.edgecolor or style.color)
+      center_color, util.fmt(center_width))
   end
   if series.showquartiles then
     for _, value in ipairs({ series.q1, series.q3 }) do
@@ -2167,14 +2172,14 @@ local function render_violin(series, map_x, map_y, buf)
     for _, value in ipairs({ series.minimum, series.maximum }) do
       if horizontal then
         buf[#buf + 1] = string.format(
-          '   <circle class="violin-extrema" cx="%s" cy="%s" r="2.5" fill="%s"/>',
+          '   <circle class="violin-extrema" cx="%s" cy="%s" r="%s" fill="%s"/>',
           util.fmt(value_map(value)), util.fmt(center),
-          style.edgecolor or style.color)
+          util.fmt(extrema_size), extrema_color)
       else
         buf[#buf + 1] = string.format(
-          '   <circle class="violin-extrema" cx="%s" cy="%s" r="2.5" fill="%s"/>',
+          '   <circle class="violin-extrema" cx="%s" cy="%s" r="%s" fill="%s"/>',
           util.fmt(center), util.fmt(value_map(value)),
-          style.edgecolor or style.color)
+          util.fmt(extrema_size), extrema_color)
       end
     end
   end
@@ -2192,7 +2197,7 @@ local function render_violin(series, map_x, map_y, buf)
         buf[#buf + 1] = string.format(
           '   <circle class="violin-mean-marker" cx="%s" cy="%s" r="3" fill="%s"/>',
           util.fmt(value_map(series.mean)), util.fmt(center),
-          style.edgecolor or style.color)
+          mean_marker_color)
       end
     elseif series.meanline then
       local half = (map_x(series.position + series.width * 0.5) -
@@ -2206,7 +2211,7 @@ local function render_violin(series, map_x, map_y, buf)
       buf[#buf + 1] = string.format(
         '   <circle class="violin-mean-marker" cx="%s" cy="%s" r="3" fill="%s"/>',
         util.fmt(center), util.fmt(map_y(series.mean)),
-        style.edgecolor or style.color)
+        mean_marker_color)
     end
   end
   buf[#buf + 1] = '  </g>'

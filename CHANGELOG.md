@@ -12,6 +12,9 @@
 - `fig:violinplot` accepts per-sample `linewidth`, `linestyle`,
   `mediancolor`, `meanlinecolor`, and `quartilecolor` for body outlines and
   summary lines.
+- `fig:violinplot` accepts per-sample `centercolor`, `centerwidth`,
+  `extremacolor`, `extremasize`, and `meancolor` for center lines, extrema
+  marks, and mean markers.
 
 ## 4.29.0
 
@@ -353,7 +356,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 817
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 820
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

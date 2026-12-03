@@ -340,6 +340,11 @@ local VIOLIN_OPTIONS = {
   mediancolor = true,
   meanlinecolor = true,
   quartilecolor = true,
+  centercolor = true,
+  centerwidth = true,
+  extremacolor = true,
+  extremasize = true,
+  meancolor = true,
 }
 
 local PIE_OPTIONS = {
@@ -6304,6 +6309,78 @@ function Figure:violinplot(values, opts)
     util.check_color(opts.quartilecolor, "violinplot quartilecolor")
   end
 
+  local centercolors
+  if type(opts.centercolor) == "table" then
+    if #opts.centercolor ~= sample_count then
+      fail("violinplot centercolor array must match the number of samples")
+    end
+    centercolors = {}
+    for index = 1, sample_count do
+      centercolors[index] = util.check_color(opts.centercolor[index],
+        "violinplot centercolor[" .. index .. "]")
+    end
+  elseif opts.centercolor ~= nil then
+    util.check_color(opts.centercolor, "violinplot centercolor")
+  end
+  local centerwidths
+  local centerwidth = 1
+  if type(opts.centerwidth) == "table" then
+    if #opts.centerwidth ~= sample_count then
+      fail("violinplot centerwidth array must match the number of samples")
+    end
+    centerwidths = {}
+    for index = 1, sample_count do
+      centerwidths[index] = util.check_number(opts.centerwidth[index],
+        "violinplot centerwidth[" .. index .. "]", 0)
+    end
+    centerwidth = centerwidths[1]
+  elseif opts.centerwidth ~= nil then
+    centerwidth = util.check_number(opts.centerwidth,
+      "violinplot centerwidth", 0)
+  end
+  local extremacolors
+  if type(opts.extremacolor) == "table" then
+    if #opts.extremacolor ~= sample_count then
+      fail("violinplot extremacolor array must match the number of samples")
+    end
+    extremacolors = {}
+    for index = 1, sample_count do
+      extremacolors[index] = util.check_color(opts.extremacolor[index],
+        "violinplot extremacolor[" .. index .. "]")
+    end
+  elseif opts.extremacolor ~= nil then
+    util.check_color(opts.extremacolor, "violinplot extremacolor")
+  end
+  local extremasizes
+  local extremasize = 2.5
+  if type(opts.extremasize) == "table" then
+    if #opts.extremasize ~= sample_count then
+      fail("violinplot extremasize array must match the number of samples")
+    end
+    extremasizes = {}
+    for index = 1, sample_count do
+      extremasizes[index] = util.check_number(opts.extremasize[index],
+        "violinplot extremasize[" .. index .. "]", 0)
+    end
+    extremasize = extremasizes[1]
+  elseif opts.extremasize ~= nil then
+    extremasize = util.check_number(opts.extremasize,
+      "violinplot extremasize", 0)
+  end
+  local meancolors
+  if type(opts.meancolor) == "table" then
+    if #opts.meancolor ~= sample_count then
+      fail("violinplot meancolor array must match the number of samples")
+    end
+    meancolors = {}
+    for index = 1, sample_count do
+      meancolors[index] = util.check_color(opts.meancolor[index],
+        "violinplot meancolor[" .. index .. "]")
+    end
+  elseif opts.meancolor ~= nil then
+    util.check_color(opts.meancolor, "violinplot meancolor")
+  end
+
   local ticks = {}
   for index = 1, sample_count do
     local series_width = spacing *
@@ -6418,6 +6495,15 @@ function Figure:violinplot(values, opts)
       opts.meanlinecolor
     style.quartilecolor = quartilecolors and quartilecolors[index] or
       opts.quartilecolor
+    style.centercolor = centercolors and centercolors[index] or
+      opts.centercolor
+    style.centerwidth = centerwidths and centerwidths[index] or
+      (opts.centerwidth ~= nil and centerwidth) or nil
+    style.extremacolor = extremacolors and extremacolors[index] or
+      opts.extremacolor
+    style.extremasize = extremasizes and extremasizes[index] or
+      (opts.extremasize ~= nil and extremasize) or nil
+    style.meancolor = meancolors and meancolors[index] or opts.meancolor
     style.edgecolor = edgecolor
 
     self._series[#self._series + 1] = {

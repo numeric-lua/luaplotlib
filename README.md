@@ -548,6 +548,22 @@ fig:violinplot(samples, {
 `linewidth`/`linestyle` style body outlines; `mediancolor`, `meanlinecolor`,
 and `quartilecolor` style the corresponding summary lines.
 
+Violin center lines and extrema marks are configurable too:
+
+```lua
+fig:violinplot(samples, {
+  centercolor = { "#7f1d1d", "#065f46" },
+  centerwidth = { 1, 2 },
+  extremacolor = { "#b91c1c", "#047857" },
+  extremasize = { 2, 5 },
+  meancolor = { "#1d4ed8", "#0f766e" },
+})
+```
+
+`centercolor`/`centerwidth` style the min-to-max center line;
+`extremacolor`/`extremasize` style the extrema circles; `meancolor` styles the
+mean marker when `meanline = false`.
+
 Per-sample box colors/opacity, violin opacity, quiver widths, and event opacity
 are also available:
 
