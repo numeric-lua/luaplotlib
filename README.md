@@ -346,6 +346,20 @@ markers. Eventplot lines support solid, dashed, dotted, and hidden styles, and
 `barh` supports the shared hatch patterns. Scenes export per-point markers and
 hatch styles.
 
+Stems also accept per-point colors, styles, markers, opacity, and outlines:
+
+```lua
+fig:stem(x, y, {
+  colors = { "#1d4ed8", "#0ea5e9", "#14b8a6" },
+  linestyles = { "solid", "dashed", "dotted" },
+  markers = { "diamond", "circle", "square" },
+  alpha = { 0.5, 0.75, 1 },
+  markeredgecolors = { "#8c564b", "#b45309", "#0f766e" },
+})
+```
+
+Each array must match the point count.
+
 Horizontal violins, rotated pie labels, fill/span hatches, and styled titles
 complete the layout controls:
 

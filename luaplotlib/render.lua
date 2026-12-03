@@ -1986,13 +1986,23 @@ local function render_stem(series, map_x, map_y, buf)
   local marker_fill = style.markerfacecolor or style.color
   buf[#buf + 1] = string.format(
     '  <g class="series series-stem" data-base="%s" data-marker="%s" data-linestyle="%s" data-orientation="%s">',
-    util.fmt(series.base or 0), style.marker or "none",
-    style.linestyle or "solid",
+    util.fmt(series.base or 0),
+    (style.markers and style.markers[1]) or style.marker or "none",
+    (style.linestyles and style.linestyles[1]) or style.linestyle or "solid",
     horizontal and "horizontal" or "vertical")
   for i = 1, #series.x do
+    local color = style.colors and style.colors[i] or style.color
+    local linestyle = style.linestyles and style.linestyles[i] or
+      style.linestyle or "solid"
+    local alpha = style.alphas and style.alphas[i] or style.alpha or 1
+    local point_dash = ""
+    if linestyle == "dashed" then point_dash = ' stroke-dasharray="6 4"'
+    elseif linestyle == "dotted" then point_dash = ' stroke-dasharray="1.5 3"' end
+    local line_opacity = alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
     local value = horizontal and map_x(series.y[i]) or map_y(series.y[i])
     local position = horizontal and map_y(series.x[i]) or map_x(series.x[i])
-    if style.linestyle ~= "none" then
+    if linestyle ~= "none" then
       local x1, y1, x2, y2
       if horizontal then
         x1, y1, x2, y2 = baseline, position, value, position
@@ -2001,23 +2011,30 @@ local function render_stem(series, map_x, map_y, buf)
       end
       buf[#buf + 1] = string.format(
         '   <line class="stem-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
-        util.fmt(x1), util.fmt(y1), util.fmt(x2), util.fmt(y2),
-        style.color, util.fmt(style.linewidths and style.linewidths[i] or
-          style.linewidth or 1.5), dash, line_opacity)
+        util.fmt(x1), util.fmt(y1), util.fmt(x2), util.fmt(y2), color,
+        util.fmt(style.linewidths and style.linewidths[i] or
+          style.linewidth or 1.5), point_dash, line_opacity)
     end
-    if style.marker ~= nil then
+    local marker = style.markers and style.markers[i] or style.marker
+    if marker ~= nil and marker ~= false then
       local marker_size = style.markersizes and style.markersizes[i] or
         style.markersize or 4
       local point_fill = style.markerfacecolors and
-        style.markerfacecolors[i] or marker_fill
-      local point_outline = marker_outline
-      if style.markeredgecolor ~= nil then
+        style.markerfacecolors[i] or style.markerfacecolor or color
+      local marker_opacity = alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(alpha)) or ""
+      local marker_stroke_opacity = alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
+      local edge = style.markeredgecolors and style.markeredgecolors[i] or
+        style.markeredgecolor
+      local point_outline = ""
+      if edge ~= nil then
         local edge_width = style.markeredgewidths and
           style.markeredgewidths[i] or style.markeredgewidth or 1
         point_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-          style.markeredgecolor, util.fmt(edge_width), marker_outline)
+          edge, util.fmt(edge_width), marker_stroke_opacity)
       end
-      buf[#buf + 1] = markers.svg(style.marker, "stem-marker", value,
+      buf[#buf + 1] = markers.svg(marker, "stem-marker", value,
         position, marker_size, point_fill, marker_opacity, point_outline)
     end
   end

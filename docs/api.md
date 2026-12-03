@@ -862,14 +862,18 @@ Stem plot with vertical lines and markers at each point.
 | `base` | finite number, data y coordinate | `0` |
 | `orientation` | `"vertical"` or `"horizontal"` | `"vertical"` |
 | `marker` | marker name, `true`, or `false` | `"circle"` |
+| `markers` | per-point marker names | `marker` |
 | `markersize` | number > 0 or per-point array | `4` |
 | `markerfacecolor` | color string or per-point array | series color |
 | `markeredgecolor` | color string | no outline |
+| `markeredgecolors` | per-point outline colors | `markeredgecolor` |
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `linestyles` | per-point line styles | `linestyle` |
 | `linewidth` | number ≥ 0 or one value per point | `1.5` |
 | `color` | color string | next palette color |
-| `alpha` | number in [0, 1] | `1` |
+| `colors` | per-point colors | `color` |
+| `alpha` | number or per-point array in [0, 1] | `1` |
 | `label` | string | no legend entry |
 
 Vertical stems use `x` as positions and `y` as values; horizontal stems swap
@@ -878,8 +882,9 @@ group exposes `data-base`, `data-marker`, `data-linestyle`, and
 `data-orientation`. A non-zero `base` participates in automatic ranging,
 `linestyle = "none"` keeps only the markers, and `marker = false` keeps only the
 stems. Marker face and
-edge styling matches `plot`, and scenes export the three marker style fields. `to_scene()`
-exports the base plus the marker/line style through the normal series style.
+edge styling matches `plot`, and scenes export the three marker style fields.
+`colors`, `linestyles`, `markers`, `alpha`, and `markeredgecolors` accept one
+value per point; `to_scene()` exports them through the normal series style.
 
 ### `fig:stackplot(x, series[, opts])`
 
@@ -1650,6 +1655,7 @@ includes, but is not limited to:
 - barh xerr arrays or x-error style arrays with wrong lengths/invalid values
 - bar yerr style arrays with wrong lengths or out-of-range opacity
 - invalid bar value-label colors, sizes, weights, offsets, or formats
+- invalid stem per-point color/style/marker/opacity arrays
 - invalid errorbar error styles/caps/opacity or per-point marker color arrays
 - invalid polar errorbar error styles/caps/opacity or marker color arrays
 - invalid bar/barh error line styles or cap styles

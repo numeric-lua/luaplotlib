@@ -39,17 +39,30 @@ end
 local fig = plt.figure({ width = 800, height = 500 })
 fig:stem(x, y, {
   base = 0.5,
-  marker = "diamond",
+  markers = {
+    "diamond", "circle", "square", "triangle", "diamond",
+    "circle", "square", "triangle", "diamond", "circle",
+  },
   markersize = { 3.5, 4, 4.5, 5, 5.5, 6, 5.5, 5, 4.5, 4 },
   markerfacecolor = {
     "#ffffff", "#fde68a", "#ffffff", "#fde68a", "#ffffff",
     "#fde68a", "#ffffff", "#fde68a", "#ffffff", "#fde68a",
   },
-  markeredgecolor = "#8c564b",
+  markeredgecolors = {
+    "#8c564b", "#b45309", "#8c564b", "#b45309", "#8c564b",
+    "#b45309", "#8c564b", "#b45309", "#8c564b", "#b45309",
+  },
   markeredgewidth = { 0.8, 1, 1.2, 1.4, 1.6, 1.4, 1.2, 1, 0.8, 0.6 },
   linewidth = { 1, 1.4, 1.8, 2.2, 2.6, 2.2, 1.8, 1.4, 1, 0.8 },
-  linestyle = "dashed",
-  color = "#8c564b",
+  linestyles = {
+    "solid", "dashed", "dotted", "solid", "dashed",
+    "dotted", "solid", "dashed", "dotted", "solid",
+  },
+  colors = {
+    "#1d4ed8", "#0ea5e9", "#14b8a6", "#84cc16", "#f59e0b",
+    "#ef4444", "#a855f7", "#ec4899", "#0f766e", "#b45309",
+  },
+  alpha = { 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 0.9, 0.8, 0.7 },
   label = "samples",
 })
 fig:title("luaplotlib: styled stems")

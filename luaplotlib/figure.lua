@@ -299,7 +299,11 @@ local STEM_OPTIONS = {
   markersize = true,
   markerfacecolor = true,
   markeredgecolor = true,
+  markeredgecolors = true,
   markeredgewidth = true,
+  colors = true,
+  linestyles = true,
+  markers = true,
   base = true,
   orientation = true,
   alpha = true,
@@ -4635,6 +4639,80 @@ function Figure:stem(x, y, opts)
     end
     style_opts.markeredgewidth = markeredgewidths[1]
   end
+  local function copy_opts()
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+  end
+  local stem_colors
+  if type(opts.colors) == "table" then
+    if #opts.colors ~= #xv then
+      fail("stem colors array must match the number of points")
+    end
+    stem_colors = {}
+    for index = 1, #opts.colors do
+      stem_colors[index] = util.check_color(opts.colors[index],
+        "stem colors[" .. index .. "]")
+    end
+    copy_opts()
+    style_opts.color = stem_colors[1]
+  end
+  local stem_linestyles
+  if type(opts.linestyles) == "table" then
+    if #opts.linestyles ~= #xv then
+      fail("stem linestyles array must match the number of points")
+    end
+    stem_linestyles = {}
+    for index = 1, #opts.linestyles do
+      if not LINESTYLES[opts.linestyles[index]] then
+        fail("stem linestyles must be solid, dashed, dotted, or none")
+      end
+      stem_linestyles[index] = opts.linestyles[index]
+    end
+    copy_opts()
+    style_opts.linestyle = stem_linestyles[1]
+  end
+  local stem_markers
+  if type(opts.markers) == "table" then
+    if #opts.markers ~= #xv then
+      fail("stem markers array must match the number of points")
+    end
+    stem_markers = {}
+    for index = 1, #opts.markers do
+      stem_markers[index] = checked_marker(opts.markers[index], "stem")
+    end
+    copy_opts()
+    style_opts.marker = stem_markers[1]
+  end
+  local stem_alphas
+  local stem_alpha = opts.alpha or 1
+  if type(stem_alpha) == "table" then
+    if #stem_alpha ~= #xv then
+      fail("stem alpha array must match the number of points")
+    end
+    stem_alphas = {}
+    for index = 1, #stem_alpha do
+      stem_alphas[index] = util.check_alpha(stem_alpha[index],
+        "stem alpha[" .. index .. "]")
+    end
+    stem_alpha = stem_alphas[1]
+    copy_opts()
+    style_opts.alpha = stem_alpha
+  end
+  local markeredgecolors
+  if type(opts.markeredgecolors) == "table" then
+    if #opts.markeredgecolors ~= #xv then
+      fail("stem markeredgecolors array must match the number of points")
+    end
+    markeredgecolors = {}
+    for index = 1, #opts.markeredgecolors do
+      markeredgecolors[index] = util.check_color(opts.markeredgecolors[index],
+        "stem markeredgecolors[" .. index .. "]")
+    end
+    copy_opts()
+    style_opts.markeredgecolor = markeredgecolors[1]
+  end
   local style = checked_style(self, style_opts, "stem")
   style.linewidth = linewidth
   style.linewidths = linewidths
@@ -4645,6 +4723,11 @@ function Figure:stem(x, y, opts)
   checked_marker_style(style_opts, "stem", style)
   style.markeredgewidths = markeredgewidths
   style.markerfacecolors = markerfacecolors
+  style.markeredgecolors = markeredgecolors
+  style.colors = stem_colors
+  style.linestyles = stem_linestyles
+  style.markers = stem_markers
+  style.alphas = stem_alphas
   self._series[#self._series + 1] = {
     kind = "stem", x = xv, y = yv, base = base,
     orientation = orientation, style = style,

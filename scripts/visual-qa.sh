@@ -1025,7 +1025,7 @@ grep -o '<rect class="hist-bin"[^>]*/>' "$HIST_H" | awk '
 
 # Styled stems expose their base and marker/line style and draw both parts.
 STEM=examples/output/stem.svg
-grep -q 'class="series series-stem" data-base="0.5" data-marker="diamond" data-linestyle="dashed"' \
+grep -q 'class="series series-stem" data-base="0.5" data-marker="diamond" data-linestyle="solid"' \
   "$STEM" || fail "$STEM is missing styled stem metadata"
 stem_lines=$(grep -o 'class="stem-line"' "$STEM" | wc -l | tr -d ' ')
 stem_markers=$(grep -o 'class="stem-marker"' "$STEM" | wc -l | tr -d ' ')
@@ -1050,7 +1050,21 @@ grep -q 'stroke-dasharray="6 4"' "$STEM" ||
   fail "$STEM should use the dashed stem style"
 grep -q '<polygon class="stem-marker"' "$STEM" ||
   fail "$STEM should use diamond stem markers"
-grep -q '<polygon class="stem-marker"[^>]*fill="#ffffff" stroke="#8c564b" stroke-width="1.2"' \
+stem_colors=$(grep -o 'class="stem-line"[^>]*stroke="#[0-9a-f]*"' "$STEM" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$stem_colors" -ge 8 ] ||
+  fail "$STEM should vary stem line colors"
+grep -q 'class="stem-line"[^>]*stroke-opacity="0.4"' "$STEM" ||
+  fail "$STEM should fade its first stem"
+stem_marker_shapes=$(grep -o '<\(circle\|rect\|polygon\) class="stem-marker"' "$STEM" |
+  sort -u | wc -l | tr -d ' ')
+[ "$stem_marker_shapes" -ge 3 ] ||
+  fail "$STEM should vary stem marker shapes"
+stem_edges=$(grep -o 'class="stem-marker"[^>]*stroke="#[0-9a-f]*"' "$STEM" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$stem_edges" -ge 2 ] ||
+  fail "$STEM should vary stem marker edge colors"
+grep -q '<polygon class="stem-marker"[^>]*fill="#ffffff"[^>]*stroke="#8c564b"' \
   "$STEM" || fail "$STEM should style its diamond markers"
 
 # Horizontal stems grow along x and expose their orientation.
