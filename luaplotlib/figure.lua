@@ -206,6 +206,10 @@ local HIST_OPTIONS = {
   histtype = true,
   linewidth = true,
   hatch = true,
+  hatches = true,
+  colors = true,
+  linestyles = true,
+  edgealphas = true,
 }
 
 local HIST2D_OPTIONS = {
@@ -3104,11 +3108,98 @@ function Figure:hist(values, opts)
     for i = 2, bins do counts[i] = counts[i] + counts[i - 1] end
   end
 
-  local style = checked_style(self, opts, "hist")
+  local hist_colors
+  if opts.colors ~= nil then
+    if histtype ~= "bar" then
+      fail("hist colors require histtype bar")
+    end
+    if type(opts.colors) ~= "table" or #opts.colors ~= bins then
+      fail("hist colors must have one color per bin")
+    end
+    hist_colors = {}
+    for index = 1, #opts.colors do
+      hist_colors[index] = util.check_color(opts.colors[index],
+        "hist colors[" .. index .. "]")
+    end
+  end
+  local hatches
+  if opts.hatches ~= nil then
+    if histtype ~= "bar" then
+      fail("hist hatches require histtype bar")
+    end
+    if type(opts.hatches) ~= "table" or #opts.hatches ~= bins then
+      fail("hist hatches must have one pattern per bin")
+    end
+    hatches = {}
+    for index = 1, #opts.hatches do
+      local value = opts.hatches[index]
+      if value == "none" then value = false end
+      if value ~= false and (type(value) ~= "string" or
+          not HATCH_TYPES[value]) then
+        fail("hist hatches must be /, \\, |, -, +, x, ., o, none, or false")
+      end
+      hatches[index] = value
+    end
+  end
+  local linestyles
+  if opts.linestyles ~= nil then
+    if histtype ~= "bar" then
+      fail("hist linestyles require histtype bar")
+    end
+    if type(opts.linestyles) ~= "table" or #opts.linestyles ~= bins then
+      fail("hist linestyles must have one style per bin")
+    end
+    linestyles = {}
+    for index = 1, #opts.linestyles do
+      local value = opts.linestyles[index]
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail("hist linestyles must be solid, dashed, or dotted")
+      end
+      linestyles[index] = value
+    end
+  end
+  local style_opts = opts
+  local alphas
+  if type(opts.alpha) == "table" then
+    if histtype ~= "bar" then
+      fail("hist alpha arrays require histtype bar")
+    end
+    if #opts.alpha ~= bins then
+      fail("hist alpha must have one value per bin")
+    end
+    alphas = {}
+    for index = 1, #opts.alpha do
+      alphas[index] = util.check_alpha(opts.alpha[index],
+        "hist alpha[" .. index .. "]")
+    end
+    style_opts = {}
+    for key, value in pairs(opts) do style_opts[key] = value end
+    style_opts.alpha = alphas[1]
+  end
+  local edgealphas
+  if opts.edgealphas ~= nil then
+    if histtype ~= "bar" then
+      fail("hist edgealphas require histtype bar")
+    end
+    if type(opts.edgealphas) ~= "table" or #opts.edgealphas ~= bins then
+      fail("hist edgealphas must have one value per bin")
+    end
+    edgealphas = {}
+    for index = 1, #opts.edgealphas do
+      edgealphas[index] = util.check_alpha(opts.edgealphas[index],
+        "hist edgealphas[" .. index .. "]")
+    end
+  end
+  local style = checked_style(self, style_opts, "hist")
   style.bins = bins
   style.linewidth = linewidth
   style.linewidths = linewidths
   style.hatch = hatch
+  style.hatches = hatches
+  style.colors = hist_colors
+  style.linestyles = linestyles
+  style.alphas = alphas
+  style.edgealphas = edgealphas
   style.edgecolors = edgecolors
 
   self._series[#self._series + 1] = {

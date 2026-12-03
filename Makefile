@@ -45,6 +45,7 @@ examples:
 	@$(LUA) examples/minor_subdivisions.lua
 	@$(LUA) examples/eventplot_layout.lua
 	@$(LUA) examples/hist_styles.lua
+	@$(LUA) examples/hist_bin_styles.lua
 	@$(LUA) examples/hist_edges.lua
 	@$(LUA) examples/boxplot_horizontal.lua
 	@$(LUA) examples/imshow_colorbar.lua

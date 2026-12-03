@@ -1632,35 +1632,71 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
           local value_x = map_x(count)
           local left = math.min(x_baseline, value_x)
           local top = math.min(y1, y2)
-          local fill = style.color
-          if style.hatch then
-            fill = "url(#" .. hatch_id(style.hatch, fill) .. ")"
+          local fill = style.colors and style.colors[i] or style.color
+          local hatch = style.hatch
+          if style.hatches ~= nil then hatch = style.hatches[i] end
+          if hatch then
+            fill = "url(#" .. hatch_id(hatch, fill) .. ")"
           end
           local point_edge = style.edgecolors and style.edgecolors[i] or edge
           local point_width = style.linewidths and style.linewidths[i] or
             style.linewidth or 1
+          local point_alpha = style.alphas and style.alphas[i] or style.alpha
+          local point_fill_opacity = point_alpha < 1 and
+            string.format(' fill-opacity="%s"', util.fmt(point_alpha)) or ""
+          local point_edge_alpha = style.edgealphas and
+            style.edgealphas[i] or point_alpha
+          local point_stroke_opacity = point_edge_alpha < 1 and
+            string.format(' stroke-opacity="%s"',
+              util.fmt(point_edge_alpha)) or ""
+          local point_style = style.linestyles and style.linestyles[i]
+          local point_dash = ""
+          if point_style == "dashed" then
+            point_dash = ' stroke-dasharray="6 4"'
+          elseif point_style == "dotted" then
+            point_dash = ' stroke-dasharray="2 3"'
+          end
           buf[#buf + 1] = string.format(
-            '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s/>',
+            '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
             util.fmt(left), util.fmt(top),
             util.fmt(math.abs(value_x - x_baseline)),
             util.fmt(math.abs(y2 - y1)), fill, point_edge,
-            util.fmt(point_width), opacity)
+            util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
+            point_dash)
         else
           local x1 = map_x(series.edges[i])
           local x2 = map_x(series.edges[i + 1])
           local top = map_y(count)
-          local fill = style.color
-          if style.hatch then
-            fill = "url(#" .. hatch_id(style.hatch, fill) .. ")"
+          local fill = style.colors and style.colors[i] or style.color
+          local hatch = style.hatch
+          if style.hatches ~= nil then hatch = style.hatches[i] end
+          if hatch then
+            fill = "url(#" .. hatch_id(hatch, fill) .. ")"
           end
           local point_edge = style.edgecolors and style.edgecolors[i] or edge
           local point_width = style.linewidths and style.linewidths[i] or
             style.linewidth or 1
+          local point_alpha = style.alphas and style.alphas[i] or style.alpha
+          local point_fill_opacity = point_alpha < 1 and
+            string.format(' fill-opacity="%s"', util.fmt(point_alpha)) or ""
+          local point_edge_alpha = style.edgealphas and
+            style.edgealphas[i] or point_alpha
+          local point_stroke_opacity = point_edge_alpha < 1 and
+            string.format(' stroke-opacity="%s"',
+              util.fmt(point_edge_alpha)) or ""
+          local point_style = style.linestyles and style.linestyles[i]
+          local point_dash = ""
+          if point_style == "dashed" then
+            point_dash = ' stroke-dasharray="6 4"'
+          elseif point_style == "dotted" then
+            point_dash = ' stroke-dasharray="2 3"'
+          end
           buf[#buf + 1] = string.format(
-            '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s/>',
+            '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
             util.fmt(x1), util.fmt(top), util.fmt(x2 - x1),
             util.fmt(y_baseline - top), fill, point_edge,
-            util.fmt(point_width), opacity)
+            util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
+            point_dash)
         end
       end
     end
@@ -2444,6 +2480,17 @@ local function hatch_defs(fig)
       add(style.hatch, style.color)
       if series.bar_colors then
         for _, color in ipairs(series.bar_colors) do add(style.hatch, color) end
+      end
+      if style.colors then
+        for _, color in ipairs(style.colors) do add(style.hatch, color) end
+      end
+    end
+    if style and style.hatches then
+      for index, hatch in ipairs(style.hatches) do
+        if hatch then
+          local color = style.colors and style.colors[index] or style.color
+          add(hatch, color)
+        end
       end
     end
   end

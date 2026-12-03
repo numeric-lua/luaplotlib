@@ -667,9 +667,13 @@ Draw a histogram as adjacent filled rectangles.
 | `histtype` | `"bar"`, `"step"`, or `"stepfilled"` | `"bar"` |
 | `linewidth` | number or one value per bin for bar outlines | `1` (`1.5` for step) |
 | `hatch` | shared hatch pattern string | no hatch |
+| `hatches` | one pattern, `"none"`, or `false` per bin | `hatch` |
 | `color` | color string | next palette color |
+| `colors` | one fill color per bin | `color` |
+| `linestyles` | one edge style per bin | `"solid"` |
 | `label` | string | no legend entry |
-| `alpha` | number in [0, 1] | `1` |
+| `alpha` | number or one value per bin in [0, 1] | `1` |
+| `edgealphas` | one outline opacity per bin in [0, 1] | `alpha` |
 | `edgecolor` | color string | `#ffffff` |
 | `edgecolors` | one outline color per bin | `edgecolor` |
 | `density` | boolean | `false` |
@@ -684,8 +688,10 @@ baseline, with the data value on y. Horizontal groups carry
 `data-orientation="horizontal"`, and the scene exports `orientation` with the
 axis ranges swapped accordingly.
 
-`edgecolors` and array `linewidth` values supply one outline color/width per bin
-and require `histtype = "bar"`.
+`edgecolors`, array `linewidth`, `colors`, `hatches`, `linestyles`, array
+`alpha`, and `edgealphas` supply one value per bin and require
+`histtype = "bar"`. `hatches` entries may be `false` or `"none"` to disable the
+pattern for that bin.
 `histtype = "bar"` is the existing adjacent-rectangle rendering. `"step"`
 draws a single stepped outline (`hist-step`) through every bin edge, including
 empty bins, and closes to the zero baseline at both ends. `"stepfilled"` draws
@@ -1675,6 +1681,7 @@ includes, but is not limited to:
 - invalid boxplot outline widths/styles, median/mean colors, or cap styles
 - invalid violin outline widths/styles, summary colors, or mark sizes
 - invalid stem per-point color/style/marker/opacity arrays
+- invalid per-bin histogram colors/hatches/styles/opacity arrays
 - invalid errorbar error styles/caps/opacity or per-point marker color arrays
 - invalid polar errorbar error styles/caps/opacity or marker color arrays
 - invalid bar/barh error line styles or cap styles

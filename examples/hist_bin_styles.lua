@@ -1,0 +1,44 @@
+-- Per-bin histogram fill, hatch, outline, and opacity styles.
+--
+--   luajit examples/hist_bin_styles.lua
+
+local script = (arg and arg[0]) or "examples/hist_bin_styles.lua"
+local normalized = script:gsub("\\", "/")
+local dir = normalized:match("^(.*)/[^/]+$") or "."
+local root
+if dir == "." then
+  root = ".."
+elseif dir == "examples" or dir == "./examples" then
+  root = "."
+elseif dir:match("/examples$") then
+  root = dir:gsub("/examples$", "")
+  if root == "" then root = "." end
+else
+  root = dir
+end
+
+package.path = root .. "/?.lua;" .. root .. "/?/init.lua;" .. package.path
+local plt = require("luaplotlib")
+
+local fig = plt.figure({ width = 800, height = 500 })
+fig:hist({ 1.1, 1.3, 1.6, 2.2, 2.4, 3.1, 3.4, 3.8, 4.2, 4.8, 5.2 },
+  {
+    bins = { 1, 2, 3, 4, 5, 6 },
+    colors = {
+      "#1d4ed8", "#0ea5e9", "#14b8a6", "#84cc16", "#f59e0b",
+    },
+    hatches = { "/", false, "|", false, "+" },
+    linestyles = { "solid", "dashed", "dotted", "solid", "dashed" },
+    alpha = { 0.35, 0.45, 0.55, 0.65, 0.75 },
+    edgealphas = { 1, 0.85, 0.7, 0.55, 0.4 },
+    edgecolor = "#1f2937",
+    linewidth = { 1, 1.5, 2, 2.5, 3 },
+  })
+fig:title("Per-bin histogram styling")
+fig:xlabel("value")
+fig:ylabel("count")
+fig:grid(true, { axis = "y", alpha = 0.35 })
+
+local path = root .. "/examples/output/hist-bin-styles.svg"
+fig:savefig(path)
+print("wrote " .. path)

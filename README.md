@@ -599,6 +599,22 @@ accept one value per bar/bin, and `hist` restricts width arrays to
 `histtype = "bar"`. Box/violin `edgecolors` accept one outline color per
 sample. Pie `alpha` accepts one value per slice.
 
+Histogram bins can also vary fill, hatch, outline style, and opacity:
+
+```lua
+fig:hist(values, {
+  bins = edges, histtype = "bar",
+  colors = per_bin_colors,
+  hatches = { "/", false, "|", "none", "+" },
+  linestyles = { "solid", "dashed", "dotted" },
+  alpha = per_bin_alphas,
+  edgealphas = per_bin_edge_alphas,
+})
+```
+
+`hatches` accepts a pattern, `false`, or `"none"` per bin. All per-bin options
+require `histtype = "bar"`.
+
 Polar error/vector arrays, bold titles/labels, and legend layout controls are
 also available:
 
@@ -1493,7 +1509,7 @@ opacity/edges, quiver head widths/line widths, event opacity, bar/bin outline
 colors/widths, pie opacity,
 pie text styling, axis-label/legend typography, independent legend title sizes,
 legend spacing, per-point scatter outline widths,
-error-bar and stem marker styling, event line styles, barh/hist hatches,
+error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin histogram styles,
 error-bar decimation, complementary ECDFs, per-bar
 multi-series colors, label padding, pie label/pct
 distances, hist2d empty cells, image alpha, aligned titles, expanded legend

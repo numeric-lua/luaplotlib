@@ -470,6 +470,7 @@ for svg in \
   examples/output/minor-subdivisions.svg \
   examples/output/eventplot-layout.svg \
   examples/output/hist-styles.svg \
+  examples/output/hist-bin-styles.svg \
   examples/output/boxplot-horizontal.svg \
   examples/output/imshow-colorbar.svg \
   examples/output/bars-grouped.svg \
@@ -756,6 +757,30 @@ grep -q '<pattern id="hatch-' "$HIST_STYLES" ||
   fail "$HIST_STYLES has no histogram hatch definition"
 grep -q 'class="hist-step-filled"[^>]*fill="url(#hatch-' "$HIST_STYLES" ||
   fail "$HIST_STYLES stepfilled body should use its hatch pattern"
+
+HIST_BIN=examples/output/hist-bin-styles.svg
+hist_bin_count=$(grep -o 'class="hist-bin"' "$HIST_BIN" | wc -l | tr -d ' ')
+[ "$hist_bin_count" -eq 5 ] ||
+  fail "$HIST_BIN should draw five styled bins"
+hist_bin_fills=$(grep -o 'class="hist-bin"[^>]*fill="url(#hatch-' "$HIST_BIN" |
+  wc -l | tr -d ' ')
+[ "$hist_bin_fills" -eq 3 ] ||
+  fail "$HIST_BIN should hatch three bins"
+hist_bin_hatches=$(grep -o '<pattern id="hatch-' "$HIST_BIN" | wc -l | tr -d ' ')
+[ "$hist_bin_hatches" -ge 3 ] ||
+  fail "$HIST_BIN should define three hatch patterns"
+hist_bin_alphas=$(grep -o 'class="hist-bin"[^>]*fill-opacity="[^"]*"' "$HIST_BIN" |
+  sed -E 's/.*fill-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$hist_bin_alphas" -eq 5 ] ||
+  fail "$HIST_BIN should vary fill opacity"
+hist_bin_edges=$(grep -o 'class="hist-bin"[^>]*stroke-opacity="[^"]*"' "$HIST_BIN" |
+  sed -E 's/.*stroke-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$hist_bin_edges" -ge 4 ] ||
+  fail "$HIST_BIN should vary edge opacity"
+grep -q 'class="hist-bin"[^>]*stroke-dasharray="6 4"' "$HIST_BIN" ||
+  fail "$HIST_BIN should dash one histogram bin"
+grep -q 'class="hist-bin"[^>]*stroke-dasharray="2 3"' "$HIST_BIN" ||
+  fail "$HIST_BIN should dot one histogram bin"
 
 # Horizontal boxplots keep their category labels on the y axis.
 BOX_H=examples/output/boxplot-horizontal.svg
@@ -1731,7 +1756,7 @@ for svg in "$LINE" "$AXES3D" "$AXES3D_CLEAN" "$SUBPLOTS" "$ERRORBAR" "$ECDF" "$A
   "$BAR_VALUES" "$BAR_LAYOUT" "$BAR_WIDTH" "$BARS_GROUPED" "$BARH_HATCH" "$ANNOTATIONS" "$BROKEN_BARH" \
   "$PIE_EXPLODE" "$PIE_ROTATED" "$PIE_COUNTER" "$HEATMAP_EXTENT" \
   "$CONTOUR_COORDS" \
-  "$ASPECT" "$MINOR_SUB" "$EVENT" "$HIST_STYLES" "$BOX_H" "$IMSHOW"; do
+  "$ASPECT" "$MINOR_SUB" "$EVENT" "$HIST_STYLES" "$HIST_BIN" "$BOX_H" "$IMSHOW"; do
   png="${svg%.svg}.png"
   rsvg-convert -z 2 "$svg" -o "$png"
   [ -s "$png" ] || fail "rasterization produced no output for $svg"
