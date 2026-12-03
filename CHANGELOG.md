@@ -6,6 +6,9 @@
 - `fig:stem` accepts per-point `colors`, `linestyles`, `markers`, `alpha`,
   and `markeredgecolors` arrays, matching the existing per-point sizes and
   widths.
+- `fig:boxplot` accepts per-sample `linewidth`, `linestyle`, `mediancolor`,
+  `meanlinecolor`, and `capstyle` for box, whisker, median, mean-line, and cap
+  styling.
 
 ## 4.29.0
 
@@ -347,7 +350,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 812
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 815
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

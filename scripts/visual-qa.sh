@@ -767,9 +767,9 @@ for label in control treatment follow-up; do
   grep -q ">$label<" "$BOX_H" ||
     fail "$BOX_H is missing the $label category label"
 done
-box_means=$(grep -o 'class="box-mean-marker"' "$BOX_H" | wc -l | tr -d ' ')
+box_means=$(grep -o 'class="box-mean-line"' "$BOX_H" | wc -l | tr -d ' ')
 [ "$box_means" -eq 3 ] ||
-  fail "$BOX_H should draw one mean marker per box"
+  fail "$BOX_H should draw one mean line per box"
 grep -q 'data-showmeans="true"' "$BOX_H" ||
   fail "$BOX_H should advertise its mean markers"
 grep -q 'data-notch="true"' "$BOX_H" ||
@@ -794,14 +794,30 @@ box_widths=$(grep -o 'class="series series-box"[^>]*data-width="[^"]*"' "$BOX_H"
   fail "$BOX_H should use three distinct box widths"
 grep -q 'data-whis="1" data-showfliers="true"' "$BOX_H" ||
   fail "$BOX_H should expose whisker and flier controls"
+box_outline_widths=$(grep -o 'class="box box-notch"[^>]*stroke-width="[^"]*"' "$BOX_H" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$box_outline_widths" -eq 3 ] ||
+  fail "$BOX_H should vary box outline widths"
+grep -q 'class="box box-notch"[^>]*stroke-dasharray="6 4"' "$BOX_H" ||
+  fail "$BOX_H should dash one box outline"
+box_median_colors=$(grep -o 'class="box-median"[^>]*stroke="[^"]*"' "$BOX_H" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$box_median_colors" -eq 3 ] ||
+  fail "$BOX_H should vary median colors"
+box_meanline_colors=$(grep -o 'class="box-mean-line"[^>]*stroke="[^"]*"' "$BOX_H" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$box_meanline_colors" -eq 3 ] ||
+  fail "$BOX_H should vary mean-line colors"
+grep -q 'class="box-cap"[^>]*stroke-linecap="square"' "$BOX_H" ||
+  fail "$BOX_H should style box caps"
 box_fliers=$(grep -o 'class="box-outlier"' "$BOX_H" | wc -l | tr -d ' ' || true)
 [ "$box_fliers" -ge 3 ] ||
   fail "$BOX_H should draw styled outliers"
-grep -q 'data-showcaps="false"' "$BOX_H" ||
-  fail "$BOX_H should hide its caps"
+grep -q 'data-showcaps="true"' "$BOX_H" ||
+  fail "$BOX_H should show its caps"
 box_caps=$(grep -o 'class="box-cap"' "$BOX_H" | wc -l | tr -d ' ' || true)
-[ "$box_caps" -eq 0 ] ||
-  fail "$BOX_H should draw no box caps"
+[ "$box_caps" -eq 6 ] ||
+  fail "$BOX_H should draw two caps per box"
 box_colors=$(grep -o 'class="box box-notch"[^>]*stroke="[^"]*"' "$BOX_H" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$box_colors" -eq 3 ] ||
@@ -814,11 +830,11 @@ box_alphas=$(grep -o 'class="box box-notch"[^>]*fill-opacity="[^"]*"' "$BOX_H" |
   sed -E 's/.*fill-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$box_alphas" -eq 3 ] ||
   fail "$BOX_H should use three box fill opacities"
-grep -q 'data-showmedians="false"' "$BOX_H" ||
-  fail "$BOX_H should hide its median lines"
+grep -q 'data-showmedians="true"' "$BOX_H" ||
+  fail "$BOX_H should show its median lines"
 box_medians=$(grep -o 'class="box-median"' "$BOX_H" | wc -l | tr -d ' ' || true)
-[ "$box_medians" -eq 0 ] ||
-  fail "$BOX_H should draw no median lines"
+[ "$box_medians" -eq 3 ] ||
+  fail "$BOX_H should draw one median per box"
 
 # Image colorbars accept a title and explicit tick values.
 IMSHOW=examples/output/imshow-colorbar.svg

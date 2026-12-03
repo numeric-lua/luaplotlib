@@ -491,6 +491,11 @@ local BOX_OPTIONS = {
   colors = true,
   edgecolors = true,
   alpha = true,
+  linewidth = true,
+  linestyle = true,
+  mediancolor = true,
+  meanlinecolor = true,
+  capstyle = true,
 }
 
 local ERRORBAR_OPTIONS = {
@@ -5847,6 +5852,91 @@ function Figure:boxplot(values, opts)
   elseif opts.alpha ~= nil then
     alpha_value = util.check_alpha(opts.alpha, "boxplot alpha")
   end
+  local linewidths
+  local linewidth = 1.5
+  if type(opts.linewidth) == "table" then
+    if #opts.linewidth ~= #samples then
+      fail("boxplot linewidth array must have one entry per sample")
+    end
+    linewidths = {}
+    for index = 1, #opts.linewidth do
+      linewidths[index] = util.check_number(opts.linewidth[index],
+        "boxplot linewidth[" .. index .. "]", 0)
+    end
+    linewidth = linewidths[1]
+  elseif opts.linewidth ~= nil then
+    linewidth = util.check_number(opts.linewidth, "boxplot linewidth", 0)
+  end
+  local linestyles
+  local linestyle = "solid"
+  if type(opts.linestyle) == "table" then
+    if #opts.linestyle ~= #samples then
+      fail("boxplot linestyle array must have one entry per sample")
+    end
+    linestyles = {}
+    for index = 1, #opts.linestyle do
+      local value = opts.linestyle[index]
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail("boxplot linestyle must be solid, dashed, or dotted")
+      end
+      linestyles[index] = value
+    end
+    linestyle = linestyles[1]
+  elseif opts.linestyle ~= nil then
+    linestyle = opts.linestyle
+    if linestyle ~= "solid" and linestyle ~= "dashed" and
+        linestyle ~= "dotted" then
+      fail("boxplot linestyle must be solid, dashed, or dotted")
+    end
+  end
+  local mediancolors
+  if type(opts.mediancolor) == "table" then
+    if #opts.mediancolor ~= #samples then
+      fail("boxplot mediancolor array must have one entry per sample")
+    end
+    mediancolors = {}
+    for index = 1, #opts.mediancolor do
+      mediancolors[index] = util.check_color(opts.mediancolor[index],
+        "boxplot mediancolor[" .. index .. "]")
+    end
+  elseif opts.mediancolor ~= nil then
+    util.check_color(opts.mediancolor, "boxplot mediancolor")
+  end
+  local meanlinecolors
+  if type(opts.meanlinecolor) == "table" then
+    if #opts.meanlinecolor ~= #samples then
+      fail("boxplot meanlinecolor array must have one entry per sample")
+    end
+    meanlinecolors = {}
+    for index = 1, #opts.meanlinecolor do
+      meanlinecolors[index] = util.check_color(opts.meanlinecolor[index],
+        "boxplot meanlinecolor[" .. index .. "]")
+    end
+  elseif opts.meanlinecolor ~= nil then
+    util.check_color(opts.meanlinecolor, "boxplot meanlinecolor")
+  end
+  local capstyles
+  local capstyle
+  if type(opts.capstyle) == "table" then
+    if #opts.capstyle ~= #samples then
+      fail("boxplot capstyle array must have one entry per sample")
+    end
+    capstyles = {}
+    for index = 1, #opts.capstyle do
+      local value = opts.capstyle[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail("boxplot capstyle must be round, butt, or square")
+      end
+      capstyles[index] = value
+    end
+    capstyle = capstyles[1]
+  elseif opts.capstyle ~= nil then
+    capstyle = opts.capstyle
+    if capstyle ~= "round" and capstyle ~= "butt" and
+        capstyle ~= "square" then
+      fail("boxplot capstyle must be round, butt, or square")
+    end
+  end
   local flier_markers, flier_sizes, flier_colors
   local flier_marker = "circle"
   if type(opts.flier_marker) == "table" then
@@ -5962,7 +6052,15 @@ function Figure:boxplot(values, opts)
       style = { color = color_list and color_list[index] or color,
         edgecolor = edge_list and edge_list[index] or nil,
         label = opts.label,
-        alpha = alpha_list and alpha_list[index] or alpha_value },
+        alpha = alpha_list and alpha_list[index] or alpha_value,
+        linewidth = linewidths and linewidths[index] or
+          (opts.linewidth ~= nil and linewidth) or nil,
+        linestyle = linestyles and linestyles[index] or linestyle,
+        mediancolor = mediancolors and mediancolors[index] or
+          opts.mediancolor,
+        meanlinecolor = meanlinecolors and meanlinecolors[index] or
+          opts.meanlinecolor,
+        capstyle = capstyles and capstyles[index] or capstyle },
     }
     ticks[#ticks + 1] = {
       position = index,

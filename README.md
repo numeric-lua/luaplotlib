@@ -517,6 +517,22 @@ fig:hist(values, { edgecolors = per_bin_colors })
 `title_fontsize` styles the title independently from `fontsize`. `edgecolors`
 supplies one outline color per bar, per horizontal bar, or per histogram bin.
 
+Box outlines, medians, mean lines, and caps can be styled per sample:
+
+```lua
+fig:boxplot(samples, {
+  linewidth = { 1, 2, 2.5 },
+  linestyle = { "solid", "dashed", "dotted" },
+  mediancolor = { "#dc2626", "#ea580c", "#ca8a04" },
+  meanlinecolor = { "#1d4ed8", "#0f766e", "#7c3aed" },
+  capstyle = { "round", "square", "butt" },
+})
+```
+
+`linewidth`/`linestyle` style box bodies and whiskers; `mediancolor` and
+`meanlinecolor` override the median and mean-line colors; `capstyle` controls
+whisker end caps.
+
 Per-sample box colors/opacity, violin opacity, quiver widths, and event opacity
 are also available:
 

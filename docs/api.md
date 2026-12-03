@@ -991,10 +991,16 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `colors` | one color per sample | `color` |
 | `edgecolors` | one outline color per sample | sample color |
 | `alpha` | number or one value per sample in [0, 1] | `1` |
+| `linewidth` | number ≥ 0 or one per sample | `1.5` bodies/whiskers, `2` caps |
+| `linestyle` | style or one per sample | `"solid"` |
+| `mediancolor` | color string or one per sample | box edge |
+| `meanlinecolor` | color string or one per sample | box edge |
+| `capstyle` | `"round"`, `"butt"`, or `"square"`, or one per sample | `"butt"` |
 | `color`, `label` | series style | palette / no legend entry |
 
-`width`, `colors`, `edgecolors`, and `alpha` may be one scalar or one value per
-sample;
+`width`, `colors`, `edgecolors`, `alpha`, `linewidth`, `linestyle`,
+`mediancolor`, `meanlinecolor`, and `capstyle` may be one scalar or one value
+per sample;
 `alpha` scales each filled box body against the normal quarter opacity. Vertical
 boxes place
 categories on x and values on y. Horizontal boxes swap
@@ -1655,6 +1661,7 @@ includes, but is not limited to:
 - barh xerr arrays or x-error style arrays with wrong lengths/invalid values
 - bar yerr style arrays with wrong lengths or out-of-range opacity
 - invalid bar value-label colors, sizes, weights, offsets, or formats
+- invalid boxplot outline widths/styles, median/mean colors, or cap styles
 - invalid stem per-point color/style/marker/opacity arrays
 - invalid errorbar error styles/caps/opacity or per-point marker color arrays
 - invalid polar errorbar error styles/caps/opacity or marker color arrays

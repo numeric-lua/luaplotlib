@@ -39,8 +39,14 @@ fig:boxplot({
   flier_marker = { "circle", "square", "diamond" },
   flier_markersize = { 3, 5, 7 },
   flier_color = { "#1e3a8a", "#7c2d12", "#14532d" },
-  showcaps = false,
-  showmedians = false,
+  linewidth = { 1.2, 2, 2.8 },
+  linestyle = { "solid", "dashed", "dotted" },
+  mediancolor = { "#dc2626", "#ea580c", "#ca8a04" },
+  meanline = true,
+  meanlinecolor = { "#1d4ed8", "#0f766e", "#7c3aed" },
+  capstyle = { "round", "square", "butt" },
+  showcaps = true,
+  showmedians = true,
 })
 fig:title("Horizontal box-and-whisker summary")
 fig:xlabel("measured value")
