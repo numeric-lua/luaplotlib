@@ -760,6 +760,19 @@ fig:legend({
 the legend title; `framelinewidth` controls the frame stroke. The options work
 for Cartesian and polar legends.
 
+Legend swatches can be styled independently from the series:
+
+```lua
+fig:legend({
+  handleheight = 14, handlelinewidth = 4, handlemarkersize = 6,
+  handlealpha = 0.75, handleedgecolor = "#0f172a",
+})
+```
+
+`handleheight` controls patch swatch height; `handlelinewidth` controls line and
+arrow swatches; `handlemarkersize` controls scatter swatches; `handlealpha`
+fades swatches; `handleedgecolor` outlines patch and marker swatches.
+
 Legend layout spacing is configurable:
 
 ```lua

@@ -1,5 +1,9 @@
 ## Unreleased
 
+- `fig:legend` accepts `handleheight`, `handlelinewidth`,
+  `handlemarkersize`, `handlealpha`, and `handleedgecolor` to style legend
+  swatches independently from the series on Cartesian and polar legends.
+
 ## 4.29.0
 
 - `fig:bar` accepts nested `bar_colors` for grouped/stacked multi-series bars:
@@ -340,7 +344,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 804
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 809
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

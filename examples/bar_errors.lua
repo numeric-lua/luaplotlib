@@ -54,7 +54,10 @@ fig:title("luaplotlib: bars with asymmetric errors")
 fig:ylabel("score")
 fig:ylim(0, 22)
 fig:grid(true, { axis = "y", alpha = 0.35 })
-fig:legend({ loc = "upper left", ncol = 2 })
+fig:legend({
+  loc = "upper left", ncol = 2,
+  handleheight = 14, handleedgecolor = "#0f172a", handlealpha = 0.75,
+})
 
 local path = outdir .. "/bar-errors.svg"
 fig:savefig(path)

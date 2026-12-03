@@ -589,35 +589,52 @@ local function find_category_ticks(fig, minimum, maximum, axis)
   return result
 end
 
-local function swatch(buf, kind, color, x, y, length)
+local function swatch(buf, kind, color, x, y, length, opts)
   length = length or 20
+  opts = opts or {}
+  local height = opts.handleheight or 9
+  local alpha = opts.handlealpha or 1
+  local fill_opacity = alpha < 1 and
+    string.format(' fill-opacity="%s"', util.fmt(alpha)) or ""
+  local stroke_opacity = alpha < 1 and
+    string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
+  local edge = opts.handleedgecolor
+  local rect_edge = edge ~= nil and
+    string.format(' stroke="%s" stroke-width="1"%s', edge,
+      stroke_opacity) or ""
   if kind == "scatter" then
+    local radius = opts.handlemarkersize or 4
+    local outline = edge ~= nil and
+      string.format(' stroke="%s" stroke-width="1"%s', edge,
+        stroke_opacity) or ""
     buf[#buf + 1] = string.format(
-      '  <circle cx="%s" cy="%s" r="4" fill="%s"/>',
-      util.fmt(x + length / 2), util.fmt(y), color)
-  elseif kind == "fill" then
+      '  <circle cx="%s" cy="%s" r="%s" fill="%s"%s%s/>',
+      util.fmt(x + length / 2), util.fmt(y), util.fmt(radius), color,
+      fill_opacity, outline)
+  elseif kind == "fill" or kind == "hist" or kind == "bar" or
+      kind == "hexbin" or kind == "hist2d" or kind == "violin" or
+      kind == "broken_barh" then
     buf[#buf + 1] = string.format(
-      '  <rect x="%s" y="%s" width="%s" height="9" rx="1" fill="%s"/>',
-      util.fmt(x), util.fmt(y - 4), util.fmt(length), color)
-  elseif kind == "hist" or kind == "bar" or kind == "hexbin" or
-      kind == "hist2d" or kind == "violin" or kind == "broken_barh" then
-    buf[#buf + 1] = string.format(
-      '  <rect x="%s" y="%s" width="%s" height="9" rx="1" fill="%s"/>',
-      util.fmt(x), util.fmt(y - 4), util.fmt(length), color)
+      '  <rect x="%s" y="%s" width="%s" height="%s" rx="1" fill="%s"%s%s/>',
+      util.fmt(x), util.fmt(y - height / 2), util.fmt(length),
+      util.fmt(height), color, fill_opacity, rect_edge)
   elseif kind == "quiver" then
+    local width = opts.handlelinewidth or 2
     buf[#buf + 1] = string.format(
-      '  <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2" stroke-linecap="round"/>',
+      '  <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
       util.fmt(x), util.fmt(y), util.fmt(x + length * 0.7), util.fmt(y),
-      color)
+      color, util.fmt(width), stroke_opacity)
     buf[#buf + 1] = string.format(
-      '  <polygon points="%s,%s %s,%s %s,%s" fill="%s"/>',
+      '  <polygon points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
       util.fmt(x + length), util.fmt(y), util.fmt(x + length * 0.65),
       util.fmt(y - 3.5), util.fmt(x + length * 0.65), util.fmt(y + 3.5),
-      color)
+      color, fill_opacity)
   else
+    local width = opts.handlelinewidth or 2.5
     buf[#buf + 1] = string.format(
-      '  <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2.5" stroke-linecap="round"/>',
-      util.fmt(x), util.fmt(y), util.fmt(x + length), util.fmt(y), color)
+      '  <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
+      util.fmt(x), util.fmt(y), util.fmt(x + length), util.fmt(y), color,
+      util.fmt(width), stroke_opacity)
   end
 end
 
@@ -753,9 +770,9 @@ local function render_legend(fig, geom, buf)
         util.fmt(fontsize), opts.labelcolor or TEXT_COLOR,
         label_opacity, weight_attr, util.escape_xml(entry.label))
       swatch(buf, entry.kind, entry.color,
-        entry_x + col_width - handle - 4, entry_y, handle)
+        entry_x + col_width - handle - 4, entry_y, handle, opts)
     else
-      swatch(buf, entry.kind, entry.color, entry_x, entry_y, handle)
+      swatch(buf, entry.kind, entry.color, entry_x, entry_y, handle, opts)
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
       buf[#buf + 1] = string.format(

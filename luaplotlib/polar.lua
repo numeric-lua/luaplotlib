@@ -2482,36 +2482,56 @@ local function legend_plan(figure, cfg, geom, extra_boxes)
   }
 end
 
-local function polar_swatch(entry, x, y, buf, length)
+local function polar_swatch(entry, x, y, buf, length, opts)
   length = length or 20
+  opts = opts or {}
   local kind, color = entry.kind, entry.color
+  local height = opts.handleheight or 9
+  local alpha = opts.handlealpha or 1
+  local fill_opacity = alpha < 1 and
+    string.format(' fill-opacity="%s"', util.fmt(alpha)) or ""
+  local stroke_opacity = alpha < 1 and
+    string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
+  local edge = opts.handleedgecolor
+  local rect_edge = edge ~= nil and
+    string.format(' stroke="%s" stroke-width="1"%s', edge,
+      stroke_opacity) or ""
   if kind == "scatter" then
+    local radius = opts.handlemarkersize or 4
+    local outline = edge ~= nil and
+      string.format(' stroke="%s" stroke-width="1"%s', edge,
+        stroke_opacity) or ""
     buf[#buf + 1] = string.format(
-      '   <circle cx="%s" cy="%s" r="4" fill="%s"/>',
-      util.fmt(x + length / 2), util.fmt(y), color)
+      '   <circle cx="%s" cy="%s" r="%s" fill="%s"%s%s/>',
+      util.fmt(x + length / 2), util.fmt(y), util.fmt(radius), color,
+      fill_opacity, outline)
   elseif kind == "heatmap" then
-    -- A stepped gradient swatch communicates the field range better than a
-    -- single midpoint color, matching the new polar colorbar.
     local vmin = entry.vmin or 0
     local vmax = entry.vmax or vmin
     local steps = 5
+    local step_height = opts.handleheight or 10
     for step = 1, steps do
       local value = vmin + (vmax - vmin) * (step - 0.5) / steps
       buf[#buf + 1] = string.format(
-        '   <rect class="legend-swatch-step" x="%s" y="%s" width="%s" height="10" fill="%s"/>',
-        util.fmt(x + (step - 1) * length / steps), util.fmt(y - 5),
-        util.fmt(length / steps + 0.2), colors.heat(value, vmin, vmax))
+        '   <rect class="legend-swatch-step" x="%s" y="%s" width="%s" height="%s" fill="%s"%s/>',
+        util.fmt(x + (step - 1) * length / steps),
+        util.fmt(y - step_height / 2), util.fmt(length / steps + 0.2),
+        util.fmt(step_height), colors.heat(value, vmin, vmax),
+        fill_opacity)
     end
   elseif kind == "quiver" then
+    local width = opts.handlelinewidth or 2
     buf[#buf + 1] = string.format(
-      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2" stroke-linecap="round"/>',
-      util.fmt(x), util.fmt(y), util.fmt(x + length * 0.7), util.fmt(y), color)
+      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
+      util.fmt(x), util.fmt(y), util.fmt(x + length * 0.7), util.fmt(y),
+      color, util.fmt(width), stroke_opacity)
     buf[#buf + 1] = string.format(
-      '   <polygon points="%s,%s %s,%s %s,%s" fill="%s"/>',
+      '   <polygon points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
       util.fmt(x + length), util.fmt(y), util.fmt(x + length * 0.65),
       util.fmt(y - 3.5), util.fmt(x + length * 0.65), util.fmt(y + 3.5),
-      color)
+      color, fill_opacity)
   elseif kind == "streamplot" then
+    local width = opts.handlelinewidth or 2
     local dash = ""
     if entry.linestyle == "dashed" then
       dash = ' stroke-dasharray="6 4"'
@@ -2520,32 +2540,39 @@ local function polar_swatch(entry, x, y, buf, length)
     end
     if entry.linestyle ~= "none" then
       buf[#buf + 1] = string.format(
-        '   <path class="legend-swatch-streamplot" d="M %s %s Q %s %s %s %s T %s %s" fill="none" stroke="%s" stroke-width="2" stroke-linecap="round"%s/>',
+        '   <path class="legend-swatch-streamplot" d="M %s %s Q %s %s %s %s T %s %s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round"%s%s/>',
         util.fmt(x), util.fmt(y), util.fmt(x + length * 0.25),
         util.fmt(y - 5), util.fmt(x + length * 0.5), util.fmt(y),
-        util.fmt(x + length * 0.8), util.fmt(y), color, dash)
+        util.fmt(x + length * 0.8), util.fmt(y), color, util.fmt(width),
+        dash, stroke_opacity)
     end
     buf[#buf + 1] = string.format(
-      '   <polygon points="%s,%s %s,%s %s,%s" fill="%s"/>',
+      '   <polygon points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
       util.fmt(x + length), util.fmt(y), util.fmt(x + length * 0.65),
       util.fmt(y - 3.5), util.fmt(x + length * 0.65), util.fmt(y + 3.5),
-      color)
+      color, fill_opacity)
   elseif kind == "bar" then
     buf[#buf + 1] = string.format(
-      '   <rect x="%s" y="%s" width="%s" height="9" rx="1" fill="%s"/>',
-      util.fmt(x), util.fmt(y - 4), util.fmt(length), color)
+      '   <rect x="%s" y="%s" width="%s" height="%s" rx="1" fill="%s"%s%s/>',
+      util.fmt(x), util.fmt(y - height / 2), util.fmt(length),
+      util.fmt(height), color, fill_opacity, rect_edge)
   elseif kind == "errorbar" then
+    local width = opts.handlelinewidth or 2
     buf[#buf + 1] = string.format(
-      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2" stroke-linecap="round"/>',
-      util.fmt(x), util.fmt(y), util.fmt(x + length), util.fmt(y), color)
+      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
+      util.fmt(x), util.fmt(y), util.fmt(x + length), util.fmt(y), color,
+      util.fmt(width), stroke_opacity)
     buf[#buf + 1] = string.format(
-      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>',
+      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
       util.fmt(x + length / 2), util.fmt(y - 3),
-      util.fmt(x + length / 2), util.fmt(y + 3), color)
+      util.fmt(x + length / 2), util.fmt(y + 3), color, util.fmt(width),
+      stroke_opacity)
   else
+    local width = opts.handlelinewidth or 2.5
     buf[#buf + 1] = string.format(
-      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2.5" stroke-linecap="round"/>',
-      util.fmt(x), util.fmt(y), util.fmt(x + length), util.fmt(y), color)
+      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
+      util.fmt(x), util.fmt(y), util.fmt(x + length), util.fmt(y), color,
+      util.fmt(width), stroke_opacity)
   end
 end
 
@@ -2622,9 +2649,9 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
         util.fmt(plan.fontsize or 11), opts.labelcolor or TEXT_COLOR,
         label_opacity, weight_attr, util.escape_xml(entry.label))
       polar_swatch(entry, entry_x + plan.col_width - handle - 4,
-        entry_y, buf, handle)
+        entry_y, buf, handle, opts)
     else
-      polar_swatch(entry, entry_x, entry_y, buf, handle)
+      polar_swatch(entry, entry_x, entry_y, buf, handle, opts)
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
       buf[#buf + 1] = string.format(
@@ -2999,6 +3026,11 @@ function M.to_scene(figure)
       edgecolor = opts.edgecolor or "#bbbbbb",
       borderpad = opts.borderpad or 8,
       handlelength = opts.handlelength or 20,
+      handleheight = opts.handleheight or 9,
+      handlelinewidth = opts.handlelinewidth,
+      handlemarkersize = opts.handlemarkersize or 4,
+      handlealpha = opts.handlealpha or 1,
+      handleedgecolor = opts.handleedgecolor,
       labelspacing = opts.labelspacing or 9,
       columnspacing = opts.columnspacing or opts.borderpad or 8,
       handletextpad = opts.handletextpad or 8,

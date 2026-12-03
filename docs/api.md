@@ -1444,6 +1444,11 @@ No options are required.
 | `edgecolor` | color string | `#bbbbbb` |
 | `borderpad` | number ≥ 0 | `8` |
 | `handlelength` | number ≥ 0 | `20` |
+| `handleheight` | number > 0, patch swatch height | `9` |
+| `handlelinewidth` | number ≥ 0, line/arrow swatch stroke | series default |
+| `handlemarkersize` | number > 0, scatter swatch radius | `4` |
+| `handlealpha` | number in [0, 1] | `1` |
+| `handleedgecolor` | color string | no outline |
 | `labelspacing` | number ≥ 0, vertical row gap | `9` |
 | `columnspacing` | number ≥ 0, horizontal column gap | `borderpad` |
 | `handletextpad` | number ≥ 0 | `8` |
@@ -1650,7 +1655,7 @@ includes, but is not limited to:
 - invalid bar/barh error line styles or cap styles
 - invalid colorbar width/tick/title sizes or colors
 - invalid colorbar frame widths/colors or spacing values
-- invalid legend label/title colors, opacity, frame widths, or spacing values
+- invalid legend label/title colors, opacity, frame widths, spacing values, or handle styles
 - invalid bar/barh align values
 - violin bandwidth arrays with wrong lengths or non-positive values
 - contour linewidth/linestyle arrays with wrong lengths or invalid styles

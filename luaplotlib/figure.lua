@@ -7045,6 +7045,11 @@ function Figure:legend(opts)
       edgecolor = true,
       borderpad = true,
       handlelength = true,
+      handleheight = true,
+      handlelinewidth = true,
+      handlemarkersize = true,
+      handlealpha = true,
+      handleedgecolor = true,
       labelspacing = true,
       columnspacing = true,
       handletextpad = true,
@@ -7100,6 +7105,30 @@ function Figure:legend(opts)
     if opts.handlelength ~= nil then
       handlelength = util.check_number(opts.handlelength,
         "legend handlelength", 0)
+    end
+    local handleheight = self._legend_opts.handleheight or 9
+    if opts.handleheight ~= nil then
+      handleheight = util.check_number(opts.handleheight,
+        "legend handleheight", 0.1)
+    end
+    local handlelinewidth = self._legend_opts.handlelinewidth
+    if opts.handlelinewidth ~= nil then
+      handlelinewidth = util.check_number(opts.handlelinewidth,
+        "legend handlelinewidth", 0)
+    end
+    local handlemarkersize = self._legend_opts.handlemarkersize or 4
+    if opts.handlemarkersize ~= nil then
+      handlemarkersize = util.check_number(opts.handlemarkersize,
+        "legend handlemarkersize", 0.1)
+    end
+    local handlealpha = self._legend_opts.handlealpha or 1
+    if opts.handlealpha ~= nil then
+      handlealpha = util.check_alpha(opts.handlealpha, "legend handlealpha")
+    end
+    local handleedgecolor = self._legend_opts.handleedgecolor
+    if opts.handleedgecolor ~= nil then
+      handleedgecolor = util.check_color(opts.handleedgecolor,
+        "legend handleedgecolor")
     end
     local labelspacing = self._legend_opts.labelspacing or 9
     if opts.labelspacing ~= nil then
@@ -7192,6 +7221,11 @@ function Figure:legend(opts)
       edgecolor = edgecolor,
       borderpad = borderpad,
       handlelength = handlelength,
+      handleheight = handleheight,
+      handlelinewidth = handlelinewidth,
+      handlemarkersize = handlemarkersize,
+      handlealpha = handlealpha,
+      handleedgecolor = handleedgecolor,
       labelspacing = labelspacing,
       columnspacing = columnspacing,
       handletextpad = handletextpad,

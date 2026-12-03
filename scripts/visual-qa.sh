@@ -586,6 +586,8 @@ grep -q 'font-size="13" fill="#0f172a" fill-opacity="0.85" font-weight="bold"' "
   fail "$LINE should style its legend labels"
 grep -q 'class="legend-title"[^>]*fill="#1f2937" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should style its legend title"
+grep -q 'stroke="#1f77b4" stroke-width="4" stroke-linecap="round" stroke-opacity="0.8"' "$LINE" ||
+  fail "$LINE should widen and fade its legend handles"
 marker_line=$(grep -o '<circle class="marker"[^>]*/>' "$LINE" | head -1)
 [ -n "$marker_line" ] || fail "$LINE has no circle markers"
 printf '%s\n' "$marker_line" | grep -q 'fill="#ffffff"' ||
@@ -1429,6 +1431,10 @@ grouped_edges=$(grep -o 'class="bar"[^>]*stroke="[^"]*"' "$BARS_GROUPED" |
 
 # Grouped bars must carry both symmetric and asymmetric error geometry.
 BAR_ERRORS=examples/output/bar-errors.svg
+grep -q 'width="20" height="14"' "$BAR_ERRORS" ||
+  fail "$BAR_ERRORS should use taller legend handles"
+grep -q 'stroke="#0f172a" stroke-width="1" stroke-opacity="0.75"' "$BAR_ERRORS" ||
+  fail "$BAR_ERRORS should outline and fade legend handles"
 grep -q '<g class="series series-bar"[^>]*data-yerr="true"' "$BAR_ERRORS" ||
   fail "$BAR_ERRORS has no bar error metadata"
 grep -q 'data-yerr-mode="asymmetric"' "$BAR_ERRORS" ||
