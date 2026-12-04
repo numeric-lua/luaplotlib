@@ -776,6 +776,18 @@ fig:stem(x, y, { markersize = { 3, 4.5, 6 } })
 variants. `errorbar.capsize` and `stem.markersize` accept scalars or one value
 per point.
 
+Both quiver variants can style shafts and heads independently:
+
+```lua
+fig:polar_quiver(theta, r, u, v, {
+  shaftcolors = per_arrow_shafts,
+  headcolors = per_arrow_heads,
+  headedgecolors = per_arrow_edges,
+  headedgewidth = per_arrow_edge_widths,
+  capstyle = "square",
+})
+```
+
 Polar error caps, marker outlines, and marker fills also accept per-point
 arrays:
 

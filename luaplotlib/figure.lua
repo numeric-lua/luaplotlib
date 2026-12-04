@@ -119,6 +119,11 @@ local POLAR_QUIVER_OPTIONS = {
   label = true,
   linewidth = true,
   alpha = true,
+  shaftcolors = true,
+  headcolors = true,
+  headedgecolors = true,
+  headedgewidth = true,
+  capstyle = true,
   head = true,
   headwidth = true,
   scale = true,
@@ -2237,6 +2242,43 @@ function Figure:polar_quiver(theta, r, u, v, opts)
     end
     style_opts.alpha = alphas[1]
   end
+  local function color_array(value, name)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= count then
+      fail(name .. " must match the number of vectors")
+    end
+    local checked = {}
+    for index = 1, count do
+      checked[index] = util.check_color(value[index],
+        name .. "[" .. index .. "]")
+    end
+    return checked
+  end
+  local shaftcolors = color_array(opts.shaftcolors,
+    "polar quiver shaftcolors")
+  local headcolors = color_array(opts.headcolors, "polar quiver headcolors")
+  local headedgecolors = color_array(opts.headedgecolors,
+    "polar quiver headedgecolors")
+  local headedgewidths
+  local headedgewidth = 1
+  if type(opts.headedgewidth) == "table" then
+    if #opts.headedgewidth ~= count then
+      fail("polar quiver headedgewidth must match the number of vectors")
+    end
+    headedgewidths = {}
+    for index = 1, count do
+      headedgewidths[index] = util.check_number(opts.headedgewidth[index],
+        "polar quiver headedgewidth[" .. index .. "]", 0)
+    end
+    headedgewidth = headedgewidths[1]
+  elseif opts.headedgewidth ~= nil then
+    headedgewidth = util.check_number(opts.headedgewidth,
+      "polar quiver headedgewidth", 0)
+  end
+  local capstyle = opts.capstyle or "round"
+  if capstyle ~= "round" and capstyle ~= "butt" and capstyle ~= "square" then
+    fail("polar quiver capstyle must be round, butt, or square")
+  end
   local style = checked_style(self, style_opts, "polar quiver")
   style.linewidth = linewidth
   style.linewidths = linewidths
@@ -2246,6 +2288,12 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   style.heads = heads
   style.headwidth = headwidth
   style.headwidths = headwidths
+  style.shaftcolors = shaftcolors
+  style.headcolors = headcolors
+  style.headedgecolors = headedgecolors
+  style.headedgewidth = headedgewidth
+  style.headedgewidths = headedgewidths
+  style.capstyle = capstyle
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {

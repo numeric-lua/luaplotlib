@@ -184,6 +184,16 @@ quiver_field_alphas=$(grep -o 'class="polar-quiver-shaft"[^>]*stroke-opacity="[^
   sed -E 's/.*stroke-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$quiver_field_alphas" -ge 3 ] ||
   fail "$QUIVER should vary opacity per arrow"
+quiver_field_head_colors=$(grep -o 'class="polar-quiver-head"[^>]*fill="[^"]*"' "$QUIVER" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$quiver_field_head_colors" -eq 2 ] ||
+  fail "$QUIVER should vary head colors"
+quiver_field_head_edges=$(grep -o 'class="polar-quiver-head"[^>]*stroke="#[0-9a-f]*"' "$QUIVER" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$quiver_field_head_edges" -eq 2 ] ||
+  fail "$QUIVER should vary head outlines"
+grep -q 'class="polar-quiver-shaft"[^>]*stroke-linecap="square"' "$QUIVER" ||
+  fail "$QUIVER should use square shaft caps"
 
 # Polar errorbars use Cartesian-parity per-point styling arrays.
 POLAR_ANNOT=examples/output/polar-annotations.svg

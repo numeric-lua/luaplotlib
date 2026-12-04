@@ -43,6 +43,8 @@ local theta, r, u, v = {}, {}, {}, {}
 local arrow_colors, arrow_widths, arrow_heads = {}, {}, {}
 local arrow_headwidths = {}
 local arrow_alphas = {}
+local shaft_colors, head_colors = {}, {}
+local head_edges, head_edge_widths = {}, {}
 for ring = 1, rings do
   local radius = 1.5 + (5.2 - 1.5) * (ring - 1) / (rings - 1)
   for sector = 1, sectors do
@@ -57,6 +59,10 @@ for ring = 1, rings do
     arrow_heads[index] = 2 + (ring % 3)
     arrow_headwidths[index] = 1.0 + 0.1 * (ring % 3)
     arrow_alphas[index] = 0.45 + 0.1 * (ring % 6)
+    shaft_colors[index] = sector % 2 == 0 and "#0c4a6e" or "#7c2d12"
+    head_colors[index] = sector % 2 == 0 and "#38bdf8" or "#fbbf24"
+    head_edges[index] = sector % 2 == 0 and "#082f49" or "#78350f"
+    head_edge_widths[index] = 0.6 + 0.15 * (ring % 3)
   end
 end
 
@@ -69,6 +75,11 @@ fig:polar_quiver(theta, r, u, v, {
   head = arrow_heads,
   headwidth = arrow_headwidths,
   alpha = arrow_alphas,
+  shaftcolors = shaft_colors,
+  headcolors = head_colors,
+  headedgecolors = head_edges,
+  headedgewidth = head_edge_widths,
+  capstyle = "square",
 })
 fig:title("luaplotlib: polar quiver vector field")
 fig:legend({ loc = "best" })

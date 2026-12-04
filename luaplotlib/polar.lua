@@ -766,6 +766,10 @@ local function render_quiver(series, figure, cfg, geom, buf)
 
   for _, index in ipairs(indices) do
     local entry_color = style.colors and style.colors[index] or style.color
+    local shaft_color = style.shaftcolors and
+      style.shaftcolors[index] or entry_color
+    local head_color = style.headcolors and
+      style.headcolors[index] or entry_color
     local entry_width = style.linewidths and style.linewidths[index] or
       style.linewidth
     local entry_alpha = style.alphas and style.alphas[index] or style.alpha
@@ -807,20 +811,29 @@ local function render_quiver(series, figure, cfg, geom, buf)
         util.fmt(angle))
       if entry_width > 0 and length - head > 1e-9 then
         buf[#buf + 1] = string.format(
-          '    <line class="polar-quiver-shaft" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
+          '    <line class="polar-quiver-shaft" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="%s"%s/>',
           util.fmt(tail_x), util.fmt(tail_y), util.fmt(neck_x),
-          util.fmt(neck_y), entry_color, util.fmt(entry_width),
-          entry_stroke)
+          util.fmt(neck_y), shaft_color, util.fmt(entry_width),
+          style.capstyle or "round", entry_stroke)
       end
       if head > 1e-9 then
         local half = head * (entry_headwidth or 0.9) / 2
         local px, py = -uy * half, ux * half
+        local head_edge = style.headedgecolors and
+          style.headedgecolors[index]
+        local head_outline = ""
+        if head_edge ~= nil then
+          local head_width = style.headedgewidths and
+            style.headedgewidths[index] or style.headedgewidth or 1
+          head_outline = string.format(' stroke="%s" stroke-width="%s"%s',
+            head_edge, util.fmt(head_width), entry_stroke)
+        end
         buf[#buf + 1] = string.format(
-          '    <polygon class="polar-quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
+          '    <polygon class="polar-quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
           util.fmt(tip_x), util.fmt(tip_y),
           util.fmt(neck_x + px), util.fmt(neck_y + py),
           util.fmt(neck_x - px), util.fmt(neck_y - py),
-          entry_color, entry_fill)
+          head_color, entry_fill, head_outline)
       end
       buf[#buf + 1] = '   </g>'
     end
@@ -2854,6 +2867,14 @@ local function copy_style(style)
     headwidth = style.headwidth,
     headwidths = style.headwidths and copy_array(style.headwidths) or nil,
     heads = style.heads and copy_array(style.heads) or nil,
+    shaftcolors = style.shaftcolors and copy_array(style.shaftcolors) or nil,
+    headcolors = style.headcolors and copy_array(style.headcolors) or nil,
+    headedgecolors = style.headedgecolors and
+      copy_array(style.headedgecolors) or nil,
+    headedgewidth = style.headedgewidth,
+    headedgewidths = style.headedgewidths and
+      copy_array(style.headedgewidths) or nil,
+    capstyle = style.capstyle,
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
     markerfacecolors = style.markerfacecolors and
       copy_array(style.markerfacecolors) or nil,
