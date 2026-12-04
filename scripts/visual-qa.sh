@@ -1173,6 +1173,16 @@ quiver_colors=$(grep -o 'class="quiver-shaft"[^>]*stroke="[^"]*"' "$QUIVER_CART"
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$quiver_colors" -ge 2 ] ||
   fail "$QUIVER_CART should vary colors per arrow"
+quiver_head_colors=$(grep -o 'class="quiver-head"[^>]*fill="[^"]*"' "$QUIVER_CART" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$quiver_head_colors" -eq 2 ] ||
+  fail "$QUIVER_CART should vary head colors"
+quiver_head_edges=$(grep -o 'class="quiver-head"[^>]*stroke="[^"]*"' "$QUIVER_CART" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$quiver_head_edges" -eq 2 ] ||
+  fail "$QUIVER_CART should vary head outlines"
+grep -q 'class="quiver-shaft"[^>]*stroke-linecap="square"' "$QUIVER_CART" ||
+  fail "$QUIVER_CART should use square shaft caps"
 quiver_head_shapes=$(grep -o 'class="quiver-head" points="[^"]*"' "$QUIVER_CART" |
   sort -u | wc -l | tr -d ' ')
 [ "$quiver_head_shapes" -ge 3 ] ||

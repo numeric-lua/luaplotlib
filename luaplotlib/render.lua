@@ -1198,6 +1198,10 @@ local function render_quiver(series, map_x, map_y, buf)
 
   for _, entry in ipairs(entries) do
     local color = style.colors and style.colors[entry.index] or style.color
+    local shaft_color = style.shaftcolors and
+      style.shaftcolors[entry.index] or color
+    local head_color = style.headcolors and
+      style.headcolors[entry.index] or color
     local entry_linewidth = style.linewidths and
       style.linewidths[entry.index] or style.linewidth
     local entry_alpha = style.alphas and style.alphas[entry.index] or
@@ -1227,22 +1231,31 @@ local function render_quiver(series, map_x, map_y, buf)
       util.fmt(entry.y), util.fmt(angle))
     if entry_linewidth > 0 and length - head > 1e-9 then
       buf[#buf + 1] = string.format(
-        '    <line class="quiver-shaft" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
+        '    <line class="quiver-shaft" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="%s"%s/>',
         util.fmt(tail_x), util.fmt(tail_y), util.fmt(neck_x),
-        util.fmt(neck_y), color, util.fmt(entry_linewidth),
-        entry_stroke)
+        util.fmt(neck_y), shaft_color, util.fmt(entry_linewidth),
+        style.capstyle or "round", entry_stroke)
     end
     if head > 1e-9 then
       local entry_headwidth = style.headwidths and
         style.headwidths[entry.index] or style.headwidth
       local half = head * (entry_headwidth or 0.9) / 2
       local px, py = -uy * half, ux * half
+      local head_edge = style.headedgecolors and
+        style.headedgecolors[entry.index]
+      local head_outline = ""
+      if head_edge ~= nil then
+        local head_width = style.headedgewidths and
+          style.headedgewidths[entry.index] or style.headedgewidth or 1
+        head_outline = string.format(' stroke="%s" stroke-width="%s"%s',
+          head_edge, util.fmt(head_width), entry_stroke)
+      end
       buf[#buf + 1] = string.format(
-        '    <polygon class="quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
+        '    <polygon class="quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
         util.fmt(tip_x), util.fmt(tip_y),
         util.fmt(neck_x + px), util.fmt(neck_y + py),
         util.fmt(neck_x - px), util.fmt(neck_y - py),
-        color, entry_fill)
+        head_color, entry_fill, head_outline)
     end
     buf[#buf + 1] = '   </g>'
   end

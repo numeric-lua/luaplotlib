@@ -240,6 +240,7 @@ local test_files = {
   "test_broken_barh_styles.lua",
   "test_polar_bar_values.lua",
   "test_polar_bar_label_style.lua",
+  "test_quiver_arrow_style.lua",
   "test_axes_style.lua",
   "test_polar_axes_style.lua",
   "test_polar_axes_style_extra.lua",

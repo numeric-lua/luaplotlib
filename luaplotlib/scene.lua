@@ -51,6 +51,14 @@ local function copy_style(style)
     headwidth = style.headwidth,
     headwidths = style.headwidths and copy_array(style.headwidths) or nil,
     heads = style.heads and copy_array(style.heads) or nil,
+    shaftcolors = style.shaftcolors and copy_array(style.shaftcolors) or nil,
+    headcolors = style.headcolors and copy_array(style.headcolors) or nil,
+    headedgecolors = style.headedgecolors and
+      copy_array(style.headedgecolors) or nil,
+    headedgewidth = style.headedgewidth,
+    headedgewidths = style.headedgewidths and
+      copy_array(style.headedgewidths) or nil,
+    capstyle = style.capstyle,
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
     markerfacecolors = style.markerfacecolors and
       copy_array(style.markerfacecolors) or nil,

@@ -377,6 +377,11 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `head` | number ≥ 0 or per-vector array, SVG user units | `5` |
 | `headwidth` | number ≥ 0 or per-vector array, relative to `head` | `0.9` |
 | `alpha` | number or per-vector array in [0, 1] | `1` |
+| `shaftcolors` | per-vector shaft colors | `color` |
+| `headcolors` | per-vector head fills | `color` |
+| `headedgecolors` | per-vector head outlines | no outline |
+| `headedgewidth` | number ≥ 0 or per-vector array | `1` |
+| `capstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 
 Large fields are decimated deterministically: when the input has more vectors

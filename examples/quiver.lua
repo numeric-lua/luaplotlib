@@ -39,6 +39,8 @@ local arrow_widths = {}
 local arrow_heads = {}
 local arrow_headwidths = {}
 local arrow_alphas = {}
+local shaft_colors, head_colors = {}, {}
+local head_edges, head_edge_widths = {}, {}
 local index = 0
 for row = 0, 6 do
   for column = 0, 8 do
@@ -55,6 +57,10 @@ for row = 0, 6 do
     arrow_heads[index] = 4 + ((row + column) % 4)
     arrow_headwidths[index] = 0.7 + 0.2 * ((row + column) % 4)
     arrow_alphas[index] = 0.45 + 0.1 * ((row + column) % 6)
+    shaft_colors[index] = (row + column) % 2 == 0 and "#0c4a6e" or "#7c2d12"
+    head_colors[index] = (row + column) % 2 == 0 and "#38bdf8" or "#fbbf24"
+    head_edges[index] = (row + column) % 2 == 0 and "#082f49" or "#78350f"
+    head_edge_widths[index] = 0.6 + 0.2 * ((row + column) % 3)
   end
 end
 
@@ -67,6 +73,11 @@ fig:quiver(x, y, u, v, {
   headwidth = arrow_headwidths,
   linewidth = arrow_widths,
   alpha = arrow_alphas,
+  shaftcolors = shaft_colors,
+  headcolors = head_colors,
+  headedgecolors = head_edges,
+  headedgewidth = head_edge_widths,
+  capstyle = "square",
   max_arrows = 128,
 })
 fig:title("luaplotlib: Cartesian quiver")

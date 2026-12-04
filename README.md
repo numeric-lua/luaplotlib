@@ -513,7 +513,19 @@ fig:hist(values, { edgecolors = per_bin_colors })
 ```
 
 `showbox`, `showwhiskers`, and `showcaps` toggle boxplot components. Quiver
-`headwidth` controls the full head width relative to `head`. Legend
+`headwidth` controls the full head width relative to `head`. Quiver shafts and
+heads can be styled independently:
+
+```lua
+fig:quiver(x, y, u, v, {
+  shaftcolors = per_arrow_shafts,
+  headcolors = per_arrow_heads,
+  headedgecolors = per_arrow_edges,
+  headedgewidth = per_arrow_edge_widths,
+  capstyle = "square",
+})
+```
+ Legend
 `title_fontsize` styles the title independently from `fontsize`. `edgecolors`
 supplies one outline color per bar, per horizontal bar, or per histogram bin.
 

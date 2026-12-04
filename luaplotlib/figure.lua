@@ -504,6 +504,11 @@ local QUIVER_OPTIONS = {
   label = true,
   linewidth = true,
   alpha = true,
+  shaftcolors = true,
+  headcolors = true,
+  headedgecolors = true,
+  headedgewidth = true,
+  capstyle = true,
   head = true,
   headwidth = true,
   scale = true,
@@ -1351,6 +1356,42 @@ function Figure:quiver(x, y, u, v, opts)
     end
     style_opts.alpha = alphas[1]
   end
+  local function color_array(value, name)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= count then
+      fail(name .. " must match the number of vectors")
+    end
+    local checked = {}
+    for index = 1, count do
+      checked[index] = util.check_color(value[index],
+        name .. "[" .. index .. "]")
+    end
+    return checked
+  end
+  local shaftcolors = color_array(opts.shaftcolors, "quiver shaftcolors")
+  local headcolors = color_array(opts.headcolors, "quiver headcolors")
+  local headedgecolors = color_array(opts.headedgecolors,
+    "quiver headedgecolors")
+  local headedgewidths
+  local headedgewidth = 1
+  if type(opts.headedgewidth) == "table" then
+    if #opts.headedgewidth ~= count then
+      fail("quiver headedgewidth must match the number of vectors")
+    end
+    headedgewidths = {}
+    for index = 1, count do
+      headedgewidths[index] = util.check_number(opts.headedgewidth[index],
+        "quiver headedgewidth[" .. index .. "]", 0)
+    end
+    headedgewidth = headedgewidths[1]
+  elseif opts.headedgewidth ~= nil then
+    headedgewidth = util.check_number(opts.headedgewidth,
+      "quiver headedgewidth", 0)
+  end
+  local capstyle = opts.capstyle or "round"
+  if capstyle ~= "round" and capstyle ~= "butt" and capstyle ~= "square" then
+    fail("quiver capstyle must be round, butt, or square")
+  end
   local style = checked_style(self, style_opts, "quiver")
   style.linewidth = linewidth
   style.linewidths = point_linewidths
@@ -1360,6 +1401,12 @@ function Figure:quiver(x, y, u, v, opts)
   style.headwidths = headwidths
   style.colors = point_colors
   style.alphas = alphas
+  style.shaftcolors = shaftcolors
+  style.headcolors = headcolors
+  style.headedgecolors = headedgecolors
+  style.headedgewidth = headedgewidth
+  style.headedgewidths = headedgewidths
+  style.capstyle = capstyle
 
   self._series[#self._series + 1] = {
     kind = "quiver",
