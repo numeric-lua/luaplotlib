@@ -36,6 +36,7 @@ end
 local sectors = 12
 local theta, radius, colors = {}, {}, {}
 local edge_colors, line_widths, alphas = {}, {}, {}
+local line_styles, edge_alphas, value_colors = {}, {}, {}
 local palette = { "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728" }
 local edges = { "#0c4a6e", "#7c2d12", "#14532d", "#7f1d1d" }
 for i = 1, sectors do
@@ -45,6 +46,9 @@ for i = 1, sectors do
   edge_colors[i] = edges[(i - 1) % #edges + 1]
   line_widths[i] = 1 + ((i - 1) % 3)
   alphas[i] = 0.65 + 0.35 * ((i - 1) % 4) / 3
+  line_styles[i] = ({ "solid", "dashed", "dotted" })[(i - 1) % 3 + 1]
+  edge_alphas[i] = 0.55 + 0.45 * ((i - 1) % 3) / 2
+  value_colors[i] = "#1f2937"
 end
 
 local fig = plt.figure({ width = 620, height = 620, dpi = 100 })
@@ -54,8 +58,13 @@ fig:polar_bar(theta, radius, {
   label = "radial bars",
   edgecolors = edge_colors,
   linewidth = line_widths,
+  linestyles = line_styles,
+  edgealphas = edge_alphas,
   alpha = alphas,
   show_values = true,
+  valuecolors = value_colors,
+  valuealpha = 0.9,
+  valueoffset = 2,
   valuecolor = "#1f2937",
   valuesize = 9,
   valueweight = "bold",

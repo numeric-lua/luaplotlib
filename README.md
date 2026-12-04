@@ -685,6 +685,18 @@ fig:polar_bar(theta, r, {
 
 `valueformat` accepts a `string.format` pattern or a function.
 
+Polar bar outlines and labels can also vary per bar:
+
+```lua
+fig:polar_bar(theta, r, {
+  show_values = true,
+  linestyles = { "solid", "dashed", "dotted" },
+  edgealphas = per_bar_edge_alphas,
+  valuecolors = per_bar_label_colors,
+  valuealpha = 0.9, valueoffset = 2,
+})
+```
+
 Tick/annotation/legend weights, per-bar heights, and per-row event styles are
 also available:
 

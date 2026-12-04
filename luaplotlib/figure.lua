@@ -62,11 +62,16 @@ local POLAR_BAR_OPTIONS = {
   edgecolor = true,
   edgecolors = true,
   linewidth = true,
+  linestyles = true,
+  edgealphas = true,
   show_values = true,
   valuecolor = true,
+  valuecolors = true,
   valuesize = true,
   valueweight = true,
   valueformat = true,
+  valuealpha = true,
+  valueoffset = true,
   degrees = true,
   theta_unit = true,
 }
@@ -1742,6 +1747,42 @@ function Figure:polar_bar(theta, r, opts)
   elseif opts.alpha ~= nil then
     alpha = util.check_alpha(opts.alpha, "polar bar alpha")
   end
+  local linestyles
+  if opts.linestyles ~= nil then
+    if type(opts.linestyles) ~= "table" or #opts.linestyles ~= #tv then
+      fail("polar bar linestyles must have one style per bar")
+    end
+    linestyles = {}
+    for index = 1, #opts.linestyles do
+      local value = opts.linestyles[index]
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail("polar bar linestyles must be solid, dashed, or dotted")
+      end
+      linestyles[index] = value
+    end
+  end
+  local edgealphas
+  if opts.edgealphas ~= nil then
+    if type(opts.edgealphas) ~= "table" or #opts.edgealphas ~= #tv then
+      fail("polar bar edgealphas must have one value per bar")
+    end
+    edgealphas = {}
+    for index = 1, #opts.edgealphas do
+      edgealphas[index] = util.check_alpha(opts.edgealphas[index],
+        "polar bar edgealphas[" .. index .. "]")
+    end
+  end
+  local valuecolors
+  if opts.valuecolors ~= nil then
+    if type(opts.valuecolors) ~= "table" or #opts.valuecolors ~= #tv then
+      fail("polar bar valuecolors must have one color per bar")
+    end
+    valuecolors = {}
+    for index = 1, #opts.valuecolors do
+      valuecolors[index] = util.check_color(opts.valuecolors[index],
+        "polar bar valuecolors[" .. index .. "]")
+    end
+  end
   local style_opts = opts
   if bar_colors ~= nil or type(opts.alpha) == "table" then
     style_opts = {}
@@ -1755,6 +1796,8 @@ function Figure:polar_bar(theta, r, opts)
   style.edgecolors = edgecolors
   style.alpha = alpha
   style.alphas = alphas
+  style.linestyles = linestyles
+  style.edgealphas = edgealphas
 
   local show_values = opts.show_values == true
   if opts.show_values ~= nil then
@@ -1780,6 +1823,15 @@ function Figure:polar_bar(theta, r, opts)
       fail("polar bar valueformat must be a format string or function")
     end
   end
+  local valuealpha = 1
+  if opts.valuealpha ~= nil then
+    valuealpha = util.check_alpha(opts.valuealpha, "polar bar valuealpha")
+  end
+  local valueoffset = 0
+  if opts.valueoffset ~= nil then
+    valueoffset = util.check_number(opts.valueoffset,
+      "polar bar valueoffset", 0)
+  end
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
@@ -1793,6 +1845,9 @@ function Figure:polar_bar(theta, r, opts)
     valuesize = valuesize,
     valueweight = valueweight,
     valueformat = valueformat,
+    valuecolors = valuecolors,
+    valuealpha = valuealpha,
+    valueoffset = valueoffset,
     style = style,
   }
   return self

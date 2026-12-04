@@ -115,8 +115,20 @@ polar_bar_values=$(grep -o 'class="polar-bar-value"' "$POLAR_BARS" | wc -l |
   tr -d ' ')
 [ "$polar_bar_values" -ge 3 ] ||
   fail "$POLAR_BARS should label its bars"
-grep -q 'class="polar-bar-value"[^>]*font-size="9"[^>]*fill="#1f2937" font-weight="bold"' "$POLAR_BARS" ||
+grep -q 'class="polar-bar-value"[^>]*font-size="9"[^>]*fill="#1f2937"[^>]*font-weight="bold"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should style its value labels"
+grep -q 'class="polar-bar"[^>]*stroke-dasharray="6 4"' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should dash one bar outline"
+grep -q 'class="polar-bar"[^>]*stroke-dasharray="2 3"' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should dot one bar outline"
+polar_bar_edges_alpha=$(grep -o 'class="polar-bar"[^>]*stroke-opacity="[^"]*"' "$POLAR_BARS" |
+  sed -E 's/.*stroke-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$polar_bar_edges_alpha" -ge 2 ] ||
+  fail "$POLAR_BARS should vary edge opacity"
+polar_bar_value_alphas=$(grep -o 'class="polar-bar-value"[^>]*fill-opacity="[^"]*"' "$POLAR_BARS" |
+  wc -l | tr -d ' ')
+[ "$polar_bar_value_alphas" -eq 12 ] ||
+  fail "$POLAR_BARS should fade all value labels"
 
 # direction and magnitude, while staying under the configured field cap.
 QUIVER=examples/output/polar-quiver.svg

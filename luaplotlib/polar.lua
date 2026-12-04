@@ -624,28 +624,36 @@ local function render_bar(series, figure, cfg, geom, buf)
       local bar_width = style.linewidths and style.linewidths[index] or
         style.linewidth or 1
       local bar_alpha = style.alphas and style.alphas[index] or style.alpha
-      local bar_opacity = ""
-      if bar_alpha < 1 then
-        local alpha = util.fmt(bar_alpha)
-        bar_opacity = string.format(
-          ' fill-opacity="%s" stroke-opacity="%s"', alpha, alpha)
+      local fill_opacity = bar_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(bar_alpha)) or ""
+      local edge_alpha = style.edgealphas and style.edgealphas[index] or
+        bar_alpha
+      local stroke_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+      local bar_style = style.linestyles and style.linestyles[index]
+      local dash = ""
+      if bar_style == "dashed" then
+        dash = ' stroke-dasharray="6 4"'
+      elseif bar_style == "dotted" then
+        dash = ' stroke-dasharray="2 3"'
       end
       local radius = geom.radius * value / cfg.rmax
       if width >= 2 * math.pi - 1e-9 then
         buf[#buf + 1] = string.format(
-          '   <circle class="polar-bar" cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="%s"%s/>',
+          '   <circle class="polar-bar" cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
           util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(radius), color,
-          bar_edge, util.fmt(bar_width), bar_opacity)
+          bar_edge, util.fmt(bar_width), fill_opacity, stroke_opacity, dash)
       else
         local x1, y1 = M.point(figure, cfg, geom, series.theta[index], value)
         local x2, y2 = M.point(figure, cfg, geom,
           series.theta[index] + width, value)
         local large = width > math.pi and 1 or 0
         buf[#buf + 1] = string.format(
-          '   <path class="polar-bar" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s/>',
+          '   <path class="polar-bar" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
           util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(x1), util.fmt(y1),
           util.fmt(radius), util.fmt(radius), large, sweep, util.fmt(x2),
-          util.fmt(y2), color, bar_edge, util.fmt(bar_width), bar_opacity)
+          util.fmt(y2), color, bar_edge, util.fmt(bar_width), fill_opacity,
+          stroke_opacity, dash)
       end
       if series.show_values then
         local text_x, text_y
@@ -656,12 +664,26 @@ local function render_bar(series, figure, cfg, geom, buf)
             series.theta[index] + width / 2, value)
           text_y = text_y + 4
         end
+        local offset = series.valueoffset or 0
+        if offset > 0 and width < 2 * math.pi - 1e-9 then
+          local dx, dy = text_x - geom.cx, text_y - geom.cy
+          local length = math.sqrt(dx * dx + dy * dy)
+          if length > 1e-9 then
+            text_x = text_x + dx / length * offset
+            text_y = text_y + dy / length * offset
+          end
+        end
         local weight = (series.valueweight or "normal") ~= "normal" and
           string.format(' font-weight="%s"', series.valueweight) or ""
+        local value_color = series.valuecolors and series.valuecolors[index] or
+          series.valuecolor or TEXT_COLOR
+        local value_alpha = series.valuealpha or 1
+        local value_opacity = value_alpha < 1 and
+          string.format(' fill-opacity="%s"', util.fmt(value_alpha)) or ""
         buf[#buf + 1] = string.format(
-          '   <text class="polar-bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s>%s</text>',
+          '   <text class="polar-bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s%s>%s</text>',
           util.fmt(text_x), util.fmt(text_y),
-          util.fmt(series.valuesize or 10), series.valuecolor or TEXT_COLOR,
+          util.fmt(series.valuesize or 10), value_color, value_opacity,
           weight, util.escape_xml(polar_bar_value_text(series, value)))
       end
     end
@@ -2827,6 +2849,7 @@ local function copy_style(style)
     edgecolors = style.edgecolors and copy_array(style.edgecolors) or nil,
     linewidths = style.linewidths and copy_array(style.linewidths) or nil,
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
+    edgealphas = style.edgealphas and copy_array(style.edgealphas) or nil,
     markerangles = style.markerangles and copy_array(style.markerangles) or nil,
     headwidth = style.headwidth,
     headwidths = style.headwidths and copy_array(style.headwidths) or nil,
@@ -3185,6 +3208,10 @@ function M.to_scene(figure)
       copy.valuesize = series.valuesize or 10
       copy.valueweight = series.valueweight or "normal"
       copy.valueformat = series.valueformat
+      copy.valuecolors = series.valuecolors and
+        copy_array(series.valuecolors) or nil
+      copy.valuealpha = series.valuealpha or 1
+      copy.valueoffset = series.valueoffset or 0
     elseif series.kind == "errorbar" then
       copy.rerr = copy_array(series.rerr)
       if series.thetaerr ~= nil then

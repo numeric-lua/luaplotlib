@@ -217,8 +217,10 @@ behave like Cartesian bars. `edgecolors`, `linewidth`, and `alpha` may be one
 value or one per bar; `color` and `colors` cannot be combined.
 `show_values` labels each positive bar at its mid-angle. `valuecolor`,
 `valuesize`, and `valueweight` style those labels; `valueformat` accepts a
-`string.format` pattern or a function. Scenes export the resolved label
-options. `degrees`/`theta_unit` are accepted as in `fig:polar`.
+`string.format` pattern or a function. `valuecolors`, `valuealpha`, and
+`valueoffset` vary label color/opacity per bar and move labels radially in SVG
+units. `linestyles` and `edgealphas` vary outlines per bar. Scenes export the
+resolved style and label options. `degrees`/`theta_unit` are accepted as in `fig:polar`.
 
 ### `fig:polar_heatmap(values, opts)` / `fig:polar_pcolormesh(values, opts)`
 
@@ -1710,7 +1712,8 @@ includes, but is not limited to:
 - invalid stackplot per-series opacity, edge, width, style, or hatch arrays
 - invalid errorbar error styles/caps/opacity or per-point marker color arrays
 - invalid polar errorbar error styles/caps/opacity or marker color arrays
-- invalid polar bar value-label colors, sizes, weights, or formats
+- invalid polar bar value-label colors, sizes, weights, formats, opacity, or offsets
+- invalid polar bar per-bar outline styles/opacity or label color arrays
 - invalid bar/barh error line styles or cap styles
 - invalid colorbar width/tick/title sizes or colors
 - invalid colorbar frame widths/colors or spacing values
