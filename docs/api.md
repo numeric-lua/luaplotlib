@@ -1721,7 +1721,7 @@ includes, but is not limited to:
 - invalid polar bar per-bar outline styles/opacity or label color arrays
 - invalid bar/barh error line styles or cap styles
 - invalid colorbar width/tick/title sizes or colors
-- invalid colorbar frame widths/colors or spacing values
+- invalid colorbar frame widths/colors/spacing, tick formats, weights, rotation, or opacity
 - invalid legend label/title colors, opacity, frame widths, spacing values, or handle styles
 - invalid bar/barh align values
 - violin bandwidth arrays with wrong lengths or non-positive values
@@ -1828,16 +1828,24 @@ the figure for chaining.
 | `labelcolor` | color string | `#222222` |
 | `framecolor` | color string | `#333333` |
 | `framelinewidth` | number ≥ 0 | `1` |
+| `framealpha` | number in [0, 1] | `1` |
 | `ticklength` | number ≥ 0 | `4` |
 | `labelpad` | number ≥ 0 | `4` |
 | `titlepad` | number ≥ 0 | `14` |
+| `tickformat` | `string.format` pattern or function | tick formatting |
+| `tickweight` | `"normal"` or `"bold"` | `"normal"` |
+| `titleweight` | `"normal"` or `"bold"` | `"normal"` |
+| `tickrotation` | number, degrees | `0` |
 
 `width` also adjusts the reserved right margin. Tick marks and tick labels use
 `ticksize`/`tickcolor`; the rotated colorbar title uses
 `labelsize`/`labelcolor`. `framecolor`/`framelinewidth` style the frame,
 `ticklength` sets tick mark length, `labelpad` separates ticks from labels, and
-`titlepad` separates labels from the title. The same settings apply to Cartesian value colorbars
-and the polar heatmap/contour colorbar, and scenes export `colorbar_style`.
+`titlepad` separates labels from the title, `tickformat` formats numeric
+labels, `tickweight`/`titleweight` control font weight, `tickrotation` rotates
+labels, and `framealpha` fades the frame. The same settings apply to Cartesian
+value colorbars and the polar heatmap/contour colorbar, and scenes export
+`colorbar_style`.
 
 ## Axes styling
 

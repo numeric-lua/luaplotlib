@@ -925,6 +925,16 @@ grep -q 'class="colorbar-frame"[^>]*stroke="#7c2d12" stroke-width="2"' "$IMSHOW"
   fail "$IMSHOW should style its colorbar frame"
 grep -q 'class="colorbar-tick" x1="[^"]*" y1="[^"]*" x2="[^"]*" y2="[^"]*"' "$IMSHOW" ||
   fail "$IMSHOW should draw colorbar ticks"
+grep -q 'class="colorbar-label"[^>]*font-weight="bold"' "$IMSHOW" ||
+  fail "$IMSHOW should bold its colorbar labels"
+grep -q 'class="colorbar-title"[^>]*font-weight="bold"' "$IMSHOW" ||
+  fail "$IMSHOW should bold its colorbar title"
+grep -q 'class="colorbar-label"[^>]*transform="rotate([^)]*)"' "$IMSHOW" ||
+  fail "$IMSHOW should rotate its colorbar labels"
+grep -q 'class="colorbar-label"[^>]*>0.25</text>' "$IMSHOW" ||
+  fail "$IMSHOW should format colorbar labels"
+grep -q 'class="colorbar-frame"[^>]*stroke-opacity="0.65"' "$IMSHOW" ||
+  fail "$IMSHOW should fade its colorbar frame"
 
 # Asymmetric error bars must expose both modes.
 ERRORBAR=examples/output/errorbar.svg

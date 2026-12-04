@@ -1150,8 +1150,10 @@ function Figure.new(opts)
     _colorbar_style = {
       width = 16, ticksize = 10, tickcolor = "#222222",
       labelsize = 11, labelcolor = "#222222",
-      framecolor = "#333333", framelinewidth = 1,
+      framecolor = "#333333", framelinewidth = 1, framealpha = 1,
       ticklength = 4, labelpad = 4, titlepad = 14,
+      tickformat = nil, tickweight = "normal",
+      titleweight = "normal", tickrotation = 0,
     },
     _title = nil,
     _title_loc = "center",
@@ -7459,8 +7461,10 @@ function Figure:colorbar_style(opts)
   opts = util.check_options(opts, {
     width = true, ticksize = true, tickcolor = true,
     labelsize = true, labelcolor = true,
-    framecolor = true, framelinewidth = true,
+    framecolor = true, framelinewidth = true, framealpha = true,
     ticklength = true, labelpad = true, titlepad = true,
+    tickformat = true, tickweight = true, titleweight = true,
+    tickrotation = true,
   }, "colorbar_style")
   if opts.width ~= nil then
     self._colorbar_style.width = util.check_number(opts.width,
@@ -7501,6 +7505,33 @@ function Figure:colorbar_style(opts)
   if opts.titlepad ~= nil then
     self._colorbar_style.titlepad = util.check_number(opts.titlepad,
       "colorbar titlepad", 0)
+  end
+  if opts.framealpha ~= nil then
+    self._colorbar_style.framealpha = util.check_alpha(opts.framealpha,
+      "colorbar framealpha")
+  end
+  if opts.tickformat ~= nil then
+    if type(opts.tickformat) ~= "string" and
+        type(opts.tickformat) ~= "function" then
+      fail("colorbar tickformat must be a format string or function")
+    end
+    self._colorbar_style.tickformat = opts.tickformat
+  end
+  if opts.tickweight ~= nil then
+    if opts.tickweight ~= "normal" and opts.tickweight ~= "bold" then
+      fail("colorbar tickweight must be 'normal' or 'bold'")
+    end
+    self._colorbar_style.tickweight = opts.tickweight
+  end
+  if opts.titleweight ~= nil then
+    if opts.titleweight ~= "normal" and opts.titleweight ~= "bold" then
+      fail("colorbar titleweight must be 'normal' or 'bold'")
+    end
+    self._colorbar_style.titleweight = opts.titleweight
+  end
+  if opts.tickrotation ~= nil then
+    self._colorbar_style.tickrotation = util.check_number(opts.tickrotation,
+      "colorbar tickrotation")
   end
   return self
 end
