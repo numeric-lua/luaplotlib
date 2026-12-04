@@ -1733,7 +1733,7 @@ includes, but is not limited to:
 - invalid 3-D line styles, marker names, opacity, tick counts, or box flags
 - invalid 3-D title/label/tick sizes, colors, weights, or box widths
 - invalid 3-D per-point line/scatter arrays or non-positive sizes
-- invalid Cartesian spine/tick colors, widths, or lengths
+- invalid Cartesian spine styles, tick widths/lengths, minor ticks, or label padding
 - invalid polar frame/grid colors, widths, styles, opacity, or tick typography
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
 - pie text style arrays with wrong lengths or invalid colors/weights
@@ -1847,12 +1847,17 @@ and the polar heatmap/contour colorbar, and scenes export `colorbar_style`.
 | --- | --- | --- |
 | `spinecolor` | color string | `#333333` |
 | `spinelinewidth` | number ≥ 0 | `1` |
+| `spinelinstyles` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `tickcolor` | color string | `#333333` |
 | `tickwidth` | number ≥ 0 | `1` |
 | `ticklength` | number ≥ 0 | `5` |
+| `minortickcolor` | color string | `tickcolor` |
+| `minortickwidth` | number ≥ 0 | `tickwidth` |
+| `minorticklength` | number ≥ 0 | 60% of `ticklength` |
+| `ticklabelpad` | number ≥ 0 | `0` |
 
-Major tick length and the corresponding label offsets use `ticklength`; minor
-ticks use 60% of it. Twin axes inherit the same style. Scenes export
+Major tick length and the corresponding label offsets use `ticklength`;
+`ticklabelpad` adds extra distance between ticks and labels. Twin axes inherit the same style. Scenes export
 `axes_style`.
 
 ## Polar axes styling

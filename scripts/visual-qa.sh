@@ -637,6 +637,10 @@ grep -q 'class="spine"[^>]*stroke="#475569" stroke-width="1.5"' "$LINE" ||
   fail "$LINE should style its axes spines"
 grep -q 'class="tick-mark"[^>]*stroke="#64748b" stroke-width="1.4"' "$LINE" ||
   fail "$LINE should style its tick marks"
+grep -q 'class="spine"[^>]*stroke-dasharray="6 4"' "$LINE" ||
+  fail "$LINE should dash its spines"
+grep -q 'class="minor-tick-mark"[^>]*stroke="#94a3b8" stroke-width="1.2"' "$LINE" ||
+  fail "$LINE should style its minor tick marks"
 grep -q 'class="tick-label"[^>]*font-weight="bold"' "$LINE" ||
   fail "$LINE should render bold tick labels"
 grep -q 'class="tick-label"[^>]*font-size="12" fill="#334155"' "$LINE" ||

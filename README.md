@@ -1095,7 +1095,9 @@ fig:axes_style({
 
 `spinecolor`/`spinelinewidth` style the axes spines;
 `tickcolor`/`tickwidth` style major and minor tick marks; `ticklength`
-controls major tick length and label offsets.
+controls major tick length and label offsets. `spinelinstyles` accepts
+solid/dashed/dotted. `minortickcolor`/`minortickwidth`/`minorticklength`
+override minor ticks independently, and `ticklabelpad` adds extra label gap.
 
 Polar frames, grids, and tick labels have their own styling:
 

@@ -3564,12 +3564,23 @@ function M.to_svg(fig)
   local tick_color = axes_style.tickcolor or AXIS_COLOR
   local tick_width = util.fmt(axes_style.tickwidth or 1)
   local tick_length = axes_style.ticklength or 5
+  local spine_dash = ""
+  if axes_style.spinelinstyles == "dashed" then
+    spine_dash = ' stroke-dasharray="6 4"'
+  elseif axes_style.spinelinstyles == "dotted" then
+    spine_dash = ' stroke-dasharray="2 3"'
+  end
+  local minor_color = axes_style.minortickcolor or tick_color
+  local minor_width = util.fmt(axes_style.minortickwidth or
+    axes_style.tickwidth or 1)
+  local minor_length = axes_style.minorticklength or tick_length * 0.6
+  local label_pad = axes_style.ticklabelpad or 0
 
   if twin ~= nil then
     add('  <g class="twin-axis">')
-    printf('   <path class="spine" d="M %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"/>',
+    printf('   <path class="spine" d="M %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"%s/>',
       util.fmt(geom.right), util.fmt(geom.top), util.fmt(geom.right),
-      util.fmt(geom.bottom), spine_color, spine_width)
+      util.fmt(geom.bottom), spine_color, spine_width, spine_dash)
     for _, tick in ipairs(twin_y_display) do
       local y = map_y2(tick.value)
       printf('   <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
@@ -3580,10 +3591,10 @@ function M.to_svg(fig)
       local transform = ""
       if rotation ~= 0 then
         transform = string.format(' transform="rotate(%d %s %s)"', rotation,
-          util.fmt(geom.right + tick_length + 4), util.fmt(y + 4))
+          util.fmt(geom.right + tick_length + 4 + label_pad), util.fmt(y + 4))
       end
       printf('   <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start"%s%s>%s</text>',
-        util.fmt(geom.right + tick_length + 4), util.fmt(y + 4),
+        util.fmt(geom.right + tick_length + 4 + label_pad), util.fmt(y + 4),
         util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
         transform, tick_weight_attr, util.escape_xml(tick.label))
     end
@@ -3605,9 +3616,9 @@ function M.to_svg(fig)
 
   if twiny ~= nil then
     add('  <g class="twiny-axis">')
-    printf('   <path class="spine" d="M %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"/>',
+    printf('   <path class="spine" d="M %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"%s/>',
       util.fmt(geom.left), util.fmt(geom.top), util.fmt(geom.right),
-      util.fmt(geom.top), spine_color, spine_width)
+      util.fmt(geom.top), spine_color, spine_width, spine_dash)
     for _, value in ipairs(twiny_xaxis.ticks) do
       local x = map_x2(value)
       printf('   <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
@@ -3615,7 +3626,7 @@ function M.to_svg(fig)
         util.fmt(geom.top - tick_length), tick_color, tick_width)
       local label = format_value(value, twiny._xtick_format)
       printf('   <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',
-        util.fmt(x), util.fmt(geom.top - tick_length - 4),
+        util.fmt(x), util.fmt(geom.top - tick_length - 4 - label_pad),
         util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
         tick_weight_attr, util.escape_xml(label))
     end
@@ -3628,10 +3639,10 @@ function M.to_svg(fig)
   end
 
   add('  <g class="axes">')
-  printf('   <path class="spine" d="M %s %s L %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"/>',
+  printf('   <path class="spine" d="M %s %s L %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"%s/>',
     util.fmt(geom.left), util.fmt(geom.top), util.fmt(geom.left),
     util.fmt(geom.bottom), util.fmt(geom.right), util.fmt(geom.bottom),
-    spine_color, spine_width)
+    spine_color, spine_width, spine_dash)
 
   add('   <g class="ticks x-ticks">')
   for _, tick in ipairs(x_display) do
@@ -3644,11 +3655,11 @@ function M.to_svg(fig)
     local anchor = "middle"
     if rotation ~= 0 then
       transform = string.format(' transform="rotate(%d %s %s)"', rotation,
-        util.fmt(x), util.fmt(geom.bottom + tick_length + 14))
+        util.fmt(x), util.fmt(geom.bottom + tick_length + 14 + label_pad))
       anchor = rotation > 0 and "end" or "start"
     end
     printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s>%s</text>',
-      util.fmt(x), util.fmt(geom.bottom + tick_length + 14),
+      util.fmt(x), util.fmt(geom.bottom + tick_length + 14 + label_pad),
       util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
       anchor, transform, tick_weight_attr, util.escape_xml(tick.label))
   end
@@ -3657,7 +3668,7 @@ function M.to_svg(fig)
       local x = map_x(value)
       printf('    <line class="minor-tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
         util.fmt(x), util.fmt(geom.bottom), util.fmt(x),
-        util.fmt(geom.bottom + tick_length * 0.6), tick_color, tick_width)
+        util.fmt(geom.bottom + minor_length), minor_color, minor_width)
     end
   end
   add('   </g>')
@@ -3672,10 +3683,10 @@ function M.to_svg(fig)
     local transform = ""
     if rotation ~= 0 then
       transform = string.format(' transform="rotate(%d %s %s)"', rotation,
-        util.fmt(geom.left - tick_length - 4), util.fmt(y + 4))
+        util.fmt(geom.left - tick_length - 4 - label_pad), util.fmt(y + 4))
     end
     printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="end"%s%s>%s</text>',
-      util.fmt(geom.left - tick_length - 4), util.fmt(y + 4),
+      util.fmt(geom.left - tick_length - 4 - label_pad), util.fmt(y + 4),
       util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
       transform, tick_weight_attr, util.escape_xml(tick.label))
   end
@@ -3683,8 +3694,8 @@ function M.to_svg(fig)
     for _, value in ipairs(y_minor) do
       local y = map_y(value)
       printf('    <line class="minor-tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
-        util.fmt(geom.left - tick_length * 0.6), util.fmt(y),
-        util.fmt(geom.left), util.fmt(y), tick_color, tick_width)
+        util.fmt(geom.left - minor_length), util.fmt(y),
+        util.fmt(geom.left), util.fmt(y), minor_color, minor_width)
     end
   end
   add('   </g>')

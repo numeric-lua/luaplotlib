@@ -187,6 +187,11 @@ function M.from_figure(figure)
       tickcolor = (figure._axes_style or {}).tickcolor or "#333333",
       tickwidth = (figure._axes_style or {}).tickwidth or 1,
       ticklength = (figure._axes_style or {}).ticklength or 5,
+      spinelinstyles = (figure._axes_style or {}).spinelinstyles or "solid",
+      minortickcolor = (figure._axes_style or {}).minortickcolor,
+      minortickwidth = (figure._axes_style or {}).minortickwidth,
+      minorticklength = (figure._axes_style or {}).minorticklength,
+      ticklabelpad = (figure._axes_style or {}).ticklabelpad or 0,
     },
     colorbar_style = {
       width = (figure._colorbar_style or {}).width or 16,

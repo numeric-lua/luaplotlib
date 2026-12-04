@@ -77,8 +77,10 @@ fig:ticklabelsize(12)
 fig:ticklabelcolor("#334155")
 fig:ticklabelweight("bold")
 fig:axes_style({
-  spinecolor = "#475569", spinelinewidth = 1.5,
+  spinecolor = "#475569", spinelinewidth = 1.5, spinelinstyles = "dashed",
   tickcolor = "#64748b", tickwidth = 1.4, ticklength = 7,
+  minortickcolor = "#94a3b8", minortickwidth = 1.2, minorticklength = 4,
+  ticklabelpad = 3,
 })
 fig:minorticks(true)
 fig:grid(true, { minor = true })

@@ -1142,7 +1142,10 @@ function Figure.new(opts)
     },
     _axes_style = {
       spinecolor = "#333333", spinelinewidth = 1,
+      spinelinstyles = "solid",
       tickcolor = "#333333", tickwidth = 1, ticklength = 5,
+      minortickcolor = nil, minortickwidth = nil, minorticklength = nil,
+      ticklabelpad = 0,
     },
     _colorbar_style = {
       width = 16, ticksize = 10, tickcolor = "#222222",
@@ -7400,8 +7403,10 @@ end
 
 function Figure:axes_style(opts)
   opts = util.check_options(opts, {
-    spinecolor = true, spinelinewidth = true,
+    spinecolor = true, spinelinewidth = true, spinelinstyles = true,
     tickcolor = true, tickwidth = true, ticklength = true,
+    minortickcolor = true, minortickwidth = true, minorticklength = true,
+    ticklabelpad = true,
   }, "axes_style")
   if opts.spinecolor ~= nil then
     self._axes_style.spinecolor = util.check_color(opts.spinecolor,
@@ -7422,6 +7427,30 @@ function Figure:axes_style(opts)
   if opts.ticklength ~= nil then
     self._axes_style.ticklength = util.check_number(opts.ticklength,
       "axes ticklength", 0)
+  end
+  if opts.spinelinstyles ~= nil then
+    if opts.spinelinstyles ~= "solid" and
+        opts.spinelinstyles ~= "dashed" and
+        opts.spinelinstyles ~= "dotted" then
+      fail("axes spinelinstyles must be solid, dashed, or dotted")
+    end
+    self._axes_style.spinelinstyles = opts.spinelinstyles
+  end
+  if opts.minortickcolor ~= nil then
+    self._axes_style.minortickcolor = util.check_color(opts.minortickcolor,
+      "axes minortickcolor")
+  end
+  if opts.minortickwidth ~= nil then
+    self._axes_style.minortickwidth = util.check_number(opts.minortickwidth,
+      "axes minortickwidth", 0)
+  end
+  if opts.minorticklength ~= nil then
+    self._axes_style.minorticklength = util.check_number(
+      opts.minorticklength, "axes minorticklength", 0)
+  end
+  if opts.ticklabelpad ~= nil then
+    self._axes_style.ticklabelpad = util.check_number(opts.ticklabelpad,
+      "axes ticklabelpad", 0)
   end
   return self
 end

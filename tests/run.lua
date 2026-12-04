@@ -242,6 +242,7 @@ local test_files = {
   "test_polar_bar_label_style.lua",
   "test_quiver_arrow_style.lua",
   "test_polar_quiver_arrow_style.lua",
+  "test_axes_style_minor.lua",
   "test_axes_style.lua",
   "test_polar_axes_style.lua",
   "test_polar_axes_style_extra.lua",
