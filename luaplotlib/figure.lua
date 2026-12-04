@@ -407,6 +407,10 @@ local BARH_OPTIONS = {
   align = true,
   linewidth = true,
   hatch = true,
+  hatches = true,
+  linestyles = true,
+  alphas = true,
+  edgealphas = true,
   alpha = true,
   edgecolor = true,
   edgecolors = true,
@@ -417,6 +421,7 @@ local BARH_OPTIONS = {
   valueweight = true,
   valueoffset = true,
   valueformat = true,
+  valuecolors = true,
   xerr = true,
   ecolor = true,
   elinewidth = true,
@@ -5744,6 +5749,39 @@ function Figure:barh(labels_or_y, values, opts)
   if align ~= "center" and align ~= "edge" then
     fail("barh align must be 'center' or 'edge'")
   end
+  local function per_bar(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #values_v then
+      fail(name .. " must have one value per bar")
+    end
+    local checked = {}
+    for i = 1, #value do
+      checked[i] = checker(value[i], name .. "[" .. i .. "]")
+    end
+    return checked
+  end
+  local barh_hatches = per_bar(opts.hatches, "barh hatches",
+    function(value, name)
+      if value == "none" then value = false end
+      if value ~= false and (type(value) ~= "string" or
+          not HATCH_TYPES[value]) then
+        fail(name .. " must be /, \\, |, -, +, x, ., o, none, or false")
+      end
+      return value
+    end)
+  local barh_linestyles = per_bar(opts.linestyles, "barh linestyles",
+    function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
+      end
+      return value
+    end)
+  local barh_alphas = per_bar(opts.alphas, "barh alphas", util.check_alpha)
+  local barh_edgealphas = per_bar(opts.edgealphas, "barh edgealphas",
+    util.check_alpha)
+  local barh_valuecolors = per_bar(opts.valuecolors, "barh valuecolors",
+    util.check_color)
+
   self._series[#self._series + 1] = {
     kind = "barh", x = values_v, y = positions, height = height,
     heights = heights, lefts = lefts, align = align,
@@ -5761,7 +5799,10 @@ function Figure:barh(labels_or_y, values, opts)
     valueformat = valueformat,
     style = { color = color, label = opts.label, alpha = alpha,
       edgecolor = edgecolor, edgecolors = edgecolors,
-      linewidth = linewidth, linewidths = linewidths, hatch = hatch },
+      linewidth = linewidth, linewidths = linewidths, hatch = hatch,
+      hatches = barh_hatches, linestyles = barh_linestyles,
+      alphas = barh_alphas, edgealphas = barh_edgealphas,
+      valuecolors = barh_valuecolors },
   }
   return self
 end

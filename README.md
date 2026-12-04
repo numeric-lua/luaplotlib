@@ -910,6 +910,9 @@ fig:bar(labels, values, {
 Flat lists apply to one series; for grouped/stacked bars, pass one list per
 series. `hatches` entries may be `false` or `"none"`.
 
+`barh` accepts the same per-bar `hatches`, `linestyles`, `alphas`,
+`edgealphas`, and `valuecolors` lists.
+
 KDE bandwidth, contour styles, and vector opacity are also array-aware:
 
 ```lua
@@ -1541,7 +1544,7 @@ opacity/edges, quiver head widths/line widths, event opacity, bar/bin outline
 colors/widths, pie opacity,
 pie text styling, axis-label/legend typography, independent legend title sizes,
 legend spacing, per-point scatter outline widths,
-error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin/per-bar histogram, bar, and stack styles,
+error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin/per-bar histogram, bar/barh, and stack styles,
 error-bar decimation, complementary ECDFs, per-bar
 multi-series colors, label padding, pie label/pct
 distances, hist2d empty cells, image alpha, aligned titles, expanded legend

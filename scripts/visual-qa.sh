@@ -1474,8 +1474,18 @@ grep -q '<pattern id="hatch-' "$BARH_HATCH" ||
   fail "$BARH_HATCH has no hatch pattern definition"
 barh_hatched=$(grep -o 'class="barh"[^>]*fill="url(#hatch-' "$BARH_HATCH" |
   wc -l | tr -d ' ')
-[ "$barh_hatched" -eq 4 ] ||
-  fail "$BARH_HATCH should fill four bars with a hatch pattern"
+[ "$barh_hatched" -eq 2 ] ||
+  fail "$BARH_HATCH should hatch two bars"
+barh_value_colors=$(grep -o 'class="barh-value"[^>]*fill="#[0-9a-f]*"' "$BARH_HATCH" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$barh_value_colors" -eq 4 ] ||
+  fail "$BARH_HATCH should vary value label colors"
+grep -q 'class="barh"[^>]*stroke-dasharray="6 4"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should dash one bar"
+barh_alphas=$(grep -o 'class="barh"[^>]*fill-opacity="[^"]*"' "$BARH_HATCH" |
+  sed -E 's/.*fill-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$barh_alphas" -eq 4 ] ||
+  fail "$BARH_HATCH should vary bar opacity"
 barh_heights=$(grep -o 'class="barh"[^>]*height="[^"]*"' "$BARH_HATCH" |
   sed -E 's/.*height="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$barh_heights" -ge 3 ] ||

@@ -23,10 +23,16 @@ local plt = require("luaplotlib")
 local fig = plt.figure({ width = 820, height = 460 })
 fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   color = "#4c78a8",
+  bar_colors = { "#4c78a8", "#f58518", "#54a24b", "#b279a2" },
   edgecolor = "#1f2937",
   edgecolors = { "#1f2937", "#7c3aed", "#0f766e", "#b45309" },
   linewidth = { 1, 2, 3, 4 },
-  hatch = "/",
+  hatches = { "/", false, ".", "none" },
+  linestyles = { "solid", "dashed", "dotted", "solid" },
+  alphas = { 0.5, 0.65, 0.8, 0.95 },
+  edgealphas = { 1, 0.8, 0.6, 1 },
+  show_values = true,
+  valuecolors = { "#1e3a8a", "#7c2d12", "#14532d", "#581c87" },
   height = { 0.5, 0.8, 0.6, 0.9 },
   left = { 0, 0.5, 1, 0.2 },
   align = "edge",

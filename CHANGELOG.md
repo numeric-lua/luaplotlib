@@ -22,6 +22,8 @@
 - `fig:bar` accepts per-bar `hatches`, `linestyles`, `alphas`, `edgealphas`,
   and `valuecolors` (flat for one series, one list per series for grouped or
   stacked bars).
+- `fig:barh` accepts per-bar `hatches`, `linestyles`, `alphas`, `edgealphas`,
+  and `valuecolors`.
 - Hatch pattern IDs now encode pattern bytes, preventing different patterns
   such as `/` and `.` from sharing one SVG pattern definition.
 
@@ -365,7 +367,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 828
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 830
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

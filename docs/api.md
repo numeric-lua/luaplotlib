@@ -515,6 +515,8 @@ the main error stroke, and `errorcapstyle` styles the caps. With `align = "edge"
 anchored at its y coordinate instead of its center. The series exposes `data-align`, `data-left`, and `data-xerr`; scenes export
 `lefts`, `align`, `xerr_lower`, `xerr_upper`, `ecolors`, `elinewidths`,
 `capsizes`, `erroralphas`, `errorevery`, `elinestyle`, and `errorcapstyle`.
+Per-bar `hatches`, `linestyles`, `alphas`, `edgealphas`, and `valuecolors`
+mirror the `bar` options and are exported through the series style.
 
 ### `fig:errorbar(x, y, yerr[, xerr][, opts])`
 
@@ -1690,7 +1692,7 @@ includes, but is not limited to:
 - barh xerr arrays or x-error style arrays with wrong lengths/invalid values
 - bar yerr style arrays with wrong lengths or out-of-range opacity
 - invalid bar value-label colors, sizes, weights, offsets, or formats
-- invalid per-bar bar hatch/style/opacity arrays
+- invalid per-bar bar/barh hatch/style/opacity arrays
 - invalid boxplot outline widths/styles, median/mean colors, or cap styles
 - invalid violin outline widths/styles, summary colors, or mark sizes
 - invalid stem per-point color/style/marker/opacity arrays
