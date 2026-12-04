@@ -673,6 +673,18 @@ Polar bars accept one outline color, width, and opacity per bar. Pie
 `labelweight`/`pctweight` style label and percentage text independently. Legend
 `title_align = "left" | "center" | "right"` aligns the title within the frame.
 
+Polar bars can label their radial values:
+
+```lua
+fig:polar_bar(theta, r, {
+  show_values = true,
+  valuecolor = "#1f2937", valuesize = 9,
+  valueweight = "bold", valueformat = "%.1f",
+})
+```
+
+`valueformat` accepts a `string.format` pattern or a function.
+
 Tick/annotation/legend weights, per-bar heights, and per-row event styles are
 also available:
 

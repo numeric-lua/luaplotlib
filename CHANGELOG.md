@@ -26,6 +26,8 @@
   and `valuecolors`.
 - `fig:broken_barh` accepts per-range `colors`, `hatches`, `linestyles`,
   `alphas`, and `edgealphas`.
+- `fig:polar_bar` accepts `show_values`, `valuecolor`, `valuesize`,
+  `valueweight`, and `valueformat` for radial value labels.
 - Hatch pattern IDs now encode pattern bytes, preventing different patterns
   such as `/` and `.` from sharing one SVG pattern definition.
 
@@ -369,7 +371,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 832
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 834
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

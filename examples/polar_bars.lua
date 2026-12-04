@@ -55,6 +55,11 @@ fig:polar_bar(theta, radius, {
   edgecolors = edge_colors,
   linewidth = line_widths,
   alpha = alphas,
+  show_values = true,
+  valuecolor = "#1f2937",
+  valuesize = 9,
+  valueweight = "bold",
+  valueformat = "%.1f",
 })
 fig:title("luaplotlib: polar bars")
 fig:savefig(outdir .. "/polar-bars.svg")

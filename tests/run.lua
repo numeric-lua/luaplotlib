@@ -238,6 +238,7 @@ local test_files = {
   "test_bar_bin_styles.lua",
   "test_barh_bin_styles.lua",
   "test_broken_barh_styles.lua",
+  "test_polar_bar_values.lua",
   "test_axes_style.lua",
   "test_polar_axes_style.lua",
   "test_polar_axes_style_extra.lua",

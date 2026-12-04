@@ -109,6 +109,14 @@ polar_bar_alphas=$(grep -o 'class="polar-bar"[^>]*fill-opacity="[^"]*"' "$POLAR_
   sed -E 's/.*fill-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_bar_alphas" -ge 3 ] ||
   fail "$POLAR_BARS should vary bar opacity"
+grep -q 'data-show-values="true"' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should advertise value labels"
+polar_bar_values=$(grep -o 'class="polar-bar-value"' "$POLAR_BARS" | wc -l |
+  tr -d ' ')
+[ "$polar_bar_values" -ge 3 ] ||
+  fail "$POLAR_BARS should label its bars"
+grep -q 'class="polar-bar-value"[^>]*font-size="9"[^>]*fill="#1f2937" font-weight="bold"' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should style its value labels"
 
 # direction and magnitude, while staying under the configured field cap.
 QUIVER=examples/output/polar-quiver.svg

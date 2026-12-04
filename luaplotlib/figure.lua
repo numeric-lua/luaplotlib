@@ -62,6 +62,11 @@ local POLAR_BAR_OPTIONS = {
   edgecolor = true,
   edgecolors = true,
   linewidth = true,
+  show_values = true,
+  valuecolor = true,
+  valuesize = true,
+  valueweight = true,
+  valueformat = true,
   degrees = true,
   theta_unit = true,
 }
@@ -1751,6 +1756,31 @@ function Figure:polar_bar(theta, r, opts)
   style.alpha = alpha
   style.alphas = alphas
 
+  local show_values = opts.show_values == true
+  if opts.show_values ~= nil then
+    util.check_boolean(opts.show_values, "polar bar show_values")
+  end
+  local valuecolor = opts.valuecolor and
+    util.check_color(opts.valuecolor, "polar bar valuecolor") or "#222222"
+  local valuesize = 10
+  if opts.valuesize ~= nil then
+    valuesize = util.check_number(opts.valuesize,
+      "polar bar valuesize", 0.1)
+  end
+  local valueweight = "normal"
+  if opts.valueweight ~= nil then
+    if opts.valueweight ~= "normal" and opts.valueweight ~= "bold" then
+      fail("polar bar valueweight must be 'normal' or 'bold'")
+    end
+    valueweight = opts.valueweight
+  end
+  local valueformat = opts.valueformat
+  if valueformat ~= nil then
+    if type(valueformat) ~= "string" and type(valueformat) ~= "function" then
+      fail("polar bar valueformat must be a format string or function")
+    end
+  end
+
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
     kind = "bar",
@@ -1758,6 +1788,11 @@ function Figure:polar_bar(theta, r, opts)
     r = rv,
     widths = widths,
     colors = bar_colors,
+    show_values = show_values,
+    valuecolor = valuecolor,
+    valuesize = valuesize,
+    valueweight = valueweight,
+    valueformat = valueformat,
     style = style,
   }
   return self

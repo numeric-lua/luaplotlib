@@ -582,6 +582,18 @@ local function render_scatter(series, figure, cfg, geom, buf)
   buf[#buf + 1] = '  </g>'
 end
 
+local function polar_bar_value_text(series, value)
+  local formatter = series.valueformat
+  if type(formatter) == "function" then
+    local ok, text = pcall(formatter, value)
+    if ok and text ~= nil then return tostring(text) end
+  elseif type(formatter) == "string" then
+    local ok, text = pcall(string.format, formatter, value)
+    if ok then return text end
+  end
+  return util.fmt_tick(value)
+end
+
 local function render_bar(series, figure, cfg, geom, buf)
   local style = series.style
   local opacity = ""
@@ -598,10 +610,11 @@ local function render_bar(series, figure, cfg, geom, buf)
   local sweep = (figure._polar.theta_direction or 1) < 0 and 1 or 0
 
   buf[#buf + 1] = string.format(
-    '  <g class="series series-polar-bar" data-edgecolors="%s" data-linewidths="%s" data-alphas="%s"%s>',
+    '  <g class="series series-polar-bar" data-edgecolors="%s" data-linewidths="%s" data-alphas="%s" data-show-values="%s"%s>',
     series.style.edgecolors and "true" or "false",
     series.style.linewidths and "true" or "false",
-    series.style.alphas and "true" or "false", label)
+    series.style.alphas and "true" or "false",
+    series.show_values and "true" or "false", label)
   for index = 1, #series.theta do
     local value = series.r[index]
     if value > 0 then
@@ -633,6 +646,23 @@ local function render_bar(series, figure, cfg, geom, buf)
           util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(x1), util.fmt(y1),
           util.fmt(radius), util.fmt(radius), large, sweep, util.fmt(x2),
           util.fmt(y2), color, bar_edge, util.fmt(bar_width), bar_opacity)
+      end
+      if series.show_values then
+        local text_x, text_y
+        if width >= 2 * math.pi - 1e-9 then
+          text_x, text_y = geom.cx, geom.cy + 4
+        else
+          text_x, text_y = M.point(figure, cfg, geom,
+            series.theta[index] + width / 2, value)
+          text_y = text_y + 4
+        end
+        local weight = (series.valueweight or "normal") ~= "normal" and
+          string.format(' font-weight="%s"', series.valueweight) or ""
+        buf[#buf + 1] = string.format(
+          '   <text class="polar-bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s>%s</text>',
+          util.fmt(text_x), util.fmt(text_y),
+          util.fmt(series.valuesize or 10), series.valuecolor or TEXT_COLOR,
+          weight, util.escape_xml(polar_bar_value_text(series, value)))
       end
     end
   end
@@ -3150,6 +3180,11 @@ function M.to_scene(figure)
     elseif series.kind == "bar" then
       copy.widths = copy_array(series.widths)
       if series.colors then copy.colors = copy_array(series.colors) end
+      copy.show_values = series.show_values and true or false
+      copy.valuecolor = series.valuecolor or "#222222"
+      copy.valuesize = series.valuesize or 10
+      copy.valueweight = series.valueweight or "normal"
+      copy.valueformat = series.valueformat
     elseif series.kind == "errorbar" then
       copy.rerr = copy_array(series.rerr)
       if series.thetaerr ~= nil then
