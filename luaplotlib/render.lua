@@ -2360,7 +2360,6 @@ local function render_box(series, map_x, map_y, buf)
   local body_opacity = 0.25 * alpha
   local linewidth = series.style.linewidth
   local box_width = linewidth or 1.5
-  local cap_width = linewidth or 2
   local dash = ""
   if series.style.linestyle == "dashed" then
     dash = ' stroke-dasharray="6 4"'
@@ -2371,6 +2370,12 @@ local function render_box(series, map_x, map_y, buf)
     string.format(' stroke-linecap="%s"', series.style.capstyle) or ""
   local median_color = series.style.mediancolor or edge
   local mean_color = series.style.meanlinecolor or edge
+  local median_width = series.style.medianwidth or 2
+  local whisker_width = series.style.whiskerwidth or linewidth or 1.5
+  local cap_width = series.style.capwidth or linewidth or 2
+  local meanmarker = series.style.meanmarker or "circle"
+  local meansize = series.style.meansize or 3
+  local mean_marker_color = series.style.meancolor or edge
   local horizontal = series.orientation == "horizontal"
   local half = series.width / 2
   local low_position = series.position - half
@@ -2449,20 +2454,20 @@ local function render_box(series, map_x, map_y, buf)
   if horizontal then
     if series.showmedians ~= false then
       buf[#buf + 1] = string.format(
-        '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"%s/>',
+        '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(median_screen), util.fmt(math.min(position_a, position_b)),
         util.fmt(median_screen), util.fmt(math.max(position_a, position_b)),
-        median_color, dash)
+        median_color, util.fmt(median_width), dash)
     end
     if series.showwhiskers ~= false then
       buf[#buf + 1] = string.format(
         '   <line class="box-whisker" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(q3_screen), util.fmt(center), util.fmt(high_screen),
-        util.fmt(center), edge, util.fmt(box_width), dash)
+        util.fmt(center), edge, util.fmt(whisker_width), dash)
       buf[#buf + 1] = string.format(
         '   <line class="box-whisker" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(low_screen), util.fmt(center), util.fmt(q1_screen),
-        util.fmt(center), edge, util.fmt(box_width), dash)
+        util.fmt(center), edge, util.fmt(whisker_width), dash)
     end
     if series.showcaps ~= false then
       buf[#buf + 1] = string.format(
@@ -2477,20 +2482,20 @@ local function render_box(series, map_x, map_y, buf)
   else
     if series.showmedians ~= false then
       buf[#buf + 1] = string.format(
-        '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"%s/>',
+        '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(math.min(position_a, position_b)), util.fmt(median_screen),
         util.fmt(math.max(position_a, position_b)), util.fmt(median_screen),
-        median_color, dash)
+        median_color, util.fmt(median_width), dash)
     end
     if series.showwhiskers ~= false then
       buf[#buf + 1] = string.format(
         '   <line class="box-whisker" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(center), util.fmt(q3_screen), util.fmt(center),
-        util.fmt(high_screen), edge, util.fmt(box_width), dash)
+        util.fmt(high_screen), edge, util.fmt(whisker_width), dash)
       buf[#buf + 1] = string.format(
         '   <line class="box-whisker" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(center), util.fmt(low_screen), util.fmt(center),
-        util.fmt(q1_screen), edge, util.fmt(box_width), dash)
+        util.fmt(q1_screen), edge, util.fmt(whisker_width), dash)
     end
     if series.showcaps ~= false then
       buf[#buf + 1] = string.format(
@@ -2520,13 +2525,11 @@ local function render_box(series, map_x, map_y, buf)
           mean_color)
       end
     elseif horizontal then
-      buf[#buf + 1] = string.format(
-        '   <circle class="box-mean-marker" cx="%s" cy="%s" r="3" fill="%s"/>',
-        util.fmt(mean_screen), util.fmt(center), edge)
+      buf[#buf + 1] = markers.svg(meanmarker, "box-mean-marker",
+        mean_screen, center, meansize, mean_marker_color, "", "")
     else
-      buf[#buf + 1] = string.format(
-        '   <circle class="box-mean-marker" cx="%s" cy="%s" r="3" fill="%s"/>',
-        util.fmt(center), util.fmt(mean_screen), edge)
+      buf[#buf + 1] = markers.svg(meanmarker, "box-mean-marker",
+        center, mean_screen, meansize, mean_marker_color, "", "")
     end
   end
 

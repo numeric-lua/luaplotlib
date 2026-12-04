@@ -45,6 +45,9 @@ fig:boxplot({
   meanline = true,
   meanlinecolor = { "#1d4ed8", "#0f766e", "#7c3aed" },
   capstyle = { "round", "square", "butt" },
+  medianwidth = { 2, 3, 4 },
+  whiskerwidth = { 1, 2, 3 },
+  capwidth = { 3, 4, 5 },
   showcaps = true,
   showmedians = true,
 })

@@ -550,6 +550,11 @@ local BOX_OPTIONS = {
   mediancolor = true,
   meanlinecolor = true,
   capstyle = true,
+  medianwidth = true,
+  whiskerwidth = true,
+  capwidth = true,
+  meanmarker = true,
+  meansize = true,
 }
 
 local ERRORBAR_OPTIONS = {
@@ -6474,6 +6479,38 @@ function Figure:boxplot(values, opts)
       fail("boxplot capstyle must be round, butt, or square")
     end
   end
+  local function optional_per_sample(value, name, default, checker)
+    local list
+    local scalar = default
+    if type(value) == "table" then
+      if #value ~= #samples then
+        fail(name .. " must have one entry per sample")
+      end
+      list = {}
+      for index = 1, #value do
+        list[index] = checker(value[index], name .. "[" .. index .. "]")
+      end
+      scalar = list[1]
+    elseif value ~= nil then
+      scalar = checker(value, name)
+    end
+    return list, scalar
+  end
+  local function width_checker(value, name)
+    return util.check_number(value, name, 0)
+  end
+  local medianwidths, medianwidth = optional_per_sample(opts.medianwidth,
+    "boxplot medianwidth", 2, width_checker)
+  local whiskerwidths, whiskerwidth = optional_per_sample(opts.whiskerwidth,
+    "boxplot whiskerwidth", nil, width_checker)
+  local capwidths, capwidth = optional_per_sample(opts.capwidth,
+    "boxplot capwidth", nil, width_checker)
+  local meanmarkers, meanmarker = optional_per_sample(opts.meanmarker,
+    "boxplot meanmarker", "circle", checked_marker)
+  local meansizes, meansize = optional_per_sample(opts.meansize,
+    "boxplot meansize", 3, function(value, name)
+      return util.check_number(value, name, 0.1)
+    end)
   local flier_markers, flier_sizes, flier_colors
   local flier_marker = "circle"
   if type(opts.flier_marker) == "table" then
@@ -6597,7 +6634,15 @@ function Figure:boxplot(values, opts)
           opts.mediancolor,
         meanlinecolor = meanlinecolors and meanlinecolors[index] or
           opts.meanlinecolor,
-        capstyle = capstyles and capstyles[index] or capstyle },
+        capstyle = capstyles and capstyles[index] or capstyle,
+        medianwidth = medianwidths and medianwidths[index] or
+          (opts.medianwidth ~= nil and medianwidth) or nil,
+        whiskerwidth = whiskerwidths and whiskerwidths[index] or
+          (opts.whiskerwidth ~= nil and whiskerwidth) or nil,
+        capwidth = capwidths and capwidths[index] or
+          (opts.capwidth ~= nil and capwidth) or nil,
+        meanmarker = meanmarkers and meanmarkers[index] or meanmarker,
+        meansize = meansizes and meansizes[index] or meansize },
     }
     ticks[#ticks + 1] = {
       position = index,

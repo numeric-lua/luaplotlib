@@ -1026,11 +1026,17 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `mediancolor` | color string or one per sample | box edge |
 | `meanlinecolor` | color string or one per sample | box edge |
 | `capstyle` | `"round"`, `"butt"`, or `"square"`, or one per sample | `"butt"` |
+| `medianwidth` | number ≥ 0 or one per sample | `2` |
+| `whiskerwidth` | number ≥ 0 or one per sample | body width |
+| `capwidth` | number ≥ 0 or one per sample | body width |
+| `meanmarker` | marker name or one per sample | `"circle"` |
+| `meansize` | number > 0 or one per sample | `3` |
 | `color`, `label` | series style | palette / no legend entry |
 
 `width`, `colors`, `edgecolors`, `alpha`, `linewidth`, `linestyle`,
-`mediancolor`, `meanlinecolor`, and `capstyle` may be one scalar or one value
-per sample;
+`mediancolor`, `meanlinecolor`, `capstyle`, `medianwidth`, `whiskerwidth`,
+`capwidth`, `meanmarker`, and `meansize` may be one scalar or one value per
+sample;
 `alpha` scales each filled box body against the normal quarter opacity. Vertical
 boxes place
 categories on x and values on y. Horizontal boxes swap
@@ -1710,7 +1716,7 @@ includes, but is not limited to:
 - invalid bar value-label colors, sizes, weights, offsets, or formats
 - invalid per-bar bar/barh hatch/style/opacity arrays
 - invalid broken_barh per-range colors/hatches/styles/opacity arrays
-- invalid boxplot outline widths/styles, median/mean colors, or cap styles
+- invalid boxplot outline/summary widths, marker names, or colors
 - invalid violin outline widths/styles, summary colors, or mark sizes
 - invalid stem per-point color/style/marker/opacity arrays
 - invalid per-bin histogram colors/hatches/styles/opacity arrays

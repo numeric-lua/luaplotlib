@@ -869,6 +869,18 @@ box_meanline_colors=$(grep -o 'class="box-mean-line"[^>]*stroke="[^"]*"' "$BOX_H
   fail "$BOX_H should vary mean-line colors"
 grep -q 'class="box-cap"[^>]*stroke-linecap="square"' "$BOX_H" ||
   fail "$BOX_H should style box caps"
+box_median_widths=$(grep -o 'class="box-median"[^>]*stroke-width="[^"]*"' "$BOX_H" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$box_median_widths" -eq 3 ] ||
+  fail "$BOX_H should vary median widths"
+box_whisker_widths=$(grep -o 'class="box-whisker"[^>]*stroke-width="[^"]*"' "$BOX_H" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$box_whisker_widths" -eq 3 ] ||
+  fail "$BOX_H should vary whisker widths"
+box_cap_widths=$(grep -o 'class="box-cap"[^>]*stroke-width="[^"]*"' "$BOX_H" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$box_cap_widths" -eq 3 ] ||
+  fail "$BOX_H should vary cap widths"
 box_fliers=$(grep -o 'class="box-outlier"' "$BOX_H" | wc -l | tr -d ' ' || true)
 [ "$box_fliers" -ge 3 ] ||
   fail "$BOX_H should draw styled outliers"
