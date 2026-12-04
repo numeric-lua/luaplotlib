@@ -1145,6 +1145,11 @@ fig:bar({ "Q1", "Q2" }, {
 | `valueweight` | `"normal"` or `"bold"` | `"normal"` |
 | `valueoffset` | number ≥ 0, SVG user units | `4` |
 | `valueformat` | `string.format` pattern or function | tick formatting |
+| `valuecolors` | fill colors (flat or one list per series) | `valuecolor` |
+| `hatches` | per-bar patterns, `"none"`, or `false` | `hatch` |
+| `linestyles` | per-bar outline styles | `"solid"` |
+| `alphas` | per-bar fill opacity in [0, 1] | `alpha` |
+| `edgealphas` | per-bar outline opacity in [0, 1] | fill opacity |
 | `yerr` | error specification (see below) | no error bars |
 | `ecolor` | color string or one per bar | series fill color |
 | `elinewidth` | number ≥ 0 or one per bar | `1` |
@@ -1160,9 +1165,10 @@ single, non-grouped series. `bottom` floats every bar from a per-bar data
 origin and cannot be combined with `stacked = true`; `align = "edge"` anchors
 the left edge at x instead of centering there. `show_values` draws one label per bar, styled by
 `valuecolor`/`valuesize`/`valueweight` and positioned `valueoffset` units from
-the bar. `valueformat` may be a `string.format` pattern or a function. The
-series exposes `data-align`; scenes export `widths`, `bottom`, `align`, and the
-value-label options. `linewidth` may be one value, a flat list
+the bar. `valueformat` may be a `string.format` pattern or a function. Flat per-bar lists apply to a single series; grouped/stacked bars accept one
+list per series. `hatches` entries may be `false` or `"none"`. The series
+exposes `data-align`; scenes export `widths`, `bottom`, `align`, the per-bar
+style arrays, and the value-label options. `linewidth` may be one value, a flat list
 with one value per bar, or one list per series; each value controls that bar's
 outline stroke without changing its fill or the automatic range. In grouped mode that width is shared by all series in a group,
 so every group stays centered on its category position. In
@@ -1684,6 +1690,7 @@ includes, but is not limited to:
 - barh xerr arrays or x-error style arrays with wrong lengths/invalid values
 - bar yerr style arrays with wrong lengths or out-of-range opacity
 - invalid bar value-label colors, sizes, weights, offsets, or formats
+- invalid per-bar bar hatch/style/opacity arrays
 - invalid boxplot outline widths/styles, median/mean colors, or cap styles
 - invalid violin outline widths/styles, summary colors, or mark sizes
 - invalid stem per-point color/style/marker/opacity arrays

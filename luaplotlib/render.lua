@@ -2469,8 +2469,10 @@ local HATCH_PATTERNS = {
 }
 
 hatch_id = function(hatch, color)
-  return "hatch-" .. hatch:gsub("[^%w]", "x") .. "-" ..
-    color:gsub("[^%w]", "")
+  local token = hatch:gsub(".", function(character)
+    return string.format("%02x", string.byte(character))
+  end)
+  return "hatch-" .. token .. "-" .. color:gsub("[^%w]", "")
 end
 
 local function hatch_defs(fig)
@@ -2493,6 +2495,15 @@ local function hatch_defs(fig)
       add(style.hatch, style.color)
       if series.bar_colors then
         for _, color in ipairs(series.bar_colors) do add(style.hatch, color) end
+      end
+      if style.hatches then
+        for index, hatch in ipairs(style.hatches) do
+          if hatch then
+            local color = series.bar_colors and series.bar_colors[index] or
+              style.color
+            add(hatch, color)
+          end
+        end
       end
       if style.colors then
         for _, color in ipairs(style.colors) do add(style.hatch, color) end
@@ -2572,14 +2583,31 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
     local top = math.min(base_y, value_y)
     local height = math.abs(base_y - value_y)
     local fill = series.bar_colors and series.bar_colors[i] or style.color
-    if style.hatch then fill = "url(#" .. hatch_id(style.hatch, fill) .. ")" end
+    local hatch = style.hatch
+    if style.hatches ~= nil then hatch = style.hatches[i] end
+    if hatch then fill = "url(#" .. hatch_id(hatch, fill) .. ")" end
     local point_edge = style.edgecolors and style.edgecolors[i] or edge
     local point_width = style.linewidths and style.linewidths[i] or
       style.linewidth or 1
+    local point_alpha = style.alphas and style.alphas[i] or style.alpha
+    local point_fill_opacity = point_alpha < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(point_alpha)) or ""
+    local point_edge_alpha = style.edgealphas and style.edgealphas[i] or
+      point_alpha
+    local point_stroke_opacity = point_edge_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(point_edge_alpha)) or ""
+    local point_style = style.linestyles and style.linestyles[i]
+    local point_dash = ""
+    if point_style == "dashed" then
+      point_dash = ' stroke-dasharray="6 4"'
+    elseif point_style == "dotted" then
+      point_dash = ' stroke-dasharray="2 3"'
+    end
     buf[#buf + 1] = string.format(
-      '   <rect class="bar" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s/>',
+      '   <rect class="bar" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
       util.fmt(x1), util.fmt(top), util.fmt(x2 - x1), util.fmt(height),
-      fill, point_edge, util.fmt(point_width), opacity)
+      fill, point_edge, util.fmt(point_width), point_fill_opacity,
+      point_stroke_opacity, point_dash)
     if series.yerr_lower ~= nil and
         (i - 1) % (series.errorevery or 1) == 0 then
       local reference = value
@@ -2629,6 +2657,9 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
       local value_y = value_y or top
       local value_color, value_size, value_offset, value_weight =
         bar_value_attrs(series)
+      if series.style.valuecolors ~= nil then
+        value_color = series.style.valuecolors[i]
+      end
       local text_y = top - value_offset
       if top > base_y then text_y = top + value_offset + value_size end
       buf[#buf + 1] = string.format(

@@ -19,6 +19,11 @@
   (including `hatches` entries of `false`/`"none"`), and `edgealphas`.
 - `fig:stackplot` accepts per-series `alphas`, `edgecolors`, `linewidths`,
   `linestyles`, and `hatches` (including `false`/`"none"`).
+- `fig:bar` accepts per-bar `hatches`, `linestyles`, `alphas`, `edgealphas`,
+  and `valuecolors` (flat for one series, one list per series for grouped or
+  stacked bars).
+- Hatch pattern IDs now encode pattern bytes, preventing different patterns
+  such as `/` and `.` from sharing one SVG pattern definition.
 
 ## 4.29.0
 
@@ -360,7 +365,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 826
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 828
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

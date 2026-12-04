@@ -252,7 +252,12 @@ local BAR_OPTIONS = {
   valueweight = true,
   valueoffset = true,
   valueformat = true,
+  valuecolors = true,
   hatch = true,
+  hatches = true,
+  linestyles = true,
+  alphas = true,
+  edgealphas = true,
   yerr = true,
   ecolor = true,
   elinewidth = true,
@@ -3973,6 +3978,66 @@ function Figure:bar(labels_or_x, values, opts, ...)
     bar_linewidth = util.check_number(opts.linewidth, "bar linewidth", 0)
   end
 
+  local function parse_per_bar(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" then
+      fail(name .. " must be a table")
+    end
+    local nested = type(value[1]) == "table"
+    local result = {}
+    if nested then
+      if #value ~= series_count then
+        fail(name .. " must have one list per series")
+      end
+      for series_index = 1, series_count do
+        local list = value[series_index]
+        if type(list) ~= "table" or #list ~= #xv then
+          fail(name .. " per-series lists must match the number of bars")
+        end
+        local checked = {}
+        for i = 1, #list do
+          checked[i] = checker(list[i],
+            string.format("%s[%d][%d]", name, series_index, i))
+        end
+        result[series_index] = checked
+      end
+    else
+      if #value ~= #xv then
+        fail(name .. " must have one value per bar")
+      end
+      local checked = {}
+      for i = 1, #value do
+        checked[i] = checker(value[i], string.format("%s[%d]", name, i))
+      end
+      for series_index = 1, series_count do
+        result[series_index] = checked
+      end
+    end
+    return result
+  end
+  local bar_hatches_series = parse_per_bar(opts.hatches, "bar hatches",
+    function(value, name)
+      if value == "none" then value = false end
+      if value ~= false and (type(value) ~= "string" or
+          not HATCH_TYPES[value]) then
+        fail(name .. " must be /, \\, |, -, +, x, ., o, none, or false")
+      end
+      return value
+    end)
+  local bar_linestyles_series = parse_per_bar(opts.linestyles,
+    "bar linestyles", function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
+      end
+      return value
+    end)
+  local bar_alphas_series = parse_per_bar(opts.alphas, "bar alphas",
+    util.check_alpha)
+  local bar_edgealphas_series = parse_per_bar(opts.edgealphas,
+    "bar edgealphas", util.check_alpha)
+  local bar_valuecolors_series = parse_per_bar(opts.valuecolors,
+    "bar valuecolors", util.check_color)
+
   local bar_colors_series = nil
   if opts.bar_colors ~= nil then
     if type(opts.bar_colors) ~= "table" then
@@ -4264,6 +4329,21 @@ function Figure:bar(labels_or_x, values, opts, ...)
     end
     if bar_edgecolors_series ~= nil then
       style.edgecolors = bar_edgecolors_series[i]
+    end
+    if bar_hatches_series ~= nil then
+      style.hatches = bar_hatches_series[i]
+    end
+    if bar_linestyles_series ~= nil then
+      style.linestyles = bar_linestyles_series[i]
+    end
+    if bar_alphas_series ~= nil then
+      style.alphas = bar_alphas_series[i]
+    end
+    if bar_edgealphas_series ~= nil then
+      style.edgealphas = bar_edgealphas_series[i]
+    end
+    if bar_valuecolors_series ~= nil then
+      style.valuecolors = bar_valuecolors_series[i]
     end
     styles[i] = style
   end

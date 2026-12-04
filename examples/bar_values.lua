@@ -30,6 +30,11 @@ fig:bar({ 1, 2, 3, 4 }, { 3.2, 4.8, 2.6, 5.4 }, {
   valueweight = "bold",
   valuecolor = "#0f172a",
   valueoffset = 8,
+  valuecolors = { "#7f1d1d", "#92400e", "#065f46", "#1e3a8a" },
+  hatches = { "/", false, ".", false },
+  linestyles = { "solid", "dashed", "dotted", "solid" },
+  alphas = { 0.45, 0.65, 0.8, 0.95 },
+  edgealphas = { 1, 0.8, 0.6, 1 },
 })
 fig:title("Styled bar value labels")
 fig:xlabel("sample")

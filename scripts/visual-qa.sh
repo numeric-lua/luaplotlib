@@ -1590,7 +1590,21 @@ BAR_VALUES=examples/output/bar-values.svg
 bar_value_count=$(grep -o 'class="bar-value"' "$BAR_VALUES" | wc -l | tr -d ' ')
 [ "$bar_value_count" -eq 4 ] ||
   fail "$BAR_VALUES should label four bars"
-grep -q 'class="bar-value"[^>]*font-size="13" text-anchor="middle" fill="#0f172a" font-weight="bold">3.2%</text>'   "$BAR_VALUES" || fail "$BAR_VALUES should style and format its values"
+grep -q 'class="bar-value"[^>]*font-size="13" text-anchor="middle" fill="#7f1d1d" font-weight="bold">3.2%</text>'   "$BAR_VALUES" || fail "$BAR_VALUES should style and format its values"
+bar_value_colors=$(grep -o 'class="bar-value"[^>]*fill="#[0-9a-f]*"' "$BAR_VALUES" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$bar_value_colors" -eq 4 ] ||
+  fail "$BAR_VALUES should vary value colors"
+bar_hatches=$(grep -o 'class="bar"[^>]*fill="url(#hatch-' "$BAR_VALUES" |
+  wc -l | tr -d ' ')
+[ "$bar_hatches" -eq 2 ] ||
+  fail "$BAR_VALUES should hatch two bars"
+grep -q 'class="bar"[^>]*stroke-dasharray="6 4"' "$BAR_VALUES" ||
+  fail "$BAR_VALUES should dash one bar"
+bar_alphas=$(grep -o 'class="bar"[^>]*fill-opacity="[^"]*"' "$BAR_VALUES" |
+  sed -E 's/.*fill-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$bar_alphas" -eq 4 ] ||
+  fail "$BAR_VALUES should vary bar opacity"
 
 BAR_LAYOUT=examples/output/bar-layout.svg
 grep -q 'class="series series-bar"' "$BAR_LAYOUT" ||

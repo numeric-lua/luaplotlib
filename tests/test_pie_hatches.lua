@@ -5,7 +5,7 @@ test("pie accepts one hatch per slice", function()
   fig:pie({ 1, 2, 3 }, { hatch = { "/", "x", "." } })
   local svg = fig:to_svg()
   local patterns = 0
-  for _ in svg:gmatch('<pattern id="hatch%-x%-') do patterns = patterns + 1 end
+  for _ in svg:gmatch('<pattern id="hatch%-') do patterns = patterns + 1 end
   assert_equal(patterns, 3)
   assert_contains(svg, 'class="pie-slice"')
   assert_match(svg, 'class="pie%-slice"[^>]*fill="url%(#hatch%-')

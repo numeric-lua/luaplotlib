@@ -894,6 +894,22 @@ fig:bar(x, heights, {
 `valueoffset` controls the gap from the bar; `valueformat` accepts a
 `string.format` string or a function.
 
+Bar fills, outlines, and value labels can vary per bar:
+
+```lua
+fig:bar(labels, values, {
+  show_values = true,
+  valuecolors = per_bar_value_colors,
+  hatches = { "/", false, ".", "none" },
+  linestyles = { "solid", "dashed", "dotted", "solid" },
+  alphas = per_bar_alphas,
+  edgealphas = per_bar_edge_alphas,
+})
+```
+
+Flat lists apply to one series; for grouped/stacked bars, pass one list per
+series. `hatches` entries may be `false` or `"none"`.
+
 KDE bandwidth, contour styles, and vector opacity are also array-aware:
 
 ```lua
@@ -1525,7 +1541,7 @@ opacity/edges, quiver head widths/line widths, event opacity, bar/bin outline
 colors/widths, pie opacity,
 pie text styling, axis-label/legend typography, independent legend title sizes,
 legend spacing, per-point scatter outline widths,
-error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin histogram and stack styles,
+error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin/per-bar histogram, bar, and stack styles,
 error-bar decimation, complementary ECDFs, per-bar
 multi-series colors, label padding, pie label/pct
 distances, hist2d empty cells, image alpha, aligned titles, expanded legend

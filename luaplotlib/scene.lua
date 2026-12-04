@@ -44,6 +44,7 @@ local function copy_style(style)
     edgecolors = style.edgecolors and copy_array(style.edgecolors) or nil,
     hatches = style.hatches and copy_array(style.hatches) or nil,
     edgealphas = style.edgealphas and copy_array(style.edgealphas) or nil,
+    valuecolors = style.valuecolors and copy_array(style.valuecolors) or nil,
     linewidths = style.linewidths and copy_array(style.linewidths) or nil,
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     markerangles = style.markerangles and copy_array(style.markerangles) or nil,
