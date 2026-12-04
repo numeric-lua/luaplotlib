@@ -1651,6 +1651,22 @@ grep -q 'text-anchor="end">Project schedule</text>' "$BROKEN_BARH" ||
   fail "$BROKEN_BARH should use a right-aligned title"
 grep -q 'class="legend"' "$BROKEN_BARH" ||
   fail "$BROKEN_BARH has no legend"
+broken_colors=$(grep -o 'class="broken-barh"[^>]*fill="[^"]*"' "$BROKEN_BARH" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$broken_colors" -ge 5 ] ||
+  fail "$BROKEN_BARH should vary range colors"
+broken_hatches=$(grep -o 'class="broken-barh"[^>]*fill="url(#hatch-' "$BROKEN_BARH" |
+  wc -l | tr -d ' ')
+[ "$broken_hatches" -eq 4 ] ||
+  fail "$BROKEN_BARH should hatch four ranges"
+grep -q 'class="broken-barh"[^>]*stroke-dasharray="6 4"' "$BROKEN_BARH" ||
+  fail "$BROKEN_BARH should dash one range"
+grep -q 'class="broken-barh"[^>]*stroke-dasharray="2 3"' "$BROKEN_BARH" ||
+  fail "$BROKEN_BARH should dot one range"
+broken_alphas=$(grep -o 'class="broken-barh"[^>]*fill-opacity="[^"]*"' "$BROKEN_BARH" |
+  sed -E 's/.*fill-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$broken_alphas" -ge 5 ] ||
+  fail "$BROKEN_BARH should vary range opacity"
 
 # Exploded pie slices must carry offsets, shadows, and percentage labels.
 PIE_EXPLODE=examples/output/pie-explode.svg

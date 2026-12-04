@@ -936,10 +936,16 @@ Draw horizontal broken bars at one y interval. `xranges` is a non-empty list of
 | `color` | color string | next palette color |
 | `label` | string | no legend entry |
 | `alpha` | number in [0, 1] | `1` |
+| `alphas` | one fill opacity per range in [0, 1] | `alpha` |
 | `edgecolor` | color string | `#ffffff` |
+| `edgealphas` | one outline opacity per range in [0, 1] | fill opacity |
 | `linewidth` | number ≥ 0 | `1` |
+| `colors` | one fill color per range | `color` |
+| `hatches` | pattern, `"none"`, or `false` per range | no hatch |
+| `linestyles` | style or one per range | `"solid"` |
 
-All ranges and the y interval participate in automatic ranging. The series
+`colors`, `hatches`, `linestyles`, `alphas`, and `edgealphas` require one entry
+per range. All ranges and the y interval participate in automatic ranging. The series
 group carries `data-y` and `data-height`, each rectangle carries
 `data-index`/`data-start`/`data-width`, and labelled calls join the normal
 legend with a rectangle swatch. `to_scene()` exports `ranges`, `y`, `height`,
@@ -1693,6 +1699,7 @@ includes, but is not limited to:
 - bar yerr style arrays with wrong lengths or out-of-range opacity
 - invalid bar value-label colors, sizes, weights, offsets, or formats
 - invalid per-bar bar/barh hatch/style/opacity arrays
+- invalid broken_barh per-range colors/hatches/styles/opacity arrays
 - invalid boxplot outline widths/styles, median/mean colors, or cap styles
 - invalid violin outline widths/styles, summary colors, or mark sizes
 - invalid stem per-point color/style/marker/opacity arrays

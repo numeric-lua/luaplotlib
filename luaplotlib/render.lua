@@ -1863,11 +1863,30 @@ local function render_broken_barh(series, map_x, map_y, buf)
     local y2 = map_y(series.y + series.height)
     local left, right = math.min(x1, x2), math.max(x1, x2)
     local top, bottom = math.min(y1, y2), math.max(y1, y2)
+    local fill = style.colors and style.colors[index] or style.color
+    local hatch = style.hatch
+    if style.hatches ~= nil then hatch = style.hatches[index] end
+    if hatch then fill = "url(#" .. hatch_id(hatch, fill) .. ")" end
+    local range_alpha = style.alphas and style.alphas[index] or style.alpha
+    local fill_opacity = range_alpha < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(range_alpha)) or ""
+    local edge_alpha = style.edgealphas and style.edgealphas[index] or
+      range_alpha
+    local stroke_opacity = edge_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+    local range_style = style.linestyles and style.linestyles[index]
+    local dash = ""
+    if range_style == "dashed" then
+      dash = ' stroke-dasharray="6 4"'
+    elseif range_style == "dotted" then
+      dash = ' stroke-dasharray="2 3"'
+    end
     buf[#buf + 1] = string.format(
-      '   <rect class="broken-barh" data-index="%d" data-start="%s" data-width="%s" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s/>',
+      '   <rect class="broken-barh" data-index="%d" data-start="%s" data-width="%s" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
       index, util.fmt(range[1]), util.fmt(range[2]), util.fmt(left),
-      util.fmt(top), util.fmt(right - left), util.fmt(bottom - top),
-      style.color, edge, util.fmt(style.linewidth or 1), opacity)
+      util.fmt(top), util.fmt(right - left), util.fmt(bottom - top), fill,
+      edge, util.fmt(style.linewidth or 1), fill_opacity, stroke_opacity,
+      dash)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -2524,7 +2543,7 @@ local function hatch_defs(fig)
       for index, hatch in ipairs(style.hatches) do
         if hatch then
           local color = series.bar_colors and series.bar_colors[index] or
-            style.color
+            (style.colors and style.colors[index]) or style.color
           add(hatch, color)
         end
       end

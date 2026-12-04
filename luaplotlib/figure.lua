@@ -434,10 +434,16 @@ local BARH_OPTIONS = {
 
 local BROKEN_BARH_OPTIONS = {
   color = true,
+  colors = true,
   label = true,
   alpha = true,
+  alphas = true,
   edgecolor = true,
+  edgealphas = true,
   linewidth = true,
+  linestyles = true,
+  hatch = true,
+  hatches = true,
 }
 
 local IMAGE_OPTIONS = {
@@ -5838,8 +5844,45 @@ function Figure:broken_barh(xranges, yrange, opts)
     linewidth = util.check_number(opts.linewidth,
       "broken_barh linewidth", 0)
   end
+  local function per_range(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #ranges then
+      fail(name .. " must have one entry per range")
+    end
+    local checked = {}
+    for index = 1, #value do
+      checked[index] = checker(value[index], name .. "[" .. index .. "]")
+    end
+    return checked
+  end
+  local colors_list = per_range(opts.colors, "broken_barh colors",
+    util.check_color)
+  local hatches = per_range(opts.hatches, "broken_barh hatches",
+    function(value, name)
+      if value == "none" then value = false end
+      if value ~= false and (type(value) ~= "string" or
+          not HATCH_TYPES[value]) then
+        fail(name .. " must be /, \\, |, -, +, x, ., o, none, or false")
+      end
+      return value
+    end)
+  local linestyles = per_range(opts.linestyles, "broken_barh linestyles",
+    function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
+      end
+      return value
+    end)
+  local alphas = per_range(opts.alphas, "broken_barh alphas", util.check_alpha)
+  local edgealphas = per_range(opts.edgealphas, "broken_barh edgealphas",
+    util.check_alpha)
   local style = checked_style(self, opts, "broken_barh")
   style.linewidth = linewidth
+  style.colors = colors_list
+  style.hatches = hatches
+  style.linestyles = linestyles
+  style.alphas = alphas
+  style.edgealphas = edgealphas
   self._series[#self._series + 1] = {
     kind = "broken_barh", ranges = ranges, y = y, height = height,
     style = style,

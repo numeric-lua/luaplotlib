@@ -913,6 +913,18 @@ series. `hatches` entries may be `false` or `"none"`.
 `barh` accepts the same per-bar `hatches`, `linestyles`, `alphas`,
 `edgealphas`, and `valuecolors` lists.
 
+Broken horizontal bars accept per-range fills and outlines:
+
+```lua
+fig:broken_barh(ranges, { y, height }, {
+  colors = per_range_colors,
+  hatches = { "/", false, "." },
+  linestyles = { "solid", "dashed", "dotted" },
+  alphas = per_range_alphas,
+  edgealphas = per_range_edge_alphas,
+})
+```
+
 KDE bandwidth, contour styles, and vector opacity are also array-aware:
 
 ```lua
@@ -1544,7 +1556,7 @@ opacity/edges, quiver head widths/line widths, event opacity, bar/bin outline
 colors/widths, pie opacity,
 pie text styling, axis-label/legend typography, independent legend title sizes,
 legend spacing, per-point scatter outline widths,
-error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin/per-bar histogram, bar/barh, and stack styles,
+error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin/per-bar histogram, bar/barh/broken-barh, and stack styles,
 error-bar decimation, complementary ECDFs, per-bar
 multi-series colors, label padding, pie label/pct
 distances, hist2d empty cells, image alpha, aligned titles, expanded legend
