@@ -1351,9 +1351,10 @@ axes box (Cartesian), canvas (pie/polar), or outer grid (subplots). Calling
 resolved `title_align`. `fontsize` (number > 0), `color`,
 `fontweight = "normal" | "bold"`, `fontstyle = "normal" | "italic"`, and
 `alpha` style the title; the resolved values are exported as
-`title_fontsize`/`title_color`/`title_fontstyle`/`title_alpha`, including
-pie, polar, and subplot scenes. Axis labels accept the same `fontstyle` and
-`alpha` options, exported as `xlabel_*`/`ylabel_*`. Text is XML-escaped and invalid XML control
+`title_fontsize`/`title_color`/`title_fontstyle`/`title_alpha` for Cartesian,
+pie, and polar scenes. Subplot titles expose `fontweight` only. Axis labels
+accept the same `fontstyle` and `alpha` options, exported as
+`xlabel_*`/`ylabel_*`. Text is XML-escaped and invalid XML control
 characters are replaced. The y label is rotated -90°.
 
 ### Annotations and arrows

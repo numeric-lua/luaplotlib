@@ -680,10 +680,11 @@ fig:legend({ markerfirst = false, fontstyle = "italic" })
 
 Polar errorbars accept per-point `ecolor`, `markersize`, and `elinewidth`
 arrays; polar quiver accepts per-vector `color` and `linewidth` arrays. Titles
-and axis labels accept `fontweight = "normal" | "bold"`, `fontstyle =
-"normal" | "italic"`, and `alpha` for text opacity, including pie, polar, and
-subplot titles. Legend `markerfirst = false` places labels before swatches and
-`fontstyle` italicizes legend labels on Cartesian and polar figures.
+and axis labels accept `fontweight = "normal" | "bold"`; figure titles and axis
+labels on Cartesian, pie, and polar figures also accept `fontstyle =
+"normal" | "italic"` and `alpha`. Subplot titles currently expose
+`fontweight` only. Legend `markerfirst = false` places labels before swatches
+and `fontstyle` italicizes legend labels on Cartesian and polar figures.
 
 Polar bar outlines/opacity, pie text weights, and legend title alignment are
 also available:
