@@ -1083,6 +1083,11 @@ function M.from_figure(figure)
       copy.counts = copy_array(series.counts)
       copy.orientation = series.orientation or "vertical"
       copy.histtype = series.histtype or "bar"
+      copy.show_values = series.show_values and true or false
+      copy.valuecolor = series.valuecolor or "#222222"
+      copy.valuesize = series.valuesize or 10
+      copy.valueweight = series.valueweight or "normal"
+      copy.valueformat = series.valueformat
       if copy.orientation == "horizontal" then
         if scene.xscale ~= "log" then
           if state.xmin == nil or 0 < state.xmin then state.xmin = 0 end

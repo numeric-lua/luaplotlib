@@ -631,6 +631,17 @@ fig:hist(values, {
 `hatches` accepts a pattern, `false`, or `"none"` per bin. All per-bin options
 require `histtype = "bar"`.
 
+Histogram bins can show value labels:
+
+```lua
+fig:hist(values, {
+  show_values = true, valueformat = "%d",
+  valuecolor = "#1f2937", valuesize = 11, valueweight = "bold",
+})
+```
+
+`valueformat` accepts a `string.format` pattern or a function.
+
 Stacked layers can be styled independently:
 
 ```lua
@@ -1624,7 +1635,7 @@ opacity/edges, quiver head widths/line widths, event opacity, bar/bin outline
 colors/widths, pie opacity,
 pie text styling, axis-label/legend typography, independent legend title sizes,
 legend spacing, per-point scatter outline widths,
-error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin/per-bar histogram, bar/barh/broken-barh, and stack styles,
+error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin/per-bar histogram value labels, bar/barh/broken-barh, and stack styles,
 error-bar decimation, complementary ECDFs, per-bar
 multi-series colors, label padding, pie label/pct
 distances, hist2d empty cells, image alpha, aligned titles, expanded legend

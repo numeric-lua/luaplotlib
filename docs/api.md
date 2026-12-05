@@ -680,6 +680,11 @@ Draw a histogram as adjacent filled rectangles.
 | `linewidth` | number or one value per bin for bar outlines | `1` (`1.5` for step) |
 | `hatch` | shared hatch pattern string | no hatch |
 | `hatches` | one pattern, `"none"`, or `false` per bin | `hatch` |
+| `show_values` | boolean, label non-empty bar bins | `false` |
+| `valuecolor` | color string | `#222222` |
+| `valuesize` | number > 0 | `10` |
+| `valueweight` | `"normal"` or `"bold"` | `"normal"` |
+| `valueformat` | `string.format` pattern or function | tick formatting |
 | `color` | color string | next palette color |
 | `colors` | one fill color per bin | `color` |
 | `linestyles` | one edge style per bin | `"solid"` |
@@ -702,7 +707,9 @@ axis ranges swapped accordingly.
 
 `edgecolors`, array `linewidth`, `colors`, `hatches`, `linestyles`, array
 `alpha`, and `edgealphas` supply one value per bin and require
-`histtype = "bar"`. `hatches` entries may be `false` or `"none"` to disable the
+`histtype = "bar"`. `show_values` labels non-empty bar bins; it is rejected for
+step histograms. Scenes export `show_values`, `valuecolor`, `valuesize`,
+`valueweight`, and `valueformat`. `hatches` entries may be `false` or `"none"` to disable the
 pattern for that bin.
 `histtype = "bar"` is the existing adjacent-rectangle rendering. `"step"`
 draws a single stepped outline (`hist-step`) through every bin edge, including
@@ -1732,6 +1739,7 @@ includes, but is not limited to:
 - invalid violin outline/summary widths, marker names, or colors
 - invalid stem per-point color/style/marker/opacity arrays
 - invalid per-bin histogram colors/hatches/styles/opacity arrays
+- invalid histogram value-label colors, sizes, weights, or formats
 - invalid stackplot per-series opacity, edge, width, style, or hatch arrays
 - invalid errorbar error styles/caps/opacity or per-point marker color arrays
 - invalid polar errorbar error styles/caps/opacity or marker color arrays

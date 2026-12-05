@@ -1630,6 +1630,18 @@ local function hist_step_points(series, map_x, map_y, baseline, horizontal)
   return table.concat(points, " ")
 end
 
+local function hist_value_text(series, value)
+  local formatter = series.valueformat
+  if type(formatter) == "function" then
+    local ok, text = pcall(formatter, value)
+    if ok and text ~= nil then return tostring(text) end
+  elseif type(formatter) == "string" then
+    local ok, text = pcall(string.format, formatter, value)
+    if ok then return text end
+  end
+  return util.fmt_tick(value)
+end
+
 local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
   local style = series.style
   local opacity = ""
@@ -1712,6 +1724,16 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
             util.fmt(math.abs(y2 - y1)), fill, point_edge,
             util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
             point_dash)
+          if series.show_values then
+            local weight = (series.valueweight or "normal") ~= "normal" and
+              string.format(' font-weight="%s"', series.valueweight) or ""
+            buf[#buf + 1] = string.format(
+              '   <text class="hist-value" x="%s" y="%s" font-size="%s" text-anchor="start" fill="%s"%s>%s</text>',
+              util.fmt(value_x + 4), util.fmt(top + height / 2 + 3),
+              util.fmt(series.valuesize or 10),
+              series.valuecolor or TEXT_COLOR, weight,
+              util.escape_xml(hist_value_text(series, count)))
+          end
         else
           local x1 = map_x(series.edges[i])
           local x2 = map_x(series.edges[i + 1])
@@ -1746,6 +1768,16 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
             util.fmt(y_baseline - top), fill, point_edge,
             util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
             point_dash)
+          if series.show_values then
+            local weight = (series.valueweight or "normal") ~= "normal" and
+              string.format(' font-weight="%s"', series.valueweight) or ""
+            buf[#buf + 1] = string.format(
+              '   <text class="hist-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s>%s</text>',
+              util.fmt((x1 + x2) / 2), util.fmt(top - 4),
+              util.fmt(series.valuesize or 10),
+              series.valuecolor or TEXT_COLOR, weight,
+              util.escape_xml(hist_value_text(series, count)))
+          end
         end
       end
     end

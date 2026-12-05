@@ -815,6 +815,11 @@ grep -q 'class="hist-bin"[^>]*stroke-dasharray="6 4"' "$HIST_BIN" ||
   fail "$HIST_BIN should dash one histogram bin"
 grep -q 'class="hist-bin"[^>]*stroke-dasharray="2 3"' "$HIST_BIN" ||
   fail "$HIST_BIN should dot one histogram bin"
+hist_bin_values=$(grep -o 'class="hist-value"' "$HIST_BIN" | wc -l | tr -d ' ')
+[ "$hist_bin_values" -eq 5 ] ||
+  fail "$HIST_BIN should label five bins"
+grep -q 'class="hist-value"[^>]*font-size="11"[^>]*fill="#1f2937" font-weight="bold">3</text>' "$HIST_BIN" ||
+  fail "$HIST_BIN should style and format bin values"
 
 # Horizontal boxplots keep their category labels on the y axis.
 BOX_H=examples/output/boxplot-horizontal.svg
