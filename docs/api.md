@@ -1348,10 +1348,12 @@ margin and move the axis label away from the plot box; `fontsize` (number >
 `loc = "left"`, `"center"` (default), or `"right"` and aligns the title to the
 axes box (Cartesian), canvas (pie/polar), or outer grid (subplots). Calling
 `title(text)` without options keeps the last alignment. Scenes export the
-resolved `title_align`. `fontsize` (number > 0), `color`, and `fontweight = "normal" | "bold"` style
-the title;
-the resolved values are exported as `title_fontsize`/`title_color`, including
-pie, polar, and subplot scenes. Text is XML-escaped and invalid XML control
+resolved `title_align`. `fontsize` (number > 0), `color`,
+`fontweight = "normal" | "bold"`, `fontstyle = "normal" | "italic"`, and
+`alpha` style the title; the resolved values are exported as
+`title_fontsize`/`title_color`/`title_fontstyle`/`title_alpha`, including
+pie, polar, and subplot scenes. Axis labels accept the same `fontstyle` and
+`alpha` options, exported as `xlabel_*`/`ylabel_*`. Text is XML-escaped and invalid XML control
 characters are replaced. The y label is rotated -90°.
 
 ### Annotations and arrows
@@ -1555,6 +1557,7 @@ No options are required.
 | `titlepad` | number ≥ 0 | `0` |
 | `fontsize` | number > 0 | `11` |
 | `fontweight` | `"normal"` or `"bold"` | `"normal"` |
+| `fontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `labelcolor` | color string | `#222222` |
 | `labelalpha` | number in [0, 1] | `1` |
 | `framelinewidth` | number ≥ 0 | `1` |
@@ -1751,6 +1754,7 @@ includes, but is not limited to:
 - invalid bar value-label colors, sizes, weights, offsets, or formats
 - invalid per-bar bar/barh hatch/style/opacity arrays
 - invalid bar value-label rotation or background settings
+- invalid title, axis-label, or legend text styles/opacity
 - invalid broken_barh per-range colors/hatches/styles/opacity arrays
 - invalid boxplot outline/summary widths, marker names, or colors
 - invalid violin outline/summary widths, marker names, or colors

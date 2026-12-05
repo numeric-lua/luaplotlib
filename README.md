@@ -672,17 +672,18 @@ fig:polar_errorbar(theta, r, rerr, {
 fig:polar_quiver(theta, r, u, v, {
   color = arrow_colors, linewidth = arrow_widths,
 })
-fig:title("Bold title", { fontweight = "bold" })
-fig:xlabel("x", { fontweight = "bold" })
-fig:ylabel("y", { fontweight = "bold" })
-fig:legend({ markerfirst = false })
+fig:title("Bold title", { fontweight = "bold", fontstyle = "italic", alpha = 0.9 })
+fig:xlabel("x", { fontweight = "bold", fontstyle = "italic", alpha = 0.8 })
+fig:ylabel("y", { fontweight = "bold", fontstyle = "italic", alpha = 0.8 })
+fig:legend({ markerfirst = false, fontstyle = "italic" })
 ```
 
 Polar errorbars accept per-point `ecolor`, `markersize`, and `elinewidth`
 arrays; polar quiver accepts per-vector `color` and `linewidth` arrays. Titles
-and axis labels accept `fontweight = "normal" | "bold"`, including pie, polar,
-and subplot titles. Legend `markerfirst = false` places labels before swatches
-on Cartesian and polar figures.
+and axis labels accept `fontweight = "normal" | "bold"`, `fontstyle =
+"normal" | "italic"`, and `alpha` for text opacity, including pie, polar, and
+subplot titles. Legend `markerfirst = false` places labels before swatches and
+`fontstyle` italicizes legend labels on Cartesian and polar figures.
 
 Polar bar outlines/opacity, pie text weights, and legend title alignment are
 also available:

@@ -2159,11 +2159,15 @@ local function render_title(figure, geom, buf)
   local weight = figure._title_fontweight or "normal"
   local weight_attr = weight ~= "normal" and
     string.format(' font-weight="%s"', weight) or ""
+  local style_attr = (figure._title_fontstyle or "normal") ~= "normal" and
+    string.format(' font-style="%s"', figure._title_fontstyle) or ""
+  local alpha_attr = (figure._title_alpha or 1) < 1 and
+    string.format(' fill-opacity="%s"', util.fmt(figure._title_alpha)) or ""
   buf[#buf + 1] = string.format(
-    '  <text class="title" x="%s" y="30" font-size="%s" fill="%s" text-anchor="%s"%s>%s</text>',
+    '  <text class="title" x="%s" y="30" font-size="%s" fill="%s" text-anchor="%s"%s%s%s>%s</text>',
     util.fmt(x), util.fmt(figure._title_fontsize or 18),
-    figure._title_color or TEXT_COLOR, anchor, weight_attr,
-    util.escape_xml(figure._title))
+    figure._title_color or TEXT_COLOR, anchor, weight_attr, style_attr,
+    alpha_attr, util.escape_xml(figure._title))
 end
 
 local function clamp(value, minimum, maximum)
@@ -2761,24 +2765,28 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
     if opts.markerfirst == false then
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
+      local style_attr = (opts.fontstyle or "normal") ~= "normal" and
+        string.format(' font-style="%s"', opts.fontstyle) or ""
       buf[#buf + 1] = string.format(
-        '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s>%s</text>',
+        '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s>%s</text>',
         util.fmt(entry_x),
         util.fmt(entry_y + (plan.fontsize or 11) * 0.36),
         util.fmt(plan.fontsize or 11), opts.labelcolor or TEXT_COLOR,
-        label_opacity, weight_attr, util.escape_xml(entry.label))
+        label_opacity, weight_attr, style_attr, util.escape_xml(entry.label))
       polar_swatch(entry, entry_x + plan.col_width - handle - 4,
         entry_y, buf, handle, opts)
     else
       polar_swatch(entry, entry_x, entry_y, buf, handle, opts)
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
+      local style_attr = (opts.fontstyle or "normal") ~= "normal" and
+        string.format(' font-style="%s"', opts.fontstyle) or ""
       buf[#buf + 1] = string.format(
-        '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s>%s</text>',
+        '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s>%s</text>',
         util.fmt(entry_x + handle + (plan.handletextpad or 8)),
         util.fmt(entry_y + (plan.fontsize or 11) * 0.36),
         util.fmt(plan.fontsize or 11), opts.labelcolor or TEXT_COLOR,
-        label_opacity, weight_attr, util.escape_xml(entry.label))
+        label_opacity, weight_attr, style_attr, util.escape_xml(entry.label))
     end
   end
   buf[#buf + 1] = '  </g>'
@@ -3120,6 +3128,8 @@ function M.to_scene(figure)
     title_fontsize = figure._title_fontsize or 18,
     title_color = figure._title_color or "#222222",
     title_fontweight = figure._title_fontweight or "normal",
+    title_fontstyle = figure._title_fontstyle or "normal",
+    title_alpha = figure._title_alpha or 1,
     grid = true,
     legend = figure._legend_requested and true or false,
     series = {},
@@ -3179,6 +3189,7 @@ function M.to_scene(figure)
       fontsize = opts.fontsize or 11,
       title_fontsize = opts.title_fontsize or opts.fontsize or 11,
       fontweight = opts.fontweight or "normal",
+      fontstyle = opts.fontstyle or "normal",
       labelcolor = opts.labelcolor or "#222222",
       labelalpha = opts.labelalpha or 1,
       framelinewidth = opts.framelinewidth or 1,

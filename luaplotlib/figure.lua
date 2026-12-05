@@ -1225,6 +1225,8 @@ function Figure.new(opts)
     _title_fontsize = 18,
     _title_color = "#222222",
     _title_fontweight = "normal",
+    _title_fontstyle = "normal",
+    _title_alpha = 1,
     _twin = nil,
     _twiny = nil,
     _xlabel = nil,
@@ -1237,6 +1239,10 @@ function Figure.new(opts)
     _ylabel_color = "#222222",
     _xlabel_fontweight = "normal",
     _ylabel_fontweight = "normal",
+    _xlabel_fontstyle = "normal",
+    _ylabel_fontstyle = "normal",
+    _xlabel_alpha = 1,
+    _ylabel_alpha = 1,
     _xlim = nil,
     _ylim = nil,
     _xscale = checked_scale(opts.xscale, "figure xscale", true),
@@ -7854,9 +7860,12 @@ function Figure:title(text, opts)
   local fontsize = self._title_fontsize or 18
   local color = self._title_color or "#222222"
   local fontweight = self._title_fontweight or "normal"
+  local fontstyle = self._title_fontstyle or "normal"
+  local alpha = self._title_alpha or 1
   if opts ~= nil then
     opts = util.check_options(opts,
-      { loc = true, fontsize = true, color = true, fontweight = true },
+      { loc = true, fontsize = true, color = true, fontweight = true,
+        fontstyle = true, alpha = true },
       "title")
     if opts.loc ~= nil then
       if type(opts.loc) ~= "string" or not TITLE_LOCATIONS[opts.loc] then
@@ -7876,12 +7885,23 @@ function Figure:title(text, opts)
       end
       fontweight = opts.fontweight
     end
+    if opts.fontstyle ~= nil then
+      if opts.fontstyle ~= "normal" and opts.fontstyle ~= "italic" then
+        fail("title fontstyle must be 'normal' or 'italic'")
+      end
+      fontstyle = opts.fontstyle
+    end
+    if opts.alpha ~= nil then
+      alpha = util.check_alpha(opts.alpha, "title alpha")
+    end
   end
   self._title = text
   self._title_loc = loc
   self._title_fontsize = fontsize
   self._title_color = color
   self._title_fontweight = fontweight
+  self._title_fontstyle = fontstyle
+  self._title_alpha = alpha
   return self
 end
 
@@ -7891,10 +7911,12 @@ function Figure:xlabel(text, opts)
   local fontsize = self._xlabel_fontsize or 13
   local color = self._xlabel_color or "#222222"
   local fontweight = self._xlabel_fontweight or "normal"
+  local fontstyle = self._xlabel_fontstyle or "normal"
+  local alpha = self._xlabel_alpha or 1
   if opts ~= nil then
     opts = util.check_options(opts,
       { labelpad = true, fontsize = true, color = true,
-        fontweight = true }, "xlabel")
+        fontweight = true, fontstyle = true, alpha = true }, "xlabel")
     if opts.labelpad ~= nil then
       pad = util.check_number(opts.labelpad, "xlabel labelpad", 0)
     end
@@ -7910,12 +7932,23 @@ function Figure:xlabel(text, opts)
       end
       fontweight = opts.fontweight
     end
+    if opts.fontstyle ~= nil then
+      if opts.fontstyle ~= "normal" and opts.fontstyle ~= "italic" then
+        fail("xlabel fontstyle must be 'normal' or 'italic'")
+      end
+      fontstyle = opts.fontstyle
+    end
+    if opts.alpha ~= nil then
+      alpha = util.check_alpha(opts.alpha, "xlabel alpha")
+    end
   end
   self._xlabel = text
   self._xlabel_pad = pad
   self._xlabel_fontsize = fontsize
   self._xlabel_color = color
   self._xlabel_fontweight = fontweight
+  self._xlabel_fontstyle = fontstyle
+  self._xlabel_alpha = alpha
   return self
 end
 
@@ -7925,10 +7958,12 @@ function Figure:ylabel(text, opts)
   local fontsize = self._ylabel_fontsize or 13
   local color = self._ylabel_color or "#222222"
   local fontweight = self._ylabel_fontweight or "normal"
+  local fontstyle = self._ylabel_fontstyle or "normal"
+  local alpha = self._ylabel_alpha or 1
   if opts ~= nil then
     opts = util.check_options(opts,
       { labelpad = true, fontsize = true, color = true,
-        fontweight = true }, "ylabel")
+        fontweight = true, fontstyle = true, alpha = true }, "ylabel")
     if opts.labelpad ~= nil then
       pad = util.check_number(opts.labelpad, "ylabel labelpad", 0)
     end
@@ -7944,12 +7979,23 @@ function Figure:ylabel(text, opts)
       end
       fontweight = opts.fontweight
     end
+    if opts.fontstyle ~= nil then
+      if opts.fontstyle ~= "normal" and opts.fontstyle ~= "italic" then
+        fail("ylabel fontstyle must be 'normal' or 'italic'")
+      end
+      fontstyle = opts.fontstyle
+    end
+    if opts.alpha ~= nil then
+      alpha = util.check_alpha(opts.alpha, "ylabel alpha")
+    end
   end
   self._ylabel = text
   self._ylabel_pad = pad
   self._ylabel_fontsize = fontsize
   self._ylabel_color = color
   self._ylabel_fontweight = fontweight
+  self._ylabel_fontstyle = fontstyle
+  self._ylabel_alpha = alpha
   return self
 end
 
@@ -8302,6 +8348,7 @@ function Figure:legend(opts)
       titlepad = true,
       fontsize = true,
       fontweight = true,
+      fontstyle = true,
       labelcolor = true,
       labelalpha = true,
       framelinewidth = true,
@@ -8429,6 +8476,13 @@ function Figure:legend(opts)
       title_fontsize = util.check_number(opts.title_fontsize,
         "legend title_fontsize", 0.1)
     end
+    local fontstyle = self._legend_opts.fontstyle or "normal"
+    if opts.fontstyle ~= nil then
+      if opts.fontstyle ~= "normal" and opts.fontstyle ~= "italic" then
+        fail("legend fontstyle must be 'normal' or 'italic'")
+      end
+      fontstyle = opts.fontstyle
+    end
     local fontweight = self._legend_opts.fontweight or "normal"
     if opts.fontweight ~= nil then
       if opts.fontweight ~= "normal" and opts.fontweight ~= "bold" then
@@ -8485,6 +8539,7 @@ function Figure:legend(opts)
       title_fontsize = title_fontsize,
       title_fontweight = title_fontweight,
       fontweight = fontweight,
+      fontstyle = fontstyle,
       title_align = title_align,
       markerfirst = markerfirst,
       ncol = ncol,

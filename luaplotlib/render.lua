@@ -776,23 +776,27 @@ local function render_legend(fig, geom, buf)
     if opts.markerfirst == false then
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
+      local style_attr = (opts.fontstyle or "normal") ~= "normal" and
+        string.format(' font-style="%s"', opts.fontstyle) or ""
       buf[#buf + 1] = string.format(
-        '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s>%s</text>',
+        '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s>%s</text>',
         util.fmt(entry_x), util.fmt(entry_y + fontsize * 0.36),
         util.fmt(fontsize), opts.labelcolor or TEXT_COLOR,
-        label_opacity, weight_attr, util.escape_xml(entry.label))
+        label_opacity, weight_attr, style_attr, util.escape_xml(entry.label))
       swatch(buf, entry.kind, entry.color,
         entry_x + col_width - handle - 4, entry_y, handle, opts)
     else
       swatch(buf, entry.kind, entry.color, entry_x, entry_y, handle, opts)
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
+      local style_attr = (opts.fontstyle or "normal") ~= "normal" and
+        string.format(' font-style="%s"', opts.fontstyle) or ""
       buf[#buf + 1] = string.format(
-        '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s>%s</text>',
+        '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s>%s</text>',
         util.fmt(entry_x + handle + handletextpad),
         util.fmt(entry_y + fontsize * 0.36),
         util.fmt(fontsize), opts.labelcolor or TEXT_COLOR,
-        label_opacity, weight_attr, util.escape_xml(entry.label))
+        label_opacity, weight_attr, style_attr, util.escape_xml(entry.label))
     end
   end
   buf[#buf + 1] = ' </g>'
@@ -3053,10 +3057,14 @@ function M.to_pie_svg(fig)
     local weight = fig._title_fontweight or "normal"
     local weight_attr = weight ~= "normal" and
       string.format(' font-weight="%s"', weight) or ""
-    add(string.format(' <text class="title" x="%s" y="28" font-size="%s" fill="%s" text-anchor="%s"%s>%s</text>',
+    local style_attr = (fig._title_fontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', fig._title_fontstyle) or ""
+    local alpha_attr = (fig._title_alpha or 1) < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(fig._title_alpha)) or ""
+    add(string.format(' <text class="title" x="%s" y="28" font-size="%s" fill="%s" text-anchor="%s"%s%s%s>%s</text>',
       util.fmt(title_x), util.fmt(fig._title_fontsize or 18),
-      fig._title_color or "#222222", title_anchor, weight_attr,
-      util.escape_xml(fig._title)))
+      fig._title_color or "#222222", title_anchor, weight_attr, style_attr,
+      alpha_attr, util.escape_xml(fig._title)))
   end
   add(' <g class="pie" font-family="Helvetica, Arial, sans-serif">')
   for index, slice in ipairs(pie.slices) do
@@ -3848,10 +3856,14 @@ function M.to_svg(fig)
     local weight = fig._xlabel_fontweight or "normal"
     local weight_attr = weight ~= "normal" and
       string.format(' font-weight="%s"', weight) or ""
-    printf('   <text class="xlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',
+    local style_attr = (fig._xlabel_fontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', fig._xlabel_fontstyle) or ""
+    local alpha_attr = (fig._xlabel_alpha or 1) < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(fig._xlabel_alpha)) or ""
+    printf('   <text class="xlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s%s%s>%s</text>',
       util.fmt(geom.left + geom.plot_width / 2), util.fmt(geom.height - 14),
       util.fmt(fig._xlabel_fontsize or 13),
-      fig._xlabel_color or TEXT_COLOR, weight_attr,
+      fig._xlabel_color or TEXT_COLOR, weight_attr, style_attr, alpha_attr,
       util.escape_xml(fig._xlabel))
   end
 
@@ -3861,10 +3873,14 @@ function M.to_svg(fig)
     local weight = fig._ylabel_fontweight or "normal"
     local weight_attr = weight ~= "normal" and
       string.format(' font-weight="%s"', weight) or ""
-    printf('   <text class="ylabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s>%s</text>',
+    local style_attr = (fig._ylabel_fontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', fig._ylabel_fontstyle) or ""
+    local alpha_attr = (fig._ylabel_alpha or 1) < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(fig._ylabel_alpha)) or ""
+    printf('   <text class="ylabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s%s%s>%s</text>',
       util.fmt(x), util.fmt(center_y),
       util.fmt(fig._ylabel_fontsize or 13), fig._ylabel_color or TEXT_COLOR,
-      util.fmt(x), util.fmt(center_y), weight_attr,
+      util.fmt(x), util.fmt(center_y), weight_attr, style_attr, alpha_attr,
       util.escape_xml(fig._ylabel))
   end
 
@@ -3878,11 +3894,15 @@ function M.to_svg(fig)
     local weight = fig._title_fontweight or "normal"
     local weight_attr = weight ~= "normal" and
       string.format(' font-weight="%s"', weight) or ""
-    printf('   <text class="title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s>%s</text>',
+    local style_attr = (fig._title_fontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', fig._title_fontstyle) or ""
+    local alpha_attr = (fig._title_alpha or 1) < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(fig._title_alpha)) or ""
+    printf('   <text class="title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s>%s</text>',
       util.fmt(title_x), util.fmt(math.max(16, geom.top - 22)),
       util.fmt(fig._title_fontsize or 18),
-      fig._title_color or TEXT_COLOR, title_anchor, weight_attr,
-      util.escape_xml(fig._title))
+      fig._title_color or TEXT_COLOR, title_anchor, weight_attr, style_attr,
+      alpha_attr, util.escape_xml(fig._title))
   end
   add('  </g>')
 
