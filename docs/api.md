@@ -1378,18 +1378,25 @@ Annotations are rendered above the series and clipped to the plot rectangle.
 | `color` | color string | `#222222` |
 | `fontsize` | number > 0, in SVG user units | `12` |
 | `fontweight` | `"normal"` or `"bold"` | `"normal"` |
+| `fontstyle` | `"normal"` or `"italic"` | `"normal"` |
+| `textalpha` | number in [0, 1] | `1` |
 | `align` | `"left"`, `"center"`, or `"right"` | `"left"` |
 | `arrow` | boolean or options table | no arrow |
 | `backgroundcolor` | color string | no background |
 | `backgroundedgecolor` | color string | no border |
 | `backgroundalpha` | number in [0, 1] | `1` |
 | `backgroundpad` | number ≥ 0 | `3` |
+| `backgroundradius` | number ≥ 0 | `2` |
+| `backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `backgroundlinewidth` | number ≥ 0 | `1` |
 | `rotation` | number in [-180, 180], degrees | `0` |
 
 `rotation` rotates the text around its anchor; background boxes stay
 axis-aligned. `backgroundcolor` draws a rounded `annotation-background` box behind the text
 using approximate Helvetica/Arial metrics; the edge, opacity, and padding are
-optional, and the other background options require `backgroundcolor`.
+optional, and the other background options require `backgroundcolor`. The
+border honors `backgroundradius`, `backgroundlinestyle`, and
+`backgroundlinewidth`.
 Background boxes work for Cartesian and polar annotations and are exported in
 scenes. `arrow = true` draws a leader line from the text to `(x, y)` using the
 annotation color. It also accepts a table with `color`, `linewidth` (or

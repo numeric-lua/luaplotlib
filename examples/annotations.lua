@@ -56,6 +56,9 @@ fig:annotate("maximum", 2.5, 3.125, {
   backgroundedgecolor = "#d62728",
   backgroundalpha = 0.9,
   backgroundpad = 4,
+  backgroundradius = 8, backgroundlinestyle = "dashed",
+  backgroundlinewidth = 2,
+  fontstyle = "italic", textalpha = 0.85,
 })
 fig:annotate("smooth arc", 1.0, 2.0, {
   xytext = { 0.25, 0.35 },

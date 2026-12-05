@@ -2911,15 +2911,23 @@ local function render_annotation(annotation, index, map_x, map_y, xscale, yscale
     local box = text.bounds(text_x, text_y, annotation.text, fontsize, anchor)
     local pad = background.pad or 3
     local stroke = ""
+    local edge_style = background.linestyle or "solid"
+    local dash = ""
+    if edge_style == "dashed" then
+      dash = ' stroke-dasharray="6 4"'
+    elseif edge_style == "dotted" then
+      dash = ' stroke-dasharray="2 3"'
+    end
     if background.edgecolor ~= nil then
-      stroke = string.format(' stroke="%s" stroke-width="1"',
-        background.edgecolor)
+      stroke = string.format(' stroke="%s" stroke-width="%s"%s',
+        background.edgecolor, util.fmt(background.linewidth or 1), dash)
     end
     buf[#buf + 1] = string.format(
-      '    <rect class="annotation-background" x="%s" y="%s" width="%s" height="%s" rx="2" fill="%s" fill-opacity="%s"%s/>',
+      '    <rect class="annotation-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
       util.fmt(box.x - pad), util.fmt(box.y - pad),
       util.fmt(box.width + 2 * pad), util.fmt(box.height + 2 * pad),
-      background.color, util.fmt(background.alpha), stroke)
+      util.fmt(background.radius or 2), background.color,
+      util.fmt(background.alpha), stroke)
   end
   if annotation.arrow ~= nil then
     local dx = target_x - text_x
@@ -2976,10 +2984,15 @@ local function render_annotation(annotation, index, map_x, map_y, xscale, yscale
   if (annotation.fontweight or "normal") ~= "normal" then
     weight_attr = string.format(' font-weight="%s"', annotation.fontweight)
   end
+  local style_attr = (annotation.fontstyle or "normal") ~= "normal" and
+    string.format(' font-style="%s"', annotation.fontstyle) or ""
+  local opacity_attr = (annotation.textalpha or 1) < 1 and
+    string.format(' fill-opacity="%s"', util.fmt(annotation.textalpha)) or ""
   buf[#buf + 1] = string.format(
-    '    <text class="annotation-text" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s" data-align="%s"%s%s>%s</text>',
+    '    <text class="annotation-text" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s" data-align="%s"%s%s%s%s>%s</text>',
     util.fmt(text_x), util.fmt(text_y), util.fmt(fontsize), color, anchor, align,
-    rotation_attr, weight_attr, util.escape_xml(annotation.text))
+    rotation_attr, weight_attr, style_attr, opacity_attr,
+    util.escape_xml(annotation.text))
   buf[#buf + 1] = '   </g>'
 end
 

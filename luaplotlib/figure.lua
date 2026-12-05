@@ -87,6 +87,11 @@ local POLAR_ANNOTATE_OPTIONS = {
   backgroundedgecolor = true,
   backgroundalpha = true,
   backgroundpad = true,
+  backgroundradius = true,
+  backgroundlinestyle = true,
+  backgroundlinewidth = true,
+  fontstyle = true,
+  textalpha = true,
   rotation = true,
   degrees = true,
   theta_unit = true,
@@ -622,6 +627,11 @@ local ANNOTATE_OPTIONS = {
   backgroundedgecolor = true,
   backgroundalpha = true,
   backgroundpad = true,
+  backgroundradius = true,
+  backgroundlinestyle = true,
+  backgroundlinewidth = true,
+  fontstyle = true,
+  textalpha = true,
   rotation = true,
 }
 
@@ -965,7 +975,8 @@ end
 local function checked_annotation_background(opts, context)
   if opts.backgroundcolor == nil then
     if opts.backgroundedgecolor ~= nil or opts.backgroundalpha ~= nil or
-        opts.backgroundpad ~= nil then
+        opts.backgroundpad ~= nil or opts.backgroundradius ~= nil or
+        opts.backgroundlinestyle ~= nil or opts.backgroundlinewidth ~= nil then
       fail(context .. " background options require backgroundcolor")
     end
     return nil
@@ -987,7 +998,26 @@ local function checked_annotation_background(opts, context)
     pad = util.check_number(opts.backgroundpad,
       context .. " backgroundpad", 0)
   end
-  return { color = color, edgecolor = edgecolor, alpha = alpha, pad = pad }
+  local radius = 2
+  if opts.backgroundradius ~= nil then
+    radius = util.check_number(opts.backgroundradius,
+      context .. " backgroundradius", 0)
+  end
+  local linestyle = "solid"
+  if opts.backgroundlinestyle ~= nil then
+    linestyle = opts.backgroundlinestyle
+    if linestyle ~= "solid" and linestyle ~= "dashed" and
+        linestyle ~= "dotted" then
+      fail(context .. " backgroundlinestyle must be solid, dashed, or dotted")
+    end
+  end
+  local linewidth = 1
+  if opts.backgroundlinewidth ~= nil then
+    linewidth = util.check_number(opts.backgroundlinewidth,
+      context .. " backgroundlinewidth", 0)
+  end
+  return { color = color, edgecolor = edgecolor, alpha = alpha, pad = pad,
+    radius = radius, linestyle = linestyle, linewidth = linewidth }
 end
 
 local function checked_limit_flags(value, count, name)
@@ -2819,6 +2849,14 @@ function Figure:polar_annotate(text, theta, r, opts)
     end
     fontweight = opts.fontweight
   end
+  local fontstyle = opts.fontstyle or "normal"
+  if fontstyle ~= "normal" and fontstyle ~= "italic" then
+    fail("polar annotate fontstyle must be 'normal' or 'italic'")
+  end
+  local textalpha = 1
+  if opts.textalpha ~= nil then
+    textalpha = util.check_alpha(opts.textalpha, "polar annotate textalpha")
+  end
   local align = opts.align or "left"
   if type(align) ~= "string" or not ANNOTATION_ALIGNS[align] then
     fail("polar annotate align must be one of left, center, or right")
@@ -2835,6 +2873,8 @@ function Figure:polar_annotate(text, theta, r, opts)
     fontweight = fontweight,
     align = align,
     rotation = checked_annotation_rotation(opts, "polar annotate"),
+    fontstyle = fontstyle,
+    textalpha = textalpha,
     arrow = checked_arrow(opts.arrow, color),
     background = checked_annotation_background(opts, "polar annotate"),
   }
@@ -7583,6 +7623,14 @@ function Figure:annotate(text, x, y, opts)
     end
     fontweight = opts.fontweight
   end
+  local fontstyle = opts.fontstyle or "normal"
+  if fontstyle ~= "normal" and fontstyle ~= "italic" then
+    fail("annotate fontstyle must be 'normal' or 'italic'")
+  end
+  local textalpha = 1
+  if opts.textalpha ~= nil then
+    textalpha = util.check_alpha(opts.textalpha, "annotate textalpha")
+  end
 
   local align = opts.align or "left"
   if type(align) ~= "string" or not ANNOTATION_ALIGNS[align] then
@@ -7599,6 +7647,8 @@ function Figure:annotate(text, x, y, opts)
     fontweight = fontweight,
     align = align,
     rotation = checked_annotation_rotation(opts, "annotate"),
+    fontstyle = fontstyle,
+    textalpha = textalpha,
     arrow = checked_arrow(opts.arrow, color),
     background = checked_annotation_background(opts, "annotate"),
   }

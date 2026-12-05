@@ -1055,8 +1055,12 @@ grep -q 'class="annotation-background"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS has no annotation background"
 grep -q 'class="annotation-text"[^>]*font-weight="bold"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should render a bold annotation"
-grep -q 'class="annotation-background" x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="#d62728"' \
+grep -q 'class="annotation-background" x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" rx="8" fill="#ffffff" fill-opacity="0.9" stroke="#d62728" stroke-width="2" stroke-dasharray="6 4"' \
   "$ANNOTATIONS" || fail "$ANNOTATIONS background styling is incomplete"
+grep -q 'class="annotation-text"[^>]*font-style="italic"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should italicize one label"
+grep -q 'class="annotation-text"[^>]*fill-opacity="0.85"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should fade one label"
 grep -q 'class="annotation-text"[^>]*transform="rotate(-12 ' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS has no rotated annotation"
 grep -q 'class="annotation-arrow"[^>]*stroke-dasharray="6 4"' "$ANNOTATIONS" ||

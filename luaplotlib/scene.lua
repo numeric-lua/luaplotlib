@@ -137,12 +137,16 @@ local function copy_annotation(annotation)
     color = annotation.color,
     fontsize = annotation.fontsize,
     fontweight = annotation.fontweight or "normal",
+    fontstyle = annotation.fontstyle or "normal",
+    textalpha = annotation.textalpha or 1,
     align = annotation.align,
     rotation = annotation.rotation or 0,
     style = {
       color = annotation.color,
       fontsize = annotation.fontsize,
       fontweight = annotation.fontweight or "normal",
+      fontstyle = annotation.fontstyle or "normal",
+      textalpha = annotation.textalpha or 1,
       align = annotation.align,
       rotation = annotation.rotation or 0,
     },
@@ -161,6 +165,9 @@ local function copy_annotation(annotation)
       edgecolor = annotation.background.edgecolor,
       alpha = annotation.background.alpha,
       pad = annotation.background.pad,
+      radius = annotation.background.radius or 2,
+      linestyle = annotation.background.linestyle or "solid",
+      linewidth = annotation.background.linewidth or 1,
     }
   end
 

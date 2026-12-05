@@ -310,6 +310,9 @@ fig:annotate("peak", 2.5, 4.1, {
   backgroundedgecolor = "#d62728",
   backgroundalpha = 0.9,
   backgroundpad = 4,
+  backgroundradius = 8, backgroundlinestyle = "dashed",
+  backgroundlinewidth = 2,
+  fontstyle = "italic", textalpha = 0.85,
 })
 
 fig:xlabel("x", { labelpad = 10 })
@@ -322,7 +325,8 @@ fig:hist2d(x, y, { show_empty = true })
 `bar_colors` now accepts one flat list for a single series or one list per
 series for grouped/stacked bars. Annotation backgrounds use approximate
 Helvetica/Arial metrics to size the box; `backgroundpad` expands it around the
-text. Axis label padding increases the corresponding layout margin, moving the
+text, `backgroundradius` rounds it, and `backgroundlinestyle`/`backgroundlinewidth`
+style its edge. `fontstyle = "italic"` and `textalpha` style the annotation text. Axis label padding increases the corresponding layout margin, moving the
 plot box away from the label. Pie distances are radius multipliers, and
 `hist2d` includes zero-count cells when `show_empty` is true.
 
