@@ -373,7 +373,12 @@ local VIOLIN_OPTIONS = {
   centerwidth = true,
   extremacolor = true,
   extremasize = true,
+  extremaedgewidth = true,
   meancolor = true,
+  medianwidth = true,
+  quartilewidth = true,
+  meanmarker = true,
+  meansize = true,
 }
 
 local PIE_OPTIONS = {
@@ -6954,6 +6959,39 @@ function Figure:violinplot(values, opts)
     util.check_color(opts.meancolor, "violinplot meancolor")
   end
 
+  local function optional_per_sample(value, name, default, checker)
+    local list
+    local scalar = default
+    if type(value) == "table" then
+      if #value ~= sample_count then
+        fail(name .. " must have one entry per sample")
+      end
+      list = {}
+      for index = 1, #value do
+        list[index] = checker(value[index], name .. "[" .. index .. "]")
+      end
+      scalar = list[1]
+    elseif value ~= nil then
+      scalar = checker(value, name)
+    end
+    return list, scalar
+  end
+  local function width_checker(value, name)
+    return util.check_number(value, name, 0)
+  end
+  local medianwidths, medianwidth = optional_per_sample(opts.medianwidth,
+    "violinplot medianwidth", 2, width_checker)
+  local quartilewidths, quartilewidth = optional_per_sample(opts.quartilewidth,
+    "violinplot quartilewidth", 1, width_checker)
+  local extremaedgewidths, extremaedgewidth = optional_per_sample(
+    opts.extremaedgewidth, "violinplot extremaedgewidth", nil, width_checker)
+  local meanmarkers, meanmarker = optional_per_sample(opts.meanmarker,
+    "violinplot meanmarker", "circle", checked_marker)
+  local meansizes, meansize = optional_per_sample(opts.meansize,
+    "violinplot meansize", 3, function(value, name)
+      return util.check_number(value, name, 0.1)
+    end)
+
   local ticks = {}
   for index = 1, sample_count do
     local series_width = spacing *
@@ -7077,6 +7115,15 @@ function Figure:violinplot(values, opts)
     style.extremasize = extremasizes and extremasizes[index] or
       (opts.extremasize ~= nil and extremasize) or nil
     style.meancolor = meancolors and meancolors[index] or opts.meancolor
+    style.medianwidth = medianwidths and medianwidths[index] or
+      (opts.medianwidth ~= nil and medianwidth) or nil
+    style.quartilewidth = quartilewidths and quartilewidths[index] or
+      (opts.quartilewidth ~= nil and quartilewidth) or nil
+    style.extremaedgewidth = extremaedgewidths and
+      extremaedgewidths[index] or
+      (opts.extremaedgewidth ~= nil and extremaedgewidth) or nil
+    style.meanmarker = meanmarkers and meanmarkers[index] or meanmarker
+    style.meansize = meansizes and meansizes[index] or meansize
     style.edgecolor = edgecolor
 
     self._series[#self._series + 1] = {

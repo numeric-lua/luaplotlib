@@ -576,7 +576,9 @@ fig:violinplot(samples, {
 
 `centercolor`/`centerwidth` style the min-to-max center line;
 `extremacolor`/`extremasize` style the extrema circles; `meancolor` styles the
-mean marker when `meanline = false`.
+mean marker when `meanline = false`. `medianwidth`, `quartilewidth`, and
+`extremaedgewidth` set summary stroke widths, while `meanmarker`/`meansize`
+shape the mean marker.
 
 Per-sample box colors/opacity, violin opacity, quiver widths, and event opacity
 are also available:

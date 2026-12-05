@@ -1469,6 +1469,18 @@ violin_extrema_sizes=$(grep -o 'class="violin-extrema"[^>]*r="[^"]*"' "$VIOLIN" 
   sed -E 's/.*r="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_extrema_sizes" -eq 3 ] ||
   fail "$VIOLIN should vary extrema sizes"
+violin_median_widths=$(grep -o 'class="violin-median"[^>]*stroke-width="[^"]*"' "$VIOLIN" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$violin_median_widths" -eq 3 ] ||
+  fail "$VIOLIN should vary median widths"
+violin_quartile_widths=$(grep -o 'class="violin-quartile"[^>]*stroke-width="[^"]*"' "$VIOLIN" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$violin_quartile_widths" -eq 3 ] ||
+  fail "$VIOLIN should vary quartile widths"
+violin_extrema_edges=$(grep -o 'class="violin-extrema"[^>]*stroke-width="[^"]*"' "$VIOLIN" |
+  sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$violin_extrema_edges" -eq 3 ] ||
+  fail "$VIOLIN should outline extrema points"
 
 VIOLIN_H=examples/output/violin-horizontal.svg
 grep -q 'class="series series-violin"[^>]*data-orientation="horizontal"' \

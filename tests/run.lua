@@ -245,6 +245,7 @@ local test_files = {
   "test_axes_style_minor.lua",
   "test_colorbar_tick_style.lua",
   "test_boxplot_widths_marker.lua",
+  "test_violin_widths_marker.lua",
   "test_axes_style.lua",
   "test_polar_axes_style.lua",
   "test_polar_axes_style_extra.lua",
