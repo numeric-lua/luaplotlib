@@ -964,6 +964,18 @@ fig:bar(labels, values, {
 Flat lists apply to one series; for grouped/stacked bars, pass one list per
 series. `hatches` entries may be `false` or `"none"`.
 
+Bar value labels can rotate and carry a background box:
+
+```lua
+fig:bar(x, heights, {
+  show_values = true, valuerotation = -12,
+  valuebackgroundcolor = "#f8fafc", valuebackgroundalpha = 0.9,
+  valuebackgroundpad = 4, valuebackgroundcorner = 4,
+})
+```
+
+`valuerotation` is in degrees; the background options apply to bar and barh.
+
 `barh` accepts the same per-bar `hatches`, `linestyles`, `alphas`,
 `edgealphas`, and `valuecolors` lists.
 

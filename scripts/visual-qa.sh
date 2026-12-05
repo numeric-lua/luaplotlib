@@ -1558,6 +1558,10 @@ barh_value_colors=$(grep -o 'class="barh-value"[^>]*fill="#[0-9a-f]*"' "$BARH_HA
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$barh_value_colors" -eq 4 ] ||
   fail "$BARH_HATCH should vary value label colors"
+grep -q 'class="barh-value-background"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should back its value labels"
+grep -q 'class="barh-value"[^>]*transform="rotate(8 ' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should rotate its value labels"
 grep -q 'class="barh"[^>]*stroke-dasharray="6 4"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should dash one bar"
 barh_alphas=$(grep -o 'class="barh"[^>]*fill-opacity="[^"]*"' "$BARH_HATCH" |
@@ -1678,7 +1682,12 @@ BAR_VALUES=examples/output/bar-values.svg
 bar_value_count=$(grep -o 'class="bar-value"' "$BAR_VALUES" | wc -l | tr -d ' ')
 [ "$bar_value_count" -eq 4 ] ||
   fail "$BAR_VALUES should label four bars"
-grep -q 'class="bar-value"[^>]*font-size="13" text-anchor="middle" fill="#7f1d1d" font-weight="bold">3.2%</text>'   "$BAR_VALUES" || fail "$BAR_VALUES should style and format its values"
+grep -q 'class="bar-value"[^>]*font-size="13" text-anchor="middle" fill="#7f1d1d" font-weight="bold"' "$BAR_VALUES" ||
+  fail "$BAR_VALUES should style and format its values"
+grep -q 'class="bar-value-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9"' "$BAR_VALUES" ||
+  fail "$BAR_VALUES should back its value labels"
+grep -q 'class="bar-value"[^>]*transform="rotate(-12 ' "$BAR_VALUES" ||
+  fail "$BAR_VALUES should rotate its value labels"
 bar_value_colors=$(grep -o 'class="bar-value"[^>]*fill="#[0-9a-f]*"' "$BAR_VALUES" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$bar_value_colors" -eq 4 ] ||

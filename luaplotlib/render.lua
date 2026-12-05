@@ -1772,6 +1772,36 @@ local function bar_value_attrs(series)
     series.valueoffset or 4, weight
 end
 
+local function bar_value_transform(series, x, y)
+  if (series.valuerotation or 0) == 0 then return "" end
+  return string.format(' transform="rotate(%s %s %s)"',
+    util.fmt(series.valuerotation), util.fmt(x), util.fmt(y))
+end
+
+local function bar_value_background(series, label, x, y, fontsize, anchor,
+    class_name, buf)
+  local color = series.valuebackgroundcolor
+  if color == nil then return end
+  local pad = series.valuebackgroundpad or 3
+  local width = #label * fontsize * 0.62
+  local height = fontsize + 2 * pad
+  local left
+  if anchor == "start" then
+    left = x - pad
+  elseif anchor == "end" then
+    left = x - width - pad
+  else
+    left = x - width / 2 - pad
+  end
+  local top = y - fontsize + 2 - pad
+  local transform = bar_value_transform(series, x, y)
+  buf[#buf + 1] = string.format(
+    '   <rect class="%s-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+    class_name, util.fmt(left), util.fmt(top), util.fmt(width + 2 * pad),
+    util.fmt(height), util.fmt(series.valuebackgroundcorner or 3), color,
+    util.fmt(series.valuebackgroundalpha or 0.85), transform)
+end
+
 local function render_barh(series, map_x, map_y, baseline, buf)
   local style = series.style
   local opacity = ""
@@ -1880,11 +1910,14 @@ local function render_barh(series, map_x, map_y, baseline, buf)
       local text_x = endpoint >= 0 and (value_x + value_offset) or
         (value_x - value_offset)
       local anchor = endpoint >= 0 and "start" or "end"
+      local label = bar_value_text(series, value)
+      bar_value_background(series, label, text_x, center + 3, value_size,
+        anchor, "barh", buf)
+      local transform = bar_value_transform(series, text_x, center + 3)
       buf[#buf + 1] = string.format(
-        '   <text class="barh-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s>%s</text>',
+        '   <text class="barh-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s%s>%s</text>',
         util.fmt(text_x), util.fmt(center + 3), util.fmt(value_size),
-        anchor, value_color, value_weight, util.escape_xml(
-          bar_value_text(series, value)))
+        anchor, value_color, value_weight, transform, util.escape_xml(label))
     end
   end
   buf[#buf + 1] = '  </g>'
@@ -2758,11 +2791,14 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
       end
       local text_y = top - value_offset
       if top > base_y then text_y = top + value_offset + value_size end
+      local label = bar_value_text(series, value)
+      bar_value_background(series, label, center_x, text_y, value_size,
+        "middle", "bar", buf)
+      local transform = bar_value_transform(series, center_x, text_y)
       buf[#buf + 1] = string.format(
-        '   <text class="bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s>%s</text>',
+        '   <text class="bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s%s>%s</text>',
         util.fmt(center_x), util.fmt(text_y), util.fmt(value_size),
-        value_color, value_weight, util.escape_xml(
-          bar_value_text(series, value)))
+        value_color, value_weight, transform, util.escape_xml(label))
     end
   end
   buf[#buf + 1] = '  </g>'

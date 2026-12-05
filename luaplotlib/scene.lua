@@ -791,6 +791,11 @@ function M.from_figure(figure)
       copy.valueweight = series.valueweight or "normal"
       copy.valueoffset = series.valueoffset or 4
       copy.valueformat = series.valueformat
+      copy.valuerotation = series.valuerotation or 0
+      copy.valuebackgroundcolor = series.valuebackgroundcolor
+      copy.valuebackgroundalpha = series.valuebackgroundalpha or 0.85
+      copy.valuebackgroundpad = series.valuebackgroundpad or 3
+      copy.valuebackgroundcorner = series.valuebackgroundcorner or 3
       if copy.lefts == nil and (state.xmin == nil or 0 < state.xmin) then
         state.xmin = 0
       end
@@ -986,6 +991,11 @@ function M.from_figure(figure)
       copy.valueweight = series.valueweight or "normal"
       copy.valueoffset = series.valueoffset or 4
       copy.valueformat = series.valueformat
+      copy.valuerotation = series.valuerotation or 0
+      copy.valuebackgroundcolor = series.valuebackgroundcolor
+      copy.valuebackgroundalpha = series.valuebackgroundalpha or 0.85
+      copy.valuebackgroundpad = series.valuebackgroundpad or 3
+      copy.valuebackgroundcorner = series.valuebackgroundcorner or 3
       if series.yerr_lower ~= nil then
         copy.yerr_lower = copy_array(series.yerr_lower)
         copy.yerr_upper = copy_array(series.yerr_upper)

@@ -267,6 +267,11 @@ local BAR_OPTIONS = {
   valueweight = true,
   valueoffset = true,
   valueformat = true,
+  valuerotation = true,
+  valuebackgroundcolor = true,
+  valuebackgroundalpha = true,
+  valuebackgroundpad = true,
+  valuebackgroundcorner = true,
   valuecolors = true,
   hatch = true,
   hatches = true,
@@ -441,6 +446,11 @@ local BARH_OPTIONS = {
   valueweight = true,
   valueoffset = true,
   valueformat = true,
+  valuerotation = true,
+  valuebackgroundcolor = true,
+  valuebackgroundalpha = true,
+  valuebackgroundpad = true,
+  valuebackgroundcorner = true,
   valuecolors = true,
   xerr = true,
   ecolor = true,
@@ -4356,6 +4366,31 @@ function Figure:bar(labels_or_x, values, opts, ...)
       fail("bar valueformat must be a format string or function")
     end
   end
+  local valuerotation = 0
+  if opts.valuerotation ~= nil then
+    valuerotation = util.check_number(opts.valuerotation,
+      "bar valuerotation")
+  end
+  local valuebackgroundcolor
+  if opts.valuebackgroundcolor ~= nil then
+    valuebackgroundcolor = util.check_color(opts.valuebackgroundcolor,
+      "bar valuebackgroundcolor")
+  end
+  local valuebackgroundalpha = 0.85
+  if opts.valuebackgroundalpha ~= nil then
+    valuebackgroundalpha = util.check_alpha(opts.valuebackgroundalpha,
+      "bar valuebackgroundalpha")
+  end
+  local valuebackgroundpad = 3
+  if opts.valuebackgroundpad ~= nil then
+    valuebackgroundpad = util.check_number(opts.valuebackgroundpad,
+      "bar valuebackgroundpad", 0)
+  end
+  local valuebackgroundcorner = 3
+  if opts.valuebackgroundcorner ~= nil then
+    valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
+      "bar valuebackgroundcorner", 0)
+  end
   local hatch = opts.hatch
   if hatch ~= nil then
     if type(hatch) ~= "table" then
@@ -4612,6 +4647,11 @@ function Figure:bar(labels_or_x, values, opts, ...)
       valuecolor = valuecolor, valuesize = valuesize,
       valueweight = valueweight, valueoffset = valueoffset,
       valueformat = valueformat,
+      valuerotation = valuerotation,
+      valuebackgroundcolor = valuebackgroundcolor,
+      valuebackgroundalpha = valuebackgroundalpha,
+      valuebackgroundpad = valuebackgroundpad,
+      valuebackgroundcorner = valuebackgroundcorner,
     }
     if mode == "grouped" then
       entry.offset = 0
@@ -5846,6 +5886,31 @@ function Figure:barh(labels_or_y, values, opts)
       fail("barh valueformat must be a format string or function")
     end
   end
+  local valuerotation = 0
+  if opts.valuerotation ~= nil then
+    valuerotation = util.check_number(opts.valuerotation,
+      "barh valuerotation")
+  end
+  local valuebackgroundcolor
+  if opts.valuebackgroundcolor ~= nil then
+    valuebackgroundcolor = util.check_color(opts.valuebackgroundcolor,
+      "barh valuebackgroundcolor")
+  end
+  local valuebackgroundalpha = 0.85
+  if opts.valuebackgroundalpha ~= nil then
+    valuebackgroundalpha = util.check_alpha(opts.valuebackgroundalpha,
+      "barh valuebackgroundalpha")
+  end
+  local valuebackgroundpad = 3
+  if opts.valuebackgroundpad ~= nil then
+    valuebackgroundpad = util.check_number(opts.valuebackgroundpad,
+      "barh valuebackgroundpad", 0)
+  end
+  local valuebackgroundcorner = 3
+  if opts.valuebackgroundcorner ~= nil then
+    valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
+      "barh valuebackgroundcorner", 0)
+  end
   local xerr_lower, xerr_upper, xerr_asymmetric
   if opts.xerr ~= nil then
     xerr_lower, xerr_upper, xerr_asymmetric =
@@ -6003,6 +6068,11 @@ function Figure:barh(labels_or_y, values, opts)
     valuecolor = valuecolor, valuesize = valuesize,
     valueweight = valueweight, valueoffset = valueoffset,
     valueformat = valueformat,
+    valuerotation = valuerotation,
+    valuebackgroundcolor = valuebackgroundcolor,
+    valuebackgroundalpha = valuebackgroundalpha,
+    valuebackgroundpad = valuebackgroundpad,
+    valuebackgroundcorner = valuebackgroundcorner,
     style = { color = color, label = opts.label, alpha = alpha,
       edgecolor = edgecolor, edgecolors = edgecolors,
       linewidth = linewidth, linewidths = linewidths, hatch = hatch,
