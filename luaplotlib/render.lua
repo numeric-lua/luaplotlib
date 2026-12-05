@@ -2267,10 +2267,29 @@ local function render_contour(series, map_x, map_y, buf)
     else
       label_text = util.fmt(series.level_label)
     end
+    local fontsize = series.label_fontsize or 10
+    local rotation = series.label_rotation or 0
+    local transform = rotation ~= 0 and
+      string.format(' transform="rotate(%s %s %s)"', util.fmt(rotation),
+        util.fmt(x), util.fmt(y)) or ""
+    if series.label_backgroundcolor ~= nil then
+      local pad = series.label_backgroundpad or 2
+      local width = #label_text * fontsize * 0.62
+      local height = fontsize
+      buf[#buf + 1] = string.format(
+        '   <rect class="contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="2" fill="%s" fill-opacity="%s"%s/>',
+        util.fmt(x - width / 2 - pad), util.fmt(y - height + 2 - pad),
+        util.fmt(width + 2 * pad), util.fmt(height + 2 * pad),
+        series.label_backgroundcolor,
+        util.fmt(series.label_backgroundalpha or 1), transform)
+    end
+    local weight = (series.label_weight or "normal") ~= "normal" and
+      string.format(' font-weight="%s"', series.label_weight) or ""
     buf[#buf + 1] = string.format(
-      '   <text class="contour-label" x="%s" y="%s" font-size="%s" fill="%s">%s</text>',
-      util.fmt(x), util.fmt(y), util.fmt(series.label_fontsize or 10),
-      series.label_color or series.style.color, util.escape_xml(label_text))
+      '   <text class="contour-label" x="%s" y="%s" font-size="%s" fill="%s"%s%s>%s</text>',
+      util.fmt(x), util.fmt(y), util.fmt(fontsize),
+      series.label_color or series.style.color, weight, transform,
+      util.escape_xml(label_text))
   end
   buf[#buf + 1] = '  </g>'
 end

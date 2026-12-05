@@ -1135,8 +1135,11 @@ entries respectively. When either is supplied, contour geometry and automatic
 ranging use the coordinate values instead of the default index grid, and
 `to_scene()` exports the coordinate arrays. `opts.labels = true` places one
 level label per contour level; `label_fontsize`, `label_color`, and
-`label_format` style and format those labels. `linewidth` and `linestyle`
-accept one value per level, and `opts.linestyle` uses the shared line styles.
+`label_format` style and format those labels. `label_rotation` and
+`label_weight` rotate/bold them; `label_backgroundcolor`,
+`label_backgroundalpha`, and `label_backgroundpad` add an axis-aligned backing
+box. `linewidth` and `linestyle` accept one value per level, and
+`opts.linestyle` uses the shared line styles.
 
 ### `fig:bar(labels_or_x, values, opts)`
 

@@ -503,6 +503,11 @@ local CONTOUR_OPTIONS = {
   label_fontsize = true,
   label_color = true,
   label_format = true,
+  label_rotation = true,
+  label_weight = true,
+  label_backgroundcolor = true,
+  label_backgroundalpha = true,
+  label_backgroundpad = true,
   linestyle = true,
   x = true,
   y = true,
@@ -6319,6 +6324,30 @@ function Figure:contour(values, opts)
   end
   local label_color = opts.label_color and
     util.check_color(opts.label_color, "contour label_color") or nil
+  local label_rotation = 0
+  if opts.label_rotation ~= nil then
+    label_rotation = util.check_number(opts.label_rotation,
+      "contour label_rotation")
+  end
+  local label_weight = opts.label_weight or "normal"
+  if label_weight ~= "normal" and label_weight ~= "bold" then
+    fail("contour label_weight must be 'normal' or 'bold'")
+  end
+  local label_backgroundcolor
+  if opts.label_backgroundcolor ~= nil then
+    label_backgroundcolor = util.check_color(opts.label_backgroundcolor,
+      "contour label_backgroundcolor")
+  end
+  local label_backgroundalpha = 1
+  if opts.label_backgroundalpha ~= nil then
+    label_backgroundalpha = util.check_alpha(opts.label_backgroundalpha,
+      "contour label_backgroundalpha")
+  end
+  local label_backgroundpad = 2
+  if opts.label_backgroundpad ~= nil then
+    label_backgroundpad = util.check_number(opts.label_backgroundpad,
+      "contour label_backgroundpad", 0)
+  end
   local label_format = opts.label_format
   if label_format ~= nil then
     util.check_string(label_format, "contour label_format", false)
@@ -6394,6 +6423,11 @@ function Figure:contour(values, opts)
       cols = cols, level_label = opts.labels and level or nil,
       label_fontsize = label_fontsize, label_color = label_color,
       label_format = label_format,
+      label_rotation = label_rotation,
+      label_weight = label_weight,
+      label_backgroundcolor = label_backgroundcolor,
+      label_backgroundalpha = label_backgroundalpha,
+      label_backgroundpad = label_backgroundpad,
       x_coords = explicit_coords and x_coords or nil,
       y_coords = explicit_coords and y_coords or nil,
       style = { color = color, label = opts.label,

@@ -248,6 +248,7 @@ local test_files = {
   "test_violin_widths_marker.lua",
   "test_bar_value_background.lua",
   "test_hist_values.lua",
+  "test_contour_label_style.lua",
   "test_axes_style.lua",
   "test_polar_axes_style.lua",
   "test_polar_axes_style_extra.lua",

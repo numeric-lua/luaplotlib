@@ -1303,8 +1303,14 @@ grep -q 'class="colorbar"' "$HEATMAP_EXTENT" ||
 
 # Explicit contour coordinates must produce real isolines and labels.
 CONTOUR_COORDS=examples/output/contour-coords.svg
-grep -q 'class="contour-label"[^>]*font-size="11" fill="#7c2d12">0.20</text>' \
+grep -q 'class="contour-label"[^>]*font-size="11" fill="#7c2d12"[^>]*>0.20</text>' \
   "$CONTOUR_COORDS" || fail "$CONTOUR_COORDS should style contour labels"
+grep -q 'class="contour-label"[^>]*font-weight="bold"' "$CONTOUR_COORDS" ||
+  fail "$CONTOUR_COORDS should bold contour labels"
+grep -q 'class="contour-label"[^>]*transform="rotate([^)]*)"' "$CONTOUR_COORDS" ||
+  fail "$CONTOUR_COORDS should rotate contour labels"
+grep -q 'class="contour-label-background"[^>]*fill="#f8fafc" fill-opacity="0.85"' "$CONTOUR_COORDS" ||
+  fail "$CONTOUR_COORDS should back contour labels"
 contour_widths=$(grep -o 'class="contour-segment"[^>]*stroke-width="[^"]*"' "$CONTOUR_COORDS" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$contour_widths" -ge 3 ] ||

@@ -948,6 +948,11 @@ function M.from_figure(figure)
       copy.label_fontsize = series.label_fontsize or 10
       copy.label_color = series.label_color
       copy.label_format = series.label_format
+      copy.label_rotation = series.label_rotation or 0
+      copy.label_weight = series.label_weight or "normal"
+      copy.label_backgroundcolor = series.label_backgroundcolor
+      copy.label_backgroundalpha = series.label_backgroundalpha or 1
+      copy.label_backgroundpad = series.label_backgroundpad or 2
       copy.rows = series.rows
       copy.cols = series.cols
       local xmin, xmax = 0, series.cols
