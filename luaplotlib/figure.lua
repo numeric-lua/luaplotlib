@@ -179,6 +179,11 @@ local POLAR_CONTOUR_OPTIONS = {
   alpha = true,
   label = true,
   labels = true,
+  label_fontsize = true,
+  label_color = true,
+  label_format = true,
+  label_weight = true,
+  label_halo_color = true,
   rmin = true,
   rmax = true,
   theta_min = true,
@@ -2721,6 +2726,26 @@ function Figure:polar_contour(values, opts)
     }
   end
 
+  local label_fontsize = 10
+  if opts.label_fontsize ~= nil then
+    label_fontsize = util.check_number(opts.label_fontsize,
+      "polar contour label_fontsize", 0.1)
+  end
+  local label_color = opts.label_color and
+    util.check_color(opts.label_color, "polar contour label_color") or nil
+  local label_format = opts.label_format
+  if label_format ~= nil then
+    util.check_string(label_format, "polar contour label_format", false)
+  end
+  local label_weight = opts.label_weight or "normal"
+  if label_weight ~= "normal" and label_weight ~= "bold" then
+    fail("polar contour label_weight must be 'normal' or 'bold'")
+  end
+  local label_halo_color = "#ffffff"
+  if opts.label_halo_color ~= nil then
+    label_halo_color = util.check_color(opts.label_halo_color,
+      "polar contour label_halo_color")
+  end
   local state = ensure_polar_state(self)
   state.contours[#state.contours + 1] = {
     kind = "contour",
@@ -2734,6 +2759,11 @@ function Figure:polar_contour(values, opts)
     theta_min = theta_min,
     theta_max = theta_max,
     labels = opts.labels == true,
+    label_fontsize = label_fontsize,
+    label_color = label_color,
+    label_format = label_format,
+    label_weight = label_weight,
+    label_halo_color = label_halo_color,
     style = {
       color = color,
       label = opts.label,

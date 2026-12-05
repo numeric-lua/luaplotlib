@@ -1484,9 +1484,9 @@ end
 -- Axis-aligned bounds of a rotated label, used for collision checks and for
 -- keeping the whole label inside the circular clip.  The half height covers
 -- the cap height of the 10 px label font plus the white contrast halo.
-local function contour_label_box(x, y, value, angle)
-  local half_width = text.measure(value, 10) / 2
-  local half_height = 6
+local function contour_label_box(x, y, value, angle, fontsize)
+  local half_width = text.measure(value, fontsize or 10) / 2
+  local half_height = (fontsize or 10) * 0.6
   local radians = math.rad(angle)
   local cosine = math.abs(math.cos(radians))
   local sine = math.abs(math.sin(radians))
@@ -1508,7 +1508,15 @@ end
 local function contour_label_plan(figure, cfg, geom, contour, level_data,
     occupied)
   if not contour.labels or #level_data.segments == 0 then return nil end
-  local value = util.fmt_tick(level_data.level)
+  local value
+  if contour.label_format ~= nil then
+    local ok, formatted = pcall(string.format, contour.label_format,
+      level_data.level)
+    value = ok and formatted or util.fmt_tick(level_data.level)
+  else
+    value = util.fmt_tick(level_data.level)
+  end
+  local label_fontsize = contour.label_fontsize or 10
   local outer = contour_rmax(figure._polar, contour)
   local radial = outer - contour.rmin
   local best = nil
@@ -1518,7 +1526,8 @@ local function contour_label_plan(figure, cfg, geom, contour, level_data,
     local v = (segment[2] + segment[4]) / 2
     local x, y = contour_position(figure, cfg, geom, contour, u, v)
     local angle = contour_segment_angle(figure, cfg, geom, contour, segment)
-    local box, extent_x, extent_y = contour_label_box(x, y, value, angle)
+    local box, extent_x, extent_y = contour_label_box(x, y, value, angle,
+      label_fontsize)
 
     local dx, dy = x - geom.cx, y - geom.cy
     local distance = math.sqrt(dx * dx + dy * dy)
@@ -1535,7 +1544,7 @@ local function contour_label_plan(figure, cfg, geom, contour, level_data,
       elseif distance > limit then
         x = geom.cx + dx / distance * limit
         y = geom.cy + dy / distance * limit
-        box = contour_label_box(x, y, value, angle)
+        box = contour_label_box(x, y, value, angle, label_fontsize)
       end
     end
 
@@ -1633,11 +1642,16 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
       occupied[#occupied + 1] = plan.box
       plans[#plans + 1] = plan
       local baseline = plan.y + 3
+      local weight = (contour.label_weight or "normal") ~= "normal" and
+        string.format(' font-weight="%s"', contour.label_weight) or ""
       buf[#buf + 1] = string.format(
-        '    <text class="polar-contour-label" data-level="%s" data-angle="%s" x="%s" y="%s" font-size="10" fill="%s" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" transform="rotate(%s %s %s)">%s</text>',
+        '    <text class="polar-contour-label" data-level="%s" data-angle="%s" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" paint-order="stroke" stroke="%s" stroke-width="2.5" stroke-linejoin="round" transform="rotate(%s %s %s)"%s>%s</text>',
         util.fmt(plan.level), util.fmt(plan.angle), util.fmt(plan.x),
-        util.fmt(baseline), style.color, util.fmt(plan.angle),
-        util.fmt(plan.x), util.fmt(baseline), util.escape_xml(plan.text))
+        util.fmt(baseline), util.fmt(contour.label_fontsize or 10),
+        contour.label_color or style.color,
+        contour.label_halo_color or "#ffffff", util.fmt(plan.angle),
+        util.fmt(plan.x), util.fmt(baseline), weight,
+        util.escape_xml(plan.text))
     end
     buf[#buf + 1] = '   </g>'
   end
@@ -3233,6 +3247,11 @@ function M.to_scene(figure)
         theta_min = contour.theta_min,
         theta_max = contour.theta_max,
         labels = contour.labels,
+        label_fontsize = contour.label_fontsize or 10,
+        label_color = contour.label_color,
+        label_format = contour.label_format,
+        label_weight = contour.label_weight or "normal",
+        label_halo_color = contour.label_halo_color or "#ffffff",
         style = copy_style(contour.style),
         levels = contour_scene_levels(contour, outer, figure, cfg),
       }

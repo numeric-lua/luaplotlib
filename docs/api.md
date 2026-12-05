@@ -289,13 +289,20 @@ line/scatter/bar/error-bar series.
 | `linestyle` | style or one style per level | `"solid"` |
 | `alpha` | number in [0, 1] | `1` |
 | `labels` | boolean | `false` |
+| `label_fontsize` | number > 0 | `10` |
+| `label_color` | color string | contour color |
+| `label_format` | `string.format` pattern | tick formatting |
+| `label_weight` | `"normal"` or `"bold"` | `"normal"` |
+| `label_halo_color` | color string | `#ffffff` |
 | `label` | string | no legend entry |
 | `vmin` / `vmax` | finite number | matrix minimum / maximum |
 | `rmin` / `rmax` | number ≥ 0 / number > `rmin` | `0` / configured `rmax`, else `rows` |
 | `theta_min` / `theta_max` | finite numbers, span ≤ `2*pi` | `0` / `2*pi` |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 
-`labels = true` draws white-haloed level labels along the contour lines. Each
+`labels = true` draws haloed level labels along the contour lines;
+`label_fontsize`, `label_color`, `label_format`, `label_weight`, and
+`label_halo_color` style and format them. Each
 label is rotated to the local tangent (kept upright), pulled inside the circular
 clip, and placed on the farthest segment that does not collide with earlier
 labels, radial tick labels, or annotations. If every candidate would overlap,

@@ -61,6 +61,14 @@ rotated_count=$(grep -o \
   'class="polar-contour-label"[^>]*transform="rotate([^"]*)"' "$CONTOUR" |
   wc -l | tr -d ' ')
 [ "$label_count" -gt 0 ] || fail "$CONTOUR has no contour labels"
+grep -q 'class="polar-contour-label"[^>]*font-size="11" fill="#7c2d12"' "$CONTOUR" ||
+  fail "$CONTOUR should style its polar contour labels"
+grep -q 'class="polar-contour-label"[^>]*stroke="#f8fafc"' "$CONTOUR" ||
+  fail "$CONTOUR should color its polar label halo"
+grep -q 'class="polar-contour-label"[^>]*font-weight="bold"' "$CONTOUR" ||
+  fail "$CONTOUR should bold its polar contour labels"
+grep -q 'class="polar-contour-label"[^>]*>0.60</text>' "$CONTOUR" ||
+  fail "$CONTOUR should format its polar contour labels"
 polar_contour_widths=$(grep -o 'class="polar-contour-line"[^>]*stroke-width="[^"]*"' "$CONTOUR" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_contour_widths" -ge 3 ] ||
