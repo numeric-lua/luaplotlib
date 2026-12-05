@@ -281,10 +281,52 @@ function Axes3D:surface(x, y, z, opts)
   if type(alpha) ~= "number" or alpha < 0 or alpha > 1 then
     error("surface alpha must be in [0, 1]")
   end
+  local showrows = opts.showrows
+  if showrows == nil then showrows = true end
+  if type(showrows) ~= "boolean" then
+    error("surface showrows must be a boolean")
+  end
+  local showcols = opts.showcols
+  if showcols == nil then showcols = true end
+  if type(showcols) ~= "boolean" then
+    error("surface showcols must be a boolean")
+  end
+  local wirecolors = opts.wirecolors
+  if wirecolors ~= nil then
+    if #wirecolors ~= rows then
+      error("surface wirecolors must have one color per row")
+    end
+  end
+  local wirewidths = opts.wirewidths
+  if wirewidths ~= nil then
+    if #wirewidths ~= rows then
+      error("surface wirewidths must have one value per row")
+    end
+    for index = 1, #wirewidths do
+      if type(wirewidths[index]) ~= "number" or wirewidths[index] < 0 then
+        error("surface wirewidths must be non-negative")
+      end
+    end
+  end
+  local wirealphas = opts.wirealphas
+  if wirealphas ~= nil then
+    if #wirealphas ~= rows then
+      error("surface wirealphas must have one value per row")
+    end
+    for index = 1, #wirealphas do
+      local value = wirealphas[index]
+      if type(value) ~= "number" or value < 0 or value > 1 then
+        error("surface wirealphas must be in [0, 1]")
+      end
+    end
+  end
   self._series[#self._series + 1] = {
     kind = "surface", x = xx, y = yy, z = zz, rows = rows, cols = cols,
     color = opts.color or "#1f77b4", label = opts.label,
     linewidth = linewidth, alpha = alpha,
+    showrows = showrows, showcols = showcols,
+    wirecolors = wirecolors, wirewidths = wirewidths,
+    wirealphas = wirealphas,
   }
   return self
 end
@@ -475,28 +517,39 @@ function Axes3D:to_svg()
     return depth(a) < depth(b)
   end)
   for _, s in ipairs(ordered) do
-    add('<g class="series series-'..s.kind..'">')
     if s.kind == "surface" then
-      for r = 1, s.rows do
-        for c = 1, s.cols - 1 do
-          local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
-          local x2,y2 = project(s.x[r][c+1], s.y[r][c+1], s.z[r][c+1])
-          local opacity = (s.alpha or 1) < 1 and
-            string.format(' stroke-opacity="%s"', util.fmt(s.alpha)) or ""
-          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',x1,y1,x2,y2,s.color,util.fmt(s.linewidth or 1),opacity))
+      add(string.format('<g class="series series-surface" data-showrows="%s" data-showcols="%s">',
+        s.showrows ~= false and "true" or "false",
+        s.showcols ~= false and "true" or "false"))
+      if s.showrows ~= false then
+        for r = 1, s.rows do
+          local color = s.wirecolors and s.wirecolors[r] or s.color
+          local width = s.wirewidths and s.wirewidths[r] or
+            s.linewidth or 1
+          local row_alpha = s.wirealphas and s.wirealphas[r] or s.alpha
+          local opacity = (row_alpha or 1) < 1 and
+            string.format(' stroke-opacity="%s"', util.fmt(row_alpha)) or ""
+          for c = 1, s.cols - 1 do
+            local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
+            local x2,y2 = project(s.x[r][c+1], s.y[r][c+1], s.z[r][c+1])
+            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',x1,y1,x2,y2,color,util.fmt(width),opacity))
+          end
         end
       end
-      for c = 1, s.cols do
-        for r = 1, s.rows - 1 do
-          local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
-          local x2,y2 = project(s.x[r+1][c], s.y[r+1][c], s.z[r+1][c])
-          local opacity = (s.alpha or 1) < 1 and
-            string.format(' stroke-opacity="%s"', util.fmt(s.alpha)) or ""
-          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',x1,y1,x2,y2,s.color,util.fmt(s.linewidth or 1),opacity))
+      if s.showcols ~= false then
+        local opacity = (s.alpha or 1) < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(s.alpha)) or ""
+        for c = 1, s.cols do
+          for r = 1, s.rows - 1 do
+            local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
+            local x2,y2 = project(s.x[r+1][c], s.y[r+1][c], s.z[r+1][c])
+            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',x1,y1,x2,y2,s.color,util.fmt(s.linewidth or 1),opacity))
+          end
         end
       end
       add('</g>')
     else
+    add('<g class="series series-'..s.kind..'">')
     for i=1,#s.x do
       local px,py=project(s.x[i],s.y[i],s.z[i])
       if s.kind=="scatter" then
@@ -633,6 +686,11 @@ function Axes3D:to_scene()
       copy.x = copy2d(item.x, item.rows, item.cols)
       copy.y = copy2d(item.y, item.rows, item.cols)
       copy.z = copy2d(item.z, item.rows, item.cols)
+      copy.showrows = item.showrows ~= false
+      copy.showcols = item.showcols ~= false
+      copy.wirecolors = item.wirecolors and copy1d(item.wirecolors) or nil
+      copy.wirewidths = item.wirewidths and copy1d(item.wirewidths) or nil
+      copy.wirealphas = item.wirealphas and copy1d(item.wirealphas) or nil
     else
       copy.x = copy1d(item.x); copy.y = copy1d(item.y); copy.z = copy1d(item.z)
     end

@@ -51,6 +51,8 @@
   `label_backgroundcolor`, `label_backgroundalpha`, and `label_backgroundpad`.
 - `fig:polar_contour` labels accept `label_fontsize`, `label_color`,
   `label_format`, `label_weight`, and `label_halo_color`.
+- 3-D `surface`/`mesh` accept `showrows`, `showcols`, and per-row
+  `wirecolors`, `wirewidths`, and `wirealphas`.
 - Hatch pattern IDs now encode pattern bytes, preventing different patterns
   such as `/` and `.` from sharing one SVG pattern definition.
 
@@ -394,7 +396,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 865
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 867
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

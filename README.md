@@ -1068,6 +1068,17 @@ fig:surface(x, y, z, { linewidth = 0.8, alpha = 0.6 })
 marker names, and `surface` accepts opacity. `showbox = false` hides the box
 and ticks; `nticks` controls the tick count on all three axes.
 
+Surface wireframes expose row/column visibility and per-row wire styles:
+
+```lua
+fig:surface(x, y, z, {
+  showcols = false,
+  wirecolors = per_row_colors,
+  wirewidths = per_row_widths,
+  wirealphas = per_row_alphas,
+})
+```
+
 3-D scatter styles can vary per point:
 
 ```lua

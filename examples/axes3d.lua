@@ -46,8 +46,19 @@ for r = 1, rows do
     zs[r][c] = 0.45 * math.sin(2.2 * x) * math.cos(1.6 * y)
   end
 end
+local wire_colors, wire_widths, wire_alphas = {}, {}, {}
+local wire_palette = {
+  "#1d4ed8", "#0ea5e9", "#14b8a6", "#84cc16", "#f59e0b", "#ef4444", "#a855f7",
+}
+for r = 1, rows do
+  wire_colors[r] = wire_palette[(r - 1) % #wire_palette + 1]
+  wire_widths[r] = 0.7 + 0.1 * (r % 4)
+  wire_alphas[r] = 0.5 + 0.4 * (r - 1) / (rows - 1)
+end
 fig:surface(xs, ys, zs, {
   color = "#94a3b8", linewidth = 0.8, alpha = 0.65,
+  showcols = false, wirecolors = wire_colors,
+  wirewidths = wire_widths, wirealphas = wire_alphas,
 })
 
 local hx, hy, hz = {}, {}, {}
