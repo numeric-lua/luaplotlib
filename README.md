@@ -1068,14 +1068,14 @@ fig:surface(x, y, z, { linewidth = 0.8, alpha = 0.6 })
 marker names, and `surface` accepts opacity. `showbox = false` hides the box
 and ticks; `nticks` controls the tick count on all three axes.
 
-Surface wireframes expose row/column visibility and per-row wire styles:
+Surface wireframes expose row/column visibility and independent wire styles:
 
 ```lua
 fig:surface(x, y, z, {
-  showcols = false,
-  wirecolors = per_row_colors,
-  wirewidths = per_row_widths,
-  wirealphas = per_row_alphas,
+  wirecolors = per_row_colors, wirewidths = per_row_widths,
+  wirealphas = per_row_alphas, wirelinestyles = per_row_styles,
+  colcolors = per_col_colors, colwidths = per_col_widths,
+  colalphas = per_col_alphas, collinestyles = per_col_styles,
 })
 ```
 

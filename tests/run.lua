@@ -251,6 +251,7 @@ local test_files = {
   "test_contour_label_style.lua",
   "test_polar_contour_labels.lua",
   "test_axes3d_surface_wire.lua",
+  "test_axes3d_surface_cols.lua",
   "test_axes_style.lua",
   "test_polar_axes_style.lua",
   "test_polar_axes_style_extra.lua",

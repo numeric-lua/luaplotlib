@@ -537,12 +537,16 @@ grep -q 'class="series series-surface"' "$AXES3D" ||
   fail "$AXES3D should draw a surface"
 grep -q 'stroke-width="0.8"' "$AXES3D" ||
   fail "$AXES3D should use the configured surface wire width"
-grep -q 'class="series series-surface"[^>]*data-showcols="false"' "$AXES3D" ||
-  fail "$AXES3D should hide surface column wires"
+grep -q 'class="series series-surface"[^>]*data-showcols="true"' "$AXES3D" ||
+  fail "$AXES3D should show surface column wires"
 axes3d_wire_colors=$(grep -o 'stroke="#[0-9a-f]*" stroke-width="[0-9.]*" stroke-opacity' "$AXES3D" |
   sed -E 's/.*stroke="([^"]*)".*/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$axes3d_wire_colors" -ge 5 ] ||
   fail "$AXES3D should vary surface row wire colors"
+grep -q 'stroke-dasharray="6 4"' "$AXES3D" ||
+  fail "$AXES3D should dash some surface wires"
+grep -q 'stroke-dasharray="2 3"' "$AXES3D" ||
+  fail "$AXES3D should dot some surface wires"
 grep -q 'data-nticks="3"' "$AXES3D" ||
   fail "$AXES3D should expose its tick count"
 grep -q 'class="series series-line"[^>]*>.*' "$AXES3D" ||

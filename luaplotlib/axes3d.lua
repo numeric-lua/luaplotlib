@@ -320,13 +320,64 @@ function Axes3D:surface(x, y, z, opts)
       end
     end
   end
+  local wirelinestyles = opts.wirelinestyles
+  if wirelinestyles ~= nil then
+    if #wirelinestyles ~= rows then
+      error("surface wirelinestyles must have one style per row")
+    end
+    for index = 1, #wirelinestyles do
+      if not LINESTYLES[wirelinestyles[index]] then
+        error("surface wirelinestyles must be solid, dashed, or dotted")
+      end
+    end
+  end
+  local colcolors = opts.colcolors
+  if colcolors ~= nil and #colcolors ~= cols then
+    error("surface colcolors must have one color per column")
+  end
+  local colwidths = opts.colwidths
+  if colwidths ~= nil then
+    if #colwidths ~= cols then
+      error("surface colwidths must have one value per column")
+    end
+    for index = 1, #colwidths do
+      if type(colwidths[index]) ~= "number" or colwidths[index] < 0 then
+        error("surface colwidths must be non-negative")
+      end
+    end
+  end
+  local colalphas = opts.colalphas
+  if colalphas ~= nil then
+    if #colalphas ~= cols then
+      error("surface colalphas must have one value per column")
+    end
+    for index = 1, #colalphas do
+      local value = colalphas[index]
+      if type(value) ~= "number" or value < 0 or value > 1 then
+        error("surface colalphas must be in [0, 1]")
+      end
+    end
+  end
+  local collinestyles = opts.collinestyles
+  if collinestyles ~= nil then
+    if #collinestyles ~= cols then
+      error("surface collinestyles must have one style per column")
+    end
+    for index = 1, #collinestyles do
+      if not LINESTYLES[collinestyles[index]] then
+        error("surface collinestyles must be solid, dashed, or dotted")
+      end
+    end
+  end
   self._series[#self._series + 1] = {
     kind = "surface", x = xx, y = yy, z = zz, rows = rows, cols = cols,
     color = opts.color or "#1f77b4", label = opts.label,
     linewidth = linewidth, alpha = alpha,
     showrows = showrows, showcols = showcols,
     wirecolors = wirecolors, wirewidths = wirewidths,
-    wirealphas = wirealphas,
+    wirealphas = wirealphas, wirelinestyles = wirelinestyles,
+    colcolors = colcolors, colwidths = colwidths,
+    colalphas = colalphas, collinestyles = collinestyles,
   }
   return self
 end
@@ -529,21 +580,38 @@ function Axes3D:to_svg()
           local row_alpha = s.wirealphas and s.wirealphas[r] or s.alpha
           local opacity = (row_alpha or 1) < 1 and
             string.format(' stroke-opacity="%s"', util.fmt(row_alpha)) or ""
+          local row_style = s.wirelinestyles and s.wirelinestyles[r]
+          local dash = ""
+          if row_style == "dashed" then
+            dash = ' stroke-dasharray="6 4"'
+          elseif row_style == "dotted" then
+            dash = ' stroke-dasharray="2 3"'
+          end
           for c = 1, s.cols - 1 do
             local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
             local x2,y2 = project(s.x[r][c+1], s.y[r][c+1], s.z[r][c+1])
-            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',x1,y1,x2,y2,color,util.fmt(width),opacity))
+            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',x1,y1,x2,y2,color,util.fmt(width),dash,opacity))
           end
         end
       end
       if s.showcols ~= false then
-        local opacity = (s.alpha or 1) < 1 and
-          string.format(' stroke-opacity="%s"', util.fmt(s.alpha)) or ""
         for c = 1, s.cols do
+          local color = s.colcolors and s.colcolors[c] or s.color
+          local width = s.colwidths and s.colwidths[c] or s.linewidth or 1
+          local col_alpha = s.colalphas and s.colalphas[c] or s.alpha
+          local opacity = (col_alpha or 1) < 1 and
+            string.format(' stroke-opacity="%s"', util.fmt(col_alpha)) or ""
+          local col_style = s.collinestyles and s.collinestyles[c]
+          local dash = ""
+          if col_style == "dashed" then
+            dash = ' stroke-dasharray="6 4"'
+          elseif col_style == "dotted" then
+            dash = ' stroke-dasharray="2 3"'
+          end
           for r = 1, s.rows - 1 do
             local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
             local x2,y2 = project(s.x[r+1][c], s.y[r+1][c], s.z[r+1][c])
-            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',x1,y1,x2,y2,s.color,util.fmt(s.linewidth or 1),opacity))
+            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',x1,y1,x2,y2,color,util.fmt(width),dash,opacity))
           end
         end
       end
@@ -691,6 +759,13 @@ function Axes3D:to_scene()
       copy.wirecolors = item.wirecolors and copy1d(item.wirecolors) or nil
       copy.wirewidths = item.wirewidths and copy1d(item.wirewidths) or nil
       copy.wirealphas = item.wirealphas and copy1d(item.wirealphas) or nil
+      copy.wirelinestyles = item.wirelinestyles and
+        copy1d(item.wirelinestyles) or nil
+      copy.colcolors = item.colcolors and copy1d(item.colcolors) or nil
+      copy.colwidths = item.colwidths and copy1d(item.colwidths) or nil
+      copy.colalphas = item.colalphas and copy1d(item.colalphas) or nil
+      copy.collinestyles = item.collinestyles and
+        copy1d(item.collinestyles) or nil
     else
       copy.x = copy1d(item.x); copy.y = copy1d(item.y); copy.z = copy1d(item.z)
     end

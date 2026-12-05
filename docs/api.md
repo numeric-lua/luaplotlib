@@ -1973,7 +1973,7 @@ Scenes export `title_fontsize`, `title_color`, `title_fontweight`,
   not a full text-measurement engine.
 - 3-D axes support line/scatter/surface/mesh with orthographic view, distance,
   box aspect, tick count, optional box/ticks, line/marker styles, per-point
-  line/scatter styling, surface row/column visibility and per-row wire styles,
+  line/scatter styling, surface row/column visibility and independent row/column wire styles,
   markers, and opacity, not lighting or perspective.
 - Basic fixed/adaptive margins; crowded category labels can overlap.
 - Fill masks are boolean tables; callbacks and numeric alpha masks are not
