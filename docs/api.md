@@ -1,6 +1,6 @@
 # luaplotlib API
 
-Version: `4.29.0`. This document describes the public Lua API implemented
+Version: `4.30.0`. This document describes the public Lua API implemented
 by `luaplotlib.lua` and the modules under `luaplotlib/`.
 
 ```lua
@@ -13,7 +13,7 @@ The module exposes:
 - `plt.subplots(rows, cols, opts)` → `SubplotFigure, axes`
 - `plt.polar(theta, r, opts)` → `Figure`
 - `plt.Figure` — the Figure class table
-- `plt._VERSION` — currently `"4.29.0"`
+- `plt._VERSION` — currently `"4.30.0"`
 
 Requiring `luaplotlib` does not load luatorch, numlua, C libraries, or a GUI.
 
@@ -1957,6 +1957,27 @@ tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 and `surface`/`mesh` accept a wireframe `linewidth` and `alpha`. Scatter color,
 size, marker, alpha, and edge-color arrays must match the point count. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
 per-series style fields.
+
+`surface` and its `mesh` alias accept independent row and column wireframe
+controls:
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `showrows` | boolean | `true` |
+| `showcols` | boolean | `true` |
+| `wirecolors` | one color per row | series color |
+| `wirewidths` | one non-negative number per row | `linewidth` |
+| `wirealphas` | one number in [0, 1] per row | `alpha` |
+| `wirelinestyles` | `"solid"`, `"dashed"`, or `"dotted"` per row | `"solid"` |
+| `colcolors` | one color per column | series color |
+| `colwidths` | one non-negative number per column | `linewidth` |
+| `colalphas` | one number in [0, 1] per column | `alpha` |
+| `collinestyles` | `"solid"`, `"dashed"`, or `"dotted"` per column | `"solid"` |
+
+Rows follow the first dimension of `z` and columns the second; per-row and
+per-column arrays must match those counts. `showrows = false` hides row wires
+and `showcols = false` hides column wires. Scenes export the visibility flags
+and the resolved arrays.
 
 3-D text and frame styling:
 

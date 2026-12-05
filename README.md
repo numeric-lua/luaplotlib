@@ -1078,12 +1078,17 @@ Surface wireframes expose row/column visibility and independent wire styles:
 
 ```lua
 fig:surface(x, y, z, {
+  showrows = true, showcols = false,
   wirecolors = per_row_colors, wirewidths = per_row_widths,
   wirealphas = per_row_alphas, wirelinestyles = per_row_styles,
   colcolors = per_col_colors, colwidths = per_col_widths,
   colalphas = per_col_alphas, collinestyles = per_col_styles,
 })
 ```
+
+`showrows`/`showcols` toggle the two wire directions. The row and column arrays
+must match the surface dimensions; colors default to the series color and
+widths to `linewidth`.
 
 3-D scatter styles can vary per point:
 
@@ -1631,7 +1636,7 @@ Generated output and scratch files are ignored. There are no committed SVGs.
 
 ## Status
 
-`4.29.0`. The SVG/HTML backend supports line/scatter/histogram/hist2d/bar/barh/
+`4.30.0`. The SVG/HTML backend supports line/scatter/histogram/hist2d/bar/barh/
 fill/step/stem/stack/fillx/pcolormesh/hexbin/violin/pie/donut/error-bar/box/
 heatmap/contour/contourf plots, Cartesian quiver fields, image extents/origins,
 explicit

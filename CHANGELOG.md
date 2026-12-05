@@ -1,5 +1,9 @@
 ## Unreleased
 
+## [4.30.0] — 2026-12-05
+
+### Added
+
 - `fig:legend` accepts `handleheight`, `handlelinewidth`,
   `handlemarkersize`, `handlealpha`, and `handleedgecolor` to style legend
   swatches independently from the series on Cartesian and polar legends.
@@ -59,6 +63,15 @@
   `backgroundlinestyle`, `backgroundlinewidth`, `fontstyle`, and `textalpha`.
 - Figure `title` and axis labels accept `fontstyle` and `alpha`; figure
   legends accept `fontstyle` for entry labels.
+
+### Changed
+
+- The documented text-styling scope now matches the implementation:
+  `fontstyle` and `alpha` apply to Cartesian, pie, and polar figure titles and
+  axis labels, while subplot titles expose `fontweight` only.
+
+### Fixed
+
 - Hatch pattern IDs now encode pattern bytes, preventing different patterns
   such as `/` and `.` from sharing one SVG pattern definition.
 
@@ -402,7 +415,7 @@
   notched/whisker boxplots, quiver angle modes and per-vector colors,
   tick/title styling, event line styles and per-event colors, filled steps,
   explicit histogram edges, per-bin outlines/widths, log hexbin colors, and
-  fill/span/histogram hatches. The dependency-free suite grows from 410 to 875
+  fill/span/histogram hatches. The dependency-free suite grows from 410 to 804
   tests. Existing Cartesian APIs remain compatible, polar rendering is
   unchanged, and there are no new runtime dependencies. Surface depth sorting
   now averages all rows/columns, which also makes mixed surface/line scenes

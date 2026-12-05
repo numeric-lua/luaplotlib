@@ -1,62 +1,56 @@
-# luaplotlib 4.29.0
+# luaplotlib 4.30.0
 
-This release is a styling-parity sweep: 220 additive entries, almost all of
-them per-element option arrays for artists that previously took one scalar or
-colour per call. Existing calls keep their behaviour, no plot type was removed
-or renamed, and there are no new runtime dependencies.
+This release is an additive styling-parity pass: 27 entries that extend
+per-element text, outline, hatch, opacity, and 3-D wire controls to more
+artists. Existing calls keep their behaviour, no plot type was removed or
+renamed, and there are no new runtime dependencies.
 
-- **Per-element arrays across the artist set.** `bar`/`barh` take one `width`,
-  `bottom`/`left`, `edgecolors`, `linewidth`, colour, and error value per bar;
-  `errorbar` takes per-point `ecolor`, `markersize`, `elinewidth`,
-  `markerfacecolor`, `markeredgecolor`, and `capsize`; `scatter` (Cartesian and
-  polar) takes marker, alpha, edge-colour, linewidth, and marker-angle arrays;
-  `pie`/`donut` take per-slice `alpha`, `edgecolors`, `hatch`, `labelsize`,
-  `labelcolor`, `labelweight`, `pctsize`, `pctcolor`, and leader-line arrays.
-- **Bar error styling.** `bar`/`barh` accept `ecolor`, `elinewidth`,
-  `capsize`, `erroralpha`, `elinestyle`, `errorcapstyle`, and `errorevery`,
-  plus per-bar value labels through `valuecolor`, `valuesize`, `valueweight`,
-  `valueoffset`, and `valueformat` (string or function). `barh` gains
-  horizontal `xerr`.
-- **Box and violin coverage.** `boxplot` accepts `notch`, `whis`, per-sample
-  `width`, `colors`, `alpha`, `edgecolors`, `showbox`, `showwhiskers`,
-  `showcaps`, `showmedians`, and per-sample flier marker/size/colour;
-  `violinplot` accepts `orientation`, per-sample `width`, `alpha`,
-  `edgecolors`, and `bandwidth`.
-- **Histogram and step options.** `hist` takes explicit edge lists, shared and
-  per-bin hatches, `edgecolors`, and per-bin `linewidth`; `step` accepts
-  `fill = true` with `fillalpha`; `hist2d` takes explicit x/y edge tables,
-  `color_norm = "linear" | "log"`, and `show_empty = true`; `hexbin` gains
-  `norm = "linear" | "log"`.
-- **Quiver and stem.** `quiver` accepts `angles = "xy" | "uv"`, per-vector
-  `color`, `linewidth`, `alpha`, `head`, `headwidth`, and `headwidth` ratios;
-  `stem` takes `orientation`, per-point `linewidth`, `markersize`,
-  `markeredgewidth`, and `markerfacecolor`. Polar quiver mirrors the same
-  surface.
-- **Legend typography and spacing.** `legend` accepts `fontsize`,
-  `fontweight`, `title_fontsize`, `title_fontweight`, `title_align`,
-  `titlecolor`, `titlealpha`, `titlepad`, `labelcolor`, `labelalpha`,
-  `framelinewidth`, `labelspacing`, `columnspacing`, `handletextpad`,
-  `borderaxespad`, `borderpad`, `handlelength`, and `markerfirst = false`.
-- **Colorbar and axes styling.** `colorbar_style` accepts `width`, `ticksize`,
-  `tickcolor`, `ticklength`, `labelsize`, `labelcolor`, `labelpad`,
-  `titlepad`, `framecolor`, and `framelinewidth`; `axes_style` accepts
-  `spinecolor`, `spinelinewidth`, `tickcolor`, `tickwidth`, and `ticklength`;
-  `polar_axes_style` accepts frame/grid/tick colours, widths, linestyles,
-  grid alpha, tick font size, and tick weight.
-- **Text and annotations.** Titles, axis labels, tick labels, and annotations
-  accept `fontsize`, `color`, and `fontweight`; annotations take a background
-  box (`backgroundcolor`, `backgroundedgecolor`, `backgroundalpha`,
-  `backgroundpad`), `rotation`, and arrow options (`headwidth`, `linestyle`,
-  `alpha`, `capstyle`, `shrink`). Contour labels take `label_fontsize`,
-  `label_color`, and `label_format`, and contour lines take per-level
-  `linewidth`/`linestyle`.
-- **Subplots and 3-D.** `plt.subplots` accepts `wspace`/`hspace` and
-  independent `left`/`right`/`top`/`bottom` margins. `plt.figure3d` accepts
-  `dist`/`set_dist()`, `box_aspect`/`box_aspect()`, `showbox = false`, and
-  `nticks`; 3-D axes expose `title`, `axes_label_style`, `box_style`,
-  `tick_style`, and `facecolor`; 3-D `plot`, `scatter`, `surface`, and `mesh`
-  accept line/marker/alpha/colour arrays.
-- **Grid order.** `fig:grid` accepts `zorder = "back" | "front"`.
+- **Legend handles.** `fig:legend` accepts `handleheight`, `handlelinewidth`,
+  `handlemarkersize`, `handlealpha`, and `handleedgecolor` so swatches can be
+  styled independently from the series on Cartesian and polar legends.
+- **Per-element boxes and violins.** `boxplot` accepts per-sample `linewidth`,
+  `linestyle`, `mediancolor`, `meanlinecolor`, and `capstyle`, plus shared
+  `medianwidth`, `whiskerwidth`, `capwidth`, `meanmarker`, and `meansize`.
+  `violinplot` adds per-sample body/summary line styles, `centercolor`,
+  `centerwidth`, `extremacolor`, `extremasize`, and `meancolor`, plus shared
+  `medianwidth`, `quartilewidth`, `extremaedgewidth`, `meanmarker`, and
+  `meansize`.
+- **Bars, histograms, stacks, and spans.** `bar`/`barh` accept per-bar
+  `hatches`, `linestyles`, `alphas`, `edgealphas`, and `valuecolors`, plus
+  value-label `valuerotation` and background controls (`valuebackgroundcolor`,
+  `valuebackgroundalpha`, `valuebackgroundpad`, `valuebackgroundcorner`).
+  `hist` takes per-bin colours, hatches, line styles, alphas, and edge alphas,
+  plus bar-bin value labels. `stackplot` accepts per-series alpha/edge/width/
+  style/hatch arrays; `broken_barh` accepts per-range colours, hatches, line
+  styles, alphas, and edge alphas.
+- **Polar bars and labels.** `polar_bar` accepts `show_values`, `valuecolor`,
+  `valuesize`, `valueweight`, `valueformat`, `valuealpha`, radial
+  `valueoffset`, and per-bar `linestyles`, `edgealphas`, and `valuecolors`.
+- **Vectors and stems.** `quiver` and `polar_quiver` accept per-vector
+  `shaftcolors`, `headcolors`, `headedgecolors`, `headedgewidth`, and shaft
+  `capstyle`; `stem` accepts per-point `colors`, `linestyles`, `markers`,
+  `alpha`, and `markeredgecolors`.
+- **Axes and colorbars.** `axes_style` accepts `spinelinstyles`,
+  `minortickcolor`, `minortickwidth`, `minorticklength`, and `ticklabelpad`;
+  `colorbar_style` accepts `tickformat`, `tickweight`, `titleweight`,
+  `tickrotation`, and `framealpha`.
+- **Text and annotations.** `annotate`/`polar_annotate` accept
+  `backgroundradius`, `backgroundlinestyle`, `backgroundlinewidth`,
+  `fontstyle`, and `textalpha`. Figure titles and axis labels accept
+  `fontstyle` and `alpha`, figure legends accept `fontstyle`, and
+  contour/polar-contour labels gain rotation, weight, background, formatting,
+  and halo controls. The documented scope is explicit: subplot titles expose
+  `fontweight` only.
+- **3-D surfaces.** `surface`/`mesh` accept `showrows`/`showcols` and
+  independent per-row (`wirecolors`, `wirewidths`, `wirealphas`,
+  `wirelinestyles`) and per-column (`colcolors`, `colwidths`, `colalphas`,
+  `collinestyles`) wire styles.
+- **Hatch IDs.** SVG hatch pattern IDs now encode the pattern bytes, so
+  distinct patterns such as `/` and `.` no longer share one `<pattern>`
+  definition.
 
-Tests: `./scripts/test.sh` runs 804 dependency-free tests, all passing. The
-new options are exercised through both SVG output and scene export.
+Tests: `./scripts/test.sh` runs 875 dependency-free tests, all passing.
+`make examples` and `scripts/visual-qa.sh` pass, with rasterization skipped
+when `rsvg-convert` is unavailable. The new options are exercised through both
+SVG output and scene export, and existing visual baselines and SVG conventions
+are preserved.
