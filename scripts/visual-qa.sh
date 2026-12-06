@@ -557,6 +557,12 @@ grep -q 'class="axes3d-ticks"[^>]*fill-opacity="0.75"' "$AXES3D" ||
   fail "$AXES3D should fade its ticks"
 grep -q 'class="xlabel"[^>]*font-style="italic"' "$AXES3D" ||
   fail "$AXES3D should italicize its axis labels"
+grep -q 'class="xlabel"[^>]*font-weight="bold" fill-opacity="0.85"' "$AXES3D" ||
+  fail "$AXES3D should weight and fade its axis labels"
+grep -q 'class="axes3d-ticks"[^>]*font-weight="bold"' "$AXES3D" ||
+  fail "$AXES3D should bold its ticks"
+grep -q 'class="axes3d-box-line"[^>]*stroke-dasharray="6 4" stroke-opacity="0.7"' "$AXES3D" ||
+  fail "$AXES3D should dash and fade its box"
 grep -q 'class="series series-line"[^>]*>.*' "$AXES3D" ||
   fail "$AXES3D should draw its curve"
 grep -q 'stroke-dasharray="6 4"' "$AXES3D" ||

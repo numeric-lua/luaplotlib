@@ -1161,17 +1161,19 @@ point and must match the point count.
 fig:title("3-D", { fontsize = 20, color = "#1f2937", fontweight = "bold",
   fontstyle = "italic", alpha = 0.9 })
 fig:axes_label_style({ fontsize = 13, color = "#334155",
-  fontstyle = "italic" })
-fig:box_style({ color = "#64748b", linewidth = 1.2 })
+  fontstyle = "italic", fontweight = "bold", alpha = 0.85 })
+fig:box_style({ color = "#64748b", linewidth = 1.2,
+  linestyle = "dashed", alpha = 0.7 })
 fig:tick_style({ fontsize = 11, color = "#475569",
-  fontstyle = "italic", alpha = 0.75 })
+  fontstyle = "italic", fontweight = "bold", alpha = 0.75 })
 fig:facecolor("#f8fafc")
 ```
 
 `title` accepts `fontsize`/`color`/`fontweight`/`fontstyle`/`alpha`;
-`axes_label_style` styles all axis labels, including `fontstyle`; `box_style`
-and `tick_style` style the 3-D frame and ticks, with `fontstyle`/`alpha` on
-ticks; `facecolor` sets the canvas color.
+`axes_label_style` styles all axis labels, including
+`fontweight`/`fontstyle`/`alpha`; `box_style` styles the frame with
+solid/dashed/dotted `linestyle` and `alpha`; `tick_style` adds
+`fontweight`/`fontstyle`/`alpha` to ticks; `facecolor` sets the canvas color.
 
 Cartesian spines and tick marks can be styled together:
 

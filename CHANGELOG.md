@@ -10,6 +10,8 @@
   `fontstyle`/`alpha`, and 3-D axis labels accept `fontstyle`.
 - Colorbar styles accept `tickfontstyle`, `tickalpha`, `titlefontstyle`,
   `titlealpha`, and `framelinestyle`.
+- 3-D axis labels accept `fontweight`/`alpha`, 3-D ticks accept
+  `fontweight`, and 3-D `box_style` accepts `linestyle`/`alpha`.
 
 ## [4.30.0] — 2026-12-05
 

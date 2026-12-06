@@ -33,10 +33,11 @@ fig:title("luaplotlib: 3-D camera and series styles", {
   fontstyle = "italic", alpha = 0.9,
 })
 fig:axes_label_style({ fontsize = 13, color = "#334155",
-  fontstyle = "italic" })
-fig:box_style({ color = "#64748b", linewidth = 1.2 })
+  fontstyle = "italic", fontweight = "bold", alpha = 0.85 })
+fig:box_style({ color = "#64748b", linewidth = 1.2,
+  linestyle = "dashed", alpha = 0.7 })
 fig:tick_style({ fontsize = 11, color = "#475569",
-  fontstyle = "italic", alpha = 0.75 })
+  fontstyle = "italic", fontweight = "bold", alpha = 0.75 })
 
 local rows, cols = 7, 9
 local xs, ys, zs = {}, {}, {}
