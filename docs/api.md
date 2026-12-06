@@ -1909,22 +1909,28 @@ the figure for chaining.
 | `labelcolor` | color string | `#222222` |
 | `framecolor` | color string | `#333333` |
 | `framelinewidth` | number ≥ 0 | `1` |
+| `framelinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `framealpha` | number in [0, 1] | `1` |
 | `ticklength` | number ≥ 0 | `4` |
 | `labelpad` | number ≥ 0 | `4` |
 | `titlepad` | number ≥ 0 | `14` |
 | `tickformat` | `string.format` pattern or function | tick formatting |
 | `tickweight` | `"normal"` or `"bold"` | `"normal"` |
+| `tickfontstyle` | `"normal"` or `"italic"` | `"normal"` |
+| `tickalpha` | number in [0, 1] | `1` |
 | `titleweight` | `"normal"` or `"bold"` | `"normal"` |
+| `titlefontstyle` | `"normal"` or `"italic"` | `"normal"` |
+| `titlealpha` | number in [0, 1] | `1` |
 | `tickrotation` | number, degrees | `0` |
 
 `width` also adjusts the reserved right margin. Tick marks and tick labels use
 `ticksize`/`tickcolor`; the rotated colorbar title uses
-`labelsize`/`labelcolor`. `framecolor`/`framelinewidth` style the frame,
+`labelsize`/`labelcolor`. `framecolor`/`framelinewidth`/`framelinestyle` style the frame,
 `ticklength` sets tick mark length, `labelpad` separates ticks from labels, and
 `titlepad` separates labels from the title, `tickformat` formats numeric
-labels, `tickweight`/`titleweight` control font weight, `tickrotation` rotates
-labels, and `framealpha` fades the frame. The same settings apply to Cartesian
+labels, `tickweight`/`titleweight` control font weight,
+`tickfontstyle`/`titlefontstyle` italicize text, `tickalpha`/`titlealpha`
+fade text, `tickrotation` rotates labels, and `framealpha` fades the frame. The same settings apply to Cartesian
 value colorbars and the polar heatmap/contour colorbar, and scenes export
 `colorbar_style`.
 

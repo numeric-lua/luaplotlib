@@ -1218,7 +1218,9 @@ function Figure.new(opts)
       framecolor = "#333333", framelinewidth = 1, framealpha = 1,
       ticklength = 4, labelpad = 4, titlepad = 14,
       tickformat = nil, tickweight = "normal",
-      titleweight = "normal", tickrotation = 0,
+      tickfontstyle = "normal", tickalpha = 1,
+      titleweight = "normal", titlefontstyle = "normal", titlealpha = 1,
+      framelinestyle = "solid", tickrotation = 0,
     },
     _title = nil,
     _title_loc = "center",
@@ -7824,6 +7826,8 @@ function Figure:colorbar_style(opts)
     framecolor = true, framelinewidth = true, framealpha = true,
     ticklength = true, labelpad = true, titlepad = true,
     tickformat = true, tickweight = true, titleweight = true,
+    tickfontstyle = true, tickalpha = true,
+    titlefontstyle = true, titlealpha = true, framelinestyle = true,
     tickrotation = true,
   }, "colorbar_style")
   if opts.width ~= nil then
@@ -7888,6 +7892,33 @@ function Figure:colorbar_style(opts)
       fail("colorbar titleweight must be 'normal' or 'bold'")
     end
     self._colorbar_style.titleweight = opts.titleweight
+  end
+  if opts.tickfontstyle ~= nil then
+    if opts.tickfontstyle ~= "normal" and opts.tickfontstyle ~= "italic" then
+      fail("colorbar tickfontstyle must be 'normal' or 'italic'")
+    end
+    self._colorbar_style.tickfontstyle = opts.tickfontstyle
+  end
+  if opts.tickalpha ~= nil then
+    self._colorbar_style.tickalpha = util.check_alpha(opts.tickalpha,
+      "colorbar tickalpha")
+  end
+  if opts.titlefontstyle ~= nil then
+    if opts.titlefontstyle ~= "normal" and opts.titlefontstyle ~= "italic" then
+      fail("colorbar titlefontstyle must be 'normal' or 'italic'")
+    end
+    self._colorbar_style.titlefontstyle = opts.titlefontstyle
+  end
+  if opts.titlealpha ~= nil then
+    self._colorbar_style.titlealpha = util.check_alpha(opts.titlealpha,
+      "colorbar titlealpha")
+  end
+  if opts.framelinestyle ~= nil then
+    if opts.framelinestyle ~= "solid" and opts.framelinestyle ~= "dashed" and
+        opts.framelinestyle ~= "dotted" then
+      fail("colorbar framelinestyle must be solid, dashed, or dotted")
+    end
+    self._colorbar_style.framelinestyle = opts.framelinestyle
   end
   if opts.tickrotation ~= nil then
     self._colorbar_style.tickrotation = util.check_number(opts.tickrotation,

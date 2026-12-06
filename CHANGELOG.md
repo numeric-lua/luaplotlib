@@ -8,6 +8,8 @@
   `xlabel`/`ylabel`, and `axis_label_style`.
 - 3-D titles accept `fontstyle`/`alpha`, 3-D ticks accept
   `fontstyle`/`alpha`, and 3-D axis labels accept `fontstyle`.
+- Colorbar styles accept `tickfontstyle`, `tickalpha`, `titlefontstyle`,
+  `titlealpha`, and `framelinestyle`.
 
 ## [4.30.0] — 2026-12-05
 

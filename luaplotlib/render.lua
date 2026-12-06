@@ -1386,13 +1386,20 @@ local function render_value_colorbar(series, geom, buf, class_name,
       util.fmt(width), util.fmt(height / steps + 0.5),
       colors.heat(value, color_vmin, color_vmax))
   end
+  local frame_dash = ""
+  if cb.framelinestyle == "dashed" then
+    frame_dash = ' stroke-dasharray="6 4"'
+  elseif cb.framelinestyle == "dotted" then
+    frame_dash = ' stroke-dasharray="2 3"'
+  end
   buf[#buf + 1] = string.format(
-    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"%s/>',
+    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"%s%s/>',
     util.fmt(x - 0.5), util.fmt(y - 0.5), util.fmt(width + 1),
     util.fmt(height + 1), cb.framecolor or AXIS_COLOR,
     util.fmt(cb.framelinewidth or 1),
     (cb.framealpha or 1) < 1 and
-      string.format(' stroke-opacity="%s"', util.fmt(cb.framealpha)) or "")
+      string.format(' stroke-opacity="%s"', util.fmt(cb.framealpha)) or "",
+    frame_dash)
   local maximum_label = 0
   for _, value in ipairs(values) do
     local fraction = span == 0 and 0 or (transform(value) - color_vmin) / span
@@ -1409,29 +1416,37 @@ local function render_value_colorbar(series, geom, buf, class_name,
     local label_y = tick_y + 3.5
     local weight_attr = (cb.tickweight or "normal") ~= "normal" and
       string.format(' font-weight="%s"', cb.tickweight) or ""
+    local style_attr = (cb.tickfontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', cb.tickfontstyle) or ""
+    local alpha_attr = (cb.tickalpha or 1) < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(cb.tickalpha)) or ""
     local rotation_attr = ""
     if (cb.tickrotation or 0) ~= 0 then
       rotation_attr = string.format(' transform="rotate(%s %s %s)"',
         util.fmt(cb.tickrotation), util.fmt(label_x), util.fmt(label_y))
     end
     buf[#buf + 1] = string.format(
-      '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s"%s%s>%s</text>',
+      '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s"%s%s%s%s>%s</text>',
       util.fmt(label_x), util.fmt(label_y),
       util.fmt(cb.ticksize or 10), cb.tickcolor or TEXT_COLOR,
-      util.fmt(value), util.fmt(fraction), weight_attr, rotation_attr,
-      util.escape_xml(label))
+      util.fmt(value), util.fmt(fraction), weight_attr, style_attr,
+      alpha_attr, rotation_attr, util.escape_xml(label))
   end
   if series.colorbar_label ~= nil and series.colorbar_label ~= "" then
     local label_x = x + width + ticklength + labelpad + maximum_label +
       titlepad
     local label_y = y + height / 2
     buf[#buf + 1] = string.format(
-      '   <text class="colorbar-title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s>%s</text>',
+      '   <text class="colorbar-title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s%s%s>%s</text>',
       util.fmt(label_x), util.fmt(label_y), util.fmt(cb.labelsize or 11),
       cb.labelcolor or TEXT_COLOR,
       util.fmt(label_x), util.fmt(label_y),
       (cb.titleweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', cb.titleweight) or "",
+      (cb.titlefontstyle or "normal") ~= "normal" and
+        string.format(' font-style="%s"', cb.titlefontstyle) or "",
+      (cb.titlealpha or 1) < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(cb.titlealpha)) or "",
       util.escape_xml(series.colorbar_label))
   end
   buf[#buf + 1] = '  </g>'

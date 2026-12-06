@@ -996,6 +996,12 @@ grep -q 'class="colorbar-label"[^>]*>0.25</text>' "$IMSHOW" ||
   fail "$IMSHOW should format colorbar labels"
 grep -q 'class="colorbar-frame"[^>]*stroke-opacity="0.65"' "$IMSHOW" ||
   fail "$IMSHOW should fade its colorbar frame"
+grep -q 'class="colorbar-label"[^>]*font-style="italic" fill-opacity="0.85"' "$IMSHOW" ||
+  fail "$IMSHOW should italicize and fade colorbar labels"
+grep -q 'class="colorbar-title"[^>]*font-style="italic" fill-opacity="0.9"' "$IMSHOW" ||
+  fail "$IMSHOW should italicize and fade its colorbar title"
+grep -q 'class="colorbar-frame"[^>]*stroke-dasharray="6 4"' "$IMSHOW" ||
+  fail "$IMSHOW should dash its colorbar frame"
 
 # Asymmetric error bars must expose both modes.
 ERRORBAR=examples/output/errorbar.svg

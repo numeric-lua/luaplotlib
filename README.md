@@ -926,7 +926,10 @@ fig:colorbar_style({
   width = 22, ticksize = 12, tickcolor = "#7c2d12",
   labelsize = 14, labelcolor = "#1f2937",
   framecolor = "#7c2d12", framelinewidth = 2,
+  framelinestyle = "dashed",
   ticklength = 7, labelpad = 6, titlepad = 20,
+  tickfontstyle = "italic", tickalpha = 0.85,
+  titlefontstyle = "italic", titlealpha = 0.9,
 })
 ```
 
@@ -936,7 +939,9 @@ style tick labels and marks; `labelsize`/`labelcolor` style the colorbar title.
 `titlepad` control tick and title spacing. The same settings apply to Cartesian
 and polar colorbars. `tickformat` (string/function), `tickweight`, and
 `tickrotation` style labels; `titleweight` styles the title and `framealpha`
-fades the frame.
+fades the frame. `tickfontstyle`/`tickalpha` and
+`titlefontstyle`/`titlealpha` add italic/opacity, and `framelinestyle` accepts
+solid/dashed/dotted.
 
 Legend text and frame styling are also configurable:
 
