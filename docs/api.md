@@ -865,6 +865,11 @@ and an interpolation switch:
 | `hatch` | shared hatch pattern string | no hatch |
 | `where` | table with one boolean per sample | no mask |
 | `interpolate` | boolean | `false` |
+| `showline` | boolean | `true` |
+| `linecolor` | color string | `edgecolor` or fill color |
+| `linewidth` | number ≥ 0 | `0` for `fill_between`, `1` for `fill_betweenx` |
+| `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `linealpha` | number in [0, 1] | `1` |
 
 A contiguous run of `true` mask entries becomes one polygon. With
 `interpolate = true`, a run that begins or ends next to a hidden sample gains a
@@ -877,6 +882,10 @@ when a mask is present. Masks must match the sample count and contain only
 booleans; callbacks and numeric alpha masks are not supported. `hatch` fills
 each polygon with a shared pattern, including masked runs; the resolved hatch
 is exported through the series style and participates in `hatch_defs`.
+Boundary lines use `showline`, `linecolor`, `linewidth`, `linestyle`, and
+`linealpha`; `fill_between` keeps its historical zero-width default while
+`fill_betweenx` keeps its one-pixel outline. Setting `showline = false` hides
+the boundary even when a width is supplied.
 
 ### `fig:step(x, y[, opts])`
 

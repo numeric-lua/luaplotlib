@@ -619,6 +619,11 @@ function M.from_figure(figure)
       copy.x = copy_array(series.x)
       copy.y1 = copy_array(series.y1)
       copy.y2 = copy_array(series.y2)
+      copy.showline = series.showline ~= false
+      copy.linecolor = series.linecolor
+      copy.linewidth = series.style.linewidth or 0
+      copy.linestyle = series.linestyle or "solid"
+      copy.linealpha = series.linealpha or 1
       if series.stack_baseline ~= nil then
         copy.stack_baseline = series.stack_baseline
         copy.stack_index = series.stack_index
@@ -653,6 +658,11 @@ function M.from_figure(figure)
       copy.y = copy_array(series.y)
       copy.x1 = copy_array(series.x1)
       copy.x2 = copy_array(series.x2)
+      copy.showline = series.showline ~= false
+      copy.linecolor = series.linecolor
+      copy.linewidth = series.style.linewidth or 0
+      copy.linestyle = series.linestyle or "solid"
+      copy.linealpha = series.linealpha or 1
       if series.where ~= nil then
         copy.where = copy_array(series.where)
         copy.interpolate = series.interpolate == true

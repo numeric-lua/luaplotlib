@@ -1147,6 +1147,8 @@ fill_hatched=$(grep -o 'class="fill-between"[^>]*fill="url(#hatch-' "$CONTROLS" 
   wc -l | tr -d ' ')
 [ "$fill_hatched" -eq "$fill_segments" ] ||
   fail "$CONTROLS fill segments should use their hatch pattern"
+grep -q 'class="fill-between"[^>]*stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4" stroke-opacity="0.8"' "$CONTROLS" ||
+  fail "$CONTROLS should style its fill boundaries"
 span_hatched=$(grep -o 'class="span ax[hv]span"[^>]*fill="url(#hatch-' \
   "$CONTROLS" | wc -l | tr -d ' ')
 [ "$span_hatched" -eq 2 ] ||

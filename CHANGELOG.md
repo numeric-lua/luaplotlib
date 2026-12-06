@@ -14,6 +14,8 @@
   `fontweight`, and 3-D `box_style` accepts `linestyle`/`alpha`.
 - `fig:stem` accepts `showbaseline`, `baselinecolor`, `baselinelinewidth`,
   `baselinelinestyle`, and `baselinealpha`.
+- `fig:fill_between`/`fill_betweenx` accept `showline`, `linecolor`,
+  `linewidth`, `linestyle`, and `linealpha` for boundary lines.
 
 ## [4.30.0] — 2026-12-05
 

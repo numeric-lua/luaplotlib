@@ -369,20 +369,26 @@ Each array must match the point count. `showbaseline` draws a styled baseline
 across the plot; `baselinecolor`, `baselinelinewidth`, `baselinelinestyle`, and
 `baselinealpha` control it.
 
-Horizontal violins, rotated pie labels, fill/span hatches, and styled titles
+Horizontal violins, rotated pie labels, fill/span hatches and boundaries, and styled titles
 complete the layout controls:
 
 ```lua
 fig:violinplot(samples, { orientation = "horizontal", labels = names })
 fig:pie(values, { labels = names, rotatelabels = true })
-fig:fill_between(x, lower, upper, { hatch = "/" })
+fig:fill_between(x, lower, upper, {
+  hatch = "/", showline = true, linecolor = "#1d4ed8",
+  linewidth = 2, linestyle = "dashed", linealpha = 0.8,
+})
 fig:axhspan(-0.2, 0.2, { hatch = "." })
 fig:title("Styled title", { fontsize = 20, color = "#0f172a" })
 ```
 
 Horizontal violins put cohort labels on y and measured values on x. Rotated pie
 labels follow their slice angle, staying upright on the left half. Fill bands
-and shaded spans use the shared hatch patterns. `title` now accepts
+and shaded spans use the shared hatch patterns. `fill_between` and
+`fill_betweenx` can outline their boundaries with `showline`, `linecolor`,
+`linewidth`, `linestyle`, and `linealpha`; the width defaults to zero for
+`fill_between` and one for `fill_betweenx`. `title` now accepts
 `fontsize`/`color` for Cartesian, pie, polar, and subplot titles; scenes export
 the resolved style.
 

@@ -2057,13 +2057,22 @@ local function render_fill(series, map_x, map_y, buf)
     stroke_opacity = string.format(' stroke-opacity="%s"',
       util.fmt(style.alpha))
   end
-  local width = style.linewidth or 1
+  local showline = series.showline ~= false
+  local width = showline and (style.linewidth or 1) or 0
+  local linecolor = series.linecolor or style.edgecolor or style.color
+  local line_style = series.linestyle or style.linestyle
   local dash = ""
-  if style.linestyle == "dashed" then
+  if line_style == "dashed" then
     dash = ' stroke-dasharray="6 4"'
-  elseif style.linestyle == "dotted" then
+  elseif line_style == "dotted" then
     dash = ' stroke-dasharray="2 3"'
   end
+  local line_opacity = ""
+  if (series.linealpha or 1) < 1 then
+    line_opacity = string.format(' stroke-opacity="%s"',
+      util.fmt(series.linealpha))
+  end
+  local edge_opacity = line_opacity ~= "" and line_opacity or stroke_opacity
   if series.where == nil and not series.interpolate then
     local points = fill_polygon_points({
       kind = "fill", x = series.x, y1 = series.y1, y2 = series.y2,
@@ -2077,8 +2086,8 @@ local function render_fill(series, map_x, map_y, buf)
     if style.hatch then fill = "url(#" .. hatch_id(style.hatch, fill) .. ")" end
     buf[#buf + 1] = string.format(
       '  <polygon class="fill-between"%s points="%s" fill="%s"%s stroke="%s" stroke-width="%s"%s%s/>',
-      stack, points, fill, opacity, style.edgecolor or style.color,
-      util.fmt(width), dash, stroke_opacity)
+      stack, points, fill, opacity, linecolor,
+      util.fmt(width), dash, edge_opacity)
     return
   end
 
@@ -2092,14 +2101,28 @@ local function render_fill(series, map_x, map_y, buf)
     buf[#buf + 1] = string.format(
       '   <polygon class="fill-between" data-index="%d" points="%s" fill="%s"%s stroke="%s" stroke-width="%s"%s%s/>',
       index, fill_polygon_points(run, map_x, map_y), fill, opacity,
-      style.edgecolor or style.color, util.fmt(width), dash,
-      stroke_opacity)
+      linecolor, util.fmt(width), dash, edge_opacity)
   end
   buf[#buf + 1] = '  </g>'
 end
 
 local function render_fillx(series, map_x, map_y, buf)
   local style = series.style
+  local showline = series.showline ~= false
+  local width = showline and (style.linewidth or 1) or 0
+  local linecolor = series.linecolor or style.edgecolor or style.color
+  local line_style = series.linestyle or style.linestyle
+  local dash = ""
+  if line_style == "dashed" then
+    dash = ' stroke-dasharray="6 4"'
+  elseif line_style == "dotted" then
+    dash = ' stroke-dasharray="2 3"'
+  end
+  local line_opacity = ""
+  if (series.linealpha or 1) < 1 then
+    line_opacity = string.format(' stroke-opacity="%s"',
+      util.fmt(series.linealpha))
+  end
   if series.where == nil and not series.interpolate then
     local points = fill_polygon_points({
       kind = "fillx", y = series.y, x1 = series.x1, x2 = series.x2,
@@ -2107,9 +2130,9 @@ local function render_fillx(series, map_x, map_y, buf)
     local fill = style.color
     if style.hatch then fill = "url(#" .. hatch_id(style.hatch, fill) .. ")" end
     buf[#buf + 1] = string.format(
-      '  <polygon class="fill-betweenx" points="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="1"/>',
-      points, fill, util.fmt(style.alpha),
-      style.edgecolor or style.color)
+      '  <polygon class="fill-betweenx" points="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s/>',
+      points, fill, util.fmt(style.alpha), linecolor, util.fmt(width),
+      dash, line_opacity)
     return
   end
 
@@ -2124,9 +2147,9 @@ local function render_fillx(series, map_x, map_y, buf)
     local fill = style.color
     if style.hatch then fill = "url(#" .. hatch_id(style.hatch, fill) .. ")" end
     buf[#buf + 1] = string.format(
-      '   <polygon class="fill-betweenx" data-index="%d" points="%s" fill="%s"%s stroke="%s" stroke-width="1"/>',
+      '   <polygon class="fill-betweenx" data-index="%d" points="%s" fill="%s"%s stroke="%s" stroke-width="%s"%s%s/>',
       index, fill_polygon_points(run, map_x, map_y), fill, opacity,
-      style.edgecolor or style.color)
+      linecolor, util.fmt(width), dash, line_opacity)
   end
   buf[#buf + 1] = '  </g>'
 end

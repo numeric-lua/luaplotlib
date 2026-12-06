@@ -311,6 +311,11 @@ local FILL_OPTIONS = {
   hatch = true,
   where = true,
   interpolate = true,
+  showline = true,
+  linecolor = true,
+  linewidth = true,
+  linestyle = true,
+  linealpha = true,
 }
 
 local STEP_OPTIONS = {
@@ -5068,6 +5073,35 @@ local function checked_interpolate(value, name)
   return value
 end
 
+local function checked_fill_line(opts, context, default_width)
+  local showline = true
+  if opts.showline ~= nil then
+    util.check_boolean(opts.showline, context .. " showline")
+    showline = opts.showline
+  end
+  local linecolor = opts.linecolor
+  if linecolor ~= nil then
+    linecolor = util.check_color(linecolor, context .. " linecolor")
+  end
+  local linewidth = default_width
+  if opts.linewidth ~= nil then
+    linewidth = util.check_number(opts.linewidth,
+      context .. " linewidth", 0)
+  end
+  local linestyle = opts.linestyle or "solid"
+  if linestyle ~= "solid" and linestyle ~= "dashed" and
+      linestyle ~= "dotted" then
+    fail(context .. " linestyle must be solid, dashed, or dotted")
+  end
+  local linealpha = 1
+  if opts.linealpha ~= nil then
+    linealpha = util.check_alpha(opts.linealpha,
+      context .. " linealpha")
+  end
+  return { showline = showline, linecolor = linecolor,
+    linewidth = linewidth, linestyle = linestyle, linealpha = linealpha }
+end
+
 function Figure:fill_between(x, y1, y2, opts)
   opts = util.check_options(opts, FILL_OPTIONS, "fill_between")
   local xv = data.sequence(x, "fill_between x")
@@ -5079,8 +5113,9 @@ function Figure:fill_between(x, y1, y2, opts)
   local where = checked_where(opts.where, #xv, "fill_between where")
   local interpolate = checked_interpolate(opts.interpolate,
     "fill_between interpolate")
+  local line = checked_fill_line(opts, "fill_between", 0)
   local style = checked_style(self, opts, "fill_between")
-  style.linewidth = 0
+  style.linewidth = line.linewidth
   if opts.hatch ~= nil then
     if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
       fail("fill_between hatch must be /, \\, |, -, +, x, ., or o")
@@ -5090,6 +5125,8 @@ function Figure:fill_between(x, y1, y2, opts)
   self._series[#self._series + 1] = {
     kind = "fill", x = xv, y1 = lower, y2 = upper,
     where = where, interpolate = interpolate, style = style,
+    showline = line.showline, linecolor = line.linecolor,
+    linestyle = line.linestyle, linealpha = line.linealpha,
   }
   return self
 end
@@ -5105,8 +5142,9 @@ function Figure:fill_betweenx(y, x1, x2, opts)
   local where = checked_where(opts.where, #yv, "fill_betweenx where")
   local interpolate = checked_interpolate(opts.interpolate,
     "fill_betweenx interpolate")
+  local line = checked_fill_line(opts, "fill_betweenx", 1)
   local style = checked_style(self, opts, "fill_betweenx")
-  style.linewidth = 0
+  style.linewidth = line.linewidth
   if opts.hatch ~= nil then
     if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
       fail("fill_betweenx hatch must be /, \\, |, -, +, x, ., or o")
@@ -5116,6 +5154,8 @@ function Figure:fill_betweenx(y, x1, x2, opts)
   self._series[#self._series + 1] = {
     kind = "fillx", y = yv, x1 = left, x2 = right,
     where = where, interpolate = interpolate, style = style,
+    showline = line.showline, linecolor = line.linecolor,
+    linestyle = line.linestyle, linealpha = line.linealpha,
   }
   return self
 end
