@@ -254,6 +254,7 @@ local test_files = {
   "test_axes3d_surface_cols.lua",
   "test_annotation_text_style.lua",
   "test_figure_text_style.lua",
+  "test_axis_label_style.lua",
   "test_axes_style.lua",
   "test_polar_axes_style.lua",
   "test_polar_axes_style_extra.lua",

@@ -64,13 +64,11 @@ fig:title("luaplotlib: line plot", {
   fontweight = "bold",
   fontstyle = "italic", alpha = 0.9,
 })
-fig:xlabel("x (radians)", {
-  labelpad = 10, fontsize = 15, color = "#334155",
-  fontweight = "bold", fontstyle = "italic", alpha = 0.8,
-})
-fig:ylabel("value", {
-  labelpad = 8, fontsize = 15, color = "#334155",
-  fontweight = "bold", fontstyle = "italic", alpha = 0.8,
+fig:xlabel("x (radians)", { labelpad = 10 })
+fig:ylabel("value", { labelpad = 8 })
+fig:axis_label_style({
+  fontsize = 15, color = "#334155", fontweight = "bold",
+  fontstyle = "italic", alpha = 0.8,
 })
 fig:xlim(0, 2 * math.pi)
 fig:ylim(-1.25, 1.25)

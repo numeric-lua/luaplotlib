@@ -1354,7 +1354,20 @@ resolved `title_align`. `fontsize` (number > 0), `color`,
 `title_fontsize`/`title_color`/`title_fontstyle`/`title_alpha` for Cartesian,
 pie, and polar scenes. Subplot titles expose `fontweight` only. Axis labels
 accept the same `fontstyle` and `alpha` options, exported as
-`xlabel_*`/`ylabel_*`. Text is XML-escaped and invalid XML control
+`xlabel_*`/`ylabel_*`.
+
+`fig:axis_label_style(opts)` applies one shared style to both axis labels.
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `fontsize` | number > 0 | current label size (`13`) |
+| `color` | color string | current label color (`#222222`) |
+| `fontweight` | `"normal"` or `"bold"` | current weight (`"normal"`) |
+| `fontstyle` | `"normal"` or `"italic"` | current style (`"normal"`) |
+| `alpha` | number in [0, 1] | current opacity (`1`) |
+
+It updates the same resolved fields consumed by `xlabel`/`ylabel`, so later
+individual `xlabel`/`ylabel` calls can override either side. Text is XML-escaped and invalid XML control
 characters are replaced. The y label is rotated -90°.
 
 ### Annotations and arrows
@@ -1755,7 +1768,7 @@ includes, but is not limited to:
 - invalid bar value-label colors, sizes, weights, offsets, or formats
 - invalid per-bar bar/barh hatch/style/opacity arrays
 - invalid bar value-label rotation or background settings
-- invalid title, axis-label, or legend text styles/opacity
+- invalid title, axis-label, shared axis-label, or legend text styles/opacity
 - invalid broken_barh per-range colors/hatches/styles/opacity arrays
 - invalid boxplot outline/summary widths, marker names, or colors
 - invalid violin outline/summary widths, marker names, or colors

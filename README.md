@@ -686,6 +686,17 @@ labels on Cartesian, pie, and polar figures also accept `fontstyle =
 `fontweight` only. Legend `markerfirst = false` places labels before swatches
 and `fontstyle` italicizes legend labels on Cartesian and polar figures.
 
+Both axis labels can share one style call:
+
+```lua
+fig:xlabel("x", { labelpad = 10 })
+fig:ylabel("y", { labelpad = 8 })
+fig:axis_label_style({
+  fontsize = 15, color = "#334155", fontweight = "bold",
+  fontstyle = "italic", alpha = 0.8,
+})
+```
+
 Polar bar outlines/opacity, pie text weights, and legend title alignment are
 also available:
 

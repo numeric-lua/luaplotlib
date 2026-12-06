@@ -7999,6 +7999,51 @@ function Figure:ylabel(text, opts)
   return self
 end
 
+function Figure:axis_label_style(opts)
+  opts = util.check_options(opts, {
+    fontsize = true, color = true, fontweight = true,
+    fontstyle = true, alpha = true,
+  }, "axis_label_style")
+  local fontsize = self._xlabel_fontsize or 13
+  if opts.fontsize ~= nil then
+    fontsize = util.check_number(opts.fontsize,
+      "axis_label_style fontsize", 0.1)
+  end
+  local color = self._xlabel_color or "#222222"
+  if opts.color ~= nil then
+    color = util.check_color(opts.color, "axis_label_style color")
+  end
+  local fontweight = self._xlabel_fontweight or "normal"
+  if opts.fontweight ~= nil then
+    if opts.fontweight ~= "normal" and opts.fontweight ~= "bold" then
+      fail("axis_label_style fontweight must be 'normal' or 'bold'")
+    end
+    fontweight = opts.fontweight
+  end
+  local fontstyle = self._xlabel_fontstyle or "normal"
+  if opts.fontstyle ~= nil then
+    if opts.fontstyle ~= "normal" and opts.fontstyle ~= "italic" then
+      fail("axis_label_style fontstyle must be 'normal' or 'italic'")
+    end
+    fontstyle = opts.fontstyle
+  end
+  local alpha = self._xlabel_alpha or 1
+  if opts.alpha ~= nil then
+    alpha = util.check_alpha(opts.alpha, "axis_label_style alpha")
+  end
+  self._xlabel_fontsize = fontsize
+  self._ylabel_fontsize = fontsize
+  self._xlabel_color = color
+  self._ylabel_color = color
+  self._xlabel_fontweight = fontweight
+  self._ylabel_fontweight = fontweight
+  self._xlabel_fontstyle = fontstyle
+  self._ylabel_fontstyle = fontstyle
+  self._xlabel_alpha = alpha
+  self._ylabel_alpha = alpha
+  return self
+end
+
 function Figure:xlim(minimum, maximum)
   if maximum == nil then
     fail("xlim requires minimum and maximum")

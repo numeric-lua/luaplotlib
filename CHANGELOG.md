@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:axis_label_style` applies shared `fontsize`, `color`, `fontweight`,
+  `fontstyle`, and `alpha` to both axis labels.
+
 ## [4.30.0] — 2026-12-05
 
 ### Added

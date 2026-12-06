@@ -1,5 +1,52 @@
 local plt = require("luaplotlib")
 
+local function fig_labels()
+  local fig = plt.figure()
+  fig:plot({ 1, 2 }, { 1, 2 })
+  fig:xlabel("X")
+  fig:ylabel("Y")
+  return fig
+end
+
+test("axis_label_style styles both labels", function()
+  local fig = fig_labels()
+  fig:axis_label_style({
+    fontsize = 17, color = "#ff0000", fontweight = "bold",
+    fontstyle = "italic", alpha = 0.6,
+  })
+  local svg = fig:to_svg()
+  for _, class in ipairs({ "xlabel", "ylabel" }) do
+    assert_match(svg, 'class="' .. class ..
+      '"[^>]*font%-size="17" fill="#ff0000"')
+    assert_match(svg, 'class="' .. class .. '"[^>]*font%-weight="bold"')
+    assert_match(svg, 'class="' .. class .. '"[^>]*font%-style="italic"')
+    assert_match(svg, 'class="' .. class .. '"[^>]*fill%-opacity="0.6"')
+  end
+  local scene = fig:to_scene()
+  for _, prefix in ipairs({ "xlabel", "ylabel" }) do
+    assert_equal(scene[prefix .. "_fontsize"], 17)
+    assert_equal(scene[prefix .. "_color"], "#ff0000")
+    assert_equal(scene[prefix .. "_fontweight"], "bold")
+    assert_equal(scene[prefix .. "_fontstyle"], "italic")
+    assert_equal(scene[prefix .. "_alpha"], 0.6)
+  end
+  assert_error("fontsize must be >= 0.1", function()
+    fig:axis_label_style({ fontsize = 0 })
+  end)
+  assert_error("color must be a", function()
+    fig:axis_label_style({ color = "123" })
+  end)
+  assert_error("fontweight must be", function()
+    fig:axis_label_style({ fontweight = "heavy" })
+  end)
+  assert_error("fontstyle must be", function()
+    fig:axis_label_style({ fontstyle = "oblique" })
+  end)
+  assert_error("alpha must be <= 1", function()
+    fig:axis_label_style({ alpha = 2 })
+  end)
+end)
+
 test("axis labels keep their default style", function()
   local fig = plt.figure()
   fig:plot({ 1, 2 }, { 1, 2 })
