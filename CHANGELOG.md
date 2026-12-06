@@ -18,6 +18,8 @@
   `linewidth`, `linestyle`, and `linealpha` for boundary lines.
 - `fig:boxplot` accepts component line styles (`boxlinestyle`,
   `medianlinestyle`, `whiskerlinestyle`, `caplinestyle`) and `boxalpha`.
+- `fig:violinplot` accepts `medianlinestyle`, `quartilelinestyle`,
+  `centerlinestyle`, `meanlinestyle`, and `bodyalpha`.
 
 ## [4.30.0] — 2026-12-05
 

@@ -1520,6 +1520,14 @@ violin_widths=$(grep -o 'class="violin-body"[^>]*stroke-width="[^"]*"' "$VIOLIN"
   fail "$VIOLIN should vary body outline widths"
 grep -q 'class="violin-body"[^>]*stroke-dasharray="6 4"' "$VIOLIN" ||
   fail "$VIOLIN should dash one body outline"
+grep -q 'class="violin-median"[^>]*stroke-dasharray="2 3"' "$VIOLIN" ||
+  fail "$VIOLIN should dot its medians"
+grep -q 'class="violin-center"[^>]*stroke-dasharray="6 4"' "$VIOLIN" ||
+  fail "$VIOLIN should dash its centers"
+grep -q 'class="violin-mean-line"[^>]*stroke-dasharray="2 3"' "$VIOLIN" ||
+  fail "$VIOLIN should dot its mean lines"
+grep -q 'class="violin-quartile"[^>]*stroke-dasharray="3 2"' "$VIOLIN" &&
+  fail "$VIOLIN quartiles should be solid"
 violin_median_colors=$(grep -o 'class="violin-median"[^>]*stroke="[^"]*"' "$VIOLIN" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_median_colors" -eq 3 ] ||

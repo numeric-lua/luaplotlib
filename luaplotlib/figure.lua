@@ -409,6 +409,11 @@ local VIOLIN_OPTIONS = {
   quartilewidth = true,
   meanmarker = true,
   meansize = true,
+  medianlinestyle = true,
+  quartilelinestyle = true,
+  centerlinestyle = true,
+  meanlinestyle = true,
+  bodyalpha = true,
 }
 
 local PIE_OPTIONS = {
@@ -7173,6 +7178,25 @@ function Figure:violinplot(values, opts)
   else
     alpha = util.check_alpha(alpha, "violinplot alpha")
   end
+  local function optional_line_style(value, name)
+    if value == nil then return nil end
+    if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+      fail(name .. " must be solid, dashed, or dotted")
+    end
+    return value
+  end
+  local medianlinestyle = optional_line_style(opts.medianlinestyle,
+    "violinplot medianlinestyle")
+  local quartilelinestyle = optional_line_style(opts.quartilelinestyle,
+    "violinplot quartilelinestyle")
+  local centerlinestyle = optional_line_style(opts.centerlinestyle,
+    "violinplot centerlinestyle")
+  local meanlinestyle = optional_line_style(opts.meanlinestyle,
+    "violinplot meanlinestyle")
+  local bodyalpha
+  if opts.bodyalpha ~= nil then
+    bodyalpha = util.check_alpha(opts.bodyalpha, "violinplot bodyalpha")
+  end
   local linewidths
   local linewidth = 1
   if type(opts.linewidth) == "table" then
@@ -7488,6 +7512,11 @@ function Figure:violinplot(values, opts)
       (opts.extremaedgewidth ~= nil and extremaedgewidth) or nil
     style.meanmarker = meanmarkers and meanmarkers[index] or meanmarker
     style.meansize = meansizes and meansizes[index] or meansize
+    style.medianlinestyle = medianlinestyle
+    style.quartilelinestyle = quartilelinestyle
+    style.centerlinestyle = centerlinestyle
+    style.meanlinestyle = meanlinestyle
+    style.bodyalpha = bodyalpha
     style.edgecolor = edgecolor
 
     self._series[#self._series + 1] = {

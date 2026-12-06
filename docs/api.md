@@ -1124,6 +1124,11 @@ each sample's extrema and normalized to the widest body.
 | `edgecolors` | one outline color per sample | sample color |
 | `linewidth` | number ≥ 0 or one per sample | `1` |
 | `linestyle` | style or one per sample | `"solid"` |
+| `medianlinestyle` | style, overrides `linestyle` on medians | `"solid"` |
+| `quartilelinestyle` | style, overrides `linestyle` on quartiles | `"dashed"` |
+| `centerlinestyle` | style, overrides `linestyle` on center lines | `"solid"` |
+| `meanlinestyle` | style, overrides the mean-line dash | `"dashed"` |
+| `bodyalpha` | number in [0, 1], body fill opacity | `alpha` |
 | `mediancolor` | color string or one per sample | outline color |
 | `meanlinecolor` | color string or one per sample | outline color |
 | `quartilecolor` | color string or one per sample | outline color |
@@ -1145,10 +1150,13 @@ each sample's extrema and normalized to the widest body.
 `meansize` may be one value or one per sample. Each violin is a separate
 series with class `series-violin` and exposes `data-width`. Bodies are
 `violin-body` polygons; medians are `violin-median` lines, quartiles are
-`violin-quartile` dashed lines, the center is a `violin-center` line, and
+`violin-quartile` lines (dashed by default), the center is a `violin-center`
+line, and
 sample extrema are `violin-extrema` circles. With `showmeans = true`, each
 violin gains a `violin-mean-marker` circle at its mean; `meanline = true`
-draws a dashed `violin-mean-line` across the body instead. The group exposes
+draws a dashed `violin-mean-line` across the body instead. Component line
+styles accept solid/dashed/dotted, `bodyalpha` overrides only the body fill
+opacity, and scenes export the resolved fields. The group exposes
 `data-position`, `data-points`, `data-bandwidth`, `data-min`, `data-max`,
 `data-mean`, `data-q1`, `data-median`, `data-q3`, `data-showmeans`, and
 `data-meanline`, and `data-orientation`. Vertical violins put categories on x;

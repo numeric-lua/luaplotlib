@@ -52,6 +52,8 @@ fig:violinplot(samples, {
   edgecolor = "#1f2937",
   linewidth = { 1, 2, 3 },
   linestyle = { "solid", "dashed", "dotted" },
+  medianlinestyle = "dotted", quartilelinestyle = "solid",
+  centerlinestyle = "dashed", meanlinestyle = "dotted",
   mediancolor = { "#dc2626", "#ea580c", "#ca8a04" },
   meanline = true,
   meanlinecolor = { "#1d4ed8", "#0f766e", "#7c3aed" },
