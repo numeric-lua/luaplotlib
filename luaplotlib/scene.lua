@@ -736,6 +736,11 @@ function M.from_figure(figure)
       copy.y = copy_array(series.y)
       copy.base = series.base or 0
       copy.orientation = series.orientation or "vertical"
+      copy.showbaseline = series.showbaseline and true or false
+      copy.baselinecolor = series.baselinecolor or "#555555"
+      copy.baselinelinewidth = series.baselinelinewidth or 1
+      copy.baselinelinestyle = series.baselinelinestyle or "dashed"
+      copy.baselinealpha = series.baselinealpha or 1
       if copy.orientation == "horizontal" then
         for index = 1, #copy.x do
           local value, position = copy.y[index], copy.x[index]

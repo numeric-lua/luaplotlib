@@ -12,6 +12,8 @@
   `titlealpha`, and `framelinestyle`.
 - 3-D axis labels accept `fontweight`/`alpha`, 3-D ticks accept
   `fontweight`, and 3-D `box_style` accepts `linestyle`/`alpha`.
+- `fig:stem` accepts `showbaseline`, `baselinecolor`, `baselinelinewidth`,
+  `baselinelinestyle`, and `baselinealpha`.
 
 ## [4.30.0] — 2026-12-05
 

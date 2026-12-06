@@ -1212,6 +1212,8 @@ grep -q 'stroke-dasharray="6 4"' "$STEM" ||
   fail "$STEM should use the dashed stem style"
 grep -q '<polygon class="stem-marker"' "$STEM" ||
   fail "$STEM should use diamond stem markers"
+grep -q 'class="stem-baseline"[^>]*stroke="#0f766e" stroke-width="2" stroke-dasharray="1.5 3" stroke-opacity="0.7"' "$STEM" ||
+  fail "$STEM should draw a styled baseline"
 stem_colors=$(grep -o 'class="stem-line"[^>]*stroke="#[0-9a-f]*"' "$STEM" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$stem_colors" -ge 8 ] ||

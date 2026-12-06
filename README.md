@@ -359,10 +359,15 @@ fig:stem(x, y, {
   markers = { "diamond", "circle", "square" },
   alpha = { 0.5, 0.75, 1 },
   markeredgecolors = { "#8c564b", "#b45309", "#0f766e" },
+  showbaseline = true, baselinecolor = "#0f766e",
+  baselinelinewidth = 2, baselinelinestyle = "dotted",
+  baselinealpha = 0.7,
 })
 ```
 
-Each array must match the point count.
+Each array must match the point count. `showbaseline` draws a styled baseline
+across the plot; `baselinecolor`, `baselinelinewidth`, `baselinelinestyle`, and
+`baselinealpha` control it.
 
 Horizontal violins, rotated pie labels, fill/span hatches, and styled titles
 complete the layout controls:
@@ -1550,7 +1555,7 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
 - Histograms with optional hatch fills, per-bin outline colors/widths, and
   styled stems with custom bases,
   markers, marker face/edge styling, vertical or horizontal orientation,
-  per-point stem widths, and optional median lines
+  per-point stem widths and baselines, and optional median lines
 - Stacked areas with `zero`, `sym`, and `wiggle` baselines
 - Cartesian and polar quiver vector fields with data-space or screen-space
   (`uv`) angles, automatic/explicit scaling, pivots, adjustable head width,

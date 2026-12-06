@@ -906,6 +906,11 @@ Stem plot with vertical lines and markers at each point.
 | `color` | color string | next palette color |
 | `colors` | per-point colors | `color` |
 | `alpha` | number or per-point array in [0, 1] | `1` |
+| `showbaseline` | boolean | `false` |
+| `baselinecolor` | color string | `#555555` |
+| `baselinelinewidth` | number ≥ 0 | `1` |
+| `baselinelinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"dashed"` |
+| `baselinealpha` | number in [0, 1] | `1` |
 | `label` | string | no legend entry |
 
 Vertical stems use `x` as positions and `y` as values; horizontal stems swap
@@ -917,6 +922,9 @@ stems. Marker face and
 edge styling matches `plot`, and scenes export the three marker style fields.
 `colors`, `linestyles`, `markers`, `alpha`, and `markeredgecolors` accept one
 value per point; `to_scene()` exports them through the normal series style.
+`showbaseline` draws a `stem-baseline` across the plot at `base`; its color,
+width, line style, and opacity are independent of stem styling and are
+exported by scenes.
 
 ### `fig:stackplot(x, series[, opts])`
 

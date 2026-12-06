@@ -351,6 +351,11 @@ local STEM_OPTIONS = {
   base = true,
   orientation = true,
   alpha = true,
+  showbaseline = true,
+  baselinecolor = true,
+  baselinelinewidth = true,
+  baselinelinestyle = true,
+  baselinealpha = true,
 }
 
 local STACK_OPTIONS = {
@@ -5315,6 +5320,33 @@ function Figure:stem(x, y, opts)
     copy_opts()
     style_opts.markeredgecolor = markeredgecolors[1]
   end
+  local showbaseline = opts.showbaseline == true
+  if opts.showbaseline ~= nil then
+    util.check_boolean(opts.showbaseline, "stem showbaseline")
+  end
+  local baselinecolor = "#555555"
+  if opts.baselinecolor ~= nil then
+    baselinecolor = util.check_color(opts.baselinecolor,
+      "stem baselinecolor")
+  end
+  local baselinelinewidth = 1
+  if opts.baselinelinewidth ~= nil then
+    baselinelinewidth = util.check_number(opts.baselinelinewidth,
+      "stem baselinelinewidth", 0)
+  end
+  local baselinelinestyle = "dashed"
+  if opts.baselinelinestyle ~= nil then
+    baselinelinestyle = opts.baselinelinestyle
+    if baselinelinestyle ~= "solid" and baselinelinestyle ~= "dashed" and
+        baselinelinestyle ~= "dotted" then
+      fail("stem baselinelinestyle must be solid, dashed, or dotted")
+    end
+  end
+  local baselinealpha = 1
+  if opts.baselinealpha ~= nil then
+    baselinealpha = util.check_alpha(opts.baselinealpha,
+      "stem baselinealpha")
+  end
   local style = checked_style(self, style_opts, "stem")
   style.linewidth = linewidth
   style.linewidths = linewidths
@@ -5333,6 +5365,9 @@ function Figure:stem(x, y, opts)
   self._series[#self._series + 1] = {
     kind = "stem", x = xv, y = yv, base = base,
     orientation = orientation, style = style,
+    showbaseline = showbaseline, baselinecolor = baselinecolor,
+    baselinelinewidth = baselinelinewidth,
+    baselinelinestyle = baselinelinestyle, baselinealpha = baselinealpha,
   }
   return self
 end

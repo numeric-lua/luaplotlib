@@ -2183,7 +2183,7 @@ local function render_step(series, map_x, map_y, buf)
   buf[#buf + 1] = '  </g>'
 end
 
-local function render_stem(series, map_x, map_y, buf)
+local function render_stem(series, map_x, map_y, geom, buf)
   local style = series.style
   local horizontal = series.orientation == "horizontal"
   local baseline = horizontal and map_x(series.base or 0) or
@@ -2211,6 +2211,29 @@ local function render_stem(series, map_x, map_y, buf)
     (style.markers and style.markers[1]) or style.marker or "none",
     (style.linestyles and style.linestyles[1]) or style.linestyle or "solid",
     horizontal and "horizontal" or "vertical")
+  if series.showbaseline then
+    local dash = ""
+    if series.baselinelinestyle == "dashed" then
+      dash = ' stroke-dasharray="6 4"'
+    elseif series.baselinelinestyle == "dotted" then
+      dash = ' stroke-dasharray="1.5 3"'
+    end
+    local opacity = (series.baselinealpha or 1) < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(series.baselinealpha)) or ""
+    local x1, y1, x2, y2
+    if horizontal then
+      x1, y1 = baseline, geom.top
+      x2, y2 = baseline, geom.bottom
+    else
+      x1, y1 = geom.left, baseline
+      x2, y2 = geom.right, baseline
+    end
+    buf[#buf + 1] = string.format(
+      '   <line class="stem-baseline" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
+      util.fmt(x1), util.fmt(y1), util.fmt(x2), util.fmt(y2),
+      series.baselinecolor or "#555555",
+      util.fmt(series.baselinelinewidth or 1), dash, opacity)
+  end
   for i = 1, #series.x do
     local color = style.colors and style.colors[i] or style.color
     local linestyle = style.linestyles and style.linestyles[i] or
@@ -3666,7 +3689,7 @@ function M.to_svg(fig)
     elseif series.kind == "step" then
       render_step(series, map_x, map_y, buf)
     elseif series.kind == "stem" then
-      render_stem(series, map_x, map_y, buf)
+      render_stem(series, map_x, map_y, geom, buf)
     elseif series.kind == "barh" then
       render_barh(series, map_x, map_y, map_x(0), buf)
     elseif series.kind == "broken_barh" then
