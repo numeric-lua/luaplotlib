@@ -41,6 +41,8 @@ fig:boxplot({
   flier_color = { "#1e3a8a", "#7c2d12", "#14532d" },
   linewidth = { 1.2, 2, 2.8 },
   linestyle = { "solid", "dashed", "dotted" },
+  boxlinestyle = "dashed", medianlinestyle = "dotted",
+  whiskerlinestyle = "dashed", caplinestyle = "solid",
   mediancolor = { "#dc2626", "#ea580c", "#ca8a04" },
   meanline = true,
   meanlinecolor = { "#1d4ed8", "#0f766e", "#7c3aed" },

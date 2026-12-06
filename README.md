@@ -488,7 +488,11 @@ Per-sample box/violin widths, per-point errorbar sizes, and per-row event widths
 are additive:
 
 ```lua
-fig:boxplot(samples, { width = { 0.45, 0.62, 0.52 } })
+fig:boxplot(samples, {
+  width = { 0.45, 0.62, 0.52 },
+  boxlinestyle = "dashed", medianlinestyle = "dotted",
+  whiskerlinestyle = "dashed", caplinestyle = "solid", boxalpha = 0.2,
+})
 fig:violinplot(samples, { width = { 0.55, 0.68, 0.60 } })
 fig:errorbar(x, y, yerr, {
   markersize = { 4, 6, 5 },
@@ -497,7 +501,10 @@ fig:errorbar(x, y, yerr, {
 fig:eventplot(rows, { linewidth = { 2, 3, 4 } })
 ```
 
-Box and violin widths accept one value per sample. Errorbar `markersize` and
+Box and violin widths accept one value per sample. Boxplot
+`boxlinestyle`, `medianlinestyle`, `whiskerlinestyle`, and `caplinestyle`
+override the shared `linestyle` per component; `boxalpha` sets the box fill
+opacity independently from the outline alpha. Errorbar `markersize` and
 `elinewidth` accept one value per point, applied to marker radii and error
 strokes/caps. Eventplot `linewidth` accepts one value per row.
 

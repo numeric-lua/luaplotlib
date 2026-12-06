@@ -600,6 +600,11 @@ local BOX_OPTIONS = {
   capwidth = true,
   meanmarker = true,
   meansize = true,
+  boxlinestyle = true,
+  whiskerlinestyle = true,
+  caplinestyle = true,
+  medianlinestyle = true,
+  boxalpha = true,
 }
 
 local ERRORBAR_OPTIONS = {
@@ -6771,6 +6776,25 @@ function Figure:boxplot(values, opts)
       fail("boxplot linestyle must be solid, dashed, or dotted")
     end
   end
+  local function optional_line_style(value, name)
+    if value == nil then return nil end
+    if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+      fail(name .. " must be solid, dashed, or dotted")
+    end
+    return value
+  end
+  local boxlinestyle = optional_line_style(opts.boxlinestyle,
+    "boxplot boxlinestyle")
+  local whiskerlinestyle = optional_line_style(opts.whiskerlinestyle,
+    "boxplot whiskerlinestyle")
+  local caplinestyle = optional_line_style(opts.caplinestyle,
+    "boxplot caplinestyle")
+  local medianlinestyle = optional_line_style(opts.medianlinestyle,
+    "boxplot medianlinestyle")
+  local boxalpha
+  if opts.boxalpha ~= nil then
+    boxalpha = util.check_alpha(opts.boxalpha, "boxplot boxalpha")
+  end
   local mediancolors
   if type(opts.mediancolor) == "table" then
     if #opts.mediancolor ~= #samples then
@@ -6982,7 +7006,12 @@ function Figure:boxplot(values, opts)
         capwidth = capwidths and capwidths[index] or
           (opts.capwidth ~= nil and capwidth) or nil,
         meanmarker = meanmarkers and meanmarkers[index] or meanmarker,
-        meansize = meansizes and meansizes[index] or meansize },
+        meansize = meansizes and meansizes[index] or meansize,
+        boxlinestyle = boxlinestyle,
+        whiskerlinestyle = whiskerlinestyle,
+        caplinestyle = caplinestyle,
+        medianlinestyle = medianlinestyle,
+        boxalpha = boxalpha },
     }
     ticks[#ticks + 1] = {
       position = index,

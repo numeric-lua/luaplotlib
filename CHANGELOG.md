@@ -16,6 +16,8 @@
   `baselinelinestyle`, and `baselinealpha`.
 - `fig:fill_between`/`fill_betweenx` accept `showline`, `linecolor`,
   `linewidth`, `linestyle`, and `linealpha` for boundary lines.
+- `fig:boxplot` accepts component line styles (`boxlinestyle`,
+  `medianlinestyle`, `whiskerlinestyle`, `caplinestyle`) and `boxalpha`.
 
 ## [4.30.0] — 2026-12-05
 

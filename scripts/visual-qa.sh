@@ -912,6 +912,10 @@ box_outline_widths=$(grep -o 'class="box box-notch"[^>]*stroke-width="[^"]*"' "$
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$box_outline_widths" -eq 3 ] ||
   fail "$BOX_H should vary box outline widths"
+grep -q 'class="box-median"[^>]*stroke-dasharray="2 3"' "$BOX_H" ||
+  fail "$BOX_H should dot its medians"
+grep -q 'class="box-whisker"[^>]*stroke-dasharray="6 4"' "$BOX_H" ||
+  fail "$BOX_H should dash its whiskers"
 grep -q 'class="box box-notch"[^>]*stroke-dasharray="6 4"' "$BOX_H" ||
   fail "$BOX_H should dash one box outline"
 box_median_colors=$(grep -o 'class="box-median"[^>]*stroke="[^"]*"' "$BOX_H" |

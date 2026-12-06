@@ -2511,15 +2511,19 @@ local function render_box(series, map_x, map_y, buf)
   local color = series.style.color
   local edge = series.style.edgecolor or color
   local alpha = series.style.alpha or 1
-  local body_opacity = 0.25 * alpha
+  local body_opacity = series.style.boxalpha or 0.25 * alpha
   local linewidth = series.style.linewidth
   local box_width = linewidth or 1.5
-  local dash = ""
-  if series.style.linestyle == "dashed" then
-    dash = ' stroke-dasharray="6 4"'
-  elseif series.style.linestyle == "dotted" then
-    dash = ' stroke-dasharray="2 3"'
+  local function line_dash(style_name)
+    local value = series.style[style_name] or series.style.linestyle
+    if value == "dashed" then return ' stroke-dasharray="6 4"' end
+    if value == "dotted" then return ' stroke-dasharray="2 3"' end
+    return ""
   end
+  local dash = line_dash("boxlinestyle")
+  local median_dash = line_dash("medianlinestyle")
+  local whisker_dash = line_dash("whiskerlinestyle")
+  local cap_dash = line_dash("caplinestyle")
   local cap_attr = series.style.capstyle ~= nil and
     string.format(' stroke-linecap="%s"', series.style.capstyle) or ""
   local median_color = series.style.mediancolor or edge
@@ -2611,27 +2615,27 @@ local function render_box(series, map_x, map_y, buf)
         '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(median_screen), util.fmt(math.min(position_a, position_b)),
         util.fmt(median_screen), util.fmt(math.max(position_a, position_b)),
-        median_color, util.fmt(median_width), dash)
+        median_color, util.fmt(median_width), median_dash)
     end
     if series.showwhiskers ~= false then
       buf[#buf + 1] = string.format(
         '   <line class="box-whisker" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(q3_screen), util.fmt(center), util.fmt(high_screen),
-        util.fmt(center), edge, util.fmt(whisker_width), dash)
+        util.fmt(center), edge, util.fmt(whisker_width), whisker_dash)
       buf[#buf + 1] = string.format(
         '   <line class="box-whisker" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(low_screen), util.fmt(center), util.fmt(q1_screen),
-        util.fmt(center), edge, util.fmt(whisker_width), dash)
+        util.fmt(center), edge, util.fmt(whisker_width), whisker_dash)
     end
     if series.showcaps ~= false then
       buf[#buf + 1] = string.format(
         '   <line class="box-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(high_screen), util.fmt(cap_a), util.fmt(high_screen),
-        util.fmt(cap_b), edge, util.fmt(cap_width), cap_attr)
+        util.fmt(cap_b), edge, util.fmt(cap_width), cap_dash .. cap_attr)
       buf[#buf + 1] = string.format(
         '   <line class="box-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(low_screen), util.fmt(cap_a), util.fmt(low_screen),
-        util.fmt(cap_b), edge, util.fmt(cap_width), cap_attr)
+        util.fmt(cap_b), edge, util.fmt(cap_width), cap_dash .. cap_attr)
     end
   else
     if series.showmedians ~= false then
@@ -2639,27 +2643,27 @@ local function render_box(series, map_x, map_y, buf)
         '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(math.min(position_a, position_b)), util.fmt(median_screen),
         util.fmt(math.max(position_a, position_b)), util.fmt(median_screen),
-        median_color, util.fmt(median_width), dash)
+        median_color, util.fmt(median_width), median_dash)
     end
     if series.showwhiskers ~= false then
       buf[#buf + 1] = string.format(
         '   <line class="box-whisker" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(center), util.fmt(q3_screen), util.fmt(center),
-        util.fmt(high_screen), edge, util.fmt(whisker_width), dash)
+        util.fmt(high_screen), edge, util.fmt(whisker_width), whisker_dash)
       buf[#buf + 1] = string.format(
         '   <line class="box-whisker" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(center), util.fmt(low_screen), util.fmt(center),
-        util.fmt(q1_screen), edge, util.fmt(whisker_width), dash)
+        util.fmt(q1_screen), edge, util.fmt(whisker_width), whisker_dash)
     end
     if series.showcaps ~= false then
       buf[#buf + 1] = string.format(
         '   <line class="box-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(cap_a), util.fmt(high_screen), util.fmt(cap_b),
-        util.fmt(high_screen), edge, util.fmt(cap_width), cap_attr)
+        util.fmt(high_screen), edge, util.fmt(cap_width), cap_dash .. cap_attr)
       buf[#buf + 1] = string.format(
         '   <line class="box-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
         util.fmt(cap_a), util.fmt(low_screen), util.fmt(cap_b),
-        util.fmt(low_screen), edge, util.fmt(cap_width), cap_attr)
+        util.fmt(low_screen), edge, util.fmt(cap_width), cap_dash .. cap_attr)
     end
   end
 
