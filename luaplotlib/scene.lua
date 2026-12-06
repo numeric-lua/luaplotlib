@@ -258,6 +258,8 @@ function M.from_figure(figure)
     ticklabelsize = figure._ticklabelsize or 11,
     ticklabelcolor = figure._ticklabelcolor or "#222222",
     ticklabelweight = figure._ticklabelweight or "normal",
+    ticklabel_fontstyle = figure._ticklabel_fontstyle or "normal",
+    ticklabel_alpha = figure._ticklabel_alpha or 1,
     minorticks = figure._minorticks and figure._minorticks.enabled or false,
     minor_tick_axis = figure._minorticks and figure._minorticks.axis or "both",
     minor_subdivisions = figure._minorticks and

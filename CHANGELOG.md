@@ -2,6 +2,8 @@
 
 - `fig:axis_label_style` applies shared `fontsize`, `color`, `fontweight`,
   `fontstyle`, and `alpha` to both axis labels.
+- `fig:tick_label_style` applies shared `fontsize`, `color`, `fontweight`,
+  `fontstyle`, and `alpha` to Cartesian tick labels.
 
 ## [4.30.0] — 2026-12-05
 

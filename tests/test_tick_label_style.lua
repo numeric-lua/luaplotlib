@@ -1,0 +1,41 @@
+local plt = require("luaplotlib")
+
+local function fig_ticks()
+  local fig = plt.figure()
+  fig:plot({ 1, 2 }, { 1, 2 })
+  return fig
+end
+
+test("tick_label_style styles Cartesian tick labels", function()
+  local fig = fig_ticks()
+  fig:tick_label_style({
+    fontsize = 15, color = "#ff0000", fontweight = "bold",
+    fontstyle = "italic", alpha = 0.6,
+  })
+  local svg = fig:to_svg()
+  assert_match(svg, 'class="tick%-label"[^>]*font%-size="15" fill="#ff0000"')
+  assert_match(svg, 'class="tick%-label"[^>]*font%-weight="bold"')
+  assert_match(svg, 'class="tick%-label"[^>]*font%-style="italic"')
+  assert_match(svg, 'class="tick%-label"[^>]*fill%-opacity="0.6"')
+  local scene = fig:to_scene()
+  assert_equal(scene.ticklabelsize, 15)
+  assert_equal(scene.ticklabelcolor, "#ff0000")
+  assert_equal(scene.ticklabelweight, "bold")
+  assert_equal(scene.ticklabel_fontstyle, "italic")
+  assert_equal(scene.ticklabel_alpha, 0.6)
+  assert_error("fontsize must be >= 0.1", function()
+    fig:tick_label_style({ fontsize = 0 })
+  end)
+  assert_error("color must be a", function()
+    fig:tick_label_style({ color = "123" })
+  end)
+  assert_error("fontweight must be", function()
+    fig:tick_label_style({ fontweight = "heavy" })
+  end)
+  assert_error("fontstyle must be", function()
+    fig:tick_label_style({ fontstyle = "oblique" })
+  end)
+  assert_error("alpha must be <= 1", function()
+    fig:tick_label_style({ alpha = 2 })
+  end)
+end)

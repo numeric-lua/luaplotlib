@@ -3727,6 +3727,10 @@ function M.to_svg(fig)
     axes_style.tickwidth or 1)
   local minor_length = axes_style.minorticklength or tick_length * 0.6
   local label_pad = axes_style.ticklabelpad or 0
+  local tick_style_attr = (fig._ticklabel_fontstyle or "normal") ~= "normal" and
+    string.format(' font-style="%s"', fig._ticklabel_fontstyle) or ""
+  local tick_alpha_attr = (fig._ticklabel_alpha or 1) < 1 and
+    string.format(' fill-opacity="%s"', util.fmt(fig._ticklabel_alpha)) or ""
 
   if twin ~= nil then
     add('  <g class="twin-axis">')
@@ -3745,10 +3749,11 @@ function M.to_svg(fig)
         transform = string.format(' transform="rotate(%d %s %s)"', rotation,
           util.fmt(geom.right + tick_length + 4 + label_pad), util.fmt(y + 4))
       end
-      printf('   <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start"%s%s>%s</text>',
+      printf('   <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start"%s%s%s%s>%s</text>',
         util.fmt(geom.right + tick_length + 4 + label_pad), util.fmt(y + 4),
         util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
-        transform, tick_weight_attr, util.escape_xml(tick.label))
+        transform, tick_weight_attr, tick_style_attr, tick_alpha_attr,
+        util.escape_xml(tick.label))
     end
     if twin._ylabel ~= nil then
       local center_y = geom.top + geom.plot_height / 2
@@ -3777,10 +3782,11 @@ function M.to_svg(fig)
         util.fmt(x), util.fmt(geom.top), util.fmt(x),
         util.fmt(geom.top - tick_length), tick_color, tick_width)
       local label = format_value(value, twiny._xtick_format)
-      printf('   <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',
+      printf('   <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s%s%s>%s</text>',
         util.fmt(x), util.fmt(geom.top - tick_length - 4 - label_pad),
         util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
-        tick_weight_attr, util.escape_xml(label))
+        tick_weight_attr, tick_style_attr, tick_alpha_attr,
+        util.escape_xml(label))
     end
     if twiny._xlabel ~= nil then
       printf('   <text class="xlabel" x="%s" y="%s" font-size="13" fill="%s" text-anchor="middle">%s</text>',
@@ -3810,10 +3816,11 @@ function M.to_svg(fig)
         util.fmt(x), util.fmt(geom.bottom + tick_length + 14 + label_pad))
       anchor = rotation > 0 and "end" or "start"
     end
-    printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s>%s</text>',
+    printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s>%s</text>',
       util.fmt(x), util.fmt(geom.bottom + tick_length + 14 + label_pad),
       util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
-      anchor, transform, tick_weight_attr, util.escape_xml(tick.label))
+      anchor, transform, tick_weight_attr, tick_style_attr, tick_alpha_attr,
+      util.escape_xml(tick.label))
   end
   if minorticks.enabled and minor_axis ~= "y" then
     for _, value in ipairs(x_minor) do
@@ -3837,10 +3844,11 @@ function M.to_svg(fig)
       transform = string.format(' transform="rotate(%d %s %s)"', rotation,
         util.fmt(geom.left - tick_length - 4 - label_pad), util.fmt(y + 4))
     end
-    printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="end"%s%s>%s</text>',
+    printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="end"%s%s%s%s>%s</text>',
       util.fmt(geom.left - tick_length - 4 - label_pad), util.fmt(y + 4),
       util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
-      transform, tick_weight_attr, util.escape_xml(tick.label))
+      transform, tick_weight_attr, tick_style_attr, tick_alpha_attr,
+      util.escape_xml(tick.label))
   end
   if minorticks.enabled and minor_axis ~= "x" then
     for _, value in ipairs(y_minor) do

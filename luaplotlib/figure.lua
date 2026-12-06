@@ -1270,6 +1270,8 @@ function Figure.new(opts)
     _ticklabelsize = 11,
     _ticklabelcolor = "#222222",
     _ticklabelweight = "normal",
+    _ticklabel_fontstyle = "normal",
+    _ticklabel_alpha = 1,
     _xticks = nil,
     _yticks = nil,
     _xtick_format = nil,
@@ -4953,6 +4955,46 @@ function Figure:ticklabelweight(weight)
     fail("ticklabelweight must be 'normal' or 'bold'")
   end
   self._ticklabelweight = weight
+  return self
+end
+
+function Figure:tick_label_style(opts)
+  opts = util.check_options(opts, {
+    fontsize = true, color = true, fontweight = true,
+    fontstyle = true, alpha = true,
+  }, "tick_label_style")
+  local fontsize = self._ticklabelsize or 11
+  if opts.fontsize ~= nil then
+    fontsize = util.check_number(opts.fontsize,
+      "tick_label_style fontsize", 0.1)
+  end
+  local color = self._ticklabelcolor or "#222222"
+  if opts.color ~= nil then
+    color = util.check_color(opts.color, "tick_label_style color")
+  end
+  local fontweight = self._ticklabelweight or "normal"
+  if opts.fontweight ~= nil then
+    if opts.fontweight ~= "normal" and opts.fontweight ~= "bold" then
+      fail("tick_label_style fontweight must be 'normal' or 'bold'")
+    end
+    fontweight = opts.fontweight
+  end
+  local fontstyle = self._ticklabel_fontstyle or "normal"
+  if opts.fontstyle ~= nil then
+    if opts.fontstyle ~= "normal" and opts.fontstyle ~= "italic" then
+      fail("tick_label_style fontstyle must be 'normal' or 'italic'")
+    end
+    fontstyle = opts.fontstyle
+  end
+  local alpha = self._ticklabel_alpha or 1
+  if opts.alpha ~= nil then
+    alpha = util.check_alpha(opts.alpha, "tick_label_style alpha")
+  end
+  self._ticklabelsize = fontsize
+  self._ticklabelcolor = color
+  self._ticklabelweight = fontweight
+  self._ticklabel_fontstyle = fontstyle
+  self._ticklabel_alpha = alpha
   return self
 end
 

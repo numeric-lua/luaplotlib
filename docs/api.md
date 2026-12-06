@@ -1367,7 +1367,22 @@ accept the same `fontstyle` and `alpha` options, exported as
 | `alpha` | number in [0, 1] | current opacity (`1`) |
 
 It updates the same resolved fields consumed by `xlabel`/`ylabel`, so later
-individual `xlabel`/`ylabel` calls can override either side. Text is XML-escaped and invalid XML control
+individual `xlabel`/`ylabel` calls can override either side.
+
+`fig:tick_label_style(opts)` applies one shared style to Cartesian tick labels.
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `fontsize` | number > 0 | current size (`11`) |
+| `color` | color string | current color (`#222222`) |
+| `fontweight` | `"normal"` or `"bold"` | current weight (`"normal"`) |
+| `fontstyle` | `"normal"` or `"italic"` | `"normal"` |
+| `alpha` | number in [0, 1] | `1` |
+
+The earlier `ticklabelsize`, `ticklabelcolor`, and `ticklabelweight` methods
+remain available and update the same resolved fields. Scenes export
+`ticklabel_fontstyle` and `ticklabel_alpha` alongside the existing tick-label
+metadata. Text is XML-escaped and invalid XML control
 characters are replaced. The y label is rotated -90°.
 
 ### Annotations and arrows
@@ -1768,7 +1783,7 @@ includes, but is not limited to:
 - invalid bar value-label colors, sizes, weights, offsets, or formats
 - invalid per-bar bar/barh hatch/style/opacity arrays
 - invalid bar value-label rotation or background settings
-- invalid title, axis-label, shared axis-label, or legend text styles/opacity
+- invalid title, axis-label, shared axis/tick-label, or legend text styles/opacity
 - invalid broken_barh per-range colors/hatches/styles/opacity arrays
 - invalid boxplot outline/summary widths, marker names, or colors
 - invalid violin outline/summary widths, marker names, or colors

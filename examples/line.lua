@@ -72,9 +72,10 @@ fig:axis_label_style({
 })
 fig:xlim(0, 2 * math.pi)
 fig:ylim(-1.25, 1.25)
-fig:ticklabelsize(12)
-fig:ticklabelcolor("#334155")
-fig:ticklabelweight("bold")
+fig:tick_label_style({
+  fontsize = 12, color = "#334155", fontweight = "bold",
+  fontstyle = "italic", alpha = 0.8,
+})
 fig:axes_style({
   spinecolor = "#475569", spinelinewidth = 1.5, spinelinstyles = "dashed",
   tickcolor = "#64748b", tickwidth = 1.4, ticklength = 7,
