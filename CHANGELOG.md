@@ -4,6 +4,8 @@
   `fontstyle`, and `alpha` to both axis labels.
 - `fig:tick_label_style` applies shared `fontsize`, `color`, `fontweight`,
   `fontstyle`, and `alpha` to Cartesian tick labels.
+- Subplot figures support `title` `fontstyle`/`alpha`, shared
+  `xlabel`/`ylabel`, and `axis_label_style`.
 
 ## [4.30.0] — 2026-12-05
 

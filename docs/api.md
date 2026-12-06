@@ -1636,11 +1636,16 @@ of independent axes figures:
 local fig, axes = plt.subplots(2, 2, { width = 900, height = 700 })
 axes[1][1]:plot(x, y)
 axes[2][2]:imshow(matrix)
-fig:title("Grid")
+fig:title("Grid", { fontstyle = "italic", alpha = 0.85 })
+fig:xlabel("shared x")
+fig:ylabel("shared y")
+fig:axis_label_style({ fontsize = 13, color = "#334155",
+  fontweight = "bold", fontstyle = "italic", alpha = 0.8 })
 fig:savefig("grid.svg")
 ```
 
-The subplot figure supports `title`, `savefig`, `to_svg`, `axes_at`, and
+The subplot figure supports `title`, `xlabel`, `ylabel`,
+`axis_label_style`, `savefig`, `to_svg`, `axes_at`, and
 `share_limits("x" or "y"[, index])`. `gap` and `margin` are configurable, as
 are extra `wspace`/`hspace` gaps and independent `left`/`right`/`top`/`bottom`
 margins. Scenes export the resolved layout values as `wspace`, `hspace`,

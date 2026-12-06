@@ -606,8 +606,14 @@ subplot_cells=$(grep -o 'class="subplot"' "$SUBPLOTS" | wc -l | tr -d ' ')
   fail "$SUBPLOTS should draw four subplot cells"
 grep -q 'data-subplots="2x2"' "$SUBPLOTS" ||
   fail "$SUBPLOTS should advertise its 2x2 grid"
-grep -q 'data-row="1" data-col="1" transform="translate(18 56)"' "$SUBPLOTS" ||
+grep -q 'data-row="1" data-col="1" transform="translate(34 56)"' "$SUBPLOTS" ||
   fail "$SUBPLOTS should apply its left/top margins"
+grep -q 'class="suptitle"[^>]*font-style="italic" fill-opacity="0.85"' "$SUBPLOTS" ||
+  fail "$SUBPLOTS should style its title"
+grep -q 'class="subplots-xlabel"[^>]*font-style="italic" fill-opacity="0.8"' "$SUBPLOTS" ||
+  fail "$SUBPLOTS should draw a styled shared x label"
+grep -q 'class="subplots-ylabel"[^>]*font-style="italic" fill-opacity="0.8"' "$SUBPLOTS" ||
+  fail "$SUBPLOTS should draw a styled shared y label"
 
 # Marker decimation, minor ticks, and minor grid share the line example.
 LINE=examples/output/line.svg

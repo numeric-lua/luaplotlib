@@ -793,14 +793,22 @@ also available:
 ```lua
 plt.subplots(2, 2, {
   wspace = 18, hspace = 24,
-  left = 18, right = 22, top = 14, bottom = 24,
+  left = 34, right = 22, top = 14, bottom = 34,
 })
+fig:title("Grid", { fontstyle = "italic", alpha = 0.85 })
+fig:xlabel("shared x")
+fig:ylabel("shared y")
+fig:axis_label_style({ fontsize = 13, color = "#334155",
+  fontweight = "bold", fontstyle = "italic", alpha = 0.8 })
 fig:quiver(x, y, u, v, { head = { 4, 6, 8 } })
 fig:stem(x, y, { linewidth = { 1, 1.5, 2, 2.5 } })
 ```
 
 `wspace`/`hspace` add extra horizontal/vertical gaps between subplot cells.
 `left`, `right`, `top`, and `bottom` override the uniform subplot margin.
+Subplot figures also support a shared `title` with `fontstyle`/`alpha`,
+`xlabel`/`ylabel`, and `axis_label_style`; leave enough bottom/left margin for
+the shared labels.
 Quiver `head` accepts one length per vector, and stem `linewidth` one width per
 point.
 
@@ -1587,7 +1595,7 @@ head/line widths, per-bar/bin outline colors/widths, pie opacity, polar error/ve
 legend marker ordering, polar bar outlines/opacity, pie text weight, legend
 title alignment, tick/annotation/legend weights, per-bar heights,
 per-row event line styles, grid layering, contour label styling and backgrounds, marker
-rotation, box median visibility, legend title weight, subplot spacing/margins,
+rotation, box median visibility, legend title weight, subplot spacing/margins and shared text,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
 stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left
 origins/alignment, violin bandwidths, contour level styles, quiver opacity,

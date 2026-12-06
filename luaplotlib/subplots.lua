@@ -137,6 +137,14 @@ function SubplotFigure.new(rows, cols, opts)
     _title_fontsize = 20,
     _title_color = "#222222",
     _title_fontweight = "normal",
+    _title_fontstyle = "normal",
+    _title_alpha = 1,
+    _xlabel = nil, _ylabel = nil,
+    _xlabel_fontsize = 13, _ylabel_fontsize = 13,
+    _xlabel_color = "#222222", _ylabel_color = "#222222",
+    _xlabel_fontweight = "normal", _ylabel_fontweight = "normal",
+    _xlabel_fontstyle = "normal", _ylabel_fontstyle = "normal",
+    _xlabel_alpha = 1, _ylabel_alpha = 1,
     _gap = gap, _margin = margin, _top = top,
     _wspace = wspace, _hspace = hspace,
     _left = left, _right = right, _bottom = bottom,
@@ -154,9 +162,12 @@ function SubplotFigure:title(text, opts)
   local fontsize = self._title_fontsize or 20
   local color = self._title_color or "#222222"
   local fontweight = self._title_fontweight or "normal"
+  local fontstyle = self._title_fontstyle or "normal"
+  local alpha = self._title_alpha or 1
   if opts ~= nil then
     opts = util.check_options(opts,
-      { loc = true, fontsize = true, color = true, fontweight = true },
+      { loc = true, fontsize = true, color = true, fontweight = true,
+        fontstyle = true, alpha = true },
       "subplots title")
     if opts.loc ~= nil then
       if opts.loc ~= "left" and opts.loc ~= "center" and
@@ -180,16 +191,138 @@ function SubplotFigure:title(text, opts)
       end
       fontweight = opts.fontweight
     end
+    if opts.fontstyle ~= nil then
+      if opts.fontstyle ~= "normal" and opts.fontstyle ~= "italic" then
+        error("luaplotlib: subplots title fontstyle must be normal or italic",
+          3)
+      end
+      fontstyle = opts.fontstyle
+    end
+    if opts.alpha ~= nil then
+      alpha = util.check_alpha(opts.alpha, "subplots title alpha")
+    end
   end
   self._title = text
   self._title_loc = loc
   self._title_fontsize = fontsize
   self._title_color = color
   self._title_fontweight = fontweight
+  self._title_fontstyle = fontstyle
+  self._title_alpha = alpha
   return self
 end
 
 SubplotFigure.suptitle = SubplotFigure.title
+
+local function subplot_label(self, axis, text, opts)
+  if text ~= nil then
+    util.check_string(text, "subplots " .. axis .. "label", false)
+  end
+  local prefix = "_" .. axis .. "label"
+  local pad = self[prefix .. "_pad"] or 4
+  local fontsize = self[prefix .. "_fontsize"] or 13
+  local color = self[prefix .. "_color"] or "#222222"
+  local fontweight = self[prefix .. "_fontweight"] or "normal"
+  local fontstyle = self[prefix .. "_fontstyle"] or "normal"
+  local alpha = self[prefix .. "_alpha"] or 1
+  if opts ~= nil then
+    opts = util.check_options(opts,
+      { labelpad = true, fontsize = true, color = true,
+        fontweight = true, fontstyle = true, alpha = true },
+      "subplots " .. axis .. "label")
+    if opts.labelpad ~= nil then
+      pad = util.check_number(opts.labelpad,
+        "subplots " .. axis .. "label labelpad", 0)
+    end
+    if opts.fontsize ~= nil then
+      fontsize = util.check_number(opts.fontsize,
+        "subplots " .. axis .. "label fontsize", 0.1)
+    end
+    if opts.color ~= nil then
+      color = util.check_color(opts.color,
+        "subplots " .. axis .. "label color")
+    end
+    if opts.fontweight ~= nil then
+      if opts.fontweight ~= "normal" and opts.fontweight ~= "bold" then
+        error("luaplotlib: subplots " .. axis ..
+          "label fontweight must be normal or bold", 3)
+      end
+      fontweight = opts.fontweight
+    end
+    if opts.fontstyle ~= nil then
+      if opts.fontstyle ~= "normal" and opts.fontstyle ~= "italic" then
+        error("luaplotlib: subplots " .. axis ..
+          "label fontstyle must be normal or italic", 3)
+      end
+      fontstyle = opts.fontstyle
+    end
+    if opts.alpha ~= nil then
+      alpha = util.check_alpha(opts.alpha,
+        "subplots " .. axis .. "label alpha")
+    end
+  end
+  self[prefix] = text
+  self[prefix .. "_pad"] = pad
+  self[prefix .. "_fontsize"] = fontsize
+  self[prefix .. "_color"] = color
+  self[prefix .. "_fontweight"] = fontweight
+  self[prefix .. "_fontstyle"] = fontstyle
+  self[prefix .. "_alpha"] = alpha
+  return self
+end
+
+function SubplotFigure:xlabel(text, opts)
+  return subplot_label(self, "x", text, opts)
+end
+
+function SubplotFigure:ylabel(text, opts)
+  return subplot_label(self, "y", text, opts)
+end
+
+function SubplotFigure:axis_label_style(opts)
+  opts = util.check_options(opts, {
+    fontsize = true, color = true, fontweight = true,
+    fontstyle = true, alpha = true,
+  }, "subplots axis_label_style")
+  local fontsize = self._xlabel_fontsize or 13
+  if opts.fontsize ~= nil then
+    fontsize = util.check_number(opts.fontsize,
+      "subplots axis_label_style fontsize", 0.1)
+  end
+  local color = self._xlabel_color or "#222222"
+  if opts.color ~= nil then
+    color = util.check_color(opts.color,
+      "subplots axis_label_style color")
+  end
+  local fontweight = self._xlabel_fontweight or "normal"
+  if opts.fontweight ~= nil then
+    if opts.fontweight ~= "normal" and opts.fontweight ~= "bold" then
+      error("luaplotlib: subplots axis_label_style fontweight must be normal or bold", 3)
+    end
+    fontweight = opts.fontweight
+  end
+  local fontstyle = self._xlabel_fontstyle or "normal"
+  if opts.fontstyle ~= nil then
+    if opts.fontstyle ~= "normal" and opts.fontstyle ~= "italic" then
+      error("luaplotlib: subplots axis_label_style fontstyle must be normal or italic", 3)
+    end
+    fontstyle = opts.fontstyle
+  end
+  local alpha = self._xlabel_alpha or 1
+  if opts.alpha ~= nil then
+    alpha = util.check_alpha(opts.alpha,
+      "subplots axis_label_style alpha")
+  end
+  for _, axis in ipairs({ "x", "y" }) do
+    local prefix = "_" .. axis .. "label"
+    self[prefix .. "_fontsize"] = fontsize
+    self[prefix .. "_color"] = color
+    self[prefix .. "_fontweight"] = fontweight
+    self[prefix .. "_fontstyle"] = fontstyle
+    self[prefix .. "_alpha"] = alpha
+  end
+  return self
+end
 
 function SubplotFigure:grid(enabled, opts)
   for row = 1, self.rows do
@@ -323,12 +456,16 @@ function SubplotFigure:to_svg()
     local weight = self._title_fontweight or "normal"
     local weight_attr = weight ~= "normal" and
       string.format(' font-weight="%s"', weight) or ""
+    local style_attr = (self._title_fontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', self._title_fontstyle) or ""
+    local alpha_attr = (self._title_alpha or 1) < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(self._title_alpha)) or ""
     buffers[#buffers + 1] = string.format(
       ' <text class="suptitle" x="%s" y="%s" font-size="%s" fill="%s"' ..
-      ' text-anchor="%s"%s>%s</text>', util.fmt(title_x),
+      ' text-anchor="%s"%s%s%s>%s</text>', util.fmt(title_x),
       util.fmt(self._margin + 26), util.fmt(self._title_fontsize or 20),
-      self._title_color or "#222222", title_anchor, weight_attr,
-      util.escape_xml(self._title))
+      self._title_color or "#222222", title_anchor, weight_attr, style_attr,
+      alpha_attr, util.escape_xml(self._title))
   end
   for row = 1, self.rows do
     for col = 1, self.cols do
@@ -342,6 +479,39 @@ function SubplotFigure:to_svg()
       buffers[#buffers + 1] = child
       buffers[#buffers + 1] = ' </g>'
     end
+  end
+  if self._xlabel ~= nil then
+    local weight = self._xlabel_fontweight or "normal"
+    local weight_attr = weight ~= "normal" and
+      string.format(' font-weight="%s"', weight) or ""
+    local style_attr = (self._xlabel_fontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', self._xlabel_fontstyle) or ""
+    local alpha_attr = (self._xlabel_alpha or 1) < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(self._xlabel_alpha)) or ""
+    buffers[#buffers + 1] = string.format(
+      ' <text class="subplots-xlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s%s%s>%s</text>',
+      util.fmt(self.width / 2),
+      util.fmt(self.height - (self._xlabel_pad or 4) - 3),
+      util.fmt(self._xlabel_fontsize or 13),
+      self._xlabel_color or "#222222", weight_attr, style_attr, alpha_attr,
+      util.escape_xml(self._xlabel))
+  end
+  if self._ylabel ~= nil then
+    local weight = self._ylabel_fontweight or "normal"
+    local weight_attr = weight ~= "normal" and
+      string.format(' font-weight="%s"', weight) or ""
+    local style_attr = (self._ylabel_fontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', self._ylabel_fontstyle) or ""
+    local alpha_attr = (self._ylabel_alpha or 1) < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(self._ylabel_alpha)) or ""
+    local x = math.max(10, (self._left or 0) / 2) +
+      (self._ylabel_pad or 4) - 4
+    local y = self.height / 2
+    buffers[#buffers + 1] = string.format(
+      ' <text class="subplots-ylabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s%s%s>%s</text>',
+      util.fmt(x), util.fmt(y), util.fmt(self._ylabel_fontsize or 13),
+      self._ylabel_color or "#222222", util.fmt(x), util.fmt(y),
+      weight_attr, style_attr, alpha_attr, util.escape_xml(self._ylabel))
   end
   buffers[#buffers + 1] = '</svg>'
   return table.concat(buffers, "\n") .. "\n"
@@ -392,6 +562,19 @@ function SubplotFigure:to_scene()
     title_fontsize = self._title_fontsize or 20,
     title_color = self._title_color or "#222222",
     title_fontweight = self._title_fontweight or "normal",
+    title_fontstyle = self._title_fontstyle or "normal",
+    title_alpha = self._title_alpha or 1,
+    xlabel = self._xlabel, ylabel = self._ylabel,
+    xlabel_fontsize = self._xlabel_fontsize or 13,
+    ylabel_fontsize = self._ylabel_fontsize or 13,
+    xlabel_color = self._xlabel_color or "#222222",
+    ylabel_color = self._ylabel_color or "#222222",
+    xlabel_fontweight = self._xlabel_fontweight or "normal",
+    ylabel_fontweight = self._ylabel_fontweight or "normal",
+    xlabel_fontstyle = self._xlabel_fontstyle or "normal",
+    ylabel_fontstyle = self._ylabel_fontstyle or "normal",
+    xlabel_alpha = self._xlabel_alpha or 1,
+    ylabel_alpha = self._ylabel_alpha or 1,
     wspace = self._wspace or 0, hspace = self._hspace or 0,
     left = self._left or 0, right = self._right or 0,
     top = self._top or 0, bottom = self._bottom or 0, axes = axes,
