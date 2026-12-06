@@ -6,6 +6,8 @@
   `fontstyle`, and `alpha` to Cartesian tick labels.
 - Subplot figures support `title` `fontstyle`/`alpha`, shared
   `xlabel`/`ylabel`, and `axis_label_style`.
+- 3-D titles accept `fontstyle`/`alpha`, 3-D ticks accept
+  `fontstyle`/`alpha`, and 3-D axis labels accept `fontstyle`.
 
 ## [4.30.0] — 2026-12-05
 

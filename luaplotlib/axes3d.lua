@@ -48,7 +48,10 @@ function Axes3D.new(opts)
     nticks = nticks, showbox = showbox,
     _title_fontsize = 18, _title_color = "#222222",
     _title_fontweight = "normal",
+    _title_fontstyle = "normal", _title_alpha = 1,
     _label_fontsize = 12, _label_color = "#222222",
+    _label_fontstyle = "normal",
+    _tick_fontstyle = "normal", _tick_alpha = 1,
     _box_color = "#333333", _box_linewidth = 1,
     _tick_fontsize = 10, _tick_color = "#333333",
     _facecolor = "#ffffff",
@@ -391,6 +394,7 @@ function Axes3D:title(text, opts)
   if opts ~= nil then
     opts = util.check_options(opts, {
       fontsize = true, color = true, fontweight = true,
+      fontstyle = true, alpha = true,
     }, "figure3d title")
     if opts.fontsize ~= nil then
       self._title_fontsize = util.check_number(opts.fontsize,
@@ -406,6 +410,16 @@ function Axes3D:title(text, opts)
       end
       self._title_fontweight = opts.fontweight
     end
+    if opts.fontstyle ~= nil then
+      if opts.fontstyle ~= "normal" and opts.fontstyle ~= "italic" then
+        error("figure3d title fontstyle must be normal or italic")
+      end
+      self._title_fontstyle = opts.fontstyle
+    end
+    if opts.alpha ~= nil then
+      self._title_alpha = util.check_alpha(opts.alpha,
+        "figure3d title alpha")
+    end
   end
   return self
 end
@@ -415,8 +429,8 @@ function Axes3D:ylabel(text) self._ylabel = text; return self end
 function Axes3D:zlabel(text) self._zlabel = text; return self end
 
 function Axes3D:axes_label_style(opts)
-  opts = util.check_options(opts, { fontsize = true, color = true },
-    "figure3d axes label style")
+  opts = util.check_options(opts, { fontsize = true, color = true,
+      fontstyle = true }, "figure3d axes label style")
   if opts.fontsize ~= nil then
     self._label_fontsize = util.check_number(opts.fontsize,
       "figure3d label fontsize", 0.1)
@@ -424,6 +438,12 @@ function Axes3D:axes_label_style(opts)
   if opts.color ~= nil then
     self._label_color = util.check_color(opts.color,
       "figure3d label color")
+  end
+  if opts.fontstyle ~= nil then
+    if opts.fontstyle ~= "normal" and opts.fontstyle ~= "italic" then
+      error("figure3d axes label fontstyle must be normal or italic")
+    end
+    self._label_fontstyle = opts.fontstyle
   end
   return self
 end
@@ -442,8 +462,8 @@ function Axes3D:box_style(opts)
 end
 
 function Axes3D:tick_style(opts)
-  opts = util.check_options(opts, { fontsize = true, color = true },
-    "figure3d tick style")
+  opts = util.check_options(opts, { fontsize = true, color = true,
+      fontstyle = true, alpha = true }, "figure3d tick style")
   if opts.fontsize ~= nil then
     self._tick_fontsize = util.check_number(opts.fontsize,
       "figure3d tick fontsize", 0.1)
@@ -451,6 +471,16 @@ function Axes3D:tick_style(opts)
   if opts.color ~= nil then
     self._tick_color = util.check_color(opts.color,
       "figure3d tick color")
+  end
+  if opts.fontstyle ~= nil then
+    if opts.fontstyle ~= "normal" and opts.fontstyle ~= "italic" then
+      error("figure3d tick fontstyle must be normal or italic")
+    end
+    self._tick_fontstyle = opts.fontstyle
+  end
+  if opts.alpha ~= nil then
+    self._tick_alpha = util.check_alpha(opts.alpha,
+      "figure3d tick alpha")
   end
   return self
 end
@@ -524,9 +554,13 @@ function Axes3D:to_svg()
   if self._title then
     local weight = (self._title_fontweight or "normal") ~= "normal" and
       string.format(' font-weight="%s"', self._title_fontweight) or ""
-    add(string.format('<text x="%s" y="28" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',
+    local style = (self._title_fontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', self._title_fontstyle) or ""
+    local alpha = (self._title_alpha or 1) < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(self._title_alpha)) or ""
+    add(string.format('<text x="%s" y="28" font-size="%s" fill="%s" text-anchor="middle"%s%s%s>%s</text>',
       cx, util.fmt(self._title_fontsize or 18),
-      util.escape_xml(self._title_color or "#222222"), weight,
+      util.escape_xml(self._title_color or "#222222"), weight, style, alpha,
       util.escape_xml(self._title)))
   end
   add(string.format('<g class="axes3d" data-dist="%s" data-box-aspect="%s,%s,%s" data-nticks="%d" data-showbox="%s" stroke="%s" stroke-width="%s" fill="none">', util.fmt(self.dist or 1), util.fmt(aspect[1]), util.fmt(aspect[2]), util.fmt(aspect[3]), self.nticks or 5, self.showbox == false and "false" or "true", util.escape_xml(self._box_color or "#333333"), util.fmt(self._box_linewidth or 1)))
@@ -677,7 +711,12 @@ function Axes3D:to_svg()
     return result
   end
   if self.showbox ~= false then
-  add(string.format('<g class="axes3d-ticks" font-size="%s" fill="%s" stroke="%s">', util.fmt(self._tick_fontsize or 10), util.escape_xml(self._tick_color or "#333333"), util.escape_xml(self._tick_color or "#333333")))
+  local tick_style = (self._tick_fontstyle or "normal") ~= "normal" and
+    string.format(' font-style="%s"', self._tick_fontstyle) or ""
+  local tick_alpha = (self._tick_alpha or 1) < 1 and
+    string.format(' fill-opacity="%s" stroke-opacity="%s"',
+      util.fmt(self._tick_alpha), util.fmt(self._tick_alpha)) or ""
+  add(string.format('<g class="axes3d-ticks" font-size="%s" fill="%s" stroke="%s"%s%s>', util.fmt(self._tick_fontsize or 10), util.escape_xml(self._tick_color or "#333333"), util.escape_xml(self._tick_color or "#333333"), tick_style, tick_alpha))
   for _, value in ipairs(ticks_for(b.minx, b.maxx)) do
     local p = tick(value, b.minx, b.maxx)
     local x1, y1 = project(value, b.miny, b.minz)
@@ -701,9 +740,11 @@ function Axes3D:to_svg()
   end
   local label_size = util.fmt(self._label_fontsize or 12)
   local label_color = util.escape_xml(self._label_color or "#222222")
-  add(string.format('<text class="xlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle">%s</text>',cx,self.height-46,label_size,label_color,util.escape_xml(self._xlabel or "x")))
-  add(string.format('<text class="ylabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle">%s</text>',cx-180,self.height-70,label_size,label_color,util.escape_xml(self._ylabel or "y")))
-  add(string.format('<text class="zlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle">%s</text>',cx+180,self.height-70,label_size,label_color,util.escape_xml(self._zlabel or "z")))
+  local label_style = (self._label_fontstyle or "normal") ~= "normal" and
+    string.format(' font-style="%s"', self._label_fontstyle) or ""
+  add(string.format('<text class="xlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',cx,self.height-46,label_size,label_color,label_style,util.escape_xml(self._xlabel or "x")))
+  add(string.format('<text class="ylabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',cx-180,self.height-70,label_size,label_color,label_style,util.escape_xml(self._ylabel or "y")))
+  add(string.format('<text class="zlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',cx+180,self.height-70,label_size,label_color,label_style,util.escape_xml(self._zlabel or "z")))
   add('</svg>')
   return table.concat(out,"\n").."\n"
 end
@@ -779,11 +820,16 @@ function Axes3D:to_scene()
     title_fontsize = self._title_fontsize or 18,
     title_color = self._title_color or "#222222",
     title_fontweight = self._title_fontweight or "normal",
+    title_fontstyle = self._title_fontstyle or "normal",
+    title_alpha = self._title_alpha or 1,
     label_fontsize = self._label_fontsize or 12,
     label_color = self._label_color or "#222222",
+    label_fontstyle = self._label_fontstyle or "normal",
     box_color = self._box_color or "#333333",
     box_linewidth = self._box_linewidth or 1,
     tick_fontsize = self._tick_fontsize or 10,
+    tick_fontstyle = self._tick_fontstyle or "normal",
+    tick_alpha = self._tick_alpha or 1,
     tick_color = self._tick_color or "#333333",
     facecolor = self._facecolor or "#ffffff",
     xlim = { b.minx, b.maxx }, ylim = { b.miny, b.maxy },

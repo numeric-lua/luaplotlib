@@ -1153,16 +1153,20 @@ point and must match the point count.
 3-D text, box, and canvas styling are configurable:
 
 ```lua
-fig:title("3-D", { fontsize = 20, color = "#1f2937", fontweight = "bold" })
-fig:axes_label_style({ fontsize = 13, color = "#334155" })
+fig:title("3-D", { fontsize = 20, color = "#1f2937", fontweight = "bold",
+  fontstyle = "italic", alpha = 0.9 })
+fig:axes_label_style({ fontsize = 13, color = "#334155",
+  fontstyle = "italic" })
 fig:box_style({ color = "#64748b", linewidth = 1.2 })
-fig:tick_style({ fontsize = 11, color = "#475569" })
+fig:tick_style({ fontsize = 11, color = "#475569",
+  fontstyle = "italic", alpha = 0.75 })
 fig:facecolor("#f8fafc")
 ```
 
-`title` accepts `fontsize`/`color`/`fontweight`; `axes_label_style` styles all
-axis labels; `box_style` and `tick_style` style the 3-D frame and ticks;
-`facecolor` sets the canvas color.
+`title` accepts `fontsize`/`color`/`fontweight`/`fontstyle`/`alpha`;
+`axes_label_style` styles all axis labels, including `fontstyle`; `box_style`
+and `tick_style` style the 3-D frame and ticks, with `fontstyle`/`alpha` on
+ticks; `facecolor` sets the canvas color.
 
 Cartesian spines and tick marks can be styled together:
 

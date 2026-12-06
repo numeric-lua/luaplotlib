@@ -1813,7 +1813,7 @@ includes, but is not limited to:
 - non-positive 3-D distance, box-aspect values, or series sizes
 - invalid 3-D line styles, marker names, opacity, tick counts, or box flags
 - invalid 3-D title/label/tick sizes, colors, weights, or box widths
-- invalid 3-D per-point line/scatter arrays, per-row surface style arrays, or non-positive sizes
+- invalid 3-D per-point line/scatter arrays, per-row surface style arrays, text styles, or non-positive sizes
 - invalid Cartesian spine styles, tick widths/lengths, minor ticks, or label padding
 - invalid polar frame/grid colors, widths, styles, opacity, or tick typography
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
@@ -2014,15 +2014,16 @@ and the resolved arrays.
 
 3-D text and frame styling:
 
-- `title(text, { fontsize, color, fontweight })` styles the title.
-- `axes_label_style({ fontsize, color })` styles all axis labels.
+- `title(text, { fontsize, color, fontweight, fontstyle, alpha })` styles the title.
+- `axes_label_style({ fontsize, color, fontstyle })` styles all axis labels.
 - `box_style({ color, linewidth })` styles the 3-D box.
-- `tick_style({ fontsize, color })` styles tick marks and labels.
+- `tick_style({ fontsize, color, fontstyle, alpha })` styles tick marks and labels.
 - `facecolor(color)` sets the SVG canvas background.
 
 Scenes export `title_fontsize`, `title_color`, `title_fontweight`,
-`label_fontsize`, `label_color`, `box_color`, `box_linewidth`,
-`tick_fontsize`, `tick_color`, and `facecolor`.
+`title_fontstyle`, `title_alpha`, `label_fontsize`, `label_color`,
+`label_fontstyle`, `box_color`, `box_linewidth`, `tick_fontsize`,
+`tick_color`, `tick_fontstyle`, `tick_alpha`, and `facecolor`.
 
 ## Limitations
 

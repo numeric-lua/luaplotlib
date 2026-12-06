@@ -257,6 +257,7 @@ local test_files = {
   "test_axis_label_style.lua",
   "test_tick_label_style.lua",
   "test_subplots_text_style.lua",
+  "test_axes3d_text_style.lua",
   "test_axes_style.lua",
   "test_polar_axes_style.lua",
   "test_polar_axes_style_extra.lua",

@@ -549,6 +549,14 @@ grep -q 'stroke-dasharray="2 3"' "$AXES3D" ||
   fail "$AXES3D should dot some surface wires"
 grep -q 'data-nticks="3"' "$AXES3D" ||
   fail "$AXES3D should expose its tick count"
+grep -q '<text x="[^"]*" y="28"[^>]*font-style="italic" fill-opacity="0.9"' "$AXES3D" ||
+  fail "$AXES3D should style its title"
+grep -q 'class="axes3d-ticks"[^>]*font-style="italic"' "$AXES3D" ||
+  fail "$AXES3D should italicize its ticks"
+grep -q 'class="axes3d-ticks"[^>]*fill-opacity="0.75"' "$AXES3D" ||
+  fail "$AXES3D should fade its ticks"
+grep -q 'class="xlabel"[^>]*font-style="italic"' "$AXES3D" ||
+  fail "$AXES3D should italicize its axis labels"
 grep -q 'class="series series-line"[^>]*>.*' "$AXES3D" ||
   fail "$AXES3D should draw its curve"
 grep -q 'stroke-dasharray="6 4"' "$AXES3D" ||

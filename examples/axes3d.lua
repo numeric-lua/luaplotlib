@@ -30,10 +30,13 @@ local fig = plt.figure3d({
 fig:facecolor("#f8fafc")
 fig:title("luaplotlib: 3-D camera and series styles", {
   fontsize = 20, color = "#1f2937", fontweight = "bold",
+  fontstyle = "italic", alpha = 0.9,
 })
-fig:axes_label_style({ fontsize = 13, color = "#334155" })
+fig:axes_label_style({ fontsize = 13, color = "#334155",
+  fontstyle = "italic" })
 fig:box_style({ color = "#64748b", linewidth = 1.2 })
-fig:tick_style({ fontsize = 11, color = "#475569" })
+fig:tick_style({ fontsize = 11, color = "#475569",
+  fontstyle = "italic", alpha = 0.75 })
 
 local rows, cols = 7, 9
 local xs, ys, zs = {}, {}, {}
