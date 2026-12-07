@@ -10,7 +10,7 @@ local Axes3D = require("luaplotlib.axes3d")
 
 local M = {
   _NAME = "luaplotlib",
-  _VERSION = "4.30.0",
+  _VERSION = "4.31.0",
   Figure = Figure,
   SubplotFigure = SubplotFigure,
   scene = Scene,

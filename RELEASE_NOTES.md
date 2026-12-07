@@ -1,3 +1,22 @@
+# luaplotlib 4.31.0
+
+This is an additive typography/style pass across Cartesian, polar and 3-D
+artists. Existing calls keep their behaviour and there are no new runtime
+dependencies.
+
+- **Shared label styles.** `fig:axis_label_style` and
+  `fig:tick_label_style` apply `fontsize`, `color`, `fontweight`, `fontstyle`
+  and `alpha` to both axes; subplot figures support the same helpers, shared
+  `xlabel`/`ylabel`, and title `fontstyle`/`alpha`.
+- **3-D and colorbar typography.** 3-D titles/ticks/axis labels accept the
+  corresponding `fontstyle`/`fontweight`/`alpha` options; colorbar styles add
+  tick/title font style and alpha plus `framelinestyle`.
+- **Artist outlines.** `stem` adds baseline controls, `fill_between` adds
+  boundary-line controls, `boxplot`/`violinplot` expose component line styles
+  and body alpha, `ecdf` adds marker styling, and `pie` adds label/percent
+  font style and alpha plus wedge edge alpha.
+- 911 tests passing.
+
 # luaplotlib 4.30.0
 
 This release is an additive styling-parity pass: 27 entries that extend
