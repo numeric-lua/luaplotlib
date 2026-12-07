@@ -37,6 +37,9 @@ fig:ecdf(values, {
   label = "P(X > x)",
   color = "#d62728",
   linewidth = 2.5,
+  marker = "circle", markersize = 3,
+  markerfacecolor = "#ffffff", markeredgecolor = "#991b1b",
+  markeredgewidth = 1,
 })
 fig:title("Complementary empirical CDF")
 fig:xlabel("x")

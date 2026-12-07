@@ -337,6 +337,11 @@ local ECDF_OPTIONS = {
   where = true,
   alpha = true,
   complementary = true,
+  marker = true,
+  markersize = true,
+  markerfacecolor = true,
+  markeredgecolor = true,
+  markeredgewidth = true,
 }
 
 local STEM_OPTIONS = {
@@ -3293,6 +3298,13 @@ function Figure:ecdf(values, opts)
   end
   local style = checked_style(self, opts, "ecdf")
   style.linewidth = opts.linewidth or 2
+  style.marker = checked_marker(opts.marker, "ecdf")
+  style.markersize = 4
+  if opts.markersize ~= nil then
+    style.markersize = util.check_number(opts.markersize,
+      "ecdf markersize", 0.1)
+  end
+  checked_marker_style(opts, "ecdf", style)
   self._series[#self._series + 1] = {
     kind = "step", x = xs, y = ys, where = "post",
     ecdf = true, complementary = complementary, style = style,

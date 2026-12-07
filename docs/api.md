@@ -854,6 +854,17 @@ usual step styling options plus `complementary = true`, which plots
 `data-ecdf="true"` and, for complementary curves, `data-complementary="true"`;
 scenes export `ecdf` and `complementary` on the step series.
 
+| Option | Type | Default |
+| --- | --- | --- |
+| `marker` | marker name, `true`, or `false` | no markers |
+| `markersize` | number > 0 | `4` |
+| `markerfacecolor` | color string | curve color |
+| `markeredgecolor` | color string | no outline |
+| `markeredgewidth` | number ≥ 0 | `1` when an outline is present |
+
+Markers are placed at the step vertices and use the shared marker geometry;
+scenes export the resolved marker fields through the step series style.
+
 ### `fig:fill_between(x, y1, y2[, opts])` / `fig:fill_betweenx(y, x1, x2[, opts])`
 
 Filled band between two y sequences (or two x sequences). In addition to

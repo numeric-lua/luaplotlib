@@ -1090,6 +1090,13 @@ grep -q 'class="series series-step"' "$ECDF" ||
   fail "$ECDF has no step series"
 grep -q 'class="legend"' "$ECDF" ||
   fail "$ECDF has no legend"
+ecdf_markers=$(grep -o 'class="marker"' "$ECDF" | wc -l | tr -d ' ')
+[ "$ecdf_markers" -ge 4 ] ||
+  fail "$ECDF should mark its samples"
+grep -q 'class="marker"[^>]*fill="#ffffff"' "$ECDF" ||
+  fail "$ECDF markers should use a white face"
+grep -q 'class="marker"[^>]*stroke="#991b1b" stroke-width="1"' "$ECDF" ||
+  fail "$ECDF markers should use a styled outline"
 
 # Annotations with a background expose a box behind the text.
 ANNOTATIONS=examples/output/annotations.svg

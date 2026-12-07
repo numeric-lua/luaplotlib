@@ -20,6 +20,8 @@
   `medianlinestyle`, `whiskerlinestyle`, `caplinestyle`) and `boxalpha`.
 - `fig:violinplot` accepts `medianlinestyle`, `quartilelinestyle`,
   `centerlinestyle`, `meanlinestyle`, and `bodyalpha`.
+- `fig:ecdf` accepts `marker`, `markersize`, `markerfacecolor`,
+  `markeredgecolor`, and `markeredgewidth`.
 
 ## [4.30.0] — 2026-12-05
 
