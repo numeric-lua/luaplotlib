@@ -447,6 +447,11 @@ local PIE_OPTIONS = {
   pctsize = true,
   pctcolor = true,
   pctweight = true,
+  labelalpha = true,
+  pctalpha = true,
+  labelfontstyle = true,
+  pctfontstyle = true,
+  edgealpha = true,
   labeldistance = true,
   pctdistance = true,
   leader_color = true,
@@ -5828,6 +5833,34 @@ function Figure:pie(values, opts)
     end
     pctweight = opts.pctweight
   end
+  local labelalpha = 1
+  if opts.labelalpha ~= nil then
+    labelalpha = util.check_alpha(opts.labelalpha, "pie labelalpha")
+  end
+  local pctalpha = 1
+  if opts.pctalpha ~= nil then
+    pctalpha = util.check_alpha(opts.pctalpha, "pie pctalpha")
+  end
+  local labelfontstyle = "normal"
+  if opts.labelfontstyle ~= nil then
+    if opts.labelfontstyle ~= "normal" and
+        opts.labelfontstyle ~= "italic" then
+      fail("pie labelfontstyle must be 'normal' or 'italic'")
+    end
+    labelfontstyle = opts.labelfontstyle
+  end
+  local pctfontstyle = "normal"
+  if opts.pctfontstyle ~= nil then
+    if opts.pctfontstyle ~= "normal" and
+        opts.pctfontstyle ~= "italic" then
+      fail("pie pctfontstyle must be 'normal' or 'italic'")
+    end
+    pctfontstyle = opts.pctfontstyle
+  end
+  local edgealpha = 1
+  if opts.edgealpha ~= nil then
+    edgealpha = util.check_alpha(opts.edgealpha, "pie edgealpha")
+  end
   local labeldistances
   local labeldistance = 1.08
   if type(opts.labeldistance) == "table" then
@@ -5995,8 +6028,11 @@ function Figure:pie(values, opts)
     labelsize = labelsize, labelsizes = labelsizes,
     labelcolor = labelcolor, labelcolors = labelcolors,
     labelweight = labelweight, labelweights = labelweights,
+    labelalpha = labelalpha, labelfontstyle = labelfontstyle,
     pctsize = pctsize, pctsizes = pctsizes,
     pctcolor = pctcolor, pctcolors = pctcolors, pctweight = pctweight,
+    pctalpha = pctalpha, pctfontstyle = pctfontstyle,
+    edgealpha = edgealpha,
     labeldistance = labeldistance, labeldistances = labeldistances,
     pctdistance = pctdistance, pctdistances = pctdistances,
     leader_color = leader_color, leader_colors = leader_colors,

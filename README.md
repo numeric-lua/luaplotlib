@@ -375,12 +375,16 @@ Each array must match the point count. `showbaseline` draws a styled baseline
 across the plot; `baselinecolor`, `baselinelinewidth`, `baselinelinestyle`, and
 `baselinealpha` control it.
 
-Horizontal violins, rotated pie labels, fill/span hatches and boundaries, and styled titles
+Horizontal violins, rotated pie labels and text/edge opacity, fill/span hatches and boundaries, and styled titles
 complete the layout controls:
 
 ```lua
 fig:violinplot(samples, { orientation = "horizontal", labels = names })
-fig:pie(values, { labels = names, rotatelabels = true })
+fig:pie(values, {
+  labels = names, rotatelabels = true,
+  labelfontstyle = "italic", labelalpha = 0.85,
+  pctfontstyle = "italic", pctalpha = 0.9, edgealpha = 0.6,
+})
 fig:fill_between(x, lower, upper, {
   hatch = "/", showline = true, linecolor = "#1d4ed8",
   linewidth = 2, linestyle = "dashed", linealpha = 0.8,
@@ -390,7 +394,9 @@ fig:title("Styled title", { fontsize = 20, color = "#0f172a" })
 ```
 
 Horizontal violins put cohort labels on y and measured values on x. Rotated pie
-labels follow their slice angle, staying upright on the left half. Fill bands
+labels follow their slice angle, staying upright on the left half. Pie labels
+and percentages accept `fontstyle`/`alpha` via `labelfontstyle`, `labelalpha`,
+`pctfontstyle`, and `pctalpha`; `edgealpha` fades wedge outlines. Fill bands
 and shaded spans use the shared hatch patterns. `fill_between` and
 `fill_betweenx` can outline their boundaries with `showline`, `linecolor`,
 `linewidth`, `linestyle`, and `linealpha`; the width defaults to zero for

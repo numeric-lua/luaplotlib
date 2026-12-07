@@ -233,6 +233,7 @@ local test_files = {
   "test_boxplot_line_styles.lua",
   "test_violin_line_styles.lua",
   "test_ecdf_markers.lua",
+  "test_pie_text_edge_style.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",

@@ -22,6 +22,8 @@
   `centerlinestyle`, `meanlinestyle`, and `bodyalpha`.
 - `fig:ecdf` accepts `marker`, `markersize`, `markerfacecolor`,
   `markeredgecolor`, and `markeredgewidth`.
+- `fig:pie` accepts `labelfontstyle`, `labelalpha`, `pctfontstyle`,
+  `pctalpha`, and `edgealpha`.
 
 ## [4.30.0] — 2026-12-05
 

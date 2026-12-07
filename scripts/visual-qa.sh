@@ -1920,6 +1920,12 @@ grep -q 'class="pie-slice"[^>]*stroke="#1f2937" stroke-width="1.2"' \
   "$PIE_ROTATED" || fail "$PIE_ROTATED should style its wedge edges"
 grep -q 'data-labelsize="12" data-labelcolor="#1f2937" data-pctsize="10" data-pctcolor="#f8fafc"' \
   "$PIE_ROTATED" || fail "$PIE_ROTATED should expose styled slice text"
+grep -q 'class="pie-label"[^>]*font-style="italic" fill-opacity="0.85"' "$PIE_ROTATED" ||
+  fail "$PIE_ROTATED should italicize and fade labels"
+grep -q 'class="pie-percent"[^>]*font-style="italic" fill-opacity="0.9"' "$PIE_ROTATED" ||
+  fail "$PIE_ROTATED should italicize and fade percentages"
+grep -q 'class="pie-slice"[^>]*stroke-opacity="0.6"' "$PIE_ROTATED" ||
+  fail "$PIE_ROTATED should fade its wedge edges"
 pie_label_sizes=$(grep -o 'class="pie-label"[^>]*font-size="[^"]*"' "$PIE_ROTATED" |
   sed -E 's/.*font-size="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$pie_label_sizes" -ge 4 ] ||
