@@ -653,6 +653,11 @@ local BOX_OPTIONS = {
   caplinestyle = true,
   medianlinestyle = true,
   boxalpha = true,
+  boxlinestyles = true,
+  medianlinestyles = true,
+  whiskerlinestyles = true,
+  caplinestyles = true,
+  boxalphas = true,
 }
 
 local ERRORBAR_OPTIONS = {
@@ -7198,6 +7203,22 @@ function Figure:boxplot(values, opts)
   local function width_checker(value, name)
     return util.check_number(value, name, 0)
   end
+  local function box_style_checker(value, name)
+    if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+      fail(name .. " must be solid, dashed, or dotted")
+    end
+    return value
+  end
+  local boxlinestyles = optional_per_sample(opts.boxlinestyles,
+    "boxplot boxlinestyles", nil, box_style_checker)
+  local medianlinestyles = optional_per_sample(opts.medianlinestyles,
+    "boxplot medianlinestyles", nil, box_style_checker)
+  local whiskerlinestyles = optional_per_sample(opts.whiskerlinestyles,
+    "boxplot whiskerlinestyles", nil, box_style_checker)
+  local caplinestyles = optional_per_sample(opts.caplinestyles,
+    "boxplot caplinestyles", nil, box_style_checker)
+  local boxalphas = optional_per_sample(opts.boxalphas,
+    "boxplot boxalphas", nil, util.check_alpha)
   local medianwidths, medianwidth = optional_per_sample(opts.medianwidth,
     "boxplot medianwidth", 2, width_checker)
   local whiskerwidths, whiskerwidth = optional_per_sample(opts.whiskerwidth,
@@ -7342,11 +7363,15 @@ function Figure:boxplot(values, opts)
           (opts.capwidth ~= nil and capwidth) or nil,
         meanmarker = meanmarkers and meanmarkers[index] or meanmarker,
         meansize = meansizes and meansizes[index] or meansize,
-        boxlinestyle = boxlinestyle,
-        whiskerlinestyle = whiskerlinestyle,
-        caplinestyle = caplinestyle,
-        medianlinestyle = medianlinestyle,
-        boxalpha = boxalpha },
+        boxlinestyle = boxlinestyles and boxlinestyles[index] or
+          boxlinestyle,
+        whiskerlinestyle = whiskerlinestyles and
+          whiskerlinestyles[index] or whiskerlinestyle,
+        caplinestyle = caplinestyles and caplinestyles[index] or
+          caplinestyle,
+        medianlinestyle = medianlinestyles and
+          medianlinestyles[index] or medianlinestyle,
+        boxalpha = boxalphas and boxalphas[index] or boxalpha },
     }
     ticks[#ticks + 1] = {
       position = index,

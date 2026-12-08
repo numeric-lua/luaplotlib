@@ -1102,6 +1102,11 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `whiskerlinestyle` | style, overrides `linestyle` on whiskers | `linestyle` |
 | `caplinestyle` | style, overrides `linestyle` on caps | `linestyle` |
 | `boxalpha` | number in [0, 1], box body fill opacity | `0.25 * alpha` |
+| `boxlinestyles` | one style per sample | `boxlinestyle` |
+| `medianlinestyles` | one style per sample | `medianlinestyle` |
+| `whiskerlinestyles` | one style per sample | `whiskerlinestyle` |
+| `caplinestyles` | one style per sample | `caplinestyle` |
+| `boxalphas` | one opacity per sample | `boxalpha` |
 | `mediancolor` | color string or one per sample | box edge |
 | `meanlinecolor` | color string or one per sample | box edge |
 | `capstyle` | `"round"`, `"butt"`, or `"square"`, or one per sample | `"butt"` |
@@ -1118,7 +1123,8 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 sample;
 `alpha` scales each filled box body against the normal quarter opacity;
 `boxalpha` overrides that body opacity directly. Component line styles accept
-solid/dashed/dotted and fall back to `linestyle`. Vertical
+solid/dashed/dotted and fall back to `linestyle`; their plural arrays accept one
+value per sample. Vertical
 boxes place
 categories on x and values on y. Horizontal boxes swap
 that mapping, put the category labels on the y axis, and carry

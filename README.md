@@ -512,8 +512,11 @@ are additive:
 ```lua
 fig:boxplot(samples, {
   width = { 0.45, 0.62, 0.52 },
-  boxlinestyle = "dashed", medianlinestyle = "dotted",
-  whiskerlinestyle = "dashed", caplinestyle = "solid", boxalpha = 0.2,
+  boxlinestyles = { "dashed", "dotted", "solid" },
+  medianlinestyles = { "dotted", "solid", "dashed" },
+  whiskerlinestyles = { "dashed", "dotted", "solid" },
+  caplinestyles = { "solid", "dashed", "dotted" },
+  boxalphas = { 0.2, 0.3, 0.4 },
 })
 fig:violinplot(samples, { width = { 0.55, 0.68, 0.60 } })
 fig:errorbar(x, y, yerr, {
@@ -526,7 +529,9 @@ fig:eventplot(rows, { linewidth = { 2, 3, 4 } })
 Box and violin widths accept one value per sample. Boxplot
 `boxlinestyle`, `medianlinestyle`, `whiskerlinestyle`, and `caplinestyle`
 override the shared `linestyle` per component; `boxalpha` sets the box fill
-opacity independently from the outline alpha. Errorbar `markersize` and
+opacity independently from the outline alpha. The plural forms
+`boxlinestyles`, `medianlinestyles`, `whiskerlinestyles`, `caplinestyles`, and
+`boxalphas` accept one value per sample. Errorbar `markersize` and
 `elinewidth` accept one value per point, applied to marker radii and error
 strokes/caps. Eventplot `linewidth` accepts one value per row.
 

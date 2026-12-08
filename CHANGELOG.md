@@ -15,6 +15,8 @@
   `label_halo_alpha`.
 - `fig:contour` label backgrounds accept per-level colors, opacity, padding,
   edge colors, and edge widths.
+- `fig:boxplot` accepts per-sample `boxlinestyles`, `medianlinestyles`,
+  `whiskerlinestyles`, `caplinestyles`, and `boxalphas`.
 
 ## [4.31.0] — 2026-12-07
 
