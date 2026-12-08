@@ -67,6 +67,11 @@ fig:polar_contour(values, {
   label_format = "%.2f", label_weight = "bold",
   label_halo_color = "#f8fafc", labelalpha = 0.85,
   label_halo_width = 3, label_halo_alpha = 0.8,
+  label_colors = { "#7c2d12", "#1e3a8a", "#92400e", "#4c1d95" },
+  labelalphas = { 0.7, 0.8, 0.9, 1 },
+  label_halo_colors = { "#fef3c7", "#dbeafe", "#ffedd5", "#ede9fe" },
+  label_halo_widths = { 2, 3, 4, 5 },
+  label_halo_alphas = { 0.5, 0.6, 0.7, 0.8 },
   label = "isolines",
 })
 fig:colorbar_style({

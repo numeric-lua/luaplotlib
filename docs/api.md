@@ -312,6 +312,11 @@ line/scatter/bar/error-bar series.
 | `labelalpha` | number in [0, 1] | `1` |
 | `label_halo_width` | number ≥ 0 | `2.5` |
 | `label_halo_alpha` | number in [0, 1] | `1` |
+| `label_colors` | one color per level | `label_color` |
+| `labelalphas` | one opacity per level | `labelalpha` |
+| `label_halo_colors` | one color per level | `label_halo_color` |
+| `label_halo_widths` | one width per level | `label_halo_width` |
+| `label_halo_alphas` | one opacity per level | `label_halo_alpha` |
 | `label` | string | no legend entry |
 | `vmin` / `vmax` | finite number | matrix minimum / maximum |
 | `rmin` / `rmax` | number ≥ 0 / number > `rmin` | `0` / configured `rmax`, else `rows` |
@@ -321,7 +326,7 @@ line/scatter/bar/error-bar series.
 `labels = true` draws haloed level labels along the contour lines;
 `label_fontsize`, `label_color`, `label_format`, `label_weight`,
 `label_halo_color`, `labelalpha`, `label_halo_width`, and `label_halo_alpha`
-style and format them. `colors`/`alphas` apply one value per contour level. Each
+style and format them; their plural array forms apply one value per level. `colors`/`alphas` apply one value per contour level. Each
 label is rotated to the local tangent (kept upright), pulled inside the circular
 clip, and placed on the farthest segment that does not collide with earlier
 labels, radial tick labels, or annotations. If every candidate would overlap,

@@ -194,6 +194,11 @@ local POLAR_CONTOUR_OPTIONS = {
   labelalpha = true,
   label_halo_width = true,
   label_halo_alpha = true,
+  label_colors = true,
+  labelalphas = true,
+  label_halo_colors = true,
+  label_halo_widths = true,
+  label_halo_alphas = true,
   rmin = true,
   rmax = true,
   theta_min = true,
@@ -2872,6 +2877,30 @@ function Figure:polar_contour(values, opts)
     label_halo_alpha = util.check_alpha(opts.label_halo_alpha,
       "polar contour label_halo_alpha")
   end
+  local function label_array(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #checked_levels then
+      fail("polar contour " .. name .. " must have one entry per level")
+    end
+    local out = {}
+    for index = 1, #checked_levels do
+      out[index] = checker(value[index],
+        "polar contour " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
+  local label_colors = label_array(opts.label_colors, "label_colors",
+    util.check_color)
+  local label_alphas = label_array(opts.labelalphas, "labelalphas",
+    util.check_alpha)
+  local label_halo_colors = label_array(opts.label_halo_colors,
+    "label_halo_colors", util.check_color)
+  local label_halo_widths = label_array(opts.label_halo_widths,
+    "label_halo_widths", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local label_halo_alphas = label_array(opts.label_halo_alphas,
+    "label_halo_alphas", util.check_alpha)
   local state = ensure_polar_state(self)
   state.contours[#state.contours + 1] = {
     kind = "contour",
@@ -2893,6 +2922,11 @@ function Figure:polar_contour(values, opts)
     labelalpha = labelalpha,
     label_halo_width = label_halo_width,
     label_halo_alpha = label_halo_alpha,
+    label_colors = label_colors,
+    labelalphas = label_alphas,
+    label_halo_colors = label_halo_colors,
+    label_halo_widths = label_halo_widths,
+    label_halo_alphas = label_halo_alphas,
     style = {
       color = color,
       label = opts.label,

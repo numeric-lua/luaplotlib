@@ -1596,7 +1596,7 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
     util.fmt(contour.vmax), util.fmt(contour.rmin), util.fmt(outer),
     util.fmt(contour.theta_min), util.fmt(contour.theta_max), label)
 
-  for _, level_data in ipairs(contour.levels) do
+  for level_index, level_data in ipairs(contour.levels) do
     local level_style = level_data.linestyle or style.linestyle
     local dash = ""
     if level_style == "dashed" then
@@ -1648,20 +1648,31 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
       local baseline = plan.y + 3
       local weight = (contour.label_weight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', contour.label_weight) or ""
-      local fill_alpha = (contour.labelalpha or 1) < 1 and
-        string.format(' fill-opacity="%s"', util.fmt(contour.labelalpha)) or ""
-      local halo_alpha = (contour.label_halo_alpha or 1) < 1 and
-        string.format(' stroke-opacity="%s"',
-          util.fmt(contour.label_halo_alpha)) or ""
+      local label_alpha = contour.labelalphas and
+        contour.labelalphas[level_index] or contour.labelalpha or 1
+      local fill_alpha = label_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(label_alpha)) or ""
+      local halo_alpha = contour.label_halo_alphas and
+        contour.label_halo_alphas[level_index] or
+        contour.label_halo_alpha or 1
+      local halo_opacity = halo_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(halo_alpha)) or ""
+      local label_color = contour.label_colors and
+        contour.label_colors[level_index] or
+        contour.label_color or style.color
+      local halo_color = contour.label_halo_colors and
+        contour.label_halo_colors[level_index] or
+        contour.label_halo_color or "#ffffff"
+      local halo_width = contour.label_halo_widths and
+        contour.label_halo_widths[level_index] or
+        contour.label_halo_width or 2.5
       buf[#buf + 1] = string.format(
         '    <text class="polar-contour-label" data-level="%s" data-angle="%s" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" paint-order="stroke" stroke="%s" stroke-width="%s" stroke-linejoin="round"%s%s transform="rotate(%s %s %s)"%s>%s</text>',
         util.fmt(plan.level), util.fmt(plan.angle), util.fmt(plan.x),
         util.fmt(baseline), util.fmt(contour.label_fontsize or 10),
-        contour.label_color or style.color,
-        contour.label_halo_color or "#ffffff",
-        util.fmt(contour.label_halo_width or 2.5), fill_alpha, halo_alpha,
-        util.fmt(plan.angle), util.fmt(plan.x), util.fmt(baseline), weight,
-        util.escape_xml(plan.text))
+        label_color, halo_color, util.fmt(halo_width), fill_alpha,
+        halo_opacity, util.fmt(plan.angle), util.fmt(plan.x),
+        util.fmt(baseline), weight, util.escape_xml(plan.text))
     end
     buf[#buf + 1] = '   </g>'
   end
@@ -3318,6 +3329,16 @@ function M.to_scene(figure)
         labelalpha = contour.labelalpha or 1,
         label_halo_width = contour.label_halo_width or 2.5,
         label_halo_alpha = contour.label_halo_alpha or 1,
+        label_colors = contour.label_colors and
+          copy_array(contour.label_colors) or nil,
+        labelalphas = contour.labelalphas and
+          copy_array(contour.labelalphas) or nil,
+        label_halo_colors = contour.label_halo_colors and
+          copy_array(contour.label_halo_colors) or nil,
+        label_halo_widths = contour.label_halo_widths and
+          copy_array(contour.label_halo_widths) or nil,
+        label_halo_alphas = contour.label_halo_alphas and
+          copy_array(contour.label_halo_alphas) or nil,
         style = copy_style(contour.style),
         levels = contour_scene_levels(contour, outer, figure, cfg),
       }

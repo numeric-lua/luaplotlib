@@ -63,16 +63,24 @@ rotated_count=$(grep -o \
 [ "$label_count" -gt 0 ] || fail "$CONTOUR has no contour labels"
 grep -q 'class="polar-contour-label"[^>]*font-size="11" fill="#7c2d12"' "$CONTOUR" ||
   fail "$CONTOUR should style its polar contour labels"
-grep -q 'class="polar-contour-label"[^>]*stroke="#f8fafc"' "$CONTOUR" ||
+grep -q 'class="polar-contour-label"[^>]*stroke="#fef3c7"' "$CONTOUR" ||
   fail "$CONTOUR should color its polar label halo"
-grep -q 'class="polar-contour-label"[^>]*stroke-width="3"[^>]*stroke-opacity="0.8"' "$CONTOUR" ||
+grep -q 'class="polar-contour-label"[^>]*stroke-width="3"[^>]*stroke-opacity="0.6"' "$CONTOUR" ||
   fail "$CONTOUR should size and fade its polar label halo"
-grep -q 'class="polar-contour-label"[^>]*fill-opacity="0.85"' "$CONTOUR" ||
+grep -q 'class="polar-contour-label"[^>]*fill-opacity="0.8"' "$CONTOUR" ||
   fail "$CONTOUR should fade its polar contour labels"
 polar_contour_colors=$(grep -o 'class="polar-contour-line"[^>]*stroke="[^"]*"' "$CONTOUR" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_contour_colors" -ge 3 ] ||
   fail "$CONTOUR should use per-level colors"
+polar_label_colors=$(grep -o 'class="polar-contour-label"[^>]*fill="[^"]*"' "$CONTOUR" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$polar_label_colors" -ge 3 ] ||
+  fail "$CONTOUR should use per-level label colors"
+polar_halo_colors=$(grep -o 'class="polar-contour-label"[^>]*stroke="[^"]*"' "$CONTOUR" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$polar_halo_colors" -ge 3 ] ||
+  fail "$CONTOUR should use per-level label halo colors"
 grep -q 'class="polar-contour-label"[^>]*font-weight="bold"' "$CONTOUR" ||
   fail "$CONTOUR should bold its polar contour labels"
 grep -q 'class="polar-contour-label"[^>]*>0.60</text>' "$CONTOUR" ||

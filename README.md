@@ -1438,7 +1438,9 @@ Contour labels follow the local tangent, stay inside the circular clip, avoid
 earlier labels and annotations, and are skipped rather than overlapped when the
 frame is crowded. `label_fontsize`, `label_color`, `label_format`,
 `label_weight`, and `label_halo_color` style and format them; `labelalpha`,
-`label_halo_width`, and `label_halo_alpha` add opacity and halo control.
+`label_halo_width`, and `label_halo_alpha` add opacity and halo control. Their
+plural array forms (`label_colors`, `labelalphas`, `label_halo_colors`,
+`label_halo_widths`, `label_halo_alphas`) apply one value per level.
 `colors`/`alphas` apply one value per level.
 `fig:polar_annotate` (or `fig:annotate` on a polar figure) places text and
 leader arrows at `(theta, r)` coordinates.
@@ -1487,6 +1489,11 @@ fig:polar_contour(field, {
   label_format = "%.2f", label_weight = "bold",
   label_halo_color = "#f8fafc", labelalpha = 0.85,
   label_halo_width = 3, label_halo_alpha = 0.8,
+  label_colors = per_level_label_colors,
+  labelalphas = per_level_label_alphas,
+  label_halo_colors = per_level_halo_colors,
+  label_halo_widths = per_level_halo_widths,
+  label_halo_alphas = per_level_halo_alphas,
   colors = per_level_colors, alphas = per_level_alphas,
   label = "isolines",
 })
