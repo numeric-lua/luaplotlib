@@ -462,13 +462,18 @@ screen space instead of through the data-axis transforms. Tick label size/color
 adjust the Cartesian layout margins automatically, and histogram hatches work
 for `bar` and `stepfilled` styles.
 
-Box notches, per-arrow and per-event colors, pie text styling, and logarithmic
+Box notches, per-arrow and per-event colors/styles, pie text styling, and logarithmic
 2-D histogram colors are also available:
 
 ```lua
 fig:boxplot(samples, { notch = true, showmeans = true })
 fig:quiver(x, y, u, v, { color = { "#1f77b4", "#f28e2b" } })
-fig:eventplot(rows, { eventcolors = per_event_colors })
+fig:eventplot(rows, {
+  eventcolors = per_event_colors,
+  eventlengths = per_event_lengths, eventoffsets = per_event_offsets,
+  eventlinewidths = per_event_widths,
+  eventlinestyles = per_event_styles, eventalphas = per_event_alphas,
+})
 fig:pie(values, {
   labels = names, autopct = true,
   labelsize = 14, labelcolor = "#1f2937",
@@ -479,7 +484,8 @@ fig:hist2d(x, y, { color_norm = "log", colorbar = true })
 
 Boxplot notches narrow the box around the median using the 1.57 * IQR / sqrt(n)
 interval. Quiver `color` and eventplot `eventcolors` accept one color per
-vector/event. Pie `labelsize`/`labelcolor` and `pctsize`/`pctcolor` style slice
+vector/event. Eventplot also accepts per-event lengths, offsets, widths, line
+styles, and opacity through the corresponding `event*` arrays. Pie `labelsize`/`labelcolor` and `pctsize`/`pctcolor` style slice
 and percentage text independently. Hist2d `color_norm = "log"` colors cells by
 `log(1 + value)` while colorbar labels remain values.
 

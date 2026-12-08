@@ -838,6 +838,11 @@ becomes one lane, and rows are offset at `1, 2, 3, ...` by default.
 | `linelengths` | positive number or array, one length per row | `0.8` |
 | `colors` | array with one color per row | series `color` |
 | `eventcolors` | array with one color per event | row colors |
+| `eventlengths` | one positive length per event | row length |
+| `eventoffsets` | one offset per event | row offset |
+| `eventlinewidths` | one non-negative width per event | row width |
+| `eventlinestyles` | one style per event | row style |
+| `eventalphas` | one opacity per event in [0, 1] | row opacity |
 | `labels` | array with one axis label per row | no labels |
 | `linestyle` | style string or one per row | `"solid"` |
 | `linewidth` | number ≥ 0 or one value per row | `2` |
@@ -857,7 +862,10 @@ its neighbors'. Setting `linestyle = "none"` hides event marks while keeping
 the lane group and axis labels. `to_scene()` exports `orientation`, `rows`,
 `lineoffsets`, `linelengths`, `colors` when row colors were supplied,
 `eventcolors` when per-event colors were supplied, and `labels` when lane
-labels were supplied.
+labels were supplied. The `eventlengths`, `eventoffsets`, `eventlinewidths`,
+`eventlinestyles`, and `eventalphas` arrays apply one value per event in
+row-major order and override the corresponding row values; they are exported
+by scenes and participate in automatic ranging.
 
 ### `fig:ecdf(values[, opts])`
 

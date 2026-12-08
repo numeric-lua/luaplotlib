@@ -235,6 +235,7 @@ local test_files = {
   "test_ecdf_markers.lua",
   "test_pie_text_edge_style.lua",
   "test_pie_per_slice_text.lua",
+  "test_eventplot_event_styles.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",

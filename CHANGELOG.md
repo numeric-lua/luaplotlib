@@ -2,6 +2,8 @@
 
 - `fig:pie` accepts per-slice `labelfontstyles`, `labelalphas`,
   `pctfontstyles`, `pctalphas`, and `edgealphas`.
+- `fig:eventplot` accepts per-event `eventlengths`, `eventoffsets`,
+  `eventlinewidths`, `eventlinestyles`, and `eventalphas`.
 
 ## [4.31.0] — 2026-12-07
 

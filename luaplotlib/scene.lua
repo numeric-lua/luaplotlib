@@ -723,35 +723,49 @@ function M.from_figure(figure)
       end
       copy.lineoffsets = copy_array(series.lineoffsets)
       copy.linelengths = copy_array(series.linelengths)
+      copy.eventlengths = series.eventlengths and
+        copy_array(series.eventlengths) or nil
+      copy.eventoffsets = series.eventoffsets and
+        copy_array(series.eventoffsets) or nil
+      copy.eventlinewidths = series.eventlinewidths and
+        copy_array(series.eventlinewidths) or nil
+      copy.eventlinestyles = series.eventlinestyles and
+        copy_array(series.eventlinestyles) or nil
+      copy.eventalphas = series.eventalphas and
+        copy_array(series.eventalphas) or nil
       copy.colors = series.colors and copy_array(series.colors) or nil
       copy.labels = series.labels and copy_array(series.labels) or nil
       local horizontal = copy.orientation == "horizontal"
+      local event_index = 0
       for row = 1, #copy.rows do
-        local offset = copy.lineoffsets[row]
-        local half = copy.linelengths[row] / 2
+        local row_offset = copy.lineoffsets[row]
+        local row_length = copy.linelengths[row]
         for index = 1, #copy.rows[row] do
+          event_index = event_index + 1
+          local offset = copy.eventoffsets and
+            copy.eventoffsets[event_index] or row_offset
+          local length = copy.eventlengths and
+            copy.eventlengths[event_index] or row_length
+          local half = length / 2
           local value = copy.rows[row][index]
           if horizontal then
             if state.ymin == nil or value < state.ymin then state.ymin = value end
             if state.ymax == nil or value > state.ymax then state.ymax = value end
+            if state.xmin == nil or offset - half < state.xmin then
+              state.xmin = offset - half
+            end
+            if state.xmax == nil or offset + half > state.xmax then
+              state.xmax = offset + half
+            end
           else
             if state.xmin == nil or value < state.xmin then state.xmin = value end
             if state.xmax == nil or value > state.xmax then state.xmax = value end
-          end
-        end
-        if horizontal then
-          if state.xmin == nil or offset - half < state.xmin then
-            state.xmin = offset - half
-          end
-          if state.xmax == nil or offset + half > state.xmax then
-            state.xmax = offset + half
-          end
-        else
-          if state.ymin == nil or offset - half < state.ymin then
-            state.ymin = offset - half
-          end
-          if state.ymax == nil or offset + half > state.ymax then
-            state.ymax = offset + half
+            if state.ymin == nil or offset - half < state.ymin then
+              state.ymin = offset - half
+            end
+            if state.ymax == nil or offset + half > state.ymax then
+              state.ymax = offset + half
+            end
           end
         end
       end

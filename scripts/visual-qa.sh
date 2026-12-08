@@ -783,14 +783,18 @@ grep -q 'data-linestyles="true"' "$EVENT" ||
   fail "$EVENT should expose per-row line styles"
 grep -q 'stroke-dasharray="1.5 3"' "$EVENT" ||
   fail "$EVENT is missing its dotted event pattern"
+grep -q 'class="event" data-row="1" data-offset="1" data-length="0.5"' "$EVENT" ||
+  fail "$EVENT should expose per-event offsets and lengths"
+grep -q 'class="event"[^>]*stroke-width="4" stroke-dasharray="6 4" stroke-opacity="0.8"' "$EVENT" ||
+  fail "$EVENT should style event width/style/opacity independently"
 event_colors=$(grep -o '<line class="event"[^>]*stroke="[^"]*"' "$EVENT" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$event_colors" -ge 3 ] ||
   fail "$EVENT should use at least three distinct event colors"
 event_widths=$(grep -o '<line class="event"[^>]*stroke-width="[^"]*"' "$EVENT" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
-[ "$event_widths" -eq 3 ] ||
-  fail "$EVENT should use three distinct row line widths"
+[ "$event_widths" -eq 4 ] ||
+  fail "$EVENT should use four distinct event line widths"
 event_alphas=$(grep -o '<line class="event"[^>]*stroke-opacity="[^"]*"' "$EVENT" |
   sed -E 's/.*stroke-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$event_alphas" -ge 2 ] ||

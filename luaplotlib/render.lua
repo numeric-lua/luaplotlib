@@ -3704,48 +3704,56 @@ function M.to_svg(fig)
         style.linestyles ~= nil and "true" or "false", label)
       local event_index = 0
       for row, events in ipairs(series.rows) do
-        local offset = series.lineoffsets[row]
-        local half = series.linelengths[row] / 2
+        local row_offset = series.lineoffsets[row]
+        local row_length = series.linelengths[row]
         local row_color = row_colors and row_colors[row] or style.color
         local row_width = style.linewidths and style.linewidths[row] or
           style.linewidth
         local row_alpha = style.alphas and style.alphas[row] or style.alpha
-        local opacity = ""
-        if row_alpha < 1 then
-          opacity = string.format(' stroke-opacity="%s"',
-            util.fmt(row_alpha))
-        end
         local row_linestyle = style.linestyles and style.linestyles[row] or
           style.linestyle
-        local dash = ""
-        if row_linestyle == "dashed" then
-          dash = ' stroke-dasharray="6 4"'
-        elseif row_linestyle == "dotted" then
-          dash = ' stroke-dasharray="1.5 3"'
-        end
         for _, value in ipairs(events) do
           event_index = event_index + 1
           local event_color = series.eventcolors and
             series.eventcolors[event_index] or row_color
+          local offset = series.eventoffsets and
+            series.eventoffsets[event_index] or row_offset
+          local length = series.eventlengths and
+            series.eventlengths[event_index] or row_length
+          local half = length / 2
+          local width = series.eventlinewidths and
+            series.eventlinewidths[event_index] or row_width
+          local alpha = series.eventalphas and
+            series.eventalphas[event_index] or row_alpha
+          local linestyle = series.eventlinestyles and
+            series.eventlinestyles[event_index] or row_linestyle
+          local opacity = alpha < 1 and
+            string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
+          local dash = ""
+          if linestyle == "dashed" then
+            dash = ' stroke-dasharray="6 4"'
+          elseif linestyle == "dotted" then
+            dash = ' stroke-dasharray="1.5 3"'
+          end
           local line
           if horizontal then
             local y = map_y(value)
             local x1, x2 = map_x(offset - half), map_x(offset + half)
             line = string.format(
               '   <line class="event" data-row="%d" data-offset="%s" data-length="%s" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
-              row, util.fmt(offset), util.fmt(series.linelengths[row]),
+              row, util.fmt(offset), util.fmt(length),
               util.fmt(x1), util.fmt(y), util.fmt(x2), util.fmt(y),
-              event_color, util.fmt(row_width), dash, opacity)
+              event_color, util.fmt(width), dash, opacity)
           else
             local x = map_x(value)
             local y1, y2 = map_y(offset - half), map_y(offset + half)
             line = string.format(
               '   <line class="event" data-row="%d" data-offset="%s" data-length="%s" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
-              row, util.fmt(offset), util.fmt(series.linelengths[row]),
+              row, util.fmt(offset), util.fmt(length),
               util.fmt(x), util.fmt(y1), util.fmt(x), util.fmt(y2),
-              event_color, util.fmt(row_width), dash, opacity)
+              event_color, util.fmt(width), dash, opacity)
           end
-          if row_linestyle ~= "none" then buf[#buf + 1] = line end
+          if linestyle ~= "none" then buf[#buf + 1] = line end
         end
       end
       buf[#buf + 1] = '  </g>'

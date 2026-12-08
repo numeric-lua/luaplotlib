@@ -3126,6 +3126,8 @@ local EVENT_OPTIONS = {
   label = true, labels = true,
   linewidth = true, linestyle = true, alpha = true,
   orientation = true, lineoffsets = true, linelengths = true,
+  eventlengths = true, eventoffsets = true, eventlinewidths = true,
+  eventlinestyles = true, eventalphas = true,
 }
 
 -- Normalize one eventplot layout value into one entry per event row. A scalar
@@ -3195,10 +3197,22 @@ function Figure:eventplot(positions, opts)
         "eventplot colors[" .. index .. "]")
     end
   end
+  local total_events = 0
+  for index = 1, #rows do total_events = total_events + #rows[index] end
+  local function event_array(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= total_events then
+      fail("eventplot " .. name .. " must have one entry per event")
+    end
+    local out = {}
+    for index = 1, total_events do
+      out[index] = checker(value[index],
+        "eventplot " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
   local event_colors = nil
   if opts.eventcolors ~= nil then
-    local total_events = 0
-    for index = 1, #rows do total_events = total_events + #rows[index] end
     if type(opts.eventcolors) ~= "table" or
         #opts.eventcolors ~= total_events then
       fail("eventplot eventcolors must have one entry per event")
@@ -3209,6 +3223,21 @@ function Figure:eventplot(positions, opts)
         "eventplot eventcolors[" .. index .. "]")
     end
   end
+  local event_lengths = event_array(opts.eventlengths, "eventlengths",
+    function(value, name) return util.check_number(value, name, 0.000001) end)
+  local event_offsets = event_array(opts.eventoffsets, "eventoffsets",
+    function(value, name) return util.check_number(value, name) end)
+  local event_widths = event_array(opts.eventlinewidths, "eventlinewidths",
+    function(value, name) return util.check_number(value, name, 0) end)
+  local event_styles = event_array(opts.eventlinestyles, "eventlinestyles",
+    function(value, name)
+      if not LINESTYLES[value] then
+        fail(name .. " must be solid, dashed, dotted, or none")
+      end
+      return value
+    end)
+  local event_alphas = event_array(opts.eventalphas, "eventalphas",
+    function(value, name) return util.check_alpha(value, name) end)
   local row_linewidths
   local row_alphas
   local alpha_value = 1
@@ -3278,6 +3307,9 @@ function Figure:eventplot(positions, opts)
     kind = "eventplot", rows = rows, orientation = orientation,
     lineoffsets = lineoffsets, linelengths = linelengths,
     colors = row_colors, eventcolors = event_colors,
+    eventlengths = event_lengths, eventoffsets = event_offsets,
+    eventlinewidths = event_widths, eventlinestyles = event_styles,
+    eventalphas = event_alphas,
     labels = row_labels, style = style,
   }
   if row_labels ~= nil then
