@@ -3183,8 +3183,10 @@ function M.to_pie_svg(fig)
           util.fmt(y2 + dy), pie.shadow_color or "#000000",
           util.fmt(pie.shadow_alpha or 0.18)))
       end
-      local edge_opacity = (pie.edgealpha or 1) < 1 and
-        string.format(' stroke-opacity="%s"', util.fmt(pie.edgealpha)) or ""
+      local edge_alpha = pie.edgealphas and pie.edgealphas[index] or
+        pie.edgealpha or 1
+      local edge_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
       add(string.format('  <path class="pie-slice" data-explode="%s" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s%s/>',
         util.fmt(slice.explode or 0), util.fmt(slice_cx), util.fmt(slice_cy),
         util.fmt(x1), util.fmt(y1), util.fmt(radius), util.fmt(radius),
@@ -3200,10 +3202,14 @@ function M.to_pie_svg(fig)
         local pct_weight = pie.pctweight or "normal"
         local pct_weight_attr = pct_weight ~= "normal" and
           string.format(' font-weight="%s"', pct_weight) or ""
-        local pct_style_attr = (pie.pctfontstyle or "normal") ~= "normal" and
-          string.format(' font-style="%s"', pie.pctfontstyle) or ""
-        local pct_alpha_attr = (pie.pctalpha or 1) < 1 and
-          string.format(' fill-opacity="%s"', util.fmt(pie.pctalpha)) or ""
+        local pct_style = pie.pctfontstyles and pie.pctfontstyles[index] or
+          pie.pctfontstyle or "normal"
+        local pct_style_attr = pct_style ~= "normal" and
+          string.format(' font-style="%s"', pct_style) or ""
+        local pct_alpha = pie.pctalphas and pie.pctalphas[index] or
+          pie.pctalpha or 1
+        local pct_alpha_attr = pct_alpha < 1 and
+          string.format(' fill-opacity="%s"', util.fmt(pct_alpha)) or ""
         add(string.format('  <text class="pie-percent" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s%s%s>%s</text>',
           util.fmt(tx), util.fmt(ty + 4), util.fmt(pie.pctsizes and
             pie.pctsizes[index] or pie.pctsize or 12),
@@ -3259,10 +3265,14 @@ function M.to_pie_svg(fig)
         pie.labelweight or "normal"
       local label_weight_attr = label_weight ~= "normal" and
         string.format(' font-weight="%s"', label_weight) or ""
-      local label_style_attr = (pie.labelfontstyle or "normal") ~= "normal" and
-        string.format(' font-style="%s"', pie.labelfontstyle) or ""
-      local label_alpha_attr = (pie.labelalpha or 1) < 1 and
-        string.format(' fill-opacity="%s"', util.fmt(pie.labelalpha)) or ""
+      local label_style = pie.labelfontstyles and
+        pie.labelfontstyles[index] or pie.labelfontstyle or "normal"
+      local label_style_attr = label_style ~= "normal" and
+        string.format(' font-style="%s"', label_style) or ""
+      local label_alpha = pie.labelalphas and pie.labelalphas[index] or
+        pie.labelalpha or 1
+      local label_alpha_attr = label_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(label_alpha)) or ""
       add(string.format('  <text class="pie-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s>%s</text>',
         util.fmt(lx), util.fmt(ly + 4), util.fmt(pie.labelsizes and
           pie.labelsizes[index] or pie.labelsize or 12),

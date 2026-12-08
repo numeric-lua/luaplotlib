@@ -379,6 +379,10 @@ function M.from_figure(figure)
         copy_array(figure._pie.labelweights) or nil,
       labelalpha = figure._pie.labelalpha or 1,
       labelfontstyle = figure._pie.labelfontstyle or "normal",
+      labelalphas = figure._pie.labelalphas and
+        copy_array(figure._pie.labelalphas) or nil,
+      labelfontstyles = figure._pie.labelfontstyles and
+        copy_array(figure._pie.labelfontstyles) or nil,
       pctsize = figure._pie.pctsize or 12,
       pctsizes = figure._pie.pctsizes and
         copy_array(figure._pie.pctsizes) or nil,
@@ -388,7 +392,13 @@ function M.from_figure(figure)
       pctweight = figure._pie.pctweight or "normal",
       pctalpha = figure._pie.pctalpha or 1,
       pctfontstyle = figure._pie.pctfontstyle or "normal",
+      pctalphas = figure._pie.pctalphas and
+        copy_array(figure._pie.pctalphas) or nil,
+      pctfontstyles = figure._pie.pctfontstyles and
+        copy_array(figure._pie.pctfontstyles) or nil,
       edgealpha = figure._pie.edgealpha or 1,
+      edgealphas = figure._pie.edgealphas and
+        copy_array(figure._pie.edgealphas) or nil,
       counterclock = figure._pie.counterclock and true or false,
       alphas = figure._pie.alphas and copy_array(figure._pie.alphas) or nil,
       labeldistance = figure._pie.labeldistance or 1.08,

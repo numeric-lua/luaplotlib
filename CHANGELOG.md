@@ -1,3 +1,8 @@
+## Unreleased
+
+- `fig:pie` accepts per-slice `labelfontstyles`, `labelalphas`,
+  `pctfontstyles`, `pctalphas`, and `edgealphas`.
+
 ## [4.31.0] — 2026-12-07
 
 - `fig:axis_label_style` applies shared `fontsize`, `color`, `fontweight`,

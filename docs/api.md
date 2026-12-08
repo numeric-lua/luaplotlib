@@ -120,17 +120,22 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `edgecolors` | one outline color per slice | `edgecolor` |
 | `linewidth` | number ≥ 0 or one value per slice | `1.5` |
 | `edgealpha` | number in [0, 1] | `1` |
+| `edgealphas` | one opacity per slice | `edgealpha` |
 | `hatch` | hatch string or one per slice | none |
 | `labelsize` | number > 0 or one per slice | `12` |
 | `labelcolor` | color string or one per slice | `#222222` |
 | `labelweight` | `"normal"`/`"bold"` or one per slice | `"normal"` |
 | `labelfontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `labelalpha` | number in [0, 1] | `1` |
+| `labelfontstyles` | one style per slice | `labelfontstyle` |
+| `labelalphas` | one opacity per slice | `labelalpha` |
 | `pctsize` | number > 0 or one per slice | `12` |
 | `pctcolor` | color string or one per slice | `#ffffff` |
 | `pctweight` | `"normal"` or `"bold"` | `"normal"` |
 | `pctfontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `pctalpha` | number in [0, 1] | `1` |
+| `pctfontstyles` | one style per slice | `pctfontstyle` |
+| `pctalphas` | one opacity per slice | `pctalpha` |
 | `labeldistance` | number or one value per slice in [0.01, 2] | `1.08` |
 | `pctdistance` | number or one value per slice in [0.01, 2] | `0.64` |
 | `leader_color` | color string or one per slice | `#777777` |
@@ -156,8 +161,8 @@ outline color and width. `hatch` accepts one pattern per slice and generates a
 pattern per slice color. `labelsize`/`labelcolor` style slice
 labels, while `pctsize`/`pctcolor` style percentage annotations independently.
 `labelfontstyle`/`labelalpha` and `pctfontstyle`/`pctalpha` add italic and
-opacity controls, and `edgealpha` fades wedge outlines without changing their
-fill.
+opacity controls; their plural array forms apply one value per slice.
+`edgealpha`/`edgealphas` fade wedge outlines without changing their fill.
 `labelsize`, `labelcolor`, `labelweight`, `pctsize`, and `pctcolor` accept one
 value per slice; `pctweight` remains a shared normal/bold choice. Scenes export
 the corresponding arrays.

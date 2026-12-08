@@ -452,6 +452,11 @@ local PIE_OPTIONS = {
   labelfontstyle = true,
   pctfontstyle = true,
   edgealpha = true,
+  labelalphas = true,
+  pctalphas = true,
+  labelfontstyles = true,
+  pctfontstyles = true,
+  edgealphas = true,
   labeldistance = true,
   pctdistance = true,
   leader_color = true,
@@ -5861,6 +5866,39 @@ function Figure:pie(values, opts)
   if opts.edgealpha ~= nil then
     edgealpha = util.check_alpha(opts.edgealpha, "pie edgealpha")
   end
+  local function alpha_array(value, name)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #values_v then
+      fail("pie " .. name .. " must have one entry per slice")
+    end
+    local out = {}
+    for index = 1, #value do
+      out[index] = util.check_alpha(value[index],
+        "pie " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
+  local function style_array(value, name)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #values_v then
+      fail("pie " .. name .. " must have one entry per slice")
+    end
+    local out = {}
+    for index = 1, #value do
+      local item = value[index]
+      if item ~= "normal" and item ~= "italic" then
+        fail("pie " .. name .. " must be normal or italic")
+      end
+      out[index] = item
+    end
+    return out
+  end
+  local labelalphas = alpha_array(opts.labelalphas, "labelalphas")
+  local pctalphas = alpha_array(opts.pctalphas, "pctalphas")
+  local edgealphas = alpha_array(opts.edgealphas, "edgealphas")
+  local labelfontstyles = style_array(opts.labelfontstyles,
+    "labelfontstyles")
+  local pctfontstyles = style_array(opts.pctfontstyles, "pctfontstyles")
   local labeldistances
   local labeldistance = 1.08
   if type(opts.labeldistance) == "table" then
@@ -6029,10 +6067,12 @@ function Figure:pie(values, opts)
     labelcolor = labelcolor, labelcolors = labelcolors,
     labelweight = labelweight, labelweights = labelweights,
     labelalpha = labelalpha, labelfontstyle = labelfontstyle,
+    labelalphas = labelalphas, labelfontstyles = labelfontstyles,
     pctsize = pctsize, pctsizes = pctsizes,
     pctcolor = pctcolor, pctcolors = pctcolors, pctweight = pctweight,
     pctalpha = pctalpha, pctfontstyle = pctfontstyle,
-    edgealpha = edgealpha,
+    pctalphas = pctalphas, pctfontstyles = pctfontstyles,
+    edgealpha = edgealpha, edgealphas = edgealphas,
     labeldistance = labeldistance, labeldistances = labeldistances,
     pctdistance = pctdistance, pctdistances = pctdistances,
     leader_color = leader_color, leader_colors = leader_colors,
