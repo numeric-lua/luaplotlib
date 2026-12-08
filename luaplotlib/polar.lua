@@ -1605,6 +1605,10 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
       dash = ' stroke-dasharray="1.5 3"'
     end
     local level_width = level_data.linewidth or style.linewidth
+    local level_color = level_data.color or style.color
+    local level_alpha = level_data.alpha or style.alpha
+    local level_opacity = level_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(level_alpha)) or ""
     buf[#buf + 1] = string.format(
       '   <g class="polar-contour-level" data-level="%s">',
       util.fmt(level_data.level))
@@ -1633,8 +1637,8 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
       end
       buf[#buf + 1] = string.format(
         '    <path class="polar-contour-line" d="M %s L %s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"%s%s/>',
-        points[1], table.concat(points, " L ", 2), style.color,
-        util.fmt(level_width), dash, opacity)
+        points[1], table.concat(points, " L ", 2), level_color,
+        util.fmt(level_width), dash, level_opacity)
     end
     local plan = contour_label_plan(figure, cfg, geom, contour, level_data,
       occupied)
@@ -1644,13 +1648,19 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
       local baseline = plan.y + 3
       local weight = (contour.label_weight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', contour.label_weight) or ""
+      local fill_alpha = (contour.labelalpha or 1) < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(contour.labelalpha)) or ""
+      local halo_alpha = (contour.label_halo_alpha or 1) < 1 and
+        string.format(' stroke-opacity="%s"',
+          util.fmt(contour.label_halo_alpha)) or ""
       buf[#buf + 1] = string.format(
-        '    <text class="polar-contour-label" data-level="%s" data-angle="%s" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" paint-order="stroke" stroke="%s" stroke-width="2.5" stroke-linejoin="round" transform="rotate(%s %s %s)"%s>%s</text>',
+        '    <text class="polar-contour-label" data-level="%s" data-angle="%s" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" paint-order="stroke" stroke="%s" stroke-width="%s" stroke-linejoin="round"%s%s transform="rotate(%s %s %s)"%s>%s</text>',
         util.fmt(plan.level), util.fmt(plan.angle), util.fmt(plan.x),
         util.fmt(baseline), util.fmt(contour.label_fontsize or 10),
         contour.label_color or style.color,
-        contour.label_halo_color or "#ffffff", util.fmt(plan.angle),
-        util.fmt(plan.x), util.fmt(baseline), weight,
+        contour.label_halo_color or "#ffffff",
+        util.fmt(contour.label_halo_width or 2.5), fill_alpha, halo_alpha,
+        util.fmt(plan.angle), util.fmt(plan.x), util.fmt(baseline), weight,
         util.escape_xml(plan.text))
     end
     buf[#buf + 1] = '   </g>'
@@ -3080,6 +3090,8 @@ local function contour_scene_levels(contour, outer, figure, cfg)
       label = label,
       linewidth = level_data.linewidth,
       linestyle = level_data.linestyle,
+      color = level_data.color,
+      alpha = level_data.alpha,
     }
   end
   return levels
@@ -3303,6 +3315,9 @@ function M.to_scene(figure)
         label_format = contour.label_format,
         label_weight = contour.label_weight or "normal",
         label_halo_color = contour.label_halo_color or "#ffffff",
+        labelalpha = contour.labelalpha or 1,
+        label_halo_width = contour.label_halo_width or 2.5,
+        label_halo_alpha = contour.label_halo_alpha or 1,
         style = copy_style(contour.style),
         levels = contour_scene_levels(contour, outer, figure, cfg),
       }

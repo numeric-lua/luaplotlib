@@ -1437,7 +1437,9 @@ and the shared heatmap extent options keep contours aligned with the field.
 Contour labels follow the local tangent, stay inside the circular clip, avoid
 earlier labels and annotations, and are skipped rather than overlapped when the
 frame is crowded. `label_fontsize`, `label_color`, `label_format`,
-`label_weight`, and `label_halo_color` style and format them.
+`label_weight`, and `label_halo_color` style and format them; `labelalpha`,
+`label_halo_width`, and `label_halo_alpha` add opacity and halo control.
+`colors`/`alphas` apply one value per level.
 `fig:polar_annotate` (or `fig:annotate` on a polar figure) places text and
 leader arrows at `(theta, r)` coordinates.
 Annotation target radii extend the automatic `rmax`; with an explicit limit, a
@@ -1483,7 +1485,10 @@ fig:polar_contour(field, {
   color = "#111111",
   labels = true, label_fontsize = 11, label_color = "#7c2d12",
   label_format = "%.2f", label_weight = "bold",
-  label_halo_color = "#f8fafc", label = "isolines",
+  label_halo_color = "#f8fafc", labelalpha = 0.85,
+  label_halo_width = 3, label_halo_alpha = 0.8,
+  colors = per_level_colors, alphas = per_level_alphas,
+  label = "isolines",
 })
 fig:polar_quiver({ 0, math.pi / 2 }, { 3, 3 }, { 1, 0 }, { 0, 1 }, {
   label = "flow",

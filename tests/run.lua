@@ -237,6 +237,7 @@ local test_files = {
   "test_pie_per_slice_text.lua",
   "test_eventplot_event_styles.lua",
   "test_contour_level_styles.lua",
+  "test_polar_contour_level_styles.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",

@@ -6,6 +6,8 @@
   `eventlinewidths`, `eventlinestyles`, and `eventalphas`.
 - `fig:contour` accepts per-level `colors`/`alphas` and label
   `labelalpha`, `label_halo_color`, and `label_halo_width`.
+- `fig:polar_contour` accepts per-level `colors`/`alphas` and label
+  `labelalpha`, `label_halo_width`, and `label_halo_alpha`.
 
 ## [4.31.0] — 2026-12-07
 

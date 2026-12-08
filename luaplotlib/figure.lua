@@ -179,6 +179,8 @@ local POLAR_CONTOUR_OPTIONS = {
   vmax = true,
   levels = true,
   color = true,
+  colors = true,
+  alphas = true,
   linewidth = true,
   linestyle = true,
   alpha = true,
@@ -189,6 +191,9 @@ local POLAR_CONTOUR_OPTIONS = {
   label_format = true,
   label_weight = true,
   label_halo_color = true,
+  labelalpha = true,
+  label_halo_width = true,
+  label_halo_alpha = true,
   rmin = true,
   rmax = true,
   theta_min = true,
@@ -2745,6 +2750,30 @@ function Figure:polar_contour(values, opts)
     util.check_color(opts.color, "polar contour color") or
     colors.next(self._color_serial)
   if opts.color == nil then self._color_serial = self._color_serial + 1 end
+  local level_colors
+  if opts.colors ~= nil then
+    if type(opts.colors) ~= "table" or #opts.colors ~= #checked_levels then
+      fail("polar contour colors must have one entry per level")
+    end
+    level_colors = {}
+    for index = 1, #opts.colors do
+      level_colors[index] = util.check_color(opts.colors[index],
+        "polar contour colors[" .. index .. "]")
+    end
+    color = level_colors[1]
+  end
+  local level_alphas
+  if opts.alphas ~= nil then
+    if type(opts.alphas) ~= "table" or #opts.alphas ~= #checked_levels then
+      fail("polar contour alphas must have one entry per level")
+    end
+    level_alphas = {}
+    for index = 1, #opts.alphas do
+      level_alphas[index] = util.check_alpha(opts.alphas[index],
+        "polar contour alphas[" .. index .. "]")
+    end
+    alpha = level_alphas[1]
+  end
 
   local rmin, rmax, theta_min, theta_max =
     checked_field_extent(opts, "polar contour")
@@ -2803,6 +2832,8 @@ function Figure:polar_contour(values, opts)
       segments = segments,
       linewidth = linewidths and linewidths[level_index] or linewidth,
       linestyle = linestyles and linestyles[level_index] or linestyle,
+      color = level_colors and level_colors[level_index] or color,
+      alpha = level_alphas and level_alphas[level_index] or alpha,
     }
   end
 
@@ -2826,6 +2857,21 @@ function Figure:polar_contour(values, opts)
     label_halo_color = util.check_color(opts.label_halo_color,
       "polar contour label_halo_color")
   end
+  local labelalpha = 1
+  if opts.labelalpha ~= nil then
+    labelalpha = util.check_alpha(opts.labelalpha,
+      "polar contour labelalpha")
+  end
+  local label_halo_width = 2.5
+  if opts.label_halo_width ~= nil then
+    label_halo_width = util.check_number(opts.label_halo_width,
+      "polar contour label_halo_width", 0)
+  end
+  local label_halo_alpha = 1
+  if opts.label_halo_alpha ~= nil then
+    label_halo_alpha = util.check_alpha(opts.label_halo_alpha,
+      "polar contour label_halo_alpha")
+  end
   local state = ensure_polar_state(self)
   state.contours[#state.contours + 1] = {
     kind = "contour",
@@ -2844,6 +2890,9 @@ function Figure:polar_contour(values, opts)
     label_format = label_format,
     label_weight = label_weight,
     label_halo_color = label_halo_color,
+    labelalpha = labelalpha,
+    label_halo_width = label_halo_width,
+    label_halo_alpha = label_halo_alpha,
     style = {
       color = color,
       label = opts.label,

@@ -58,12 +58,15 @@ fig:polar_heatmap(values, {
 fig:polar_contour(values, {
   levels = { -0.6, -0.2, 0.2, 0.6 },
   color = "#111111",
+  colors = { "#0f766e", "#1d4ed8", "#b45309", "#7c2d12" },
+  alphas = { 0.6, 0.7, 0.8, 0.9 },
   linewidth = { 1.0, 1.4, 2.0, 2.6 },
   linestyle = { "solid", "dashed", "dotted", "solid" },
   labels = true,
   label_fontsize = 11, label_color = "#7c2d12",
   label_format = "%.2f", label_weight = "bold",
-  label_halo_color = "#f8fafc",
+  label_halo_color = "#f8fafc", labelalpha = 0.85,
+  label_halo_width = 3, label_halo_alpha = 0.8,
   label = "isolines",
 })
 fig:colorbar_style({
