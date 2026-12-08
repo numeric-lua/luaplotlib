@@ -1400,6 +1400,16 @@ grep -q 'class="contour-segment"[^>]*stroke-dasharray="2 3"' "$CONTOUR_COORDS" |
   fail "$CONTOUR_COORDS should draw dotted contour levels"
 grep -q 'class="contour"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS has no contour series"
+contour_colors=$(grep -o 'class="contour-segment"[^>]*stroke="[^"]*"' "$CONTOUR_COORDS" |
+  sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$contour_colors" -ge 3 ] ||
+  fail "$CONTOUR_COORDS should use per-level colors"
+grep -q 'class="contour-segment"[^>]*stroke-opacity="0.6"' "$CONTOUR_COORDS" ||
+  fail "$CONTOUR_COORDS should fade contour levels"
+grep -q 'class="contour-label"[^>]*fill-opacity="0.85"' "$CONTOUR_COORDS" ||
+  fail "$CONTOUR_COORDS should fade contour labels"
+grep -q 'class="contour-label"[^>]*paint-order="stroke" stroke="#f8fafc" stroke-width="1.5"' "$CONTOUR_COORDS" ||
+  fail "$CONTOUR_COORDS should halo contour labels"
 contour_segments=$(grep -o 'class="contour-segment"' "$CONTOUR_COORDS" |
   wc -l | tr -d ' ')
 [ "$contour_segments" -gt 0 ] ||

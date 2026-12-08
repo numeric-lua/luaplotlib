@@ -537,6 +537,8 @@ local IMAGE_OPTIONS = {
 local CONTOUR_OPTIONS = {
   levels = true,
   color = true,
+  colors = true,
+  alphas = true,
   linewidth = true,
   label = true,
   labels = true,
@@ -548,6 +550,9 @@ local CONTOUR_OPTIONS = {
   label_backgroundcolor = true,
   label_backgroundalpha = true,
   label_backgroundpad = true,
+  labelalpha = true,
+  label_halo_color = true,
+  label_halo_width = true,
   linestyle = true,
   x = true,
   y = true,
@@ -6610,6 +6615,31 @@ function Figure:contour(values, opts)
   local color = opts.color and util.check_color(opts.color, "contour color") or
     colors.next(self._color_serial)
   if opts.color == nil then self._color_serial = self._color_serial + 1 end
+  local level_colors
+  if opts.colors ~= nil then
+    if type(opts.colors) ~= "table" or #opts.colors ~= #levels then
+      fail("contour colors must have one entry per level")
+    end
+    level_colors = {}
+    for index = 1, #opts.colors do
+      level_colors[index] = util.check_color(opts.colors[index],
+        "contour colors[" .. index .. "]")
+    end
+    color = level_colors[1]
+  end
+  local level_alphas
+  local alpha = 1
+  if opts.alphas ~= nil then
+    if type(opts.alphas) ~= "table" or #opts.alphas ~= #levels then
+      fail("contour alphas must have one entry per level")
+    end
+    level_alphas = {}
+    for index = 1, #opts.alphas do
+      level_alphas[index] = util.check_alpha(opts.alphas[index],
+        "contour alphas[" .. index .. "]")
+    end
+    alpha = level_alphas[1]
+  end
   local linewidths
   local linewidth = opts.linewidth
   if type(linewidth) == "table" then
@@ -6672,6 +6702,20 @@ function Figure:contour(values, opts)
   if opts.label_backgroundpad ~= nil then
     label_backgroundpad = util.check_number(opts.label_backgroundpad,
       "contour label_backgroundpad", 0)
+  end
+  local labelalpha = 1
+  if opts.labelalpha ~= nil then
+    labelalpha = util.check_alpha(opts.labelalpha, "contour labelalpha")
+  end
+  local label_halo_color = "#ffffff"
+  if opts.label_halo_color ~= nil then
+    label_halo_color = util.check_color(opts.label_halo_color,
+      "contour label_halo_color")
+  end
+  local label_halo_width = 0
+  if opts.label_halo_width ~= nil then
+    label_halo_width = util.check_number(opts.label_halo_width,
+      "contour label_halo_width", 0)
   end
   local label_format = opts.label_format
   if label_format ~= nil then
@@ -6755,10 +6799,13 @@ function Figure:contour(values, opts)
       label_backgroundpad = label_backgroundpad,
       x_coords = explicit_coords and x_coords or nil,
       y_coords = explicit_coords and y_coords or nil,
-      style = { color = color, label = opts.label,
+      labelalpha = labelalpha, label_halo_color = label_halo_color,
+      label_halo_width = label_halo_width,
+      style = { color = level_colors and level_colors[level_index] or color,
+        label = opts.label,
         linewidth = linewidths and linewidths[level_index] or linewidth,
         linestyle = linestyles and linestyles[level_index] or linestyle,
-        alpha = 1 },
+        alpha = level_alphas and level_alphas[level_index] or alpha },
     }
   end
   return self

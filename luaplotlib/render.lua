@@ -2312,13 +2312,15 @@ local function render_contour(series, map_x, map_y, buf)
   local dash = ""
   if series.style.linestyle == "dashed" then dash = ' stroke-dasharray="6 4"'
   elseif series.style.linestyle == "dotted" then dash = ' stroke-dasharray="2 3"' end
+  local opacity = (series.style.alpha or 1) < 1 and
+    string.format(' stroke-opacity="%s"', util.fmt(series.style.alpha)) or ""
   buf[#buf + 1] = '  <g class="contour">'
   for _, segment in ipairs(series.segments) do
     buf[#buf + 1] = string.format(
-      '   <line class="contour-segment" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
+      '   <line class="contour-segment" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
       util.fmt(map_x(segment[1])), util.fmt(map_y(segment[2])),
       util.fmt(map_x(segment[3])), util.fmt(map_y(segment[4])),
-      series.style.color, util.fmt(series.style.linewidth), dash)
+      series.style.color, util.fmt(series.style.linewidth), dash, opacity)
   end
   if series.level_label and series.segments[1] then
     local segment = series.segments[1]
@@ -2350,11 +2352,20 @@ local function render_contour(series, map_x, map_y, buf)
     end
     local weight = (series.label_weight or "normal") ~= "normal" and
       string.format(' font-weight="%s"', series.label_weight) or ""
+    local alpha_attr = (series.labelalpha or 1) < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(series.labelalpha)) or ""
+    local halo_attr = ""
+    if (series.label_halo_width or 0) > 0 then
+      halo_attr = string.format(
+        ' paint-order="stroke" stroke="%s" stroke-width="%s" stroke-linejoin="round"',
+        series.label_halo_color or "#ffffff",
+        util.fmt(series.label_halo_width))
+    end
     buf[#buf + 1] = string.format(
-      '   <text class="contour-label" x="%s" y="%s" font-size="%s" fill="%s"%s%s>%s</text>',
+      '   <text class="contour-label" x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
       util.fmt(x), util.fmt(y), util.fmt(fontsize),
-      series.label_color or series.style.color, weight, transform,
-      util.escape_xml(label_text))
+      series.label_color or series.style.color, weight, alpha_attr, halo_attr,
+      transform, util.escape_xml(label_text))
   end
   buf[#buf + 1] = '  </g>'
 end

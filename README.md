@@ -819,6 +819,9 @@ fig:grid(true, { minor = true, zorder = "front" })
 fig:contour(values, {
   labels = true, label_fontsize = 11,
   label_color = "#7c2d12", label_format = "%.2f",
+  labelalpha = 0.85, label_halo_color = "#f8fafc",
+  label_halo_width = 1.5,
+  colors = per_level_colors, alphas = per_level_alphas,
 })
 fig:scatter(x, y, { marker = "square", markerangle = per_point_angles })
 fig:boxplot(samples, { showmedians = false })
@@ -828,7 +831,9 @@ fig:legend({ title = "series", title_fontweight = "normal" })
 Grid `zorder = "front"` draws grid lines above series but below annotations and
 axes. Contour labels accept `label_fontsize`, `label_color`, and a
 `label_format` string, plus `label_rotation`, `label_weight`,
-`label_backgroundcolor`, `label_backgroundalpha`, and `label_backgroundpad`. Scatter `markerangle` accepts one angle or one per point
+`label_backgroundcolor`, `label_backgroundalpha`, and `label_backgroundpad`;
+`labelalpha`, `label_halo_color`, and `label_halo_width` add text opacity and a
+paint-order halo. `colors`/`alphas` apply one value per contour level. Scatter `markerangle` accepts one angle or one per point
 for non-circular markers. Boxplot `showmedians = false` hides median lines.
 Legend `title_fontweight` styles only the title.
 
@@ -1650,7 +1655,7 @@ box component visibility/colors/opacity/edges, violin edges, quiver
 head/line widths, per-bar/bin outline colors/widths, pie opacity, polar error/vector arrays, bold titles/labels,
 legend marker ordering, polar bar outlines/opacity, pie text weight, legend
 title alignment, tick/annotation/legend weights, per-bar heights,
-per-row event line styles, grid layering, contour label styling and backgrounds, marker
+per-row event line styles, grid layering, contour label/level styling and backgrounds, marker
 rotation, box median visibility, legend title weight, subplot spacing/margins and shared text,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
 stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left

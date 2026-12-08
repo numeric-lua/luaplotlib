@@ -4,6 +4,8 @@
   `pctfontstyles`, `pctalphas`, and `edgealphas`.
 - `fig:eventplot` accepts per-event `eventlengths`, `eventoffsets`,
   `eventlinewidths`, `eventlinestyles`, and `eventalphas`.
+- `fig:contour` accepts per-level `colors`/`alphas` and label
+  `labelalpha`, `label_halo_color`, and `label_halo_width`.
 
 ## [4.31.0] — 2026-12-07
 
