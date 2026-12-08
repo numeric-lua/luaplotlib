@@ -775,6 +775,11 @@ function M.from_figure(figure)
       copy.where = series.where
       copy.fill = series.fill and true or false
       copy.fillalpha = series.fillalpha or 0.2
+      copy.fillcolor = series.fillcolor
+      copy.fillhatch = series.fillhatch
+      copy.filledgecolor = series.filledgecolor
+      copy.filledgewidth = series.filledgewidth or 0
+      copy.filllinestyle = series.filllinestyle or "solid"
       if series.ecdf then
         copy.ecdf = true
         copy.complementary = series.complementary and true or false

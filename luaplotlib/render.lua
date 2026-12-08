@@ -2196,10 +2196,25 @@ local function render_step(series, map_x, map_y, buf)
       polygon[#polygon + 1] = util.fmt(map_x(xs[index])) .. "," ..
         util.fmt(baseline)
     end
+    local fill_color = series.fillcolor or series.style.color
+    if series.fillhatch then
+      fill_color = "url(#" .. hatch_id(series.fillhatch, fill_color) .. ")"
+    end
+    local stroke = ' stroke="none"'
+    if (series.filledgewidth or 0) > 0 and series.filledgecolor ~= nil then
+      local dash = ""
+      if series.filllinestyle == "dashed" then
+        dash = ' stroke-dasharray="6 4"'
+      elseif series.filllinestyle == "dotted" then
+        dash = ' stroke-dasharray="2 3"'
+      end
+      stroke = string.format(' stroke="%s" stroke-width="%s"%s',
+        series.filledgecolor, util.fmt(series.filledgewidth), dash)
+    end
     buf[#buf + 1] = string.format(
-      '   <polygon class="step-fill" points="%s" fill="%s" fill-opacity="%s" stroke="none"/>',
-      table.concat(polygon, " "), series.style.color,
-      util.fmt(series.fillalpha or 0.2))
+      '   <polygon class="step-fill" points="%s" fill="%s" fill-opacity="%s"%s/>',
+      table.concat(polygon, " "), fill_color,
+      util.fmt(series.fillalpha or 0.2), stroke)
   end
   render_line({ x = xs, y = ys, style = series.style, kind = "line" },
     map_x, map_y, buf)
@@ -2795,13 +2810,8 @@ local function hatch_defs(fig)
         end
       end
     end
-    if style and style.hatches then
-      for index, hatch in ipairs(style.hatches) do
-        if hatch then
-          local color = style.colors and style.colors[index] or style.color
-          add(hatch, color)
-        end
-      end
+    if series.fillhatch then
+      add(series.fillhatch, series.fillcolor or (style and style.color))
     end
   end
   return table.concat(out, "\n")

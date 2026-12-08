@@ -375,7 +375,7 @@ Each array must match the point count. `showbaseline` draws a styled baseline
 across the plot; `baselinecolor`, `baselinelinewidth`, `baselinelinestyle`, and
 `baselinealpha` control it.
 
-Horizontal violins, rotated pie labels and per-slice text/edge opacity, fill/span hatches and boundaries, and styled titles
+Horizontal violins, rotated pie labels and per-slice text/edge opacity, fill/step hatches and boundaries, and styled titles
 complete the layout controls:
 
 ```lua
@@ -434,13 +434,19 @@ fig:scatter(x, y, { edgecolor = { "#ffffff", "#0f172a" } })
 fig:errorbar(x, y, yerr, {
   lolims = { true, false, false }, uplims = { false, true, false },
 })
-fig:step(x, y, { fill = true, fillalpha = 0.28 })
+fig:step(x, y, {
+  fill = true, fillalpha = 0.28, fillcolor = "#14b8a6",
+  fillhatch = "/", filledgecolor = "#0f766e", filledgewidth = 2,
+  filllinestyle = "dashed",
+})
 fig:hist(values, { bins = { 0, 1, 2.5, 4, 6 } })
 ```
 
 `edgecolor` on scatter may be a per-point array. Errorbar `lolims`/`uplims`
 replace the corresponding caps with arrowheads. Filled steps draw an area to
-the zero baseline. Histogram `bins` may be a count or an explicit increasing
+the zero baseline; `fillcolor`, `fillhatch`, `filledgecolor`,
+`filledgewidth`, and `filllinestyle` style that area independently from the
+step line. Histogram `bins` may be a count or an explicit increasing
 edge list; density accounts for each bin's actual width.
 
 Scatter alpha, horizontal stems, quiver projection, tick styling, and histogram

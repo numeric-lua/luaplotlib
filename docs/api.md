@@ -933,9 +933,19 @@ the boundary even when a width is supplied.
 ### `fig:step(x, y[, opts])`
 
 Step plot with `opts.where = "pre" | "post" | "mid"` (default `pre`). Add
-`fill = true` to draw a `step-fill` area to the zero baseline; `fillalpha`
-controls that area's opacity (default `0.2`). Scenes export `fill` and
-`fillalpha`.
+`fill = true` to draw a `step-fill` area to the zero baseline.
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `fillalpha` | number in [0, 1] | `0.2` |
+| `fillcolor` | color string | step line color |
+| `fillhatch` | shared hatch pattern string | no hatch |
+| `filledgecolor` | color string | no outline |
+| `filledgewidth` | number ≥ 0 | `0` |
+| `filllinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+
+The fill style is independent from the step line. Hatching reuses the shared
+pattern definitions. Scenes export the resolved fill fields.
 
 ### `fig:stem(x, y[, opts])`
 

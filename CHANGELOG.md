@@ -20,6 +20,8 @@
 - `fig:violinplot` accepts per-sample `medianlinestyles`,
   `quartilelinestyles`, `centerlinestyles`, `meanlinestyles`, and
   `bodyalphas`.
+- `fig:step` accepts `fillcolor`, `fillhatch`, `filledgecolor`,
+  `filledgewidth`, and `filllinestyle` for its filled area.
 
 ## [4.31.0] — 2026-12-07
 

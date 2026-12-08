@@ -243,6 +243,7 @@ local test_files = {
   "test_contour_label_background_arrays.lua",
   "test_boxplot_component_arrays.lua",
   "test_violin_component_arrays.lua",
+  "test_step_fill_style.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",

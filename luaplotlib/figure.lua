@@ -337,6 +337,11 @@ local STEP_OPTIONS = {
   alpha = true,
   fill = true,
   fillalpha = true,
+  fillcolor = true,
+  fillhatch = true,
+  filledgecolor = true,
+  filledgewidth = true,
+  filllinestyle = true,
 }
 
 local ECDF_OPTIONS = {
@@ -5378,12 +5383,44 @@ function Figure:step(x, y, opts)
   if opts.fillalpha ~= nil then
     fillalpha = util.check_alpha(opts.fillalpha, "step fillalpha")
   end
+  local fillcolor
+  if opts.fillcolor ~= nil then
+    fillcolor = util.check_color(opts.fillcolor, "step fillcolor")
+  end
+  local fillhatch
+  if opts.fillhatch ~= nil then
+    if type(opts.fillhatch) ~= "string" or not HATCH_TYPES[opts.fillhatch] then
+      fail("step fillhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    fillhatch = opts.fillhatch
+  end
+  local filledgecolor
+  if opts.filledgecolor ~= nil then
+    filledgecolor = util.check_color(opts.filledgecolor,
+      "step filledgecolor")
+  end
+  local filledgewidth = 0
+  if opts.filledgewidth ~= nil then
+    filledgewidth = util.check_number(opts.filledgewidth,
+      "step filledgewidth", 0)
+  end
+  local filllinestyle = "solid"
+  if opts.filllinestyle ~= nil then
+    filllinestyle = opts.filllinestyle
+    if filllinestyle ~= "solid" and filllinestyle ~= "dashed" and
+        filllinestyle ~= "dotted" then
+      fail("step filllinestyle must be solid, dashed, or dotted")
+    end
+  end
   local style = checked_style(self, opts, "step")
   style.linewidth = linewidth
   style.linestyle = linestyle
   self._series[#self._series + 1] = {
     kind = "step", x = xv, y = yv, where = where,
     fill = fill, fillalpha = fillalpha, style = style,
+    fillcolor = fillcolor or style.color, fillhatch = fillhatch,
+    filledgecolor = filledgecolor, filledgewidth = filledgewidth,
+    filllinestyle = filllinestyle,
   }
   return self
 end

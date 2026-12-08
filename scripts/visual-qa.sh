@@ -841,6 +841,10 @@ grep -q 'class="step-fill"' "$STEP_FILL" ||
   fail "$STEP_FILL has no step area polygon"
 grep -q 'class="step-fill"[^>]*fill-opacity="0.28"' "$STEP_FILL" ||
   fail "$STEP_FILL should use its configured fill opacity"
+grep -q 'class="step-fill"[^>]*fill="url(#hatch-' "$STEP_FILL" ||
+  fail "$STEP_FILL should hatch its filled area"
+grep -q 'class="step-fill"[^>]*stroke="#0f766e" stroke-width="2" stroke-dasharray="6 4"' "$STEP_FILL" ||
+  fail "$STEP_FILL should outline its filled area"
 
 HIST_EDGES=examples/output/hist-edges.svg
 hist_edge_bins=$(grep -o 'class="hist-bin"' "$HIST_EDGES" | wc -l |
