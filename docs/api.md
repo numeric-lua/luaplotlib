@@ -1223,8 +1223,11 @@ level label per contour level; `label_fontsize`, `label_color`, and
 box. `labelalpha`, `label_halo_color`, `label_halo_width`, and
 `label_halo_alpha` add label opacity and a paint-order halo. Their plural forms
 `label_colors`, `labelalphas`, `label_halo_colors`, `label_halo_widths`, and
-`label_halo_alphas` apply one value per level; `colors` and `alphas` also accept
-one value per level;
+`label_halo_alphas` apply one value per level, as do
+`label_backgroundcolors`, `label_backgroundalphas`, `label_backgroundpads`,
+`label_backgroundedgecolors`, and `label_backgroundedgewidths`.
+`label_backgroundedgecolor`/`label_backgroundedgewidth` provide scalar border
+fallbacks. `colors` and `alphas` also accept one value per level;
 `linewidth` and `linestyle` also accept one value per level, and
 `opts.linestyle` uses the shared line styles. Scenes export the resolved
 per-level style and label halo fields.

@@ -560,6 +560,13 @@ local CONTOUR_OPTIONS = {
   label_backgroundcolor = true,
   label_backgroundalpha = true,
   label_backgroundpad = true,
+  label_backgroundedgecolor = true,
+  label_backgroundedgewidth = true,
+  label_backgroundcolors = true,
+  label_backgroundalphas = true,
+  label_backgroundpads = true,
+  label_backgroundedgecolors = true,
+  label_backgroundedgewidths = true,
   labelalpha = true,
   label_halo_color = true,
   label_halo_width = true,
@@ -6792,6 +6799,17 @@ function Figure:contour(values, opts)
     label_backgroundpad = util.check_number(opts.label_backgroundpad,
       "contour label_backgroundpad", 0)
   end
+  local label_backgroundedgecolor
+  if opts.label_backgroundedgecolor ~= nil then
+    label_backgroundedgecolor = util.check_color(
+      opts.label_backgroundedgecolor, "contour label_backgroundedgecolor")
+  end
+  local label_backgroundedgewidth = 0
+  if opts.label_backgroundedgewidth ~= nil then
+    label_backgroundedgewidth = util.check_number(
+      opts.label_backgroundedgewidth,
+      "contour label_backgroundedgewidth", 0)
+  end
   local labelalpha = 1
   if opts.labelalpha ~= nil then
     labelalpha = util.check_alpha(opts.labelalpha, "contour labelalpha")
@@ -6835,6 +6853,20 @@ function Figure:contour(values, opts)
     end)
   local label_halo_alphas = level_label_array(opts.label_halo_alphas,
     "label_halo_alphas", util.check_alpha)
+  local label_backgroundcolors = level_label_array(opts.label_backgroundcolors,
+    "label_backgroundcolors", util.check_color)
+  local label_backgroundalphas = level_label_array(opts.label_backgroundalphas,
+    "label_backgroundalphas", util.check_alpha)
+  local label_backgroundpads = level_label_array(opts.label_backgroundpads,
+    "label_backgroundpads", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local label_backgroundedgecolors = level_label_array(
+    opts.label_backgroundedgecolors, "label_backgroundedgecolors",
+    util.check_color)
+  local label_backgroundedgewidths = level_label_array(
+    opts.label_backgroundedgewidths, "label_backgroundedgewidths",
+    function(value, name) return util.check_number(value, name, 0) end)
   local label_format = opts.label_format
   if label_format ~= nil then
     util.check_string(label_format, "contour label_format", false)
@@ -6912,9 +6944,16 @@ function Figure:contour(values, opts)
       label_format = label_format,
       label_rotation = label_rotation,
       label_weight = label_weight,
-      label_backgroundcolor = label_backgroundcolor,
-      label_backgroundalpha = label_backgroundalpha,
-      label_backgroundpad = label_backgroundpad,
+      label_backgroundcolor = label_backgroundcolors and
+        label_backgroundcolors[level_index] or label_backgroundcolor,
+      label_backgroundalpha = label_backgroundalphas and
+        label_backgroundalphas[level_index] or label_backgroundalpha,
+      label_backgroundpad = label_backgroundpads and
+        label_backgroundpads[level_index] or label_backgroundpad,
+      label_backgroundedgecolor = label_backgroundedgecolors and
+        label_backgroundedgecolors[level_index] or label_backgroundedgecolor,
+      label_backgroundedgewidth = label_backgroundedgewidths and
+        label_backgroundedgewidths[level_index] or label_backgroundedgewidth,
       x_coords = explicit_coords and x_coords or nil,
       y_coords = explicit_coords and y_coords or nil,
       label_color = label_colors and label_colors[level_index] or label_color,

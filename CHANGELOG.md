@@ -13,6 +13,8 @@
 - `fig:contour` labels accept per-level `label_colors`, `labelalphas`,
   `label_halo_colors`, `label_halo_widths`, and `label_halo_alphas`, plus
   `label_halo_alpha`.
+- `fig:contour` label backgrounds accept per-level colors, opacity, padding,
+  edge colors, and edge widths.
 
 ## [4.31.0] — 2026-12-07
 

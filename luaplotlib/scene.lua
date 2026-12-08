@@ -1028,6 +1028,8 @@ function M.from_figure(figure)
       copy.label_backgroundcolor = series.label_backgroundcolor
       copy.label_backgroundalpha = series.label_backgroundalpha or 1
       copy.label_backgroundpad = series.label_backgroundpad or 2
+      copy.label_backgroundedgecolor = series.label_backgroundedgecolor
+      copy.label_backgroundedgewidth = series.label_backgroundedgewidth or 0
       copy.labelalpha = series.labelalpha or 1
       copy.label_halo_color = series.label_halo_color or "#ffffff"
       copy.label_halo_width = series.label_halo_width or 0

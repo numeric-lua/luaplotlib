@@ -1404,8 +1404,8 @@ grep -q 'class="contour-label"[^>]*font-weight="bold"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS should bold contour labels"
 grep -q 'class="contour-label"[^>]*transform="rotate([^)]*)"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS should rotate contour labels"
-grep -q 'class="contour-label-background"[^>]*fill="#f8fafc" fill-opacity="0.85"' "$CONTOUR_COORDS" ||
-  fail "$CONTOUR_COORDS should back contour labels"
+grep -q 'class="contour-label-background"[^>]*fill="#eff6ff" fill-opacity="0.8" stroke="#1d4ed8" stroke-width="1"' "$CONTOUR_COORDS" ||
+  fail "$CONTOUR_COORDS should style per-level label backgrounds"
 contour_widths=$(grep -o 'class="contour-segment"[^>]*stroke-width="[^"]*"' "$CONTOUR_COORDS" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$contour_widths" -ge 3 ] ||

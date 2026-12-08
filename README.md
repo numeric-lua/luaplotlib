@@ -826,6 +826,11 @@ fig:contour(values, {
   label_halo_colors = per_level_halo_colors,
   label_halo_widths = per_level_halo_widths,
   label_halo_alphas = per_level_halo_alphas,
+  label_backgroundcolors = per_level_bg_colors,
+  label_backgroundalphas = per_level_bg_alphas,
+  label_backgroundpads = per_level_bg_pads,
+  label_backgroundedgecolors = per_level_bg_edges,
+  label_backgroundedgewidths = per_level_bg_widths,
   colors = per_level_colors, alphas = per_level_alphas,
 })
 fig:scatter(x, y, { marker = "square", markerangle = per_point_angles })
@@ -841,7 +846,11 @@ axes. Contour labels accept `label_fontsize`, `label_color`, and a
 `label_halo_alpha` add text opacity and a paint-order halo. Their plural array
 forms (`label_colors`, `labelalphas`, `label_halo_colors`,
 `label_halo_widths`, `label_halo_alphas`) apply one value per level; so do
-`colors`/`alphas`. Scatter `markerangle` accepts one angle or one per point
+`colors`/`alphas`. Label backgrounds similarly accept
+`label_backgroundcolors`, `label_backgroundalphas`, `label_backgroundpads`,
+`label_backgroundedgecolors`, and `label_backgroundedgewidths`
+(`label_backgroundedgecolor`/`label_backgroundedgewidth` are scalar
+fallbacks). Scatter `markerangle` accepts one angle or one per point
 for non-circular markers. Boxplot `showmedians = false` hides median lines.
 Legend `title_fontweight` styles only the title.
 
@@ -1675,7 +1684,7 @@ box component visibility/colors/opacity/edges, violin edges, quiver
 head/line widths, per-bar/bin outline colors/widths, pie opacity, polar error/vector arrays, bold titles/labels,
 legend marker ordering, polar bar outlines/opacity, pie text weight, legend
 title alignment, tick/annotation/legend weights, per-bar heights,
-per-row event line styles, grid layering, contour per-level label/line styling and backgrounds, marker
+per-row event line styles, grid layering, contour per-level label/line/background styling, marker
 rotation, box median visibility, legend title weight, subplot spacing/margins and shared text,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
 stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left

@@ -2343,12 +2343,19 @@ local function render_contour(series, map_x, map_y, buf)
       local pad = series.label_backgroundpad or 2
       local width = #label_text * fontsize * 0.62
       local height = fontsize
+      local border = ""
+      if (series.label_backgroundedgewidth or 0) > 0 and
+          series.label_backgroundedgecolor ~= nil then
+        border = string.format(' stroke="%s" stroke-width="%s"',
+          series.label_backgroundedgecolor,
+          util.fmt(series.label_backgroundedgewidth))
+      end
       buf[#buf + 1] = string.format(
-        '   <rect class="contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="2" fill="%s" fill-opacity="%s"%s/>',
+        '   <rect class="contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="2" fill="%s" fill-opacity="%s"%s%s/>',
         util.fmt(x - width / 2 - pad), util.fmt(y - height + 2 - pad),
         util.fmt(width + 2 * pad), util.fmt(height + 2 * pad),
         series.label_backgroundcolor,
-        util.fmt(series.label_backgroundalpha or 1), transform)
+        util.fmt(series.label_backgroundalpha or 1), border, transform)
     end
     local weight = (series.label_weight or "normal") ~= "normal" and
       string.format(' font-weight="%s"', series.label_weight) or ""
