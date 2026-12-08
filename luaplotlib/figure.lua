@@ -429,6 +429,11 @@ local VIOLIN_OPTIONS = {
   centerlinestyle = true,
   meanlinestyle = true,
   bodyalpha = true,
+  medianlinestyles = true,
+  quartilelinestyles = true,
+  centerlinestyles = true,
+  meanlinestyles = true,
+  bodyalphas = true,
 }
 
 local PIE_OPTIONS = {
@@ -7722,6 +7727,22 @@ function Figure:violinplot(values, opts)
   local function width_checker(value, name)
     return util.check_number(value, name, 0)
   end
+  local function violin_style_checker(value, name)
+    if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+      fail(name .. " must be solid, dashed, or dotted")
+    end
+    return value
+  end
+  local medianlinestyles = optional_per_sample(opts.medianlinestyles,
+    "violinplot medianlinestyles", nil, violin_style_checker)
+  local quartilelinestyles = optional_per_sample(opts.quartilelinestyles,
+    "violinplot quartilelinestyles", nil, violin_style_checker)
+  local centerlinestyles = optional_per_sample(opts.centerlinestyles,
+    "violinplot centerlinestyles", nil, violin_style_checker)
+  local meanlinestyles = optional_per_sample(opts.meanlinestyles,
+    "violinplot meanlinestyles", nil, violin_style_checker)
+  local bodyalphas = optional_per_sample(opts.bodyalphas,
+    "violinplot bodyalphas", nil, util.check_alpha)
   local medianwidths, medianwidth = optional_per_sample(opts.medianwidth,
     "violinplot medianwidth", 2, width_checker)
   local quartilewidths, quartilewidth = optional_per_sample(opts.quartilewidth,
@@ -7867,11 +7888,15 @@ function Figure:violinplot(values, opts)
       (opts.extremaedgewidth ~= nil and extremaedgewidth) or nil
     style.meanmarker = meanmarkers and meanmarkers[index] or meanmarker
     style.meansize = meansizes and meansizes[index] or meansize
-    style.medianlinestyle = medianlinestyle
-    style.quartilelinestyle = quartilelinestyle
-    style.centerlinestyle = centerlinestyle
-    style.meanlinestyle = meanlinestyle
-    style.bodyalpha = bodyalpha
+    style.medianlinestyle = medianlinestyles and
+      medianlinestyles[index] or medianlinestyle
+    style.quartilelinestyle = quartilelinestyles and
+      quartilelinestyles[index] or quartilelinestyle
+    style.centerlinestyle = centerlinestyles and
+      centerlinestyles[index] or centerlinestyle
+    style.meanlinestyle = meanlinestyles and
+      meanlinestyles[index] or meanlinestyle
+    style.bodyalpha = bodyalphas and bodyalphas[index] or bodyalpha
     style.edgecolor = edgecolor
 
     self._series[#self._series + 1] = {

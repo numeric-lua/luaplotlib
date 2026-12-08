@@ -1567,8 +1567,10 @@ grep -q 'class="violin-center"[^>]*stroke-dasharray="6 4"' "$VIOLIN" ||
   fail "$VIOLIN should dash its centers"
 grep -q 'class="violin-mean-line"[^>]*stroke-dasharray="2 3"' "$VIOLIN" ||
   fail "$VIOLIN should dot its mean lines"
-grep -q 'class="violin-quartile"[^>]*stroke-dasharray="3 2"' "$VIOLIN" &&
-  fail "$VIOLIN quartiles should be solid"
+grep -q 'class="violin-quartile"[^>]*stroke-width="[^"]*"/>' "$VIOLIN" ||
+  fail "$VIOLIN should keep some solid quartiles"
+grep -q 'class="violin-quartile"[^>]*stroke-dasharray="3 2"' "$VIOLIN" ||
+  fail "$VIOLIN should dash some quartiles"
 violin_median_colors=$(grep -o 'class="violin-median"[^>]*stroke="[^"]*"' "$VIOLIN" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_median_colors" -eq 3 ] ||

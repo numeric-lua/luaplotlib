@@ -605,16 +605,20 @@ fig:violinplot(samples, {
   mediancolor = { "#dc2626", "#ea580c", "#ca8a04" },
   meanlinecolor = { "#1d4ed8", "#0f766e", "#7c3aed" },
   quartilecolor = { "#111827", "#374151", "#6b7280" },
-  medianlinestyle = "dotted", quartilelinestyle = "solid",
-  centerlinestyle = "dashed", meanlinestyle = "dotted",
-  bodyalpha = 0.5,
+  medianlinestyles = { "dotted", "solid", "dashed" },
+  quartilelinestyles = { "solid", "dashed", "dotted" },
+  centerlinestyles = { "dashed", "dotted", "solid" },
+  meanlinestyles = { "dotted", "solid", "dashed" },
+  bodyalphas = { 0.45, 0.55, 0.65 },
 })
 ```
 
 `linewidth`/`linestyle` style body outlines; `mediancolor`, `meanlinecolor`,
 and `quartilecolor` style the corresponding summary lines. The component line
 styles override the body `linestyle`; `bodyalpha` overrides only the body fill
-opacity.
+opacity. The plural forms `medianlinestyles`, `quartilelinestyles`,
+`centerlinestyles`, `meanlinestyles`, and `bodyalphas` accept one value per
+sample.
 
 Violin center lines and extrema marks are configurable too:
 

@@ -17,6 +17,9 @@
   edge colors, and edge widths.
 - `fig:boxplot` accepts per-sample `boxlinestyles`, `medianlinestyles`,
   `whiskerlinestyles`, `caplinestyles`, and `boxalphas`.
+- `fig:violinplot` accepts per-sample `medianlinestyles`,
+  `quartilelinestyles`, `centerlinestyles`, `meanlinestyles`, and
+  `bodyalphas`.
 
 ## [4.31.0] — 2026-12-07
 

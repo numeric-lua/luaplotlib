@@ -1178,6 +1178,11 @@ each sample's extrema and normalized to the widest body.
 | `centerlinestyle` | style, overrides `linestyle` on center lines | `"solid"` |
 | `meanlinestyle` | style, overrides the mean-line dash | `"dashed"` |
 | `bodyalpha` | number in [0, 1], body fill opacity | `alpha` |
+| `medianlinestyles` | one style per sample | `medianlinestyle` |
+| `quartilelinestyles` | one style per sample | `quartilelinestyle` |
+| `centerlinestyles` | one style per sample | `centerlinestyle` |
+| `meanlinestyles` | one style per sample | `meanlinestyle` |
+| `bodyalphas` | one opacity per sample | `bodyalpha` |
 | `mediancolor` | color string or one per sample | outline color |
 | `meanlinecolor` | color string or one per sample | outline color |
 | `quartilecolor` | color string or one per sample | outline color |
@@ -1205,7 +1210,8 @@ sample extrema are `violin-extrema` circles. With `showmeans = true`, each
 violin gains a `violin-mean-marker` circle at its mean; `meanline = true`
 draws a dashed `violin-mean-line` across the body instead. Component line
 styles accept solid/dashed/dotted, `bodyalpha` overrides only the body fill
-opacity, and scenes export the resolved fields. The group exposes
+opacity, and their plural array forms accept one value per sample. Scenes
+export the resolved fields. The group exposes
 `data-position`, `data-points`, `data-bandwidth`, `data-min`, `data-max`,
 `data-mean`, `data-q1`, `data-median`, `data-q3`, `data-showmeans`, and
 `data-meanline`, and `data-orientation`. Vertical violins put categories on x;
