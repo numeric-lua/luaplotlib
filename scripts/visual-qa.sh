@@ -1398,7 +1398,7 @@ grep -q 'class="colorbar"' "$HEATMAP_EXTENT" ||
 
 # Explicit contour coordinates must produce real isolines and labels.
 CONTOUR_COORDS=examples/output/contour-coords.svg
-grep -q 'class="contour-label"[^>]*font-size="11" fill="#7c2d12"[^>]*>0.20</text>' \
+grep -q 'class="contour-label"[^>]*font-size="11" fill="#1e3a8a"[^>]*>0.20</text>' \
   "$CONTOUR_COORDS" || fail "$CONTOUR_COORDS should style contour labels"
 grep -q 'class="contour-label"[^>]*font-weight="bold"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS should bold contour labels"
@@ -1422,10 +1422,14 @@ contour_colors=$(grep -o 'class="contour-segment"[^>]*stroke="[^"]*"' "$CONTOUR_
   fail "$CONTOUR_COORDS should use per-level colors"
 grep -q 'class="contour-segment"[^>]*stroke-opacity="0.6"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS should fade contour levels"
-grep -q 'class="contour-label"[^>]*fill-opacity="0.85"' "$CONTOUR_COORDS" ||
+grep -q 'class="contour-label"[^>]*fill-opacity="0.7"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS should fade contour labels"
-grep -q 'class="contour-label"[^>]*paint-order="stroke" stroke="#f8fafc" stroke-width="1.5"' "$CONTOUR_COORDS" ||
+grep -q 'class="contour-label"[^>]*paint-order="stroke" stroke="#dbeafe" stroke-width="1.5" stroke-linejoin="round" stroke-opacity="0.5"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS should halo contour labels"
+contour_label_colors=$(grep -o 'class="contour-label"[^>]*fill="[^"]*"' "$CONTOUR_COORDS" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$contour_label_colors" -ge 3 ] ||
+  fail "$CONTOUR_COORDS should use per-level label colors"
 contour_segments=$(grep -o 'class="contour-segment"' "$CONTOUR_COORDS" |
   wc -l | tr -d ' ')
 [ "$contour_segments" -gt 0 ] ||

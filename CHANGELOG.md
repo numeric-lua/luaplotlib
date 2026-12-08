@@ -10,6 +10,9 @@
   `labelalpha`, `label_halo_width`, and `label_halo_alpha`.
 - `fig:polar_contour` labels accept per-level `label_colors`, `labelalphas`,
   `label_halo_colors`, `label_halo_widths`, and `label_halo_alphas`.
+- `fig:contour` labels accept per-level `label_colors`, `labelalphas`,
+  `label_halo_colors`, `label_halo_widths`, and `label_halo_alphas`, plus
+  `label_halo_alpha`.
 
 ## [4.31.0] — 2026-12-07
 

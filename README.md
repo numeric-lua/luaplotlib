@@ -820,7 +820,12 @@ fig:contour(values, {
   labels = true, label_fontsize = 11,
   label_color = "#7c2d12", label_format = "%.2f",
   labelalpha = 0.85, label_halo_color = "#f8fafc",
-  label_halo_width = 1.5,
+  label_halo_width = 1.5, label_halo_alpha = 0.8,
+  label_colors = per_level_label_colors,
+  labelalphas = per_level_label_alphas,
+  label_halo_colors = per_level_halo_colors,
+  label_halo_widths = per_level_halo_widths,
+  label_halo_alphas = per_level_halo_alphas,
   colors = per_level_colors, alphas = per_level_alphas,
 })
 fig:scatter(x, y, { marker = "square", markerangle = per_point_angles })
@@ -832,8 +837,11 @@ Grid `zorder = "front"` draws grid lines above series but below annotations and
 axes. Contour labels accept `label_fontsize`, `label_color`, and a
 `label_format` string, plus `label_rotation`, `label_weight`,
 `label_backgroundcolor`, `label_backgroundalpha`, and `label_backgroundpad`;
-`labelalpha`, `label_halo_color`, and `label_halo_width` add text opacity and a
-paint-order halo. `colors`/`alphas` apply one value per contour level. Scatter `markerangle` accepts one angle or one per point
+`labelalpha`, `label_halo_color`, `label_halo_width`, and
+`label_halo_alpha` add text opacity and a paint-order halo. Their plural array
+forms (`label_colors`, `labelalphas`, `label_halo_colors`,
+`label_halo_widths`, `label_halo_alphas`) apply one value per level; so do
+`colors`/`alphas`. Scatter `markerangle` accepts one angle or one per point
 for non-circular markers. Boxplot `showmedians = false` hides median lines.
 Legend `title_fontweight` styles only the title.
 
@@ -1667,7 +1675,7 @@ box component visibility/colors/opacity/edges, violin edges, quiver
 head/line widths, per-bar/bin outline colors/widths, pie opacity, polar error/vector arrays, bold titles/labels,
 legend marker ordering, polar bar outlines/opacity, pie text weight, legend
 title alignment, tick/annotation/legend weights, per-bar heights,
-per-row event line styles, grid layering, contour label/level styling and backgrounds, marker
+per-row event line styles, grid layering, contour per-level label/line styling and backgrounds, marker
 rotation, box median visibility, legend title weight, subplot spacing/margins and shared text,
 per-vector quiver heads/head widths, per-point error caps/marker outlines and
 stem widths/marker sizes/fills, bar widths/bottoms/alignment, barh left

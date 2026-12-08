@@ -1031,6 +1031,7 @@ function M.from_figure(figure)
       copy.labelalpha = series.labelalpha or 1
       copy.label_halo_color = series.label_halo_color or "#ffffff"
       copy.label_halo_width = series.label_halo_width or 0
+      copy.label_halo_alpha = series.label_halo_alpha or 1
       copy.rows = series.rows
       copy.cols = series.cols
       local xmin, xmax = 0, series.cols

@@ -563,6 +563,12 @@ local CONTOUR_OPTIONS = {
   labelalpha = true,
   label_halo_color = true,
   label_halo_width = true,
+  label_halo_alpha = true,
+  label_colors = true,
+  labelalphas = true,
+  label_halo_colors = true,
+  label_halo_widths = true,
+  label_halo_alphas = true,
   linestyle = true,
   x = true,
   y = true,
@@ -6800,6 +6806,35 @@ function Figure:contour(values, opts)
     label_halo_width = util.check_number(opts.label_halo_width,
       "contour label_halo_width", 0)
   end
+  local label_halo_alpha = 1
+  if opts.label_halo_alpha ~= nil then
+    label_halo_alpha = util.check_alpha(opts.label_halo_alpha,
+      "contour label_halo_alpha")
+  end
+  local function level_label_array(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #levels then
+      fail("contour " .. name .. " must have one entry per level")
+    end
+    local out = {}
+    for index = 1, #levels do
+      out[index] = checker(value[index],
+        "contour " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
+  local label_colors = level_label_array(opts.label_colors,
+    "label_colors", util.check_color)
+  local labelalphas = level_label_array(opts.labelalphas,
+    "labelalphas", util.check_alpha)
+  local label_halo_colors = level_label_array(opts.label_halo_colors,
+    "label_halo_colors", util.check_color)
+  local label_halo_widths = level_label_array(opts.label_halo_widths,
+    "label_halo_widths", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local label_halo_alphas = level_label_array(opts.label_halo_alphas,
+    "label_halo_alphas", util.check_alpha)
   local label_format = opts.label_format
   if label_format ~= nil then
     util.check_string(label_format, "contour label_format", false)
@@ -6882,8 +6917,14 @@ function Figure:contour(values, opts)
       label_backgroundpad = label_backgroundpad,
       x_coords = explicit_coords and x_coords or nil,
       y_coords = explicit_coords and y_coords or nil,
-      labelalpha = labelalpha, label_halo_color = label_halo_color,
-      label_halo_width = label_halo_width,
+      label_color = label_colors and label_colors[level_index] or label_color,
+      labelalpha = labelalphas and labelalphas[level_index] or labelalpha,
+      label_halo_color = label_halo_colors and
+        label_halo_colors[level_index] or label_halo_color,
+      label_halo_width = label_halo_widths and
+        label_halo_widths[level_index] or label_halo_width,
+      label_halo_alpha = label_halo_alphas and
+        label_halo_alphas[level_index] or label_halo_alpha,
       style = { color = level_colors and level_colors[level_index] or color,
         label = opts.label,
         linewidth = linewidths and linewidths[level_index] or linewidth,

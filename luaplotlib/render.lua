@@ -2356,10 +2356,13 @@ local function render_contour(series, map_x, map_y, buf)
       string.format(' fill-opacity="%s"', util.fmt(series.labelalpha)) or ""
     local halo_attr = ""
     if (series.label_halo_width or 0) > 0 then
+      local halo_opacity = (series.label_halo_alpha or 1) < 1 and
+        string.format(' stroke-opacity="%s"',
+          util.fmt(series.label_halo_alpha)) or ""
       halo_attr = string.format(
-        ' paint-order="stroke" stroke="%s" stroke-width="%s" stroke-linejoin="round"',
+        ' paint-order="stroke" stroke="%s" stroke-width="%s" stroke-linejoin="round"%s',
         series.label_halo_color or "#ffffff",
-        util.fmt(series.label_halo_width))
+        util.fmt(series.label_halo_width), halo_opacity)
     end
     buf[#buf + 1] = string.format(
       '   <text class="contour-label" x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
