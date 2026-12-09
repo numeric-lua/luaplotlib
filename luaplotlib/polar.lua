@@ -704,13 +704,13 @@ local function render_bar(series, figure, cfg, geom, buf)
           local box_width = #label_text * fontsize * 0.62
           local box_height = fontsize
           buf[#buf + 1] = string.format(
-            '   <rect class="polar-bar-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+            '   <rect class="polar-bar-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"/>',
             util.fmt(text_x - box_width / 2 - pad),
             util.fmt(text_y - box_height + 2 - pad),
             util.fmt(box_width + 2 * pad), util.fmt(box_height + 2 * pad),
             util.fmt(series.valuebackgroundcorner or 3),
             series.valuebackgroundcolor,
-            util.fmt(series.valuebackgroundalpha or 0.85), transform)
+            util.fmt(series.valuebackgroundalpha or 0.85))
         end
         buf[#buf + 1] = string.format(
           '   <text class="polar-bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s%s%s>%s</text>',

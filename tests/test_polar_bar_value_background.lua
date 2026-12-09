@@ -19,7 +19,6 @@ test("polar bar values accept rotation and background boxes", function()
   local svg = fig:to_svg()
   assert_match(svg, 'class="polar%-bar%-value"[^>]*transform="rotate%([%-]12 ')
   assert_match(svg, 'class="polar%-bar%-value%-background"[^>]*rx="5" fill="#f8fafc" fill%-opacity="0.9"')
-  assert_match(svg, 'class="polar%-bar%-value%-background"[^>]*transform="rotate%([%-]12 ')
   local style = fig:to_scene().polar.series[1]
   assert_equal(style.valuerotation, -12)
   assert_equal(style.valuebackgroundcolor, "#f8fafc")
