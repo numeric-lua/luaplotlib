@@ -260,6 +260,11 @@ local HIST_OPTIONS = {
   valuesize = true,
   valueweight = true,
   valueformat = true,
+  valuerotation = true,
+  valuebackgroundcolor = true,
+  valuebackgroundalpha = true,
+  valuebackgroundpad = true,
+  valuebackgroundcorner = true,
 }
 
 local HIST2D_OPTIONS = {
@@ -3831,6 +3836,31 @@ function Figure:hist(values, opts)
       fail("hist valueformat must be a format string or function")
     end
   end
+  local valuerotation = 0
+  if opts.valuerotation ~= nil then
+    valuerotation = util.check_number(opts.valuerotation,
+      "hist valuerotation")
+  end
+  local valuebackgroundcolor
+  if opts.valuebackgroundcolor ~= nil then
+    valuebackgroundcolor = util.check_color(opts.valuebackgroundcolor,
+      "hist valuebackgroundcolor")
+  end
+  local valuebackgroundalpha = 0.85
+  if opts.valuebackgroundalpha ~= nil then
+    valuebackgroundalpha = util.check_alpha(opts.valuebackgroundalpha,
+      "hist valuebackgroundalpha")
+  end
+  local valuebackgroundpad = 3
+  if opts.valuebackgroundpad ~= nil then
+    valuebackgroundpad = util.check_number(opts.valuebackgroundpad,
+      "hist valuebackgroundpad", 0)
+  end
+  local valuebackgroundcorner = 3
+  if opts.valuebackgroundcorner ~= nil then
+    valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
+      "hist valuebackgroundcorner", 0)
+  end
   local style = checked_style(self, style_opts, "hist")
   style.bins = bins
   style.linewidth = linewidth
@@ -3856,6 +3886,11 @@ function Figure:hist(values, opts)
     valuesize = valuesize,
     valueweight = valueweight,
     valueformat = valueformat,
+    valuerotation = valuerotation,
+    valuebackgroundcolor = valuebackgroundcolor,
+    valuebackgroundalpha = valuebackgroundalpha,
+    valuebackgroundpad = valuebackgroundpad,
+    valuebackgroundcorner = valuebackgroundcorner,
     style = style,
   }
   return self

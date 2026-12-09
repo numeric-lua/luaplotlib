@@ -707,13 +707,16 @@ Histogram bins can show value labels:
 fig:hist(values, {
   show_values = true, valueformat = "%d",
   valuecolor = "#1f2937", valuesize = 11, valueweight = "bold",
+  valuerotation = -12, valuebackgroundcolor = "#f8fafc",
+  valuebackgroundalpha = 0.9, valuebackgroundpad = 3,
+  valuebackgroundcorner = 3,
 })
 ```
 
-`valueformat` accepts a `string.format` pattern or a function. Polar bar value
-labels can rotate and carry background boxes through `valuerotation`,
-`valuebackgroundcolor`, `valuebackgroundalpha`, `valuebackgroundpad`, and
-`valuebackgroundcorner`.
+`valueformat` accepts a `string.format` pattern or a function. Histogram and
+polar bar value labels can rotate and carry background boxes through
+`valuerotation`, `valuebackgroundcolor`, `valuebackgroundalpha`,
+`valuebackgroundpad`, and `valuebackgroundcorner`.
 
 Stacked layers can be styled independently:
 
@@ -1805,7 +1808,7 @@ opacity/edges, quiver head widths/line widths, event opacity, bar/bin outline
 colors/widths, pie opacity,
 pie text styling, axis-label/legend typography, independent legend title sizes,
 legend spacing, per-point scatter outline widths,
-error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin/per-bar histogram value labels, bar/barh/broken-barh, and stack styles,
+error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin/per-bar histogram value-label boxes, bar/barh/broken-barh, and stack styles,
 error-bar decimation, complementary ECDFs, per-bar
 multi-series colors, label padding, pie label/pct
 distances, hist2d empty cells, image alpha, aligned titles, expanded legend

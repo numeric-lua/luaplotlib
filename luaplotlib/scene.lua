@@ -1189,6 +1189,11 @@ function M.from_figure(figure)
       copy.valuesize = series.valuesize or 10
       copy.valueweight = series.valueweight or "normal"
       copy.valueformat = series.valueformat
+      copy.valuerotation = series.valuerotation or 0
+      copy.valuebackgroundcolor = series.valuebackgroundcolor
+      copy.valuebackgroundalpha = series.valuebackgroundalpha or 0.85
+      copy.valuebackgroundpad = series.valuebackgroundpad or 3
+      copy.valuebackgroundcorner = series.valuebackgroundcorner or 3
       if copy.orientation == "horizontal" then
         if scene.xscale ~= "log" then
           if state.xmin == nil or 0 < state.xmin then state.xmin = 0 end

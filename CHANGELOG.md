@@ -28,6 +28,8 @@
 - `fig:polar_bar` value labels accept `valuerotation`,
   `valuebackgroundcolor`, `valuebackgroundalpha`, `valuebackgroundpad`, and
   `valuebackgroundcorner`.
+- `fig:hist` bar-bin value labels accept the same rotation and background
+  options.
 
 ## [4.31.0] — 2026-12-07
 

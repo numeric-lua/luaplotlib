@@ -35,6 +35,9 @@ fig:hist({ 1.1, 1.3, 1.6, 2.2, 2.4, 3.1, 3.4, 3.8, 4.2, 4.8, 5.2 },
     linewidth = { 1, 1.5, 2, 2.5, 3 },
     show_values = true, valueformat = "%d",
     valuecolor = "#1f2937", valuesize = 11, valueweight = "bold",
+    valuerotation = -12, valuebackgroundcolor = "#f8fafc",
+    valuebackgroundalpha = 0.9, valuebackgroundpad = 3,
+    valuebackgroundcorner = 3,
   })
 fig:title("Per-bin histogram styling")
 fig:xlabel("value")

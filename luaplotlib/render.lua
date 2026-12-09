@@ -1685,6 +1685,32 @@ local function hist_value_text(series, value)
   return util.fmt_tick(value)
 end
 
+local function hist_value_label(series, buf, text, x, y, anchor, fontsize)
+  local rotation = series.valuerotation or 0
+  local transform = rotation ~= 0 and
+    string.format(' transform="rotate(%s %s %s)"', util.fmt(rotation),
+      util.fmt(x), util.fmt(y)) or ""
+  if series.valuebackgroundcolor ~= nil then
+    local pad = series.valuebackgroundpad or 3
+    local width = #text * fontsize * 0.62
+    local left = anchor == "middle" and x - width / 2 - pad or x - pad
+    buf[#buf + 1] = string.format(
+      '   <rect class="hist-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+      util.fmt(left), util.fmt(y - fontsize + 2 - pad),
+      util.fmt(width + 2 * pad), util.fmt(fontsize + 2 * pad),
+      util.fmt(series.valuebackgroundcorner or 3),
+      series.valuebackgroundcolor,
+      util.fmt(series.valuebackgroundalpha or 0.85), transform)
+  end
+  local weight = (series.valueweight or "normal") ~= "normal" and
+    string.format(' font-weight="%s"', series.valueweight) or ""
+  buf[#buf + 1] = string.format(
+    '   <text class="hist-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s%s>%s</text>',
+    util.fmt(x), util.fmt(y), util.fmt(fontsize), anchor,
+    series.valuecolor or TEXT_COLOR, weight, transform,
+    util.escape_xml(text))
+end
+
 local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
   local style = series.style
   local opacity = ""
@@ -1768,14 +1794,9 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
             util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
             point_dash)
           if series.show_values then
-            local weight = (series.valueweight or "normal") ~= "normal" and
-              string.format(' font-weight="%s"', series.valueweight) or ""
-            buf[#buf + 1] = string.format(
-              '   <text class="hist-value" x="%s" y="%s" font-size="%s" text-anchor="start" fill="%s"%s>%s</text>',
-              util.fmt(value_x + 4), util.fmt(top + height / 2 + 3),
-              util.fmt(series.valuesize or 10),
-              series.valuecolor or TEXT_COLOR, weight,
-              util.escape_xml(hist_value_text(series, count)))
+            hist_value_label(series, buf, hist_value_text(series, count),
+              value_x + 4, top + height / 2 + 3, "start",
+              series.valuesize or 10)
           end
         else
           local x1 = map_x(series.edges[i])
@@ -1812,14 +1833,8 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
             util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
             point_dash)
           if series.show_values then
-            local weight = (series.valueweight or "normal") ~= "normal" and
-              string.format(' font-weight="%s"', series.valueweight) or ""
-            buf[#buf + 1] = string.format(
-              '   <text class="hist-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s>%s</text>',
-              util.fmt((x1 + x2) / 2), util.fmt(top - 4),
-              util.fmt(series.valuesize or 10),
-              series.valuecolor or TEXT_COLOR, weight,
-              util.escape_xml(hist_value_text(series, count)))
+            hist_value_label(series, buf, hist_value_text(series, count),
+              (x1 + x2) / 2, top - 4, "middle", series.valuesize or 10)
           end
         end
       end

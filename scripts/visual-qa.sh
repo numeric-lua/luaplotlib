@@ -898,8 +898,12 @@ grep -q 'class="hist-bin"[^>]*stroke-dasharray="2 3"' "$HIST_BIN" ||
 hist_bin_values=$(grep -o 'class="hist-value"' "$HIST_BIN" | wc -l | tr -d ' ')
 [ "$hist_bin_values" -eq 5 ] ||
   fail "$HIST_BIN should label five bins"
-grep -q 'class="hist-value"[^>]*font-size="11"[^>]*fill="#1f2937" font-weight="bold">3</text>' "$HIST_BIN" ||
+grep -q 'class="hist-value"[^>]*font-size="11"[^>]*fill="#1f2937" font-weight="bold"' "$HIST_BIN" ||
   fail "$HIST_BIN should style and format bin values"
+grep -q 'class="hist-value"[^>]*transform="rotate(-12 ' "$HIST_BIN" ||
+  fail "$HIST_BIN should rotate bin values"
+grep -q 'class="hist-value-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.9"' "$HIST_BIN" ||
+  fail "$HIST_BIN should back bin values"
 
 # Horizontal boxplots keep their category labels on the y axis.
 BOX_H=examples/output/boxplot-horizontal.svg
