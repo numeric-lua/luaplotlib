@@ -141,6 +141,10 @@ polar_bar_values=$(grep -o 'class="polar-bar-value"' "$POLAR_BARS" | wc -l |
   fail "$POLAR_BARS should label its bars"
 grep -q 'class="polar-bar-value"[^>]*font-size="9"[^>]*fill="#1f2937"[^>]*font-weight="bold"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should style its value labels"
+grep -q 'class="polar-bar-value"[^>]*transform="rotate(-10 ' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should rotate its value labels"
+grep -q 'class="polar-bar-value-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0.85"' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should back its value labels"
 grep -q 'class="polar-bar"[^>]*stroke-dasharray="6 4"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should dash one bar outline"
 grep -q 'class="polar-bar"[^>]*stroke-dasharray="2 3"' "$POLAR_BARS" ||

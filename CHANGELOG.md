@@ -25,6 +25,9 @@
 - `fig:errorbar` and `fig:polar_errorbar` accept per-point `elinestyles`,
   `errorcapstyles`, and `erroralphas`, plus independent
   `caplinecolor`/`caplinewidth`.
+- `fig:polar_bar` value labels accept `valuerotation`,
+  `valuebackgroundcolor`, `valuebackgroundalpha`, `valuebackgroundpad`, and
+  `valuebackgroundcorner`.
 
 ## [4.31.0] — 2026-12-07
 

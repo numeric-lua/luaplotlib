@@ -246,6 +246,7 @@ local test_files = {
   "test_step_fill_style.lua",
   "test_errorbar_per_point_styles.lua",
   "test_polar_errorbar_per_point_styles.lua",
+  "test_polar_bar_value_background.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",

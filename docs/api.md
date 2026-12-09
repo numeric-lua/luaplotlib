@@ -232,7 +232,9 @@ value or one per bar; `color` and `colors` cannot be combined.
 `valuesize`, and `valueweight` style those labels; `valueformat` accepts a
 `string.format` pattern or a function. `valuecolors`, `valuealpha`, and
 `valueoffset` vary label color/opacity per bar and move labels radially in SVG
-units. `linestyles` and `edgealphas` vary outlines per bar. Scenes export the
+units. `valuerotation`, `valuebackgroundcolor`, `valuebackgroundalpha`,
+`valuebackgroundpad`, and `valuebackgroundcorner` rotate labels and add
+axis-aligned background boxes. `linestyles` and `edgealphas` vary outlines per bar. Scenes export the
 resolved style and label options. `degrees`/`theta_unit` are accepted as in `fig:polar`.
 
 ### `fig:polar_heatmap(values, opts)` / `fig:polar_pcolormesh(values, opts)`

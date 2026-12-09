@@ -693,11 +693,30 @@ local function render_bar(series, figure, cfg, geom, buf)
         local value_alpha = series.valuealpha or 1
         local value_opacity = value_alpha < 1 and
           string.format(' fill-opacity="%s"', util.fmt(value_alpha)) or ""
+        local label_text = polar_bar_value_text(series, value)
+        local fontsize = series.valuesize or 10
+        local value_rotation = series.valuerotation or 0
+        local transform = value_rotation ~= 0 and
+          string.format(' transform="rotate(%s %s %s)"',
+            util.fmt(value_rotation), util.fmt(text_x), util.fmt(text_y)) or ""
+        if series.valuebackgroundcolor ~= nil then
+          local pad = series.valuebackgroundpad or 3
+          local box_width = #label_text * fontsize * 0.62
+          local box_height = fontsize
+          buf[#buf + 1] = string.format(
+            '   <rect class="polar-bar-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+            util.fmt(text_x - box_width / 2 - pad),
+            util.fmt(text_y - box_height + 2 - pad),
+            util.fmt(box_width + 2 * pad), util.fmt(box_height + 2 * pad),
+            util.fmt(series.valuebackgroundcorner or 3),
+            series.valuebackgroundcolor,
+            util.fmt(series.valuebackgroundalpha or 0.85), transform)
+        end
         buf[#buf + 1] = string.format(
-          '   <text class="polar-bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s%s>%s</text>',
-          util.fmt(text_x), util.fmt(text_y),
-          util.fmt(series.valuesize or 10), value_color, value_opacity,
-          weight, util.escape_xml(polar_bar_value_text(series, value)))
+          '   <text class="polar-bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s%s%s>%s</text>',
+          util.fmt(text_x), util.fmt(text_y), util.fmt(fontsize),
+          value_color, value_opacity, weight, transform,
+          util.escape_xml(label_text))
       end
     end
   end
@@ -3403,6 +3422,11 @@ function M.to_scene(figure)
         copy_array(series.valuecolors) or nil
       copy.valuealpha = series.valuealpha or 1
       copy.valueoffset = series.valueoffset or 0
+      copy.valuerotation = series.valuerotation or 0
+      copy.valuebackgroundcolor = series.valuebackgroundcolor
+      copy.valuebackgroundalpha = series.valuebackgroundalpha or 0.85
+      copy.valuebackgroundpad = series.valuebackgroundpad or 3
+      copy.valuebackgroundcorner = series.valuebackgroundcorner or 3
     elseif series.kind == "errorbar" then
       copy.rerr = copy_array(series.rerr)
       if series.thetaerr ~= nil then

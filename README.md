@@ -710,7 +710,10 @@ fig:hist(values, {
 })
 ```
 
-`valueformat` accepts a `string.format` pattern or a function.
+`valueformat` accepts a `string.format` pattern or a function. Polar bar value
+labels can rotate and carry background boxes through `valuerotation`,
+`valuebackgroundcolor`, `valuebackgroundalpha`, `valuebackgroundpad`, and
+`valuebackgroundcorner`.
 
 Stacked layers can be styled independently:
 
@@ -799,6 +802,9 @@ fig:polar_bar(theta, r, {
   show_values = true,
   valuecolor = "#1f2937", valuesize = 9,
   valueweight = "bold", valueformat = "%.1f",
+  valuerotation = -10,
+  valuebackgroundcolor = "#f8fafc", valuebackgroundalpha = 0.85,
+  valuebackgroundpad = 2, valuebackgroundcorner = 2,
 })
 ```
 
@@ -1703,7 +1709,7 @@ counterclockwise pie direction, per-arrow/event/error colors,
 box/violin/error/event size arrays, pie text styling, legend title sizing,
 box component visibility/colors/opacity/edges, violin edges, quiver
 head/line widths, per-bar/bin outline colors/widths, pie opacity, polar error/vector arrays, bold titles/labels,
-legend marker ordering, polar bar outlines/opacity, pie text weight, legend
+legend marker ordering, polar bar outlines/opacity/label boxes, pie text weight, legend
 title alignment, tick/annotation/legend weights, per-bar heights,
 per-row event line styles, grid layering, contour per-level label/line/background styling, marker
 rotation, box median visibility, legend title weight, subplot spacing/margins and shared text,

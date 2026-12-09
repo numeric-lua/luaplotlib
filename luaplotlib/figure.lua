@@ -72,6 +72,11 @@ local POLAR_BAR_OPTIONS = {
   valueformat = true,
   valuealpha = true,
   valueoffset = true,
+  valuerotation = true,
+  valuebackgroundcolor = true,
+  valuebackgroundalpha = true,
+  valuebackgroundpad = true,
+  valuebackgroundcorner = true,
   degrees = true,
   theta_unit = true,
 }
@@ -2052,6 +2057,31 @@ function Figure:polar_bar(theta, r, opts)
     valueoffset = util.check_number(opts.valueoffset,
       "polar bar valueoffset", 0)
   end
+  local valuerotation = 0
+  if opts.valuerotation ~= nil then
+    valuerotation = util.check_number(opts.valuerotation,
+      "polar bar valuerotation")
+  end
+  local valuebackgroundcolor
+  if opts.valuebackgroundcolor ~= nil then
+    valuebackgroundcolor = util.check_color(opts.valuebackgroundcolor,
+      "polar bar valuebackgroundcolor")
+  end
+  local valuebackgroundalpha = 0.85
+  if opts.valuebackgroundalpha ~= nil then
+    valuebackgroundalpha = util.check_alpha(opts.valuebackgroundalpha,
+      "polar bar valuebackgroundalpha")
+  end
+  local valuebackgroundpad = 3
+  if opts.valuebackgroundpad ~= nil then
+    valuebackgroundpad = util.check_number(opts.valuebackgroundpad,
+      "polar bar valuebackgroundpad", 0)
+  end
+  local valuebackgroundcorner = 3
+  if opts.valuebackgroundcorner ~= nil then
+    valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
+      "polar bar valuebackgroundcorner", 0)
+  end
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
@@ -2068,6 +2098,11 @@ function Figure:polar_bar(theta, r, opts)
     valuecolors = valuecolors,
     valuealpha = valuealpha,
     valueoffset = valueoffset,
+    valuerotation = valuerotation,
+    valuebackgroundcolor = valuebackgroundcolor,
+    valuebackgroundalpha = valuebackgroundalpha,
+    valuebackgroundpad = valuebackgroundpad,
+    valuebackgroundcorner = valuebackgroundcorner,
     style = style,
   }
   return self
