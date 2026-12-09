@@ -695,12 +695,17 @@ local function render_bar(series, figure, cfg, geom, buf)
           string.format(' fill-opacity="%s"', util.fmt(value_alpha)) or ""
         local label_text = polar_bar_value_text(series, value)
         local fontsize = series.valuesize or 10
-        local value_rotation = series.valuerotation or 0
+        local value_rotation = series.valuerotations and
+          series.valuerotations[index] or series.valuerotation or 0
         local transform = value_rotation ~= 0 and
           string.format(' transform="rotate(%s %s %s)"',
             util.fmt(value_rotation), util.fmt(text_x), util.fmt(text_y)) or ""
-        if series.valuebackgroundcolor ~= nil then
-          local pad = series.valuebackgroundpad or 3
+        local background_color = series.valuebackgroundcolors and
+          series.valuebackgroundcolors[index] or series.valuebackgroundcolor
+        if background_color ~= nil then
+          local pad = series.valuebackgroundpads and
+            series.valuebackgroundpads[index] or
+            series.valuebackgroundpad or 3
           local box_width = #label_text * fontsize * 0.62
           local box_height = fontsize
           buf[#buf + 1] = string.format(
@@ -708,9 +713,13 @@ local function render_bar(series, figure, cfg, geom, buf)
             util.fmt(text_x - box_width / 2 - pad),
             util.fmt(text_y - box_height + 2 - pad),
             util.fmt(box_width + 2 * pad), util.fmt(box_height + 2 * pad),
-            util.fmt(series.valuebackgroundcorner or 3),
-            series.valuebackgroundcolor,
-            util.fmt(series.valuebackgroundalpha or 0.85))
+            util.fmt(series.valuebackgroundcorners and
+              series.valuebackgroundcorners[index] or
+              series.valuebackgroundcorner or 3),
+            background_color,
+            util.fmt(series.valuebackgroundalphas and
+              series.valuebackgroundalphas[index] or
+              series.valuebackgroundalpha or 0.85))
         end
         buf[#buf + 1] = string.format(
           '   <text class="polar-bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s%s%s>%s</text>',
@@ -3427,6 +3436,16 @@ function M.to_scene(figure)
       copy.valuebackgroundalpha = series.valuebackgroundalpha or 0.85
       copy.valuebackgroundpad = series.valuebackgroundpad or 3
       copy.valuebackgroundcorner = series.valuebackgroundcorner or 3
+      copy.valuerotations = series.valuerotations and
+        copy_array(series.valuerotations) or nil
+      copy.valuebackgroundcolors = series.valuebackgroundcolors and
+        copy_array(series.valuebackgroundcolors) or nil
+      copy.valuebackgroundalphas = series.valuebackgroundalphas and
+        copy_array(series.valuebackgroundalphas) or nil
+      copy.valuebackgroundpads = series.valuebackgroundpads and
+        copy_array(series.valuebackgroundpads) or nil
+      copy.valuebackgroundcorners = series.valuebackgroundcorners and
+        copy_array(series.valuebackgroundcorners) or nil
     elseif series.kind == "errorbar" then
       copy.rerr = copy_array(series.rerr)
       if series.thetaerr ~= nil then

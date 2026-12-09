@@ -810,9 +810,11 @@ fig:polar_bar(theta, r, {
   show_values = true,
   valuecolor = "#1f2937", valuesize = 9,
   valueweight = "bold", valueformat = "%.1f",
-  valuerotation = -10,
-  valuebackgroundcolor = "#f8fafc", valuebackgroundalpha = 0.85,
-  valuebackgroundpad = 2, valuebackgroundcorner = 2,
+  valuerotations = per_bar_rotations,
+  valuebackgroundcolors = per_bar_bg_colors,
+  valuebackgroundalphas = per_bar_bg_alphas,
+  valuebackgroundpads = per_bar_bg_pads,
+  valuebackgroundcorners = per_bar_bg_corners,
 })
 ```
 

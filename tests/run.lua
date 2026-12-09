@@ -249,6 +249,7 @@ local test_files = {
   "test_polar_bar_value_background.lua",
   "test_hist_value_background.lua",
   "test_hist_value_background_arrays.lua",
+  "test_polar_bar_value_background_arrays.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",

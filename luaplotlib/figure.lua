@@ -77,6 +77,11 @@ local POLAR_BAR_OPTIONS = {
   valuebackgroundalpha = true,
   valuebackgroundpad = true,
   valuebackgroundcorner = true,
+  valuerotations = true,
+  valuebackgroundcolors = true,
+  valuebackgroundalphas = true,
+  valuebackgroundpads = true,
+  valuebackgroundcorners = true,
   degrees = true,
   theta_unit = true,
 }
@@ -2092,6 +2097,32 @@ function Figure:polar_bar(theta, r, opts)
     valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
       "polar bar valuebackgroundcorner", 0)
   end
+  local function per_bar_array(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #tv then
+      fail("polar bar " .. name .. " must have one entry per bar")
+    end
+    local out = {}
+    for index = 1, #tv do
+      out[index] = checker(value[index],
+        "polar bar " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
+  local valuerotations = per_bar_array(opts.valuerotations, "valuerotations",
+    function(value, name) return util.check_number(value, name) end)
+  local valuebackgroundcolors = per_bar_array(opts.valuebackgroundcolors,
+    "valuebackgroundcolors", util.check_color)
+  local valuebackgroundalphas = per_bar_array(opts.valuebackgroundalphas,
+    "valuebackgroundalphas", util.check_alpha)
+  local valuebackgroundpads = per_bar_array(opts.valuebackgroundpads,
+    "valuebackgroundpads", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local valuebackgroundcorners = per_bar_array(opts.valuebackgroundcorners,
+    "valuebackgroundcorners", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
@@ -2113,6 +2144,11 @@ function Figure:polar_bar(theta, r, opts)
     valuebackgroundalpha = valuebackgroundalpha,
     valuebackgroundpad = valuebackgroundpad,
     valuebackgroundcorner = valuebackgroundcorner,
+    valuerotations = valuerotations,
+    valuebackgroundcolors = valuebackgroundcolors,
+    valuebackgroundalphas = valuebackgroundalphas,
+    valuebackgroundpads = valuebackgroundpads,
+    valuebackgroundcorners = valuebackgroundcorners,
     style = style,
   }
   return self

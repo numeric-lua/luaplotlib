@@ -32,6 +32,8 @@
   options, plus per-bin `valuerotations`, `valuebackgroundcolors`,
   `valuebackgroundalphas`, `valuebackgroundpads`, and
   `valuebackgroundcorners`.
+- `fig:polar_bar` value labels accept the same per-bar arrays for rotation
+  and background styling.
 
 ## [4.31.0] — 2026-12-07
 
