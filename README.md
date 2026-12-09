@@ -872,7 +872,12 @@ fig:contour(values, {
 })
 fig:scatter(x, y, { marker = "square", markerangle = per_point_angles })
 fig:boxplot(samples, { showmedians = false })
-fig:legend({ title = "series", title_fontweight = "normal" })
+fig:legend({
+  title = "series", title_fontweight = "normal",
+  title_fontstyle = "italic", framelinestyle = "dashed", framecorner = 8,
+  handleedgecolor = "#0f172a", handleedgewidth = 2,
+  handleedgealpha = 0.6,
+})
 ```
 
 Grid `zorder = "front"` draws grid lines above series but below annotations and
@@ -889,7 +894,10 @@ forms (`label_colors`, `labelalphas`, `label_halo_colors`,
 (`label_backgroundedgecolor`/`label_backgroundedgewidth` are scalar
 fallbacks). Scatter `markerangle` accepts one angle or one per point
 for non-circular markers. Boxplot `showmedians = false` hides median lines.
-Legend `title_fontweight` styles only the title.
+Legend `title_fontweight` styles only the title; `title_fontstyle`,
+`framelinestyle`, and `framecorner` style the title and frame.
+`handleedgewidth`/`handleedgealpha` style swatch outlines independently from
+`handlealpha`.
 
 Subplot spacing/margins, per-vector quiver heads, and per-point stem widths are
 also available:
@@ -1813,7 +1821,7 @@ per-arrow/event/error colors, per-point error marker/line sizes, per-row event
 widths, box colors/opacity/edges and component visibility, violin
 opacity/edges, quiver head widths/line widths, event opacity, bar/bin outline
 colors/widths, pie opacity,
-pie text styling, axis-label/legend typography, independent legend title sizes,
+pie text styling, axis-label/legend typography/frames, independent legend title sizes,
 legend spacing, per-point scatter outline widths,
 error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin/per-bar histogram value-label boxes, bar/barh/broken-barh, and stack styles,
 error-bar decimation, complementary ECDFs, per-bar

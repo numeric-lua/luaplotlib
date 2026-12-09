@@ -1709,6 +1709,8 @@ No options are required.
 | `handlemarkersize` | number > 0, scatter swatch radius | `4` |
 | `handlealpha` | number in [0, 1] | `1` |
 | `handleedgecolor` | color string | no outline |
+| `handleedgewidth` | number ≥ 0, swatch outline width | `1` |
+| `handleedgealpha` | number in [0, 1], swatch outline opacity | `handlealpha` |
 | `labelspacing` | number ≥ 0, vertical row gap | `9` |
 | `columnspacing` | number ≥ 0, horizontal column gap | `borderpad` |
 | `handletextpad` | number ≥ 0 | `8` |
@@ -1720,7 +1722,10 @@ No options are required.
 | `labelcolor` | color string | `#222222` |
 | `labelalpha` | number in [0, 1] | `1` |
 | `framelinewidth` | number ≥ 0 | `1` |
+| `framelinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `framecorner` | number ≥ 0, frame corner radius | `3` |
 | `title_fontweight` | `"normal"` or `"bold"` | `"bold"` |
+| `title_fontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `title_fontsize` | number > 0 | `fontsize` |
 | `titlecolor` | color string | `#222222` |
 | `titlealpha` | number in [0, 1] | `1` |
@@ -1731,7 +1736,9 @@ No options are required.
 
 The accepted locations are the four corners, `"upper center"`,
 `"lower center"`, `"center left"`, `"center right"`, `"center"`, and `"best"`.
-`framealpha`, `facecolor`, and `edgecolor` style the frame independently.
+`framealpha`, `facecolor`, and `edgecolor` style the frame independently;
+`framelinestyle`/`framecorner` style its border. `handleedgewidth` and
+`handleedgealpha` style swatch outlines independently from `handlealpha`.
 `borderpad` expands the frame around its contents, `handlelength` sets the
 swatch length, and `fontsize` scales labels and frame geometry on Cartesian and
 polar legends. `fontweight` styles entry labels; `title_fontweight` and

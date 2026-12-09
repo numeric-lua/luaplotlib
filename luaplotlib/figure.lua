@@ -9278,6 +9278,8 @@ function Figure:legend(opts)
       handlemarkersize = true,
       handlealpha = true,
       handleedgecolor = true,
+      handleedgealpha = true,
+      handleedgewidth = true,
       labelspacing = true,
       columnspacing = true,
       handletextpad = true,
@@ -9289,8 +9291,11 @@ function Figure:legend(opts)
       labelcolor = true,
       labelalpha = true,
       framelinewidth = true,
+      framelinestyle = true,
+      framecorner = true,
       title_fontsize = true,
       title_fontweight = true,
+      title_fontstyle = true,
       titlecolor = true,
       titlealpha = true,
       title_align = true,
@@ -9359,6 +9364,16 @@ function Figure:legend(opts)
       handleedgecolor = util.check_color(opts.handleedgecolor,
         "legend handleedgecolor")
     end
+    local handleedgealpha = self._legend_opts.handleedgealpha or handlealpha
+    if opts.handleedgealpha ~= nil then
+      handleedgealpha = util.check_alpha(opts.handleedgealpha,
+        "legend handleedgealpha")
+    end
+    local handleedgewidth = self._legend_opts.handleedgewidth or 1
+    if opts.handleedgewidth ~= nil then
+      handleedgewidth = util.check_number(opts.handleedgewidth,
+        "legend handleedgewidth", 0)
+    end
     local labelspacing = self._legend_opts.labelspacing or 9
     if opts.labelspacing ~= nil then
       labelspacing = util.check_number(opts.labelspacing,
@@ -9400,6 +9415,19 @@ function Figure:legend(opts)
       framelinewidth = util.check_number(opts.framelinewidth,
         "legend framelinewidth", 0)
     end
+    local framelinestyle = self._legend_opts.framelinestyle or "solid"
+    if opts.framelinestyle ~= nil then
+      framelinestyle = opts.framelinestyle
+      if framelinestyle ~= "solid" and framelinestyle ~= "dashed" and
+          framelinestyle ~= "dotted" then
+        fail("legend framelinestyle must be solid, dashed, or dotted")
+      end
+    end
+    local framecorner = self._legend_opts.framecorner or 3
+    if opts.framecorner ~= nil then
+      framecorner = util.check_number(opts.framecorner,
+        "legend framecorner", 0)
+    end
     local titlecolor = self._legend_opts.titlecolor or "#222222"
     if opts.titlecolor ~= nil then
       titlecolor = util.check_color(opts.titlecolor, "legend titlecolor")
@@ -9435,6 +9463,14 @@ function Figure:legend(opts)
       end
       title_fontweight = opts.title_fontweight
     end
+    local title_fontstyle = self._legend_opts.title_fontstyle or "normal"
+    if opts.title_fontstyle ~= nil then
+      if opts.title_fontstyle ~= "normal" and
+          opts.title_fontstyle ~= "italic" then
+        fail("legend title_fontstyle must be 'normal' or 'italic'")
+      end
+      title_fontstyle = opts.title_fontstyle
+    end
     local title_align = self._legend_opts.title_align or "left"
     if opts.title_align ~= nil then
       if opts.title_align ~= "left" and opts.title_align ~= "center" and
@@ -9462,6 +9498,8 @@ function Figure:legend(opts)
       handlemarkersize = handlemarkersize,
       handlealpha = handlealpha,
       handleedgecolor = handleedgecolor,
+      handleedgealpha = handleedgealpha,
+      handleedgewidth = handleedgewidth,
       labelspacing = labelspacing,
       columnspacing = columnspacing,
       handletextpad = handletextpad,
@@ -9471,10 +9509,13 @@ function Figure:legend(opts)
       labelcolor = labelcolor,
       labelalpha = labelalpha,
       framelinewidth = framelinewidth,
+      framelinestyle = framelinestyle,
+      framecorner = framecorner,
       titlecolor = titlecolor,
       titlealpha = titlealpha,
       title_fontsize = title_fontsize,
       title_fontweight = title_fontweight,
+      title_fontstyle = title_fontstyle,
       fontweight = fontweight,
       fontstyle = fontstyle,
       title_align = title_align,

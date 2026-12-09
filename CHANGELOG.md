@@ -34,6 +34,8 @@
   `valuebackgroundcorners`.
 - `fig:polar_bar` value labels accept the same per-bar arrays for rotation
   and background styling.
+- `fig:legend` accepts `title_fontstyle`, `framelinestyle`, `framecorner`,
+  `handleedgewidth`, and `handleedgealpha`.
 
 ## [4.31.0] — 2026-12-07
 

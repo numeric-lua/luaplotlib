@@ -1546,6 +1546,14 @@ scatter_rotations=$(grep -o 'class="marker-rotation"' "$SCATTER_COLORS" |
   fail "$SCATTER_COLORS should rotate marker shapes"
 grep -q 'class="colorbar scatter-colorbar"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS has no scatter colorbar"
+grep -q 'class="legend-frame"[^>]*rx="8"' "$SCATTER_COLORS" ||
+  fail "$SCATTER_COLORS should round its legend frame"
+grep -q 'class="legend-frame"[^>]*stroke-dasharray="6 4"' "$SCATTER_COLORS" ||
+  fail "$SCATTER_COLORS should dash its legend frame"
+grep -q 'class="legend-title"[^>]*font-style="italic"' "$SCATTER_COLORS" ||
+  fail "$SCATTER_COLORS should italicize its legend title"
+grep -q '<circle [^>]*stroke="#0f172a" stroke-width="2" stroke-opacity="0.6"' "$SCATTER_COLORS" ||
+  fail "$SCATTER_COLORS should style legend swatch outlines"
 scatter_ticks=$(grep -o 'data-ticks="[0-9]*"' "$SCATTER_COLORS" | head -1 |
   tr -dc '0-9')
 scatter_labels=$(grep -o 'class="colorbar-label"' "$SCATTER_COLORS" | wc -l |

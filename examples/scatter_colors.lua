@@ -72,7 +72,11 @@ fig:title("luaplotlib: numeric scatter colors")
 fig:xlabel("x")
 fig:ylabel("y")
 fig:grid(true, { alpha = 0.35 })
-fig:legend({ loc = "upper right" })
+fig:legend({
+  loc = "upper right", title = "groups", title_fontstyle = "italic",
+  framelinestyle = "dashed", framecorner = 8,
+  handleedgecolor = "#0f172a", handleedgewidth = 2, handleedgealpha = 0.6,
+})
 
 local path = outdir .. "/scatter-colors.svg"
 fig:savefig(path)

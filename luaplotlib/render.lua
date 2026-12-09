@@ -610,15 +610,19 @@ local function swatch(buf, kind, color, x, y, length, opts)
     string.format(' fill-opacity="%s"', util.fmt(alpha)) or ""
   local stroke_opacity = alpha < 1 and
     string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
+  local edge_alpha = opts.handleedgealpha or alpha
+  local edge_opacity = edge_alpha < 1 and
+    string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
   local edge = opts.handleedgecolor
+  local edge_width = opts.handleedgewidth or 1
   local rect_edge = edge ~= nil and
-    string.format(' stroke="%s" stroke-width="1"%s', edge,
-      stroke_opacity) or ""
+    string.format(' stroke="%s" stroke-width="%s"%s', edge,
+      util.fmt(edge_width), edge_opacity) or ""
   if kind == "scatter" then
     local radius = opts.handlemarkersize or 4
     local outline = edge ~= nil and
-      string.format(' stroke="%s" stroke-width="1"%s', edge,
-        stroke_opacity) or ""
+      string.format(' stroke="%s" stroke-width="%s"%s', edge,
+        util.fmt(edge_width), edge_opacity) or ""
     buf[#buf + 1] = string.format(
       '  <circle cx="%s" cy="%s" r="%s" fill="%s"%s%s/>',
       util.fmt(x + length / 2), util.fmt(y), util.fmt(radius), color,
@@ -744,11 +748,17 @@ local function render_legend(fig, geom, buf)
     util.fmt(columnspacing), util.fmt(handletextpad),
     util.fmt(borderaxespad), util.fmt(titlepad))
   if opts.frame ~= false then
+    local frame_dash = ""
+    if opts.framelinestyle == "dashed" then
+      frame_dash = ' stroke-dasharray="6 4"'
+    elseif opts.framelinestyle == "dotted" then
+      frame_dash = ' stroke-dasharray="2 3"'
+    end
     buf[#buf + 1] = string.format(
-      '  <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="3" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"/>',
+      '  <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s/>',
       util.fmt(x), util.fmt(y), util.fmt(box_width), util.fmt(box_height),
-      facecolor, util.fmt(framealpha), edgecolor,
-      util.fmt(opts.framelinewidth or 1))
+      util.fmt(opts.framecorner or 3), facecolor, util.fmt(framealpha),
+      edgecolor, util.fmt(opts.framelinewidth or 1), frame_dash)
   end
   if opts.title then
     local title_x, title_anchor = x + border, "start"
@@ -760,11 +770,13 @@ local function render_legend(fig, geom, buf)
       title_x = x + box_width - border
       title_anchor = "end"
     end
+    local title_style = (opts.title_fontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', opts.title_fontstyle) or ""
     buf[#buf + 1] = string.format(
-      '  <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s"%s text-anchor="%s">%s</text>',
+      '  <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s"%s%s text-anchor="%s">%s</text>',
       util.fmt(title_x), util.fmt(y + border + title_size + 3),
       util.fmt(title_size), opts.title_fontweight or "bold",
-      opts.titlecolor or TEXT_COLOR, title_opacity,
+      opts.titlecolor or TEXT_COLOR, title_opacity, title_style,
       title_anchor, util.escape_xml(opts.title))
   end
   for i, entry in ipairs(entries) do
