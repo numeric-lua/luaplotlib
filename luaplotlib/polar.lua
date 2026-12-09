@@ -1716,6 +1716,28 @@ local function render_errorbar(series, figure, cfg, geom, buf)
     local width = style.elinewidths and style.elinewidths[index] or base_width
     local cap = style.capsizes and style.capsizes[index] or base_cap
     local color = style.ecolors and style.ecolors[index] or base_color
+    local err_alpha = style.erroralphas and style.erroralphas[index] or
+      style.erroralpha or 1
+    local err_style = style.elinestyles and style.elinestyles[index] or
+      style.elinestyle
+    local err_capstyle = style.errorcapstyles and style.errorcapstyles[index] or
+      style.errorcapstyle or "round"
+    local err_dash = ""
+    if err_style == "dashed" then
+      err_dash = ' stroke-dasharray="6 4"'
+    elseif err_style == "dotted" then
+      err_dash = ' stroke-dasharray="2 3"'
+    end
+    local err_opacity = err_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(err_alpha)) or ""
+    local main_attrs = err_opacity .. err_dash ..
+      string.format(' stroke-linecap="%s"', err_capstyle)
+    local cap_attrs = err_opacity ..
+      string.format(' stroke-linecap="%s"', err_capstyle)
+    local cap_color = style.caplinecolors and style.caplinecolors[index] or
+      style.caplinecolor or color
+    local cap_width = style.caplinewidths and style.caplinewidths[index] or
+      style.caplinewidth or width
     local theta = series.theta[index]
     local value = series.r[index]
     local radial = series.rerr and series.rerr[index] or 0
@@ -1735,8 +1757,8 @@ local function render_errorbar(series, figure, cfg, geom, buf)
             buf[#buf + 1] = string.format(
               '   <line class="polar-errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
               util.fmt(endpoint[1] - px), util.fmt(endpoint[2] - py),
-              util.fmt(endpoint[1] + px), util.fmt(endpoint[2] + py), color,
-              util.fmt(width), cap_attrs)
+              util.fmt(endpoint[1] + px), util.fmt(endpoint[2] + py),
+              cap_color, util.fmt(cap_width), cap_attrs)
           end
         end
       end
@@ -1767,7 +1789,7 @@ local function render_errorbar(series, figure, cfg, geom, buf)
               '   <line class="polar-errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
               util.fmt(point[1] - ux * cap), util.fmt(point[2] - uy * cap),
               util.fmt(point[1] + ux * cap), util.fmt(point[2] + uy * cap),
-              color, util.fmt(width), cap_attrs)
+              cap_color, util.fmt(cap_width), cap_attrs)
           end
         end
       end
@@ -2983,6 +3005,16 @@ local function copy_style(style)
     elinestyle = style.elinestyle,
     errorcapstyle = style.errorcapstyle,
     erroralpha = style.erroralpha,
+    elinestyles = style.elinestyles and copy_array(style.elinestyles) or nil,
+    errorcapstyles = style.errorcapstyles and
+      copy_array(style.errorcapstyles) or nil,
+    erroralphas = style.erroralphas and copy_array(style.erroralphas) or nil,
+    caplinecolor = style.caplinecolor,
+    caplinecolors = style.caplinecolors and
+      copy_array(style.caplinecolors) or nil,
+    caplinewidth = style.caplinewidth,
+    caplinewidths = style.caplinewidths and
+      copy_array(style.caplinewidths) or nil,
     capsize = style.capsize,
     capsizes = style.capsizes and copy_array(style.capsizes) or nil,
     elinewidths = style.elinewidths and copy_array(style.elinewidths) or nil,

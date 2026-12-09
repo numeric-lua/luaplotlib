@@ -237,8 +237,10 @@ grep -q 'class="polar-errorbar polar-errorbar-r"[^>]*stroke-dasharray="6 4"' "$P
   fail "$POLAR_ANNOT should dash polar error strokes"
 grep -q 'class="polar-errorbar-cap"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should use square polar error caps"
-grep -q 'class="polar-errorbar polar-errorbar-r"[^>]*stroke-opacity="0.75"' "$POLAR_ANNOT" ||
+grep -q 'class="polar-errorbar polar-errorbar-r"[^>]*stroke-opacity="0.8"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade polar error strokes"
+grep -q 'class="polar-errorbar-cap"[^>]*stroke="#b45309" stroke-width="1" stroke-opacity="0.45" stroke-linecap="round"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should style polar caps independently"
 polar_marker_faces=$(grep -o 'class="marker"[^>]*fill="[^"]*"' "$POLAR_ANNOT" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_marker_faces" -ge 3 ] ||

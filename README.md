@@ -556,7 +556,7 @@ fig:errorbar(x, y, yerr, {
 ```
 
 `elinestyle`/`errorcapstyle` style error strokes and caps; `erroralpha` fades
-them. Cartesian errorbars also accept per-point `elinestyles`,
+them. Cartesian and polar errorbars also accept per-point `elinestyles`,
 `errorcapstyles`, and `erroralphas`, plus independent cap colors/widths via
 `caplinecolor`/`caplinewidth` (scalar or per-point arrays). `markerfacecolor` and `markeredgecolor` accept one color per point. The
 same options are available for `polar_errorbar`.

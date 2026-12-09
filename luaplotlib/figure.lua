@@ -114,6 +114,11 @@ local POLAR_ERRORBAR_OPTIONS = {
   elinestyle = true,
   errorcapstyle = true,
   erroralpha = true,
+  elinestyles = true,
+  errorcapstyles = true,
+  erroralphas = true,
+  caplinecolor = true,
+  caplinewidth = true,
   thetaerr = true,
   degrees = true,
   theta_unit = true,
@@ -2249,6 +2254,58 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   local erroralpha = 1
   if opts.erroralpha ~= nil then
     erroralpha = util.check_alpha(opts.erroralpha, "polar errorbar erroralpha")
+  end
+  local function per_point_array(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #tv then
+      fail("polar errorbar " .. name .. " must match the number of points")
+    end
+    local out = {}
+    for index = 1, #tv do
+      out[index] = checker(value[index],
+        "polar errorbar " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
+  local elinestyles = per_point_array(opts.elinestyles, "elinestyles",
+    function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
+      end
+      return value
+    end)
+  local errorcapstyles = per_point_array(opts.errorcapstyles,
+    "errorcapstyles", function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
+  local erroralphas = per_point_array(opts.erroralphas, "erroralphas",
+    util.check_alpha)
+  local caplinecolors
+  if type(opts.caplinecolor) == "table" then
+    caplinecolors = per_point_array(opts.caplinecolor, "caplinecolor",
+      util.check_color)
+  end
+  local caplinewidths
+  if type(opts.caplinewidth) == "table" then
+    caplinewidths = per_point_array(opts.caplinewidth, "caplinewidth",
+      function(value, name) return util.check_number(value, name, 0) end)
+  end
+  local caplinecolor
+  if caplinecolors ~= nil then
+    caplinecolor = caplinecolors[1]
+  elseif opts.caplinecolor ~= nil then
+    caplinecolor = util.check_color(opts.caplinecolor,
+      "polar errorbar caplinecolor")
+  end
+  local caplinewidth
+  if caplinewidths ~= nil then
+    caplinewidth = caplinewidths[1]
+  elseif opts.caplinewidth ~= nil then
+    caplinewidth = util.check_number(opts.caplinewidth,
+      "polar errorbar caplinewidth", 0)
   end
   local style = checked_style(self, style_opts, "polar errorbar")
   style.linewidth = linewidth

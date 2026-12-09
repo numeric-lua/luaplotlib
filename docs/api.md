@@ -375,7 +375,9 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `errorcapstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `erroralpha` | number in [0, 1] | `1` |
 The connecting line is drawn unless `linestyle = "none"`. `elinestyle`,
-`errorcapstyle`, and `erroralpha` style only the error strokes/caps.
+`errorcapstyle`, and `erroralpha` style only the error strokes/caps. Per-point
+`elinestyles`, `errorcapstyles`, and `erroralphas` override them;
+`caplinecolor`/`caplinewidth` style caps independently from the error strokes.
 `markerfacecolor`, `markeredgecolor`, and `markeredgewidth` accept one value
 per point when given arrays. Automatic radial
 limits include `abs(r) + rerr`, so error bars are never clipped by the default
