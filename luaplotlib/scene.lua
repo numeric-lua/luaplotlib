@@ -1194,6 +1194,16 @@ function M.from_figure(figure)
       copy.valuebackgroundalpha = series.valuebackgroundalpha or 0.85
       copy.valuebackgroundpad = series.valuebackgroundpad or 3
       copy.valuebackgroundcorner = series.valuebackgroundcorner or 3
+      copy.valuerotations = series.valuerotations and
+        copy_array(series.valuerotations) or nil
+      copy.valuebackgroundcolors = series.valuebackgroundcolors and
+        copy_array(series.valuebackgroundcolors) or nil
+      copy.valuebackgroundalphas = series.valuebackgroundalphas and
+        copy_array(series.valuebackgroundalphas) or nil
+      copy.valuebackgroundpads = series.valuebackgroundpads and
+        copy_array(series.valuebackgroundpads) or nil
+      copy.valuebackgroundcorners = series.valuebackgroundcorners and
+        copy_array(series.valuebackgroundcorners) or nil
       if copy.orientation == "horizontal" then
         if scene.xscale ~= "log" then
           if state.xmin == nil or 0 < state.xmin then state.xmin = 0 end

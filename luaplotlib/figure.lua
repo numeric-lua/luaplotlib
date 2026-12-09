@@ -265,6 +265,11 @@ local HIST_OPTIONS = {
   valuebackgroundalpha = true,
   valuebackgroundpad = true,
   valuebackgroundcorner = true,
+  valuerotations = true,
+  valuebackgroundcolors = true,
+  valuebackgroundalphas = true,
+  valuebackgroundpads = true,
+  valuebackgroundcorners = true,
 }
 
 local HIST2D_OPTIONS = {
@@ -3861,6 +3866,32 @@ function Figure:hist(values, opts)
     valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
       "hist valuebackgroundcorner", 0)
   end
+  local function per_bin_array(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= bins then
+      fail("hist " .. name .. " must have one entry per bin")
+    end
+    local out = {}
+    for index = 1, bins do
+      out[index] = checker(value[index],
+        "hist " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
+  local valuerotations = per_bin_array(opts.valuerotations, "valuerotations",
+    function(value, name) return util.check_number(value, name) end)
+  local valuebackgroundcolors = per_bin_array(opts.valuebackgroundcolors,
+    "valuebackgroundcolors", util.check_color)
+  local valuebackgroundalphas = per_bin_array(opts.valuebackgroundalphas,
+    "valuebackgroundalphas", util.check_alpha)
+  local valuebackgroundpads = per_bin_array(opts.valuebackgroundpads,
+    "valuebackgroundpads", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local valuebackgroundcorners = per_bin_array(opts.valuebackgroundcorners,
+    "valuebackgroundcorners", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
   local style = checked_style(self, style_opts, "hist")
   style.bins = bins
   style.linewidth = linewidth
@@ -3891,6 +3922,11 @@ function Figure:hist(values, opts)
     valuebackgroundalpha = valuebackgroundalpha,
     valuebackgroundpad = valuebackgroundpad,
     valuebackgroundcorner = valuebackgroundcorner,
+    valuerotations = valuerotations,
+    valuebackgroundcolors = valuebackgroundcolors,
+    valuebackgroundalphas = valuebackgroundalphas,
+    valuebackgroundpads = valuebackgroundpads,
+    valuebackgroundcorners = valuebackgroundcorners,
     style = style,
   }
   return self

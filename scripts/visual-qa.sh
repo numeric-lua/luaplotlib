@@ -900,10 +900,14 @@ hist_bin_values=$(grep -o 'class="hist-value"' "$HIST_BIN" | wc -l | tr -d ' ')
   fail "$HIST_BIN should label five bins"
 grep -q 'class="hist-value"[^>]*font-size="11"[^>]*fill="#1f2937" font-weight="bold"' "$HIST_BIN" ||
   fail "$HIST_BIN should style and format bin values"
-grep -q 'class="hist-value"[^>]*transform="rotate(-12 ' "$HIST_BIN" ||
+grep -q 'class="hist-value"[^>]*transform="rotate(-20 ' "$HIST_BIN" ||
   fail "$HIST_BIN should rotate bin values"
-grep -q 'class="hist-value-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.9"' "$HIST_BIN" ||
+grep -q 'class="hist-value-background"[^>]*rx="2" fill="#fef3c7" fill-opacity="0.8"' "$HIST_BIN" ||
   fail "$HIST_BIN should back bin values"
+hist_value_bg_colors=$(grep -o 'class="hist-value-background"[^>]*fill="[^"]*"' "$HIST_BIN" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$hist_value_bg_colors" -ge 3 ] ||
+  fail "$HIST_BIN should vary bin label backgrounds"
 
 # Horizontal boxplots keep their category labels on the y axis.
 BOX_H=examples/output/boxplot-horizontal.svg

@@ -732,6 +732,11 @@ Draw a histogram as adjacent filled rectangles.
 | `valuebackgroundalpha` | number in [0, 1] | `0.85` |
 | `valuebackgroundpad` | number ≥ 0 | `3` |
 | `valuebackgroundcorner` | number ≥ 0 | `3` |
+| `valuerotations` | one rotation per bin | `valuerotation` |
+| `valuebackgroundcolors` | one color per bin | `valuebackgroundcolor` |
+| `valuebackgroundalphas` | one opacity per bin | `valuebackgroundalpha` |
+| `valuebackgroundpads` | one padding per bin | `valuebackgroundpad` |
+| `valuebackgroundcorners` | one corner radius per bin | `valuebackgroundcorner` |
 | `color` | color string | next palette color |
 | `colors` | one fill color per bin | `color` |
 | `linestyles` | one edge style per bin | `"solid"` |
@@ -755,8 +760,8 @@ axis ranges swapped accordingly.
 `edgecolors`, array `linewidth`, `colors`, `hatches`, `linestyles`, array
 `alpha`, and `edgealphas` supply one value per bin and require
 `histtype = "bar"`. `show_values` labels non-empty bar bins; it is rejected for
-step histograms. Value labels accept rotation and axis-aligned background boxes
-through the `valuebackground*` options. Scenes export `show_values`, `valuecolor`, `valuesize`,
+step histograms. Value labels accept rotation and background boxes through the
+`valuebackground*` options; the plural forms apply one value per bin. Scenes export `show_values`, `valuecolor`, `valuesize`,
 `valueweight`, and `valueformat`. `hatches` entries may be `false` or `"none"` to disable the
 pattern for that bin.
 `histtype = "bar"` is the existing adjacent-rectangle rendering. `"step"`
@@ -1917,7 +1922,7 @@ includes, but is not limited to:
 - invalid violin outline/summary widths, marker names, or colors
 - invalid stem per-point color/style/marker/opacity arrays
 - invalid per-bin histogram colors/hatches/styles/opacity arrays
-- invalid histogram value-label colors, sizes, weights, formats, rotations, or backgrounds
+- invalid histogram value-label colors, sizes, weights, formats, scalar/per-bin rotations, or backgrounds
 - invalid stackplot per-series opacity, edge, width, style, or hatch arrays
 - invalid errorbar error styles/caps/opacity or per-point marker color arrays
 - invalid polar errorbar error styles/caps/opacity or marker color arrays

@@ -1685,22 +1685,31 @@ local function hist_value_text(series, value)
   return util.fmt_tick(value)
 end
 
-local function hist_value_label(series, buf, text, x, y, anchor, fontsize)
-  local rotation = series.valuerotation or 0
+local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
+    bin_index)
+  local rotation = series.valuerotations and
+    series.valuerotations[bin_index] or series.valuerotation or 0
   local transform = rotation ~= 0 and
     string.format(' transform="rotate(%s %s %s)"', util.fmt(rotation),
       util.fmt(x), util.fmt(y)) or ""
-  if series.valuebackgroundcolor ~= nil then
-    local pad = series.valuebackgroundpad or 3
+  local background_color = series.valuebackgroundcolors and
+    series.valuebackgroundcolors[bin_index] or series.valuebackgroundcolor
+  if background_color ~= nil then
+    local pad = series.valuebackgroundpads and
+      series.valuebackgroundpads[bin_index] or series.valuebackgroundpad or 3
     local width = #text * fontsize * 0.62
     local left = anchor == "middle" and x - width / 2 - pad or x - pad
     buf[#buf + 1] = string.format(
       '   <rect class="hist-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
       util.fmt(left), util.fmt(y - fontsize + 2 - pad),
       util.fmt(width + 2 * pad), util.fmt(fontsize + 2 * pad),
-      util.fmt(series.valuebackgroundcorner or 3),
-      series.valuebackgroundcolor,
-      util.fmt(series.valuebackgroundalpha or 0.85), transform)
+      util.fmt(series.valuebackgroundcorners and
+        series.valuebackgroundcorners[bin_index] or
+        series.valuebackgroundcorner or 3),
+      background_color,
+      util.fmt(series.valuebackgroundalphas and
+        series.valuebackgroundalphas[bin_index] or
+        series.valuebackgroundalpha or 0.85), transform)
   end
   local weight = (series.valueweight or "normal") ~= "normal" and
     string.format(' font-weight="%s"', series.valueweight) or ""
@@ -1796,7 +1805,7 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
           if series.show_values then
             hist_value_label(series, buf, hist_value_text(series, count),
               value_x + 4, top + height / 2 + 3, "start",
-              series.valuesize or 10)
+              series.valuesize or 10, i)
           end
         else
           local x1 = map_x(series.edges[i])
@@ -1834,7 +1843,7 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
             point_dash)
           if series.show_values then
             hist_value_label(series, buf, hist_value_text(series, count),
-              (x1 + x2) / 2, top - 4, "middle", series.valuesize or 10)
+              (x1 + x2) / 2, top - 4, "middle", series.valuesize or 10, i)
           end
         end
       end

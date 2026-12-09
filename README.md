@@ -707,16 +707,21 @@ Histogram bins can show value labels:
 fig:hist(values, {
   show_values = true, valueformat = "%d",
   valuecolor = "#1f2937", valuesize = 11, valueweight = "bold",
-  valuerotation = -12, valuebackgroundcolor = "#f8fafc",
-  valuebackgroundalpha = 0.9, valuebackgroundpad = 3,
-  valuebackgroundcorner = 3,
+  valuerotations = per_bin_rotations,
+  valuebackgroundcolors = per_bin_bg_colors,
+  valuebackgroundalphas = per_bin_bg_alphas,
+  valuebackgroundpads = per_bin_bg_pads,
+  valuebackgroundcorners = per_bin_bg_corners,
 })
 ```
 
 `valueformat` accepts a `string.format` pattern or a function. Histogram and
 polar bar value labels can rotate and carry background boxes through
 `valuerotation`, `valuebackgroundcolor`, `valuebackgroundalpha`,
-`valuebackgroundpad`, and `valuebackgroundcorner`.
+`valuebackgroundpad`, and `valuebackgroundcorner`. Histograms additionally
+accept one value per bin via `valuerotations`, `valuebackgroundcolors`,
+`valuebackgroundalphas`, `valuebackgroundpads`, and
+`valuebackgroundcorners`.
 
 Stacked layers can be styled independently:
 
