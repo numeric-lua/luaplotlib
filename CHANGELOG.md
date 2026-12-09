@@ -36,6 +36,8 @@
   and background styling.
 - `fig:legend` accepts `title_fontstyle`, `framelinestyle`, `framecorner`,
   `handleedgewidth`, and `handleedgealpha`.
+- `fig:pie` shadows accept per-slice `shadow_colors`, `shadow_alphas`,
+  `shadow_offsets`, `shadow_edgecolors`, and `shadow_edgewidths`.
 
 ## [4.31.0] — 2026-12-07
 

@@ -1929,8 +1929,12 @@ pie_shadows=$(grep -o 'class="pie-shadow"' "$PIE_EXPLODE" | wc -l | tr -d ' ')
   fail "$PIE_EXPLODE should draw four slices and three shadows"
 grep -q 'data-explode="0"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should keep at least one slice unshifted"
-grep -q 'class="pie-shadow"[^>]*fill="#334155" fill-opacity="0.25"' "$PIE_EXPLODE" ||
+grep -q 'class="pie-shadow"[^>]*fill="#0f172a" fill-opacity="0.2" stroke="#020617" stroke-width="1"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should style its shadows"
+pie_shadow_colors=$(grep -o 'class="pie-shadow"[^>]*fill="[^"]*"' "$PIE_EXPLODE" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$pie_shadow_colors" -ge 3 ] ||
+  fail "$PIE_EXPLODE should vary shadow colors"
 grep -q 'data-explode="0.12"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should shift its largest slice"
 pie_percent=$(grep -o 'class="pie-percent"' "$PIE_EXPLODE" | wc -l |

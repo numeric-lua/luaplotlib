@@ -482,6 +482,11 @@ local PIE_OPTIONS = {
   shadow_alpha = true,
   shadow_dx = true,
   shadow_dy = true,
+  shadow_colors = true,
+  shadow_alphas = true,
+  shadow_offsets = true,
+  shadow_edgecolors = true,
+  shadow_edgewidths = true,
   edgecolor = true,
   edgecolors = true,
   linewidth = true,
@@ -6089,6 +6094,36 @@ function Figure:pie(values, opts)
   if opts.shadow_dy ~= nil then
     shadow_dy = util.check_number(opts.shadow_dy, "pie shadow_dy")
   end
+  local function shadow_array(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #values_v then
+      fail("pie " .. name .. " must have one entry per slice")
+    end
+    local out = {}
+    for index = 1, #values_v do
+      out[index] = checker(value[index],
+        "pie " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
+  local shadow_colors = shadow_array(opts.shadow_colors, "shadow_colors",
+    util.check_color)
+  local shadow_alphas = shadow_array(opts.shadow_alphas, "shadow_alphas",
+    util.check_alpha)
+  local shadow_offsets = shadow_array(opts.shadow_offsets, "shadow_offsets",
+    function(value, name)
+      if type(value) ~= "table" or #value ~= 2 then
+        fail(name .. " must be a {dx, dy} table")
+      end
+      return { util.check_number(value[1], name .. " dx"),
+        util.check_number(value[2], name .. " dy") }
+    end)
+  local shadow_edgecolors = shadow_array(opts.shadow_edgecolors,
+    "shadow_edgecolors", util.check_color)
+  local shadow_edgewidths = shadow_array(opts.shadow_edgewidths,
+    "shadow_edgewidths", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
   local edgecolor = opts.edgecolor and
     util.check_color(opts.edgecolor, "pie edgecolor") or "#ffffff"
   local edgecolors
@@ -6452,6 +6487,9 @@ function Figure:pie(values, opts)
     autopct = autopct, shadow = shadow, shadows = shadows, legend = legend,
     shadow_color = shadow_color, shadow_alpha = shadow_alpha,
     shadow_dx = shadow_dx, shadow_dy = shadow_dy,
+    shadow_colors = shadow_colors, shadow_alphas = shadow_alphas,
+    shadow_offsets = shadow_offsets, shadow_edgecolors = shadow_edgecolors,
+    shadow_edgewidths = shadow_edgewidths,
     edgecolor = edgecolor, edgecolors = edgecolors,
     linewidth = linewidth, linewidths = linewidths, hatches = hatches,
     labelsize = labelsize, labelsizes = labelsizes,

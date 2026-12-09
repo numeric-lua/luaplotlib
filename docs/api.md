@@ -115,6 +115,11 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `shadow_alpha` | number in [0, 1] | `0.18` |
 | `shadow_dx` | number, SVG user units | `4` |
 | `shadow_dy` | number, SVG user units | `4` |
+| `shadow_colors` | one shadow color per slice | `shadow_color` |
+| `shadow_alphas` | one opacity per slice | `shadow_alpha` |
+| `shadow_offsets` | one `{dx, dy}` per slice | `shadow_dx`/`shadow_dy` |
+| `shadow_edgecolors` | one outline color per slice | no outline |
+| `shadow_edgewidths` | one outline width per slice | `0` |
 | `alpha` | number or one value per slice in [0, 1] | `1` |
 | `edgecolor` | color string | `#ffffff` |
 | `edgecolors` | one outline color per slice | `edgecolor` |
@@ -152,7 +157,8 @@ keeps the existing clockwise order. `alpha` applies per-slice fill opacity. `exp
 fraction of the radius along its mid-angle, and `shadow` draws an offset wedge
 behind each slice. `shadow` may provide one boolean per slice;
 `shadow_color`, `shadow_alpha`, `shadow_dx`, and `shadow_dy` control that
-offset copy. Scenes export `shadows`, `shadow_color`, `shadow_alpha`,
+offset copy; their plural array forms apply one value per slice, and
+`shadow_edgecolors`/`shadow_edgewidths` outline the shadows. Scenes export `shadows`, `shadow_color`, `shadow_alpha`,
 `shadow_dx`, and `shadow_dy`. Exploded
 wedges keep their labels, leader lines, and percentage text attached to the
 shifted slice. `edgecolor`/`edgecolors` and `linewidth` style wedge outlines,

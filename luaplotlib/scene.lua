@@ -375,6 +375,16 @@ function M.from_figure(figure)
       shadow_alpha = figure._pie.shadow_alpha or 0.18,
       shadow_dx = figure._pie.shadow_dx or 4,
       shadow_dy = figure._pie.shadow_dy or 4,
+      shadow_colors = figure._pie.shadow_colors and
+        copy_array(figure._pie.shadow_colors) or nil,
+      shadow_alphas = figure._pie.shadow_alphas and
+        copy_array(figure._pie.shadow_alphas) or nil,
+      shadow_offsets = figure._pie.shadow_offsets and
+        copy_array(figure._pie.shadow_offsets) or nil,
+      shadow_edgecolors = figure._pie.shadow_edgecolors and
+        copy_array(figure._pie.shadow_edgecolors) or nil,
+      shadow_edgewidths = figure._pie.shadow_edgewidths and
+        copy_array(figure._pie.shadow_edgewidths) or nil,
       edgecolor = figure._pie.edgecolor or "#ffffff",
       edgecolors = figure._pie.edgecolors and
         copy_array(figure._pie.edgecolors) or nil,

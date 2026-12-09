@@ -1356,11 +1356,18 @@ fig:pie(values, {
   shadow = { true, true, false },
   shadow_color = "#334155", shadow_alpha = 0.25,
   shadow_dx = 6, shadow_dy = 6,
+  shadow_colors = per_slice_shadow_colors,
+  shadow_alphas = per_slice_shadow_alphas,
+  shadow_offsets = per_slice_shadow_offsets,
+  shadow_edgecolors = per_slice_shadow_edges,
+  shadow_edgewidths = per_slice_shadow_widths,
 })
 ```
 
 `shadow` accepts one boolean per slice; `shadow_color`, `shadow_alpha`,
-`shadow_dx`, and `shadow_dy` control appearance and offset.
+`shadow_dx`, and `shadow_dy` control appearance and offset. Per-slice arrays
+`shadow_colors`, `shadow_alphas`, `shadow_offsets`, `shadow_edgecolors`, and
+`shadow_edgewidths` override those values.
 
 Slice text can also vary independently:
 

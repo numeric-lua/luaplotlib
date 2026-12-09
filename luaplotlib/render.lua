@@ -3267,12 +3267,30 @@ function M.to_pie_svg(fig)
       if pie.shadows ~= nil then shadow_on = pie.shadows[index] end
       if shadow_on then
         local dx, dy = pie.shadow_dx or 4, pie.shadow_dy or 4
-        add(string.format('  <path class="pie-shadow" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" fill-opacity="%s"/>',
+        if pie.shadow_offsets and pie.shadow_offsets[index] then
+          dx = pie.shadow_offsets[index][1]
+          dy = pie.shadow_offsets[index][2]
+        end
+        local shadow_fill = pie.shadow_colors and pie.shadow_colors[index] or
+          pie.shadow_color or "#000000"
+        local shadow_opacity = pie.shadow_alphas and pie.shadow_alphas[index] or
+          pie.shadow_alpha or 0.18
+        local shadow_stroke = ""
+        local shadow_edge = pie.shadow_edgecolors and
+          pie.shadow_edgecolors[index]
+        local shadow_width = pie.shadow_edgewidths and
+          pie.shadow_edgewidths[index] or 0
+        if shadow_edge ~= nil and shadow_width > 0 then
+          shadow_stroke = string.format(
+            ' stroke="%s" stroke-width="%s"', shadow_edge,
+            util.fmt(shadow_width))
+        end
+        add(string.format('  <path class="pie-shadow" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" fill-opacity="%s"%s/>',
           util.fmt(slice_cx + dx), util.fmt(slice_cy + dy),
           util.fmt(x1 + dx), util.fmt(y1 + dy), util.fmt(radius),
           util.fmt(radius), large, arc_sweep, util.fmt(x2 + dx),
-          util.fmt(y2 + dy), pie.shadow_color or "#000000",
-          util.fmt(pie.shadow_alpha or 0.18)))
+          util.fmt(y2 + dy), shadow_fill, util.fmt(shadow_opacity),
+          shadow_stroke))
       end
       local edge_alpha = pie.edgealphas and pie.edgealphas[index] or
         pie.edgealpha or 1
