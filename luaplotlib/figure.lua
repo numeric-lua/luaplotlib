@@ -688,6 +688,11 @@ local ERRORBAR_OPTIONS = {
   elinestyle = true,
   errorcapstyle = true,
   erroralpha = true,
+  elinestyles = true,
+  errorcapstyles = true,
+  erroralphas = true,
+  caplinecolor = true,
+  caplinewidth = true,
   lolims = true,
   uplims = true,
   xlolims = true,
@@ -2258,6 +2263,13 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   style.elinestyle = elinestyle
   style.errorcapstyle = errorcapstyle
   style.erroralpha = erroralpha
+  style.elinestyles = elinestyles
+  style.errorcapstyles = errorcapstyles
+  style.erroralphas = erroralphas
+  style.caplinecolor = caplinecolor
+  style.caplinecolors = caplinecolors
+  style.caplinewidth = caplinewidth
+  style.caplinewidths = caplinewidths
   style.capsize = capsize
   style.capsizes = capsizes
   style.elinewidth = elinewidth
@@ -8059,6 +8071,57 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
   elseif opts.elinewidth ~= nil then
     elinewidth = util.check_number(opts.elinewidth, "errorbar elinewidth", 0)
   end
+  local function per_point_array(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #xv then
+      fail("errorbar " .. name .. " must match the number of points")
+    end
+    local out = {}
+    for index = 1, #xv do
+      out[index] = checker(value[index],
+        "errorbar " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
+  local elinestyles = per_point_array(opts.elinestyles, "elinestyles",
+    function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
+      end
+      return value
+    end)
+  local errorcapstyles = per_point_array(opts.errorcapstyles,
+    "errorcapstyles", function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
+  local erroralphas = per_point_array(opts.erroralphas, "erroralphas",
+    util.check_alpha)
+  local caplinecolors
+  if type(opts.caplinecolor) == "table" then
+    caplinecolors = per_point_array(opts.caplinecolor, "caplinecolor",
+      util.check_color)
+  end
+  local caplinewidths
+  if type(opts.caplinewidth) == "table" then
+    caplinewidths = per_point_array(opts.caplinewidth, "caplinewidth",
+      function(value, name) return util.check_number(value, name, 0) end)
+  end
+  local caplinecolor
+  if caplinecolors ~= nil then
+    caplinecolor = caplinecolors[1]
+  elseif opts.caplinecolor ~= nil then
+    caplinecolor = util.check_color(opts.caplinecolor, "errorbar caplinecolor")
+  end
+  local caplinewidth
+  if caplinewidths ~= nil then
+    caplinewidth = caplinewidths[1]
+  elseif opts.caplinewidth ~= nil then
+    caplinewidth = util.check_number(opts.caplinewidth,
+      "errorbar caplinewidth", 0)
+  end
   local errorevery = 1
   if opts.errorevery ~= nil then
     errorevery = util.check_integer(opts.errorevery,
@@ -8154,6 +8217,13 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
   style.elinestyle = elinestyle
   style.errorcapstyle = errorcapstyle
   style.erroralpha = erroralpha
+  style.elinestyles = elinestyles
+  style.errorcapstyles = errorcapstyles
+  style.erroralphas = erroralphas
+  style.caplinecolor = caplinecolor
+  style.caplinecolors = caplinecolors
+  style.caplinewidth = caplinewidth
+  style.caplinewidths = caplinewidths
   style.capsize = capsize
   style.capsizes = capsizes
   style.elinewidth = elinewidth

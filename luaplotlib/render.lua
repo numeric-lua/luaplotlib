@@ -1547,6 +1547,30 @@ local function render_errorbar(series, map_x, map_y, buf)
       local color = style.ecolors and style.ecolors[i] or base_color
       local width = style.elinewidths and style.elinewidths[i] or base_width
       local cap = style.capsizes and style.capsizes[i] or base_cap
+      local err_alpha = style.erroralphas and style.erroralphas[i] or
+        style.erroralpha or 1
+      local err_style = style.elinestyles and style.elinestyles[i] or
+        style.elinestyle
+      local err_capstyle = style.errorcapstyles and style.errorcapstyles[i] or
+        style.errorcapstyle or "round"
+      local err_dash = ""
+      if err_style == "dashed" then
+        err_dash = ' stroke-dasharray="6 4"'
+      elseif err_style == "dotted" then
+        err_dash = ' stroke-dasharray="2 3"'
+      end
+      local err_opacity = err_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(err_alpha)) or ""
+      local main_attrs = err_opacity .. err_dash ..
+        string.format(' stroke-linecap="%s"', err_capstyle)
+      local cap_attrs = err_opacity ..
+        string.format(' stroke-linecap="%s"', err_capstyle)
+      local fill_opacity = err_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(err_alpha)) or ""
+      local cap_color = style.caplinecolors and style.caplinecolors[i] or
+        style.caplinecolor or color
+      local cap_width = style.caplinewidths and style.caplinewidths[i] or
+        style.caplinewidth or width
       local x = map_x(series.x[i])
       local y = series.y[i]
       local yerr_lower = (series.yerr_lower or series.yerr)[i]
@@ -1566,19 +1590,19 @@ local function render_errorbar(series, map_x, map_y, buf)
           '   <polygon class="errorbar-limit-upper" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
           util.fmt(x), util.fmt(top), util.fmt(x - cap * 0.5),
           util.fmt(top + cap), util.fmt(x + cap * 0.5),
-          util.fmt(top + cap), color, fill_opacity)
+          util.fmt(top + cap), cap_color, fill_opacity)
       else
         buf[#buf + 1] = string.format(
           '   <line class="errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
           util.fmt(x - cap), util.fmt(top), util.fmt(x + cap), util.fmt(top),
-          color, util.fmt(width), cap_attrs)
+          cap_color, util.fmt(cap_width), cap_attrs)
       end
       if series.lolims and series.lolims[i] then
         buf[#buf + 1] = string.format(
           '   <polygon class="errorbar-limit-lower" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
           util.fmt(x), util.fmt(bottom), util.fmt(x - cap * 0.5),
           util.fmt(bottom - cap), util.fmt(x + cap * 0.5),
-          util.fmt(bottom - cap), color, fill_opacity)
+          util.fmt(bottom - cap), cap_color, fill_opacity)
       else
         buf[#buf + 1] = string.format(
           '   <line class="errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
@@ -1598,7 +1622,7 @@ local function render_errorbar(series, map_x, map_y, buf)
             '   <polygon class="errorbar-limit-left" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
             util.fmt(left), util.fmt(center), util.fmt(left + cap),
             util.fmt(center - cap * 0.5), util.fmt(left + cap),
-            util.fmt(center + cap * 0.5), color, fill_opacity)
+            util.fmt(center + cap * 0.5), cap_color, fill_opacity)
         else
           buf[#buf + 1] = string.format(
             '   <line class="errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
@@ -1610,7 +1634,7 @@ local function render_errorbar(series, map_x, map_y, buf)
             '   <polygon class="errorbar-limit-right" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
             util.fmt(right), util.fmt(center), util.fmt(right - cap),
             util.fmt(center - cap * 0.5), util.fmt(right - cap),
-            util.fmt(center + cap * 0.5), color, fill_opacity)
+            util.fmt(center + cap * 0.5), cap_color, fill_opacity)
         else
           buf[#buf + 1] = string.format(
             '   <line class="errorbar-cap" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',

@@ -22,6 +22,8 @@
   `bodyalphas`.
 - `fig:step` accepts `fillcolor`, `fillhatch`, `filledgecolor`,
   `filledgewidth`, and `filllinestyle` for its filled area.
+- `fig:errorbar` accepts per-point `elinestyles`, `errorcapstyles`, and
+  `erroralphas`, plus independent `caplinecolor`/`caplinewidth`.
 
 ## [4.31.0] — 2026-12-07
 

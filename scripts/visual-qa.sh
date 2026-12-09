@@ -1058,11 +1058,15 @@ errorbar_sizes=$(grep -o 'class="marker"[^>]*r="[^"]*"' "$ERRORBAR" |
   sed -E 's/.*r="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$errorbar_sizes" -ge 2 ] ||
   fail "$ERRORBAR should vary marker sizes per point"
-grep -q 'class="errorbar"[^>]*stroke-dasharray="6 4"' "$ERRORBAR" ||
-  fail "$ERRORBAR should dash its error strokes"
+grep -q 'class="errorbar"[^>]*stroke-dasharray="2 3"' "$ERRORBAR" ||
+  fail "$ERRORBAR should dot some error strokes"
 grep -q 'class="errorbar-cap"[^>]*stroke-linecap="square"' "$ERRORBAR" ||
   fail "$ERRORBAR should use square error caps"
-grep -q 'class="errorbar"[^>]*stroke-opacity="0.75"' "$ERRORBAR" ||
+grep -q 'class="errorbar-cap"[^>]*stroke="#991b1b" stroke-width="1" stroke-opacity="0.4" stroke-linecap="round"' "$ERRORBAR" ||
+  fail "$ERRORBAR should style caps independently per point"
+grep -q 'class="errorbar-cap"[^>]*stroke="#5b21b6" stroke-width="2" stroke-opacity="0.6" stroke-linecap="butt"' "$ERRORBAR" ||
+  fail "$ERRORBAR should vary cap colors and widths"
+grep -q 'class="errorbar"[^>]*stroke-opacity="0.8"' "$ERRORBAR" ||
   fail "$ERRORBAR should fade its error strokes"
 errorbar_faces=$(grep -o 'class="marker"[^>]*fill="[^"]*"' "$ERRORBAR" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')

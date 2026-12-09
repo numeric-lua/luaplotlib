@@ -366,6 +366,11 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `capsize` | number ≥ 0 or per-point array | `4` |
 | `elinewidth` | number ≥ 0 or per-point array | `1` |
 | `ecolor` | color string or per-point array | same as `color` |
+| `elinestyles` | one stroke style per point | `elinestyle` |
+| `errorcapstyles` | one cap style per point | `errorcapstyle` |
+| `erroralphas` | one opacity per point | `erroralpha` |
+| `caplinecolor` | color string or per-point array | error color |
+| `caplinewidth` | number ≥ 0 or per-point array | error width |
 | `elinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `errorcapstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `erroralpha` | number in [0, 1] | `1` |
@@ -611,7 +616,9 @@ the first point and every nth point after it. The group exposes
 `errorevery` plus the four limit arrays. `ecolor`, `markersize`,
 `elinewidth`, `markerfacecolor`, and `markeredgecolor` may contain one value
 per point. `elinestyle`/`errorcapstyle` style error strokes and caps, and
-`erroralpha` fades them independently from marker `alpha`. `lolims`/`uplims`
+`erroralpha` fades them independently from marker `alpha`. Per-point arrays
+`elinestyles`, `errorcapstyles`, and `erroralphas` override those scalars;
+`caplinecolor`/`caplinewidth` style caps independently from the error strokes. `lolims`/`uplims`
 replace vertical caps with down/up arrowheads; `xlolims`/`xuplims` replace horizontal caps with
 left/right arrowheads. Automatic limits cover the drawn error extents plus
 every point position.

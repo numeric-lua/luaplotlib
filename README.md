@@ -546,13 +546,19 @@ Error strokes and marker colors can vary independently:
 ```lua
 fig:errorbar(x, y, yerr, {
   elinestyle = "dashed", errorcapstyle = "square", erroralpha = 0.75,
+  elinestyles = { "solid", "dashed", "dotted" },
+  errorcapstyles = { "round", "square", "butt" },
+  erroralphas = { 0.4, 0.6, 0.8 },
+  caplinecolor = per_cap_colors, caplinewidth = per_cap_widths,
   markerfacecolor = { "#ffffff", "#fef3c7" },
   markeredgecolor = { "#1f77b4", "#b45309" },
 })
 ```
 
 `elinestyle`/`errorcapstyle` style error strokes and caps; `erroralpha` fades
-them. `markerfacecolor` and `markeredgecolor` accept one color per point. The
+them. Cartesian errorbars also accept per-point `elinestyles`,
+`errorcapstyles`, and `erroralphas`, plus independent cap colors/widths via
+`caplinecolor`/`caplinewidth` (scalar or per-point arrays). `markerfacecolor` and `markeredgecolor` accept one color per point. The
 same options are available for `polar_errorbar`.
 
 Box component visibility, quiver head shape, legend titles, and per-bar/bin
@@ -895,7 +901,7 @@ Quiver `head` accepts one length per vector, and stem `linewidth` one width per
 point.
 
 Per-vector and per-point styling now also covers quiver heads/head widths,
-errorbar caps, and stem marker sizes:
+errorbar caps/styles, and stem marker sizes:
 
 ```lua
 fig:quiver(x, y, u, v, { head = { 4, 6 }, headwidth = { 0.8, 1.4 } })

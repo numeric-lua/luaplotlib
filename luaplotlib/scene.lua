@@ -32,6 +32,16 @@ local function copy_style(style)
     medianwidth = style.medianwidth,
     whiskerwidth = style.whiskerwidth,
     capwidth = style.capwidth,
+    elinestyles = style.elinestyles and copy_array(style.elinestyles) or nil,
+    errorcapstyles = style.errorcapstyles and
+      copy_array(style.errorcapstyles) or nil,
+    erroralphas = style.erroralphas and copy_array(style.erroralphas) or nil,
+    caplinecolor = style.caplinecolor,
+    caplinecolors = style.caplinecolors and
+      copy_array(style.caplinecolors) or nil,
+    caplinewidth = style.caplinewidth,
+    caplinewidths = style.caplinewidths and
+      copy_array(style.caplinewidths) or nil,
     medianlinestyle = style.medianlinestyle,
     quartilelinestyle = style.quartilelinestyle,
     centerlinestyle = style.centerlinestyle,
