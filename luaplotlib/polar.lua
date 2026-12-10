@@ -544,8 +544,20 @@ local function render_line(series, figure, cfg, geom, buf)
         series.r[index])
       local marker_size = style.markersizes and style.markersizes[index] or
         style.markersize or 4
-      buf[#buf + 1] = markers.svg(style.marker, "marker", x, y,
-        marker_size, style.color, marker_opacity, "")
+      local marker_name = style.markers and style.markers[index] or
+        style.marker or "circle"
+      local edge = style.markeredgecolors and style.markeredgecolors[index]
+      local outline = ""
+      if edge ~= nil then
+        local stroke_opacity = style.alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(style.alpha)) or ""
+        outline = string.format(' stroke="%s" stroke-width="%s"%s', edge,
+          util.fmt(style.markeredgewidths and style.markeredgewidths[index] or
+            1), stroke_opacity)
+      end
+      local angle = style.markerangles and style.markerangles[index] or 0
+      buf[#buf + 1] = markers.svg(marker_name, "marker", x, y,
+        marker_size, style.color, marker_opacity, outline, angle)
     end
   end
   buf[#buf + 1] = '  </g>'

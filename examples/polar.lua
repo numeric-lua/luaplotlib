@@ -50,6 +50,14 @@ end
 fig:polar_scatter(mark_theta, mark_radius, {
   color = "#d62728", size = 5, label = "samples",
 })
+fig:polar({ 0, math.pi / 3, 2 * math.pi / 3 }, { 1.6, 2.4, 1.8 }, {
+  label = "styled markers", linewidth = 1.5,
+  markers = { "square", "diamond", "triangle" },
+  markersize = { 5, 7, 9 },
+  markeredgecolors = { "#7c2d12", "#065f46", "#1e3a8a" },
+  markeredgewidths = { 1, 2, 3 },
+  markerangles = { 0, 15, 30 },
+})
 fig:title("luaplotlib: polar plot")
 fig:legend()
 fig:savefig(outdir .. "/polar.svg")

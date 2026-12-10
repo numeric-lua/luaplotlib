@@ -54,6 +54,8 @@
 - `fig:errorbar` markers accept `markeredgealpha(s)`, `markerfillalpha(s)`, and
   `markerangles`.
 - `fig:polar_errorbar` markers accept the same opacity and rotation options.
+- `fig:polar` lines accept per-point `markers`, `markersize`,
+  `markeredgecolors`, `markeredgewidths`, and `markerangle(s)`.
 
 ## [4.31.0] — 2026-12-07
 

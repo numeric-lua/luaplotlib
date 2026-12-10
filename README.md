@@ -1497,7 +1497,8 @@ fig:savefig("polar.svg")
 ```
 
 `plt.polar(theta, r, opts)` is a shorthand that returns a figure with the
-default 640x480 canvas. Polar figures draw concentric radial grid circles and
+default 640x480 canvas. Polar lines accept per-point `markers`, `markersize`,
+`markeredgecolors`, `markeredgewidths`, and `markerangle(s)`. Polar figures draw concentric radial grid circles and
 angular spokes with degree labels; the radial limit automatically covers the
 largest absolute radius, including error-bar extents. `fig:polar_scatter` adds
 polar markers with per-point sizes and colors, `fig:polar_bar` draws radial bar

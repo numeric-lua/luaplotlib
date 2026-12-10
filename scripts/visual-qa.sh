@@ -37,6 +37,13 @@ for svg in "${POLAR_SVGS[@]}"; do
   [ -s "$svg" ] || fail "missing example output: $svg"
   grep -q 'data-polar="true"' "$svg" || fail "$svg is not a polar SVG"
 done
+POLAR_BASIC=examples/output/polar.svg
+grep -q 'class="marker"[^>]*stroke="#7c2d12" stroke-width="1"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should style marker outlines"
+grep -q '<polygon class="marker"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should vary marker shapes"
+grep -q 'rotate(30 ' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should rotate markers"
 
 # The contour example must keep its projected lines, colorbar, rotated labels,
 # and explicit "nice" colorbar ticks.

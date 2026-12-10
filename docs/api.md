@@ -191,10 +191,13 @@ slice's `explode` value.
 Draw a polar line series. `theta` is in radians; negative `r` values are drawn
 on the opposite side of the origin. Both arrays must be non-empty, finite, and
 the same length. Options are `color`, `label`, `linewidth`, `linestyle`,
-`marker`, `markersize`, and `alpha`, with the same validation as `plot`.
+`marker`, `markers`, `markersize`, `markerangle`, `markerangles`,
+`markeredgecolor`, `markeredgecolors`, `markeredgewidth`,
+`markeredgewidths`, and `alpha`, with the same validation as `plot`.
 `degrees = true` (or `theta_unit = "degrees"`) interprets the theta values as
 degrees and converts them to radians immediately; the two options cannot be
-combined.
+combined. Per-point `markers`, `markersize`, `markeredgecolors`,
+`markeredgewidths`, and `markerangles` arrays must match the number of points.
 
 `plt.polar` creates a default 640x480 figure and returns it. `fig:polar` adds a
 series to an existing figure; calling it more than once adds more polar line

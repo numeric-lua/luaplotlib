@@ -32,7 +32,14 @@ local POLAR_LINE_OPTIONS = {
   linewidth = true,
   linestyle = true,
   marker = true,
+  markers = true,
   markersize = true,
+  markerangle = true,
+  markerangles = true,
+  markeredgecolor = true,
+  markeredgecolors = true,
+  markeredgewidth = true,
+  markeredgewidths = true,
   alpha = true,
   degrees = true,
   theta_unit = true,
@@ -1769,15 +1776,83 @@ function Figure:polar(theta, r, opts)
   end
   local marker = checked_marker(opts.marker, "polar")
   local markersize = 4
-  if opts.markersize ~= nil then
+  if opts.markersize ~= nil and type(opts.markersize) ~= "table" then
     markersize = util.check_number(opts.markersize, "polar markersize", 0.1)
   end
 
+  local markers, marker_value = checked_markers(opts.markers, #tv, "polar")
+  if markers ~= nil then marker = marker_value end
+  local markersizes
+  if type(opts.markersize) == "table" then
+    if #opts.markersize ~= #tv then
+      fail("polar markersize array must match the number of points")
+    end
+    markersizes = {}
+    for index = 1, #tv do
+      markersizes[index] = util.check_number(opts.markersize[index],
+        "polar markersize[" .. index .. "]", 0.1)
+    end
+    markersize = markersizes[1]
+  elseif opts.markersize ~= nil then
+    markersize = util.check_number(opts.markersize, "polar markersize", 0.1)
+  end
+  local markerangles
+  if opts.markerangles ~= nil then
+    if type(opts.markerangles) ~= "table" or #opts.markerangles ~= #tv then
+      fail("polar markerangles must match the number of points")
+    end
+    markerangles = {}
+    for index = 1, #tv do
+      markerangles[index] = util.check_number(opts.markerangles[index],
+        "polar markerangles[" .. index .. "]")
+    end
+  elseif opts.markerangle ~= nil then
+    local value = util.check_number(opts.markerangle, "polar markerangle")
+    markerangles = {}
+    for index = 1, #tv do markerangles[index] = value end
+  end
+  local markeredgecolors
+  if type(opts.markeredgecolors) == "table" then
+    if #opts.markeredgecolors ~= #tv then
+      fail("polar markeredgecolors must match the number of points")
+    end
+    markeredgecolors = {}
+    for index = 1, #tv do
+      markeredgecolors[index] = util.check_color(opts.markeredgecolors[index],
+        "polar markeredgecolors[" .. index .. "]")
+    end
+  elseif opts.markeredgecolor ~= nil then
+    local value = util.check_color(opts.markeredgecolor,
+      "polar markeredgecolor")
+    markeredgecolors = {}
+    for index = 1, #tv do markeredgecolors[index] = value end
+  end
+  local markeredgewidths
+  if type(opts.markeredgewidths) == "table" then
+    if #opts.markeredgewidths ~= #tv then
+      fail("polar markeredgewidths must match the number of points")
+    end
+    markeredgewidths = {}
+    for index = 1, #tv do
+      markeredgewidths[index] = util.check_number(opts.markeredgewidths[index],
+        "polar markeredgewidths[" .. index .. "]", 0)
+    end
+  elseif opts.markeredgewidth ~= nil then
+    local value = util.check_number(opts.markeredgewidth,
+      "polar markeredgewidth", 0)
+    markeredgewidths = {}
+    for index = 1, #tv do markeredgewidths[index] = value end
+  end
   local style = checked_style(self, opts, "polar")
   style.linewidth = linewidth
   style.linestyle = linestyle
   style.marker = marker
+  style.markers = markers
   style.markersize = markersize
+  style.markersizes = markersizes
+  style.markerangles = markerangles
+  style.markeredgecolors = markeredgecolors
+  style.markeredgewidths = markeredgewidths
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
