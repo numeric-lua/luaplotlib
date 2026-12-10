@@ -377,6 +377,11 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `markerfacecolor` | color string or per-point array | series color |
 | `markeredgecolor` | color string or per-point array | no outline |
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` |
+| `markeredgealpha` | number in [0, 1] | `alpha` |
+| `markeredgealphas` | per-point outline opacity | `markeredgealpha` |
+| `markerfillalpha` | number in [0, 1] | `alpha` |
+| `markerfillalphas` | per-point fill opacity | `markerfillalpha` |
+| `markerangles` | per-point marker rotations, degrees | `0` |
 | `alpha` | number in [0, 1] | `1` |
 | `capsize` | number ≥ 0 or per-point array | `4` |
 | `elinewidth` | number ≥ 0 or per-point array | `1` |
@@ -390,7 +395,8 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `errorcapstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `erroralpha` | number in [0, 1] | `1` |
 The connecting line is drawn unless `linestyle = "none"`. `elinestyle`,
-`errorcapstyle`, and `erroralpha` style only the error strokes/caps. Per-point
+`errorcapstyle`, and `erroralpha` style only the error strokes/caps. Marker
+outline/fill opacity and rotation are independently configurable per point. Per-point
 `elinestyles`, `errorcapstyles`, and `erroralphas` override them;
 `caplinecolor`/`caplinewidth` style caps independently from the error strokes.
 `markerfacecolor`, `markeredgecolor`, and `markeredgewidth` accept one value
@@ -1973,7 +1979,7 @@ includes, but is not limited to:
 - invalid histogram value-label colors, sizes, weights, formats, scalar/per-bin rotations, or backgrounds
 - invalid stackplot per-series opacity, edge, width, style, or hatch arrays
 - invalid errorbar error styles/caps/opacity or per-point marker color/opacity/rotation arrays
-- invalid polar errorbar error styles/caps/opacity or marker color arrays
+- invalid polar errorbar error styles/caps/opacity or marker color/opacity/rotation arrays
 - invalid polar bar value-label colors, sizes, weights, formats, opacity, or offsets
 - invalid polar bar per-bar outline styles/opacity or label color arrays
 - invalid bar/barh error line styles or cap styles

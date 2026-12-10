@@ -1844,17 +1844,17 @@ local function render_errorbar(series, figure, cfg, geom, buf)
   end
 
   if style.marker ~= nil then
-    local marker_opacity = ""
-    local marker_stroke_opacity = ""
-    if style.alpha < 1 then
-      marker_opacity = string.format(' fill-opacity="%s"',
-        util.fmt(style.alpha))
-      marker_stroke_opacity = string.format(' stroke-opacity="%s"',
-        util.fmt(style.alpha))
-    end
     for index = 1, #series.theta do
       local x, y = M.point(figure, cfg, geom, series.theta[index],
         series.r[index])
+      local fill_alpha = style.markerfillalphas and
+        style.markerfillalphas[index] or style.markerfillalpha or style.alpha
+      local edge_alpha = style.markeredgealphas and
+        style.markeredgealphas[index] or style.markeredgealpha or style.alpha
+      local marker_opacity = fill_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(fill_alpha)) or ""
+      local marker_stroke_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
       local marker_size = style.markersizes and style.markersizes[index] or
         style.markersize or 4
       local marker_fill = style.markerfacecolors and
@@ -1868,8 +1868,11 @@ local function render_errorbar(series, figure, cfg, geom, buf)
         marker_outline = string.format(' stroke="%s" stroke-width="%s"%s',
           marker_edge, util.fmt(edge_width), marker_stroke_opacity)
       end
+      local marker_angle = style.markerangles and
+        style.markerangles[index] or 0
       buf[#buf + 1] = markers.svg(style.marker, "marker", x, y,
-        marker_size, marker_fill, marker_opacity, marker_outline)
+        marker_size, marker_fill, marker_opacity, marker_outline,
+        marker_angle)
     end
   end
   buf[#buf + 1] = '  </g>'
@@ -3042,6 +3045,14 @@ local function copy_style(style)
       copy_array(style.markeredgecolors) or nil,
     markeredgewidths = style.markeredgewidths and
       copy_array(style.markeredgewidths) or nil,
+    markeredgealpha = style.markeredgealpha,
+    markeredgealphas = style.markeredgealphas and
+      copy_array(style.markeredgealphas) or nil,
+    markerfillalpha = style.markerfillalpha,
+    markerfillalphas = style.markerfillalphas and
+      copy_array(style.markerfillalphas) or nil,
+    markerangles = style.markerangles and
+      copy_array(style.markerangles) or nil,
     elinestyle = style.elinestyle,
     errorcapstyle = style.errorcapstyle,
     erroralpha = style.erroralpha,

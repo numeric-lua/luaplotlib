@@ -259,6 +259,7 @@ local test_files = {
   "test_ecdf_marker_arrays.lua",
   "test_stem_marker_opacity_rotation.lua",
   "test_errorbar_marker_opacity_rotation.lua",
+  "test_polar_errorbar_marker_opacity_rotation.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",

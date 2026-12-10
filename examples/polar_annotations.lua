@@ -61,6 +61,10 @@ fig:polar_errorbar(marks, values, { 0.35, 0.4, 0.3 }, {
   markerfacecolor = { "#fef3c7", "#dbeafe", "#dcfce7" },
   markeredgecolor = { "#b45309", "#1d4ed8", "#15803d" },
   markeredgewidth = 1.5,
+  marker = "diamond", markeredgealpha = 0.8,
+  markeredgealphas = { 0.4, 0.6, 0.9 },
+  markerfillalphas = { 0.3, 0.5, 0.8 },
+  markerangles = { 0, 15, 30 },
   label = "uncertainty",
 })
 

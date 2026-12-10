@@ -267,10 +267,16 @@ polar_cap_lengths=$(grep -o 'class="polar-errorbar-cap" x1="[^"]*" y1="[^"]*" x2
   sort -u | wc -l | tr -d ' ')
 [ "$polar_cap_lengths" -ge 2 ] ||
   fail "$POLAR_ANNOT should vary polar cap sizes"
-polar_err_sizes=$(grep -o 'class="marker"[^>]*r="[^"]*"' "$POLAR_ANNOT" |
-  sed -E 's/.*r="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+polar_err_sizes=$(grep -o '<polygon class="marker"[^>]*points="[^"]*"' "$POLAR_ANNOT" |
+  sort -u | wc -l | tr -d ' ')
 [ "$polar_err_sizes" -ge 2 ] ||
   fail "$POLAR_ANNOT should vary polar marker sizes"
+grep -q 'class="marker"[^>]*stroke-opacity="0.4"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should fade polar marker outlines"
+grep -q 'class="marker"[^>]*fill-opacity="0.3"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should fade polar marker fills"
+grep -q 'rotate(30 ' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should rotate polar markers"
 
 # Streamplot examples must keep their integrated line groups, stay inside the
 # configured caps, and expose arc-length, seed, closed-orbit, arrow-anchor, and

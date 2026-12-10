@@ -2386,6 +2386,22 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
     end
     return out
   end
+  local markeredgealpha
+  if opts.markeredgealpha ~= nil then
+    markeredgealpha = util.check_alpha(opts.markeredgealpha,
+      "polar errorbar markeredgealpha")
+  end
+  local markeredgealphas = per_point_array(opts.markeredgealphas,
+    "markeredgealphas", util.check_alpha)
+  local markerfillalpha
+  if opts.markerfillalpha ~= nil then
+    markerfillalpha = util.check_alpha(opts.markerfillalpha,
+      "polar errorbar markerfillalpha")
+  end
+  local markerfillalphas = per_point_array(opts.markerfillalphas,
+    "markerfillalphas", util.check_alpha)
+  local markerangles = per_point_array(opts.markerangles, "markerangles",
+    function(value, name) return util.check_number(value, name) end)
   local elinestyles = per_point_array(opts.elinestyles, "elinestyles",
     function(value, name)
       if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
@@ -2436,6 +2452,11 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   style.markeredgewidths = markeredgewidths
   style.markerfacecolors = markerfacecolors
   style.markeredgecolors = markeredgecolors
+  style.markeredgealpha = markeredgealpha
+  style.markeredgealphas = markeredgealphas
+  style.markerfillalpha = markerfillalpha
+  style.markerfillalphas = markerfillalphas
+  style.markerangles = markerangles
   style.elinestyle = elinestyle
   style.errorcapstyle = errorcapstyle
   style.erroralpha = erroralpha
