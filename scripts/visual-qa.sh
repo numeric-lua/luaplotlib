@@ -1295,6 +1295,12 @@ stem_fills=$(grep -o 'class="stem-marker"[^>]*fill="[^"]*"' "$STEM" |
   fail "$STEM should vary marker face colors"
 grep -q 'stroke-dasharray="6 4"' "$STEM" ||
   fail "$STEM should use the dashed stem style"
+grep -q 'class="stem-marker"[^>]*stroke-opacity="0.4"' "$STEM" ||
+  fail "$STEM should fade marker outlines"
+grep -q 'class="stem-marker"[^>]*fill-opacity="0.3"' "$STEM" ||
+  fail "$STEM should fade marker fills"
+grep -q 'rotate(90 ' "$STEM" ||
+  fail "$STEM should rotate marker shapes"
 grep -q '<polygon class="stem-marker"' "$STEM" ||
   fail "$STEM should use diamond stem markers"
 grep -q 'class="stem-baseline"[^>]*stroke="#0f766e" stroke-width="2" stroke-dasharray="1.5 3" stroke-opacity="0.7"' "$STEM" ||

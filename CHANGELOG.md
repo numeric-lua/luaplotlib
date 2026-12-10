@@ -49,6 +49,8 @@
   `markeredgewidths`, `markeredgealphas`, and `markerangle(s)`.
 - `fig:ecdf` markers accept per-point `markers`, `markersizes`,
   `markeredgecolors`, `markeredgewidths`, and `markerangles`.
+- `fig:stem` markers accept `markeredgealpha(s)`, `markerfillalpha(s)`, and
+  `markerangle(s)`.
 
 ## [4.31.0] — 2026-12-07
 

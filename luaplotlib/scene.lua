@@ -83,6 +83,12 @@ local function copy_style(style)
     linewidths = style.linewidths and copy_array(style.linewidths) or nil,
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     markerangles = style.markerangles and copy_array(style.markerangles) or nil,
+    markeredgealpha = style.markeredgealpha,
+    markeredgealphas = style.markeredgealphas and
+      copy_array(style.markeredgealphas) or nil,
+    markerfillalpha = style.markerfillalpha,
+    markerfillalphas = style.markerfillalphas and
+      copy_array(style.markerfillalphas) or nil,
     headwidth = style.headwidth,
     headwidths = style.headwidths and copy_array(style.headwidths) or nil,
     heads = style.heads and copy_array(style.heads) or nil,

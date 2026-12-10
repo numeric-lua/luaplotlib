@@ -56,6 +56,9 @@ fig:stem(x, y, {
     "#b45309", "#8c564b", "#b45309", "#8c564b", "#b45309",
   },
   markeredgewidth = { 0.8, 1, 1.2, 1.4, 1.6, 1.4, 1.2, 1, 0.8, 0.6 },
+  markeredgealphas = { 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.8, 0.7, 0.6, 0.5 },
+  markerfillalphas = { 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.7, 0.6, 0.5, 0.4 },
+  markerangles = { 0, 10, 20, 30, 40, 50, 60, 70, 80, 90 },
   linewidth = { 1, 1.4, 1.8, 2.2, 2.6, 2.2, 1.8, 1.4, 1, 0.8 },
   linestyles = {
     "solid", "dashed", "dotted", "solid", "dashed",

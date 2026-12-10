@@ -400,6 +400,12 @@ local STEM_OPTIONS = {
   markeredgecolor = true,
   markeredgecolors = true,
   markeredgewidth = true,
+  markeredgealpha = true,
+  markeredgealphas = true,
+  markerfillalpha = true,
+  markerfillalphas = true,
+  markerangle = true,
+  markerangles = true,
   colors = true,
   linestyles = true,
   markers = true,
@@ -5855,6 +5861,56 @@ function Figure:stem(x, y, opts)
     copy_opts()
     style_opts.markeredgecolor = markeredgecolors[1]
   end
+  local markeredgealpha
+  if opts.markeredgealpha ~= nil then
+    markeredgealpha = util.check_alpha(opts.markeredgealpha,
+      "stem markeredgealpha")
+  end
+  local markeredgealphas
+  if opts.markeredgealphas ~= nil then
+    if type(opts.markeredgealphas) ~= "table" or
+        #opts.markeredgealphas ~= #xv then
+      fail("stem markeredgealphas must match the number of points")
+    end
+    markeredgealphas = {}
+    for index = 1, #xv do
+      markeredgealphas[index] = util.check_alpha(opts.markeredgealphas[index],
+        "stem markeredgealphas[" .. index .. "]")
+    end
+  end
+  local markerfillalpha
+  if opts.markerfillalpha ~= nil then
+    markerfillalpha = util.check_alpha(opts.markerfillalpha,
+      "stem markerfillalpha")
+  end
+  local markerfillalphas
+  if opts.markerfillalphas ~= nil then
+    if type(opts.markerfillalphas) ~= "table" or
+        #opts.markerfillalphas ~= #xv then
+      fail("stem markerfillalphas must match the number of points")
+    end
+    markerfillalphas = {}
+    for index = 1, #xv do
+      markerfillalphas[index] = util.check_alpha(opts.markerfillalphas[index],
+        "stem markerfillalphas[" .. index .. "]")
+    end
+  end
+  local markerangle = 0
+  if opts.markerangle ~= nil then
+    markerangle = util.check_number(opts.markerangle, "stem markerangle")
+  end
+  local markerangles
+  if opts.markerangles ~= nil then
+    if type(opts.markerangles) ~= "table" or #opts.markerangles ~= #xv then
+      fail("stem markerangles must match the number of points")
+    end
+    markerangles = {}
+    for index = 1, #xv do
+      markerangles[index] = util.check_number(opts.markerangles[index],
+        "stem markerangles[" .. index .. "]")
+    end
+    markerangle = markerangles[1]
+  end
   local showbaseline = opts.showbaseline == true
   if opts.showbaseline ~= nil then
     util.check_boolean(opts.showbaseline, "stem showbaseline")
@@ -5893,6 +5949,12 @@ function Figure:stem(x, y, opts)
   style.markeredgewidths = markeredgewidths
   style.markerfacecolors = markerfacecolors
   style.markeredgecolors = markeredgecolors
+  style.markeredgealpha = markeredgealpha
+  style.markeredgealphas = markeredgealphas
+  style.markerfillalpha = markerfillalpha
+  style.markerfillalphas = markerfillalphas
+  style.markerangle = markerangle
+  style.markerangles = markerangles
   style.colors = stem_colors
   style.linestyles = stem_linestyles
   style.markers = stem_markers

@@ -998,6 +998,12 @@ Stem plot with vertical lines and markers at each point.
 | `markeredgecolor` | color string | no outline |
 | `markeredgecolors` | per-point outline colors | `markeredgecolor` |
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
+| `markeredgealpha` | number in [0, 1] | `alpha` |
+| `markeredgealphas` | per-point outline opacity | `markeredgealpha` |
+| `markerfillalpha` | number in [0, 1] | `alpha` |
+| `markerfillalphas` | per-point fill opacity | `markerfillalpha` |
+| `markerangle` | number, degrees | `0` |
+| `markerangles` | per-point marker rotations | `markerangle` |
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `linestyles` | per-point line styles | `linestyle` |
 | `linewidth` | number ≥ 0 or one value per point | `1.5` |
@@ -1017,7 +1023,8 @@ group exposes `data-base`, `data-marker`, `data-linestyle`, and
 `data-orientation`. A non-zero `base` participates in automatic ranging,
 `linestyle = "none"` keeps only the markers, and `marker = false` keeps only the
 stems. Marker face and
-edge styling matches `plot`, and scenes export the three marker style fields.
+edge styling matches `plot`, including independent outline/fill opacity and
+rotation via the marker options; scenes export the resolved marker fields.
 `colors`, `linestyles`, `markers`, `alpha`, and `markeredgecolors` accept one
 value per point; `to_scene()` exports them through the normal series style.
 `showbaseline` draws a `stem-baseline` across the plot at `base`; its color,
@@ -1955,7 +1962,7 @@ includes, but is not limited to:
 - invalid broken_barh per-range colors/hatches/styles/opacity arrays
 - invalid boxplot outline/summary widths, marker names, or colors
 - invalid violin outline/summary widths, marker names, or colors
-- invalid stem per-point color/style/marker/opacity arrays
+- invalid stem per-point color/style/marker/opacity/rotation arrays
 - invalid per-bin histogram colors/hatches/styles/opacity arrays
 - invalid histogram value-label colors, sizes, weights, formats, scalar/per-bin rotations, or backgrounds
 - invalid stackplot per-series opacity, edge, width, style, or hatch arrays

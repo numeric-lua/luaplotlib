@@ -2367,10 +2367,16 @@ local function render_stem(series, map_x, map_y, geom, buf)
         style.markersize or 4
       local point_fill = style.markerfacecolors and
         style.markerfacecolors[i] or style.markerfacecolor or color
-      local marker_opacity = alpha < 1 and
-        string.format(' fill-opacity="%s"', util.fmt(alpha)) or ""
-      local marker_stroke_opacity = alpha < 1 and
-        string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
+      local fill_alpha = style.markerfillalphas and
+        style.markerfillalphas[i] or style.markerfillalpha or alpha
+      local edge_alpha = style.markeredgealphas and
+        style.markeredgealphas[i] or style.markeredgealpha or alpha
+      local marker_opacity = fill_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(fill_alpha)) or ""
+      local marker_stroke_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+      local marker_angle = style.markerangles and style.markerangles[i] or
+        style.markerangle or 0
       local edge = style.markeredgecolors and style.markeredgecolors[i] or
         style.markeredgecolor
       local point_outline = ""
@@ -2381,7 +2387,8 @@ local function render_stem(series, map_x, map_y, geom, buf)
           edge, util.fmt(edge_width), marker_stroke_opacity)
       end
       buf[#buf + 1] = markers.svg(marker, "stem-marker", value,
-        position, marker_size, point_fill, marker_opacity, point_outline)
+        position, marker_size, point_fill, marker_opacity, point_outline,
+        marker_angle)
     end
   end
   buf[#buf + 1] = '  </g>'

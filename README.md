@@ -970,12 +970,17 @@ fig:polar_quiver(theta, r, u, v, { headwidth = { 0.8, 1.2 } })
 fig:errorbar(x, y, yerr, nil, { markeredgewidth = { 0.8, 1.4, 2 } })
 fig:stem(x, y, {
   markeredgewidth = { 0.8, 1.2, 1.8 },
+  markeredgealpha = 0.8, markeredgealphas = { 0.5, 0.7, 0.9 },
+  markerfillalpha = 0.7, markerfillalphas = { 0.4, 0.6, 0.8 },
+  markerangles = { 0, 15, 30 },
   markerfacecolor = { "#ffffff", "#fde68a" },
 })
 ```
 
 Polar errorbar `capsize`, Cartesian errorbar `markeredgewidth`, and stem
-`markeredgewidth`/`markerfacecolor` accept scalars or one value per point.
+`markeredgewidth`/`markerfacecolor` accept scalars or one value per point. Stem
+markers also accept `markeredgealpha(s)`, `markerfillalpha(s)`, and
+`markerangle(s)` for independent outline/fill opacity and rotation.
 Polar quiver `headwidth` accepts one ratio per vector.
 
 Bar layout controls are additive:
