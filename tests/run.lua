@@ -256,6 +256,7 @@ local test_files = {
   "test_violin_marker_styles.lua",
   "test_axes3d_scatter_styles.lua",
   "test_axes3d_line_markers.lua",
+  "test_ecdf_marker_arrays.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",

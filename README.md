@@ -286,9 +286,11 @@ fig:plot(x, y, {
 
 fig:errorbar(x, y, yerr, { errorevery = 3 })
 fig:ecdf(values, {
-  complementary = true, marker = "circle", markersize = 3,
-  markerfacecolor = "#ffffff", markeredgecolor = "#991b1b",
-  markeredgewidth = 1,
+  complementary = true,
+  markers = { "circle", "square" }, markersizes = { 3, 4 },
+  markerfacecolor = "#ffffff",
+  markeredgecolors = { "#991b1b", "#7c2d12" },
+  markeredgewidths = { 1, 2 }, markerangles = { 0, 15 },
 })
 ```
 
@@ -298,7 +300,9 @@ edge options apply to filled marker shapes. `errorevery` keeps every line
 vertex and marker but draws error bars only at the first point and every Nth
 point after it. `ecdf(..., { complementary = true })` plots `1 - F_n(x)`. ECDF markers accept
 the shared `marker`, `markersize`, `markerfacecolor`, `markeredgecolor`, and
-`markeredgewidth` options.
+`markeredgewidth` options; plural `markers`, `markersizes`,
+`markeredgecolors`, `markeredgewidths`, and `markerangles` arrays apply one
+value per point.
 
 Per-bar color lists, annotation boxes, label padding, pie distances, and empty
 hist2d cells are also available:
@@ -1744,7 +1748,7 @@ hexbin-count, image-extent/origin, contour-coordinate, minor-subdivision,
 horizontal-event, histogram-step, horizontal-box, image-colorbar, event-color,
 event-label, distribution-mean, bar-outline, broken-bar, pie-explode,
 histogram-outline, title-align, legend-location, legend-frame, marker-style,
-errorbar-stride, ecdf markers/complementary, per-bar-color, annotation-background,
+errorbar-stride, ecdf marker arrays/complementary, per-bar-color, annotation-background,
 label-padding, pie-distance, hist2d-empty, scatter-marker, annotation-rotation,
 error-stem-marker, event-linestyle, barh-hatch, scatter-alpha, stem-horizontal,
 quiver-uv, tick-style, hist-hatch, violin-horizontal, pie-rotation,

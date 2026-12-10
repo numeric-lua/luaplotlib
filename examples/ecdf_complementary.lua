@@ -31,15 +31,25 @@ for index = 1, 140 do
   values[index] = 5 + 1.4 * z
 end
 
+local ecdf_markers, ecdf_sizes, ecdf_edges = {}, {}, {}
+local ecdf_widths, ecdf_angles = {}, {}
+for index = 1, #values do
+  ecdf_markers[index] = index % 2 == 0 and "square" or "circle"
+  ecdf_sizes[index] = 2 + (index % 2)
+  ecdf_edges[index] = index % 2 == 0 and "#7c2d12" or "#991b1b"
+  ecdf_widths[index] = 1 + (index % 2)
+  ecdf_angles[index] = (index % 2) * 15
+end
+
 local fig = plt.figure({ width = 780, height = 480 })
 fig:ecdf(values, {
   complementary = true,
   label = "P(X > x)",
   color = "#d62728",
   linewidth = 2.5,
-  marker = "circle", markersize = 3,
-  markerfacecolor = "#ffffff", markeredgecolor = "#991b1b",
-  markeredgewidth = 1,
+  markers = ecdf_markers, markersizes = ecdf_sizes,
+  markerfacecolor = "#ffffff", markeredgecolors = ecdf_edges,
+  markeredgewidths = ecdf_widths, markerangles = ecdf_angles,
 })
 fig:title("Complementary empirical CDF")
 fig:xlabel("x")

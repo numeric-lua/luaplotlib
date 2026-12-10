@@ -47,6 +47,8 @@
   `markerangle`, and `markerangles`.
 - 3-D line markers accept per-point `sizes`, `markeredgecolors`,
   `markeredgewidths`, `markeredgealphas`, and `markerangle(s)`.
+- `fig:ecdf` markers accept per-point `markers`, `markersizes`,
+  `markeredgecolors`, `markeredgewidths`, and `markerangles`.
 
 ## [4.31.0] — 2026-12-07
 

@@ -1161,8 +1161,14 @@ ecdf_markers=$(grep -o 'class="marker"' "$ECDF" | wc -l | tr -d ' ')
   fail "$ECDF should mark its samples"
 grep -q 'class="marker"[^>]*fill="#ffffff"' "$ECDF" ||
   fail "$ECDF markers should use a white face"
-grep -q 'class="marker"[^>]*stroke="#991b1b" stroke-width="1"' "$ECDF" ||
+grep -q 'class="marker"[^>]*stroke="#991b1b" stroke-width="2"' "$ECDF" ||
   fail "$ECDF markers should use a styled outline"
+grep -q '<rect class="marker"' "$ECDF" ||
+  fail "$ECDF should mix square markers"
+grep -q 'class="marker"[^>]*stroke="#7c2d12" stroke-width="1"' "$ECDF" ||
+  fail "$ECDF should vary marker outlines"
+grep -q 'rotate(15 ' "$ECDF" ||
+  fail "$ECDF should rotate some markers"
 
 # Annotations with a background expose a box behind the text.
 ANNOTATIONS=examples/output/annotations.svg

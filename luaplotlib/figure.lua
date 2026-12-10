@@ -382,6 +382,11 @@ local ECDF_OPTIONS = {
   markerfacecolor = true,
   markeredgecolor = true,
   markeredgewidth = true,
+  markers = true,
+  markersizes = true,
+  markeredgecolors = true,
+  markeredgewidths = true,
+  markerangles = true,
 }
 
 local STEM_OPTIONS = {
@@ -3628,6 +3633,56 @@ function Figure:ecdf(values, opts)
   if opts.markersize ~= nil then
     style.markersize = util.check_number(opts.markersize,
       "ecdf markersize", 0.1)
+  end
+  if opts.markers ~= nil then
+    local ecdf_markers, ecdf_marker = checked_markers(opts.markers, count,
+      "ecdf")
+    style.markers = ecdf_markers
+    style.marker = ecdf_marker
+  end
+  if opts.markersizes ~= nil then
+    if type(opts.markersizes) ~= "table" or #opts.markersizes ~= count then
+      fail("ecdf markersizes must match the number of points")
+    end
+    style.markersizes = {}
+    for index = 1, count do
+      style.markersizes[index] = util.check_number(opts.markersizes[index],
+        "ecdf markersizes[" .. index .. "]", 0.1)
+    end
+  end
+  if opts.markeredgecolors ~= nil then
+    if type(opts.markeredgecolors) ~= "table" or
+        #opts.markeredgecolors ~= count then
+      fail("ecdf markeredgecolors must match the number of points")
+    end
+    style.markeredgecolors = {}
+    for index = 1, count do
+      style.markeredgecolors[index] = util.check_color(
+        opts.markeredgecolors[index],
+        "ecdf markeredgecolors[" .. index .. "]")
+    end
+  end
+  if opts.markeredgewidths ~= nil then
+    if type(opts.markeredgewidths) ~= "table" or
+        #opts.markeredgewidths ~= count then
+      fail("ecdf markeredgewidths must match the number of points")
+    end
+    style.markeredgewidths = {}
+    for index = 1, count do
+      style.markeredgewidths[index] = util.check_number(
+        opts.markeredgewidths[index],
+        "ecdf markeredgewidths[" .. index .. "]", 0)
+    end
+  end
+  if opts.markerangles ~= nil then
+    if type(opts.markerangles) ~= "table" or #opts.markerangles ~= count then
+      fail("ecdf markerangles must match the number of points")
+    end
+    style.markerangles = {}
+    for index = 1, count do
+      style.markerangles[index] = util.check_number(opts.markerangles[index],
+        "ecdf markerangles[" .. index .. "]")
+    end
   end
   checked_marker_style(opts, "ecdf", style)
   self._series[#self._series + 1] = {

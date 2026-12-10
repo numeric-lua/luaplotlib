@@ -1119,9 +1119,13 @@ local function render_line(series, map_x, map_y, buf)
         marker_outline = string.format(' stroke="%s" stroke-width="%s"%s',
           marker_edge, util.fmt(edge_width), marker_stroke_opacity)
       end
-      buf[#buf + 1] = markers.svg(style.marker, "marker",
+      local marker_name = style.markers and style.markers[i] or
+        style.marker or "circle"
+      local marker_angle = style.markerangles and style.markerangles[i] or
+        style.markerangle or 0
+      buf[#buf + 1] = markers.svg(marker_name, "marker",
         map_x(series.x[i]), map_y(series.y[i]), marker_size,
-        marker_fill, marker_opacity, marker_outline)
+        marker_fill, marker_opacity, marker_outline, marker_angle)
     end
   end
 
