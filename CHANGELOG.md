@@ -40,6 +40,9 @@
   `shadow_offsets`, `shadow_edgecolors`, and `shadow_edgewidths`.
 - `fig:boxplot` fliers accept `flier_edgecolor(s)`, `flier_edgewidth`,
   `flier_alpha(s)`, and `flier_markerangle(s)`.
+- `fig:violinplot` extrema markers accept `extremamarker`,
+  `extremaedgecolors`, and `extremaalphas`; mean markers accept
+  `meanmarkeredgecolors` and `meanmarkerangles`.
 
 ## [4.31.0] — 2026-12-07
 

@@ -1161,6 +1161,8 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `whiskerwidth` | number ≥ 0 or one per sample | body width |
 | `capwidth` | number ≥ 0 or one per sample | body width |
 | `meanmarker` | marker name or one per sample | `"circle"` |
+| `meanmarkeredgecolors` | one outline color per sample | no outline |
+| `meanmarkerangles` | one angle per sample, degrees | `0` |
 | `meansize` | number > 0 or one per sample | `3` |
 | `color`, `label` | series style | palette / no legend entry |
 
@@ -1242,6 +1244,9 @@ each sample's extrema and normalized to the widest body.
 | `medianwidth` | number ≥ 0 or one per sample | `2` |
 | `quartilewidth` | number ≥ 0 or one per sample | `1` |
 | `extremaedgewidth` | number ≥ 0 or one per sample | no outline |
+| `extremamarker` | marker name or one per sample | `"circle"` |
+| `extremaedgecolors` | one outline color per sample | `extremacolor` |
+| `extremaalphas` | one opacity per sample | `1` |
 | `meanmarker` | marker name or one per sample | `"circle"` |
 | `meansize` | number > 0 or one per sample | `3` |
 
@@ -1249,12 +1254,13 @@ each sample's extrema and normalized to the widest body.
 `alpha`/`edgecolors`/`linewidth`/`linestyle`/`mediancolor`/`meanlinecolor`/
 `quartilecolor`/`centercolor`/`centerwidth`/`extremacolor`/`extremasize`/
 `meancolor`/`medianwidth`/`quartilewidth`/`extremaedgewidth`/`meanmarker`/
-`meansize` may be one value or one per sample. Each violin is a separate
+`meansize`/`extremamarker`/`extremaedgecolors`/`extremaalphas`/
+`meanmarkeredgecolors`/`meanmarkerangles` may be one value or one per sample. Each violin is a separate
 series with class `series-violin` and exposes `data-width`. Bodies are
 `violin-body` polygons; medians are `violin-median` lines, quartiles are
 `violin-quartile` lines (dashed by default), the center is a `violin-center`
 line, and
-sample extrema are `violin-extrema` circles. With `showmeans = true`, each
+sample extrema are `violin-extrema` markers (circle by default). With `showmeans = true`, each
 violin gains a `violin-mean-marker` circle at its mean; `meanline = true`
 draws a dashed `violin-mean-line` across the body instead. Component line
 styles accept solid/dashed/dotted, `bodyalpha` overrides only the body fill

@@ -449,6 +449,11 @@ local VIOLIN_OPTIONS = {
   extremacolor = true,
   extremasize = true,
   extremaedgewidth = true,
+  extremamarker = true,
+  extremaedgecolors = true,
+  extremaalphas = true,
+  meanmarkeredgecolors = true,
+  meanmarkerangles = true,
   meancolor = true,
   medianwidth = true,
   quartilewidth = true,
@@ -8108,6 +8113,17 @@ function Figure:violinplot(values, opts)
     "violinplot meansize", 3, function(value, name)
       return util.check_number(value, name, 0.1)
     end)
+  local extremamarkers, extremamarker = optional_per_sample(
+    opts.extremamarker, "violinplot extremamarker", "circle", checked_marker)
+  local extremaedgecolors = optional_per_sample(opts.extremaedgecolors,
+    "violinplot extremaedgecolors", nil, util.check_color)
+  local extremaalphas, extremaalpha = optional_per_sample(opts.extremaalphas,
+    "violinplot extremaalphas", 1, util.check_alpha)
+  local meanmarkeredgecolors = optional_per_sample(opts.meanmarkeredgecolors,
+    "violinplot meanmarkeredgecolors", nil, util.check_color)
+  local meanmarkerangles, meanmarkerangle = optional_per_sample(
+    opts.meanmarkerangles, "violinplot meanmarkerangles", 0,
+    function(value, name) return util.check_number(value, name) end)
 
   local ticks = {}
   for index = 1, sample_count do
@@ -8241,6 +8257,16 @@ function Figure:violinplot(values, opts)
       (opts.extremaedgewidth ~= nil and extremaedgewidth) or nil
     style.meanmarker = meanmarkers and meanmarkers[index] or meanmarker
     style.meansize = meansizes and meansizes[index] or meansize
+    style.extremamarker = extremamarkers and extremamarkers[index] or
+      extremamarker
+    style.extremaedgecolor = extremaedgecolors and
+      extremaedgecolors[index] or nil
+    style.extremaalpha = extremaalphas and extremaalphas[index] or
+      extremaalpha
+    style.meanmarkeredgecolor = meanmarkeredgecolors and
+      meanmarkeredgecolors[index] or nil
+    style.meanmarkerangle = meanmarkerangles and
+      meanmarkerangles[index] or meanmarkerangle
     style.medianlinestyle = medianlinestyles and
       medianlinestyles[index] or medianlinestyle
     style.quartilelinestyle = quartilelinestyles and

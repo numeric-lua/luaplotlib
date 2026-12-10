@@ -640,13 +640,20 @@ fig:violinplot(samples, {
   centerwidth = { 1, 2 },
   extremacolor = { "#b91c1c", "#047857" },
   extremasize = { 2, 5 },
+  extremamarker = { "circle", "square", "diamond" },
+  extremaedgecolors = { "#7f1d1d", "#065f46", "#4c1d95" },
+  extremaalphas = { 0.6, 0.8, 1 },
   meancolor = { "#1d4ed8", "#0f766e" },
+  meanmarkeredgecolors = { "#0f172a", "#1e293b", "#334155" },
+  meanmarkerangles = { 0, 15, 30 },
 })
 ```
 
 `centercolor`/`centerwidth` style the min-to-max center line;
-`extremacolor`/`extremasize` style the extrema circles; `meancolor` styles the
-mean marker when `meanline = false`. `medianwidth`, `quartilewidth`, and
+`extremacolor`/`extremasize` style the extrema markers; `meancolor` styles the
+mean marker when `meanline = false`. Extrema markers also accept
+`extremamarker`, `extremaedgecolors`, and `extremaalphas`; mean markers accept
+`meanmarkeredgecolors` and `meanmarkerangles`. `medianwidth`, `quartilewidth`, and
 `extremaedgewidth` set summary stroke widths, while `meanmarker`/`meansize`
 shape the mean marker.
 

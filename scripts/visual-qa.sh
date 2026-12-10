@@ -1635,10 +1635,12 @@ violin_extrema_colors=$(grep -o 'class="violin-extrema"[^>]*fill="[^"]*"' "$VIOL
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_extrema_colors" -eq 3 ] ||
   fail "$VIOLIN should vary extrema colors"
-violin_extrema_sizes=$(grep -o 'class="violin-extrema"[^>]*r="[^"]*"' "$VIOLIN" |
-  sed -E 's/.*r="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
-[ "$violin_extrema_sizes" -eq 3 ] ||
-  fail "$VIOLIN should vary extrema sizes"
+violin_extrema_shapes=$(grep -oE '<(circle|rect|polygon) class="violin-extrema"' "$VIOLIN" |
+  sort -u | wc -l | tr -d ' ')
+[ "$violin_extrema_shapes" -eq 3 ] ||
+  fail "$VIOLIN should use three extrema marker shapes"
+grep -q 'class="violin-extrema"[^>]*fill-opacity="0.6"' "$VIOLIN" ||
+  fail "$VIOLIN should fade extrema markers"
 violin_median_widths=$(grep -o 'class="violin-median"[^>]*stroke-width="[^"]*"' "$VIOLIN" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_median_widths" -eq 3 ] ||

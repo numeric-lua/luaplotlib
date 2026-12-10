@@ -253,6 +253,7 @@ local test_files = {
   "test_legend_frame_handle_styles.lua",
   "test_pie_shadow_arrays.lua",
   "test_boxplot_flier_styles.lua",
+  "test_violin_marker_styles.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",
