@@ -1006,6 +1006,10 @@ function M.from_figure(figure)
       copy.flier_marker = series.flier_marker or "circle"
       copy.flier_size = series.flier_size or 3
       copy.flier_color = series.flier_color
+      copy.flier_edgecolor = series.flier_edgecolor
+      copy.flier_edgewidth = series.flier_edgewidth
+      copy.flier_alpha = series.flier_alpha or 1
+      copy.flier_markerangle = series.flier_markerangle or 0
       copy.notch = series.notch and true or false
       copy.notch_low = series.notch_low
       copy.notch_high = series.notch_high

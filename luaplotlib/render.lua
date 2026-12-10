@@ -2807,12 +2807,21 @@ local function render_box(series, map_x, map_y, buf)
     local flier_marker = series.flier_marker or "circle"
     local flier_size = series.flier_size or 3
     local flier_color = series.flier_color or "#ffffff"
-    local outline = string.format(' stroke="%s" stroke-width="1.5"', edge)
+    local flier_edge = series.flier_edgecolor or edge
+    local flier_width = series.flier_edgewidth or 1.5
+    local flier_alpha = series.flier_alpha or 1
+    local flier_angle = series.flier_markerangle or 0
+    local flier_opacity = flier_alpha < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(flier_alpha)) or ""
+    local outline_opacity = flier_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(flier_alpha)) or ""
+    local outline = string.format(' stroke="%s" stroke-width="%s"%s',
+      flier_edge, util.fmt(flier_width), outline_opacity)
     for _, value in ipairs(series.outliers) do
       local x = horizontal and map_x(value) or center
       local y = horizontal and center or map_y(value)
       buf[#buf + 1] = markers.svg(flier_marker, "box-outlier",
-        x, y, flier_size, flier_color, "", outline)
+        x, y, flier_size, flier_color, flier_opacity, outline, flier_angle)
     end
   end
   buf[#buf + 1] = '  </g>'

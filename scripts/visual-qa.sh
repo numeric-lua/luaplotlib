@@ -942,6 +942,12 @@ box_flier_colors=$(grep -o 'class="box-outlier"[^>]*fill="[^"]*"' "$BOX_H" |
   fail "$BOX_H should vary flier colors"
 grep -q '<rect class="box-outlier"' "$BOX_H" ||
   fail "$BOX_H should draw square fliers"
+grep -q 'class="box-outlier"[^>]*stroke="#0f172a" stroke-width="1" stroke-opacity="0.5"' "$BOX_H" ||
+  fail "$BOX_H should style flier outlines"
+grep -q 'class="box-outlier"[^>]*fill-opacity="0.75"' "$BOX_H" ||
+  fail "$BOX_H should fade fliers"
+grep -q 'rotate(30 ' "$BOX_H" ||
+  fail "$BOX_H should rotate flier markers"
 grep -q '<polygon class="box-outlier"' "$BOX_H" ||
   fail "$BOX_H should draw diamond fliers"
 box_widths=$(grep -o 'class="series series-box"[^>]*data-width="[^"]*"' "$BOX_H" |

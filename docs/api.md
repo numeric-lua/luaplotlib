@@ -1131,6 +1131,13 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `flier_marker` | marker name or one per sample | `"circle"` |
 | `flier_markersize` | number > 0 or one per sample | `3` |
 | `flier_color` | color string or one per sample | box edge color |
+| `flier_edgecolor` | color string | box edge color |
+| `flier_edgecolors` | one outline color per sample | `flier_edgecolor` |
+| `flier_edgewidth` | number ≥ 0 or one per sample | `1.5` |
+| `flier_alpha` | number in [0, 1] | `1` |
+| `flier_alphas` | one opacity per sample | `flier_alpha` |
+| `flier_markerangle` | number, degrees | `0` |
+| `flier_markerangles` | one angle per sample | `flier_markerangle` |
 | `showbox`, `showwhiskers`, `showcaps` | boolean | `true` |
 | `colors` | one color per sample | `color` |
 | `edgecolors` | one outline color per sample | sample color |
@@ -1172,7 +1179,8 @@ that mapping, put the category labels on the y axis, and carry
 use `whis` (default 1.5×IQR): the lower whisker reaches the smallest sample value
 at or above the lower fence and the upper whisker reaches the largest value at
 or below the upper fence; values outside the fences become `box-outlier`
-circles. `showfliers = false` hides outlier markers and excludes them from
+circles. Flier outlines, opacity, and rotation are independently configurable;
+`showfliers = false` hides outlier markers and excludes them from
 automatic ranges while keeping the outlier array in scenes. `notch = true`
 replaces the box with a `box-notch` polygon narrowed
 around the median by `1.57 * IQR / sqrt(n)`, clamped to the quartiles.

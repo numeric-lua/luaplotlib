@@ -1183,6 +1183,10 @@ fig:boxplot(samples, {
   flier_marker = { "circle", "square", "diamond" },
   flier_markersize = { 3, 5, 7 },
   flier_color = { "#1e3a8a", "#7c2d12", "#14532d" },
+  flier_edgecolors = { "#0f172a", "#991b1b", "#065f46" },
+  flier_edgewidth = { 1, 2, 3 },
+  flier_alphas = { 0.5, 0.75, 1 },
+  flier_markerangles = { 0, 15, 30 },
 })
 ```
 

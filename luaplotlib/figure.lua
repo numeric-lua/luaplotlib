@@ -675,6 +675,13 @@ local BOX_OPTIONS = {
   flier_marker = true,
   flier_markersize = true,
   flier_color = true,
+  flier_edgecolor = true,
+  flier_edgecolors = true,
+  flier_edgewidth = true,
+  flier_alpha = true,
+  flier_alphas = true,
+  flier_markerangle = true,
+  flier_markerangles = true,
   colors = true,
   edgecolors = true,
   alpha = true,
@@ -7566,6 +7573,59 @@ function Figure:boxplot(values, opts)
     flier_colors = {}
     for index = 1, #samples do flier_colors[index] = color end
   end
+  local function flier_option_array(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #samples then
+      fail("boxplot " .. name .. " must match the number of samples")
+    end
+    local out = {}
+    for index = 1, #samples do
+      out[index] = checker(value[index],
+        "boxplot " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
+  local flier_edgecolors = flier_option_array(opts.flier_edgecolors,
+    "flier_edgecolors", util.check_color)
+  local flier_edgecolor
+  if opts.flier_edgecolor ~= nil then
+    flier_edgecolor = util.check_color(opts.flier_edgecolor,
+      "boxplot flier_edgecolor")
+  end
+  local flier_edgewidths
+  if type(opts.flier_edgewidth) == "table" then
+    flier_edgewidths = flier_option_array(opts.flier_edgewidth,
+      "flier_edgewidth", function(value, name)
+        return util.check_number(value, name, 0)
+      end)
+  end
+  local flier_edgewidth
+  if flier_edgewidths ~= nil then
+    flier_edgewidth = flier_edgewidths[1]
+  elseif opts.flier_edgewidth ~= nil then
+    flier_edgewidth = util.check_number(opts.flier_edgewidth,
+      "boxplot flier_edgewidth", 0)
+  end
+  local flier_alpha = 1
+  if opts.flier_alpha ~= nil then
+    flier_alpha = util.check_alpha(opts.flier_alpha, "boxplot flier_alpha")
+  end
+  local flier_alphas = flier_option_array(opts.flier_alphas,
+    "flier_alphas", util.check_alpha)
+  local flier_markerangles
+  if type(opts.flier_markerangles) == "table" then
+    flier_markerangles = flier_option_array(opts.flier_markerangles,
+      "flier_markerangles", function(value, name)
+        return util.check_number(value, name)
+      end)
+  end
+  local flier_markerangle = 0
+  if flier_markerangles ~= nil then
+    flier_markerangle = flier_markerangles[1]
+  elseif opts.flier_markerangle ~= nil then
+    flier_markerangle = util.check_number(opts.flier_markerangle,
+      "boxplot flier_markerangle")
+  end
   local color = opts.color and util.check_color(opts.color, "boxplot color") or
     colors.next(self._color_serial)
   if opts.color == nil then self._color_serial = self._color_serial + 1 end
@@ -7626,6 +7686,13 @@ function Figure:boxplot(values, opts)
       flier_marker = flier_markers and flier_markers[index] or flier_marker,
       flier_size = flier_sizes and flier_sizes[index] or flier_size,
       flier_color = flier_colors and flier_colors[index] or nil,
+      flier_edgecolor = flier_edgecolors and flier_edgecolors[index] or
+        flier_edgecolor,
+      flier_edgewidth = flier_edgewidths and flier_edgewidths[index] or
+        flier_edgewidth,
+      flier_alpha = flier_alphas and flier_alphas[index] or flier_alpha,
+      flier_markerangle = flier_markerangles and
+        flier_markerangles[index] or flier_markerangle,
       orientation = orientation, mean = mean,
       showmeans = showmeans, meanline = meanline,
       notch = notch, notch_low = notch_low, notch_high = notch_high,
