@@ -51,6 +51,8 @@
   `markeredgecolors`, `markeredgewidths`, and `markerangles`.
 - `fig:stem` markers accept `markeredgealpha(s)`, `markerfillalpha(s)`, and
   `markerangle(s)`.
+- `fig:errorbar` markers accept `markeredgealpha(s)`, `markerfillalpha(s)`, and
+  `markerangles`.
 
 ## [4.31.0] — 2026-12-07
 

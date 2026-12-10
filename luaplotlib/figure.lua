@@ -117,6 +117,11 @@ local POLAR_ERRORBAR_OPTIONS = {
   markerfacecolor = true,
   markeredgecolor = true,
   markeredgewidth = true,
+  markeredgealpha = true,
+  markeredgealphas = true,
+  markerfillalpha = true,
+  markerfillalphas = true,
+  markerangles = true,
   alpha = true,
   capsize = true,
   elinewidth = true,
@@ -733,6 +738,11 @@ local ERRORBAR_OPTIONS = {
   markerfacecolor = true,
   markeredgecolor = true,
   markeredgewidth = true,
+  markeredgealpha = true,
+  markeredgealphas = true,
+  markerfillalpha = true,
+  markerfillalphas = true,
+  markerangles = true,
   alpha = true,
   capsize = true,
   elinewidth = true,
@@ -8530,6 +8540,22 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
     end
     return out
   end
+  local markeredgealpha
+  if opts.markeredgealpha ~= nil then
+    markeredgealpha = util.check_alpha(opts.markeredgealpha,
+      "errorbar markeredgealpha")
+  end
+  local markeredgealphas = per_point_array(opts.markeredgealphas,
+    "markeredgealphas", util.check_alpha)
+  local markerfillalpha
+  if opts.markerfillalpha ~= nil then
+    markerfillalpha = util.check_alpha(opts.markerfillalpha,
+      "errorbar markerfillalpha")
+  end
+  local markerfillalphas = per_point_array(opts.markerfillalphas,
+    "markerfillalphas", util.check_alpha)
+  local markerangles = per_point_array(opts.markerangles, "markerangles",
+    function(value, name) return util.check_number(value, name) end)
   local elinestyles = per_point_array(opts.elinestyles, "elinestyles",
     function(value, name)
       if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
@@ -8681,6 +8707,11 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
     style.ecolor = style.color
   end
   style.ecolors = point_ecolors
+  style.markeredgealpha = markeredgealpha
+  style.markeredgealphas = markeredgealphas
+  style.markerfillalpha = markerfillalpha
+  style.markerfillalphas = markerfillalphas
+  style.markerangles = markerangles
 
   self._series[#self._series + 1] = {
     kind = "errorbar",

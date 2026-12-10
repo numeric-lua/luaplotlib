@@ -1098,14 +1098,15 @@ local function render_line(series, map_x, map_y, buf)
   end
 
   if draw_marker then
-    local marker_opacity = ""
-    local marker_stroke_opacity = ""
-    if style.alpha < 1 then
-      local alpha = util.fmt(style.alpha)
-      marker_opacity = string.format(' fill-opacity="%s"', alpha)
-      marker_stroke_opacity = string.format(' stroke-opacity="%s"', alpha)
-    end
     for _, i in ipairs(marker_indices) do
+      local fill_alpha = style.markerfillalphas and
+        style.markerfillalphas[i] or style.markerfillalpha or style.alpha
+      local edge_alpha = style.markeredgealphas and
+        style.markeredgealphas[i] or style.markeredgealpha or style.alpha
+      local marker_opacity = fill_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(fill_alpha)) or ""
+      local marker_stroke_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
       local marker_size = style.markersizes and style.markersizes[i] or
         style.markersize
       local marker_fill = style.markerfacecolors and

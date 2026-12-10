@@ -598,6 +598,11 @@ upper sides.
 | `markerfacecolor` | color string | series color |
 | `markeredgecolor` | color string | no outline |
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
+| `markeredgealpha` | number in [0, 1] | `alpha` |
+| `markeredgealphas` | per-point outline opacity | `markeredgealpha` |
+| `markerfillalpha` | number in [0, 1] | `alpha` |
+| `markerfillalphas` | per-point fill opacity | `markerfillalpha` |
+| `markerangles` | per-point marker rotations, degrees | `0` |
 | `alpha` | number in [0, 1] | `1` |
 | `capsize` | number ≥ 0 or per-point array, in SVG user units | `4` |
 | `elinewidth` | number ≥ 0 or per-point array | `1` |
@@ -626,7 +631,8 @@ track the upper side for compatibility, and `yerr_asymmetric`/
 `errorbar(x, y, yerr, opts)` is accepted when the fourth argument is an options
 table; an asymmetric `xerr` table in that position is treated as error data.
 Errorbar markers accept the same `markerfacecolor`, `markeredgecolor`, and
-`markeredgewidth` options as line markers. `errorevery = n` keeps every line
+`markeredgewidth` options as line markers. Marker outline/fill opacity and
+rotation are independently configurable per point. `errorevery = n` keeps every line
 vertex and marker but draws error bars only at
 the first point and every nth point after it. The group exposes
 `data-errorevery`, `data-error-points`, and limit flags; scenes export
@@ -1966,7 +1972,7 @@ includes, but is not limited to:
 - invalid per-bin histogram colors/hatches/styles/opacity arrays
 - invalid histogram value-label colors, sizes, weights, formats, scalar/per-bin rotations, or backgrounds
 - invalid stackplot per-series opacity, edge, width, style, or hatch arrays
-- invalid errorbar error styles/caps/opacity or per-point marker color arrays
+- invalid errorbar error styles/caps/opacity or per-point marker color/opacity/rotation arrays
 - invalid polar errorbar error styles/caps/opacity or marker color arrays
 - invalid polar bar value-label colors, sizes, weights, formats, opacity, or offsets
 - invalid polar bar per-bar outline styles/opacity or label color arrays

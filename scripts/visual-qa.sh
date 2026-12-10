@@ -1092,6 +1092,10 @@ printf '%s\n' "$errorbar_marker" | grep -q 'fill="#ffffff"' ||
   fail "$ERRORBAR markers should have a white face"
 printf '%s\n' "$errorbar_marker" | grep -q 'stroke="#1f77b4"' ||
   fail "$ERRORBAR markers should have a blue edge"
+grep -q 'class="marker"[^>]*stroke-opacity="0.4"' "$ERRORBAR" ||
+  fail "$ERRORBAR should fade marker outlines"
+grep -q 'class="marker"[^>]*fill-opacity="0.3"' "$ERRORBAR" ||
+  fail "$ERRORBAR should fade marker fills"
 errorbar_sizes=$(grep -o 'class="marker"[^>]*r="[^"]*"' "$ERRORBAR" |
   sed -E 's/.*r="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$errorbar_sizes" -ge 2 ] ||
