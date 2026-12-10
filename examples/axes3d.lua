@@ -106,7 +106,11 @@ fig:plot({ -1.2, -0.6, 0, 0.6 }, { 1.15, 1.2, 1.25, 1.3 },
     linestyles = { "solid", "dashed", "dotted", "solid" },
     alpha = { 0.55, 0.7, 0.85, 1 },
     markers = { "circle", "square", "diamond", "triangle" },
-    markersize = 4,
+    markersize = 4, sizes = { 2, 7, 5, 9 },
+    markeredgecolors = { "#7f1d1d", "#9a3412", "#3f6212", "#115e59" },
+    markeredgewidths = { 1, 2, 3, 4 },
+    markeredgealphas = { 0.4, 0.6, 0.8, 1 },
+    markerangles = { 0, 15, 30, 45 },
   })
 fig:scatter({ -0.6, 0, 0.6 }, { -0.6, 0, 0.6 }, { 0.7, 1.1, 1.4 }, {
   colors = { "#d62728", "#f59e0b", "#10b981" },

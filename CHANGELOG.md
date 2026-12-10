@@ -45,6 +45,8 @@
   `meanmarkeredgecolors` and `meanmarkerangles`.
 - 3-D scatter accepts per-point `edgewidth`, `edgealphas`, `fillalphas`,
   `markerangle`, and `markerangles`.
+- 3-D line markers accept per-point `sizes`, `markeredgecolors`,
+  `markeredgewidths`, `markeredgealphas`, and `markerangle(s)`.
 
 ## [4.31.0] — 2026-12-07
 

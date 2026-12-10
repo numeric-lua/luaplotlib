@@ -599,6 +599,12 @@ grep -q '<polygon class="line3d-marker"' "$AXES3D" ||
   fail "$AXES3D should vary line marker shapes"
 grep -q 'class="line3d-marker"[^>]*fill-opacity="0.55"' "$AXES3D" ||
   fail "$AXES3D should fade line markers"
+grep -q 'class="line3d-marker"[^>]*stroke="#7f1d1d" stroke-width="1" stroke-opacity="0.4"' "$AXES3D" ||
+  fail "$AXES3D should outline line markers"
+grep -q 'class="line3d-marker"[^>]*width="14" height="14"' "$AXES3D" ||
+  fail "$AXES3D should size line markers per point"
+grep -q 'rotate(45 ' "$AXES3D" ||
+  fail "$AXES3D should rotate line markers"
 axes3d_line_colors=$(grep -o 'stroke="#[0-9a-f]*" stroke-width="[0-9.]*"' "$AXES3D" |
   sed -E 's/.*stroke="([^"]*)".*/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$axes3d_line_colors" -ge 8 ] ||

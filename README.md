@@ -1266,7 +1266,8 @@ fig:scatter(x, y, z, {
 `edgealphas`, `fillalphas`, and `markerangles` accept one value per point;
 `markerangle` sets the shared marker rotation.
 
-3-D curves accept per-point segment styles and optional markers:
+3-D curves accept per-point segment styles and optional markers, including
+per-point marker sizes, outlines, opacity, and rotation:
 
 ```lua
 fig:plot(x, y, z, {
@@ -1274,6 +1275,11 @@ fig:plot(x, y, z, {
   linewidths = { 2, 3, 4 },
   linestyles = { "solid", "dashed", "dotted" },
   alpha = { 0.55, 0.7, 0.85 },
+  sizes = { 2, 5, 8 },
+  markeredgecolors = { "#7f1d1d", "#9a3412", "#3f6212" },
+  markeredgewidths = { 1, 2, 3 },
+  markeredgealphas = { 0.4, 0.6, 0.8 },
+  markerangles = { 0, 15, 30 },
   markers = { "circle", "square", "diamond" },
   markersize = 4,
 })
