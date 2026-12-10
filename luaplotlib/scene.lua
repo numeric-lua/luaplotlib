@@ -58,6 +58,8 @@ local function copy_style(style)
     extremaedgecolor = style.extremaedgecolor,
     extremaalpha = style.extremaalpha or 1,
     meanmarkeredgecolor = style.meanmarkeredgecolor,
+    meanmarkeredgewidth = style.meanmarkeredgewidth or 1,
+    meanmarkeralpha = style.meanmarkeralpha or 1,
     meanmarkerangle = style.meanmarkerangle or 0,
     quartilecolor = style.quartilecolor,
     centercolor = style.centercolor,

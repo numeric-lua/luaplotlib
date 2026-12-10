@@ -723,6 +723,11 @@ local BOX_OPTIONS = {
   capwidth = true,
   meanmarker = true,
   meansize = true,
+  meanmarkeredgecolors = true,
+  meanmarkeredgewidths = true,
+  meanmarkeralphas = true,
+  meanmarkerangle = true,
+  meanmarkerangles = true,
   boxlinestyle = true,
   whiskerlinestyle = true,
   caplinestyle = true,
@@ -7757,6 +7762,27 @@ function Figure:boxplot(values, opts)
     "boxplot meansize", 3, function(value, name)
       return util.check_number(value, name, 0.1)
     end)
+  local meanmarkeredgecolors = optional_per_sample(opts.meanmarkeredgecolors,
+    "boxplot meanmarkeredgecolors", nil, util.check_color)
+  local meanmarkeredgewidths = optional_per_sample(opts.meanmarkeredgewidths,
+    "boxplot meanmarkeredgewidths", nil, function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local meanmarkeralphas, meanmarkeralpha = optional_per_sample(
+    opts.meanmarkeralphas, "boxplot meanmarkeralphas", 1, util.check_alpha)
+  local meanmarkerangles, meanmarkerangle = optional_per_sample(
+    opts.meanmarkerangles, "boxplot meanmarkerangles", 0,
+    function(value, name) return util.check_number(value, name) end)
+  if opts.meanmarkerangle ~= nil then
+    meanmarkerangle = util.check_number(opts.meanmarkerangle,
+      "boxplot meanmarkerangle")
+    if meanmarkerangles == nil then
+      meanmarkerangles = {}
+      for index = 1, #samples do
+        meanmarkerangles[index] = meanmarkerangle
+      end
+    end
+  end
   local flier_markers, flier_sizes, flier_colors
   local flier_marker = "circle"
   if type(opts.flier_marker) == "table" then
@@ -7949,6 +7975,14 @@ function Figure:boxplot(values, opts)
           (opts.capwidth ~= nil and capwidth) or nil,
         meanmarker = meanmarkers and meanmarkers[index] or meanmarker,
         meansize = meansizes and meansizes[index] or meansize,
+        meanmarkeredgecolor = meanmarkeredgecolors and
+          meanmarkeredgecolors[index] or nil,
+        meanmarkeredgewidth = meanmarkeredgewidths and
+          meanmarkeredgewidths[index] or 1,
+        meanmarkeralpha = meanmarkeralphas and meanmarkeralphas[index] or
+          meanmarkeralpha,
+        meanmarkerangle = meanmarkerangles and
+          meanmarkerangles[index] or meanmarkerangle,
         boxlinestyle = boxlinestyles and boxlinestyles[index] or
           boxlinestyle,
         whiskerlinestyle = whiskerlinestyles and

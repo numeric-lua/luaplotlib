@@ -2670,6 +2670,18 @@ local function render_box(series, map_x, map_y, buf)
   local meanmarker = series.style.meanmarker or "circle"
   local meansize = series.style.meansize or 3
   local mean_marker_color = series.style.meancolor or edge
+  local mean_alpha = series.style.meanmarkeralpha or 1
+  local mean_fill_opacity = mean_alpha < 1 and
+    string.format(' fill-opacity="%s"', util.fmt(mean_alpha)) or ""
+  local mean_edge = series.style.meanmarkeredgecolor
+  local mean_outline = ""
+  if mean_edge ~= nil then
+    local edge_opacity = mean_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(mean_alpha)) or ""
+    mean_outline = string.format(' stroke="%s" stroke-width="%s"%s', mean_edge,
+      util.fmt(series.style.meanmarkeredgewidth or 1), edge_opacity)
+  end
+  local mean_angle = series.style.meanmarkerangle or 0
   local horizontal = series.orientation == "horizontal"
   local half = series.width / 2
   local low_position = series.position - half
@@ -2820,10 +2832,12 @@ local function render_box(series, map_x, map_y, buf)
       end
     elseif horizontal then
       buf[#buf + 1] = markers.svg(meanmarker, "box-mean-marker",
-        mean_screen, center, meansize, mean_marker_color, "", "")
+        mean_screen, center, meansize, mean_marker_color, mean_fill_opacity,
+        mean_outline, mean_angle)
     else
       buf[#buf + 1] = markers.svg(meanmarker, "box-mean-marker",
-        center, mean_screen, meansize, mean_marker_color, "", "")
+        center, mean_screen, meansize, mean_marker_color, mean_fill_opacity,
+        mean_outline, mean_angle)
     end
   end
 

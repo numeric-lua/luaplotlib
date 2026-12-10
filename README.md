@@ -612,7 +612,9 @@ fig:boxplot(samples, {
 `meanlinecolor` override the median and mean-line colors; `capstyle` controls
 whisker end caps. `medianwidth`, `whiskerwidth`, and `capwidth` set those
 strokes independently; `meanmarker` and `meansize` shape the mean marker when
-`meanline = false`.
+`meanline = false`. Mean markers also accept per-sample
+`meanmarkeredgecolors`, `meanmarkeredgewidths`, `meanmarkeralphas`, and
+`meanmarkerangles`, plus a scalar `meanmarkerangle` fallback.
 
 Violin outlines and summary marks accept the same per-sample treatment:
 

@@ -1190,14 +1190,18 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `capwidth` | number ≥ 0 or one per sample | body width |
 | `meanmarker` | marker name or one per sample | `"circle"` |
 | `meanmarkeredgecolors` | one outline color per sample | no outline |
-| `meanmarkerangles` | one angle per sample, degrees | `0` |
+| `meanmarkeredgewidths` | one outline width per sample | `1` |
+| `meanmarkeralphas` | one opacity per sample | `1` |
+| `meanmarkerangle` | number, degrees | `0` |
+| `meanmarkerangles` | one angle per sample, degrees | `meanmarkerangle` |
 | `meansize` | number > 0 or one per sample | `3` |
 | `color`, `label` | series style | palette / no legend entry |
 
 `width`, `colors`, `edgecolors`, `alpha`, `linewidth`, `linestyle`,
 `mediancolor`, `meanlinecolor`, `capstyle`, `medianwidth`, `whiskerwidth`,
-`capwidth`, `meanmarker`, and `meansize` may be one scalar or one value per
-sample;
+`capwidth`, `meanmarker`, `meansize`, `meanmarkeredgecolors`,
+`meanmarkeredgewidths`, `meanmarkeralphas`, and `meanmarkerangles` may be one
+scalar or one value per sample;
 `alpha` scales each filled box body against the normal quarter opacity;
 `boxalpha` overrides that body opacity directly. Component line styles accept
 solid/dashed/dotted and fall back to `linestyle`; their plural arrays accept one
@@ -1975,7 +1979,7 @@ includes, but is not limited to:
 - invalid bar value-label rotation or background settings
 - invalid title, axis-label, shared axis/tick-label, or legend text styles/opacity
 - invalid broken_barh per-range colors/hatches/styles/opacity arrays
-- invalid boxplot outline/summary widths, marker names, or colors
+- invalid boxplot outline/summary widths, mean-marker arrays, marker names, or colors
 - invalid violin outline/summary widths, marker names, or colors
 - invalid stem per-point color/style/marker/opacity/rotation arrays
 - invalid per-bin histogram colors/hatches/styles/opacity arrays

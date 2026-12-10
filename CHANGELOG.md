@@ -56,6 +56,8 @@
 - `fig:polar_errorbar` markers accept the same opacity and rotation options.
 - `fig:polar` lines accept per-point `markers`, `markersize`,
   `markeredgecolors`, `markeredgewidths`, and `markerangle(s)`.
+- `fig:boxplot` mean markers accept `meanmarkeredgecolors`,
+  `meanmarkeredgewidths`, `meanmarkeralphas`, and `meanmarkerangle(s)`.
 
 ## [4.31.0] — 2026-12-07
 
