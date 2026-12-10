@@ -1970,7 +1970,7 @@ includes, but is not limited to:
 - non-positive 3-D distance, box-aspect values, or series sizes
 - invalid 3-D line styles, marker names, opacity, tick counts, or box flags
 - invalid 3-D title/label/tick sizes, colors, weights, or box widths
-- invalid 3-D per-point line/scatter arrays, per-row surface style arrays, box styles, text styles, or non-positive sizes
+- invalid 3-D per-point line/scatter marker arrays, per-row surface style arrays, box styles, text styles, or non-positive sizes
 - invalid Cartesian spine styles, tick widths/lengths, minor ticks, or label padding
 - invalid polar frame/grid colors, widths, styles, opacity, or tick typography
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
@@ -2149,9 +2149,11 @@ positive x/y/z scale factors. `opts.nticks` (2–10, default `5`) controls the
 tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `plot` accepts `linewidth`/`linestyle` plus per-point `colors`, `linewidths`,
 `linestyles`, `alpha`, `markers`, and `markersize`; `scatter` accepts `markersize`,
-`marker`, `colors`, `sizes`, `markers`, `alpha`, `edgecolors`, and `edgewidth`,
-and `surface`/`mesh` accept a wireframe `linewidth` and `alpha`. Scatter color,
-size, marker, alpha, and edge-color arrays must match the point count. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
+`marker`, `colors`, `sizes`, `markers`, `alpha`, `edgecolors`, `edgewidth`,
+`edgealphas`, `fillalphas`, `markerangle`, and `markerangles`, and
+`surface`/`mesh` accept a wireframe `linewidth` and `alpha`. Scatter color,
+size, marker, alpha, edge-color, width, opacity, and angle arrays must match the
+point count. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
 per-series style fields.
 
 `surface` and its `mesh` alias accept independent row and column wireframe

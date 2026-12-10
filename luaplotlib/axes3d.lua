@@ -211,15 +211,80 @@ function Axes3D:scatter(x, y, z, opts)
     end
     edgecolor = edgecolors[1]
   end
+  local edgewidths
   local edgewidth = opts.edgewidth or 1
-  if type(edgewidth) ~= "number" or edgewidth < 0 then
+  if type(edgewidth) == "table" then
+    if #edgewidth ~= #xv then
+      error("scatter3 edgewidth must have one entry per point")
+    end
+    edgewidths = {}
+    for index = 1, #edgewidth do
+      local value = edgewidth[index]
+      if type(value) ~= "number" or value < 0 then
+        error("scatter3 edgewidth must be non-negative")
+      end
+      edgewidths[index] = value
+    end
+    edgewidth = edgewidths[1]
+  elseif type(edgewidth) ~= "number" or edgewidth < 0 then
     error("scatter3 edgewidth must be non-negative")
+  end
+  local markerangle = opts.markerangle or 0
+  if type(markerangle) ~= "number" then
+    error("scatter3 markerangle must be a number")
+  end
+  local markerangles = opts.markerangles
+  if markerangles ~= nil then
+    if #markerangles ~= #xv then
+      error("scatter3 markerangles must have one entry per point")
+    end
+    for index = 1, #markerangles do
+      if type(markerangles[index]) ~= "number" then
+        error("scatter3 markerangles must be numbers")
+      end
+    end
+    markerangle = markerangles[1]
+  end
+  local edgealphas
+  local edgealpha
+  if opts.edgealphas ~= nil then
+    if #opts.edgealphas ~= #xv then
+      error("scatter3 edgealphas must have one entry per point")
+    end
+    edgealphas = {}
+    for index = 1, #opts.edgealphas do
+      local value = opts.edgealphas[index]
+      if type(value) ~= "number" or value < 0 or value > 1 then
+        error("scatter3 edgealphas must be in [0, 1]")
+      end
+      edgealphas[index] = value
+    end
+    edgealpha = edgealphas[1]
+  end
+  local fillalphas
+  local fillalpha
+  if opts.fillalphas ~= nil then
+    if #opts.fillalphas ~= #xv then
+      error("scatter3 fillalphas must have one entry per point")
+    end
+    fillalphas = {}
+    for index = 1, #opts.fillalphas do
+      local value = opts.fillalphas[index]
+      if type(value) ~= "number" or value < 0 or value > 1 then
+        error("scatter3 fillalphas must be in [0, 1]")
+      end
+      fillalphas[index] = value
+    end
+    fillalpha = fillalphas[1]
   end
   self._series[#self._series + 1] = { kind = "scatter", x = xv, y = yv,
     z = zv, color = opts.color or "#ff7f0e", label = opts.label,
     markersize = markersize, markersizes = markersizes, marker = marker,
     markers = markers, colors = colors, alpha = alpha, alphas = alphas,
-    edgecolor = edgecolor, edgecolors = edgecolors, edgewidth = edgewidth }
+    edgecolor = edgecolor, edgecolors = edgecolors, edgewidth = edgewidth,
+    edgewidths = edgewidths, markerangle = markerangle,
+    markerangles = markerangles, edgealpha = edgealpha,
+    edgealphas = edgealphas, fillalpha = fillalpha, fillalphas = fillalphas }
   return self
 end
 
@@ -697,18 +762,25 @@ function Axes3D:to_svg()
         local size = s.markersizes and s.markersizes[i] or s.markersize or 3
         local marker = s.markers and s.markers[i] or s.marker or "circle"
         local alpha = s.alphas and s.alphas[i] or s.alpha or 1
-        local fill_opacity = alpha < 1 and
-          string.format(' fill-opacity="%s"', util.fmt(alpha)) or ""
-        local stroke_opacity = alpha < 1 and
-          string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
+        local fill_alpha = s.fillalphas and s.fillalphas[i] or
+          s.fillalpha or alpha
+        local edge_alpha = s.edgealphas and s.edgealphas[i] or
+          s.edgealpha or alpha
+        local fill_opacity = fill_alpha < 1 and
+          string.format(' fill-opacity="%s"', util.fmt(fill_alpha)) or ""
+        local stroke_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
         local edge = s.edgecolors and s.edgecolors[i] or s.edgecolor
         local outline = ""
         if edge ~= nil then
           outline = string.format(' stroke="%s" stroke-width="%s"%s',
-            edge, util.fmt(s.edgewidth or 1), stroke_opacity)
+            edge, util.fmt(s.edgewidths and s.edgewidths[i] or
+              s.edgewidth or 1), stroke_opacity)
         end
+        local angle = s.markerangles and s.markerangles[i] or
+          s.markerangle or 0
         add(markers.svg(marker, "scatter3d-marker", px, py, size, color,
-          fill_opacity, outline))
+          fill_opacity, outline, angle))
       else
         local color = s.colors and s.colors[i] or s.color
         local width = s.linewidths and s.linewidths[i] or s.linewidth or 2
@@ -834,7 +906,14 @@ function Axes3D:to_scene()
       marker = item.marker, markers = item.markers, colors = item.colors,
       linewidths = item.linewidths, linestyles = item.linestyles,
       alpha = item.alpha, alphas = item.alphas, edgecolor = item.edgecolor,
-      edgecolors = item.edgecolors, edgewidth = item.edgewidth }
+      edgecolors = item.edgecolors, edgewidth = item.edgewidth,
+      edgewidths = item.edgewidths and copy1d(item.edgewidths) or nil,
+      markerangle = item.markerangle or 0,
+      markerangles = item.markerangles and copy1d(item.markerangles) or nil,
+      edgealpha = item.edgealpha or 1,
+      edgealphas = item.edgealphas and copy1d(item.edgealphas) or nil,
+      fillalpha = item.fillalpha or 1,
+      fillalphas = item.fillalphas and copy1d(item.fillalphas) or nil }
     if item.kind == "surface" then
       copy.rows = item.rows; copy.cols = item.cols
       copy.x = copy2d(item.x, item.rows, item.cols)

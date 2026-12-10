@@ -1255,12 +1255,16 @@ fig:scatter(x, y, z, {
   markers = { "square", "circle", "diamond" },
   alpha = { 0.65, 0.9, 1 },
   edgecolors = { "#7f1d1d", "#92400e", "#065f46" },
-  edgewidth = 1.5,
+  edgewidth = { 1, 2, 3 },
+  edgealphas = { 0.5, 0.75, 1 },
+  fillalphas = { 0.4, 0.6, 0.9 },
+  markerangles = { 0, 15, 30 },
 })
 ```
 
-`colors`, `sizes`, `markers`, `alpha`, and `edgecolors` accept one value per
-point; `edgewidth` sets the shared outline width.
+`colors`, `sizes`, `markers`, `alpha`, `edgecolors`, `edgewidth`,
+`edgealphas`, `fillalphas`, and `markerangles` accept one value per point;
+`markerangle` sets the shared marker rotation.
 
 3-D curves accept per-point segment styles and optional markers:
 

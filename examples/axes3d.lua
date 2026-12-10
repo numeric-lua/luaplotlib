@@ -114,7 +114,10 @@ fig:scatter({ -0.6, 0, 0.6 }, { -0.6, 0, 0.6 }, { 0.7, 1.1, 1.4 }, {
   markers = { "square", "circle", "diamond" },
   alpha = { 0.65, 0.9, 1 },
   edgecolors = { "#7f1d1d", "#92400e", "#065f46" },
-  edgewidth = 1.5,
+  edgewidth = { 1, 2, 3 },
+  edgealphas = { 0.5, 0.75, 1 },
+  fillalphas = { 0.4, 0.6, 0.9 },
+  markerangles = { 0, 15, 30 },
 })
 
 local path = root .. "/examples/output/axes3d.svg"

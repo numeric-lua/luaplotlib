@@ -43,6 +43,8 @@
 - `fig:violinplot` extrema markers accept `extremamarker`,
   `extremaedgecolors`, and `extremaalphas`; mean markers accept
   `meanmarkeredgecolors` and `meanmarkerangles`.
+- 3-D scatter accepts per-point `edgewidth`, `edgealphas`, `fillalphas`,
+  `markerangle`, and `markerangles`.
 
 ## [4.31.0] — 2026-12-07
 
