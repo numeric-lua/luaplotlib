@@ -785,10 +785,17 @@ labels on Cartesian, pie, and polar figures also accept `fontstyle =
 `fontweight` only. Legend `markerfirst = false` places labels before swatches
 and `fontstyle` italicizes legend labels on Cartesian and polar figures.
 
-Both axis labels can share one style call:
+Axis labels accept optional background boxes through `backgroundcolor`,
+`backgroundalpha`, `backgroundpad`, `backgroundcorner`,
+`backgroundedgecolor`, and `backgroundedgewidth`. Both axis labels can share
+one style call:
 
 ```lua
-fig:xlabel("x", { labelpad = 10 })
+fig:xlabel("x", {
+  labelpad = 10, backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
+  backgroundpad = 3, backgroundcorner = 4,
+  backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
+})
 fig:ylabel("y", { labelpad = 8 })
 fig:axis_label_style({
   fontsize = 15, color = "#334155", fontweight = "bold",

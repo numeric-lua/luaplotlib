@@ -66,6 +66,9 @@
 - `fig:colorbar_style` accepts `titlebackgroundcolor`,
   `titlebackgroundalpha`, `titlebackgroundpad`, `titlebackgroundcorner`,
   `titlebackgroundedgecolor`, and `titlebackgroundedgewidth`.
+- `fig:xlabel` and `fig:ylabel` accept `backgroundcolor`, `backgroundalpha`,
+  `backgroundpad`, `backgroundcorner`, `backgroundedgecolor`, and
+  `backgroundedgewidth`.
 
 ## [4.31.0] — 2026-12-07
 

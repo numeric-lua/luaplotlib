@@ -1522,7 +1522,9 @@ fig:title("boxed", {
 })
 fig:xlabel("text")
 fig:xlabel("x", { labelpad = 10, fontsize = 15, color = "#334155",
-  fontweight = "bold" })
+  fontweight = "bold", backgroundcolor = "#f8fafc",
+  backgroundalpha = 0.9, backgroundpad = 3, backgroundcorner = 4,
+  backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1 })
 fig:ylabel("y", { labelpad = 8, fontsize = 15, color = "#334155",
   fontweight = "bold" })
 ```
@@ -1533,7 +1535,9 @@ margin and move the axis label away from the plot box; `fontsize` (number >
 0), `color`, and `fontweight = "normal" | "bold"` style the label text. Root SVG metadata and scenes report
 `xlabel_pad`/`ylabel_pad`, plus the resolved `*_fontsize`/`*_color` values. `title` accepts
 `loc = "left"`, `"center"` (default), or `"right"` and aligns the title to the
-axes box (Cartesian), canvas (pie/polar), or outer grid (subplots). Titles can
+axes box (Cartesian), canvas (pie/polar), or outer grid (subplots). Axis labels
+accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
+`backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`. Titles can
 also carry a background box through `backgroundcolor`, `backgroundalpha`,
 `backgroundpad`, `backgroundcorner`, `backgroundedgecolor`, and
 `backgroundedgewidth`. Calling
@@ -1993,7 +1997,7 @@ includes, but is not limited to:
 - invalid bar value-label colors, sizes, weights, offsets, or formats
 - invalid per-bar bar/barh hatch/style/opacity arrays
 - invalid bar value-label rotation or background settings
-- invalid title text/background, axis-label, shared axis/tick-label, or legend text styles/opacity
+- invalid title/axis-label text/background, shared axis/tick-label, or legend text styles/opacity
 - invalid broken_barh per-range colors/hatches/styles/opacity arrays
 - invalid boxplot outline/summary widths, mean-marker arrays, marker names, or colors
 - invalid violin outline/summary widths, marker names, or colors

@@ -9285,7 +9285,10 @@ function Figure:xlabel(text, opts)
   if opts ~= nil then
     opts = util.check_options(opts,
       { labelpad = true, fontsize = true, color = true,
-        fontweight = true, fontstyle = true, alpha = true }, "xlabel")
+        fontweight = true, fontstyle = true, alpha = true,
+        backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
+        backgroundcorner = true, backgroundedgecolor = true,
+        backgroundedgewidth = true }, "xlabel")
     if opts.labelpad ~= nil then
       pad = util.check_number(opts.labelpad, "xlabel labelpad", 0)
     end
@@ -9311,6 +9314,36 @@ function Figure:xlabel(text, opts)
       alpha = util.check_alpha(opts.alpha, "xlabel alpha")
     end
   end
+  local backgroundcolor = self._xlabel_backgroundcolor
+  if opts ~= nil and opts.backgroundcolor ~= nil then
+    backgroundcolor = util.check_color(opts.backgroundcolor,
+      "xlabel backgroundcolor")
+  end
+  local backgroundalpha = self._xlabel_backgroundalpha or 0.9
+  if opts ~= nil and opts.backgroundalpha ~= nil then
+    backgroundalpha = util.check_alpha(opts.backgroundalpha,
+      "xlabel backgroundalpha")
+  end
+  local backgroundpad = self._xlabel_backgroundpad or 2
+  if opts ~= nil and opts.backgroundpad ~= nil then
+    backgroundpad = util.check_number(opts.backgroundpad,
+      "xlabel backgroundpad", 0)
+  end
+  local backgroundcorner = self._xlabel_backgroundcorner or 2
+  if opts ~= nil and opts.backgroundcorner ~= nil then
+    backgroundcorner = util.check_number(opts.backgroundcorner,
+      "xlabel backgroundcorner", 0)
+  end
+  local backgroundedgecolor = self._xlabel_backgroundedgecolor
+  if opts ~= nil and opts.backgroundedgecolor ~= nil then
+    backgroundedgecolor = util.check_color(opts.backgroundedgecolor,
+      "xlabel backgroundedgecolor")
+  end
+  local backgroundedgewidth = self._xlabel_backgroundedgewidth or 1
+  if opts ~= nil and opts.backgroundedgewidth ~= nil then
+    backgroundedgewidth = util.check_number(opts.backgroundedgewidth,
+      "xlabel backgroundedgewidth", 0)
+  end
   self._xlabel = text
   self._xlabel_pad = pad
   self._xlabel_fontsize = fontsize
@@ -9318,6 +9351,12 @@ function Figure:xlabel(text, opts)
   self._xlabel_fontweight = fontweight
   self._xlabel_fontstyle = fontstyle
   self._xlabel_alpha = alpha
+  self._xlabel_backgroundcolor = backgroundcolor
+  self._xlabel_backgroundalpha = backgroundalpha
+  self._xlabel_backgroundpad = backgroundpad
+  self._xlabel_backgroundcorner = backgroundcorner
+  self._xlabel_backgroundedgecolor = backgroundedgecolor
+  self._xlabel_backgroundedgewidth = backgroundedgewidth
   return self
 end
 
@@ -9332,7 +9371,10 @@ function Figure:ylabel(text, opts)
   if opts ~= nil then
     opts = util.check_options(opts,
       { labelpad = true, fontsize = true, color = true,
-        fontweight = true, fontstyle = true, alpha = true }, "ylabel")
+        fontweight = true, fontstyle = true, alpha = true,
+        backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
+        backgroundcorner = true, backgroundedgecolor = true,
+        backgroundedgewidth = true }, "ylabel")
     if opts.labelpad ~= nil then
       pad = util.check_number(opts.labelpad, "ylabel labelpad", 0)
     end
@@ -9358,6 +9400,36 @@ function Figure:ylabel(text, opts)
       alpha = util.check_alpha(opts.alpha, "ylabel alpha")
     end
   end
+  local backgroundcolor = self._ylabel_backgroundcolor
+  if opts ~= nil and opts.backgroundcolor ~= nil then
+    backgroundcolor = util.check_color(opts.backgroundcolor,
+      "ylabel backgroundcolor")
+  end
+  local backgroundalpha = self._ylabel_backgroundalpha or 0.9
+  if opts ~= nil and opts.backgroundalpha ~= nil then
+    backgroundalpha = util.check_alpha(opts.backgroundalpha,
+      "ylabel backgroundalpha")
+  end
+  local backgroundpad = self._ylabel_backgroundpad or 2
+  if opts ~= nil and opts.backgroundpad ~= nil then
+    backgroundpad = util.check_number(opts.backgroundpad,
+      "ylabel backgroundpad", 0)
+  end
+  local backgroundcorner = self._ylabel_backgroundcorner or 2
+  if opts ~= nil and opts.backgroundcorner ~= nil then
+    backgroundcorner = util.check_number(opts.backgroundcorner,
+      "ylabel backgroundcorner", 0)
+  end
+  local backgroundedgecolor = self._ylabel_backgroundedgecolor
+  if opts ~= nil and opts.backgroundedgecolor ~= nil then
+    backgroundedgecolor = util.check_color(opts.backgroundedgecolor,
+      "ylabel backgroundedgecolor")
+  end
+  local backgroundedgewidth = self._ylabel_backgroundedgewidth or 1
+  if opts ~= nil and opts.backgroundedgewidth ~= nil then
+    backgroundedgewidth = util.check_number(opts.backgroundedgewidth,
+      "ylabel backgroundedgewidth", 0)
+  end
   self._ylabel = text
   self._ylabel_pad = pad
   self._ylabel_fontsize = fontsize
@@ -9365,6 +9437,12 @@ function Figure:ylabel(text, opts)
   self._ylabel_fontweight = fontweight
   self._ylabel_fontstyle = fontstyle
   self._ylabel_alpha = alpha
+  self._ylabel_backgroundcolor = backgroundcolor
+  self._ylabel_backgroundalpha = backgroundalpha
+  self._ylabel_backgroundpad = backgroundpad
+  self._ylabel_backgroundcorner = backgroundcorner
+  self._ylabel_backgroundedgecolor = backgroundedgecolor
+  self._ylabel_backgroundedgewidth = backgroundedgewidth
   return self
 end
 

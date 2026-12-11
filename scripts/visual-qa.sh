@@ -1061,6 +1061,10 @@ grep -q 'class="colorbar-title-background"[^>]*stroke="#94a3b8" stroke-width="1.
   fail "$IMSHOW should outline its colorbar title background"
 grep -q 'class="heatmap" data-alpha="0.8"' "$IMSHOW" ||
   fail "$IMSHOW should apply an 0.8 heatmap alpha"
+grep -q 'class="xlabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1"' "$IMSHOW" ||
+  fail "$IMSHOW should back its x label"
+grep -q 'class="ylabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9"' "$IMSHOW" ||
+  fail "$IMSHOW should back its y label"
 imshow_faded=$(grep -o 'class="heatmap-cell"[^>]*fill-opacity="0.8"' "$IMSHOW" |
   wc -l | tr -d ' ')
 [ "$imshow_faded" -gt 0 ] ||

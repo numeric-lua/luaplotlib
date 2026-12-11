@@ -55,8 +55,16 @@ fig:colorbar_style({
 })
 
 fig:title("Image with explicit colorbar ticks")
-fig:xlabel("column")
-fig:ylabel("row")
+fig:xlabel("column", {
+  backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
+  backgroundpad = 3, backgroundcorner = 4,
+  backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
+})
+fig:ylabel("row", {
+  backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
+  backgroundpad = 3, backgroundcorner = 4,
+  backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
+})
 
 local path = root .. "/examples/output/imshow-colorbar.svg"
 fig:savefig(path)

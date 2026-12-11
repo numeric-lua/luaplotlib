@@ -4201,6 +4201,24 @@ function M.to_svg(fig)
       string.format(' font-style="%s"', fig._xlabel_fontstyle) or ""
     local alpha_attr = (fig._xlabel_alpha or 1) < 1 and
       string.format(' fill-opacity="%s"', util.fmt(fig._xlabel_alpha)) or ""
+    if fig._xlabel_backgroundcolor ~= nil then
+      local pad = fig._xlabel_backgroundpad or 2
+      local label_size = fig._xlabel_fontsize or 13
+      local text_width = #fig._xlabel * label_size * 0.62
+      local edge = ""
+      if fig._xlabel_backgroundedgecolor ~= nil then
+        edge = string.format(' stroke="%s" stroke-width="%s"',
+          fig._xlabel_backgroundedgecolor,
+          util.fmt(fig._xlabel_backgroundedgewidth or 1))
+      end
+      printf('   <rect class="xlabel-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+        util.fmt(geom.left + geom.plot_width / 2 - text_width / 2 - pad),
+        util.fmt(geom.height - 14 - label_size + 2 - pad),
+        util.fmt(text_width + 2 * pad), util.fmt(label_size + 2 * pad),
+        util.fmt(fig._xlabel_backgroundcorner or 2),
+        fig._xlabel_backgroundcolor,
+        util.fmt(fig._xlabel_backgroundalpha or 0.9), edge)
+    end
     printf('   <text class="xlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s%s%s>%s</text>',
       util.fmt(geom.left + geom.plot_width / 2), util.fmt(geom.height - 14),
       util.fmt(fig._xlabel_fontsize or 13),
@@ -4218,6 +4236,25 @@ function M.to_svg(fig)
       string.format(' font-style="%s"', fig._ylabel_fontstyle) or ""
     local alpha_attr = (fig._ylabel_alpha or 1) < 1 and
       string.format(' fill-opacity="%s"', util.fmt(fig._ylabel_alpha)) or ""
+    if fig._ylabel_backgroundcolor ~= nil then
+      local pad = fig._ylabel_backgroundpad or 2
+      local label_size = fig._ylabel_fontsize or 13
+      local text_width = #fig._ylabel * label_size * 0.62
+      local edge = ""
+      if fig._ylabel_backgroundedgecolor ~= nil then
+        edge = string.format(' stroke="%s" stroke-width="%s"',
+          fig._ylabel_backgroundedgecolor,
+          util.fmt(fig._ylabel_backgroundedgewidth or 1))
+      end
+      printf('   <rect class="ylabel-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',
+        util.fmt(x - text_width / 2 - pad),
+        util.fmt(center_y - label_size + 2 - pad),
+        util.fmt(text_width + 2 * pad), util.fmt(label_size + 2 * pad),
+        util.fmt(fig._ylabel_backgroundcorner or 2),
+        fig._ylabel_backgroundcolor,
+        util.fmt(fig._ylabel_backgroundalpha or 0.9),
+        util.fmt(x), util.fmt(center_y), edge)
+    end
     printf('   <text class="ylabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s%s%s>%s</text>',
       util.fmt(x), util.fmt(center_y),
       util.fmt(fig._ylabel_fontsize or 13), fig._ylabel_color or TEXT_COLOR,
