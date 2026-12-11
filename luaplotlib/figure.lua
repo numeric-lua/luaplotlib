@@ -398,7 +398,12 @@ local ECDF_OPTIONS = {
   markersizes = true,
   markeredgecolors = true,
   markeredgewidths = true,
+  markerangle = true,
   markerangles = true,
+  markeredgealpha = true,
+  markeredgealphas = true,
+  markerfillalpha = true,
+  markerfillalphas = true,
 }
 
 local STEM_OPTIONS = {
@@ -3814,6 +3819,40 @@ function Figure:ecdf(values, opts)
     for index = 1, count do
       style.markerangles[index] = util.check_number(opts.markerangles[index],
         "ecdf markerangles[" .. index .. "]")
+    end
+  elseif opts.markerangle ~= nil then
+    style.markerangle = util.check_number(opts.markerangle, "ecdf markerangle")
+  end
+  if opts.markeredgealpha ~= nil then
+    style.markeredgealpha = util.check_alpha(opts.markeredgealpha,
+      "ecdf markeredgealpha")
+  end
+  if opts.markeredgealphas ~= nil then
+    if type(opts.markeredgealphas) ~= "table" or
+        #opts.markeredgealphas ~= count then
+      fail("ecdf markeredgealphas must match the number of points")
+    end
+    style.markeredgealphas = {}
+    for index = 1, count do
+      style.markeredgealphas[index] = util.check_alpha(
+        opts.markeredgealphas[index],
+        "ecdf markeredgealphas[" .. index .. "]")
+    end
+  end
+  if opts.markerfillalpha ~= nil then
+    style.markerfillalpha = util.check_alpha(opts.markerfillalpha,
+      "ecdf markerfillalpha")
+  end
+  if opts.markerfillalphas ~= nil then
+    if type(opts.markerfillalphas) ~= "table" or
+        #opts.markerfillalphas ~= count then
+      fail("ecdf markerfillalphas must match the number of points")
+    end
+    style.markerfillalphas = {}
+    for index = 1, count do
+      style.markerfillalphas[index] = util.check_alpha(
+        opts.markerfillalphas[index],
+        "ecdf markerfillalphas[" .. index .. "]")
     end
   end
   checked_marker_style(opts, "ecdf", style)

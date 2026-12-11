@@ -80,6 +80,8 @@
   `backgroundedgewidth`.
 - `figure3d:axes_label_style` accepts the same shared background options for
   all three axis labels.
+- `fig:ecdf` markers accept `markerfillalpha(s)`, `markeredgealpha(s)`, and a
+  scalar `markerangle` fallback.
 
 ## [4.31.0] — 2026-12-07
 

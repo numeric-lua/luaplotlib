@@ -33,12 +33,15 @@ end
 
 local ecdf_markers, ecdf_sizes, ecdf_edges = {}, {}, {}
 local ecdf_widths, ecdf_angles = {}, {}
+local ecdf_edge_alphas, ecdf_fill_alphas = {}, {}
 for index = 1, #values do
   ecdf_markers[index] = index % 2 == 0 and "square" or "circle"
   ecdf_sizes[index] = 2 + (index % 2)
   ecdf_edges[index] = index % 2 == 0 and "#7c2d12" or "#991b1b"
   ecdf_widths[index] = 1 + (index % 2)
   ecdf_angles[index] = (index % 2) * 15
+  ecdf_edge_alphas[index] = index % 2 == 0 and 0.9 or 0.5
+  ecdf_fill_alphas[index] = index % 2 == 0 and 0.9 or 0.6
 end
 
 local fig = plt.figure({ width = 780, height = 480 })
@@ -50,6 +53,8 @@ fig:ecdf(values, {
   markers = ecdf_markers, markersizes = ecdf_sizes,
   markerfacecolor = "#ffffff", markeredgecolors = ecdf_edges,
   markeredgewidths = ecdf_widths, markerangles = ecdf_angles,
+  markeredgealpha = 0.8, markeredgealphas = ecdf_edge_alphas,
+  markerfillalpha = 0.85, markerfillalphas = ecdf_fill_alphas,
 })
 fig:title("Complementary empirical CDF")
 fig:xlabel("x")

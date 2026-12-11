@@ -291,6 +291,8 @@ fig:ecdf(values, {
   markerfacecolor = "#ffffff",
   markeredgecolors = { "#991b1b", "#7c2d12" },
   markeredgewidths = { 1, 2 }, markerangles = { 0, 15 },
+  markeredgealpha = 0.8, markeredgealphas = { 0.5, 0.9 },
+  markerfillalpha = 0.85, markerfillalphas = { 0.6, 0.9 },
 })
 ```
 
@@ -302,7 +304,9 @@ point after it. `ecdf(..., { complementary = true })` plots `1 - F_n(x)`. ECDF m
 the shared `marker`, `markersize`, `markerfacecolor`, `markeredgecolor`, and
 `markeredgewidth` options; plural `markers`, `markersizes`,
 `markeredgecolors`, `markeredgewidths`, and `markerangles` arrays apply one
-value per point.
+value per point. Marker opacity can be set independently for fill and outline
+with `markerfillalpha(s)` and `markeredgealpha(s)`; `markerangle` provides a
+shared rotation fallback.
 
 Per-bar color lists, annotation boxes, label padding, pie distances, and empty
 hist2d cells are also available:
@@ -1805,7 +1809,7 @@ hexbin-count, image-extent/origin, contour-coordinate, minor-subdivision,
 horizontal-event, histogram-step, horizontal-box, image-colorbar, event-color,
 event-label, distribution-mean, bar-outline, broken-bar, pie-explode,
 histogram-outline, title-align, legend-location, legend-frame, marker-style,
-errorbar-stride, ecdf marker arrays/complementary, per-bar-color, annotation-background,
+errorbar-stride, ecdf marker arrays/opacity/complementary, per-bar-color, annotation-background,
 label-padding, pie-distance, hist2d-empty, scatter-marker, annotation-rotation,
 error-stem-marker, event-linestyle, barh-hatch, scatter-alpha, stem-horizontal,
 quiver-uv, tick-style, hist-hatch, violin-horizontal, pie-rotation,

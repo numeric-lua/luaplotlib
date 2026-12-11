@@ -84,6 +84,7 @@ local function copy_style(style)
     valuecolors = style.valuecolors and copy_array(style.valuecolors) or nil,
     linewidths = style.linewidths and copy_array(style.linewidths) or nil,
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
+    markerangle = style.markerangle or 0,
     markerangles = style.markerangles and copy_array(style.markerangles) or nil,
     markeredgealpha = style.markeredgealpha,
     markeredgealphas = style.markeredgealphas and

@@ -86,7 +86,12 @@ Draw a connected line series.
 | `markersizes` | one size per point | `markersize` |
 | `markeredgecolors` | one outline color per point | `markeredgecolor` |
 | `markeredgewidths` | one width per point | `markeredgewidth` |
-| `markerangles` | one angle per point, degrees | `0` |
+| `markerangle` | number, degrees | `0` |
+| `markerangles` | one angle per point, degrees | `markerangle` |
+| `markeredgealpha` | number in [0, 1] | `alpha` |
+| `markeredgealphas` | one outline opacity per point | `markeredgealpha` |
+| `markerfillalpha` | number in [0, 1] | `alpha` |
+| `markerfillalphas` | one fill opacity per point | `markerfillalpha` |
 | `alpha` | number in [0, 1] | `1` |
 
 `markevery` decimates markers without dropping line vertices. An integer draws
@@ -960,8 +965,9 @@ scenes export `ecdf` and `complementary` on the step series.
 | `markeredgewidth` | number ≥ 0 | `1` when an outline is present |
 
 Markers are placed at the step vertices and use the shared marker geometry;
-the plural arrays apply one value per point. Scenes export the resolved marker
-fields through the step series style.
+the plural arrays apply one value per point. Marker fill and outline opacity are
+independently configurable. Scenes export the resolved marker fields through the
+step series style.
 
 ### `fig:fill_between(x, y1, y2[, opts])` / `fig:fill_betweenx(y, x1, x2[, opts])`
 

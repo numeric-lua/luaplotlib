@@ -1195,6 +1195,10 @@ grep -q 'class="marker"[^>]*fill="#ffffff"' "$ECDF" ||
   fail "$ECDF markers should use a white face"
 grep -q 'class="marker"[^>]*stroke="#991b1b" stroke-width="2"' "$ECDF" ||
   fail "$ECDF markers should use a styled outline"
+grep -q 'class="marker"[^>]*stroke-opacity="0.5"' "$ECDF" ||
+  fail "$ECDF should fade marker outlines"
+grep -q 'class="marker"[^>]*fill-opacity="0.6"' "$ECDF" ||
+  fail "$ECDF should fade marker fills"
 grep -q '<rect class="marker"' "$ECDF" ||
   fail "$ECDF should mix square markers"
 grep -q 'class="marker"[^>]*stroke="#7c2d12" stroke-width="1"' "$ECDF" ||
