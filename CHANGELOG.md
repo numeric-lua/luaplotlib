@@ -58,6 +58,9 @@
   `markeredgecolors`, `markeredgewidths`, and `markerangle(s)`.
 - `fig:boxplot` mean markers accept `meanmarkeredgecolors`,
   `meanmarkeredgewidths`, `meanmarkeralphas`, and `meanmarkerangle(s)`.
+- `fig:legend` titles accept `title_backgroundcolor`,
+  `title_backgroundalpha`, `title_backgroundpad`, `title_backgroundcorner`,
+  `title_backgroundedgecolor`, and `title_backgroundedgewidth`.
 
 ## [4.31.0] — 2026-12-07
 

@@ -1778,6 +1778,12 @@ No options are required.
 | `framecorner` | number ≥ 0, frame corner radius | `3` |
 | `title_fontweight` | `"normal"` or `"bold"` | `"bold"` |
 | `title_fontstyle` | `"normal"` or `"italic"` | `"normal"` |
+| `title_backgroundcolor` | color string | no background |
+| `title_backgroundalpha` | number in [0, 1] | `0.9` |
+| `title_backgroundpad` | number ≥ 0 | `2` |
+| `title_backgroundcorner` | number ≥ 0 | `2` |
+| `title_backgroundedgecolor` | color string | no outline |
+| `title_backgroundedgewidth` | number ≥ 0 | `1` |
 | `title_fontsize` | number > 0 | `fontsize` |
 | `titlecolor` | color string | `#222222` |
 | `titlealpha` | number in [0, 1] | `1` |
@@ -1791,6 +1797,8 @@ The accepted locations are the four corners, `"upper center"`,
 `framealpha`, `facecolor`, and `edgecolor` style the frame independently;
 `framelinestyle`/`framecorner` style its border. `handleedgewidth` and
 `handleedgealpha` style swatch outlines independently from `handlealpha`.
+`title_background*` draw an optional title box with independent fill, opacity,
+padding, corner radius, and outline.
 `borderpad` expands the frame around its contents, `handlelength` sets the
 swatch length, and `fontsize` scales labels and frame geometry on Cartesian and
 polar legends. `fontweight` styles entry labels; `title_fontweight` and

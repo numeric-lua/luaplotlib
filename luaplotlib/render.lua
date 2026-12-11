@@ -770,6 +770,31 @@ local function render_legend(fig, geom, buf)
       title_x = x + box_width - border
       title_anchor = "end"
     end
+    if opts.title_backgroundcolor ~= nil then
+      local pad = opts.title_backgroundpad or 2
+      local text_width = #opts.title * title_size * 0.62
+      local box_left = title_x - pad
+      if title_anchor == "middle" then
+        box_left = title_x - text_width / 2 - pad
+      elseif title_anchor == "end" then
+        box_left = title_x - text_width - pad
+      end
+      local edge = ""
+      if opts.title_backgroundedgecolor ~= nil then
+        edge = string.format(' stroke="%s" stroke-width="%s"',
+          opts.title_backgroundedgecolor,
+          util.fmt(opts.title_backgroundedgewidth or 1))
+      end
+      buf[#buf + 1] = string.format(
+        '  <rect class="legend-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+        util.fmt(box_left),
+        util.fmt(y + border + 3 - pad),
+        util.fmt(text_width + 2 * pad),
+        util.fmt(title_size + 2 * pad),
+        util.fmt(opts.title_backgroundcorner or 2),
+        opts.title_backgroundcolor,
+        util.fmt(opts.title_backgroundalpha or 0.9), edge)
+    end
     local title_style = (opts.title_fontstyle or "normal") ~= "normal" and
       string.format(' font-style="%s"', opts.title_fontstyle) or ""
     buf[#buf + 1] = string.format(

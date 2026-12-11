@@ -74,6 +74,9 @@ fig:ylabel("y")
 fig:grid(true, { alpha = 0.35 })
 fig:legend({
   loc = "upper right", title = "groups", title_fontstyle = "italic",
+  title_backgroundcolor = "#fef3c7", title_backgroundalpha = 0.8,
+  title_backgroundpad = 3, title_backgroundcorner = 4,
+  title_backgroundedgecolor = "#b45309", title_backgroundedgewidth = 1.5,
   framelinestyle = "dashed", framecorner = 8,
   handleedgecolor = "#0f172a", handleedgewidth = 2, handleedgealpha = 0.6,
 })

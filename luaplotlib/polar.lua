@@ -2856,6 +2856,31 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
       title_x = x + plan.width - border
       title_anchor = "end"
     end
+    if opts.title_backgroundcolor ~= nil then
+      local pad = opts.title_backgroundpad or 2
+      local text_width = #opts.title * (plan.title_fontsize or 11) * 0.62
+      local box_left = title_x - pad
+      if title_anchor == "middle" then
+        box_left = title_x - text_width / 2 - pad
+      elseif title_anchor == "end" then
+        box_left = title_x - text_width - pad
+      end
+      local edge = ""
+      if opts.title_backgroundedgecolor ~= nil then
+        edge = string.format(' stroke="%s" stroke-width="%s"',
+          opts.title_backgroundedgecolor,
+          util.fmt(opts.title_backgroundedgewidth or 1))
+      end
+      buf[#buf + 1] = string.format(
+        '   <rect class="legend-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+        util.fmt(box_left),
+        util.fmt(y + border + 3 - pad),
+        util.fmt(text_width + 2 * pad),
+        util.fmt((plan.title_fontsize or 11) + 2 * pad),
+        util.fmt(opts.title_backgroundcorner or 2),
+        opts.title_backgroundcolor,
+        util.fmt(opts.title_backgroundalpha or 0.9), edge)
+    end
     local title_style = (opts.title_fontstyle or "normal") ~= "normal" and
       string.format(' font-style="%s"', opts.title_fontstyle) or ""
     buf[#buf + 1] = string.format(
@@ -3333,6 +3358,12 @@ function M.to_scene(figure)
       framelinestyle = opts.framelinestyle or "solid",
       framecorner = opts.framecorner or 3,
       title_fontstyle = opts.title_fontstyle or "normal",
+      title_backgroundcolor = opts.title_backgroundcolor,
+      title_backgroundalpha = opts.title_backgroundalpha or 0.9,
+      title_backgroundpad = opts.title_backgroundpad or 2,
+      title_backgroundcorner = opts.title_backgroundcorner or 2,
+      title_backgroundedgecolor = opts.title_backgroundedgecolor,
+      title_backgroundedgewidth = opts.title_backgroundedgewidth or 1,
       labelcolor = opts.labelcolor or "#222222",
       labelalpha = opts.labelalpha or 1,
       framelinewidth = opts.framelinewidth or 1,

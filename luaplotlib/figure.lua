@@ -9705,6 +9705,12 @@ function Figure:legend(opts)
       title_fontsize = true,
       title_fontweight = true,
       title_fontstyle = true,
+      title_backgroundcolor = true,
+      title_backgroundalpha = true,
+      title_backgroundpad = true,
+      title_backgroundcorner = true,
+      title_backgroundedgecolor = true,
+      title_backgroundedgewidth = true,
       titlecolor = true,
       titlealpha = true,
       title_align = true,
@@ -9880,6 +9886,37 @@ function Figure:legend(opts)
       end
       title_fontstyle = opts.title_fontstyle
     end
+    local title_backgroundcolor
+    if opts.title_backgroundcolor ~= nil then
+      title_backgroundcolor = util.check_color(opts.title_backgroundcolor,
+        "legend title_backgroundcolor")
+    end
+    local title_backgroundalpha = self._legend_opts.title_backgroundalpha or
+      0.9
+    if opts.title_backgroundalpha ~= nil then
+      title_backgroundalpha = util.check_alpha(opts.title_backgroundalpha,
+        "legend title_backgroundalpha")
+    end
+    local title_backgroundpad = self._legend_opts.title_backgroundpad or 2
+    if opts.title_backgroundpad ~= nil then
+      title_backgroundpad = util.check_number(opts.title_backgroundpad,
+        "legend title_backgroundpad", 0)
+    end
+    local title_backgroundcorner = self._legend_opts.title_backgroundcorner or 2
+    if opts.title_backgroundcorner ~= nil then
+      title_backgroundcorner = util.check_number(opts.title_backgroundcorner,
+        "legend title_backgroundcorner", 0)
+    end
+    local title_backgroundedgecolor = self._legend_opts.title_backgroundedgecolor
+    if opts.title_backgroundedgecolor ~= nil then
+      title_backgroundedgecolor = util.check_color(
+        opts.title_backgroundedgecolor, "legend title_backgroundedgecolor")
+    end
+    local title_backgroundedgewidth = self._legend_opts.title_backgroundedgewidth or 1
+    if opts.title_backgroundedgewidth ~= nil then
+      title_backgroundedgewidth = util.check_number(
+        opts.title_backgroundedgewidth, "legend title_backgroundedgewidth", 0)
+    end
     local title_align = self._legend_opts.title_align or "left"
     if opts.title_align ~= nil then
       if opts.title_align ~= "left" and opts.title_align ~= "center" and
@@ -9925,6 +9962,12 @@ function Figure:legend(opts)
       title_fontsize = title_fontsize,
       title_fontweight = title_fontweight,
       title_fontstyle = title_fontstyle,
+      title_backgroundcolor = title_backgroundcolor,
+      title_backgroundalpha = title_backgroundalpha,
+      title_backgroundpad = title_backgroundpad,
+      title_backgroundcorner = title_backgroundcorner,
+      title_backgroundedgecolor = title_backgroundedgecolor,
+      title_backgroundedgewidth = title_backgroundedgewidth,
       fontweight = fontweight,
       fontstyle = fontstyle,
       title_align = title_align,
