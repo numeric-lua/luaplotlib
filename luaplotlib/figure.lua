@@ -9166,7 +9166,9 @@ function Figure:title(text, opts)
   if opts ~= nil then
     opts = util.check_options(opts,
       { loc = true, fontsize = true, color = true, fontweight = true,
-        fontstyle = true, alpha = true },
+        fontstyle = true, alpha = true, backgroundcolor = true,
+        backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
+        backgroundedgecolor = true, backgroundedgewidth = true },
       "title")
     if opts.loc ~= nil then
       if type(opts.loc) ~= "string" or not TITLE_LOCATIONS[opts.loc] then
@@ -9196,6 +9198,36 @@ function Figure:title(text, opts)
       alpha = util.check_alpha(opts.alpha, "title alpha")
     end
   end
+  local backgroundcolor
+  if opts ~= nil and opts.backgroundcolor ~= nil then
+    backgroundcolor = util.check_color(opts.backgroundcolor,
+      "title backgroundcolor")
+  end
+  local backgroundalpha = self._title_backgroundalpha or 0.9
+  if opts ~= nil and opts.backgroundalpha ~= nil then
+    backgroundalpha = util.check_alpha(opts.backgroundalpha,
+      "title backgroundalpha")
+  end
+  local backgroundpad = self._title_backgroundpad or 3
+  if opts ~= nil and opts.backgroundpad ~= nil then
+    backgroundpad = util.check_number(opts.backgroundpad,
+      "title backgroundpad", 0)
+  end
+  local backgroundcorner = self._title_backgroundcorner or 3
+  if opts ~= nil and opts.backgroundcorner ~= nil then
+    backgroundcorner = util.check_number(opts.backgroundcorner,
+      "title backgroundcorner", 0)
+  end
+  local backgroundedgecolor = self._title_backgroundedgecolor
+  if opts ~= nil and opts.backgroundedgecolor ~= nil then
+    backgroundedgecolor = util.check_color(opts.backgroundedgecolor,
+      "title backgroundedgecolor")
+  end
+  local backgroundedgewidth = self._title_backgroundedgewidth or 1
+  if opts ~= nil and opts.backgroundedgewidth ~= nil then
+    backgroundedgewidth = util.check_number(opts.backgroundedgewidth,
+      "title backgroundedgewidth", 0)
+  end
   self._title = text
   self._title_loc = loc
   self._title_fontsize = fontsize
@@ -9203,6 +9235,12 @@ function Figure:title(text, opts)
   self._title_fontweight = fontweight
   self._title_fontstyle = fontstyle
   self._title_alpha = alpha
+  self._title_backgroundcolor = backgroundcolor
+  self._title_backgroundalpha = backgroundalpha
+  self._title_backgroundpad = backgroundpad
+  self._title_backgroundcorner = backgroundcorner
+  self._title_backgroundedgecolor = backgroundedgecolor
+  self._title_backgroundedgewidth = backgroundedgewidth
   return self
 end
 

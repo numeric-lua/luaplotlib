@@ -61,6 +61,8 @@
 - `fig:legend` titles accept `title_backgroundcolor`,
   `title_backgroundalpha`, `title_backgroundpad`, `title_backgroundcorner`,
   `title_backgroundedgecolor`, and `title_backgroundedgewidth`.
+- `fig:title` accepts `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
+  `backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`.
 
 ## [4.31.0] — 2026-12-07
 

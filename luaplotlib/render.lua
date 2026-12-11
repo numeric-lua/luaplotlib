@@ -3305,6 +3305,29 @@ function M.to_pie_svg(fig)
       string.format(' font-style="%s"', fig._title_fontstyle) or ""
     local alpha_attr = (fig._title_alpha or 1) < 1 and
       string.format(' fill-opacity="%s"', util.fmt(fig._title_alpha)) or ""
+    if fig._title_backgroundcolor ~= nil then
+      local pad = fig._title_backgroundpad or 3
+      local title_size = fig._title_fontsize or 18
+      local text_width = #fig._title * title_size * 0.62
+      local box_left = title_x - pad
+      if title_anchor == "middle" then
+        box_left = title_x - text_width / 2 - pad
+      elseif title_anchor == "end" then
+        box_left = title_x - text_width - pad
+      end
+      local edge = ""
+      if fig._title_backgroundedgecolor ~= nil then
+        edge = string.format(' stroke="%s" stroke-width="%s"',
+          fig._title_backgroundedgecolor,
+          util.fmt(fig._title_backgroundedgewidth or 1))
+      end
+      add(string.format(' <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+        util.fmt(box_left), util.fmt(28 - title_size + 2 - pad),
+        util.fmt(text_width + 2 * pad), util.fmt(title_size + 2 * pad),
+        util.fmt(fig._title_backgroundcorner or 3),
+        fig._title_backgroundcolor,
+        util.fmt(fig._title_backgroundalpha or 0.9), edge))
+    end
     add(string.format(' <text class="title" x="%s" y="28" font-size="%s" fill="%s" text-anchor="%s"%s%s%s>%s</text>',
       util.fmt(title_x), util.fmt(fig._title_fontsize or 18),
       fig._title_color or "#222222", title_anchor, weight_attr, style_attr,
@@ -4196,8 +4219,32 @@ function M.to_svg(fig)
       string.format(' font-style="%s"', fig._title_fontstyle) or ""
     local alpha_attr = (fig._title_alpha or 1) < 1 and
       string.format(' fill-opacity="%s"', util.fmt(fig._title_alpha)) or ""
+    local title_baseline = math.max(16, geom.top - 22)
+    if fig._title_backgroundcolor ~= nil then
+      local pad = fig._title_backgroundpad or 3
+      local title_size = fig._title_fontsize or 18
+      local text_width = #fig._title * title_size * 0.62
+      local box_left = title_x - pad
+      if title_anchor == "middle" then
+        box_left = title_x - text_width / 2 - pad
+      elseif title_anchor == "end" then
+        box_left = title_x - text_width - pad
+      end
+      local edge = ""
+      if fig._title_backgroundedgecolor ~= nil then
+        edge = string.format(' stroke="%s" stroke-width="%s"',
+          fig._title_backgroundedgecolor,
+          util.fmt(fig._title_backgroundedgewidth or 1))
+      end
+      printf('   <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+        util.fmt(box_left), util.fmt(title_baseline - title_size + 2 - pad),
+        util.fmt(text_width + 2 * pad), util.fmt(title_size + 2 * pad),
+        util.fmt(fig._title_backgroundcorner or 3),
+        fig._title_backgroundcolor,
+        util.fmt(fig._title_backgroundalpha or 0.9), edge)
+    end
     printf('   <text class="title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s>%s</text>',
-      util.fmt(title_x), util.fmt(math.max(16, geom.top - 22)),
+      util.fmt(title_x), util.fmt(title_baseline),
       util.fmt(fig._title_fontsize or 18),
       fig._title_color or TEXT_COLOR, title_anchor, weight_attr, style_attr,
       alpha_attr, util.escape_xml(fig._title))

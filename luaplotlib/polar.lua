@@ -2264,6 +2264,30 @@ local function render_title(figure, geom, buf)
     string.format(' font-style="%s"', figure._title_fontstyle) or ""
   local alpha_attr = (figure._title_alpha or 1) < 1 and
     string.format(' fill-opacity="%s"', util.fmt(figure._title_alpha)) or ""
+  if figure._title_backgroundcolor ~= nil then
+    local pad = figure._title_backgroundpad or 3
+    local title_size = figure._title_fontsize or 18
+    local text_width = #figure._title * title_size * 0.62
+    local box_left = x - pad
+    if anchor == "middle" then
+      box_left = x - text_width / 2 - pad
+    elseif anchor == "end" then
+      box_left = x - text_width - pad
+    end
+    local edge = ""
+    if figure._title_backgroundedgecolor ~= nil then
+      edge = string.format(' stroke="%s" stroke-width="%s"',
+        figure._title_backgroundedgecolor,
+        util.fmt(figure._title_backgroundedgewidth or 1))
+    end
+    buf[#buf + 1] = string.format(
+      '  <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+      util.fmt(box_left), util.fmt(30 - title_size + 2 - pad),
+      util.fmt(text_width + 2 * pad), util.fmt(title_size + 2 * pad),
+      util.fmt(figure._title_backgroundcorner or 3),
+      figure._title_backgroundcolor,
+      util.fmt(figure._title_backgroundalpha or 0.9), edge)
+  end
   buf[#buf + 1] = string.format(
     '  <text class="title" x="%s" y="30" font-size="%s" fill="%s" text-anchor="%s"%s%s%s>%s</text>',
     util.fmt(x), util.fmt(figure._title_fontsize or 18),
@@ -3293,6 +3317,12 @@ function M.to_scene(figure)
     title_fontweight = figure._title_fontweight or "normal",
     title_fontstyle = figure._title_fontstyle or "normal",
     title_alpha = figure._title_alpha or 1,
+    title_backgroundcolor = figure._title_backgroundcolor,
+    title_backgroundalpha = figure._title_backgroundalpha or 0.9,
+    title_backgroundpad = figure._title_backgroundpad or 3,
+    title_backgroundcorner = figure._title_backgroundcorner or 3,
+    title_backgroundedgecolor = figure._title_backgroundedgecolor,
+    title_backgroundedgewidth = figure._title_backgroundedgewidth or 1,
     grid = true,
     legend = figure._legend_requested and true or false,
     series = {},

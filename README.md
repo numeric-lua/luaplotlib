@@ -764,14 +764,21 @@ fig:polar_errorbar(theta, r, rerr, {
 fig:polar_quiver(theta, r, u, v, {
   color = arrow_colors, linewidth = arrow_widths,
 })
-fig:title("Bold title", { fontweight = "bold", fontstyle = "italic", alpha = 0.9 })
+fig:title("Bold title", {
+  fontweight = "bold", fontstyle = "italic", alpha = 0.9,
+  backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
+  backgroundpad = 4, backgroundcorner = 6,
+  backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1.5,
+})
 fig:xlabel("x", { fontweight = "bold", fontstyle = "italic", alpha = 0.8 })
 fig:ylabel("y", { fontweight = "bold", fontstyle = "italic", alpha = 0.8 })
 fig:legend({ markerfirst = false, fontstyle = "italic" })
 ```
 
 Polar errorbars accept per-point `ecolor`, `markersize`, and `elinewidth`
-arrays; polar quiver accepts per-vector `color` and `linewidth` arrays. Titles
+arrays; polar quiver accepts per-vector `color` and `linewidth` arrays. Figure
+titles also accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
+`backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`. Titles
 and axis labels accept `fontweight = "normal" | "bold"`; figure titles and axis
 labels on Cartesian, pie, and polar figures also accept `fontstyle =
 "normal" | "italic"` and `alpha`. Subplot titles currently expose

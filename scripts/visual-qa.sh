@@ -1565,6 +1565,8 @@ hist2d_labels=$(grep -o 'class="colorbar-label"' "$HIST2D" | wc -l |
 SCATTER_COLORS=examples/output/scatter-colors.svg
 grep -q 'class="series series-scatter"[^>]*data-color-values="true"' \
   "$SCATTER_COLORS" || fail "$SCATTER_COLORS has no numeric color mapping"
+grep -q 'class="title-background"[^>]*rx="6" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1.5"' "$SCATTER_COLORS" ||
+  fail "$SCATTER_COLORS should back its title"
 scatter_points=$(grep -o 'class="point"' "$SCATTER_COLORS" | wc -l |
   tr -d ' ')
 [ "$scatter_points" -gt 100 ] ||

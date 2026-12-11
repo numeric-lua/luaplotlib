@@ -1515,6 +1515,11 @@ fig:title("left aligned", { loc = "left" })
 fig:title("right aligned", { loc = "right" })
 fig:title("styled", { fontsize = 20, color = "#0f172a" })
 fig:title("bold", { fontweight = "bold" })
+fig:title("boxed", {
+  backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
+  backgroundpad = 4, backgroundcorner = 6,
+  backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1.5,
+})
 fig:xlabel("text")
 fig:xlabel("x", { labelpad = 10, fontsize = 15, color = "#334155",
   fontweight = "bold" })
@@ -1528,7 +1533,10 @@ margin and move the axis label away from the plot box; `fontsize` (number >
 0), `color`, and `fontweight = "normal" | "bold"` style the label text. Root SVG metadata and scenes report
 `xlabel_pad`/`ylabel_pad`, plus the resolved `*_fontsize`/`*_color` values. `title` accepts
 `loc = "left"`, `"center"` (default), or `"right"` and aligns the title to the
-axes box (Cartesian), canvas (pie/polar), or outer grid (subplots). Calling
+axes box (Cartesian), canvas (pie/polar), or outer grid (subplots). Titles can
+also carry a background box through `backgroundcolor`, `backgroundalpha`,
+`backgroundpad`, `backgroundcorner`, `backgroundedgecolor`, and
+`backgroundedgewidth`. Calling
 `title(text)` without options keeps the last alignment. Scenes export the
 resolved `title_align`. `fontsize` (number > 0), `color`,
 `fontweight = "normal" | "bold"`, `fontstyle = "normal" | "italic"`, and
@@ -1985,7 +1993,7 @@ includes, but is not limited to:
 - invalid bar value-label colors, sizes, weights, offsets, or formats
 - invalid per-bar bar/barh hatch/style/opacity arrays
 - invalid bar value-label rotation or background settings
-- invalid title, axis-label, shared axis/tick-label, or legend text styles/opacity
+- invalid title text/background, axis-label, shared axis/tick-label, or legend text styles/opacity
 - invalid broken_barh per-range colors/hatches/styles/opacity arrays
 - invalid boxplot outline/summary widths, mean-marker arrays, marker names, or colors
 - invalid violin outline/summary widths, marker names, or colors

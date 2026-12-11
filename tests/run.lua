@@ -263,6 +263,7 @@ local test_files = {
   "test_polar_line_marker_styles.lua",
   "test_boxplot_mean_marker_styles.lua",
   "test_legend_title_background.lua",
+  "test_title_background.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",
