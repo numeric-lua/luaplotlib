@@ -40,13 +40,25 @@ for i = 1, 121 do
   cos_x[i] = math.cos(x[i])
 end
 
+local marker_shapes, marker_sizes, marker_angles = {}, {}, {}
+local marker_fill_alphas, marker_edge_alphas = {}, {}
+for i = 1, #x do
+  marker_shapes[i] = ({ "circle", "square", "diamond" })[(i - 1) % 3 + 1]
+  marker_sizes[i] = 3 + ((i - 1) % 3)
+  marker_angles[i] = (math.floor((i - 1) / 8) % 4) * 10
+  marker_fill_alphas[i] = 0.55 + 0.45 * ((i - 1) % 3) / 2
+  marker_edge_alphas[i] = 0.65 + 0.35 * ((i - 1) % 3) / 2
+end
+
 local fig = plt.figure({ width = 800, height = 500, dpi = 100 })
 fig:plot(x, sin_x, {
   label = "sin(x)",
   color = "#1f77b4",
   linewidth = 2.5,
-  marker = "circle",
-  markersize = 4,
+  markers = marker_shapes, markersizes = marker_sizes,
+  markerangles = marker_angles,
+  markerfillalphas = marker_fill_alphas,
+  markeredgealphas = marker_edge_alphas,
   markevery = 8,
   markerfacecolor = "#ffffff",
   markeredgecolor = "#1f77b4",

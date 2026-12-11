@@ -148,7 +148,12 @@ Minor ticks, decimated markers, rotated y labels, and clipped infinite
 reference lines are available without changing existing plots:
 
 ```lua
-fig:plot(x, y, { marker = true, markevery = 5, label = "sampled" })
+fig:plot(x, y, {
+  markers = { "circle", "square", "diamond" }, markersizes = { 3, 4, 5 },
+  markerangles = { 0, 15, 30 }, markevery = 5, label = "sampled",
+  markerfillalphas = { 0.6, 0.8, 1 },
+  markeredgealphas = { 0.5, 0.75, 1 },
+})
 fig:minorticks(true)
 fig:grid(true, { minor = true })
 fig:ytick_rotation(30)
@@ -156,7 +161,10 @@ fig:axline(0, 0, 1, 1, { label = "y = x", linestyle = "dashed" })
 ```
 
 `markevery` accepts a positive integer stride or a table of 1-based point
-indices; it decimates markers while keeping every line vertex. Minor ticks
+indices; it decimates markers while keeping every line vertex. Plot markers
+accept per-point `markers`, `markersizes`, `markerangles`,
+`markerfillalphas`, and `markeredgealphas`; `markerangle` provides a shared
+rotation fallback. Minor ticks
 subdivide linear major intervals into five parts by default (2–10 with
 `minorticks(..., { subdivisions = n })`) and use the 2–9 mantissas on log axes,
 and `fig:grid(true, { minor = true })` adds their fainter grid. An `axline` is

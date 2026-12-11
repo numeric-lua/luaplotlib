@@ -695,6 +695,14 @@ grep -q 'data-markevery="true"' "$LINE" ||
   fail "$LINE should demonstrate markevery"
 grep -q 'data-marker-count="[0-9]*"' "$LINE" ||
   fail "$LINE is missing marker-count metadata"
+grep -q '<polygon class="marker"' "$LINE" ||
+  fail "$LINE should mix marker shapes"
+grep -q 'class="marker"[^>]*fill-opacity="0.55"' "$LINE" ||
+  fail "$LINE should fade marker fills"
+grep -q 'class="marker"[^>]*stroke-opacity="0.65"' "$LINE" ||
+  fail "$LINE should fade marker outlines"
+grep -q 'rotate(30 ' "$LINE" ||
+  fail "$LINE should rotate markers"
 grep -q 'data-minorticks="both"' "$LINE" ||
   fail "$LINE should enable minor ticks"
 grep -q 'data-minor-grid="true"' "$LINE" ||

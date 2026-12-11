@@ -18,11 +18,19 @@ local PLOT_OPTIONS = {
   linewidth = true,
   linestyle = true,
   marker = true,
+  markers = true,
   markersize = true,
+  markersizes = true,
   markevery = true,
+  markerangle = true,
+  markerangles = true,
   markerfacecolor = true,
   markeredgecolor = true,
   markeredgewidth = true,
+  markerfillalpha = true,
+  markerfillalphas = true,
+  markeredgealpha = true,
+  markeredgealphas = true,
   alpha = true,
 }
 
@@ -1484,11 +1492,90 @@ function Figure:plot(x, y, opts)
     markersize = util.check_number(opts.markersize, "plot markersize", 0.1)
   end
 
+  local markers, marker_value = checked_markers(opts.markers, #xv, "plot")
+  if markers ~= nil then marker = marker_value end
+  local markersizes
+  if type(opts.markersize) == "table" then
+    if #opts.markersize ~= #xv then
+      fail("plot markersize array must match the number of points")
+    end
+    markersizes = {}
+    for index = 1, #xv do
+      markersizes[index] = util.check_number(opts.markersize[index],
+        "plot markersize[" .. index .. "]", 0.1)
+    end
+    markersize = markersizes[1]
+  elseif opts.markersizes ~= nil then
+    if type(opts.markersizes) ~= "table" or #opts.markersizes ~= #xv then
+      fail("plot markersizes must match the number of points")
+    end
+    markersizes = {}
+    for index = 1, #xv do
+      markersizes[index] = util.check_number(opts.markersizes[index],
+        "plot markersizes[" .. index .. "]", 0.1)
+    end
+  end
+  local markerangles
+  if opts.markerangles ~= nil then
+    if type(opts.markerangles) ~= "table" or #opts.markerangles ~= #xv then
+      fail("plot markerangles must match the number of points")
+    end
+    markerangles = {}
+    for index = 1, #xv do
+      markerangles[index] = util.check_number(opts.markerangles[index],
+        "plot markerangles[" .. index .. "]")
+    end
+  elseif opts.markerangle ~= nil then
+    local value = util.check_number(opts.markerangle, "plot markerangle")
+    markerangles = {}
+    for index = 1, #xv do markerangles[index] = value end
+  end
+  local markerfillalpha
+  if opts.markerfillalpha ~= nil then
+    markerfillalpha = util.check_alpha(opts.markerfillalpha,
+      "plot markerfillalpha")
+  end
+  local markerfillalphas
+  if opts.markerfillalphas ~= nil then
+    if type(opts.markerfillalphas) ~= "table" or
+        #opts.markerfillalphas ~= #xv then
+      fail("plot markerfillalphas must match the number of points")
+    end
+    markerfillalphas = {}
+    for index = 1, #xv do
+      markerfillalphas[index] = util.check_alpha(opts.markerfillalphas[index],
+        "plot markerfillalphas[" .. index .. "]")
+    end
+  end
+  local markeredgealpha
+  if opts.markeredgealpha ~= nil then
+    markeredgealpha = util.check_alpha(opts.markeredgealpha,
+      "plot markeredgealpha")
+  end
+  local markeredgealphas
+  if opts.markeredgealphas ~= nil then
+    if type(opts.markeredgealphas) ~= "table" or
+        #opts.markeredgealphas ~= #xv then
+      fail("plot markeredgealphas must match the number of points")
+    end
+    markeredgealphas = {}
+    for index = 1, #xv do
+      markeredgealphas[index] = util.check_alpha(opts.markeredgealphas[index],
+        "plot markeredgealphas[" .. index .. "]")
+    end
+  end
   local style = checked_style(self, opts, "plot")
   style.linewidth = linewidth
   style.linestyle = linestyle
   style.marker = marker
+  style.markers = markers
   style.markersize = markersize
+  style.markersizes = markersizes
+  style.markerangles = markerangles
+  style.markerfillalpha = markerfillalpha
+  style.markerfillalphas = markerfillalphas
+  style.markeredgealpha = markeredgealpha
+  style.markeredgealphas = markeredgealphas
   style.markevery = checked_markevery(opts.markevery, #xv, "plot")
   checked_marker_style(opts, "plot", style)
 

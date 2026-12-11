@@ -82,6 +82,8 @@
   all three axis labels.
 - `fig:ecdf` markers accept `markerfillalpha(s)`, `markeredgealpha(s)`, and a
   scalar `markerangle` fallback.
+- `fig:plot` markers accept per-point `markers`, `markersizes`,
+  `markerangles`, `markerfillalphas`, and `markeredgealphas`.
 
 ## [4.31.0] — 2026-12-07
 

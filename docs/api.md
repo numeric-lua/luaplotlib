@@ -101,8 +101,10 @@ The line group exposes `data-marker-count` and, when decimation is requested,
 `data-markevery="true"`. A single-point line still renders its point.
 `markerfacecolor` fills filled marker shapes (circle, square, triangle,
 diamond), while `markeredgecolor`/`markeredgewidth` add their outline. Cross and
-x markers are stroke-only and use the marker color for their strokes. Scenes
-export the three marker style fields through the series style.
+x markers are stroke-only and use the marker color for their strokes. Per-point
+marker shape, size, rotation, fill opacity, and outline opacity arrays apply
+independently; scenes export the resolved marker fields through the series
+style.
 
 Unknown options, invalid colors, and malformed data raise errors.
 
