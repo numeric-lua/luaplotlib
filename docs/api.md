@@ -139,6 +139,12 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelalpha` | number in [0, 1] | `1` |
 | `labelfontstyles` | one style per slice | `labelfontstyle` |
 | `labelalphas` | one opacity per slice | `labelalpha` |
+| `labelbackgroundcolor` | color string | no background |
+| `labelbackgroundalpha` | number in [0, 1] | `0.9` |
+| `labelbackgroundpad` | number ≥ 0 | `2` |
+| `labelbackgroundcorner` | number ≥ 0 | `2` |
+| `labelbackgroundedgecolor` | color string | no outline |
+| `labelbackgroundedgewidth` | number ≥ 0 | `1` |
 | `pctsize` | number > 0 or one per slice | `12` |
 | `pctcolor` | color string or one per slice | `#ffffff` |
 | `pctweight` | `"normal"` or `"bold"` | `"normal"` |
@@ -175,8 +181,11 @@ labels, while `pctsize`/`pctcolor` style percentage annotations independently.
 opacity controls; their plural array forms apply one value per slice.
 `edgealpha`/`edgealphas` fade wedge outlines without changing their fill.
 `labelsize`, `labelcolor`, `labelweight`, `pctsize`, and `pctcolor` accept one
-value per slice; `pctweight` remains a shared normal/bold choice. Scenes export
-the corresponding arrays.
+value per slice; `pctweight` remains a shared normal/bold choice. Outer labels
+can carry a background box through `labelbackgroundcolor`,
+`labelbackgroundalpha`, `labelbackgroundpad`, `labelbackgroundcorner`,
+`labelbackgroundedgecolor`, and `labelbackgroundedgewidth`. Scenes export the
+corresponding arrays.
 `labeldistance`/`pctdistance` place the slice labels and percentage text as
 radius multipliers and accept one value per slice. Leader lines accept
 per-slice color, width, style, opacity, and visibility; hiding a leader removes
@@ -1972,7 +1981,7 @@ includes, but is not limited to:
 - polar quiver color/linewidth arrays with wrong lengths or invalid values
 - non-boolean legend markerfirst values or invalid legend title alignment
 - polar bar edge/width/alpha arrays with wrong lengths or invalid values
-- invalid pie labelweight/pctweight values
+- invalid pie labelweight/pctweight or label-background values
 - invalid tick/annotation/legend font weights
 - barh height arrays with wrong lengths or values outside [0.01, 1]
 - eventplot linestyle arrays with wrong lengths or invalid styles

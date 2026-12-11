@@ -526,6 +526,12 @@ local PIE_OPTIONS = {
   pctcolor = true,
   pctweight = true,
   labelalpha = true,
+  labelbackgroundcolor = true,
+  labelbackgroundalpha = true,
+  labelbackgroundpad = true,
+  labelbackgroundcorner = true,
+  labelbackgroundedgecolor = true,
+  labelbackgroundedgewidth = true,
   pctalpha = true,
   labelfontstyle = true,
   pctfontstyle = true,
@@ -6449,6 +6455,36 @@ function Figure:pie(values, opts)
   elseif opts.labelcolor ~= nil then
     labelcolor = util.check_color(opts.labelcolor, "pie labelcolor")
   end
+  local labelbackgroundcolor
+  if opts.labelbackgroundcolor ~= nil then
+    labelbackgroundcolor = util.check_color(opts.labelbackgroundcolor,
+      "pie labelbackgroundcolor")
+  end
+  local labelbackgroundalpha = 0.9
+  if opts.labelbackgroundalpha ~= nil then
+    labelbackgroundalpha = util.check_alpha(opts.labelbackgroundalpha,
+      "pie labelbackgroundalpha")
+  end
+  local labelbackgroundpad = 2
+  if opts.labelbackgroundpad ~= nil then
+    labelbackgroundpad = util.check_number(opts.labelbackgroundpad,
+      "pie labelbackgroundpad", 0)
+  end
+  local labelbackgroundcorner = 2
+  if opts.labelbackgroundcorner ~= nil then
+    labelbackgroundcorner = util.check_number(opts.labelbackgroundcorner,
+      "pie labelbackgroundcorner", 0)
+  end
+  local labelbackgroundedgecolor
+  if opts.labelbackgroundedgecolor ~= nil then
+    labelbackgroundedgecolor = util.check_color(opts.labelbackgroundedgecolor,
+      "pie labelbackgroundedgecolor")
+  end
+  local labelbackgroundedgewidth = 1
+  if opts.labelbackgroundedgewidth ~= nil then
+    labelbackgroundedgewidth = util.check_number(opts.labelbackgroundedgewidth,
+      "pie labelbackgroundedgewidth", 0)
+  end
   local labelweights
   local labelweight = "normal"
   if type(opts.labelweight) == "table" then
@@ -6737,6 +6773,12 @@ function Figure:pie(values, opts)
     linewidth = linewidth, linewidths = linewidths, hatches = hatches,
     labelsize = labelsize, labelsizes = labelsizes,
     labelcolor = labelcolor, labelcolors = labelcolors,
+    labelbackgroundcolor = labelbackgroundcolor,
+    labelbackgroundalpha = labelbackgroundalpha,
+    labelbackgroundpad = labelbackgroundpad,
+    labelbackgroundcorner = labelbackgroundcorner,
+    labelbackgroundedgecolor = labelbackgroundedgecolor,
+    labelbackgroundedgewidth = labelbackgroundedgewidth,
     labelweight = labelweight, labelweights = labelweights,
     labelalpha = labelalpha, labelfontstyle = labelfontstyle,
     labelalphas = labelalphas, labelfontstyles = labelfontstyles,

@@ -455,6 +455,12 @@ function M.from_figure(figure)
       labelfontstyle = figure._pie.labelfontstyle or "normal",
       labelalphas = figure._pie.labelalphas and
         copy_array(figure._pie.labelalphas) or nil,
+      labelbackgroundcolor = figure._pie.labelbackgroundcolor,
+      labelbackgroundalpha = figure._pie.labelbackgroundalpha or 0.9,
+      labelbackgroundpad = figure._pie.labelbackgroundpad or 2,
+      labelbackgroundcorner = figure._pie.labelbackgroundcorner or 2,
+      labelbackgroundedgecolor = figure._pie.labelbackgroundedgecolor,
+      labelbackgroundedgewidth = figure._pie.labelbackgroundedgewidth or 1,
       labelfontstyles = figure._pie.labelfontstyles and
         copy_array(figure._pie.labelfontstyles) or nil,
       pctsize = figure._pie.pctsize or 12,

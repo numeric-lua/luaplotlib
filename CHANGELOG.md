@@ -69,6 +69,9 @@
 - `fig:xlabel` and `fig:ylabel` accept `backgroundcolor`, `backgroundalpha`,
   `backgroundpad`, `backgroundcorner`, `backgroundedgecolor`, and
   `backgroundedgewidth`.
+- `fig:pie` labels accept `labelbackgroundcolor`, `labelbackgroundalpha`,
+  `labelbackgroundpad`, `labelbackgroundcorner`, `labelbackgroundedgecolor`,
+  and `labelbackgroundedgewidth`.
 
 ## [4.31.0] — 2026-12-07
 

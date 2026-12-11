@@ -1444,11 +1444,17 @@ fig:pie(values, {
   labelweight = { "normal", "bold", "normal" },
   pctsize = { 10, 12, 14 },
   pctcolor = { "#f8fafc", "#1f2937", "#f8fafc" },
+  labelbackgroundcolor = "#f8fafc", labelbackgroundalpha = 0.85,
+  labelbackgroundpad = 3, labelbackgroundcorner = 4,
+  labelbackgroundedgecolor = "#0f172a", labelbackgroundedgewidth = 1,
 })
 ```
 
 `labelsize`, `labelcolor`, `labelweight`, `pctsize`, and `pctcolor` accept one
-value per slice.
+value per slice. Outer labels can carry background boxes through
+`labelbackgroundcolor`, `labelbackgroundalpha`, `labelbackgroundpad`,
+`labelbackgroundcorner`, `labelbackgroundedgecolor`, and
+`labelbackgroundedgewidth`.
 
 Annotation leader arrows now expose their full stroke styling:
 
