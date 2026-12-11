@@ -63,6 +63,9 @@
   `title_backgroundedgecolor`, and `title_backgroundedgewidth`.
 - `fig:title` accepts `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
   `backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`.
+- `fig:colorbar_style` accepts `titlebackgroundcolor`,
+  `titlebackgroundalpha`, `titlebackgroundpad`, `titlebackgroundcorner`,
+  `titlebackgroundedgecolor`, and `titlebackgroundedgewidth`.
 
 ## [4.31.0] — 2026-12-07
 

@@ -1378,6 +1378,9 @@ function Figure.new(opts)
       tickformat = nil, tickweight = "normal",
       tickfontstyle = "normal", tickalpha = 1,
       titleweight = "normal", titlefontstyle = "normal", titlealpha = 1,
+      titlebackgroundcolor = nil, titlebackgroundalpha = 0.9,
+      titlebackgroundpad = 2, titlebackgroundcorner = 2,
+      titlebackgroundedgecolor = nil, titlebackgroundedgewidth = 1,
       framelinestyle = "solid", tickrotation = 0,
     },
     _title = nil,
@@ -9056,6 +9059,9 @@ function Figure:colorbar_style(opts)
     tickformat = true, tickweight = true, titleweight = true,
     tickfontstyle = true, tickalpha = true,
     titlefontstyle = true, titlealpha = true, framelinestyle = true,
+    titlebackgroundcolor = true, titlebackgroundalpha = true,
+    titlebackgroundpad = true, titlebackgroundcorner = true,
+    titlebackgroundedgecolor = true, titlebackgroundedgewidth = true,
     tickrotation = true,
   }, "colorbar_style")
   if opts.width ~= nil then
@@ -9140,6 +9146,30 @@ function Figure:colorbar_style(opts)
   if opts.titlealpha ~= nil then
     self._colorbar_style.titlealpha = util.check_alpha(opts.titlealpha,
       "colorbar titlealpha")
+  end
+  if opts.titlebackgroundcolor ~= nil then
+    self._colorbar_style.titlebackgroundcolor = util.check_color(
+      opts.titlebackgroundcolor, "colorbar titlebackgroundcolor")
+  end
+  if opts.titlebackgroundalpha ~= nil then
+    self._colorbar_style.titlebackgroundalpha = util.check_alpha(
+      opts.titlebackgroundalpha, "colorbar titlebackgroundalpha")
+  end
+  if opts.titlebackgroundpad ~= nil then
+    self._colorbar_style.titlebackgroundpad = util.check_number(
+      opts.titlebackgroundpad, "colorbar titlebackgroundpad", 0)
+  end
+  if opts.titlebackgroundcorner ~= nil then
+    self._colorbar_style.titlebackgroundcorner = util.check_number(
+      opts.titlebackgroundcorner, "colorbar titlebackgroundcorner", 0)
+  end
+  if opts.titlebackgroundedgecolor ~= nil then
+    self._colorbar_style.titlebackgroundedgecolor = util.check_color(
+      opts.titlebackgroundedgecolor, "colorbar titlebackgroundedgecolor")
+  end
+  if opts.titlebackgroundedgewidth ~= nil then
+    self._colorbar_style.titlebackgroundedgewidth = util.check_number(
+      opts.titlebackgroundedgewidth, "colorbar titlebackgroundedgewidth", 0)
   end
   if opts.framelinestyle ~= nil then
     if opts.framelinestyle ~= "solid" and opts.framelinestyle ~= "dashed" and

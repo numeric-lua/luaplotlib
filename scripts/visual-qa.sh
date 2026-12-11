@@ -1055,6 +1055,10 @@ imshow_labels=$(grep -o 'class="colorbar-label"' "$IMSHOW" | wc -l |
   fail "$IMSHOW has five ticks but $imshow_labels labels"
 grep -q 'class="colorbar-title"' "$IMSHOW" ||
   fail "$IMSHOW has no colorbar title"
+grep -q 'class="colorbar-title-background"[^>]*rx="5" fill="#f8fafc" fill-opacity="0.9" transform="rotate(-90 ' "$IMSHOW" ||
+  fail "$IMSHOW should back its colorbar title"
+grep -q 'class="colorbar-title-background"[^>]*stroke="#94a3b8" stroke-width="1.5"' "$IMSHOW" ||
+  fail "$IMSHOW should outline its colorbar title background"
 grep -q 'class="heatmap" data-alpha="0.8"' "$IMSHOW" ||
   fail "$IMSHOW should apply an 0.8 heatmap alpha"
 imshow_faded=$(grep -o 'class="heatmap-cell"[^>]*fill-opacity="0.8"' "$IMSHOW" |

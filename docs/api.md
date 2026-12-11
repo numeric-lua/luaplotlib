@@ -2007,7 +2007,7 @@ includes, but is not limited to:
 - invalid polar bar per-bar outline styles/opacity or label color arrays
 - invalid bar/barh error line styles or cap styles
 - invalid colorbar width/tick/title sizes or colors
-- invalid colorbar frame widths/colors/spacing, tick formats, weights, rotation, or opacity
+- invalid colorbar frame/title-background widths/colors/spacing, tick formats, weights, rotation, or opacity
 - invalid legend label/title colors, opacity, frame widths, spacing values, or handle styles
 - invalid bar/barh align values
 - violin bandwidth arrays with wrong lengths or non-positive values
@@ -2126,6 +2126,12 @@ the figure for chaining.
 | `titleweight` | `"normal"` or `"bold"` | `"normal"` |
 | `titlefontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `titlealpha` | number in [0, 1] | `1` |
+| `titlebackgroundcolor` | color string | no background |
+| `titlebackgroundalpha` | number in [0, 1] | `0.9` |
+| `titlebackgroundpad` | number ≥ 0 | `2` |
+| `titlebackgroundcorner` | number ≥ 0 | `2` |
+| `titlebackgroundedgecolor` | color string | no outline |
+| `titlebackgroundedgewidth` | number ≥ 0 | `1` |
 | `tickrotation` | number, degrees | `0` |
 
 `width` also adjusts the reserved right margin. Tick marks and tick labels use
@@ -2135,7 +2141,8 @@ the figure for chaining.
 `titlepad` separates labels from the title, `tickformat` formats numeric
 labels, `tickweight`/`titleweight` control font weight,
 `tickfontstyle`/`titlefontstyle` italicize text, `tickalpha`/`titlealpha`
-fade text, `tickrotation` rotates labels, and `framealpha` fades the frame. The same settings apply to Cartesian
+fade text, `tickrotation` rotates labels, and `framealpha` fades the frame.
+`titlebackground*` optionally backs the rotated title with a box. The same settings apply to Cartesian
 value colorbars and the polar heatmap/contour colorbar, and scenes export
 `colorbar_style`.
 

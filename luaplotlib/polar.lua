@@ -2064,6 +2064,26 @@ local function render_colorbar(figure, geom, buf)
     local label_x = x + width + ticklength + labelpad + max_label +
       titlepad
     local label_y = y + height / 2
+    if cb.titlebackgroundcolor ~= nil then
+      local pad = cb.titlebackgroundpad or 2
+      local title_size = cb.labelsize or 11
+      local text_width = #heatmap.colorbar_label * title_size * 0.62
+      local edge = ""
+      if cb.titlebackgroundedgecolor ~= nil then
+        edge = string.format(' stroke="%s" stroke-width="%s"',
+          cb.titlebackgroundedgecolor,
+          util.fmt(cb.titlebackgroundedgewidth or 1))
+      end
+      buf[#buf + 1] = string.format(
+        '   <rect class="colorbar-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',
+        util.fmt(label_x - text_width / 2 - pad),
+        util.fmt(label_y - title_size + 2 - pad),
+        util.fmt(text_width + 2 * pad), util.fmt(title_size + 2 * pad),
+        util.fmt(cb.titlebackgroundcorner or 2),
+        cb.titlebackgroundcolor,
+        util.fmt(cb.titlebackgroundalpha or 0.9),
+        util.fmt(label_x), util.fmt(label_y), edge)
+    end
     buf[#buf + 1] = string.format(
       '   <text class="colorbar-title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s%s%s>%s</text>',
       util.fmt(label_x), util.fmt(label_y), util.fmt(cb.labelsize or 11),
@@ -3297,6 +3317,12 @@ function M.to_scene(figure)
       tickalpha = (figure._colorbar_style or {}).tickalpha or 1,
       titlefontstyle = (figure._colorbar_style or {}).titlefontstyle or "normal",
       titlealpha = (figure._colorbar_style or {}).titlealpha or 1,
+      titlebackgroundcolor = (figure._colorbar_style or {}).titlebackgroundcolor,
+      titlebackgroundalpha = (figure._colorbar_style or {}).titlebackgroundalpha or 0.9,
+      titlebackgroundpad = (figure._colorbar_style or {}).titlebackgroundpad or 2,
+      titlebackgroundcorner = (figure._colorbar_style or {}).titlebackgroundcorner or 2,
+      titlebackgroundedgecolor = (figure._colorbar_style or {}).titlebackgroundedgecolor,
+      titlebackgroundedgewidth = (figure._colorbar_style or {}).titlebackgroundedgewidth or 1,
       framealpha = (figure._colorbar_style or {}).framealpha or 1,
       ticklength = (figure._colorbar_style or {}).ticklength or 4,
       labelpad = (figure._colorbar_style or {}).labelpad or 4,
@@ -3399,6 +3425,12 @@ function M.to_scene(figure)
       framelinewidth = opts.framelinewidth or 1,
       titlecolor = opts.titlecolor or "#222222",
       titlealpha = opts.titlealpha or 1,
+      titlebackgroundcolor = opts.titlebackgroundcolor,
+      titlebackgroundalpha = opts.titlebackgroundalpha or 0.9,
+      titlebackgroundpad = opts.titlebackgroundpad or 2,
+      titlebackgroundcorner = opts.titlebackgroundcorner or 2,
+      titlebackgroundedgecolor = opts.titlebackgroundedgecolor,
+      titlebackgroundedgewidth = opts.titlebackgroundedgewidth or 1,
       title_fontweight = opts.title_fontweight or "bold",
       title_align = opts.title_align or "left",
       markerfirst = opts.markerfirst ~= false,

@@ -1478,6 +1478,26 @@ local function render_value_colorbar(series, geom, buf, class_name,
     local label_x = x + width + ticklength + labelpad + maximum_label +
       titlepad
     local label_y = y + height / 2
+    if cb.titlebackgroundcolor ~= nil then
+      local pad = cb.titlebackgroundpad or 2
+      local title_size = cb.labelsize or 11
+      local text_width = #series.colorbar_label * title_size * 0.62
+      local edge = ""
+      if cb.titlebackgroundedgecolor ~= nil then
+        edge = string.format(' stroke="%s" stroke-width="%s"',
+          cb.titlebackgroundedgecolor,
+          util.fmt(cb.titlebackgroundedgewidth or 1))
+      end
+      buf[#buf + 1] = string.format(
+        '   <rect class="colorbar-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',
+        util.fmt(label_x - text_width / 2 - pad),
+        util.fmt(label_y - title_size + 2 - pad),
+        util.fmt(text_width + 2 * pad), util.fmt(title_size + 2 * pad),
+        util.fmt(cb.titlebackgroundcorner or 2),
+        cb.titlebackgroundcolor,
+        util.fmt(cb.titlebackgroundalpha or 0.9),
+        util.fmt(label_x), util.fmt(label_y), edge)
+    end
     buf[#buf + 1] = string.format(
       '   <text class="colorbar-title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s%s%s>%s</text>',
       util.fmt(label_x), util.fmt(label_y), util.fmt(cb.labelsize or 11),
