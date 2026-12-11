@@ -529,7 +529,9 @@ function Axes3D:title(text, opts)
   if opts ~= nil then
     opts = util.check_options(opts, {
       fontsize = true, color = true, fontweight = true,
-      fontstyle = true, alpha = true,
+      fontstyle = true, alpha = true, backgroundcolor = true,
+      backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
+      backgroundedgecolor = true, backgroundedgewidth = true,
     }, "figure3d title")
     if opts.fontsize ~= nil then
       self._title_fontsize = util.check_number(opts.fontsize,
@@ -555,6 +557,30 @@ function Axes3D:title(text, opts)
       self._title_alpha = util.check_alpha(opts.alpha,
         "figure3d title alpha")
     end
+  end
+  if opts ~= nil and opts.backgroundcolor ~= nil then
+    self._title_backgroundcolor = util.check_color(opts.backgroundcolor,
+      "figure3d title backgroundcolor")
+  end
+  if opts ~= nil and opts.backgroundalpha ~= nil then
+    self._title_backgroundalpha = util.check_alpha(opts.backgroundalpha,
+      "figure3d title backgroundalpha")
+  end
+  if opts ~= nil and opts.backgroundpad ~= nil then
+    self._title_backgroundpad = util.check_number(opts.backgroundpad,
+      "figure3d title backgroundpad", 0)
+  end
+  if opts ~= nil and opts.backgroundcorner ~= nil then
+    self._title_backgroundcorner = util.check_number(opts.backgroundcorner,
+      "figure3d title backgroundcorner", 0)
+  end
+  if opts ~= nil and opts.backgroundedgecolor ~= nil then
+    self._title_backgroundedgecolor = util.check_color(opts.backgroundedgecolor,
+      "figure3d title backgroundedgecolor")
+  end
+  if opts ~= nil and opts.backgroundedgewidth ~= nil then
+    self._title_backgroundedgewidth = util.check_number(opts.backgroundedgewidth,
+      "figure3d title backgroundedgewidth", 0)
   end
   return self
 end
@@ -721,6 +747,24 @@ function Axes3D:to_svg()
       string.format(' font-style="%s"', self._title_fontstyle) or ""
     local alpha = (self._title_alpha or 1) < 1 and
       string.format(' fill-opacity="%s"', util.fmt(self._title_alpha)) or ""
+    if self._title_backgroundcolor ~= nil then
+      local pad = self._title_backgroundpad or 3
+      local title_size = self._title_fontsize or 18
+      local text_width = #self._title * title_size * 0.62
+      local edge = ""
+      if self._title_backgroundedgecolor ~= nil then
+        edge = string.format(' stroke="%s" stroke-width="%s"',
+          self._title_backgroundedgecolor,
+          util.fmt(self._title_backgroundedgewidth or 1))
+      end
+      add(string.format('<rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+        util.fmt(cx - text_width / 2 - pad),
+        util.fmt(28 - title_size + 2 - pad),
+        util.fmt(text_width + 2 * pad), util.fmt(title_size + 2 * pad),
+        util.fmt(self._title_backgroundcorner or 3),
+        self._title_backgroundcolor,
+        util.fmt(self._title_backgroundalpha or 0.9), edge))
+    end
     add(string.format('<text x="%s" y="28" font-size="%s" fill="%s" text-anchor="middle"%s%s%s>%s</text>',
       cx, util.fmt(self._title_fontsize or 18),
       util.escape_xml(self._title_color or "#222222"), weight, style, alpha,
@@ -1040,6 +1084,12 @@ function Axes3D:to_scene()
     title_fontweight = self._title_fontweight or "normal",
     title_fontstyle = self._title_fontstyle or "normal",
     title_alpha = self._title_alpha or 1,
+    title_backgroundcolor = self._title_backgroundcolor,
+    title_backgroundalpha = self._title_backgroundalpha or 0.9,
+    title_backgroundpad = self._title_backgroundpad or 3,
+    title_backgroundcorner = self._title_backgroundcorner or 3,
+    title_backgroundedgecolor = self._title_backgroundedgecolor,
+    title_backgroundedgewidth = self._title_backgroundedgewidth or 1,
     label_fontsize = self._label_fontsize or 12,
     label_color = self._label_color or "#222222",
     label_fontstyle = self._label_fontstyle or "normal",

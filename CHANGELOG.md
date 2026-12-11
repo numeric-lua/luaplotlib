@@ -75,6 +75,9 @@
 - `fig:pie` percentages accept the parallel `pctbackgroundcolor`,
   `pctbackgroundalpha`, `pctbackgroundpad`, `pctbackgroundcorner`,
   `pctbackgroundedgecolor`, and `pctbackgroundedgewidth`.
+- `figure3d` titles accept `backgroundcolor`, `backgroundalpha`,
+  `backgroundpad`, `backgroundcorner`, `backgroundedgecolor`, and
+  `backgroundedgewidth`.
 
 ## [4.31.0] — 2026-12-07
 

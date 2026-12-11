@@ -1337,7 +1337,10 @@ point and must match the point count.
 
 ```lua
 fig:title("3-D", { fontsize = 20, color = "#1f2937", fontweight = "bold",
-  fontstyle = "italic", alpha = 0.9 })
+  fontstyle = "italic", alpha = 0.9,
+  backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
+  backgroundpad = 4, backgroundcorner = 6,
+  backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1.5 })
 fig:axes_label_style({ fontsize = 13, color = "#334155",
   fontstyle = "italic", fontweight = "bold", alpha = 0.85 })
 fig:box_style({ color = "#64748b", linewidth = 1.2,
@@ -1347,8 +1350,8 @@ fig:tick_style({ fontsize = 11, color = "#475569",
 fig:facecolor("#f8fafc")
 ```
 
-`title` accepts `fontsize`/`color`/`fontweight`/`fontstyle`/`alpha`;
-`axes_label_style` styles all axis labels, including
+`title` accepts `fontsize`/`color`/`fontweight`/`fontstyle`/`alpha` and the
+`background*` box options; `axes_label_style` styles all axis labels, including
 `fontweight`/`fontstyle`/`alpha`; `box_style` styles the frame with
 solid/dashed/dotted `linestyle` and `alpha`; `tick_style` adds
 `fontweight`/`fontstyle`/`alpha` to ticks; `facecolor` sets the canvas color.

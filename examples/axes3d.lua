@@ -31,6 +31,9 @@ fig:facecolor("#f8fafc")
 fig:title("luaplotlib: 3-D camera and series styles", {
   fontsize = 20, color = "#1f2937", fontweight = "bold",
   fontstyle = "italic", alpha = 0.9,
+  backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
+  backgroundpad = 4, backgroundcorner = 6,
+  backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1.5,
 })
 fig:axes_label_style({ fontsize = 13, color = "#334155",
   fontstyle = "italic", fontweight = "bold", alpha = 0.85 })

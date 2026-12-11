@@ -564,6 +564,8 @@ done
 AXES3D=examples/output/axes3d.svg
 grep -q 'data-dist="1.5"' "$AXES3D" ||
   fail "$AXES3D should expose its camera distance"
+grep -q 'class="title-background"[^>]*rx="6" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1.5"' "$AXES3D" ||
+  fail "$AXES3D should back its title"
 grep -q 'data-box-aspect="1.25,1,0.8"' "$AXES3D" ||
   fail "$AXES3D should expose its box aspect"
 grep -q 'class="series series-line"' "$AXES3D" ||
