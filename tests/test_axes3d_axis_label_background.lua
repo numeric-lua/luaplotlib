@@ -1,0 +1,48 @@
+local plt = require("luaplotlib")
+
+local function label_fig(opts)
+  local fig = plt.figure3d()
+  fig:plot({ 0, 1 }, { 0, 1 }, { 0, 1 })
+  fig:xlabel("width")
+  fig:ylabel("depth")
+  fig:zlabel("height")
+  fig:axes_label_style(opts or {
+    backgroundcolor = "#fff7ed", backgroundalpha = 0.8,
+    backgroundpad = 4, backgroundcorner = 5,
+    backgroundedgecolor = "#c2410c", backgroundedgewidth = 2,
+  })
+  return fig
+end
+
+test("3-D axis labels accept styled background boxes", function()
+  local fig = label_fig()
+  local svg = fig:to_svg()
+  local count = select(2, svg:gsub('class="axis%-label%-background"', ""))
+  assert_equal(count, 3)
+  assert_match(svg, 'class="axis%-label%-background"[^>]*rx="5" fill="#fff7ed" fill%-opacity="0.8" stroke="#c2410c" stroke%-width="2"')
+  local scene = fig:to_scene()
+  assert_equal(scene.label_backgroundcolor, "#fff7ed")
+  assert_equal(scene.label_backgroundalpha, 0.8)
+  assert_equal(scene.label_backgroundpad, 4)
+  assert_equal(scene.label_backgroundcorner, 5)
+  assert_equal(scene.label_backgroundedgecolor, "#c2410c")
+  assert_equal(scene.label_backgroundedgewidth, 2)
+  assert_error("backgroundcolor must be a", function()
+    label_fig({ backgroundcolor = "123" })
+  end)
+  assert_error("must be <= 1", function()
+    label_fig({ backgroundalpha = 2 })
+  end)
+  assert_error("must be >= 0", function()
+    label_fig({ backgroundpad = -1 })
+  end)
+  assert_error("must be >= 0", function()
+    label_fig({ backgroundcorner = -1 })
+  end)
+  assert_error("backgroundedgecolor must be a", function()
+    label_fig({ backgroundedgecolor = "123" })
+  end)
+  assert_error("must be >= 0", function()
+    label_fig({ backgroundedgewidth = -1 })
+  end)
+end)

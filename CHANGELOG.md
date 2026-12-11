@@ -78,6 +78,8 @@
 - `figure3d` titles accept `backgroundcolor`, `backgroundalpha`,
   `backgroundpad`, `backgroundcorner`, `backgroundedgecolor`, and
   `backgroundedgewidth`.
+- `figure3d:axes_label_style` accepts the same shared background options for
+  all three axis labels.
 
 ## [4.31.0] — 2026-12-07
 

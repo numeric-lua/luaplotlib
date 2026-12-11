@@ -591,8 +591,10 @@ function Axes3D:zlabel(text) self._zlabel = text; return self end
 
 function Axes3D:axes_label_style(opts)
   opts = util.check_options(opts, { fontsize = true, color = true,
-      fontstyle = true, fontweight = true, alpha = true },
-    "figure3d axes label style")
+      fontstyle = true, fontweight = true, alpha = true,
+      backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
+      backgroundcorner = true, backgroundedgecolor = true,
+      backgroundedgewidth = true }, "figure3d axes label style")
   if opts.fontsize ~= nil then
     self._label_fontsize = util.check_number(opts.fontsize,
       "figure3d label fontsize", 0.1)
@@ -616,6 +618,30 @@ function Axes3D:axes_label_style(opts)
   if opts.alpha ~= nil then
     self._label_alpha = util.check_alpha(opts.alpha,
       "figure3d axes label alpha")
+  end
+  if opts.backgroundcolor ~= nil then
+    self._label_backgroundcolor = util.check_color(opts.backgroundcolor,
+      "figure3d label backgroundcolor")
+  end
+  if opts.backgroundalpha ~= nil then
+    self._label_backgroundalpha = util.check_alpha(opts.backgroundalpha,
+      "figure3d label backgroundalpha")
+  end
+  if opts.backgroundpad ~= nil then
+    self._label_backgroundpad = util.check_number(opts.backgroundpad,
+      "figure3d label backgroundpad", 0)
+  end
+  if opts.backgroundcorner ~= nil then
+    self._label_backgroundcorner = util.check_number(opts.backgroundcorner,
+      "figure3d label backgroundcorner", 0)
+  end
+  if opts.backgroundedgecolor ~= nil then
+    self._label_backgroundedgecolor = util.check_color(opts.backgroundedgecolor,
+      "figure3d label backgroundedgecolor")
+  end
+  if opts.backgroundedgewidth ~= nil then
+    self._label_backgroundedgewidth = util.check_number(opts.backgroundedgewidth,
+      "figure3d label backgroundedgewidth", 0)
   end
   return self
 end
@@ -986,9 +1012,33 @@ function Axes3D:to_svg()
   local label_alpha = (self._label_alpha or 1) < 1 and
     string.format(' fill-opacity="%s"', util.fmt(self._label_alpha)) or ""
   local label_attrs = label_style .. label_weight .. label_alpha
-  add(string.format('<text class="xlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',cx,self.height-46,label_size,label_color,label_attrs,util.escape_xml(self._xlabel or "x")))
-  add(string.format('<text class="ylabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',cx-180,self.height-70,label_size,label_color,label_attrs,util.escape_xml(self._ylabel or "y")))
-  add(string.format('<text class="zlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',cx+180,self.height-70,label_size,label_color,label_attrs,util.escape_xml(self._zlabel or "z")))
+  local function label_background(text, x, y)
+    if self._label_backgroundcolor == nil then return end
+    local pad = self._label_backgroundpad or 2
+    local text_width = #text * label_size * 0.62
+    local edge = ""
+    if self._label_backgroundedgecolor ~= nil then
+      edge = string.format(' stroke="%s" stroke-width="%s"',
+        self._label_backgroundedgecolor,
+        util.fmt(self._label_backgroundedgewidth or 1))
+    end
+    add(string.format('<rect class="axis-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+      util.fmt(x - text_width / 2 - pad),
+      util.fmt(y - label_size + 2 - pad),
+      util.fmt(text_width + 2 * pad), util.fmt(label_size + 2 * pad),
+      util.fmt(self._label_backgroundcorner or 2),
+      self._label_backgroundcolor,
+      util.fmt(self._label_backgroundalpha or 0.9), edge))
+  end
+  local xlabel_text = self._xlabel or "x"
+  local ylabel_text = self._ylabel or "y"
+  local zlabel_text = self._zlabel or "z"
+  label_background(xlabel_text, cx, self.height - 46)
+  label_background(ylabel_text, cx - 180, self.height - 70)
+  label_background(zlabel_text, cx + 180, self.height - 70)
+  add(string.format('<text class="xlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',cx,self.height-46,label_size,label_color,label_attrs,util.escape_xml(xlabel_text)))
+  add(string.format('<text class="ylabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',cx-180,self.height-70,label_size,label_color,label_attrs,util.escape_xml(ylabel_text)))
+  add(string.format('<text class="zlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s>%s</text>',cx+180,self.height-70,label_size,label_color,label_attrs,util.escape_xml(zlabel_text)))
   add('</svg>')
   return table.concat(out,"\n").."\n"
 end
@@ -1095,6 +1145,12 @@ function Axes3D:to_scene()
     label_fontstyle = self._label_fontstyle or "normal",
     label_fontweight = self._label_fontweight or "normal",
     label_alpha = self._label_alpha or 1,
+    label_backgroundcolor = self._label_backgroundcolor,
+    label_backgroundalpha = self._label_backgroundalpha or 0.9,
+    label_backgroundpad = self._label_backgroundpad or 2,
+    label_backgroundcorner = self._label_backgroundcorner or 2,
+    label_backgroundedgecolor = self._label_backgroundedgecolor,
+    label_backgroundedgewidth = self._label_backgroundedgewidth or 1,
     box_color = self._box_color or "#333333",
     box_linewidth = self._box_linewidth or 1,
     box_linestyle = self._box_linestyle or "solid",
