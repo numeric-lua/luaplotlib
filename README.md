@@ -1447,6 +1447,8 @@ fig:pie(values, {
   labelbackgroundcolor = "#f8fafc", labelbackgroundalpha = 0.85,
   labelbackgroundpad = 3, labelbackgroundcorner = 4,
   labelbackgroundedgecolor = "#0f172a", labelbackgroundedgewidth = 1,
+  pctbackgroundcolor = "#0f172a", pctbackgroundalpha = 0.55,
+  pctbackgroundpad = 2, pctbackgroundcorner = 3,
 })
 ```
 
@@ -1454,7 +1456,8 @@ fig:pie(values, {
 value per slice. Outer labels can carry background boxes through
 `labelbackgroundcolor`, `labelbackgroundalpha`, `labelbackgroundpad`,
 `labelbackgroundcorner`, `labelbackgroundedgecolor`, and
-`labelbackgroundedgewidth`.
+`labelbackgroundedgewidth`. Percentages accept the parallel `pctbackground*`
+options.
 
 Annotation leader arrows now expose their full stroke styling:
 

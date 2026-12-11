@@ -474,6 +474,12 @@ function M.from_figure(figure)
       pctfontstyle = figure._pie.pctfontstyle or "normal",
       pctalphas = figure._pie.pctalphas and
         copy_array(figure._pie.pctalphas) or nil,
+      pctbackgroundcolor = figure._pie.pctbackgroundcolor,
+      pctbackgroundalpha = figure._pie.pctbackgroundalpha or 0.9,
+      pctbackgroundpad = figure._pie.pctbackgroundpad or 2,
+      pctbackgroundcorner = figure._pie.pctbackgroundcorner or 2,
+      pctbackgroundedgecolor = figure._pie.pctbackgroundedgecolor,
+      pctbackgroundedgewidth = figure._pie.pctbackgroundedgewidth or 1,
       pctfontstyles = figure._pie.pctfontstyles and
         copy_array(figure._pie.pctfontstyles) or nil,
       edgealpha = figure._pie.edgealpha or 1,

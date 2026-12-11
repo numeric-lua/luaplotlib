@@ -72,6 +72,9 @@
 - `fig:pie` labels accept `labelbackgroundcolor`, `labelbackgroundalpha`,
   `labelbackgroundpad`, `labelbackgroundcorner`, `labelbackgroundedgecolor`,
   and `labelbackgroundedgewidth`.
+- `fig:pie` percentages accept the parallel `pctbackgroundcolor`,
+  `pctbackgroundalpha`, `pctbackgroundpad`, `pctbackgroundcorner`,
+  `pctbackgroundedgecolor`, and `pctbackgroundedgewidth`.
 
 ## [4.31.0] — 2026-12-07
 

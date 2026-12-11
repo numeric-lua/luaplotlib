@@ -533,6 +533,12 @@ local PIE_OPTIONS = {
   labelbackgroundedgecolor = true,
   labelbackgroundedgewidth = true,
   pctalpha = true,
+  pctbackgroundcolor = true,
+  pctbackgroundalpha = true,
+  pctbackgroundpad = true,
+  pctbackgroundcorner = true,
+  pctbackgroundedgecolor = true,
+  pctbackgroundedgewidth = true,
   labelfontstyle = true,
   pctfontstyle = true,
   edgealpha = true,
@@ -6485,6 +6491,36 @@ function Figure:pie(values, opts)
     labelbackgroundedgewidth = util.check_number(opts.labelbackgroundedgewidth,
       "pie labelbackgroundedgewidth", 0)
   end
+  local pctbackgroundcolor
+  if opts.pctbackgroundcolor ~= nil then
+    pctbackgroundcolor = util.check_color(opts.pctbackgroundcolor,
+      "pie pctbackgroundcolor")
+  end
+  local pctbackgroundalpha = 0.9
+  if opts.pctbackgroundalpha ~= nil then
+    pctbackgroundalpha = util.check_alpha(opts.pctbackgroundalpha,
+      "pie pctbackgroundalpha")
+  end
+  local pctbackgroundpad = 2
+  if opts.pctbackgroundpad ~= nil then
+    pctbackgroundpad = util.check_number(opts.pctbackgroundpad,
+      "pie pctbackgroundpad", 0)
+  end
+  local pctbackgroundcorner = 2
+  if opts.pctbackgroundcorner ~= nil then
+    pctbackgroundcorner = util.check_number(opts.pctbackgroundcorner,
+      "pie pctbackgroundcorner", 0)
+  end
+  local pctbackgroundedgecolor
+  if opts.pctbackgroundedgecolor ~= nil then
+    pctbackgroundedgecolor = util.check_color(opts.pctbackgroundedgecolor,
+      "pie pctbackgroundedgecolor")
+  end
+  local pctbackgroundedgewidth = 1
+  if opts.pctbackgroundedgewidth ~= nil then
+    pctbackgroundedgewidth = util.check_number(opts.pctbackgroundedgewidth,
+      "pie pctbackgroundedgewidth", 0)
+  end
   local labelweights
   local labelweight = "normal"
   if type(opts.labelweight) == "table" then
@@ -6779,6 +6815,12 @@ function Figure:pie(values, opts)
     labelbackgroundcorner = labelbackgroundcorner,
     labelbackgroundedgecolor = labelbackgroundedgecolor,
     labelbackgroundedgewidth = labelbackgroundedgewidth,
+    pctbackgroundcolor = pctbackgroundcolor,
+    pctbackgroundalpha = pctbackgroundalpha,
+    pctbackgroundpad = pctbackgroundpad,
+    pctbackgroundcorner = pctbackgroundcorner,
+    pctbackgroundedgecolor = pctbackgroundedgecolor,
+    pctbackgroundedgewidth = pctbackgroundedgewidth,
     labelweight = labelweight, labelweights = labelweights,
     labelalpha = labelalpha, labelfontstyle = labelfontstyle,
     labelalphas = labelalphas, labelfontstyles = labelfontstyles,

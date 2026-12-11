@@ -3434,6 +3434,25 @@ function M.to_pie_svg(fig)
           pie.pctalpha or 1
         local pct_alpha_attr = pct_alpha < 1 and
           string.format(' fill-opacity="%s"', util.fmt(pct_alpha)) or ""
+        if pie.pctbackgroundcolor ~= nil then
+          local bgpad = pie.pctbackgroundpad or 2
+          local pct_size = pie.pctsizes and pie.pctsizes[index] or
+            pie.pctsize or 12
+          local text_width = #text * pct_size * 0.62
+          local bg_edge = ""
+          if pie.pctbackgroundedgecolor ~= nil then
+            bg_edge = string.format(' stroke="%s" stroke-width="%s"',
+              pie.pctbackgroundedgecolor,
+              util.fmt(pie.pctbackgroundedgewidth or 1))
+          end
+          add(string.format('  <rect class="pie-percent-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+            util.fmt(tx - text_width / 2 - bgpad),
+            util.fmt(ty + 4 - pct_size + 2 - bgpad),
+            util.fmt(text_width + 2 * bgpad), util.fmt(pct_size + 2 * bgpad),
+            util.fmt(pie.pctbackgroundcorner or 2),
+            pie.pctbackgroundcolor,
+            util.fmt(pie.pctbackgroundalpha or 0.9), bg_edge))
+        end
         add(string.format('  <text class="pie-percent" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s%s%s>%s</text>',
           util.fmt(tx), util.fmt(ty + 4), util.fmt(pie.pctsizes and
             pie.pctsizes[index] or pie.pctsize or 12),

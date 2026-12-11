@@ -267,6 +267,7 @@ local test_files = {
   "test_colorbar_title_background.lua",
   "test_axis_label_background.lua",
   "test_pie_label_background.lua",
+  "test_pie_percent_background.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",

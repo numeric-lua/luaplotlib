@@ -1994,6 +1994,11 @@ grep -q 'data-explode="0"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should keep at least one slice unshifted"
 grep -q 'class="pie-label-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.85" stroke="#0f172a" stroke-width="1"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should back its labels"
+pie_pct_bg=$(grep -o 'class="pie-percent-background"' "$PIE_EXPLODE" | wc -l | tr -d ' ')
+[ "$pie_pct_bg" -eq 4 ] ||
+  fail "$PIE_EXPLODE should back every percentage"
+grep -q 'class="pie-percent-background"[^>]*rx="3" fill="#0f172a" fill-opacity="0.55"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should style percentage backgrounds"
 grep -q 'class="pie-shadow"[^>]*fill="#0f172a" fill-opacity="0.2" stroke="#020617" stroke-width="1"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should style its shadows"
 pie_shadow_colors=$(grep -o 'class="pie-shadow"[^>]*fill="[^"]*"' "$PIE_EXPLODE" |
