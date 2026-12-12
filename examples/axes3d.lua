@@ -43,7 +43,9 @@ fig:axes_label_style({ fontsize = 13, color = "#334155",
 fig:box_style({ color = "#64748b", linewidth = 1.2,
   linestyle = "dashed", alpha = 0.7 })
 fig:tick_style({ fontsize = 11, color = "#475569",
-  fontstyle = "italic", fontweight = "bold", alpha = 0.75 })
+  fontstyle = "italic", fontweight = "bold", alpha = 0.75,
+  backgroundcolor = "#f8fafc", backgroundalpha = 0.85,
+  backgroundpad = 1, backgroundcorner = 2 })
 
 local rows, cols = 7, 9
 local xs, ys, zs = {}, {}, {}

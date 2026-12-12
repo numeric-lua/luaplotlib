@@ -1367,7 +1367,9 @@ fig:axes_label_style({ fontsize = 13, color = "#334155",
 fig:box_style({ color = "#64748b", linewidth = 1.2,
   linestyle = "dashed", alpha = 0.7 })
 fig:tick_style({ fontsize = 11, color = "#475569",
-  fontstyle = "italic", fontweight = "bold", alpha = 0.75 })
+  fontstyle = "italic", fontweight = "bold", alpha = 0.75,
+  backgroundcolor = "#f8fafc", backgroundalpha = 0.85,
+  backgroundpad = 1, backgroundcorner = 2 })
 fig:facecolor("#f8fafc")
 ```
 
@@ -1375,7 +1377,7 @@ fig:facecolor("#f8fafc")
 `background*` box options; `axes_label_style` styles all axis labels, including
 `fontweight`/`fontstyle`/`alpha` and shared `background*` box options; `box_style` styles the frame with
 solid/dashed/dotted `linestyle` and `alpha`; `tick_style` adds
-`fontweight`/`fontstyle`/`alpha` to ticks; `facecolor` sets the canvas color.
+`fontweight`/`fontstyle`/`alpha` and shared background boxes to ticks; `facecolor` sets the canvas color.
 
 Cartesian spines and tick marks can be styled together:
 

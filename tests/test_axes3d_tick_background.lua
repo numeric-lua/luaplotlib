@@ -1,0 +1,45 @@
+local plt = require("luaplotlib")
+
+local function tick_fig(opts)
+  local fig = plt.figure3d()
+  fig:plot({ 0, 1 }, { 0, 1 }, { 0, 1 })
+  fig:tick_style(opts or {
+    backgroundcolor = "#fff7ed", backgroundalpha = 0.8,
+    backgroundpad = 2, backgroundcorner = 3,
+    backgroundedgecolor = "#c2410c", backgroundedgewidth = 1,
+  })
+  return fig
+end
+
+test("3-D tick labels accept styled background boxes", function()
+  local fig = tick_fig()
+  local svg = fig:to_svg()
+  local count = select(2, svg:gsub('class="tick%-label%-background"', ""))
+  assert_true(count >= 9)
+  assert_match(svg, 'class="tick%-label%-background"[^>]*rx="3" fill="#fff7ed" fill%-opacity="0.8" stroke="#c2410c" stroke%-width="1"')
+  local scene = fig:to_scene()
+  assert_equal(scene.tick_backgroundcolor, "#fff7ed")
+  assert_equal(scene.tick_backgroundalpha, 0.8)
+  assert_equal(scene.tick_backgroundpad, 2)
+  assert_equal(scene.tick_backgroundcorner, 3)
+  assert_equal(scene.tick_backgroundedgecolor, "#c2410c")
+  assert_equal(scene.tick_backgroundedgewidth, 1)
+  assert_error("backgroundcolor must be a", function()
+    tick_fig({ backgroundcolor = "123" })
+  end)
+  assert_error("must be <= 1", function()
+    tick_fig({ backgroundalpha = 2 })
+  end)
+  assert_error("must be >= 0", function()
+    tick_fig({ backgroundpad = -1 })
+  end)
+  assert_error("must be >= 0", function()
+    tick_fig({ backgroundcorner = -1 })
+  end)
+  assert_error("backgroundedgecolor must be a", function()
+    tick_fig({ backgroundedgecolor = "123" })
+  end)
+  assert_error("must be >= 0", function()
+    tick_fig({ backgroundedgewidth = -1 })
+  end)
+end)

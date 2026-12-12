@@ -2050,7 +2050,7 @@ includes, but is not limited to:
 - boxplot flier style arrays with wrong lengths or invalid marker/color values
 - non-positive 3-D distance, box-aspect values, or series sizes
 - invalid 3-D line styles, marker names, opacity, tick counts, or box flags
-- invalid 3-D title/label backgrounds, sizes, colors, weights, or box widths
+- invalid 3-D title/label/tick backgrounds, sizes, colors, weights, or box widths
 - invalid 3-D per-point line/scatter marker arrays, per-row surface style arrays, box styles, text styles, or non-positive sizes
 - invalid Cartesian spine styles, tick widths/lengths, minor ticks, or label padding
 - invalid polar frame/grid colors, widths, styles, opacity, tick typography, or tick backgrounds
@@ -2290,7 +2290,9 @@ and the resolved arrays.
   backgroundedgecolor, backgroundedgewidth })` styles all axis labels and
   their optional background boxes.
 - `box_style({ color, linewidth, linestyle, alpha })` styles the 3-D box.
-- `tick_style({ fontsize, color, fontweight, fontstyle, alpha })` styles tick marks and labels.
+- `tick_style({ fontsize, color, fontweight, fontstyle, alpha,
+  backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
+  backgroundedgecolor, backgroundedgewidth })` styles tick marks and labels.
 - `facecolor(color)` sets the SVG canvas background.
 
 Scenes export `title_fontsize`, `title_color`, `title_fontweight`,
@@ -2298,7 +2300,8 @@ Scenes export `title_fontsize`, `title_color`, `title_fontweight`,
 `label_fontstyle`, `label_fontweight`, `label_alpha`, the
 `label_background*` fields, `box_color`,
 `box_linewidth`, `box_linestyle`, `box_alpha`, `tick_fontsize`,
-`tick_color`, `tick_fontstyle`, `tick_fontweight`, `tick_alpha`, and
+`tick_color`, `tick_fontstyle`, `tick_fontweight`, `tick_alpha`, the `tick_background*`
+fields, and
 `facecolor`.
 
 ## Limitations

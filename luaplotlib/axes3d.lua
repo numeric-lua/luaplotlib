@@ -671,8 +671,10 @@ end
 
 function Axes3D:tick_style(opts)
   opts = util.check_options(opts, { fontsize = true, color = true,
-      fontstyle = true, fontweight = true, alpha = true },
-    "figure3d tick style")
+      fontstyle = true, fontweight = true, alpha = true,
+      backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
+      backgroundcorner = true, backgroundedgecolor = true,
+      backgroundedgewidth = true }, "figure3d tick style")
   if opts.fontsize ~= nil then
     self._tick_fontsize = util.check_number(opts.fontsize,
       "figure3d tick fontsize", 0.1)
@@ -696,6 +698,30 @@ function Axes3D:tick_style(opts)
   if opts.alpha ~= nil then
     self._tick_alpha = util.check_alpha(opts.alpha,
       "figure3d tick alpha")
+  end
+  if opts.backgroundcolor ~= nil then
+    self._tick_backgroundcolor = util.check_color(opts.backgroundcolor,
+      "figure3d tick backgroundcolor")
+  end
+  if opts.backgroundalpha ~= nil then
+    self._tick_backgroundalpha = util.check_alpha(opts.backgroundalpha,
+      "figure3d tick backgroundalpha")
+  end
+  if opts.backgroundpad ~= nil then
+    self._tick_backgroundpad = util.check_number(opts.backgroundpad,
+      "figure3d tick backgroundpad", 0)
+  end
+  if opts.backgroundcorner ~= nil then
+    self._tick_backgroundcorner = util.check_number(opts.backgroundcorner,
+      "figure3d tick backgroundcorner", 0)
+  end
+  if opts.backgroundedgecolor ~= nil then
+    self._tick_backgroundedgecolor = util.check_color(opts.backgroundedgecolor,
+      "figure3d tick backgroundedgecolor")
+  end
+  if opts.backgroundedgewidth ~= nil then
+    self._tick_backgroundedgewidth = util.check_number(opts.backgroundedgewidth,
+      "figure3d tick backgroundedgewidth", 0)
   end
   return self
 end
@@ -982,24 +1008,54 @@ function Axes3D:to_svg()
   local tick_weight = (self._tick_fontweight or "normal") ~= "normal" and
     string.format(' font-weight="%s"', self._tick_fontweight) or ""
   add(string.format('<g class="axes3d-ticks" font-size="%s" fill="%s" stroke="%s"%s%s%s>', util.fmt(self._tick_fontsize or 10), util.escape_xml(self._tick_color or "#333333"), util.escape_xml(self._tick_color or "#333333"), tick_style, tick_alpha, tick_weight))
+  local function tick_background(text, x, y, anchor)
+    if self._tick_backgroundcolor == nil then return end
+    local pad = self._tick_backgroundpad or 2
+    local tick_size = self._tick_fontsize or 10
+    local text_width = #text * tick_size * 0.62
+    local box_left = x - pad
+    if anchor == "middle" then
+      box_left = x - text_width / 2 - pad
+    elseif anchor == "end" then
+      box_left = x - text_width - pad
+    end
+    local edge = ""
+    if self._tick_backgroundedgecolor ~= nil then
+      edge = string.format(' stroke="%s" stroke-width="%s"',
+        self._tick_backgroundedgecolor,
+        util.fmt(self._tick_backgroundedgewidth or 1))
+    end
+    add(string.format('<rect class="tick-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+      util.fmt(box_left), util.fmt(y - tick_size + 2 - pad),
+      util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
+      util.fmt(self._tick_backgroundcorner or 2),
+      self._tick_backgroundcolor,
+      util.fmt(self._tick_backgroundalpha or 0.9), edge))
+  end
   for _, value in ipairs(ticks_for(b.minx, b.maxx)) do
     local p = tick(value, b.minx, b.maxx)
     local x1, y1 = project(value, b.miny, b.minz)
     local x2, y2 = project(value, b.miny - (b.maxy-b.miny)*0.04, b.minz)
     add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s"/>',x1,y1,x2,y2))
-    add(string.format('<text x="%s" y="%s" text-anchor="middle" stroke="none">%s</text>',x2,y2+12,util.fmt_tick(value)))
+    local tick_text = util.fmt_tick(value)
+    tick_background(tick_text, x2, y2 + 12, "middle")
+    add(string.format('<text x="%s" y="%s" text-anchor="middle" stroke="none">%s</text>',x2,y2+12,tick_text))
   end
   for _, value in ipairs(ticks_for(b.miny, b.maxy)) do
     local x1, y1 = project(b.minx, value, b.minz)
     local x2, y2 = project(b.minx - (b.maxx-b.minx)*0.04, value, b.minz)
     add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s"/>',x1,y1,x2,y2))
-    add(string.format('<text x="%s" y="%s" text-anchor="end" stroke="none">%s</text>',x2-4,y2+4,util.fmt_tick(value)))
+    local tick_text = util.fmt_tick(value)
+    tick_background(tick_text, x2 - 4, y2 + 4, "end")
+    add(string.format('<text x="%s" y="%s" text-anchor="end" stroke="none">%s</text>',x2-4,y2+4,tick_text))
   end
   for _, value in ipairs(ticks_for(b.minz, b.maxz)) do
     local x1, y1 = project(b.minx, b.miny, value)
     local x2, y2 = project(b.minx, b.miny - (b.maxy-b.miny)*0.04, value)
     add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s"/>',x1,y1,x2,y2))
-    add(string.format('<text x="%s" y="%s" text-anchor="middle" stroke="none">%s</text>',x2,y2+12,util.fmt_tick(value)))
+    local tick_text = util.fmt_tick(value)
+    tick_background(tick_text, x2, y2 + 12, "middle")
+    add(string.format('<text x="%s" y="%s" text-anchor="middle" stroke="none">%s</text>',x2,y2+12,tick_text))
   end
   add('</g>')
   end
@@ -1159,6 +1215,12 @@ function Axes3D:to_scene()
     tick_fontstyle = self._tick_fontstyle or "normal",
     tick_fontweight = self._tick_fontweight or "normal",
     tick_alpha = self._tick_alpha or 1,
+    tick_backgroundcolor = self._tick_backgroundcolor,
+    tick_backgroundalpha = self._tick_backgroundalpha or 0.9,
+    tick_backgroundpad = self._tick_backgroundpad or 2,
+    tick_backgroundcorner = self._tick_backgroundcorner or 2,
+    tick_backgroundedgecolor = self._tick_backgroundedgecolor,
+    tick_backgroundedgewidth = self._tick_backgroundedgewidth or 1,
     tick_color = self._tick_color or "#333333",
     facecolor = self._facecolor or "#ffffff",
     xlim = { b.minx, b.maxx }, ylim = { b.miny, b.maxy },
