@@ -81,6 +81,9 @@ fig:polar_axes_style({
   grid_color = "#94a3b8", grid_width = 1.2, grid_linestyle = "dotted",
   grid_alpha = 0.7,
   tick_color = "#334155", tick_fontsize = 12, tick_weight = "bold",
+  tick_backgroundcolor = "#f8fafc", tick_backgroundalpha = 0.85,
+  tick_backgroundpad = 2, tick_backgroundcorner = 3,
+  tick_backgroundedgecolor = "#94a3b8", tick_backgroundedgewidth = 1,
 })
 fig:title("luaplotlib: polar annotations and error bars")
 fig:legend({ loc = "best" })

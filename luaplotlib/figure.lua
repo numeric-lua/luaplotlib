@@ -9180,7 +9180,10 @@ function Figure:polar_axes_style(opts)
     frame_color = true, frame_width = true, frame_linestyle = true,
     grid_color = true, grid_width = true, grid_linestyle = true,
     grid_alpha = true, tick_color = true, tick_fontsize = true,
-    tick_weight = true,
+    tick_weight = true, tick_backgroundcolor = true,
+    tick_backgroundalpha = true, tick_backgroundpad = true,
+    tick_backgroundcorner = true, tick_backgroundedgecolor = true,
+    tick_backgroundedgewidth = true,
   }, "polar_axes_style")
   if opts.frame_color ~= nil then
     self._polar_axes_style.frame_color = util.check_color(opts.frame_color,
@@ -9231,6 +9234,30 @@ function Figure:polar_axes_style(opts)
       fail("polar tick_weight must be normal or bold")
     end
     self._polar_axes_style.tick_weight = opts.tick_weight
+  end
+  if opts.tick_backgroundcolor ~= nil then
+    self._polar_axes_style.tick_backgroundcolor = util.check_color(
+      opts.tick_backgroundcolor, "polar tick_backgroundcolor")
+  end
+  if opts.tick_backgroundalpha ~= nil then
+    self._polar_axes_style.tick_backgroundalpha = util.check_alpha(
+      opts.tick_backgroundalpha, "polar tick_backgroundalpha")
+  end
+  if opts.tick_backgroundpad ~= nil then
+    self._polar_axes_style.tick_backgroundpad = util.check_number(
+      opts.tick_backgroundpad, "polar tick_backgroundpad", 0)
+  end
+  if opts.tick_backgroundcorner ~= nil then
+    self._polar_axes_style.tick_backgroundcorner = util.check_number(
+      opts.tick_backgroundcorner, "polar tick_backgroundcorner", 0)
+  end
+  if opts.tick_backgroundedgecolor ~= nil then
+    self._polar_axes_style.tick_backgroundedgecolor = util.check_color(
+      opts.tick_backgroundedgecolor, "polar tick_backgroundedgecolor")
+  end
+  if opts.tick_backgroundedgewidth ~= nil then
+    self._polar_axes_style.tick_backgroundedgewidth = util.check_number(
+      opts.tick_backgroundedgewidth, "polar tick_backgroundedgewidth", 0)
   end
   return self
 end

@@ -1944,6 +1944,31 @@ local function render_theta_labels(figure, cfg, geom, buf)
     local axes_style = figure._polar_axes_style or {}
     local weight = (axes_style.tick_weight or "normal") ~= "normal" and
       string.format(' font-weight="%s"', axes_style.tick_weight) or ""
+    if axes_style.tick_backgroundcolor ~= nil then
+      local pad = axes_style.tick_backgroundpad or 2
+      local tick_size = axes_style.tick_fontsize or 11
+      local label = cfg.theta_labels[index]
+      local text_width = #label * tick_size * 0.62
+      local box_left = x - pad
+      if anchor == "middle" then
+        box_left = x - text_width / 2 - pad
+      elseif anchor == "end" then
+        box_left = x - text_width - pad
+      end
+      local bg_edge = ""
+      if axes_style.tick_backgroundedgecolor ~= nil then
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"',
+          axes_style.tick_backgroundedgecolor,
+          util.fmt(axes_style.tick_backgroundedgewidth or 1))
+      end
+      buf[#buf + 1] = string.format(
+        '   <rect class="theta-tick-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+        util.fmt(box_left), util.fmt(y - tick_size + 2 - pad),
+        util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
+        util.fmt(axes_style.tick_backgroundcorner or 2),
+        axes_style.tick_backgroundcolor,
+        util.fmt(axes_style.tick_backgroundalpha or 0.9), bg_edge)
+    end
     buf[#buf + 1] = string.format(
       '   <text class="theta-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s>%s</text>',
       util.fmt(x), util.fmt(y),
@@ -1971,6 +1996,25 @@ local function render_radius_labels(figure, cfg, geom, buf)
     local axes_style = figure._polar_axes_style or {}
     local weight = (axes_style.tick_weight or "normal") ~= "normal" and
       string.format(' font-weight="%s"', axes_style.tick_weight) or ""
+    if axes_style.tick_backgroundcolor ~= nil then
+      local pad = axes_style.tick_backgroundpad or 2
+      local tick_size = axes_style.tick_fontsize or 10
+      local label = cfg.rlabels[index]
+      local text_width = #label * tick_size * 0.62
+      local bg_edge = ""
+      if axes_style.tick_backgroundedgecolor ~= nil then
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"',
+          axes_style.tick_backgroundedgecolor,
+          util.fmt(axes_style.tick_backgroundedgewidth or 1))
+      end
+      buf[#buf + 1] = string.format(
+        '   <rect class="r-tick-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+        util.fmt(geom.cx + 6 - pad), util.fmt(y - tick_size + 2 - pad),
+        util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
+        util.fmt(axes_style.tick_backgroundcorner or 2),
+        axes_style.tick_backgroundcolor,
+        util.fmt(axes_style.tick_backgroundalpha or 0.9), bg_edge)
+    end
     buf[#buf + 1] = string.format(
       '   <text class="r-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" data-fraction="%s" data-clamped="%s"%s>%s</text>',
       util.fmt(geom.cx + 6), util.fmt(y),
@@ -3319,6 +3363,12 @@ function M.to_scene(figure)
       grid_alpha = (figure._polar_axes_style or {}).grid_alpha or 1,
       tick_color = (figure._polar_axes_style or {}).tick_color or "#222222",
       tick_fontsize = (figure._polar_axes_style or {}).tick_fontsize,
+      tick_backgroundcolor = (figure._polar_axes_style or {}).tick_backgroundcolor,
+      tick_backgroundalpha = (figure._polar_axes_style or {}).tick_backgroundalpha or 0.9,
+      tick_backgroundpad = (figure._polar_axes_style or {}).tick_backgroundpad or 2,
+      tick_backgroundcorner = (figure._polar_axes_style or {}).tick_backgroundcorner or 2,
+      tick_backgroundedgecolor = (figure._polar_axes_style or {}).tick_backgroundedgecolor,
+      tick_backgroundedgewidth = (figure._polar_axes_style or {}).tick_backgroundedgewidth or 1,
       tick_weight = (figure._polar_axes_style or {}).tick_weight or "normal",
     },
     colorbar_style = {

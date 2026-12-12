@@ -2053,7 +2053,7 @@ includes, but is not limited to:
 - invalid 3-D title/label backgrounds, sizes, colors, weights, or box widths
 - invalid 3-D per-point line/scatter marker arrays, per-row surface style arrays, box styles, text styles, or non-positive sizes
 - invalid Cartesian spine styles, tick widths/lengths, minor ticks, or label padding
-- invalid polar frame/grid colors, widths, styles, opacity, or tick typography
+- invalid polar frame/grid colors, widths, styles, opacity, tick typography, or tick backgrounds
 - pie slice style arrays with wrong lengths or invalid colors/hatches/distances
 - pie text style arrays with wrong lengths or invalid colors/weights
 - pie leader arrays with wrong lengths or invalid colors/styles/opacity
@@ -2223,11 +2223,18 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `tick_color` | color string | `#222222` |
 | `tick_fontsize` | number > 0 | angular `11`, radial `10` |
 | `tick_weight` | `"normal"` or `"bold"` | `"normal"` |
+| `tick_backgroundcolor` | color string | no background |
+| `tick_backgroundalpha` | number in [0, 1] | `0.9` |
+| `tick_backgroundpad` | number ≥ 0 | `2` |
+| `tick_backgroundcorner` | number ≥ 0 | `2` |
+| `tick_backgroundedgecolor` | color string | no outline |
+| `tick_backgroundedgewidth` | number ≥ 0 | `1` |
 
 The frame is the outer `polar-frame` circle; the grid covers spokes and radial
 circles; angular and radial labels share `tick_color`. `frame_linestyle` and
 `grid_linestyle` control dashes, `grid_alpha` fades the grid, and
-`tick_fontsize`/`tick_weight` style both label sets. Scenes export
+`tick_fontsize`/`tick_weight` style both label sets; `tick_background*` adds
+optional boxes behind angular and radial labels. Scenes export
 `polar_axes_style`.
 
 ## 3-D axes

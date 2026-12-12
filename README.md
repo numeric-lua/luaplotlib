@@ -1400,6 +1400,9 @@ fig:polar_axes_style({
   grid_color = "#94a3b8", grid_width = 1.2, grid_linestyle = "dotted",
   grid_alpha = 0.7,
   tick_color = "#334155", tick_fontsize = 12, tick_weight = "bold",
+  tick_backgroundcolor = "#f8fafc", tick_backgroundalpha = 0.85,
+  tick_backgroundpad = 2, tick_backgroundcorner = 3,
+  tick_backgroundedgecolor = "#94a3b8", tick_backgroundedgewidth = 1,
 })
 ```
 
@@ -1407,7 +1410,10 @@ fig:polar_axes_style({
 `grid_color`/`grid_width` style spokes and radial circles; `tick_color` styles
 angular and radial tick labels. `frame_linestyle` and `grid_linestyle` accept
 solid/dashed/dotted, `grid_alpha` fades the grid, and
-`tick_fontsize`/`tick_weight` style tick typography.
+`tick_fontsize`/`tick_weight` style tick typography; `tick_backgroundcolor`,
+`tick_backgroundalpha`, `tick_backgroundpad`, `tick_backgroundcorner`,
+`tick_backgroundedgecolor`, and `tick_backgroundedgewidth` add optional boxes
+behind theta and radial ticks.
 
 Pie slice styling and label distances also accept per-slice arrays:
 

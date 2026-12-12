@@ -6,6 +6,9 @@
 - `fig:tick_label_style` accepts `backgroundcolor`, `backgroundalpha`,
   `backgroundpad`, `backgroundcorner`, `backgroundedgecolor`, and
   `backgroundedgewidth` for Cartesian tick labels.
+- `fig:polar_axes_style` accepts `tick_backgroundcolor`,
+  `tick_backgroundalpha`, `tick_backgroundpad`, `tick_backgroundcorner`,
+  `tick_backgroundedgecolor`, and `tick_backgroundedgewidth`.
 
 ## [4.32.0] — 2026-12-11
 
