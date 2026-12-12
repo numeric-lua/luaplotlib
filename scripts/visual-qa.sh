@@ -707,6 +707,11 @@ grep -q 'data-minorticks="both"' "$LINE" ||
   fail "$LINE should enable minor ticks"
 grep -q 'data-minor-grid="true"' "$LINE" ||
   fail "$LINE should enable the minor grid"
+line_tick_bg=$(grep -o 'class="tick-label-background"' "$LINE" | wc -l | tr -d ' ')
+[ "$line_tick_bg" -ge 4 ] ||
+  fail "$LINE should back its tick labels"
+grep -q 'class="tick-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0.85"' "$LINE" ||
+  fail "$LINE should style tick label backgrounds"
 grep -q 'class="grid-minor"' "$LINE" ||
   fail "$LINE has no minor grid group"
 grep -q 'class="minor-tick-mark"' "$LINE" ||

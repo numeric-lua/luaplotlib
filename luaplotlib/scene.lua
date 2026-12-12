@@ -329,6 +329,12 @@ function M.from_figure(figure)
     ticklabelweight = figure._ticklabelweight or "normal",
     ticklabel_fontstyle = figure._ticklabel_fontstyle or "normal",
     ticklabel_alpha = figure._ticklabel_alpha or 1,
+    ticklabel_backgroundcolor = figure._ticklabel_backgroundcolor,
+    ticklabel_backgroundalpha = figure._ticklabel_backgroundalpha or 0.9,
+    ticklabel_backgroundpad = figure._ticklabel_backgroundpad or 2,
+    ticklabel_backgroundcorner = figure._ticklabel_backgroundcorner or 2,
+    ticklabel_backgroundedgecolor = figure._ticklabel_backgroundedgecolor,
+    ticklabel_backgroundedgewidth = figure._ticklabel_backgroundedgewidth or 1,
     minorticks = figure._minorticks and figure._minorticks.enabled or false,
     minor_tick_axis = figure._minorticks and figure._minorticks.axis or "both",
     minor_subdivisions = figure._minorticks and

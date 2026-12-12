@@ -4205,6 +4205,30 @@ function M.to_svg(fig)
         util.fmt(x), util.fmt(geom.bottom + tick_length + 14 + label_pad))
       anchor = rotation > 0 and "end" or "start"
     end
+    if fig._ticklabel_backgroundcolor ~= nil then
+      local bgpad = fig._ticklabel_backgroundpad or 2
+      local tick_size = fig._ticklabelsize or 11
+      local text_width = #tick.label * tick_size * 0.62
+      local box_left = x - bgpad
+      if anchor == "middle" then
+        box_left = x - text_width / 2 - bgpad
+      elseif anchor == "end" then
+        box_left = x - text_width - bgpad
+      end
+      local bg_edge = ""
+      if fig._ticklabel_backgroundedgecolor ~= nil then
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"',
+          fig._ticklabel_backgroundedgecolor,
+          util.fmt(fig._ticklabel_backgroundedgewidth or 1))
+      end
+      printf('    <rect class="tick-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
+        util.fmt(box_left),
+        util.fmt(geom.bottom + tick_length + 14 + label_pad - tick_size + 2 - bgpad),
+        util.fmt(text_width + 2 * bgpad), util.fmt(tick_size + 2 * bgpad),
+        util.fmt(fig._ticklabel_backgroundcorner or 2),
+        fig._ticklabel_backgroundcolor,
+        util.fmt(fig._ticklabel_backgroundalpha or 0.9), bg_edge, transform)
+    end
     printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s>%s</text>',
       util.fmt(x), util.fmt(geom.bottom + tick_length + 14 + label_pad),
       util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
@@ -4232,6 +4256,24 @@ function M.to_svg(fig)
     if rotation ~= 0 then
       transform = string.format(' transform="rotate(%d %s %s)"', rotation,
         util.fmt(geom.left - tick_length - 4 - label_pad), util.fmt(y + 4))
+    end
+    if fig._ticklabel_backgroundcolor ~= nil then
+      local bgpad = fig._ticklabel_backgroundpad or 2
+      local tick_size = fig._ticklabelsize or 11
+      local text_width = #tick.label * tick_size * 0.62
+      local bg_edge = ""
+      if fig._ticklabel_backgroundedgecolor ~= nil then
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"',
+          fig._ticklabel_backgroundedgecolor,
+          util.fmt(fig._ticklabel_backgroundedgewidth or 1))
+      end
+      printf('    <rect class="tick-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
+        util.fmt(geom.left - tick_length - 4 - label_pad - text_width - bgpad),
+        util.fmt(y + 4 - tick_size + 2 - bgpad),
+        util.fmt(text_width + 2 * bgpad), util.fmt(tick_size + 2 * bgpad),
+        util.fmt(fig._ticklabel_backgroundcorner or 2),
+        fig._ticklabel_backgroundcolor,
+        util.fmt(fig._ticklabel_backgroundalpha or 0.9), bg_edge, transform)
     end
     printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="end"%s%s%s%s>%s</text>',
       util.fmt(geom.left - tick_length - 4 - label_pad), util.fmt(y + 4),

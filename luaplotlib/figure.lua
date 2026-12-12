@@ -5697,7 +5697,9 @@ end
 function Figure:tick_label_style(opts)
   opts = util.check_options(opts, {
     fontsize = true, color = true, fontweight = true,
-    fontstyle = true, alpha = true,
+    fontstyle = true, alpha = true, backgroundcolor = true,
+    backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
+    backgroundedgecolor = true, backgroundedgewidth = true,
   }, "tick_label_style")
   local fontsize = self._ticklabelsize or 11
   if opts.fontsize ~= nil then
@@ -5731,6 +5733,30 @@ function Figure:tick_label_style(opts)
   self._ticklabelweight = fontweight
   self._ticklabel_fontstyle = fontstyle
   self._ticklabel_alpha = alpha
+  if opts.backgroundcolor ~= nil then
+    self._ticklabel_backgroundcolor = util.check_color(opts.backgroundcolor,
+      "tick_label_style backgroundcolor")
+  end
+  if opts.backgroundalpha ~= nil then
+    self._ticklabel_backgroundalpha = util.check_alpha(opts.backgroundalpha,
+      "tick_label_style backgroundalpha")
+  end
+  if opts.backgroundpad ~= nil then
+    self._ticklabel_backgroundpad = util.check_number(opts.backgroundpad,
+      "tick_label_style backgroundpad", 0)
+  end
+  if opts.backgroundcorner ~= nil then
+    self._ticklabel_backgroundcorner = util.check_number(opts.backgroundcorner,
+      "tick_label_style backgroundcorner", 0)
+  end
+  if opts.backgroundedgecolor ~= nil then
+    self._ticklabel_backgroundedgecolor = util.check_color(
+      opts.backgroundedgecolor, "tick_label_style backgroundedgecolor")
+  end
+  if opts.backgroundedgewidth ~= nil then
+    self._ticklabel_backgroundedgewidth = util.check_number(
+      opts.backgroundedgewidth, "tick_label_style backgroundedgewidth", 0)
+  end
   return self
 end
 

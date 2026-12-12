@@ -815,12 +815,16 @@ fig:axis_label_style({
 })
 ```
 
-Tick labels share an equivalent style call:
+Tick labels share an equivalent style call and accept optional background
+boxes through `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
+`backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`:
 
 ```lua
 fig:tick_label_style({
   fontsize = 12, color = "#334155", fontweight = "bold",
   fontstyle = "italic", alpha = 0.8,
+  backgroundcolor = "#f8fafc", backgroundalpha = 0.85,
+  backgroundpad = 1, backgroundcorner = 2,
 })
 ```
 

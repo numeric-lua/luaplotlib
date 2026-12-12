@@ -3,6 +3,9 @@
 - `fig:colorbar_style` accepts `tickbackgroundcolor`, `tickbackgroundalpha`,
   `tickbackgroundpad`, `tickbackgroundcorner`, `tickbackgroundedgecolor`, and
   `tickbackgroundedgewidth`.
+- `fig:tick_label_style` accepts `backgroundcolor`, `backgroundalpha`,
+  `backgroundpad`, `backgroundcorner`, `backgroundedgecolor`, and
+  `backgroundedgewidth` for Cartesian tick labels.
 
 ## [4.32.0] — 2026-12-11
 

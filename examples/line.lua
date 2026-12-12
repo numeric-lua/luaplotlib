@@ -87,6 +87,8 @@ fig:ylim(-1.25, 1.25)
 fig:tick_label_style({
   fontsize = 12, color = "#334155", fontweight = "bold",
   fontstyle = "italic", alpha = 0.8,
+  backgroundcolor = "#f8fafc", backgroundalpha = 0.85,
+  backgroundpad = 1, backgroundcorner = 2,
 })
 fig:axes_style({
   spinecolor = "#475569", spinelinewidth = 1.5, spinelinstyles = "dashed",

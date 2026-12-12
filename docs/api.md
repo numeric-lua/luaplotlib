@@ -1595,11 +1595,17 @@ individual `xlabel`/`ylabel` calls can override either side.
 | `fontweight` | `"normal"` or `"bold"` | current weight (`"normal"`) |
 | `fontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `alpha` | number in [0, 1] | `1` |
+| `backgroundcolor` | color string | no background |
+| `backgroundalpha` | number in [0, 1] | `0.9` |
+| `backgroundpad` | number ≥ 0 | `2` |
+| `backgroundcorner` | number ≥ 0 | `2` |
+| `backgroundedgecolor` | color string | no outline |
+| `backgroundedgewidth` | number ≥ 0 | `1` |
 
 The earlier `ticklabelsize`, `ticklabelcolor`, and `ticklabelweight` methods
 remain available and update the same resolved fields. Scenes export
-`ticklabel_fontstyle` and `ticklabel_alpha` alongside the existing tick-label
-metadata. Text is XML-escaped and invalid XML control
+`ticklabel_fontstyle`, `ticklabel_alpha`, and the `ticklabel_background*`
+fields alongside the existing tick-label metadata. Text is XML-escaped and invalid XML control
 characters are replaced. The y label is rotated -90°.
 
 ### Annotations and arrows
@@ -2020,7 +2026,7 @@ includes, but is not limited to:
 - invalid bar value-label colors, sizes, weights, offsets, or formats
 - invalid per-bar bar/barh hatch/style/opacity arrays
 - invalid bar value-label rotation or background settings
-- invalid title/axis-label text/background, shared axis/tick-label, or legend text styles/opacity
+- invalid title/axis-label/tick-label text/background, shared styles, or legend text styles/opacity
 - invalid broken_barh per-range colors/hatches/styles/opacity arrays
 - invalid boxplot outline/summary widths, mean-marker arrays, marker names, or colors
 - invalid violin outline/summary widths, marker names, or colors
