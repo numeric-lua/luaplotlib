@@ -1,3 +1,30 @@
+# luaplotlib 4.32.0
+
+This is an additive styling-parity release: per-element marker, opacity and
+rotation controls across Cartesian, polar and 3-D artists, plus background
+boxes for titles, axis labels, legends, colorbars, pie text and contour
+labels. Existing calls keep their behaviour and there are no new runtime
+dependencies.
+
+- **Marker arrays.** `fig:plot`, `fig:polar`, `fig:stem`, `fig:errorbar`,
+  `fig:polar_errorbar`, `fig:ecdf` and the 3-D line/scatter artists accept
+  per-point marker shapes, sizes, edge colors/widths, fill/edge alpha and
+  rotation, with a scalar fallback.
+- **Per-element opacity.** `fig:pie` accepts per-slice label/percentage font
+  styles and alpha plus wedge alpha; `fig:eventplot`, `fig:boxplot`,
+  `fig:violinplot` and `fig:step` gain per-element geometry, line and alpha
+  options.
+- **Contour styling.** `fig:contour` and `fig:polar_contour` accept per-level
+  colors/alpha and per-level label colors, halo colors/widths/alphas,
+  including per-level label backgrounds.
+- **Value-label backgrounds.** `fig:hist` and `fig:polar_bar` value labels
+  accept rotation and background color/alpha/padding/corner boxes, including
+  per-bin and per-bar arrays.
+- **Background boxes.** `fig:title`, `fig:xlabel`/`fig:ylabel`, legend titles,
+  `fig:colorbar_style`, `figure3d` titles and `figure3d:axes_label_style`
+  accept background color, alpha, padding, corner and edge options.
+- 957 tests passing.
+
 # luaplotlib 4.31.0
 
 This is an additive typography/style pass across Cartesian, polar and 3-D

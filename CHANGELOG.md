@@ -1,4 +1,4 @@
-## Unreleased
+## [4.32.0] — 2026-12-11
 
 - `fig:pie` accepts per-slice `labelfontstyles`, `labelalphas`,
   `pctfontstyles`, `pctalphas`, and `edgealphas`.
