@@ -10138,6 +10138,12 @@ function Figure:legend(opts)
       fontstyle = true,
       labelcolor = true,
       labelalpha = true,
+      labelbackgroundcolor = true,
+      labelbackgroundalpha = true,
+      labelbackgroundpad = true,
+      labelbackgroundcorner = true,
+      labelbackgroundedgecolor = true,
+      labelbackgroundedgewidth = true,
       framelinewidth = true,
       framelinestyle = true,
       framecorner = true,
@@ -10263,6 +10269,36 @@ function Figure:legend(opts)
     local labelalpha = self._legend_opts.labelalpha or 1
     if opts.labelalpha ~= nil then
       labelalpha = util.check_alpha(opts.labelalpha, "legend labelalpha")
+    end
+    local labelbackgroundcolor = self._legend_opts.labelbackgroundcolor
+    if opts.labelbackgroundcolor ~= nil then
+      labelbackgroundcolor = util.check_color(opts.labelbackgroundcolor,
+        "legend labelbackgroundcolor")
+    end
+    local labelbackgroundalpha = self._legend_opts.labelbackgroundalpha or 0.9
+    if opts.labelbackgroundalpha ~= nil then
+      labelbackgroundalpha = util.check_alpha(opts.labelbackgroundalpha,
+        "legend labelbackgroundalpha")
+    end
+    local labelbackgroundpad = self._legend_opts.labelbackgroundpad or 2
+    if opts.labelbackgroundpad ~= nil then
+      labelbackgroundpad = util.check_number(opts.labelbackgroundpad,
+        "legend labelbackgroundpad", 0)
+    end
+    local labelbackgroundcorner = self._legend_opts.labelbackgroundcorner or 2
+    if opts.labelbackgroundcorner ~= nil then
+      labelbackgroundcorner = util.check_number(opts.labelbackgroundcorner,
+        "legend labelbackgroundcorner", 0)
+    end
+    local labelbackgroundedgecolor = self._legend_opts.labelbackgroundedgecolor
+    if opts.labelbackgroundedgecolor ~= nil then
+      labelbackgroundedgecolor = util.check_color(
+        opts.labelbackgroundedgecolor, "legend labelbackgroundedgecolor")
+    end
+    local labelbackgroundedgewidth = self._legend_opts.labelbackgroundedgewidth or 1
+    if opts.labelbackgroundedgewidth ~= nil then
+      labelbackgroundedgewidth = util.check_number(
+        opts.labelbackgroundedgewidth, "legend labelbackgroundedgewidth", 0)
     end
     local framelinewidth = self._legend_opts.framelinewidth or 1
     if opts.framelinewidth ~= nil then
@@ -10393,6 +10429,12 @@ function Figure:legend(opts)
       fontsize = fontsize,
       labelcolor = labelcolor,
       labelalpha = labelalpha,
+      labelbackgroundcolor = labelbackgroundcolor,
+      labelbackgroundalpha = labelbackgroundalpha,
+      labelbackgroundpad = labelbackgroundpad,
+      labelbackgroundcorner = labelbackgroundcorner,
+      labelbackgroundedgecolor = labelbackgroundedgecolor,
+      labelbackgroundedgewidth = labelbackgroundedgewidth,
       framelinewidth = framelinewidth,
       framelinestyle = framelinestyle,
       framecorner = framecorner,

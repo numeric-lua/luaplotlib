@@ -12,6 +12,9 @@
 - `figure3d:tick_style` accepts `backgroundcolor`, `backgroundalpha`,
   `backgroundpad`, `backgroundcorner`, `backgroundedgecolor`, and
   `backgroundedgewidth` for 3-D tick labels.
+- `fig:legend` labels accept `labelbackgroundcolor`, `labelbackgroundalpha`,
+  `labelbackgroundpad`, `labelbackgroundcorner`, `labelbackgroundedgecolor`,
+  and `labelbackgroundedgewidth`.
 
 ## [4.32.0] — 2026-12-11
 

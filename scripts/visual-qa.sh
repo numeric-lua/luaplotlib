@@ -1652,6 +1652,8 @@ grep -q 'class="legend-title"[^>]*font-style="italic"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should italicize its legend title"
 grep -q 'class="legend-title-background"[^>]*rx="4" fill="#fef3c7" fill-opacity="0.8" stroke="#b45309" stroke-width="1.5"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should back its legend title"
+grep -q 'class="legend-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0.8"' "$SCATTER_COLORS" ||
+  fail "$SCATTER_COLORS should back its legend labels"
 grep -q '<circle [^>]*stroke="#0f172a" stroke-width="2" stroke-opacity="0.6"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should style legend swatch outlines"
 scatter_ticks=$(grep -o 'data-ticks="[0-9]*"' "$SCATTER_COLORS" | head -1 |

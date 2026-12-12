@@ -144,6 +144,12 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelweight` | `"normal"`/`"bold"` or one per slice | `"normal"` |
 | `labelfontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `labelalpha` | number in [0, 1] | `1` |
+| `labelbackgroundcolor` | color string | no background |
+| `labelbackgroundalpha` | number in [0, 1] | `0.9` |
+| `labelbackgroundpad` | number ≥ 0 | `2` |
+| `labelbackgroundcorner` | number ≥ 0 | `2` |
+| `labelbackgroundedgecolor` | color string | no outline |
+| `labelbackgroundedgewidth` | number ≥ 0 | `1` |
 | `labelfontstyles` | one style per slice | `labelfontstyle` |
 | `labelalphas` | one opacity per slice | `labelalpha` |
 | `labelbackgroundcolor` | color string | no background |
@@ -1839,7 +1845,8 @@ The accepted locations are the four corners, `"upper center"`,
 `framelinestyle`/`framecorner` style its border. `handleedgewidth` and
 `handleedgealpha` style swatch outlines independently from `handlealpha`.
 `title_background*` draw an optional title box with independent fill, opacity,
-padding, corner radius, and outline.
+padding, corner radius, and outline; `labelbackground*` does the same for each
+legend entry label.
 `borderpad` expands the frame around its contents, `handlelength` sets the
 swatch length, and `fontsize` scales labels and frame geometry on Cartesian and
 polar legends. `fontweight` styles entry labels; `title_fontweight` and

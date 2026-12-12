@@ -810,11 +810,31 @@ local function render_legend(fig, geom, buf)
     local entry_x = x + border + (column - 1) * (col_width + columnspacing)
     local entry_y = y + (2 * border - 4) + title_height +
       (row - 1) * row_height
+    local function label_background(text, text_x)
+      if opts.labelbackgroundcolor == nil then return end
+      local pad = opts.labelbackgroundpad or 2
+      local text_width = #text * fontsize * 0.62
+      local edge = ""
+      if opts.labelbackgroundedgecolor ~= nil then
+        edge = string.format(' stroke="%s" stroke-width="%s"',
+          opts.labelbackgroundedgecolor,
+          util.fmt(opts.labelbackgroundedgewidth or 1))
+      end
+      buf[#buf + 1] = string.format(
+        '  <rect class="legend-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+        util.fmt(text_x - pad),
+        util.fmt(entry_y + fontsize * 0.36 - fontsize + 2 - pad),
+        util.fmt(text_width + 2 * pad), util.fmt(fontsize + 2 * pad),
+        util.fmt(opts.labelbackgroundcorner or 2),
+        opts.labelbackgroundcolor,
+        util.fmt(opts.labelbackgroundalpha or 0.9), edge)
+    end
     if opts.markerfirst == false then
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
       local style_attr = (opts.fontstyle or "normal") ~= "normal" and
         string.format(' font-style="%s"', opts.fontstyle) or ""
+      label_background(entry.label, entry_x)
       buf[#buf + 1] = string.format(
         '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s>%s</text>',
         util.fmt(entry_x), util.fmt(entry_y + fontsize * 0.36),
@@ -828,6 +848,7 @@ local function render_legend(fig, geom, buf)
         string.format(' font-weight="%s"', opts.fontweight) or ""
       local style_attr = (opts.fontstyle or "normal") ~= "normal" and
         string.format(' font-style="%s"', opts.fontstyle) or ""
+      label_background(entry.label, entry_x + handle + handletextpad)
       buf[#buf + 1] = string.format(
         '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s>%s</text>',
         util.fmt(entry_x + handle + handletextpad),
