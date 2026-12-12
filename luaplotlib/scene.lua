@@ -505,6 +505,11 @@ function M.from_figure(figure)
       pctbackgroundcorner = figure._pie.pctbackgroundcorner or 2,
       pctbackgroundedgecolor = figure._pie.pctbackgroundedgecolor,
       pctbackgroundedgewidth = figure._pie.pctbackgroundedgewidth or 1,
+      labelhalocolor = figure._pie.labelhalocolor,
+      labelhalowidth = figure._pie.labelhalowidth or 2.5,
+      pcthalocolor = figure._pie.pcthalocolor,
+      pcthalowidth = figure._pie.pcthalowidth or 2.5,
+      haloalpha = figure._pie.haloalpha or 1,
       pctfontstyles = figure._pie.pctfontstyles and
         copy_array(figure._pie.pctfontstyles) or nil,
       edgealpha = figure._pie.edgealpha or 1,

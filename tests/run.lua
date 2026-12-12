@@ -277,6 +277,7 @@ local test_files = {
   "test_polar_tick_background.lua",
   "test_axes3d_tick_background.lua",
   "test_legend_label_background.lua",
+  "test_pie_text_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",

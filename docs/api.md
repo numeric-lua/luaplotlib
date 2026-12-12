@@ -171,6 +171,11 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `pctbackgroundcorner` | number ≥ 0 | `2` |
 | `pctbackgroundedgecolor` | color string | no outline |
 | `pctbackgroundedgewidth` | number ≥ 0 | `1` |
+| `labelhalocolor` | color string | no halo |
+| `labelhalowidth` | number ≥ 0 | `2.5` |
+| `pcthalocolor` | color string | no halo |
+| `pcthalowidth` | number ≥ 0 | `2.5` |
+| `haloalpha` | number in [0, 1] | `1` |
 | `labeldistance` | number or one value per slice in [0.01, 2] | `1.08` |
 | `pctdistance` | number or one value per slice in [0.01, 2] | `0.64` |
 | `leader_color` | color string or one per slice | `#777777` |
@@ -204,7 +209,9 @@ value per slice; `pctweight` remains a shared normal/bold choice. Outer labels
 can carry a background box through `labelbackgroundcolor`,
 `labelbackgroundalpha`, `labelbackgroundpad`, `labelbackgroundcorner`,
 `labelbackgroundedgecolor`, and `labelbackgroundedgewidth`; percentages accept
-the parallel `pctbackground*` options. Scenes export the corresponding arrays.
+the parallel `pctbackground*` options. `labelhalocolor`/`labelhalowidth` and
+`pcthalocolor`/`pcthalowidth` add paint-order halos, with shared `haloalpha`.
+Scenes export the corresponding arrays.
 `labeldistance`/`pctdistance` place the slice labels and percentage text as
 radius multipliers and accept one value per slice. Leader lines accept
 per-slice color, width, style, opacity, and visibility; hiding a leader removes
@@ -2008,7 +2015,7 @@ includes, but is not limited to:
 - polar quiver color/linewidth arrays with wrong lengths or invalid values
 - non-boolean legend markerfirst values or invalid legend title alignment
 - polar bar edge/width/alpha arrays with wrong lengths or invalid values
-- invalid pie labelweight/pctweight or label/percentage-background values
+- invalid pie labelweight/pctweight, halo, or label/percentage-background values
 - invalid tick/annotation/legend font weights
 - barh height arrays with wrong lengths or values outside [0.01, 1]
 - eventplot linestyle arrays with wrong lengths or invalid styles

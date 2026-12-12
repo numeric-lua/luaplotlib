@@ -15,6 +15,8 @@
 - `fig:legend` labels accept `labelbackgroundcolor`, `labelbackgroundalpha`,
   `labelbackgroundpad`, `labelbackgroundcorner`, `labelbackgroundedgecolor`,
   and `labelbackgroundedgewidth`.
+- `fig:pie` labels and percentages accept `labelhalocolor`/`labelhalowidth`,
+  `pcthalocolor`/`pcthalowidth`, and shared `haloalpha`.
 
 ## [4.32.0] — 2026-12-11
 

@@ -3472,6 +3472,15 @@ function M.to_pie_svg(fig)
           pie.pctalpha or 1
         local pct_alpha_attr = pct_alpha < 1 and
           string.format(' fill-opacity="%s"', util.fmt(pct_alpha)) or ""
+        local pct_halo_attr = ""
+        if pie.pcthalocolor ~= nil and (pie.pcthalowidth or 2.5) > 0 then
+          local halo_opacity = (pie.haloalpha or 1) < 1 and
+            string.format(' stroke-opacity="%s"', util.fmt(pie.haloalpha)) or ""
+          pct_halo_attr = string.format(
+            ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+            pie.pcthalocolor, util.fmt(pie.pcthalowidth or 2.5),
+            halo_opacity)
+        end
         if pie.pctbackgroundcolor ~= nil then
           local bgpad = pie.pctbackgroundpad or 2
           local pct_size = pie.pctsizes and pie.pctsizes[index] or
@@ -3491,11 +3500,11 @@ function M.to_pie_svg(fig)
             pie.pctbackgroundcolor,
             util.fmt(pie.pctbackgroundalpha or 0.9), bg_edge))
         end
-        add(string.format('  <text class="pie-percent" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s%s%s>%s</text>',
+        add(string.format('  <text class="pie-percent" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s%s%s%s>%s</text>',
           util.fmt(tx), util.fmt(ty + 4), util.fmt(pie.pctsizes and
             pie.pctsizes[index] or pie.pctsize or 12),
           pie.pctcolors and pie.pctcolors[index] or pie.pctcolor or "#ffffff",
-          pct_weight_attr, pct_style_attr, pct_alpha_attr,
+          pct_weight_attr, pct_style_attr, pct_alpha_attr, pct_halo_attr,
           util.escape_xml(text)))
       end
       local label_distance = pie.labeldistances and pie.labeldistances[index] or
@@ -3554,6 +3563,15 @@ function M.to_pie_svg(fig)
         pie.labelalpha or 1
       local label_alpha_attr = label_alpha < 1 and
         string.format(' fill-opacity="%s"', util.fmt(label_alpha)) or ""
+      local label_halo_attr = ""
+      if pie.labelhalocolor ~= nil and (pie.labelhalowidth or 2.5) > 0 then
+        local halo_opacity = (pie.haloalpha or 1) < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(pie.haloalpha)) or ""
+        label_halo_attr = string.format(
+          ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+          pie.labelhalocolor, util.fmt(pie.labelhalowidth or 2.5),
+          halo_opacity)
+      end
       if pie.labelbackgroundcolor ~= nil then
         local bgpad = pie.labelbackgroundpad or 2
         local label_size = pie.labelsizes and pie.labelsizes[index] or
@@ -3574,13 +3592,13 @@ function M.to_pie_svg(fig)
           pie.labelbackgroundcolor,
           util.fmt(pie.labelbackgroundalpha or 0.9), bg_edge, transform))
       end
-      add(string.format('  <text class="pie-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s>%s</text>',
+      add(string.format('  <text class="pie-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s%s>%s</text>',
         util.fmt(lx), util.fmt(ly + 4), util.fmt(pie.labelsizes and
           pie.labelsizes[index] or pie.labelsize or 12),
         pie.labelcolors and pie.labelcolors[index] or
           pie.labelcolor or "#222222",
         anchor, label_weight_attr, label_style_attr, label_alpha_attr,
-        transform, util.escape_xml(slice.label)))
+        transform, label_halo_attr, util.escape_xml(slice.label)))
     end
   end
   if inner > 0 then

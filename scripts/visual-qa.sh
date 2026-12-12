@@ -2035,6 +2035,10 @@ grep -q 'data-explode="0"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should keep at least one slice unshifted"
 grep -q 'class="pie-label-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.85" stroke="#0f172a" stroke-width="1"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should back its labels"
+grep -q 'class="pie-label"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.8"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should halo its labels"
+grep -q 'class="pie-percent"[^>]*paint-order="stroke" stroke="#0f172a" stroke-width="2"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should halo its percentages"
 pie_pct_bg=$(grep -o 'class="pie-percent-background"' "$PIE_EXPLODE" | wc -l | tr -d ' ')
 [ "$pie_pct_bg" -eq 4 ] ||
   fail "$PIE_EXPLODE should back every percentage"

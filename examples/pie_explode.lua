@@ -46,6 +46,8 @@ fig:pie({ 34, 26, 22, 18 }, {
   labelbackgroundedgecolor = "#0f172a", labelbackgroundedgewidth = 1,
   pctbackgroundcolor = "#0f172a", pctbackgroundalpha = 0.55,
   pctbackgroundpad = 2, pctbackgroundcorner = 3,
+  labelhalocolor = "#ffffff", labelhalowidth = 2,
+  pcthalocolor = "#0f172a", pcthalowidth = 2, haloalpha = 0.8,
   leader_color = { "#1f2937", "#7c2d12", "#14532d", "#581c87" },
   leader_width = { 1, 2, 1.5, 2.5 },
   leader_linestyle = { "solid", "dashed", "dotted", "solid" },

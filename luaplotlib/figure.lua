@@ -552,6 +552,11 @@ local PIE_OPTIONS = {
   pctbackgroundcorner = true,
   pctbackgroundedgecolor = true,
   pctbackgroundedgewidth = true,
+  labelhalocolor = true,
+  labelhalowidth = true,
+  pcthalocolor = true,
+  pcthalowidth = true,
+  haloalpha = true,
   labelfontstyle = true,
   pctfontstyle = true,
   edgealpha = true,
@@ -6676,6 +6681,30 @@ function Figure:pie(values, opts)
     pctbackgroundedgewidth = util.check_number(opts.pctbackgroundedgewidth,
       "pie pctbackgroundedgewidth", 0)
   end
+  local labelhalocolor
+  if opts.labelhalocolor ~= nil then
+    labelhalocolor = util.check_color(opts.labelhalocolor,
+      "pie labelhalocolor")
+  end
+  local labelhalowidth = 2.5
+  if opts.labelhalowidth ~= nil then
+    labelhalowidth = util.check_number(opts.labelhalowidth,
+      "pie labelhalowidth", 0)
+  end
+  local pcthalocolor
+  if opts.pcthalocolor ~= nil then
+    pcthalocolor = util.check_color(opts.pcthalocolor,
+      "pie pcthalocolor")
+  end
+  local pcthalowidth = 2.5
+  if opts.pcthalowidth ~= nil then
+    pcthalowidth = util.check_number(opts.pcthalowidth,
+      "pie pcthalowidth", 0)
+  end
+  local haloalpha = 1
+  if opts.haloalpha ~= nil then
+    haloalpha = util.check_alpha(opts.haloalpha, "pie haloalpha")
+  end
   local labelweights
   local labelweight = "normal"
   if type(opts.labelweight) == "table" then
@@ -6976,6 +7005,11 @@ function Figure:pie(values, opts)
     pctbackgroundcorner = pctbackgroundcorner,
     pctbackgroundedgecolor = pctbackgroundedgecolor,
     pctbackgroundedgewidth = pctbackgroundedgewidth,
+    labelhalocolor = labelhalocolor,
+    labelhalowidth = labelhalowidth,
+    pcthalocolor = pcthalocolor,
+    pcthalowidth = pcthalowidth,
+    haloalpha = haloalpha,
     labelweight = labelweight, labelweights = labelweights,
     labelalpha = labelalpha, labelfontstyle = labelfontstyle,
     labelalphas = labelalphas, labelfontstyles = labelfontstyles,
