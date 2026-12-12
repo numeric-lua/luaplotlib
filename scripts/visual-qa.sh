@@ -1074,6 +1074,11 @@ grep -q 'class="colorbar-title-background"[^>]*rx="5" fill="#f8fafc" fill-opacit
   fail "$IMSHOW should back its colorbar title"
 grep -q 'class="colorbar-title-background"[^>]*stroke="#94a3b8" stroke-width="1.5"' "$IMSHOW" ||
   fail "$IMSHOW should outline its colorbar title background"
+imshow_tick_bg=$(grep -o 'class="colorbar-label-background"' "$IMSHOW" | wc -l | tr -d ' ')
+[ "$imshow_tick_bg" -eq 5 ] ||
+  fail "$IMSHOW should back every colorbar tick label"
+grep -q 'class="colorbar-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0.85"' "$IMSHOW" ||
+  fail "$IMSHOW should style colorbar tick backgrounds"
 grep -q 'class="heatmap" data-alpha="0.8"' "$IMSHOW" ||
   fail "$IMSHOW should apply an 0.8 heatmap alpha"
 grep -q 'class="xlabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1"' "$IMSHOW" ||

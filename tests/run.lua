@@ -272,6 +272,7 @@ local test_files = {
   "test_axes3d_axis_label_background.lua",
   "test_ecdf_marker_opacity_rotation.lua",
   "test_plot_marker_styles.lua",
+  "test_colorbar_tick_background.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
   "test_legend_handle_style.lua",

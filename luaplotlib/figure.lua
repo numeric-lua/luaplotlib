@@ -1406,6 +1406,9 @@ function Figure.new(opts)
       titlebackgroundcolor = nil, titlebackgroundalpha = 0.9,
       titlebackgroundpad = 2, titlebackgroundcorner = 2,
       titlebackgroundedgecolor = nil, titlebackgroundedgewidth = 1,
+      tickbackgroundcolor = nil, tickbackgroundalpha = 0.9,
+      tickbackgroundpad = 2, tickbackgroundcorner = 2,
+      tickbackgroundedgecolor = nil, tickbackgroundedgewidth = 1,
       framelinestyle = "solid", tickrotation = 0,
     },
     _title = nil,
@@ -9272,6 +9275,9 @@ function Figure:colorbar_style(opts)
     titlebackgroundcolor = true, titlebackgroundalpha = true,
     titlebackgroundpad = true, titlebackgroundcorner = true,
     titlebackgroundedgecolor = true, titlebackgroundedgewidth = true,
+    tickbackgroundcolor = true, tickbackgroundalpha = true,
+    tickbackgroundpad = true, tickbackgroundcorner = true,
+    tickbackgroundedgecolor = true, tickbackgroundedgewidth = true,
     tickrotation = true,
   }, "colorbar_style")
   if opts.width ~= nil then
@@ -9380,6 +9386,30 @@ function Figure:colorbar_style(opts)
   if opts.titlebackgroundedgewidth ~= nil then
     self._colorbar_style.titlebackgroundedgewidth = util.check_number(
       opts.titlebackgroundedgewidth, "colorbar titlebackgroundedgewidth", 0)
+  end
+  if opts.tickbackgroundcolor ~= nil then
+    self._colorbar_style.tickbackgroundcolor = util.check_color(
+      opts.tickbackgroundcolor, "colorbar tickbackgroundcolor")
+  end
+  if opts.tickbackgroundalpha ~= nil then
+    self._colorbar_style.tickbackgroundalpha = util.check_alpha(
+      opts.tickbackgroundalpha, "colorbar tickbackgroundalpha")
+  end
+  if opts.tickbackgroundpad ~= nil then
+    self._colorbar_style.tickbackgroundpad = util.check_number(
+      opts.tickbackgroundpad, "colorbar tickbackgroundpad", 0)
+  end
+  if opts.tickbackgroundcorner ~= nil then
+    self._colorbar_style.tickbackgroundcorner = util.check_number(
+      opts.tickbackgroundcorner, "colorbar tickbackgroundcorner", 0)
+  end
+  if opts.tickbackgroundedgecolor ~= nil then
+    self._colorbar_style.tickbackgroundedgecolor = util.check_color(
+      opts.tickbackgroundedgecolor, "colorbar tickbackgroundedgecolor")
+  end
+  if opts.tickbackgroundedgewidth ~= nil then
+    self._colorbar_style.tickbackgroundedgewidth = util.check_number(
+      opts.tickbackgroundedgewidth, "colorbar tickbackgroundedgewidth", 0)
   end
   if opts.framelinestyle ~= nil then
     if opts.framelinestyle ~= "solid" and opts.framelinestyle ~= "dashed" and

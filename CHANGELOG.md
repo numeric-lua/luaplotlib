@@ -1,3 +1,9 @@
+## Unreleased
+
+- `fig:colorbar_style` accepts `tickbackgroundcolor`, `tickbackgroundalpha`,
+  `tickbackgroundpad`, `tickbackgroundcorner`, `tickbackgroundedgecolor`, and
+  `tickbackgroundedgewidth`.
+
 ## [4.32.0] — 2026-12-11
 
 - `fig:pie` accepts per-slice `labelfontstyles`, `labelalphas`,

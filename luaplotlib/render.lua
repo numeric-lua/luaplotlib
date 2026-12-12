@@ -1467,6 +1467,23 @@ local function render_value_colorbar(series, geom, buf, class_name,
       rotation_attr = string.format(' transform="rotate(%s %s %s)"',
         util.fmt(cb.tickrotation), util.fmt(label_x), util.fmt(label_y))
     end
+    if cb.tickbackgroundcolor ~= nil then
+      local pad = cb.tickbackgroundpad or 2
+      local tick_size = cb.ticksize or 10
+      local text_width = #label * tick_size * 0.62
+      local bg_edge = ""
+      if cb.tickbackgroundedgecolor ~= nil then
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"',
+          cb.tickbackgroundedgecolor,
+          util.fmt(cb.tickbackgroundedgewidth or 1))
+      end
+      buf[#buf + 1] = string.format(
+        '   <rect class="colorbar-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
+        util.fmt(label_x - pad), util.fmt(label_y - tick_size + 2 - pad),
+        util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
+        util.fmt(cb.tickbackgroundcorner or 2), cb.tickbackgroundcolor,
+        util.fmt(cb.tickbackgroundalpha or 0.9), bg_edge, rotation_attr)
+    end
     buf[#buf + 1] = string.format(
       '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s"%s%s%s%s>%s</text>',
       util.fmt(label_x), util.fmt(label_y),

@@ -1103,6 +1103,8 @@ fig:colorbar_style({
   titlebackgroundcolor = "#f8fafc", titlebackgroundalpha = 0.9,
   titlebackgroundpad = 3, titlebackgroundcorner = 5,
   titlebackgroundedgecolor = "#94a3b8", titlebackgroundedgewidth = 1.5,
+  tickbackgroundcolor = "#f8fafc", tickbackgroundalpha = 0.85,
+  tickbackgroundpad = 1, tickbackgroundcorner = 2,
 })
 ```
 
@@ -1112,8 +1114,8 @@ style tick labels and marks; `labelsize`/`labelcolor` style the colorbar title.
 `titlepad` control tick and title spacing. The colorbar title can carry a
 background box through `titlebackgroundcolor`, `titlebackgroundalpha`,
 `titlebackgroundpad`, `titlebackgroundcorner`, `titlebackgroundedgecolor`, and
-`titlebackgroundedgewidth`. The same settings apply to Cartesian and polar
-colorbars. `tickformat` (string/function), `tickweight`, and
+`titlebackgroundedgewidth`. Tick labels accept the parallel `tickbackground*`
+options. The same settings apply to Cartesian and polar colorbars. `tickformat` (string/function), `tickweight`, and
 `tickrotation` style labels; `titleweight` styles the title and `framealpha`
 fades the frame. `tickfontstyle`/`tickalpha` and
 `titlefontstyle`/`titlealpha` add italic/opacity, and `framelinestyle` accepts

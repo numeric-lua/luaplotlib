@@ -2053,6 +2053,23 @@ local function render_colorbar(figure, geom, buf)
       rotation_attr = string.format(' transform="rotate(%s %s %s)"',
         util.fmt(cb.tickrotation), util.fmt(label_x), util.fmt(label_y))
     end
+    if cb.tickbackgroundcolor ~= nil then
+      local pad = cb.tickbackgroundpad or 2
+      local tick_size = cb.ticksize or 10
+      local text_width = #label * tick_size * 0.62
+      local bg_edge = ""
+      if cb.tickbackgroundedgecolor ~= nil then
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"',
+          cb.tickbackgroundedgecolor,
+          util.fmt(cb.tickbackgroundedgewidth or 1))
+      end
+      buf[#buf + 1] = string.format(
+        '   <rect class="colorbar-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
+        util.fmt(label_x - pad), util.fmt(label_y - tick_size + 2 - pad),
+        util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
+        util.fmt(cb.tickbackgroundcorner or 2), cb.tickbackgroundcolor,
+        util.fmt(cb.tickbackgroundalpha or 0.9), bg_edge, rotation_attr)
+    end
     buf[#buf + 1] = string.format(
       '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s"%s%s%s%s>%s</text>',
       util.fmt(label_x), util.fmt(label_y),
@@ -3323,6 +3340,12 @@ function M.to_scene(figure)
       titlebackgroundcorner = (figure._colorbar_style or {}).titlebackgroundcorner or 2,
       titlebackgroundedgecolor = (figure._colorbar_style or {}).titlebackgroundedgecolor,
       titlebackgroundedgewidth = (figure._colorbar_style or {}).titlebackgroundedgewidth or 1,
+      tickbackgroundcolor = (figure._colorbar_style or {}).tickbackgroundcolor,
+      tickbackgroundalpha = (figure._colorbar_style or {}).tickbackgroundalpha or 0.9,
+      tickbackgroundpad = (figure._colorbar_style or {}).tickbackgroundpad or 2,
+      tickbackgroundcorner = (figure._colorbar_style or {}).tickbackgroundcorner or 2,
+      tickbackgroundedgecolor = (figure._colorbar_style or {}).tickbackgroundedgecolor,
+      tickbackgroundedgewidth = (figure._colorbar_style or {}).tickbackgroundedgewidth or 1,
       framealpha = (figure._colorbar_style or {}).framealpha or 1,
       ticklength = (figure._colorbar_style or {}).ticklength or 4,
       labelpad = (figure._colorbar_style or {}).labelpad or 4,
@@ -3431,6 +3454,12 @@ function M.to_scene(figure)
       titlebackgroundcorner = opts.titlebackgroundcorner or 2,
       titlebackgroundedgecolor = opts.titlebackgroundedgecolor,
       titlebackgroundedgewidth = opts.titlebackgroundedgewidth or 1,
+      tickbackgroundcolor = opts.tickbackgroundcolor,
+      tickbackgroundalpha = opts.tickbackgroundalpha or 0.9,
+      tickbackgroundpad = opts.tickbackgroundpad or 2,
+      tickbackgroundcorner = opts.tickbackgroundcorner or 2,
+      tickbackgroundedgecolor = opts.tickbackgroundedgecolor,
+      tickbackgroundedgewidth = opts.tickbackgroundedgewidth or 1,
       title_fontweight = opts.title_fontweight or "bold",
       title_align = opts.title_align or "left",
       markerfirst = opts.markerfirst ~= false,
