@@ -155,6 +155,11 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `titlehalocolor` | color string | no halo |
 | `titlehalowidth` | number ≥ 0 | `2.5` |
 | `haloalpha` | number in [0, 1] | `1` |
+| `labelhalocolors` | one halo color per slice | `labelhalocolor` |
+| `labelhalowidths` | one halo width per slice | `labelhalowidth` |
+| `pcthalocolors` | one halo color per slice | `pcthalocolor` |
+| `pcthalowidths` | one halo width per slice | `pcthalowidth` |
+| `haloalphas` | one halo opacity per slice | `haloalpha` |
 | `labelfontstyles` | one style per slice | `labelfontstyle` |
 | `labelalphas` | one opacity per slice | `labelalpha` |
 | `labelbackgroundcolor` | color string | no background |
@@ -215,7 +220,8 @@ can carry a background box through `labelbackgroundcolor`,
 `labelbackgroundalpha`, `labelbackgroundpad`, `labelbackgroundcorner`,
 `labelbackgroundedgecolor`, and `labelbackgroundedgewidth`; percentages accept
 the parallel `pctbackground*` options. `labelhalocolor`/`labelhalowidth` and
-`pcthalocolor`/`pcthalowidth` add paint-order halos, with shared `haloalpha`.
+`pcthalocolor`/`pcthalowidth` add paint-order halos, with shared `haloalpha`;
+their plural array forms apply one value per slice.
 Scenes export the corresponding arrays.
 `labeldistance`/`pctdistance` place the slice labels and percentage text as
 radius multipliers and accept one value per slice. Leader lines accept
@@ -2025,7 +2031,7 @@ includes, but is not limited to:
 - polar quiver color/linewidth arrays with wrong lengths or invalid values
 - non-boolean legend markerfirst values or invalid legend title alignment
 - polar bar edge/width/alpha arrays with wrong lengths or invalid values
-- invalid pie labelweight/pctweight, halo, or label/percentage-background values
+- invalid pie labelweight/pctweight, scalar/per-slice halo, or label/percentage-background values
 - invalid tick/annotation/legend font weights
 - barh height arrays with wrong lengths or values outside [0.01, 1]
 - eventplot linestyle arrays with wrong lengths or invalid styles

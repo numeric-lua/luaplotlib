@@ -1494,8 +1494,10 @@ fig:pie(values, {
   labelbackgroundedgecolor = "#0f172a", labelbackgroundedgewidth = 1,
   pctbackgroundcolor = "#0f172a", pctbackgroundalpha = 0.55,
   pctbackgroundpad = 2, pctbackgroundcorner = 3,
-  labelhalocolor = "#ffffff", labelhalowidth = 2,
-  pcthalocolor = "#0f172a", pcthalowidth = 2, haloalpha = 0.8,
+  labelhalocolors = { "#ffffff", "#fef3c7", "#dcfce7" },
+  labelhalowidths = { 1, 2, 3 },
+  pcthalocolors = { "#0f172a", "#1e293b", "#334155" },
+  pcthalowidths = { 2, 3, 4 }, haloalphas = { 0.5, 0.7, 0.9 },
 })
 ```
 
@@ -1505,7 +1507,9 @@ value per slice. Outer labels can carry background boxes through
 `labelbackgroundcorner`, `labelbackgroundedgecolor`, and
 `labelbackgroundedgewidth`. Percentages accept the parallel `pctbackground*`
 options. Text halos are available through `labelhalocolor`/`labelhalowidth`,
-`pcthalocolor`/`pcthalowidth`, and shared `haloalpha`.
+`pcthalocolor`/`pcthalowidth`, and shared `haloalpha`; their plural
+`labelhalocolors`, `labelhalowidths`, `pcthalocolors`, `pcthalowidths`, and
+`haloalphas` apply one value per slice.
 
 Annotation leader arrows now expose their full stroke styling:
 

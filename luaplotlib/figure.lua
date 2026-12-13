@@ -557,6 +557,11 @@ local PIE_OPTIONS = {
   pcthalocolor = true,
   pcthalowidth = true,
   haloalpha = true,
+  labelhalocolors = true,
+  labelhalowidths = true,
+  pcthalocolors = true,
+  pcthalowidths = true,
+  haloalphas = true,
   labelfontstyle = true,
   pctfontstyle = true,
   edgealpha = true,
@@ -6707,6 +6712,32 @@ function Figure:pie(values, opts)
   if opts.haloalpha ~= nil then
     haloalpha = util.check_alpha(opts.haloalpha, "pie haloalpha")
   end
+  local function pie_halo_array(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= #values_v then
+      fail("pie " .. name .. " must have one entry per slice")
+    end
+    local out = {}
+    for index = 1, #values_v do
+      out[index] = checker(value[index],
+        "pie " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
+  local labelhalocolors = pie_halo_array(opts.labelhalocolors,
+    "labelhalocolors", util.check_color)
+  local labelhalowidths = pie_halo_array(opts.labelhalowidths,
+    "labelhalowidths", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local pcthalocolors = pie_halo_array(opts.pcthalocolors,
+    "pcthalocolors", util.check_color)
+  local pcthalowidths = pie_halo_array(opts.pcthalowidths,
+    "pcthalowidths", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local haloalphas = pie_halo_array(opts.haloalphas, "haloalphas",
+    util.check_alpha)
   local labelweights
   local labelweight = "normal"
   if type(opts.labelweight) == "table" then
@@ -7012,6 +7043,11 @@ function Figure:pie(values, opts)
     pcthalocolor = pcthalocolor,
     pcthalowidth = pcthalowidth,
     haloalpha = haloalpha,
+    labelhalocolors = labelhalocolors,
+    labelhalowidths = labelhalowidths,
+    pcthalocolors = pcthalocolors,
+    pcthalowidths = pcthalowidths,
+    haloalphas = haloalphas,
     labelweight = labelweight, labelweights = labelweights,
     labelalpha = labelalpha, labelfontstyle = labelfontstyle,
     labelalphas = labelalphas, labelfontstyles = labelfontstyles,

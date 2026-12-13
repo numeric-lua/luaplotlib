@@ -534,6 +534,16 @@ function M.from_figure(figure)
       pcthalocolor = figure._pie.pcthalocolor,
       pcthalowidth = figure._pie.pcthalowidth or 2.5,
       haloalpha = figure._pie.haloalpha or 1,
+      labelhalocolors = figure._pie.labelhalocolors and
+        copy_array(figure._pie.labelhalocolors) or nil,
+      labelhalowidths = figure._pie.labelhalowidths and
+        copy_array(figure._pie.labelhalowidths) or nil,
+      pcthalocolors = figure._pie.pcthalocolors and
+        copy_array(figure._pie.pcthalocolors) or nil,
+      pcthalowidths = figure._pie.pcthalowidths and
+        copy_array(figure._pie.pcthalowidths) or nil,
+      haloalphas = figure._pie.haloalphas and
+        copy_array(figure._pie.haloalphas) or nil,
       pctfontstyles = figure._pie.pctfontstyles and
         copy_array(figure._pie.pctfontstyles) or nil,
       edgealpha = figure._pie.edgealpha or 1,

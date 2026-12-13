@@ -3509,14 +3509,19 @@ function M.to_pie_svg(fig)
           pie.pctalpha or 1
         local pct_alpha_attr = pct_alpha < 1 and
           string.format(' fill-opacity="%s"', util.fmt(pct_alpha)) or ""
+        local pct_halo_color = pie.pcthalocolors and
+          pie.pcthalocolors[index] or pie.pcthalocolor
+        local pct_halo_width = pie.pcthalowidths and
+          pie.pcthalowidths[index] or pie.pcthalowidth or 2.5
+        local pct_halo_alpha = pie.haloalphas and pie.haloalphas[index] or
+          pie.haloalpha or 1
         local pct_halo_attr = ""
-        if pie.pcthalocolor ~= nil and (pie.pcthalowidth or 2.5) > 0 then
-          local halo_opacity = (pie.haloalpha or 1) < 1 and
-            string.format(' stroke-opacity="%s"', util.fmt(pie.haloalpha)) or ""
+        if pct_halo_color ~= nil and pct_halo_width > 0 then
+          local halo_opacity = pct_halo_alpha < 1 and
+            string.format(' stroke-opacity="%s"', util.fmt(pct_halo_alpha)) or ""
           pct_halo_attr = string.format(
             ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
-            pie.pcthalocolor, util.fmt(pie.pcthalowidth or 2.5),
-            halo_opacity)
+            pct_halo_color, util.fmt(pct_halo_width), halo_opacity)
         end
         if pie.pctbackgroundcolor ~= nil then
           local bgpad = pie.pctbackgroundpad or 2
@@ -3600,14 +3605,19 @@ function M.to_pie_svg(fig)
         pie.labelalpha or 1
       local label_alpha_attr = label_alpha < 1 and
         string.format(' fill-opacity="%s"', util.fmt(label_alpha)) or ""
+      local label_halo_color = pie.labelhalocolors and
+        pie.labelhalocolors[index] or pie.labelhalocolor
+      local label_halo_width = pie.labelhalowidths and
+        pie.labelhalowidths[index] or pie.labelhalowidth or 2.5
+      local label_halo_alpha = pie.haloalphas and pie.haloalphas[index] or
+        pie.haloalpha or 1
       local label_halo_attr = ""
-      if pie.labelhalocolor ~= nil and (pie.labelhalowidth or 2.5) > 0 then
-        local halo_opacity = (pie.haloalpha or 1) < 1 and
-          string.format(' stroke-opacity="%s"', util.fmt(pie.haloalpha)) or ""
+      if label_halo_color ~= nil and label_halo_width > 0 then
+        local halo_opacity = label_halo_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(label_halo_alpha)) or ""
         label_halo_attr = string.format(
           ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
-          pie.labelhalocolor, util.fmt(pie.labelhalowidth or 2.5),
-          halo_opacity)
+          label_halo_color, util.fmt(label_halo_width), halo_opacity)
       end
       if pie.labelbackgroundcolor ~= nil then
         local bgpad = pie.labelbackgroundpad or 2

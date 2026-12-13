@@ -23,6 +23,8 @@
   `titlehalocolor`/`titlehalowidth`, and shared `haloalpha`.
 - `fig:title` and `fig:xlabel`/`fig:ylabel` accept `halocolor`, `halowidth`,
   and `haloalpha` text halos.
+- `fig:pie` accepts per-slice `labelhalocolors`, `labelhalowidths`,
+  `pcthalocolors`, `pcthalowidths`, and `haloalphas`.
 
 ## [4.32.0] — 2026-12-11
 
