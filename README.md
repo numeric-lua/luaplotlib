@@ -781,6 +781,7 @@ fig:title("Bold title", {
   backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
   backgroundpad = 4, backgroundcorner = 6,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1.5,
+  halocolor = "#ffffff", halowidth = 2.5, haloalpha = 0.9,
 })
 fig:xlabel("x", { fontweight = "bold", fontstyle = "italic", alpha = 0.8 })
 fig:ylabel("y", { fontweight = "bold", fontstyle = "italic", alpha = 0.8 })
@@ -790,8 +791,10 @@ fig:legend({ markerfirst = false, fontstyle = "italic" })
 Polar errorbars accept per-point `ecolor`, `markersize`, and `elinewidth`
 arrays; polar quiver accepts per-vector `color` and `linewidth` arrays. Figure
 titles also accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
-`backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`. Titles
-and axis labels accept `fontweight = "normal" | "bold"`; figure titles and axis
+`backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`. Figure
+titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
+halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
+titles and axis
 labels on Cartesian, pie, and polar figures also accept `fontstyle =
 "normal" | "italic"` and `alpha`. Subplot titles currently expose
 `fontweight` only. Legend `markerfirst = false` places labels before swatches
@@ -807,6 +810,7 @@ fig:xlabel("x", {
   labelpad = 10, backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
   backgroundpad = 3, backgroundcorner = 4,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
+  halocolor = "#ffffff", halowidth = 2,
 })
 fig:ylabel("y", { labelpad = 8 })
 fig:axis_label_style({

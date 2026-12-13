@@ -3391,6 +3391,15 @@ function M.to_pie_svg(fig)
       string.format(' font-style="%s"', fig._title_fontstyle) or ""
     local alpha_attr = (fig._title_alpha or 1) < 1 and
       string.format(' fill-opacity="%s"', util.fmt(fig._title_alpha)) or ""
+    local title_halo = ""
+    if fig._title_halocolor ~= nil and (fig._title_halowidth or 2.5) > 0 then
+      local halo_opacity = (fig._title_haloalpha or 1) < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(fig._title_haloalpha)) or ""
+      title_halo = string.format(
+        ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+        fig._title_halocolor, util.fmt(fig._title_halowidth or 2.5),
+        halo_opacity)
+    end
     if fig._title_backgroundcolor ~= nil then
       local pad = fig._title_backgroundpad or 3
       local title_size = fig._title_fontsize or 18
@@ -3414,10 +3423,10 @@ function M.to_pie_svg(fig)
         fig._title_backgroundcolor,
         util.fmt(fig._title_backgroundalpha or 0.9), edge))
     end
-    add(string.format(' <text class="title" x="%s" y="28" font-size="%s" fill="%s" text-anchor="%s"%s%s%s>%s</text>',
+    add(string.format(' <text class="title" x="%s" y="28" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s>%s</text>',
       util.fmt(title_x), util.fmt(fig._title_fontsize or 18),
       fig._title_color or "#222222", title_anchor, weight_attr, style_attr,
-      alpha_attr, util.escape_xml(fig._title)))
+      alpha_attr, title_halo, util.escape_xml(fig._title)))
   end
   add(' <g class="pie" font-family="Helvetica, Arial, sans-serif">')
   for index, slice in ipairs(pie.slices) do
@@ -4366,6 +4375,15 @@ function M.to_svg(fig)
       string.format(' font-style="%s"', fig._xlabel_fontstyle) or ""
     local alpha_attr = (fig._xlabel_alpha or 1) < 1 and
       string.format(' fill-opacity="%s"', util.fmt(fig._xlabel_alpha)) or ""
+    local label_halo = ""
+    if fig._xlabel_halocolor ~= nil and (fig._xlabel_halowidth or 2.5) > 0 then
+      local halo_opacity = (fig._xlabel_haloalpha or 1) < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(fig._xlabel_haloalpha)) or ""
+      label_halo = string.format(
+        ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+        fig._xlabel_halocolor, util.fmt(fig._xlabel_halowidth or 2.5),
+        halo_opacity)
+    end
     if fig._xlabel_backgroundcolor ~= nil then
       local pad = fig._xlabel_backgroundpad or 2
       local label_size = fig._xlabel_fontsize or 13
@@ -4384,11 +4402,11 @@ function M.to_svg(fig)
         fig._xlabel_backgroundcolor,
         util.fmt(fig._xlabel_backgroundalpha or 0.9), edge)
     end
-    printf('   <text class="xlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s%s%s>%s</text>',
+    printf('   <text class="xlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s%s%s%s>%s</text>',
       util.fmt(geom.left + geom.plot_width / 2), util.fmt(geom.height - 14),
       util.fmt(fig._xlabel_fontsize or 13),
       fig._xlabel_color or TEXT_COLOR, weight_attr, style_attr, alpha_attr,
-      util.escape_xml(fig._xlabel))
+      label_halo, util.escape_xml(fig._xlabel))
   end
 
   if fig._ylabel ~= nil then
@@ -4401,6 +4419,15 @@ function M.to_svg(fig)
       string.format(' font-style="%s"', fig._ylabel_fontstyle) or ""
     local alpha_attr = (fig._ylabel_alpha or 1) < 1 and
       string.format(' fill-opacity="%s"', util.fmt(fig._ylabel_alpha)) or ""
+    local label_halo = ""
+    if fig._ylabel_halocolor ~= nil and (fig._ylabel_halowidth or 2.5) > 0 then
+      local halo_opacity = (fig._ylabel_haloalpha or 1) < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(fig._ylabel_haloalpha)) or ""
+      label_halo = string.format(
+        ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+        fig._ylabel_halocolor, util.fmt(fig._ylabel_halowidth or 2.5),
+        halo_opacity)
+    end
     if fig._ylabel_backgroundcolor ~= nil then
       local pad = fig._ylabel_backgroundpad or 2
       local label_size = fig._ylabel_fontsize or 13
@@ -4420,11 +4447,11 @@ function M.to_svg(fig)
         util.fmt(fig._ylabel_backgroundalpha or 0.9),
         util.fmt(x), util.fmt(center_y), edge)
     end
-    printf('   <text class="ylabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s%s%s>%s</text>',
+    printf('   <text class="ylabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s%s%s%s>%s</text>',
       util.fmt(x), util.fmt(center_y),
       util.fmt(fig._ylabel_fontsize or 13), fig._ylabel_color or TEXT_COLOR,
       util.fmt(x), util.fmt(center_y), weight_attr, style_attr, alpha_attr,
-      util.escape_xml(fig._ylabel))
+      label_halo, util.escape_xml(fig._ylabel))
   end
 
   if fig._title ~= nil then
@@ -4441,6 +4468,15 @@ function M.to_svg(fig)
       string.format(' font-style="%s"', fig._title_fontstyle) or ""
     local alpha_attr = (fig._title_alpha or 1) < 1 and
       string.format(' fill-opacity="%s"', util.fmt(fig._title_alpha)) or ""
+    local title_halo = ""
+    if fig._title_halocolor ~= nil and (fig._title_halowidth or 2.5) > 0 then
+      local halo_opacity = (fig._title_haloalpha or 1) < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(fig._title_haloalpha)) or ""
+      title_halo = string.format(
+        ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+        fig._title_halocolor, util.fmt(fig._title_halowidth or 2.5),
+        halo_opacity)
+    end
     local title_baseline = math.max(16, geom.top - 22)
     if fig._title_backgroundcolor ~= nil then
       local pad = fig._title_backgroundpad or 3
@@ -4465,11 +4501,11 @@ function M.to_svg(fig)
         fig._title_backgroundcolor,
         util.fmt(fig._title_backgroundalpha or 0.9), edge)
     end
-    printf('   <text class="title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s>%s</text>',
+    printf('   <text class="title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s>%s</text>',
       util.fmt(title_x), util.fmt(title_baseline),
       util.fmt(fig._title_fontsize or 18),
       fig._title_color or TEXT_COLOR, title_anchor, weight_attr, style_attr,
-      alpha_attr, util.escape_xml(fig._title))
+      alpha_attr, title_halo, util.escape_xml(fig._title))
   end
   add('  </g>')
 

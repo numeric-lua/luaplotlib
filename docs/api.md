@@ -1560,12 +1560,14 @@ fig:title("boxed", {
   backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
   backgroundpad = 4, backgroundcorner = 6,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1.5,
+  halocolor = "#ffffff", halowidth = 2.5, haloalpha = 0.9,
 })
 fig:xlabel("text")
 fig:xlabel("x", { labelpad = 10, fontsize = 15, color = "#334155",
   fontweight = "bold", backgroundcolor = "#f8fafc",
   backgroundalpha = 0.9, backgroundpad = 3, backgroundcorner = 4,
-  backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1 })
+  backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
+  halocolor = "#ffffff", halowidth = 2 })
 fig:ylabel("y", { labelpad = 8, fontsize = 15, color = "#334155",
   fontweight = "bold" })
 ```
@@ -1578,8 +1580,9 @@ margin and move the axis label away from the plot box; `fontsize` (number >
 `loc = "left"`, `"center"` (default), or `"right"` and aligns the title to the
 axes box (Cartesian), canvas (pie/polar), or outer grid (subplots). Axis labels
 accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
-`backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`. Titles can
-also carry a background box through `backgroundcolor`, `backgroundalpha`,
+`backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`. Titles and axis labels accept
+`halocolor`, `halowidth`, and `haloalpha` text halos. Titles can also carry a
+background box through `backgroundcolor`, `backgroundalpha`,
 `backgroundpad`, `backgroundcorner`, `backgroundedgecolor`, and
 `backgroundedgewidth`. Calling
 `title(text)` without options keeps the last alignment. Scenes export the

@@ -75,9 +75,14 @@ fig:title("luaplotlib: line plot", {
   color = "#0f172a",
   fontweight = "bold",
   fontstyle = "italic", alpha = 0.9,
+  halocolor = "#ffffff", halowidth = 2.5, haloalpha = 0.9,
 })
-fig:xlabel("x (radians)", { labelpad = 10 })
-fig:ylabel("value", { labelpad = 8 })
+fig:xlabel("x (radians)", {
+  labelpad = 10, halocolor = "#ffffff", halowidth = 2,
+})
+fig:ylabel("value", {
+  labelpad = 8, halocolor = "#ffffff", halowidth = 2,
+})
 fig:axis_label_style({
   fontsize = 15, color = "#334155", fontweight = "bold",
   fontstyle = "italic", alpha = 0.8,

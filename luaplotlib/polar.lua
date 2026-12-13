@@ -2361,6 +2361,15 @@ local function render_title(figure, geom, buf)
     string.format(' font-style="%s"', figure._title_fontstyle) or ""
   local alpha_attr = (figure._title_alpha or 1) < 1 and
     string.format(' fill-opacity="%s"', util.fmt(figure._title_alpha)) or ""
+  local title_halo = ""
+  if figure._title_halocolor ~= nil and (figure._title_halowidth or 2.5) > 0 then
+    local halo_opacity = (figure._title_haloalpha or 1) < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(figure._title_haloalpha)) or ""
+    title_halo = string.format(
+      ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+      figure._title_halocolor, util.fmt(figure._title_halowidth or 2.5),
+      halo_opacity)
+  end
   if figure._title_backgroundcolor ~= nil then
     local pad = figure._title_backgroundpad or 3
     local title_size = figure._title_fontsize or 18
@@ -2386,10 +2395,10 @@ local function render_title(figure, geom, buf)
       util.fmt(figure._title_backgroundalpha or 0.9), edge)
   end
   buf[#buf + 1] = string.format(
-    '  <text class="title" x="%s" y="30" font-size="%s" fill="%s" text-anchor="%s"%s%s%s>%s</text>',
+    '  <text class="title" x="%s" y="30" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s>%s</text>',
     util.fmt(x), util.fmt(figure._title_fontsize or 18),
     figure._title_color or TEXT_COLOR, anchor, weight_attr, style_attr,
-    alpha_attr, util.escape_xml(figure._title))
+    alpha_attr, title_halo, util.escape_xml(figure._title))
 end
 
 local function clamp(value, minimum, maximum)
@@ -3479,6 +3488,9 @@ function M.to_scene(figure)
     title_backgroundcorner = figure._title_backgroundcorner or 3,
     title_backgroundedgecolor = figure._title_backgroundedgecolor,
     title_backgroundedgewidth = figure._title_backgroundedgewidth or 1,
+    title_halocolor = figure._title_halocolor,
+    title_halowidth = figure._title_halowidth or 2.5,
+    title_haloalpha = figure._title_haloalpha or 1,
     grid = true,
     legend = figure._legend_requested and true or false,
     series = {},

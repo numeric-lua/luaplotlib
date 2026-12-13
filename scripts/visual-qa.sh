@@ -744,6 +744,12 @@ grep -q '<text[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke
   fail "$LINE should halo its legend labels"
 grep -q 'class="title"[^>]*font-style="italic" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should italicize and fade its title"
+grep -q 'class="title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.9"' "$LINE" ||
+  fail "$LINE should halo its title"
+grep -q 'class="xlabel"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2"' "$LINE" ||
+  fail "$LINE should halo its x label"
+grep -q 'class="ylabel"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2"' "$LINE" ||
+  fail "$LINE should halo its y label"
 grep -q 'class="xlabel"[^>]*font-style="italic" fill-opacity="0.8"' "$LINE" ||
   fail "$LINE should italicize its x label"
 grep -q 'class="ylabel"[^>]*font-style="italic" fill-opacity="0.8"' "$LINE" ||

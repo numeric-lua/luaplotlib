@@ -21,6 +21,8 @@
   `titlehalocolor`/`titlehalowidth`, and shared `haloalpha`.
 - `fig:colorbar_style` accepts `tickhalocolor`/`tickhalowidth`,
   `titlehalocolor`/`titlehalowidth`, and shared `haloalpha`.
+- `fig:title` and `fig:xlabel`/`fig:ylabel` accept `halocolor`, `halowidth`,
+  and `haloalpha` text halos.
 
 ## [4.32.0] — 2026-12-11
 
