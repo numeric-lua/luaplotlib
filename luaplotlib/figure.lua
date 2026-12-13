@@ -10178,6 +10178,11 @@ function Figure:legend(opts)
       labelbackgroundcorner = true,
       labelbackgroundedgecolor = true,
       labelbackgroundedgewidth = true,
+      labelhalocolor = true,
+      labelhalowidth = true,
+      titlehalocolor = true,
+      titlehalowidth = true,
+      haloalpha = true,
       framelinewidth = true,
       framelinestyle = true,
       framecorner = true,
@@ -10334,6 +10339,30 @@ function Figure:legend(opts)
       labelbackgroundedgewidth = util.check_number(
         opts.labelbackgroundedgewidth, "legend labelbackgroundedgewidth", 0)
     end
+    local labelhalocolor = self._legend_opts.labelhalocolor
+    if opts.labelhalocolor ~= nil then
+      labelhalocolor = util.check_color(opts.labelhalocolor,
+        "legend labelhalocolor")
+    end
+    local labelhalowidth = self._legend_opts.labelhalowidth or 2.5
+    if opts.labelhalowidth ~= nil then
+      labelhalowidth = util.check_number(opts.labelhalowidth,
+        "legend labelhalowidth", 0)
+    end
+    local titlehalocolor = self._legend_opts.titlehalocolor
+    if opts.titlehalocolor ~= nil then
+      titlehalocolor = util.check_color(opts.titlehalocolor,
+        "legend titlehalocolor")
+    end
+    local titlehalowidth = self._legend_opts.titlehalowidth or 2.5
+    if opts.titlehalowidth ~= nil then
+      titlehalowidth = util.check_number(opts.titlehalowidth,
+        "legend titlehalowidth", 0)
+    end
+    local haloalpha = self._legend_opts.haloalpha or 1
+    if opts.haloalpha ~= nil then
+      haloalpha = util.check_alpha(opts.haloalpha, "legend haloalpha")
+    end
     local framelinewidth = self._legend_opts.framelinewidth or 1
     if opts.framelinewidth ~= nil then
       framelinewidth = util.check_number(opts.framelinewidth,
@@ -10469,6 +10498,11 @@ function Figure:legend(opts)
       labelbackgroundcorner = labelbackgroundcorner,
       labelbackgroundedgecolor = labelbackgroundedgecolor,
       labelbackgroundedgewidth = labelbackgroundedgewidth,
+      labelhalocolor = labelhalocolor,
+      labelhalowidth = labelhalowidth,
+      titlehalocolor = titlehalocolor,
+      titlehalowidth = titlehalowidth,
+      haloalpha = haloalpha,
       framelinewidth = framelinewidth,
       framelinestyle = framelinestyle,
       framecorner = framecorner,

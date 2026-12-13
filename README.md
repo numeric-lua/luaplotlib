@@ -925,6 +925,8 @@ fig:legend({
   title_backgroundedgecolor = "#b45309", title_backgroundedgewidth = 1.5,
   labelbackgroundcolor = "#f8fafc", labelbackgroundalpha = 0.8,
   labelbackgroundpad = 1, labelbackgroundcorner = 2,
+  labelhalocolor = "#ffffff", labelhalowidth = 2,
+  titlehalocolor = "#ffffff", titlehalowidth = 2, haloalpha = 0.9,
   handleedgecolor = "#0f172a", handleedgewidth = 2,
   handleedgealpha = 0.6,
 })
@@ -951,7 +953,8 @@ Legend `title_fontweight` styles only the title; `title_fontstyle`,
 `title_backgroundcolor`, `title_backgroundalpha`, `title_backgroundpad`,
 `title_backgroundcorner`, `title_backgroundedgecolor`, and
 `title_backgroundedgewidth`. Entry labels accept the parallel `labelbackground*`
-options.
+options. `labelhalocolor`/`labelhalowidth` and `titlehalocolor`/
+`titlehalowidth` add text halos with shared `haloalpha`.
 
 Subplot spacing/margins, per-vector quiver heads, and per-point stem widths are
 also available:
@@ -1942,7 +1945,7 @@ per-arrow/event/error colors, per-point error marker/line sizes, per-row event
 widths, box colors/opacity/edges and component visibility, violin
 opacity/edges, quiver head widths/line widths, event opacity, bar/bin outline
 colors/widths, pie opacity,
-pie text styling, axis-label/legend typography/frames/text boxes, independent legend title sizes,
+pie text styling, axis-label/legend typography/frames/text boxes/halos, independent legend title sizes,
 legend spacing, per-point scatter outline widths,
 error-bar and stem marker styling, event line styles, barh/hist hatches, per-bin/per-bar histogram value-label boxes, bar/barh/broken-barh, and stack styles,
 error-bar decimation, complementary ECDFs, per-bar

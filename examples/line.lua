@@ -123,6 +123,8 @@ fig:legend({
   labelalpha = 0.85,
   titlecolor = "#1f2937",
   titlealpha = 0.9,
+  labelhalocolor = "#ffffff", labelhalowidth = 2,
+  titlehalocolor = "#ffffff", titlehalowidth = 2, haloalpha = 0.9,
   framelinewidth = 2,
   handlelinewidth = 4,
   handlealpha = 0.8,

@@ -2937,6 +2937,13 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
     string.format(' fill-opacity="%s"', util.fmt(opts.titlealpha)) or ""
   local label_opacity = (opts.labelalpha or 1) < 1 and
     string.format(' fill-opacity="%s"', util.fmt(opts.labelalpha)) or ""
+  local function text_halo(color, width)
+    if color == nil or (width or 0) <= 0 then return "" end
+    local opacity = (opts.haloalpha or 1) < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(opts.haloalpha)) or ""
+    return string.format(' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+      color, util.fmt(width), opacity)
+  end
   if opts.frame ~= false then
     local frame_dash = ""
     if opts.framelinestyle == "dashed" then
@@ -2988,13 +2995,15 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
     end
     local title_style = (opts.title_fontstyle or "normal") ~= "normal" and
       string.format(' font-style="%s"', opts.title_fontstyle) or ""
+    local title_halo = text_halo(opts.titlehalocolor, opts.titlehalowidth)
     buf[#buf + 1] = string.format(
-      '   <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s"%s%s text-anchor="%s">%s</text>',
+      '   <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s"%s%s%s text-anchor="%s">%s</text>',
       util.fmt(title_x),
       util.fmt(y + border + (plan.title_fontsize or 11) + 3),
       util.fmt(plan.title_fontsize or 11),
       opts.title_fontweight or "bold", opts.titlecolor or TEXT_COLOR,
-      title_opacity, title_style, title_anchor, util.escape_xml(opts.title))
+      title_opacity, title_style, title_halo, title_anchor,
+      util.escape_xml(opts.title))
   end
   for index, entry in ipairs(plan.entries) do
     local column = math.floor((index - 1) / plan.rows) + 1
@@ -3031,12 +3040,14 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
       local style_attr = (opts.fontstyle or "normal") ~= "normal" and
         string.format(' font-style="%s"', opts.fontstyle) or ""
       label_background(entry.label, entry_x)
+      local label_halo = text_halo(opts.labelhalocolor, opts.labelhalowidth)
       buf[#buf + 1] = string.format(
-        '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s>%s</text>',
+        '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
         util.fmt(entry_x),
         util.fmt(entry_y + (plan.fontsize or 11) * 0.36),
         util.fmt(plan.fontsize or 11), opts.labelcolor or TEXT_COLOR,
-        label_opacity, weight_attr, style_attr, util.escape_xml(entry.label))
+        label_opacity, weight_attr, style_attr, label_halo,
+        util.escape_xml(entry.label))
       polar_swatch(entry, entry_x + plan.col_width - handle - 4,
         entry_y, buf, handle, opts)
     else
@@ -3047,12 +3058,14 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
         string.format(' font-style="%s"', opts.fontstyle) or ""
       label_background(entry.label,
         entry_x + handle + (plan.handletextpad or 8))
+      local label_halo = text_halo(opts.labelhalocolor, opts.labelhalowidth)
       buf[#buf + 1] = string.format(
-        '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s>%s</text>',
+        '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
         util.fmt(entry_x + handle + (plan.handletextpad or 8)),
         util.fmt(entry_y + (plan.fontsize or 11) * 0.36),
         util.fmt(plan.fontsize or 11), opts.labelcolor or TEXT_COLOR,
-        label_opacity, weight_attr, style_attr, util.escape_xml(entry.label))
+        label_opacity, weight_attr, style_attr, label_halo,
+        util.escape_xml(entry.label))
     end
   end
   buf[#buf + 1] = '  </g>'
@@ -3524,6 +3537,11 @@ function M.to_scene(figure)
       labelbackgroundcorner = opts.labelbackgroundcorner or 2,
       labelbackgroundedgecolor = opts.labelbackgroundedgecolor,
       labelbackgroundedgewidth = opts.labelbackgroundedgewidth or 1,
+      labelhalocolor = opts.labelhalocolor,
+      labelhalowidth = opts.labelhalowidth or 2.5,
+      titlehalocolor = opts.titlehalocolor,
+      titlehalowidth = opts.titlehalowidth or 2.5,
+      haloalpha = opts.haloalpha or 1,
       framelinewidth = opts.framelinewidth or 1,
       titlecolor = opts.titlecolor or "#222222",
       titlealpha = opts.titlealpha or 1,

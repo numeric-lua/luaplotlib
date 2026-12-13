@@ -150,6 +150,11 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelbackgroundcorner` | number ≥ 0 | `2` |
 | `labelbackgroundedgecolor` | color string | no outline |
 | `labelbackgroundedgewidth` | number ≥ 0 | `1` |
+| `labelhalocolor` | color string | no halo |
+| `labelhalowidth` | number ≥ 0 | `2.5` |
+| `titlehalocolor` | color string | no halo |
+| `titlehalowidth` | number ≥ 0 | `2.5` |
+| `haloalpha` | number in [0, 1] | `1` |
 | `labelfontstyles` | one style per slice | `labelfontstyle` |
 | `labelalphas` | one opacity per slice | `labelalpha` |
 | `labelbackgroundcolor` | color string | no background |
@@ -1853,7 +1858,9 @@ The accepted locations are the four corners, `"upper center"`,
 `handleedgealpha` style swatch outlines independently from `handlealpha`.
 `title_background*` draw an optional title box with independent fill, opacity,
 padding, corner radius, and outline; `labelbackground*` does the same for each
-legend entry label.
+legend entry label. `labelhalocolor`/`labelhalowidth` and
+`titlehalocolor`/`titlehalowidth` add paint-order halos with shared
+`haloalpha`.
 `borderpad` expands the frame around its contents, `handlelength` sets the
 swatch length, and `fontsize` scales labels and frame geometry on Cartesian and
 polar legends. `fontweight` styles entry labels; `title_fontweight` and

@@ -17,6 +17,8 @@
   and `labelbackgroundedgewidth`.
 - `fig:pie` labels and percentages accept `labelhalocolor`/`labelhalowidth`,
   `pcthalocolor`/`pcthalowidth`, and shared `haloalpha`.
+- `fig:legend` labels and titles accept `labelhalocolor`/`labelhalowidth`,
+  `titlehalocolor`/`titlehalowidth`, and shared `haloalpha`.
 
 ## [4.32.0] — 2026-12-11
 

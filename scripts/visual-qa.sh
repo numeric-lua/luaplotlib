@@ -738,13 +738,17 @@ grep -q 'font-size="13" fill="#0f172a" fill-opacity="0.85" font-weight="bold"' "
   fail "$LINE should style its legend labels"
 grep -q 'class="legend-title"[^>]*fill="#1f2937" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should style its legend title"
+grep -q 'class="legend-title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"' "$LINE" ||
+  fail "$LINE should halo its legend title"
+grep -q '<text[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"[^>]*>sin(x)</text>' "$LINE" ||
+  fail "$LINE should halo its legend labels"
 grep -q 'class="title"[^>]*font-style="italic" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should italicize and fade its title"
 grep -q 'class="xlabel"[^>]*font-style="italic" fill-opacity="0.8"' "$LINE" ||
   fail "$LINE should italicize its x label"
 grep -q 'class="ylabel"[^>]*font-style="italic" fill-opacity="0.8"' "$LINE" ||
   fail "$LINE should italicize its y label"
-grep -q 'font-style="italic">sin(x)</text>' "$LINE" ||
+grep -q 'font-style="italic"[^>]*>sin(x)</text>' "$LINE" ||
   fail "$LINE should italicize its legend labels"
 grep -q 'stroke="#1f77b4" stroke-width="4" stroke-linecap="round" stroke-opacity="0.8"' "$LINE" ||
   fail "$LINE should widen and fade its legend handles"
