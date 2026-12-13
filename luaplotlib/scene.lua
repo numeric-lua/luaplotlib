@@ -542,6 +542,16 @@ function M.from_figure(figure)
       pctbackgroundcorner = figure._pie.pctbackgroundcorner or 2,
       pctbackgroundedgecolor = figure._pie.pctbackgroundedgecolor,
       pctbackgroundedgewidth = figure._pie.pctbackgroundedgewidth or 1,
+      pctbackgroundcolors = figure._pie.pctbackgroundcolors and
+        copy_array(figure._pie.pctbackgroundcolors) or nil,
+      pctbackgroundalphas = figure._pie.pctbackgroundalphas and
+        copy_array(figure._pie.pctbackgroundalphas) or nil,
+      pctbackgroundpads = figure._pie.pctbackgroundpads and
+        copy_array(figure._pie.pctbackgroundpads) or nil,
+      pctbackgroundcorners = figure._pie.pctbackgroundcorners and
+        copy_array(figure._pie.pctbackgroundcorners) or nil,
+      pctbackgroundedgecolors = figure._pie.pctbackgroundedgecolors and
+        copy_array(figure._pie.pctbackgroundedgecolors) or nil,
       labelhalocolor = figure._pie.labelhalocolor,
       labelhalowidth = figure._pie.labelhalowidth or 2.5,
       pcthalocolor = figure._pie.pcthalocolor,

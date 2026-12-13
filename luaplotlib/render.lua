@@ -3523,24 +3523,30 @@ function M.to_pie_svg(fig)
             ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
             pct_halo_color, util.fmt(pct_halo_width), halo_opacity)
         end
-        if pie.pctbackgroundcolor ~= nil then
-          local bgpad = pie.pctbackgroundpad or 2
+        local pct_bg_color = pie.pctbackgroundcolors and
+          pie.pctbackgroundcolors[index] or pie.pctbackgroundcolor
+        if pct_bg_color ~= nil then
+          local bgpad = pie.pctbackgroundpads and
+            pie.pctbackgroundpads[index] or pie.pctbackgroundpad or 2
           local pct_size = pie.pctsizes and pie.pctsizes[index] or
             pie.pctsize or 12
           local text_width = #text * pct_size * 0.62
+          local bg_edge_color = pie.pctbackgroundedgecolors and
+            pie.pctbackgroundedgecolors[index] or pie.pctbackgroundedgecolor
           local bg_edge = ""
-          if pie.pctbackgroundedgecolor ~= nil then
+          if bg_edge_color ~= nil then
             bg_edge = string.format(' stroke="%s" stroke-width="%s"',
-              pie.pctbackgroundedgecolor,
-              util.fmt(pie.pctbackgroundedgewidth or 1))
+              bg_edge_color, util.fmt(pie.pctbackgroundedgewidth or 1))
           end
+          local bg_alpha = pie.pctbackgroundalphas and
+            pie.pctbackgroundalphas[index] or pie.pctbackgroundalpha or 0.9
+          local bg_corner = pie.pctbackgroundcorners and
+            pie.pctbackgroundcorners[index] or pie.pctbackgroundcorner or 2
           add(string.format('  <rect class="pie-percent-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
             util.fmt(tx - text_width / 2 - bgpad),
             util.fmt(ty + 4 - pct_size + 2 - bgpad),
             util.fmt(text_width + 2 * bgpad), util.fmt(pct_size + 2 * bgpad),
-            util.fmt(pie.pctbackgroundcorner or 2),
-            pie.pctbackgroundcolor,
-            util.fmt(pie.pctbackgroundalpha or 0.9), bg_edge))
+            util.fmt(bg_corner), pct_bg_color, util.fmt(bg_alpha), bg_edge))
         end
         add(string.format('  <text class="pie-percent" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s%s%s%s>%s</text>',
           util.fmt(tx), util.fmt(ty + 4), util.fmt(pie.pctsizes and

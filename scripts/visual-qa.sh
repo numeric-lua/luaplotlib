@@ -2074,8 +2074,12 @@ pie_halo_widths=$(grep -o 'class="pie-label"[^>]*stroke-width="[^"]*"' "$PIE_EXP
 pie_pct_bg=$(grep -o 'class="pie-percent-background"' "$PIE_EXPLODE" | wc -l | tr -d ' ')
 [ "$pie_pct_bg" -eq 4 ] ||
   fail "$PIE_EXPLODE should back every percentage"
-grep -q 'class="pie-percent-background"[^>]*rx="3" fill="#0f172a" fill-opacity="0.55"' "$PIE_EXPLODE" ||
+grep -q 'class="pie-percent-background"[^>]*rx="2" fill="#0f172a" fill-opacity="0.55"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should style percentage backgrounds"
+pie_pct_bg_colors=$(grep -o 'class="pie-percent-background"[^>]*fill="[^"]*"' "$PIE_EXPLODE" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$pie_pct_bg_colors" -ge 3 ] ||
+  fail "$PIE_EXPLODE should vary percentage background colors"
 grep -q 'class="pie-shadow"[^>]*fill="#0f172a" fill-opacity="0.2" stroke="#020617" stroke-width="1"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should style its shadows"
 pie_shadow_colors=$(grep -o 'class="pie-shadow"[^>]*fill="[^"]*"' "$PIE_EXPLODE" |

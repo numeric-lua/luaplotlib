@@ -186,6 +186,11 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `pctbackgroundcorner` | number ≥ 0 | `2` |
 | `pctbackgroundedgecolor` | color string | no outline |
 | `pctbackgroundedgewidth` | number ≥ 0 | `1` |
+| `pctbackgroundcolors` | one background color per slice | `pctbackgroundcolor` |
+| `pctbackgroundalphas` | one background opacity per slice | `pctbackgroundalpha` |
+| `pctbackgroundpads` | one padding per slice | `pctbackgroundpad` |
+| `pctbackgroundcorners` | one corner radius per slice | `pctbackgroundcorner` |
+| `pctbackgroundedgecolors` | one outline color per slice | `pctbackgroundedgecolor` |
 | `labelhalocolor` | color string | no halo |
 | `labelhalowidth` | number ≥ 0 | `2.5` |
 | `pcthalocolor` | color string | no halo |
@@ -224,8 +229,8 @@ value per slice; `pctweight` remains a shared normal/bold choice. Outer labels
 can carry a background box through `labelbackgroundcolor`,
 `labelbackgroundalpha`, `labelbackgroundpad`, `labelbackgroundcorner`,
 `labelbackgroundedgecolor`, and `labelbackgroundedgewidth`; their plural array
-forms apply one value per slice. Percentages accept
-the parallel `pctbackground*` options. `labelhalocolor`/`labelhalowidth` and
+forms apply one value per slice. Percentages accept the parallel scalar/per-slice
+`pctbackground*` options. `labelhalocolor`/`labelhalowidth` and
 `pcthalocolor`/`pcthalowidth` add paint-order halos, with shared `haloalpha`;
 their plural array forms apply one value per slice.
 Scenes export the corresponding arrays.
