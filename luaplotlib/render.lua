@@ -1319,6 +1319,18 @@ local function render_quiver(series, map_x, map_y, buf)
       entry_stroke = string.format(' stroke-opacity="%s"', alpha)
       entry_fill = string.format(' fill-opacity="%s"', alpha)
     end
+    local shaft_alpha = style.shaftalphas and
+      style.shaftalphas[entry.index] or entry_alpha
+    local shaft_stroke = shaft_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(shaft_alpha)) or ""
+    local head_fill_alpha = style.headfillalphas and
+      style.headfillalphas[entry.index] or style.headfillalpha or entry_alpha
+    local head_edge_alpha = style.headedgealphas and
+      style.headedgealphas[entry.index] or style.headedgealpha or entry_alpha
+    local head_fill = head_fill_alpha < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(head_fill_alpha)) or ""
+    local head_edge_opacity = head_edge_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(head_edge_alpha)) or ""
     local length = entry.length * scale
     local base_length = entry.length
     local ux, uy = entry.dx / base_length, entry.dy / base_length
@@ -1341,7 +1353,7 @@ local function render_quiver(series, map_x, map_y, buf)
         '    <line class="quiver-shaft" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="%s"%s/>',
         util.fmt(tail_x), util.fmt(tail_y), util.fmt(neck_x),
         util.fmt(neck_y), shaft_color, util.fmt(entry_linewidth),
-        style.capstyle or "round", entry_stroke)
+        style.capstyle or "round", shaft_stroke)
     end
     if head > 1e-9 then
       local entry_headwidth = style.headwidths and
@@ -1355,14 +1367,14 @@ local function render_quiver(series, map_x, map_y, buf)
         local head_width = style.headedgewidths and
           style.headedgewidths[entry.index] or style.headedgewidth or 1
         head_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-          head_edge, util.fmt(head_width), entry_stroke)
+          head_edge, util.fmt(head_width), head_edge_opacity)
       end
       buf[#buf + 1] = string.format(
         '    <polygon class="quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
         util.fmt(tip_x), util.fmt(tip_y),
         util.fmt(neck_x + px), util.fmt(neck_y + py),
         util.fmt(neck_x - px), util.fmt(neck_y - py),
-        head_color, entry_fill, head_outline)
+        head_color, head_fill, head_outline)
     end
     buf[#buf + 1] = '   </g>'
   end

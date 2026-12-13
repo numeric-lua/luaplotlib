@@ -41,6 +41,7 @@ local arrow_headwidths = {}
 local arrow_alphas = {}
 local shaft_colors, head_colors = {}, {}
 local head_edges, head_edge_widths = {}, {}
+local shaft_alphas, head_fill_alphas, head_edge_alphas = {}, {}, {}
 local index = 0
 for row = 0, 6 do
   for column = 0, 8 do
@@ -61,6 +62,9 @@ for row = 0, 6 do
     head_colors[index] = (row + column) % 2 == 0 and "#38bdf8" or "#fbbf24"
     head_edges[index] = (row + column) % 2 == 0 and "#082f49" or "#78350f"
     head_edge_widths[index] = 0.6 + 0.2 * ((row + column) % 3)
+    shaft_alphas[index] = 0.5 + 0.1 * ((row + column) % 4)
+    head_fill_alphas[index] = 0.6 + 0.1 * ((row + column) % 3)
+    head_edge_alphas[index] = 0.7 + 0.1 * ((row + column) % 3)
   end
 end
 
@@ -77,6 +81,9 @@ fig:quiver(x, y, u, v, {
   headcolors = head_colors,
   headedgecolors = head_edges,
   headedgewidth = head_edge_widths,
+  shaftalphas = shaft_alphas,
+  headfillalphas = head_fill_alphas,
+  headedgealphas = head_edge_alphas,
   capstyle = "square",
   max_arrows = 128,
 })

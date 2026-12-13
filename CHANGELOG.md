@@ -38,6 +38,8 @@
   and `labelbackgroundedgecolors`.
 - `fig:annotate` text accepts `halocolor`, `halowidth`, and `haloalpha`;
   arrows accept `headedgecolor` and `headedgewidth`.
+- `fig:quiver` accepts independent `shaftalphas`, `headfillalpha(s)`, and
+  `headedgealpha(s)` opacity controls.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

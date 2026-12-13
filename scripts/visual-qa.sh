@@ -1473,6 +1473,12 @@ quiver_head_edges=$(grep -o 'class="quiver-head"[^>]*stroke="[^"]*"' "$QUIVER_CA
   fail "$QUIVER_CART should vary head outlines"
 grep -q 'class="quiver-shaft"[^>]*stroke-linecap="square"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should use square shaft caps"
+grep -q 'class="quiver-shaft"[^>]*stroke-opacity="0.5"' "$QUIVER_CART" ||
+  fail "$QUIVER_CART should fade shafts independently"
+grep -q 'class="quiver-head"[^>]*fill-opacity="0.6"' "$QUIVER_CART" ||
+  fail "$QUIVER_CART should fade head fills"
+grep -q 'class="quiver-head"[^>]*stroke-opacity="0.7"' "$QUIVER_CART" ||
+  fail "$QUIVER_CART should fade head outlines"
 quiver_head_shapes=$(grep -o 'class="quiver-head" points="[^"]*"' "$QUIVER_CART" |
   sort -u | wc -l | tr -d ' ')
 [ "$quiver_head_shapes" -ge 3 ] ||

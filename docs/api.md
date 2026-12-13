@@ -505,6 +505,11 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `headcolors` | per-vector head fills | `color` |
 | `headedgecolors` | per-vector head outlines | no outline |
 | `headedgewidth` | number ≥ 0 or per-vector array | `1` |
+| `shaftalphas` | per-vector shaft opacity | `alpha` |
+| `headfillalpha` | number in [0, 1] | `alpha` |
+| `headfillalphas` | per-vector head fill opacity | `headfillalpha` |
+| `headedgealpha` | number in [0, 1] | `alpha` |
+| `headedgealphas` | per-vector head outline opacity | `headedgealpha` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 
@@ -516,6 +521,7 @@ reports `data-count`, `data-drawn`, `data-stride`, `data-max-arrows`,
 `data-headwidth`, `data-scale`, `data-scale-mode` (`"auto"` or `"explicit"`),
 `data-pivot`, and `data-normalize`; each `polar-quiver-arrow` group reports `data-index`,
 `data-magnitude`, `data-theta`, `data-r`, and the screen-space `data-angle`.
+Head and shaft opacity can vary independently from `alpha`.
 Arrows are clipped to the polar circle and drawn in series order above
 heatmaps and contours. Labelled quivers participate in `fig:legend()` with an
 arrow swatch and scene export under `polar.series` with `kind = "quiver"`.

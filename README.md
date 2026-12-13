@@ -593,7 +593,8 @@ fig:hist(values, { edgecolors = per_bin_colors })
 
 `showbox`, `showwhiskers`, and `showcaps` toggle boxplot components. Quiver
 `headwidth` controls the full head width relative to `head`. Quiver shafts and
-heads can be styled independently:
+heads can be styled independently; `shaftalphas`, `headfillalpha(s)`, and
+`headedgealpha(s)` control opacity without changing vector alpha:
 
 ```lua
 fig:quiver(x, y, u, v, {
@@ -601,6 +602,9 @@ fig:quiver(x, y, u, v, {
   headcolors = per_arrow_heads,
   headedgecolors = per_arrow_edges,
   headedgewidth = per_arrow_edge_widths,
+  shaftalphas = per_shaft_alphas,
+  headfillalphas = per_head_fill_alphas,
+  headedgealphas = per_head_edge_alphas,
   capstyle = "square",
 })
 ```

@@ -166,6 +166,11 @@ local POLAR_QUIVER_OPTIONS = {
   headcolors = true,
   headedgecolors = true,
   headedgewidth = true,
+  headfillalpha = true,
+  headfillalphas = true,
+  headedgealpha = true,
+  headedgealphas = true,
+  shaftalphas = true,
   capstyle = true,
   head = true,
   headwidth = true,
@@ -722,6 +727,11 @@ local QUIVER_OPTIONS = {
   headcolors = true,
   headedgecolors = true,
   headedgewidth = true,
+  headfillalpha = true,
+  headfillalphas = true,
+  headedgealpha = true,
+  headedgealphas = true,
+  shaftalphas = true,
   capstyle = true,
   head = true,
   headwidth = true,
@@ -1783,6 +1793,33 @@ function Figure:quiver(x, y, u, v, opts)
     headedgewidth = util.check_number(opts.headedgewidth,
       "quiver headedgewidth", 0)
   end
+  local function alpha_array(value, name)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value ~= count then
+      fail(name .. " must match the number of vectors")
+    end
+    local checked = {}
+    for index = 1, count do
+      checked[index] = util.check_alpha(value[index],
+        name .. "[" .. index .. "]")
+    end
+    return checked
+  end
+  local headfillalpha
+  if opts.headfillalpha ~= nil then
+    headfillalpha = util.check_alpha(opts.headfillalpha,
+      "quiver headfillalpha")
+  end
+  local headfillalphas = alpha_array(opts.headfillalphas,
+    "quiver headfillalphas")
+  local headedgealpha
+  if opts.headedgealpha ~= nil then
+    headedgealpha = util.check_alpha(opts.headedgealpha,
+      "quiver headedgealpha")
+  end
+  local headedgealphas = alpha_array(opts.headedgealphas,
+    "quiver headedgealphas")
+  local shaftalphas = alpha_array(opts.shaftalphas, "quiver shaftalphas")
   local capstyle = opts.capstyle or "round"
   if capstyle ~= "round" and capstyle ~= "butt" and capstyle ~= "square" then
     fail("quiver capstyle must be round, butt, or square")
@@ -1801,6 +1838,11 @@ function Figure:quiver(x, y, u, v, opts)
   style.headedgecolors = headedgecolors
   style.headedgewidth = headedgewidth
   style.headedgewidths = headedgewidths
+  style.headfillalpha = headfillalpha
+  style.headfillalphas = headfillalphas
+  style.headedgealpha = headedgealpha
+  style.headedgealphas = headedgealphas
+  style.shaftalphas = shaftalphas
   style.capstyle = capstyle
 
   self._series[#self._series + 1] = {

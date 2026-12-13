@@ -102,6 +102,14 @@ local function copy_style(style)
     headedgewidth = style.headedgewidth,
     headedgewidths = style.headedgewidths and
       copy_array(style.headedgewidths) or nil,
+    headfillalpha = style.headfillalpha,
+    headfillalphas = style.headfillalphas and
+      copy_array(style.headfillalphas) or nil,
+    headedgealpha = style.headedgealpha,
+    headedgealphas = style.headedgealphas and
+      copy_array(style.headedgealphas) or nil,
+    shaftalphas = style.shaftalphas and
+      copy_array(style.shaftalphas) or nil,
     capstyle = style.capstyle,
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
     markerfacecolors = style.markerfacecolors and
