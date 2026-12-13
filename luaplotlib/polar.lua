@@ -1944,6 +1944,17 @@ local function render_theta_labels(figure, cfg, geom, buf)
     local axes_style = figure._polar_axes_style or {}
     local weight = (axes_style.tick_weight or "normal") ~= "normal" and
       string.format(' font-weight="%s"', axes_style.tick_weight) or ""
+    local theta_halo = ""
+    if axes_style.tick_halocolor ~= nil and
+        (axes_style.tick_halowidth or 2.5) > 0 then
+      local opacity = (axes_style.tick_haloalpha or 1) < 1 and
+        string.format(' stroke-opacity="%s"',
+          util.fmt(axes_style.tick_haloalpha)) or ""
+      theta_halo = string.format(
+        ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+        axes_style.tick_halocolor, util.fmt(axes_style.tick_halowidth or 2.5),
+        opacity)
+    end
     if axes_style.tick_backgroundcolor ~= nil then
       local pad = axes_style.tick_backgroundpad or 2
       local tick_size = axes_style.tick_fontsize or 11
@@ -1970,10 +1981,10 @@ local function render_theta_labels(figure, cfg, geom, buf)
         util.fmt(axes_style.tick_backgroundalpha or 0.9), bg_edge)
     end
     buf[#buf + 1] = string.format(
-      '   <text class="theta-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s>%s</text>',
+      '   <text class="theta-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s>%s</text>',
       util.fmt(x), util.fmt(y),
       util.fmt(axes_style.tick_fontsize or 11),
-      axes_style.tick_color or TEXT_COLOR, anchor, weight,
+      axes_style.tick_color or TEXT_COLOR, anchor, weight, theta_halo,
       util.escape_xml(cfg.theta_labels[index]))
   end
   buf[#buf + 1] = '  </g>'
@@ -1996,6 +2007,17 @@ local function render_radius_labels(figure, cfg, geom, buf)
     local axes_style = figure._polar_axes_style or {}
     local weight = (axes_style.tick_weight or "normal") ~= "normal" and
       string.format(' font-weight="%s"', axes_style.tick_weight) or ""
+    local r_halo = ' paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"'
+    if axes_style.tick_halocolor ~= nil and
+        (axes_style.tick_halowidth or 2.5) > 0 then
+      local opacity = (axes_style.tick_haloalpha or 1) < 1 and
+        string.format(' stroke-opacity="%s"',
+          util.fmt(axes_style.tick_haloalpha)) or ""
+      r_halo = string.format(
+        ' paint-order="stroke" stroke="%s" stroke-width="%s" stroke-linejoin="round"%s',
+        axes_style.tick_halocolor, util.fmt(axes_style.tick_halowidth or 2.5),
+        opacity)
+    end
     if axes_style.tick_backgroundcolor ~= nil then
       local pad = axes_style.tick_backgroundpad or 2
       local tick_size = axes_style.tick_fontsize or 10
@@ -2016,10 +2038,10 @@ local function render_radius_labels(figure, cfg, geom, buf)
         util.fmt(axes_style.tick_backgroundalpha or 0.9), bg_edge)
     end
     buf[#buf + 1] = string.format(
-      '   <text class="r-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" data-fraction="%s" data-clamped="%s"%s>%s</text>',
+      '   <text class="r-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start"%s data-fraction="%s" data-clamped="%s"%s>%s</text>',
       util.fmt(geom.cx + 6), util.fmt(y),
       util.fmt(axes_style.tick_fontsize or 10),
-      axes_style.tick_color or TEXT_COLOR,
+      axes_style.tick_color or TEXT_COLOR, r_halo,
       util.fmt(fraction), clamped and "true" or "false", weight,
       util.escape_xml(cfg.rlabels[index]))
   end
@@ -3430,6 +3452,9 @@ function M.to_scene(figure)
       tick_backgroundcorner = (figure._polar_axes_style or {}).tick_backgroundcorner or 2,
       tick_backgroundedgecolor = (figure._polar_axes_style or {}).tick_backgroundedgecolor,
       tick_backgroundedgewidth = (figure._polar_axes_style or {}).tick_backgroundedgewidth or 1,
+      tick_halocolor = (figure._polar_axes_style or {}).tick_halocolor,
+      tick_halowidth = (figure._polar_axes_style or {}).tick_halowidth or 2.5,
+      tick_haloalpha = (figure._polar_axes_style or {}).tick_haloalpha or 1,
       tick_weight = (figure._polar_axes_style or {}).tick_weight or "normal",
     },
     colorbar_style = {

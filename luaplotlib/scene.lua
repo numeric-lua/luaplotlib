@@ -349,6 +349,9 @@ function M.from_figure(figure)
     ticklabel_backgroundcorner = figure._ticklabel_backgroundcorner or 2,
     ticklabel_backgroundedgecolor = figure._ticklabel_backgroundedgecolor,
     ticklabel_backgroundedgewidth = figure._ticklabel_backgroundedgewidth or 1,
+    ticklabel_halocolor = figure._ticklabel_halocolor,
+    ticklabel_halowidth = figure._ticklabel_halowidth or 2.5,
+    ticklabel_haloalpha = figure._ticklabel_haloalpha or 1,
     minorticks = figure._minorticks and figure._minorticks.enabled or false,
     minor_tick_axis = figure._minorticks and figure._minorticks.axis or "both",
     minor_subdivisions = figure._minorticks and

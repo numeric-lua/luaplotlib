@@ -5712,6 +5712,7 @@ function Figure:tick_label_style(opts)
     fontstyle = true, alpha = true, backgroundcolor = true,
     backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
     backgroundedgecolor = true, backgroundedgewidth = true,
+    halocolor = true, halowidth = true, haloalpha = true,
   }, "tick_label_style")
   local fontsize = self._ticklabelsize or 11
   if opts.fontsize ~= nil then
@@ -5768,6 +5769,18 @@ function Figure:tick_label_style(opts)
   if opts.backgroundedgewidth ~= nil then
     self._ticklabel_backgroundedgewidth = util.check_number(
       opts.backgroundedgewidth, "tick_label_style backgroundedgewidth", 0)
+  end
+  if opts.halocolor ~= nil then
+    self._ticklabel_halocolor = util.check_color(opts.halocolor,
+      "tick_label_style halocolor")
+  end
+  if opts.halowidth ~= nil then
+    self._ticklabel_halowidth = util.check_number(opts.halowidth,
+      "tick_label_style halowidth", 0)
+  end
+  if opts.haloalpha ~= nil then
+    self._ticklabel_haloalpha = util.check_alpha(opts.haloalpha,
+      "tick_label_style haloalpha")
   end
   return self
 end
@@ -9255,7 +9268,8 @@ function Figure:polar_axes_style(opts)
     tick_weight = true, tick_backgroundcolor = true,
     tick_backgroundalpha = true, tick_backgroundpad = true,
     tick_backgroundcorner = true, tick_backgroundedgecolor = true,
-    tick_backgroundedgewidth = true,
+    tick_backgroundedgewidth = true, tick_halocolor = true,
+    tick_halowidth = true, tick_haloalpha = true,
   }, "polar_axes_style")
   if opts.frame_color ~= nil then
     self._polar_axes_style.frame_color = util.check_color(opts.frame_color,
@@ -9330,6 +9344,18 @@ function Figure:polar_axes_style(opts)
   if opts.tick_backgroundedgewidth ~= nil then
     self._polar_axes_style.tick_backgroundedgewidth = util.check_number(
       opts.tick_backgroundedgewidth, "polar tick_backgroundedgewidth", 0)
+  end
+  if opts.tick_halocolor ~= nil then
+    self._polar_axes_style.tick_halocolor = util.check_color(
+      opts.tick_halocolor, "polar tick_halocolor")
+  end
+  if opts.tick_halowidth ~= nil then
+    self._polar_axes_style.tick_halowidth = util.check_number(
+      opts.tick_halowidth, "polar tick_halowidth", 0)
+  end
+  if opts.tick_haloalpha ~= nil then
+    self._polar_axes_style.tick_haloalpha = util.check_alpha(
+      opts.tick_haloalpha, "polar tick_haloalpha")
   end
   return self
 end

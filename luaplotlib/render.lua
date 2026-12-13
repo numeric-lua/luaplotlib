@@ -4278,6 +4278,16 @@ function M.to_svg(fig)
     spine_color, spine_width, spine_dash)
 
   add('   <g class="ticks x-ticks">')
+  local tick_halo_attr = ""
+  if fig._ticklabel_halocolor ~= nil and
+      (fig._ticklabel_halowidth or 2.5) > 0 then
+    local opacity = (fig._ticklabel_haloalpha or 1) < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(fig._ticklabel_haloalpha)) or ""
+    tick_halo_attr = string.format(
+      ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+      fig._ticklabel_halocolor, util.fmt(fig._ticklabel_halowidth or 2.5),
+      opacity)
+  end
   for _, tick in ipairs(x_display) do
     local x = map_x(tick.value)
     printf('    <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>',
@@ -4315,11 +4325,11 @@ function M.to_svg(fig)
         fig._ticklabel_backgroundcolor,
         util.fmt(fig._ticklabel_backgroundalpha or 0.9), bg_edge, transform)
     end
-    printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s>%s</text>',
+    printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s%s>%s</text>',
       util.fmt(x), util.fmt(geom.bottom + tick_length + 14 + label_pad),
       util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
       anchor, transform, tick_weight_attr, tick_style_attr, tick_alpha_attr,
-      util.escape_xml(tick.label))
+      tick_halo_attr, util.escape_xml(tick.label))
   end
   if minorticks.enabled and minor_axis ~= "y" then
     for _, value in ipairs(x_minor) do
@@ -4361,11 +4371,11 @@ function M.to_svg(fig)
         fig._ticklabel_backgroundcolor,
         util.fmt(fig._ticklabel_backgroundalpha or 0.9), bg_edge, transform)
     end
-    printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="end"%s%s%s%s>%s</text>',
+    printf('    <text class="tick-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="end"%s%s%s%s%s>%s</text>',
       util.fmt(geom.left - tick_length - 4 - label_pad), util.fmt(y + 4),
       util.fmt(fig._ticklabelsize or 11), fig._ticklabelcolor or TEXT_COLOR,
       transform, tick_weight_attr, tick_style_attr, tick_alpha_attr,
-      util.escape_xml(tick.label))
+      tick_halo_attr, util.escape_xml(tick.label))
   end
   if minorticks.enabled and minor_axis ~= "x" then
     for _, value in ipairs(y_minor) do

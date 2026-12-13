@@ -27,6 +27,8 @@
   `pcthalocolors`, `pcthalowidths`, and `haloalphas`.
 - `figure3d` titles, axis labels, and ticks accept `halocolor`, `halowidth`,
   and `haloalpha` text halos in their respective style APIs.
+- `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
+  `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
 ## [4.32.0] — 2026-12-11
 

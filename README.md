@@ -821,7 +821,8 @@ fig:axis_label_style({
 
 Tick labels share an equivalent style call and accept optional background
 boxes through `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
-`backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`:
+`backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`, plus
+`halocolor`, `halowidth`, and `haloalpha` text halos:
 
 ```lua
 fig:tick_label_style({
@@ -829,6 +830,7 @@ fig:tick_label_style({
   fontstyle = "italic", alpha = 0.8,
   backgroundcolor = "#f8fafc", backgroundalpha = 0.85,
   backgroundpad = 1, backgroundcorner = 2,
+  halocolor = "#ffffff", halowidth = 1.5, haloalpha = 0.8,
 })
 ```
 
@@ -1421,6 +1423,7 @@ fig:polar_axes_style({
   tick_backgroundcolor = "#f8fafc", tick_backgroundalpha = 0.85,
   tick_backgroundpad = 2, tick_backgroundcorner = 3,
   tick_backgroundedgecolor = "#94a3b8", tick_backgroundedgewidth = 1,
+  tick_halocolor = "#ffffff", tick_halowidth = 1.5, tick_haloalpha = 0.8,
 })
 ```
 
@@ -1431,7 +1434,8 @@ solid/dashed/dotted, `grid_alpha` fades the grid, and
 `tick_fontsize`/`tick_weight` style tick typography; `tick_backgroundcolor`,
 `tick_backgroundalpha`, `tick_backgroundpad`, `tick_backgroundcorner`,
 `tick_backgroundedgecolor`, and `tick_backgroundedgewidth` add optional boxes
-behind theta and radial ticks.
+behind theta and radial ticks; `tick_halocolor`, `tick_halowidth`, and
+`tick_haloalpha` add text halos.
 
 Pie slice styling and label distances also accept per-slice arrays:
 

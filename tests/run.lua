@@ -282,6 +282,7 @@ local test_files = {
   "test_colorbar_text_halo.lua",
   "test_pie_text_halo_arrays.lua",
   "test_axes3d_text_halo.lua",
+  "test_tick_label_halo.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
