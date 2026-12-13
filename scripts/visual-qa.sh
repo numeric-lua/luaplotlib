@@ -2057,8 +2057,12 @@ pie_shadows=$(grep -o 'class="pie-shadow"' "$PIE_EXPLODE" | wc -l | tr -d ' ')
   fail "$PIE_EXPLODE should draw four slices and three shadows"
 grep -q 'data-explode="0"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should keep at least one slice unshifted"
-grep -q 'class="pie-label-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.85" stroke="#0f172a" stroke-width="1"' "$PIE_EXPLODE" ||
+grep -q 'class="pie-label-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.85" stroke="#0f172a" stroke-width="1"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should back its labels"
+pie_label_bg_colors=$(grep -o 'class="pie-label-background"[^>]*fill="[^"]*"' "$PIE_EXPLODE" |
+  sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$pie_label_bg_colors" -ge 3 ] ||
+  fail "$PIE_EXPLODE should vary label background colors"
 grep -q 'class="pie-label"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.5"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should halo its labels"
 grep -q 'class="pie-percent"[^>]*paint-order="stroke" stroke="#0f172a" stroke-width="2" stroke-opacity="0.5"' "$PIE_EXPLODE" ||

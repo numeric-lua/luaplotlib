@@ -150,6 +150,11 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelbackgroundcorner` | number ≥ 0 | `2` |
 | `labelbackgroundedgecolor` | color string | no outline |
 | `labelbackgroundedgewidth` | number ≥ 0 | `1` |
+| `labelbackgroundcolors` | one background color per slice | `labelbackgroundcolor` |
+| `labelbackgroundalphas` | one background opacity per slice | `labelbackgroundalpha` |
+| `labelbackgroundpads` | one padding per slice | `labelbackgroundpad` |
+| `labelbackgroundcorners` | one corner radius per slice | `labelbackgroundcorner` |
+| `labelbackgroundedgecolors` | one outline color per slice | `labelbackgroundedgecolor` |
 | `labelhalocolor` | color string | no halo |
 | `labelhalowidth` | number ≥ 0 | `2.5` |
 | `titlehalocolor` | color string | no halo |
@@ -218,7 +223,8 @@ opacity controls; their plural array forms apply one value per slice.
 value per slice; `pctweight` remains a shared normal/bold choice. Outer labels
 can carry a background box through `labelbackgroundcolor`,
 `labelbackgroundalpha`, `labelbackgroundpad`, `labelbackgroundcorner`,
-`labelbackgroundedgecolor`, and `labelbackgroundedgewidth`; percentages accept
+`labelbackgroundedgecolor`, and `labelbackgroundedgewidth`; their plural array
+forms apply one value per slice. Percentages accept
 the parallel `pctbackground*` options. `labelhalocolor`/`labelhalowidth` and
 `pcthalocolor`/`pcthalowidth` add paint-order halos, with shared `haloalpha`;
 their plural array forms apply one value per slice.
@@ -2034,7 +2040,7 @@ includes, but is not limited to:
 - polar quiver color/linewidth arrays with wrong lengths or invalid values
 - non-boolean legend markerfirst values or invalid legend title alignment
 - polar bar edge/width/alpha arrays with wrong lengths or invalid values
-- invalid pie labelweight/pctweight, scalar/per-slice halo, or label/percentage-background values
+- invalid pie labelweight/pctweight, scalar/per-slice halo/background, or label/percentage text values
 - invalid tick/annotation/legend font weights
 - barh height arrays with wrong lengths or values outside [0.01, 1]
 - eventplot linestyle arrays with wrong lengths or invalid styles

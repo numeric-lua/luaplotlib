@@ -513,6 +513,16 @@ function M.from_figure(figure)
       labelbackgroundcorner = figure._pie.labelbackgroundcorner or 2,
       labelbackgroundedgecolor = figure._pie.labelbackgroundedgecolor,
       labelbackgroundedgewidth = figure._pie.labelbackgroundedgewidth or 1,
+      labelbackgroundcolors = figure._pie.labelbackgroundcolors and
+        copy_array(figure._pie.labelbackgroundcolors) or nil,
+      labelbackgroundalphas = figure._pie.labelbackgroundalphas and
+        copy_array(figure._pie.labelbackgroundalphas) or nil,
+      labelbackgroundpads = figure._pie.labelbackgroundpads and
+        copy_array(figure._pie.labelbackgroundpads) or nil,
+      labelbackgroundcorners = figure._pie.labelbackgroundcorners and
+        copy_array(figure._pie.labelbackgroundcorners) or nil,
+      labelbackgroundedgecolors = figure._pie.labelbackgroundedgecolors and
+        copy_array(figure._pie.labelbackgroundedgecolors) or nil,
       labelfontstyles = figure._pie.labelfontstyles and
         copy_array(figure._pie.labelfontstyles) or nil,
       pctsize = figure._pie.pctsize or 12,

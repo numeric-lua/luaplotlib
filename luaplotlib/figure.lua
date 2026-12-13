@@ -545,6 +545,11 @@ local PIE_OPTIONS = {
   labelbackgroundcorner = true,
   labelbackgroundedgecolor = true,
   labelbackgroundedgewidth = true,
+  labelbackgroundcolors = true,
+  labelbackgroundalphas = true,
+  labelbackgroundpads = true,
+  labelbackgroundcorners = true,
+  labelbackgroundedgecolors = true,
   pctalpha = true,
   pctbackgroundcolor = true,
   pctbackgroundalpha = true,
@@ -6737,6 +6742,21 @@ function Figure:pie(values, opts)
     end
     return out
   end
+  local labelbackgroundcolors = pie_halo_array(opts.labelbackgroundcolors,
+    "labelbackgroundcolors", util.check_color)
+  local labelbackgroundalphas = pie_halo_array(opts.labelbackgroundalphas,
+    "labelbackgroundalphas", util.check_alpha)
+  local labelbackgroundpads = pie_halo_array(opts.labelbackgroundpads,
+    "labelbackgroundpads", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local labelbackgroundcorners = pie_halo_array(opts.labelbackgroundcorners,
+    "labelbackgroundcorners", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local labelbackgroundedgecolors = pie_halo_array(
+    opts.labelbackgroundedgecolors, "labelbackgroundedgecolors",
+    util.check_color)
   local labelhalocolors = pie_halo_array(opts.labelhalocolors,
     "labelhalocolors", util.check_color)
   local labelhalowidths = pie_halo_array(opts.labelhalowidths,
@@ -7045,6 +7065,11 @@ function Figure:pie(values, opts)
     labelbackgroundcorner = labelbackgroundcorner,
     labelbackgroundedgecolor = labelbackgroundedgecolor,
     labelbackgroundedgewidth = labelbackgroundedgewidth,
+    labelbackgroundcolors = labelbackgroundcolors,
+    labelbackgroundalphas = labelbackgroundalphas,
+    labelbackgroundpads = labelbackgroundpads,
+    labelbackgroundcorners = labelbackgroundcorners,
+    labelbackgroundedgecolors = labelbackgroundedgecolors,
     pctbackgroundcolor = pctbackgroundcolor,
     pctbackgroundalpha = pctbackgroundalpha,
     pctbackgroundpad = pctbackgroundpad,

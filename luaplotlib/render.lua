@@ -3619,25 +3619,32 @@ function M.to_pie_svg(fig)
           ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
           label_halo_color, util.fmt(label_halo_width), halo_opacity)
       end
-      if pie.labelbackgroundcolor ~= nil then
-        local bgpad = pie.labelbackgroundpad or 2
+      local label_bg_color = pie.labelbackgroundcolors and
+        pie.labelbackgroundcolors[index] or pie.labelbackgroundcolor
+      if label_bg_color ~= nil then
+        local bgpad = pie.labelbackgroundpads and
+          pie.labelbackgroundpads[index] or pie.labelbackgroundpad or 2
         local label_size = pie.labelsizes and pie.labelsizes[index] or
           pie.labelsize or 12
         local text_width = #slice.label * label_size * 0.62
         local box_left = lx - bgpad
         if anchor == "end" then box_left = lx - text_width - bgpad end
+        local bg_edge_color = pie.labelbackgroundedgecolors and
+          pie.labelbackgroundedgecolors[index] or pie.labelbackgroundedgecolor
         local bg_edge = ""
-        if pie.labelbackgroundedgecolor ~= nil then
+        if bg_edge_color ~= nil then
           bg_edge = string.format(' stroke="%s" stroke-width="%s"',
-            pie.labelbackgroundedgecolor,
-            util.fmt(pie.labelbackgroundedgewidth or 1))
+            bg_edge_color, util.fmt(pie.labelbackgroundedgewidth or 1))
         end
+        local bg_alpha = pie.labelbackgroundalphas and
+          pie.labelbackgroundalphas[index] or pie.labelbackgroundalpha or 0.9
+        local bg_corner = pie.labelbackgroundcorners and
+          pie.labelbackgroundcorners[index] or pie.labelbackgroundcorner or 2
         add(string.format('  <rect class="pie-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
           util.fmt(box_left), util.fmt(ly + 4 - label_size + 2 - bgpad),
           util.fmt(text_width + 2 * bgpad), util.fmt(label_size + 2 * bgpad),
-          util.fmt(pie.labelbackgroundcorner or 2),
-          pie.labelbackgroundcolor,
-          util.fmt(pie.labelbackgroundalpha or 0.9), bg_edge, transform))
+          util.fmt(bg_corner), label_bg_color, util.fmt(bg_alpha), bg_edge,
+          transform))
       end
       add(string.format('  <text class="pie-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s%s>%s</text>',
         util.fmt(lx), util.fmt(ly + 4), util.fmt(pie.labelsizes and
