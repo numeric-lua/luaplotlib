@@ -36,6 +36,8 @@
 - `fig:legend` accepts per-entry `labelbackgroundcolors`,
   `labelbackgroundalphas`, `labelbackgroundpads`, `labelbackgroundcorners`,
   and `labelbackgroundedgecolors`.
+- `fig:annotate` text accepts `halocolor`, `halowidth`, and `haloalpha`;
+  arrows accept `headedgecolor` and `headedgewidth`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

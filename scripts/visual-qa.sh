@@ -1284,6 +1284,10 @@ grep -q 'class="annotation-arrow"[^>]*stroke-opacity="0.75"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should fade its arrow"
 grep -q 'class="annotation-arrow-head"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should draw a styled arrow head"
+grep -q 'class="annotation-text"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.8"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should halo its annotated text"
+grep -q 'class="annotation-arrow-head"[^>]*stroke="#7f1d1d" stroke-width="1.5"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should outline its arrow head"
 
 # axline must be clipped, omit polar output, and rotate y tick labels.
 AXLINE=examples/output/axline.svg

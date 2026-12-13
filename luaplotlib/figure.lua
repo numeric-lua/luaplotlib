@@ -117,6 +117,9 @@ local POLAR_ANNOTATE_OPTIONS = {
   backgroundlinewidth = true,
   fontstyle = true,
   textalpha = true,
+  halocolor = true,
+  halowidth = true,
+  haloalpha = true,
   rotation = true,
   degrees = true,
   theta_unit = true,
@@ -835,6 +838,9 @@ local ANNOTATE_OPTIONS = {
   backgroundlinewidth = true,
   fontstyle = true,
   textalpha = true,
+  halocolor = true,
+  halowidth = true,
+  haloalpha = true,
   rotation = true,
 }
 
@@ -845,6 +851,8 @@ local ARROW_OPTIONS = {
   head = true,
   headsize = true,
   headwidth = true,
+  headedgecolor = true,
+  headedgewidth = true,
   linestyle = true,
   alpha = true,
   capstyle = true,
@@ -1151,6 +1159,16 @@ local function checked_arrow(value, color)
   if value.shrink ~= nil then
     shrink = util.check_number(value.shrink, "annotate arrow shrink", 0)
   end
+  local headedgecolor
+  if value.headedgecolor ~= nil then
+    headedgecolor = util.check_color(value.headedgecolor,
+      "annotate arrow headedgecolor")
+  end
+  local headedgewidth = 1
+  if value.headedgewidth ~= nil then
+    headedgewidth = util.check_number(value.headedgewidth,
+      "annotate arrow headedgewidth", 0)
+  end
 
   return {
     color = arrow_color,
@@ -1161,6 +1179,8 @@ local function checked_arrow(value, color)
     alpha = alpha,
     capstyle = capstyle,
     shrink = shrink,
+    headedgecolor = headedgecolor,
+    headedgewidth = headedgewidth,
   }
 end
 
@@ -3457,6 +3477,9 @@ function Figure:polar_annotate(text, theta, r, opts)
     rotation = checked_annotation_rotation(opts, "polar annotate"),
     fontstyle = fontstyle,
     textalpha = textalpha,
+    halocolor = halocolor,
+    halowidth = halowidth,
+    haloalpha = haloalpha,
     arrow = checked_arrow(opts.arrow, color),
     background = checked_annotation_background(opts, "polar annotate"),
   }
@@ -9286,6 +9309,18 @@ function Figure:annotate(text, x, y, opts)
   if opts.textalpha ~= nil then
     textalpha = util.check_alpha(opts.textalpha, "annotate textalpha")
   end
+  local halocolor
+  if opts.halocolor ~= nil then
+    halocolor = util.check_color(opts.halocolor, "annotate halocolor")
+  end
+  local halowidth = 2.5
+  if opts.halowidth ~= nil then
+    halowidth = util.check_number(opts.halowidth, "annotate halowidth", 0)
+  end
+  local haloalpha = 1
+  if opts.haloalpha ~= nil then
+    haloalpha = util.check_alpha(opts.haloalpha, "annotate haloalpha")
+  end
 
   local align = opts.align or "left"
   if type(align) ~= "string" or not ANNOTATION_ALIGNS[align] then
@@ -9304,6 +9339,9 @@ function Figure:annotate(text, x, y, opts)
     rotation = checked_annotation_rotation(opts, "annotate"),
     fontstyle = fontstyle,
     textalpha = textalpha,
+    halocolor = halocolor,
+    halowidth = halowidth,
+    haloalpha = haloalpha,
     arrow = checked_arrow(opts.arrow, color),
     background = checked_annotation_background(opts, "annotate"),
   }

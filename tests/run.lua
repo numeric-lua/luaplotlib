@@ -286,6 +286,7 @@ local test_files = {
   "test_pie_label_background_arrays.lua",
   "test_pie_percent_background_arrays.lua",
   "test_legend_label_background_arrays.lua",
+  "test_annotation_halo_arrow_edge.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

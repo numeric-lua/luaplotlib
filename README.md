@@ -1531,16 +1531,19 @@ Annotation leader arrows now expose their full stroke styling:
 ```lua
 fig:annotate("peak", 2.5, 3.1, {
   xytext = { 3.4, 4.2 },
+  halocolor = "#ffffff", halowidth = 2.5, haloalpha = 0.8,
   arrow = {
     head = 9, headwidth = 0.8, linestyle = "dashed",
     alpha = 0.75, capstyle = "square", shrink = 4,
+    headedgecolor = "#7f1d1d", headedgewidth = 1.5,
   },
 })
 ```
 
 `headwidth` scales the arrowhead width relative to `head`; `linestyle`,
 `alpha`, and `capstyle` style the leader; `shrink` leaves a gap before the
-target point.
+target point. Text halos use `halocolor`/`halowidth`/`haloalpha`, and
+`headedgecolor`/`headedgewidth` outline the arrow head.
 
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:

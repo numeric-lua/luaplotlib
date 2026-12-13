@@ -48,9 +48,11 @@ fig:annotate("maximum", 2.5, 3.125, {
   color = "#333333",
   fontweight = "bold",
   fontsize = 13,
+  halocolor = "#ffffff", halowidth = 2.5, haloalpha = 0.8,
   arrow = {
     color = "#d62728", linewidth = 2, head = 9, headwidth = 0.8,
     linestyle = "dashed", alpha = 0.75, capstyle = "square", shrink = 4,
+    headedgecolor = "#7f1d1d", headedgewidth = 1.5,
   },
   backgroundcolor = "#ffffff",
   backgroundedgecolor = "#d62728",
@@ -65,6 +67,7 @@ fig:annotate("smooth arc", 1.0, 2.0, {
   align = "left",
   color = "#555555",
   fontsize = 12,
+  halocolor = "#ffffff", halowidth = 2,
   rotation = -12,
 })
 fig:title("luaplotlib: annotations and arrows")

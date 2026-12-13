@@ -173,6 +173,9 @@ local function copy_annotation(annotation)
     fontweight = annotation.fontweight or "normal",
     fontstyle = annotation.fontstyle or "normal",
     textalpha = annotation.textalpha or 1,
+    halocolor = annotation.halocolor,
+    halowidth = annotation.halowidth or 2.5,
+    haloalpha = annotation.haloalpha or 1,
     align = annotation.align,
     rotation = annotation.rotation or 0,
     style = {
@@ -181,6 +184,9 @@ local function copy_annotation(annotation)
       fontweight = annotation.fontweight or "normal",
       fontstyle = annotation.fontstyle or "normal",
       textalpha = annotation.textalpha or 1,
+      halocolor = annotation.halocolor,
+      halowidth = annotation.halowidth or 2.5,
+      haloalpha = annotation.haloalpha or 1,
       align = annotation.align,
       rotation = annotation.rotation or 0,
     },
@@ -216,6 +222,8 @@ local function copy_annotation(annotation)
       alpha = annotation.arrow.alpha or 1,
       capstyle = annotation.arrow.capstyle or "round",
       shrink = annotation.arrow.shrink or 0,
+      headedgecolor = annotation.arrow.headedgecolor,
+      headedgewidth = annotation.arrow.headedgewidth or 1,
     }
   end
 

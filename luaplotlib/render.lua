@@ -3305,12 +3305,17 @@ local function render_annotation(annotation, index, map_x, map_y, xscale, yscale
           fill_opacity = string.format(' fill-opacity="%s"',
             util.fmt(arrow.alpha))
         end
+        local head_stroke = ""
+        if arrow.headedgecolor ~= nil then
+          head_stroke = string.format(' stroke="%s" stroke-width="%s"',
+            arrow.headedgecolor, util.fmt(arrow.headedgewidth or 1))
+        end
         buf[#buf + 1] = string.format(
-          '    <polygon class="annotation-arrow-head" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
+          '    <polygon class="annotation-arrow-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
           util.fmt(tip_x), util.fmt(tip_y),
           util.fmt(base_x + px), util.fmt(base_y + py),
           util.fmt(base_x - px), util.fmt(base_y - py),
-          arrow.color or color, fill_opacity)
+          arrow.color or color, fill_opacity, head_stroke)
       end
     end
   end
@@ -3328,10 +3333,18 @@ local function render_annotation(annotation, index, map_x, map_y, xscale, yscale
     string.format(' font-style="%s"', annotation.fontstyle) or ""
   local opacity_attr = (annotation.textalpha or 1) < 1 and
     string.format(' fill-opacity="%s"', util.fmt(annotation.textalpha)) or ""
+  local halo_attr = ""
+  if annotation.halocolor ~= nil and (annotation.halowidth or 2.5) > 0 then
+    local halo_opacity = (annotation.haloalpha or 1) < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(annotation.haloalpha)) or ""
+    halo_attr = string.format(
+      ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+      annotation.halocolor, util.fmt(annotation.halowidth or 2.5), halo_opacity)
+  end
   buf[#buf + 1] = string.format(
-    '    <text class="annotation-text" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s" data-align="%s"%s%s%s%s>%s</text>',
+    '    <text class="annotation-text" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s" data-align="%s"%s%s%s%s%s>%s</text>',
     util.fmt(text_x), util.fmt(text_y), util.fmt(fontsize), color, anchor, align,
-    rotation_attr, weight_attr, style_attr, opacity_attr,
+    rotation_attr, weight_attr, style_attr, opacity_attr, halo_attr,
     util.escape_xml(annotation.text))
   buf[#buf + 1] = '   </g>'
 end
