@@ -1098,6 +1098,10 @@ imshow_tick_bg=$(grep -o 'class="colorbar-label-background"' "$IMSHOW" | wc -l |
   fail "$IMSHOW should back every colorbar tick label"
 grep -q 'class="colorbar-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0.85"' "$IMSHOW" ||
   fail "$IMSHOW should style colorbar tick backgrounds"
+grep -q 'class="colorbar-title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"' "$IMSHOW" ||
+  fail "$IMSHOW should halo its colorbar title"
+grep -q 'class="colorbar-label"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.9"' "$IMSHOW" ||
+  fail "$IMSHOW should halo its colorbar ticks"
 grep -q 'class="heatmap" data-alpha="0.8"' "$IMSHOW" ||
   fail "$IMSHOW should apply an 0.8 heatmap alpha"
 grep -q 'class="xlabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1"' "$IMSHOW" ||

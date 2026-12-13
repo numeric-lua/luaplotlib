@@ -1414,6 +1414,8 @@ function Figure.new(opts)
       tickbackgroundcolor = nil, tickbackgroundalpha = 0.9,
       tickbackgroundpad = 2, tickbackgroundcorner = 2,
       tickbackgroundedgecolor = nil, tickbackgroundedgewidth = 1,
+      titlehalocolor = nil, titlehalowidth = 2.5,
+      tickhalocolor = nil, tickhalowidth = 2.5, haloalpha = 1,
       framelinestyle = "solid", tickrotation = 0,
     },
     _title = nil,
@@ -9365,6 +9367,8 @@ function Figure:colorbar_style(opts)
     tickbackgroundcolor = true, tickbackgroundalpha = true,
     tickbackgroundpad = true, tickbackgroundcorner = true,
     tickbackgroundedgecolor = true, tickbackgroundedgewidth = true,
+    titlehalocolor = true, titlehalowidth = true,
+    tickhalocolor = true, tickhalowidth = true, haloalpha = true,
     tickrotation = true,
   }, "colorbar_style")
   if opts.width ~= nil then
@@ -9497,6 +9501,26 @@ function Figure:colorbar_style(opts)
   if opts.tickbackgroundedgewidth ~= nil then
     self._colorbar_style.tickbackgroundedgewidth = util.check_number(
       opts.tickbackgroundedgewidth, "colorbar tickbackgroundedgewidth", 0)
+  end
+  if opts.titlehalocolor ~= nil then
+    self._colorbar_style.titlehalocolor = util.check_color(
+      opts.titlehalocolor, "colorbar titlehalocolor")
+  end
+  if opts.titlehalowidth ~= nil then
+    self._colorbar_style.titlehalowidth = util.check_number(
+      opts.titlehalowidth, "colorbar titlehalowidth", 0)
+  end
+  if opts.tickhalocolor ~= nil then
+    self._colorbar_style.tickhalocolor = util.check_color(
+      opts.tickhalocolor, "colorbar tickhalocolor")
+  end
+  if opts.tickhalowidth ~= nil then
+    self._colorbar_style.tickhalowidth = util.check_number(
+      opts.tickhalowidth, "colorbar tickhalowidth", 0)
+  end
+  if opts.haloalpha ~= nil then
+    self._colorbar_style.haloalpha = util.check_alpha(opts.haloalpha,
+      "colorbar haloalpha")
   end
   if opts.framelinestyle ~= nil then
     if opts.framelinestyle ~= "solid" and opts.framelinestyle ~= "dashed" and

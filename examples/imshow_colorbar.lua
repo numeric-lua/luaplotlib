@@ -54,6 +54,8 @@ fig:colorbar_style({
   titlebackgroundedgecolor = "#94a3b8", titlebackgroundedgewidth = 1.5,
   tickbackgroundcolor = "#f8fafc", tickbackgroundalpha = 0.85,
   tickbackgroundpad = 1, tickbackgroundcorner = 2,
+  tickhalocolor = "#ffffff", tickhalowidth = 1.5,
+  titlehalocolor = "#ffffff", titlehalowidth = 2, haloalpha = 0.9,
 })
 
 fig:title("Image with explicit colorbar ticks")

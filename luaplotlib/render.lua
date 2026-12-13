@@ -1500,6 +1500,14 @@ local function render_value_colorbar(series, geom, buf, class_name,
       rotation_attr = string.format(' transform="rotate(%s %s %s)"',
         util.fmt(cb.tickrotation), util.fmt(label_x), util.fmt(label_y))
     end
+    local tick_halo_attr = ""
+    if cb.tickhalocolor ~= nil and (cb.tickhalowidth or 2.5) > 0 then
+      local halo_opacity = (cb.haloalpha or 1) < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(cb.haloalpha)) or ""
+      tick_halo_attr = string.format(
+        ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+        cb.tickhalocolor, util.fmt(cb.tickhalowidth or 2.5), halo_opacity)
+    end
     if cb.tickbackgroundcolor ~= nil then
       local pad = cb.tickbackgroundpad or 2
       local tick_size = cb.ticksize or 10
@@ -1518,11 +1526,11 @@ local function render_value_colorbar(series, geom, buf, class_name,
         util.fmt(cb.tickbackgroundalpha or 0.9), bg_edge, rotation_attr)
     end
     buf[#buf + 1] = string.format(
-      '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s"%s%s%s%s>%s</text>',
+      '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s"%s%s%s%s%s>%s</text>',
       util.fmt(label_x), util.fmt(label_y),
       util.fmt(cb.ticksize or 10), cb.tickcolor or TEXT_COLOR,
       util.fmt(value), util.fmt(fraction), weight_attr, style_attr,
-      alpha_attr, rotation_attr, util.escape_xml(label))
+      alpha_attr, rotation_attr, tick_halo_attr, util.escape_xml(label))
   end
   if series.colorbar_label ~= nil and series.colorbar_label ~= "" then
     local label_x = x + width + ticklength + labelpad + maximum_label +
@@ -1548,8 +1556,16 @@ local function render_value_colorbar(series, geom, buf, class_name,
         util.fmt(cb.titlebackgroundalpha or 0.9),
         util.fmt(label_x), util.fmt(label_y), edge)
     end
+    local title_halo_attr = ""
+    if cb.titlehalocolor ~= nil and (cb.titlehalowidth or 2.5) > 0 then
+      local halo_opacity = (cb.haloalpha or 1) < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(cb.haloalpha)) or ""
+      title_halo_attr = string.format(
+        ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+        cb.titlehalocolor, util.fmt(cb.titlehalowidth or 2.5), halo_opacity)
+    end
     buf[#buf + 1] = string.format(
-      '   <text class="colorbar-title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s%s%s>%s</text>',
+      '   <text class="colorbar-title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s%s%s%s>%s</text>',
       util.fmt(label_x), util.fmt(label_y), util.fmt(cb.labelsize or 11),
       cb.labelcolor or TEXT_COLOR,
       util.fmt(label_x), util.fmt(label_y),
@@ -1559,7 +1575,7 @@ local function render_value_colorbar(series, geom, buf, class_name,
         string.format(' font-style="%s"', cb.titlefontstyle) or "",
       (cb.titlealpha or 1) < 1 and
         string.format(' fill-opacity="%s"', util.fmt(cb.titlealpha)) or "",
-      util.escape_xml(series.colorbar_label))
+      title_halo_attr, util.escape_xml(series.colorbar_label))
   end
   buf[#buf + 1] = '  </g>'
 end

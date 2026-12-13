@@ -2097,6 +2097,14 @@ local function render_colorbar(figure, geom, buf)
       rotation_attr = string.format(' transform="rotate(%s %s %s)"',
         util.fmt(cb.tickrotation), util.fmt(label_x), util.fmt(label_y))
     end
+    local tick_halo_attr = ""
+    if cb.tickhalocolor ~= nil and (cb.tickhalowidth or 2.5) > 0 then
+      local halo_opacity = (cb.haloalpha or 1) < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(cb.haloalpha)) or ""
+      tick_halo_attr = string.format(
+        ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+        cb.tickhalocolor, util.fmt(cb.tickhalowidth or 2.5), halo_opacity)
+    end
     if cb.tickbackgroundcolor ~= nil then
       local pad = cb.tickbackgroundpad or 2
       local tick_size = cb.ticksize or 10
@@ -2115,11 +2123,11 @@ local function render_colorbar(figure, geom, buf)
         util.fmt(cb.tickbackgroundalpha or 0.9), bg_edge, rotation_attr)
     end
     buf[#buf + 1] = string.format(
-      '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s"%s%s%s%s>%s</text>',
+      '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s"%s%s%s%s%s>%s</text>',
       util.fmt(label_x), util.fmt(label_y),
       util.fmt(cb.ticksize or 10), cb.tickcolor or TEXT_COLOR,
       util.fmt(value), util.fmt(fraction), weight_attr, style_attr,
-      alpha_attr, rotation_attr, util.escape_xml(label))
+      alpha_attr, rotation_attr, tick_halo_attr, util.escape_xml(label))
   end
   if heatmap.colorbar_label ~= nil and heatmap.colorbar_label ~= "" then
     local label_x = x + width + ticklength + labelpad + max_label +
@@ -2145,8 +2153,16 @@ local function render_colorbar(figure, geom, buf)
         util.fmt(cb.titlebackgroundalpha or 0.9),
         util.fmt(label_x), util.fmt(label_y), edge)
     end
+    local title_halo_attr = ""
+    if cb.titlehalocolor ~= nil and (cb.titlehalowidth or 2.5) > 0 then
+      local halo_opacity = (cb.haloalpha or 1) < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(cb.haloalpha)) or ""
+      title_halo_attr = string.format(
+        ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+        cb.titlehalocolor, util.fmt(cb.titlehalowidth or 2.5), halo_opacity)
+    end
     buf[#buf + 1] = string.format(
-      '   <text class="colorbar-title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s%s%s>%s</text>',
+      '   <text class="colorbar-title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" transform="rotate(-90 %s %s)"%s%s%s%s>%s</text>',
       util.fmt(label_x), util.fmt(label_y), util.fmt(cb.labelsize or 11),
       cb.labelcolor or TEXT_COLOR,
       util.fmt(label_x), util.fmt(label_y),
@@ -2156,7 +2172,7 @@ local function render_colorbar(figure, geom, buf)
         string.format(' font-style="%s"', cb.titlefontstyle) or "",
       (cb.titlealpha or 1) < 1 and
         string.format(' fill-opacity="%s"', util.fmt(cb.titlealpha)) or "",
-      util.escape_xml(heatmap.colorbar_label))
+      title_halo_attr, util.escape_xml(heatmap.colorbar_label))
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -3432,6 +3448,11 @@ function M.to_scene(figure)
       tickbackgroundcorner = (figure._colorbar_style or {}).tickbackgroundcorner or 2,
       tickbackgroundedgecolor = (figure._colorbar_style or {}).tickbackgroundedgecolor,
       tickbackgroundedgewidth = (figure._colorbar_style or {}).tickbackgroundedgewidth or 1,
+      titlehalocolor = (figure._colorbar_style or {}).titlehalocolor,
+      titlehalowidth = (figure._colorbar_style or {}).titlehalowidth or 2.5,
+      tickhalocolor = (figure._colorbar_style or {}).tickhalocolor,
+      tickhalowidth = (figure._colorbar_style or {}).tickhalowidth or 2.5,
+      haloalpha = (figure._colorbar_style or {}).haloalpha or 1,
       framealpha = (figure._colorbar_style or {}).framealpha or 1,
       ticklength = (figure._colorbar_style or {}).ticklength or 4,
       labelpad = (figure._colorbar_style or {}).labelpad or 4,
@@ -3557,6 +3578,11 @@ function M.to_scene(figure)
       tickbackgroundcorner = opts.tickbackgroundcorner or 2,
       tickbackgroundedgecolor = opts.tickbackgroundedgecolor,
       tickbackgroundedgewidth = opts.tickbackgroundedgewidth or 1,
+      titlehalocolor = opts.titlehalocolor,
+      titlehalowidth = opts.titlehalowidth or 2.5,
+      tickhalocolor = opts.tickhalocolor,
+      tickhalowidth = opts.tickhalowidth or 2.5,
+      haloalpha = opts.haloalpha or 1,
       title_fontweight = opts.title_fontweight or "bold",
       title_align = opts.title_align or "left",
       markerfirst = opts.markerfirst ~= false,
