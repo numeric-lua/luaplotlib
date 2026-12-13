@@ -3061,32 +3061,38 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
       (column - 1) * (plan.col_width + (plan.columnspacing or border))
     local entry_y = y + (2 * border - 4) + plan.title_height +
       (row - 1) * (plan.row_height or 20)
-    local function label_background(text, text_x)
-      if opts.labelbackgroundcolor == nil then return end
-      local pad = opts.labelbackgroundpad or 2
+    local function label_background(text, text_x, entry_index)
+      local color = opts.labelbackgroundcolors and
+        opts.labelbackgroundcolors[entry_index] or opts.labelbackgroundcolor
+      if color == nil then return end
+      local pad = opts.labelbackgroundpads and
+        opts.labelbackgroundpads[entry_index] or opts.labelbackgroundpad or 2
       local font_size = plan.fontsize or 11
       local text_width = #text * font_size * 0.62
+      local edge_color = opts.labelbackgroundedgecolors and
+        opts.labelbackgroundedgecolors[entry_index] or opts.labelbackgroundedgecolor
       local edge = ""
-      if opts.labelbackgroundedgecolor ~= nil then
+      if edge_color ~= nil then
         edge = string.format(' stroke="%s" stroke-width="%s"',
-          opts.labelbackgroundedgecolor,
-          util.fmt(opts.labelbackgroundedgewidth or 1))
+          edge_color, util.fmt(opts.labelbackgroundedgewidth or 1))
       end
+      local alpha = opts.labelbackgroundalphas and
+        opts.labelbackgroundalphas[entry_index] or opts.labelbackgroundalpha or 0.9
+      local corner = opts.labelbackgroundcorners and
+        opts.labelbackgroundcorners[entry_index] or opts.labelbackgroundcorner or 2
       buf[#buf + 1] = string.format(
         '   <rect class="legend-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(text_x - pad),
         util.fmt(entry_y + font_size * 0.36 - font_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(font_size + 2 * pad),
-        util.fmt(opts.labelbackgroundcorner or 2),
-        opts.labelbackgroundcolor,
-        util.fmt(opts.labelbackgroundalpha or 0.9), edge)
+        util.fmt(corner), color, util.fmt(alpha), edge)
     end
     if opts.markerfirst == false then
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
       local style_attr = (opts.fontstyle or "normal") ~= "normal" and
         string.format(' font-style="%s"', opts.fontstyle) or ""
-      label_background(entry.label, entry_x)
+      label_background(entry.label, entry_x, index)
       local label_halo = text_halo(opts.labelhalocolor, opts.labelhalowidth)
       buf[#buf + 1] = string.format(
         '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
@@ -3104,7 +3110,7 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
       local style_attr = (opts.fontstyle or "normal") ~= "normal" and
         string.format(' font-style="%s"', opts.fontstyle) or ""
       label_background(entry.label,
-        entry_x + handle + (plan.handletextpad or 8))
+        entry_x + handle + (plan.handletextpad or 8), index)
       local label_halo = text_halo(opts.labelhalocolor, opts.labelhalowidth)
       buf[#buf + 1] = string.format(
         '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
@@ -3595,6 +3601,16 @@ function M.to_scene(figure)
       labelbackgroundcorner = opts.labelbackgroundcorner or 2,
       labelbackgroundedgecolor = opts.labelbackgroundedgecolor,
       labelbackgroundedgewidth = opts.labelbackgroundedgewidth or 1,
+      labelbackgroundcolors = opts.labelbackgroundcolors and
+        copy_array(opts.labelbackgroundcolors) or nil,
+      labelbackgroundalphas = opts.labelbackgroundalphas and
+        copy_array(opts.labelbackgroundalphas) or nil,
+      labelbackgroundpads = opts.labelbackgroundpads and
+        copy_array(opts.labelbackgroundpads) or nil,
+      labelbackgroundcorners = opts.labelbackgroundcorners and
+        copy_array(opts.labelbackgroundcorners) or nil,
+      labelbackgroundedgecolors = opts.labelbackgroundedgecolors and
+        copy_array(opts.labelbackgroundedgecolors) or nil,
       labelhalocolor = opts.labelhalocolor,
       labelhalowidth = opts.labelhalowidth or 2.5,
       titlehalocolor = opts.titlehalocolor,

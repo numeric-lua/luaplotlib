@@ -33,6 +33,9 @@
 - `fig:pie` percentages accept per-slice `pctbackgroundcolors`,
   `pctbackgroundalphas`, `pctbackgroundpads`, `pctbackgroundcorners`, and
   `pctbackgroundedgecolors`.
+- `fig:legend` accepts per-entry `labelbackgroundcolors`,
+  `labelbackgroundalphas`, `labelbackgroundpads`, `labelbackgroundcorners`,
+  and `labelbackgroundedgecolors`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

@@ -10362,6 +10362,11 @@ function Figure:legend(opts)
       labelbackgroundcorner = true,
       labelbackgroundedgecolor = true,
       labelbackgroundedgewidth = true,
+      labelbackgroundcolors = true,
+      labelbackgroundalphas = true,
+      labelbackgroundpads = true,
+      labelbackgroundcorners = true,
+      labelbackgroundedgecolors = true,
       labelhalocolor = true,
       labelhalowidth = true,
       titlehalocolor = true,
@@ -10523,6 +10528,44 @@ function Figure:legend(opts)
       labelbackgroundedgewidth = util.check_number(
         opts.labelbackgroundedgewidth, "legend labelbackgroundedgewidth", 0)
     end
+    local legend_entries = 0
+    local function count_legend_entries(series_list)
+      if series_list == nil then return end
+      for _, series in ipairs(series_list) do
+        if series.style ~= nil and series.style.label ~= nil and
+            series.style.label ~= "" then
+          legend_entries = legend_entries + 1
+        end
+      end
+    end
+    count_legend_entries(self._series)
+    if self._polar ~= nil then count_legend_entries(self._polar.series) end
+    local function legend_label_array(value, name, checker)
+      if value == nil then return nil end
+      if type(value) ~= "table" or #value ~= legend_entries then
+        fail("legend " .. name .. " must have one entry per label")
+      end
+      local out = {}
+      for index = 1, legend_entries do
+        out[index] = checker(value[index],
+          "legend " .. name .. "[" .. index .. "]")
+      end
+      return out
+    end
+    local labelbackgroundcolors = legend_label_array(
+      opts.labelbackgroundcolors, "labelbackgroundcolors", util.check_color)
+    local labelbackgroundalphas = legend_label_array(
+      opts.labelbackgroundalphas, "labelbackgroundalphas", util.check_alpha)
+    local labelbackgroundpads = legend_label_array(opts.labelbackgroundpads,
+      "labelbackgroundpads", function(value, name)
+        return util.check_number(value, name, 0)
+      end)
+    local labelbackgroundcorners = legend_label_array(
+      opts.labelbackgroundcorners, "labelbackgroundcorners",
+      function(value, name) return util.check_number(value, name, 0) end)
+    local labelbackgroundedgecolors = legend_label_array(
+      opts.labelbackgroundedgecolors, "labelbackgroundedgecolors",
+      util.check_color)
     local labelhalocolor = self._legend_opts.labelhalocolor
     if opts.labelhalocolor ~= nil then
       labelhalocolor = util.check_color(opts.labelhalocolor,
@@ -10682,6 +10725,11 @@ function Figure:legend(opts)
       labelbackgroundcorner = labelbackgroundcorner,
       labelbackgroundedgecolor = labelbackgroundedgecolor,
       labelbackgroundedgewidth = labelbackgroundedgewidth,
+      labelbackgroundcolors = labelbackgroundcolors,
+      labelbackgroundalphas = labelbackgroundalphas,
+      labelbackgroundpads = labelbackgroundpads,
+      labelbackgroundcorners = labelbackgroundcorners,
+      labelbackgroundedgecolors = labelbackgroundedgecolors,
       labelhalocolor = labelhalocolor,
       labelhalowidth = labelhalowidth,
       titlehalocolor = titlehalocolor,

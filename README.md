@@ -929,8 +929,11 @@ fig:legend({
   title_backgroundcolor = "#fef3c7", title_backgroundalpha = 0.8,
   title_backgroundpad = 3, title_backgroundcorner = 4,
   title_backgroundedgecolor = "#b45309", title_backgroundedgewidth = 1.5,
-  labelbackgroundcolor = "#f8fafc", labelbackgroundalpha = 0.8,
-  labelbackgroundpad = 1, labelbackgroundcorner = 2,
+  labelbackgroundcolors = { "#fff7ed", "#eff6ff" },
+  labelbackgroundalphas = { 0.7, 0.8 },
+  labelbackgroundpads = { 1, 2 },
+  labelbackgroundcorners = { 2, 3 },
+  labelbackgroundedgecolors = { "#b45309", "#1d4ed8" },
   labelhalocolor = "#ffffff", labelhalowidth = 2,
   titlehalocolor = "#ffffff", titlehalowidth = 2, haloalpha = 0.9,
   handleedgecolor = "#0f172a", handleedgewidth = 2,
@@ -958,8 +961,7 @@ Legend `title_fontweight` styles only the title; `title_fontstyle`,
 `handlealpha`. Legend titles can carry a background box through
 `title_backgroundcolor`, `title_backgroundalpha`, `title_backgroundpad`,
 `title_backgroundcorner`, `title_backgroundedgecolor`, and
-`title_backgroundedgewidth`. Entry labels accept the parallel `labelbackground*`
-options. `labelhalocolor`/`labelhalowidth` and `titlehalocolor`/
+`title_backgroundedgewidth`. Entry labels accept the parallel scalar/per-entry `labelbackground*` options. `labelhalocolor`/`labelhalowidth` and `titlehalocolor`/
 `titlehalowidth` add text halos with shared `haloalpha`.
 
 Subplot spacing/margins, per-vector quiver heads, and per-point stem widths are

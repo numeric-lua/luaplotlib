@@ -750,6 +750,10 @@ grep -q 'class="legend-title"[^>]*fill="#1f2937" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should style its legend title"
 grep -q 'class="legend-title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"' "$LINE" ||
   fail "$LINE should halo its legend title"
+grep -q 'class="legend-label-background"[^>]*rx="2" fill="#fff7ed" fill-opacity="0.7" stroke="#b45309"' "$LINE" ||
+  fail "$LINE should back its legend labels"
+grep -q 'class="legend-label-background"[^>]*rx="3" fill="#eff6ff" fill-opacity="0.8" stroke="#1d4ed8"' "$LINE" ||
+  fail "$LINE should vary legend label backgrounds"
 grep -q '<text[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"[^>]*>sin(x)</text>' "$LINE" ||
   fail "$LINE should halo its legend labels"
 grep -q 'class="title"[^>]*font-style="italic" fill-opacity="0.9"' "$LINE" ||

@@ -433,6 +433,16 @@ function M.from_figure(figure)
       labelbackgroundcorner = opts.labelbackgroundcorner or 2,
       labelbackgroundedgecolor = opts.labelbackgroundedgecolor,
       labelbackgroundedgewidth = opts.labelbackgroundedgewidth or 1,
+      labelbackgroundcolors = opts.labelbackgroundcolors and
+        copy_array(opts.labelbackgroundcolors) or nil,
+      labelbackgroundalphas = opts.labelbackgroundalphas and
+        copy_array(opts.labelbackgroundalphas) or nil,
+      labelbackgroundpads = opts.labelbackgroundpads and
+        copy_array(opts.labelbackgroundpads) or nil,
+      labelbackgroundcorners = opts.labelbackgroundcorners and
+        copy_array(opts.labelbackgroundcorners) or nil,
+      labelbackgroundedgecolors = opts.labelbackgroundedgecolors and
+        copy_array(opts.labelbackgroundedgecolors) or nil,
       labelhalocolor = opts.labelhalocolor,
       labelhalowidth = opts.labelhalowidth or 2.5,
       titlehalocolor = opts.titlehalocolor,
