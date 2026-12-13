@@ -25,6 +25,8 @@
   and `haloalpha` text halos.
 - `fig:pie` accepts per-slice `labelhalocolors`, `labelhalowidths`,
   `pcthalocolors`, `pcthalowidths`, and `haloalphas`.
+- `figure3d` titles, axis labels, and ticks accept `halocolor`, `halowidth`,
+  and `haloalpha` text halos in their respective style APIs.
 
 ## [4.32.0] — 2026-12-11
 

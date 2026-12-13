@@ -571,6 +571,12 @@ grep -q 'data-dist="1.5"' "$AXES3D" ||
   fail "$AXES3D should expose its camera distance"
 grep -q 'class="title-background"[^>]*rx="6" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1.5"' "$AXES3D" ||
   fail "$AXES3D should back its title"
+grep -q '<text x="[^"]*" y="28"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.9"' "$AXES3D" ||
+  fail "$AXES3D should halo its title"
+grep -q 'class="xlabel"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2"' "$AXES3D" ||
+  fail "$AXES3D should halo its axis labels"
+grep -q 'paint-order="stroke" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.7"' "$AXES3D" ||
+  fail "$AXES3D should halo its ticks"
 axes3d_tick_bg=$(grep -o 'class="tick-label-background"' "$AXES3D" | wc -l | tr -d ' ')
 [ "$axes3d_tick_bg" -ge 9 ] ||
   fail "$AXES3D should back its tick labels"
