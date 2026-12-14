@@ -10656,7 +10656,12 @@ function Figure:legend(opts)
       fontweight = true,
       fontstyle = true,
       labelcolor = true,
+      labelcolors = true,
       labelalpha = true,
+      labelalphas = true,
+      handlealphas = true,
+      handleedgealphas = true,
+      handleedgewidths = true,
       labelbackgroundcolor = true,
       labelbackgroundalpha = true,
       labelbackgroundpad = true,
@@ -10874,6 +10879,18 @@ function Figure:legend(opts)
     local labelbackgroundedgewidths = legend_label_array(
       opts.labelbackgroundedgewidths, "labelbackgroundedgewidths",
       function(value, name) return util.check_number(value, name, 0) end)
+    local labelcolors = legend_label_array(opts.labelcolors,
+      "labelcolors", util.check_color)
+    local labelalphas = legend_label_array(opts.labelalphas,
+      "labelalphas", util.check_alpha)
+    local handlealphas = legend_label_array(opts.handlealphas,
+      "handlealphas", util.check_alpha)
+    local handleedgealphas = legend_label_array(opts.handleedgealphas,
+      "handleedgealphas", util.check_alpha)
+    local handleedgewidths = legend_label_array(opts.handleedgewidths,
+      "handleedgewidths", function(value, name)
+        return util.check_number(value, name, 0)
+      end)
     local labelhalocolors = legend_label_array(opts.labelhalocolors,
       "labelhalocolors", util.check_color)
     local labelhalowidths = legend_label_array(opts.labelhalowidths,
@@ -11034,7 +11051,12 @@ function Figure:legend(opts)
       titlepad = titlepad,
       fontsize = fontsize,
       labelcolor = labelcolor,
+      labelcolors = labelcolors,
       labelalpha = labelalpha,
+      labelalphas = labelalphas,
+      handlealphas = handlealphas,
+      handleedgealphas = handleedgealphas,
+      handleedgewidths = handleedgewidths,
       labelbackgroundcolor = labelbackgroundcolor,
       labelbackgroundalpha = labelbackgroundalpha,
       labelbackgroundpad = labelbackgroundpad,

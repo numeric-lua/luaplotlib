@@ -756,7 +756,7 @@ grep -q 'fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8"' "$LINE" ||
   fail "$LINE should style its legend frame"
 grep -q 'class="legend-frame"[^>]*stroke="#94a3b8" stroke-width="2"' "$LINE" ||
   fail "$LINE should use a two-pixel legend frame"
-grep -q 'font-size="13" fill="#0f172a" fill-opacity="0.85" font-weight="bold"' "$LINE" ||
+grep -q 'font-size="13" fill="#7f1d1d" fill-opacity="0.85" font-weight="bold"' "$LINE" ||
   fail "$LINE should style its legend labels"
 grep -q 'class="legend-title"[^>]*fill="#1f2937" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should style its legend title"
@@ -770,6 +770,14 @@ grep -q '<text[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke
   fail "$LINE should halo its first legend label"
 grep -q '<text[^>]*paint-order="stroke" stroke="#cbd5e1" stroke-width="3" stroke-opacity="0.9"[^>]*>cos(x)</text>' "$LINE" ||
   fail "$LINE should vary legend label halo styles"
+grep -q '<text[^>]*fill="#7f1d1d" fill-opacity="0.85"[^>]*>sin(x)</text>' "$LINE" ||
+  fail "$LINE should vary legend label colors"
+grep -q '<text[^>]*fill="#1e3a8a" fill-opacity="0.95"[^>]*>cos(x)</text>' "$LINE" ||
+  fail "$LINE should vary legend label opacity"
+grep -q '<line[^>]*stroke="#1f77b4"[^>]*stroke-opacity="0.7"' "$LINE" ||
+  fail "$LINE should vary legend handle opacity"
+grep -q '<line[^>]*stroke="#ff7f0e"[^>]*stroke-opacity="0.9"' "$LINE" ||
+  fail "$LINE should style second legend handle opacity"
 grep -q 'class="title"[^>]*font-style="italic" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should italicize and fade its title"
 grep -q 'class="title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.9"' "$LINE" ||
@@ -784,7 +792,7 @@ grep -q 'class="ylabel"[^>]*font-style="italic" fill-opacity="0.8"' "$LINE" ||
   fail "$LINE should italicize its y label"
 grep -q 'font-style="italic"[^>]*>sin(x)</text>' "$LINE" ||
   fail "$LINE should italicize its legend labels"
-grep -q 'stroke="#1f77b4" stroke-width="4" stroke-linecap="round" stroke-opacity="0.8"' "$LINE" ||
+grep -q 'stroke="#1f77b4" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"' "$LINE" ||
   fail "$LINE should widen and fade its legend handles"
 marker_line=$(grep -o '<circle class="marker"[^>]*/>' "$LINE" | head -1)
 [ -n "$marker_line" ] || fail "$LINE has no circle markers"

@@ -54,6 +54,8 @@
 - `fig:legend` accepts per-entry `labelhalocolors`, `labelhalowidths`, and
   `labelbackgroundedgewidths`; `fig:pie` accepts per-slice
   `labelbackgroundedgewidths` and `pctbackgroundedgewidths`.
+- `fig:legend` accepts per-entry `labelcolors`, `labelalphas`, `handlealphas`,
+  `handleedgealphas`, and `handleedgewidths`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

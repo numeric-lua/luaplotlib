@@ -451,7 +451,15 @@ function M.from_figure(figure)
       title_backgroundedgecolor = opts.title_backgroundedgecolor,
       title_backgroundedgewidth = opts.title_backgroundedgewidth or 1,
       labelcolor = opts.labelcolor or "#222222",
+      labelcolors = opts.labelcolors and copy_array(opts.labelcolors) or nil,
       labelalpha = opts.labelalpha or 1,
+      labelalphas = opts.labelalphas and copy_array(opts.labelalphas) or nil,
+      handlealphas = opts.handlealphas and
+        copy_array(opts.handlealphas) or nil,
+      handleedgealphas = opts.handleedgealphas and
+        copy_array(opts.handleedgealphas) or nil,
+      handleedgewidths = opts.handleedgewidths and
+        copy_array(opts.handleedgewidths) or nil,
       labelbackgroundcolor = opts.labelbackgroundcolor,
       labelbackgroundalpha = opts.labelbackgroundalpha or 0.9,
       labelbackgroundpad = opts.labelbackgroundpad or 2,

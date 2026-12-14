@@ -126,7 +126,9 @@ fig:legend({
   fontweight = "bold",
   fontstyle = "italic",
   labelcolor = "#0f172a",
+  labelcolors = { "#7f1d1d", "#1e3a8a" },
   labelalpha = 0.85,
+  labelalphas = { 0.85, 0.95 },
   titlecolor = "#1f2937",
   titlealpha = 0.9,
   labelbackgroundcolors = { "#fff7ed", "#eff6ff" },
@@ -142,6 +144,10 @@ fig:legend({
   framelinewidth = 2,
   handlelinewidth = 4,
   handlealpha = 0.8,
+  handlealphas = { 0.7, 0.9 },
+  handleedgecolor = "#0f172a",
+  handleedgealphas = { 0.6, 0.8 },
+  handleedgewidths = { 1, 2 },
 })
 
 local path = outdir .. "/line.svg"

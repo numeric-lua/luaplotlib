@@ -949,10 +949,14 @@ fig:legend({
   labelbackgroundedgewidths = { 1, 2 },
   labelhalocolors = { "#ffffff", "#cbd5e1" },
   labelhalowidths = { 2, 3 },
+  labelcolors = { "#7f1d1d", "#1e3a8a" },
+  labelalphas = { 0.85, 0.95 },
   labelhaloalphas = per_entry_halo_alphas,
   titlehalocolor = "#ffffff", titlehalowidth = 2, haloalpha = 0.9,
-  handleedgecolor = "#0f172a", handleedgewidth = 2,
-  handleedgealpha = 0.6,
+  handlealphas = { 0.7, 0.9 },
+  handleedgecolor = "#0f172a",
+  handleedgealphas = { 0.6, 0.8 },
+  handleedgewidths = { 1, 2 },
 })
 ```
 

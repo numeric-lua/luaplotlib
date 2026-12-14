@@ -601,20 +601,23 @@ local function find_category_ticks(fig, minimum, maximum, axis)
   return result
 end
 
-local function swatch(buf, kind, color, x, y, length, opts)
+local function swatch(buf, kind, color, x, y, length, opts, entry_index)
   length = length or 20
   opts = opts or {}
   local height = opts.handleheight or 9
-  local alpha = opts.handlealpha or 1
+  local alpha = opts.handlealphas and entry_index and
+    opts.handlealphas[entry_index] or opts.handlealpha or 1
   local fill_opacity = alpha < 1 and
     string.format(' fill-opacity="%s"', util.fmt(alpha)) or ""
   local stroke_opacity = alpha < 1 and
     string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
-  local edge_alpha = opts.handleedgealpha or alpha
+  local edge_alpha = opts.handleedgealphas and entry_index and
+    opts.handleedgealphas[entry_index] or opts.handleedgealpha or alpha
   local edge_opacity = edge_alpha < 1 and
     string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
   local edge = opts.handleedgecolor
-  local edge_width = opts.handleedgewidth or 1
+  local edge_width = opts.handleedgewidths and entry_index and
+    opts.handleedgewidths[entry_index] or opts.handleedgewidth or 1
   local rect_edge = edge ~= nil and
     string.format(' stroke="%s" stroke-width="%s"%s', edge,
       util.fmt(edge_width), edge_opacity) or ""
@@ -857,16 +860,22 @@ local function render_legend(fig, geom, buf)
         opts.labelhalocolor, opts.labelhalowidths and
         opts.labelhalowidths[i] or opts.labelhalowidth,
         opts.labelhaloalphas and opts.labelhaloalphas[i] or opts.haloalpha)
+      local entry_label_color = opts.labelcolors and opts.labelcolors[i] or
+        opts.labelcolor or TEXT_COLOR
+      local entry_label_alpha = opts.labelalphas and opts.labelalphas[i] or
+        opts.labelalpha or 1
+      local entry_label_opacity = entry_label_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(entry_label_alpha)) or ""
       buf[#buf + 1] = string.format(
         '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
         util.fmt(entry_x), util.fmt(entry_y + fontsize * 0.36),
-        util.fmt(fontsize), opts.labelcolor or TEXT_COLOR,
-        label_opacity, weight_attr, style_attr, label_halo,
+        util.fmt(fontsize), entry_label_color,
+        entry_label_opacity, weight_attr, style_attr, label_halo,
         util.escape_xml(entry.label))
       swatch(buf, entry.kind, entry.color,
-        entry_x + col_width - handle - 4, entry_y, handle, opts)
+        entry_x + col_width - handle - 4, entry_y, handle, opts, i)
     else
-      swatch(buf, entry.kind, entry.color, entry_x, entry_y, handle, opts)
+      swatch(buf, entry.kind, entry.color, entry_x, entry_y, handle, opts, i)
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
       local style_attr = (opts.fontstyle or "normal") ~= "normal" and
@@ -876,12 +885,18 @@ local function render_legend(fig, geom, buf)
         opts.labelhalocolor, opts.labelhalowidths and
         opts.labelhalowidths[i] or opts.labelhalowidth,
         opts.labelhaloalphas and opts.labelhaloalphas[i] or opts.haloalpha)
+      local entry_label_color = opts.labelcolors and opts.labelcolors[i] or
+        opts.labelcolor or TEXT_COLOR
+      local entry_label_alpha = opts.labelalphas and opts.labelalphas[i] or
+        opts.labelalpha or 1
+      local entry_label_opacity = entry_label_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(entry_label_alpha)) or ""
       buf[#buf + 1] = string.format(
         '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
         util.fmt(entry_x + handle + handletextpad),
         util.fmt(entry_y + fontsize * 0.36),
-        util.fmt(fontsize), opts.labelcolor or TEXT_COLOR,
-        label_opacity, weight_attr, style_attr, label_halo,
+        util.fmt(fontsize), entry_label_color,
+        entry_label_opacity, weight_attr, style_attr, label_halo,
         util.escape_xml(entry.label))
     end
   end

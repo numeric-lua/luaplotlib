@@ -2906,11 +2906,13 @@ local function polar_swatch(entry, x, y, buf, length, opts)
     string.format(' fill-opacity="%s"', util.fmt(alpha)) or ""
   local stroke_opacity = alpha < 1 and
     string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
-  local edge_alpha = opts.handleedgealpha or alpha
+  local edge_alpha = opts.handleedgealphas and entry_index and
+    opts.handleedgealphas[entry_index] or opts.handleedgealpha or alpha
   local edge_opacity = edge_alpha < 1 and
     string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
   local edge = opts.handleedgecolor
-  local edge_width = opts.handleedgewidth or 1
+  local edge_width = opts.handleedgewidths and entry_index and
+    opts.handleedgewidths[entry_index] or opts.handleedgewidth or 1
   local rect_edge = edge ~= nil and
     string.format(' stroke="%s" stroke-width="%s"%s', edge,
       util.fmt(edge_width), edge_opacity) or ""
@@ -3139,17 +3141,23 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
         opts.labelhalocolor, opts.labelhalowidths and
         opts.labelhalowidths[index] or opts.labelhalowidth,
         opts.labelhaloalphas and opts.labelhaloalphas[index] or opts.haloalpha)
+      local entry_label_color = opts.labelcolors and
+        opts.labelcolors[index] or opts.labelcolor or TEXT_COLOR
+      local entry_label_alpha = opts.labelalphas and
+        opts.labelalphas[index] or opts.labelalpha or 1
+      local entry_label_opacity = entry_label_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(entry_label_alpha)) or ""
       buf[#buf + 1] = string.format(
         '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
         util.fmt(entry_x),
         util.fmt(entry_y + (plan.fontsize or 11) * 0.36),
-        util.fmt(plan.fontsize or 11), opts.labelcolor or TEXT_COLOR,
-        label_opacity, weight_attr, style_attr, label_halo,
+        util.fmt(plan.fontsize or 11), entry_label_color,
+        entry_label_opacity, weight_attr, style_attr, label_halo,
         util.escape_xml(entry.label))
       polar_swatch(entry, entry_x + plan.col_width - handle - 4,
-        entry_y, buf, handle, opts)
+        entry_y, buf, handle, opts, index)
     else
-      polar_swatch(entry, entry_x, entry_y, buf, handle, opts)
+      polar_swatch(entry, entry_x, entry_y, buf, handle, opts, index)
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', opts.fontweight) or ""
       local style_attr = (opts.fontstyle or "normal") ~= "normal" and
@@ -3160,12 +3168,18 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
         opts.labelhalocolor, opts.labelhalowidths and
         opts.labelhalowidths[index] or opts.labelhalowidth,
         opts.labelhaloalphas and opts.labelhaloalphas[index] or opts.haloalpha)
+      local entry_label_color = opts.labelcolors and
+        opts.labelcolors[index] or opts.labelcolor or TEXT_COLOR
+      local entry_label_alpha = opts.labelalphas and
+        opts.labelalphas[index] or opts.labelalpha or 1
+      local entry_label_opacity = entry_label_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(entry_label_alpha)) or ""
       buf[#buf + 1] = string.format(
         '   <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
         util.fmt(entry_x + handle + (plan.handletextpad or 8)),
         util.fmt(entry_y + (plan.fontsize or 11) * 0.36),
-        util.fmt(plan.fontsize or 11), opts.labelcolor or TEXT_COLOR,
-        label_opacity, weight_attr, style_attr, label_halo,
+        util.fmt(plan.fontsize or 11), entry_label_color,
+        entry_label_opacity, weight_attr, style_attr, label_halo,
         util.escape_xml(entry.label))
     end
   end
@@ -3655,7 +3669,15 @@ function M.to_scene(figure)
       title_backgroundedgecolor = opts.title_backgroundedgecolor,
       title_backgroundedgewidth = opts.title_backgroundedgewidth or 1,
       labelcolor = opts.labelcolor or "#222222",
+      labelcolors = opts.labelcolors and copy_array(opts.labelcolors) or nil,
       labelalpha = opts.labelalpha or 1,
+      labelalphas = opts.labelalphas and copy_array(opts.labelalphas) or nil,
+      handlealphas = opts.handlealphas and
+        copy_array(opts.handlealphas) or nil,
+      handleedgealphas = opts.handleedgealphas and
+        copy_array(opts.handleedgealphas) or nil,
+      handleedgewidths = opts.handleedgewidths and
+        copy_array(opts.handleedgewidths) or nil,
       labelbackgroundcolor = opts.labelbackgroundcolor,
       labelbackgroundalpha = opts.labelbackgroundalpha or 0.9,
       labelbackgroundpad = opts.labelbackgroundpad or 2,
