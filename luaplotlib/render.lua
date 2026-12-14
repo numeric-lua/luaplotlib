@@ -735,10 +735,11 @@ local function render_legend(fig, geom, buf)
   local edgecolor = opts.edgecolor or "#bbbbbb"
   local title_opacity = (opts.titlealpha or 1) < 1 and
     string.format(' fill-opacity="%s"', util.fmt(opts.titlealpha)) or ""
-  local function text_halo(color, width)
+  local function text_halo(color, width, alpha_override)
     if color == nil or (width or 0) <= 0 then return "" end
-    local opacity = (opts.haloalpha or 1) < 1 and
-      string.format(' stroke-opacity="%s"', util.fmt(opts.haloalpha)) or ""
+    local alpha = alpha_override or opts.haloalpha or 1
+    local opacity = alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
     return string.format(' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
       color, util.fmt(width), opacity)
   end
@@ -849,7 +850,8 @@ local function render_legend(fig, geom, buf)
       local style_attr = (opts.fontstyle or "normal") ~= "normal" and
         string.format(' font-style="%s"', opts.fontstyle) or ""
       label_background(entry.label, entry_x, i)
-      local label_halo = text_halo(opts.labelhalocolor, opts.labelhalowidth)
+      local label_halo = text_halo(opts.labelhalocolor, opts.labelhalowidth,
+        opts.labelhaloalphas and opts.labelhaloalphas[i] or opts.haloalpha)
       buf[#buf + 1] = string.format(
         '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
         util.fmt(entry_x), util.fmt(entry_y + fontsize * 0.36),
@@ -865,7 +867,8 @@ local function render_legend(fig, geom, buf)
       local style_attr = (opts.fontstyle or "normal") ~= "normal" and
         string.format(' font-style="%s"', opts.fontstyle) or ""
       label_background(entry.label, entry_x + handle + handletextpad, i)
-      local label_halo = text_halo(opts.labelhalocolor, opts.labelhalowidth)
+      local label_halo = text_halo(opts.labelhalocolor, opts.labelhalowidth,
+        opts.labelhaloalphas and opts.labelhaloalphas[i] or opts.haloalpha)
       buf[#buf + 1] = string.format(
         '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
         util.fmt(entry_x + handle + handletextpad),
@@ -1865,7 +1868,8 @@ local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
     series.valuehalowidths[bin_index] or series.valuehalowidth or 2.5
   local halo_attr = ""
   if halo_color ~= nil and halo_width > 0 then
-    local halo_alpha = series.valuehaloalpha or 1
+    local halo_alpha = series.valuehaloalphas and
+      series.valuehaloalphas[bin_index] or series.valuehaloalpha or 1
     local halo_opacity = halo_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(halo_alpha)) or ""
     halo_attr = string.format(
@@ -2178,7 +2182,8 @@ local function render_barh(series, map_x, map_y, baseline, buf)
         series.style.valuehalowidths[i] or series.style.valuehalowidth or 2.5
       local halo_attr = ""
       if halo_color ~= nil and halo_width > 0 then
-        local halo_alpha = series.style.valuehaloalpha or 1
+        local halo_alpha = series.style.valuehaloalphas and
+          series.style.valuehaloalphas[i] or series.style.valuehaloalpha or 1
         local halo_opacity = halo_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(halo_alpha)) or ""
         halo_attr = string.format(
@@ -3231,7 +3236,8 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
         series.style.valuehalowidths[i] or series.style.valuehalowidth or 2.5
       local halo_attr = ""
       if halo_color ~= nil and halo_width > 0 then
-        local halo_alpha = series.style.valuehaloalpha or 1
+        local halo_alpha = series.style.valuehaloalphas and
+          series.style.valuehaloalphas[i] or series.style.valuehaloalpha or 1
         local halo_opacity = halo_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(halo_alpha)) or ""
         halo_attr = string.format(

@@ -102,6 +102,7 @@ local POLAR_BAR_OPTIONS = {
   valuehaloalpha = true,
   valuehalocolors = true,
   valuehalowidths = true,
+  valuehaloalphas = true,
   degrees = true,
   theta_unit = true,
 }
@@ -318,6 +319,7 @@ local HIST_OPTIONS = {
   valuehaloalpha = true,
   valuehalocolors = true,
   valuehalowidths = true,
+  valuehaloalphas = true,
 }
 
 local HIST2D_OPTIONS = {
@@ -370,6 +372,7 @@ local BAR_OPTIONS = {
   valuehaloalpha = true,
   valuehalocolors = true,
   valuehalowidths = true,
+  valuehaloalphas = true,
   valuecolors = true,
   hatch = true,
   hatches = true,
@@ -652,6 +655,7 @@ local BARH_OPTIONS = {
   valuehaloalpha = true,
   valuehalocolors = true,
   valuehalowidths = true,
+  valuehaloalphas = true,
   valuecolors = true,
   xerr = true,
   ecolor = true,
@@ -2467,6 +2471,8 @@ function Figure:polar_bar(theta, r, opts)
     "valuehalowidths", function(value, name)
       return util.check_number(value, name, 0)
     end)
+  local valuehaloalphas = per_bar_array(opts.valuehaloalphas,
+    "valuehaloalphas", util.check_alpha)
   local valuerotations = per_bar_array(opts.valuerotations, "valuerotations",
     function(value, name) return util.check_number(value, name) end)
   local valuebackgroundcolors = per_bar_array(opts.valuebackgroundcolors,
@@ -2512,6 +2518,7 @@ function Figure:polar_bar(theta, r, opts)
     valuehaloalpha = valuehaloalpha,
     valuehalocolors = valuehalocolors,
     valuehalowidths = valuehalowidths,
+    valuehaloalphas = valuehaloalphas,
     style = style,
   }
   return self
@@ -4483,6 +4490,8 @@ function Figure:hist(values, opts)
     "valuehalowidths", function(value, name)
       return util.check_number(value, name, 0)
     end)
+  local valuehaloalphas = per_bin_array(opts.valuehaloalphas,
+    "valuehaloalphas", util.check_alpha)
   local style = checked_style(self, style_opts, "hist")
   style.bins = bins
   style.linewidth = linewidth
@@ -4523,6 +4532,7 @@ function Figure:hist(values, opts)
     valuehaloalpha = valuehaloalpha,
     valuehalocolors = valuehalocolors,
     valuehalowidths = valuehalowidths,
+    valuehaloalphas = valuehaloalphas,
     style = style,
   }
   return self
@@ -5346,6 +5356,8 @@ function Figure:bar(labels_or_x, values, opts, ...)
     "bar valuehalowidths", function(value, name)
       return util.check_number(value, name, 0)
     end)
+  local bar_valuehaloalphas_series = parse_per_bar(opts.valuehaloalphas,
+    "bar valuehaloalphas", util.check_alpha)
 
   local bar_colors_series = nil
   if opts.bar_colors ~= nil then
@@ -5701,6 +5713,8 @@ function Figure:bar(labels_or_x, values, opts, ...)
       bar_valuehalocolors_series[i] or nil
     style.valuehalowidths = bar_valuehalowidths_series and
       bar_valuehalowidths_series[i] or nil
+    style.valuehaloalphas = bar_valuehaloalphas_series and
+      bar_valuehaloalphas_series[i] or nil
     styles[i] = style
   end
 
@@ -7686,6 +7700,8 @@ function Figure:barh(labels_or_y, values, opts)
     "barh valuehalowidths", function(value, name)
       return util.check_number(value, name, 0)
     end)
+  local barh_valuehaloalphas = per_bar(opts.valuehaloalphas,
+    "barh valuehaloalphas", util.check_alpha)
 
   self._series[#self._series + 1] = {
     kind = "barh", x = values_v, y = positions, height = height,
@@ -7717,7 +7733,8 @@ function Figure:barh(labels_or_y, values, opts)
       valuehalowidth = valuehalowidth,
       valuehaloalpha = valuehaloalpha,
       valuehalocolors = barh_valuehalocolors,
-      valuehalowidths = barh_valuehalowidths },
+      valuehalowidths = barh_valuehalowidths,
+      valuehaloalphas = barh_valuehaloalphas },
   }
   return self
 end
@@ -10643,6 +10660,7 @@ function Figure:legend(opts)
       labelbackgroundedgecolors = true,
       labelhalocolor = true,
       labelhalowidth = true,
+      labelhaloalphas = true,
       titlehalocolor = true,
       titlehalowidth = true,
       haloalpha = true,
@@ -10850,6 +10868,8 @@ function Figure:legend(opts)
       labelhalowidth = util.check_number(opts.labelhalowidth,
         "legend labelhalowidth", 0)
     end
+    local labelhaloalphas = legend_label_array(opts.labelhaloalphas,
+      "labelhaloalphas", util.check_alpha)
     local titlehalocolor = self._legend_opts.titlehalocolor
     if opts.titlehalocolor ~= nil then
       titlehalocolor = util.check_color(opts.titlehalocolor,
@@ -11006,6 +11026,7 @@ function Figure:legend(opts)
       labelbackgroundedgecolors = labelbackgroundedgecolors,
       labelhalocolor = labelhalocolor,
       labelhalowidth = labelhalowidth,
+      labelhaloalphas = labelhaloalphas,
       titlehalocolor = titlehalocolor,
       titlehalowidth = titlehalowidth,
       haloalpha = haloalpha,

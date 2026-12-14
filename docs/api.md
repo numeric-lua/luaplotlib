@@ -314,7 +314,7 @@ axis-aligned background boxes. Their plural forms `valuerotations`,
 `valuebackgroundcolors`, `valuebackgroundalphas`, `valuebackgroundpads`, and
 `valuebackgroundcorners` apply one value per bar. Value labels accept text
 halos through `valuehalocolor`, `valuehalowidth`, `valuehaloalpha`, and
-per-bar `valuehalocolors`/`valuehalowidths`. `linestyles` and `edgealphas` vary outlines per bar. Scenes export the
+per-bar `valuehalocolors`/`valuehalowidths`/`valuehaloalphas`. `linestyles` and `edgealphas` vary outlines per bar. Scenes export the
 resolved style and label options. `degrees`/`theta_unit` are accepted as in `fig:polar`.
 
 ### `fig:polar_heatmap(values, opts)` / `fig:polar_pcolormesh(values, opts)`
@@ -848,6 +848,7 @@ Draw a histogram as adjacent filled rectangles.
 | `valuehaloalpha` | number in [0, 1] | `1` |
 | `valuehalocolors` | one halo color per bin | `valuehalocolor` |
 | `valuehalowidths` | one halo width per bin | `valuehalowidth` |
+| `valuehaloalphas` | one halo opacity per bin | `valuehaloalpha` |
 | `color` | color string | next palette color |
 | `colors` | one fill color per bin | `color` |
 | `linestyles` | one edge style per bin | `"solid"` |
@@ -1470,6 +1471,7 @@ fig:bar({ "Q1", "Q2" }, {
 | `valuehaloalpha` | number in [0, 1] | `1` |
 | `valuehalocolors` | per-bar halo colors | `valuehalocolor` |
 | `valuehalowidths` | per-bar halo widths | `valuehalowidth` |
+| `valuehaloalphas` | per-bar halo opacity | `valuehaloalpha` |
 | `valuecolors` | fill colors (flat or one list per series) | `valuecolor` |
 | `hatches` | per-bar patterns, `"none"`, or `false` | `hatch` |
 | `linestyles` | per-bar outline styles | `"solid"` |
@@ -1921,9 +1923,10 @@ The accepted locations are the four corners, `"upper center"`,
 `handleedgealpha` style swatch outlines independently from `handlealpha`.
 `title_background*` draw an optional title box with independent fill, opacity,
 padding, corner radius, and outline; `labelbackground*` does the same for each
-legend entry label; their plural arrays apply one value per entry. `labelhalocolor`/`labelhalowidth` and
-`titlehalocolor`/`titlehalowidth` add paint-order halos with shared
-`haloalpha`.
+legend entry label; their plural arrays apply one value per entry.
+`labelhalocolor`/`labelhalowidth` and `titlehalocolor`/`titlehalowidth` add
+paint-order halos with shared `haloalpha`; `labelhaloalphas` overrides the
+label halo opacity per entry.
 `borderpad` expands the frame around its contents, `handlelength` sets the
 swatch length, and `fontsize` scales labels and frame geometry on Cartesian and
 polar legends. `fontweight` styles entry labels; `title_fontweight` and

@@ -135,6 +135,7 @@ fig:legend({
   labelbackgroundcorners = { 2, 3 },
   labelbackgroundedgecolors = { "#b45309", "#1d4ed8" },
   labelhalocolor = "#ffffff", labelhalowidth = 2,
+  labelhaloalphas = { 0.6, 0.9 },
   titlehalocolor = "#ffffff", titlehalowidth = 2, haloalpha = 0.9,
   framelinewidth = 2,
   handlelinewidth = 4,

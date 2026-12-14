@@ -753,8 +753,8 @@ polar bar value labels can rotate and carry background boxes through
 `valuebackgroundpad`, and `valuebackgroundcorner`. Histograms additionally
 accept one value per bin via `valuerotations`, `valuebackgroundcolors`,
 `valuebackgroundalphas`, `valuebackgroundpads`, `valuebackgroundcorners`,
-`valuehalocolors`, and `valuehalowidths`; `valuehalocolor`/`valuehalowidth`/
-`valuehaloalpha` provide halo fallbacks.
+`valuehalocolors`, `valuehalowidths`, and `valuehaloalphas`;
+`valuehalocolor`/`valuehalowidth`/`valuehaloalpha` provide halo fallbacks.
 
 Stacked layers can be styled independently:
 
@@ -874,13 +874,14 @@ fig:polar_bar(theta, r, {
   valuebackgroundcorners = per_bar_bg_corners,
   valuehalocolors = per_bar_halo_colors,
   valuehalowidths = per_bar_halo_widths,
+  valuehaloalphas = per_bar_halo_alphas,
   valuehaloalpha = 0.8,
 })
 ```
 
 `valueformat` accepts a `string.format` pattern or a function. Value labels
 accept `valuehalocolor`/`valuehalowidth`/`valuehaloalpha` and per-bar
-`valuehalocolors`/`valuehalowidths` text halos.
+`valuehalocolors`/`valuehalowidths`/`valuehaloalphas` text halos.
 
 Polar bar outlines and labels can also vary per bar:
 
@@ -946,6 +947,7 @@ fig:legend({
   labelbackgroundcorners = { 2, 3 },
   labelbackgroundedgecolors = { "#b45309", "#1d4ed8" },
   labelhalocolor = "#ffffff", labelhalowidth = 2,
+  labelhaloalphas = per_entry_halo_alphas,
   titlehalocolor = "#ffffff", titlehalowidth = 2, haloalpha = 0.9,
   handleedgecolor = "#0f172a", handleedgewidth = 2,
   handleedgealpha = 0.6,
@@ -1233,7 +1235,8 @@ fig:bar(x, heights, {
   valuebackgroundcolor = "#f8fafc", valuebackgroundalpha = 0.9,
   valuebackgroundpad = 4, valuebackgroundcorner = 4,
   valuehalocolors = per_bar_halo_colors,
-  valuehalowidths = per_bar_halo_widths, valuehaloalpha = 0.8,
+  valuehalowidths = per_bar_halo_widths,
+  valuehaloalphas = per_bar_halo_alphas, valuehaloalpha = 0.8,
 })
 ```
 

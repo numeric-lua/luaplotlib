@@ -89,6 +89,8 @@ local function copy_style(style)
       copy_array(style.valuehalocolors) or nil,
     valuehalowidths = style.valuehalowidths and
       copy_array(style.valuehalowidths) or nil,
+    valuehaloalphas = style.valuehaloalphas and
+      copy_array(style.valuehaloalphas) or nil,
     linewidths = style.linewidths and copy_array(style.linewidths) or nil,
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     markerangle = style.markerangle or 0,
@@ -468,6 +470,8 @@ function M.from_figure(figure)
         copy_array(opts.labelbackgroundedgecolors) or nil,
       labelhalocolor = opts.labelhalocolor,
       labelhalowidth = opts.labelhalowidth or 2.5,
+      labelhaloalphas = opts.labelhaloalphas and
+        copy_array(opts.labelhaloalphas) or nil,
       titlehalocolor = opts.titlehalocolor,
       titlehalowidth = opts.titlehalowidth or 2.5,
       haloalpha = opts.haloalpha or 1,
@@ -1411,6 +1415,8 @@ function M.from_figure(figure)
         copy_array(series.valuehalocolors) or nil
       copy.valuehalowidths = series.valuehalowidths and
         copy_array(series.valuehalowidths) or nil
+      copy.valuehaloalphas = series.valuehaloalphas and
+        copy_array(series.valuehaloalphas) or nil
       if copy.orientation == "horizontal" then
         if scene.xscale ~= "log" then
           if state.xmin == nil or 0 < state.xmin then state.xmin = 0 end

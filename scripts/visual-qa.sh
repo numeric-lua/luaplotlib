@@ -158,6 +158,8 @@ polar_bar_value_bg_colors=$(grep -o 'class="polar-bar-value-background"[^>]*fill
   fail "$POLAR_BARS should vary value-label backgrounds"
 grep -q 'class="polar-bar-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.8"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should halo its value labels"
+grep -q 'class="polar-bar-value"[^>]*stroke-opacity="0.5"' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should vary value-label halo opacity"
 grep -q 'class="polar-bar"[^>]*stroke-dasharray="6 4"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should dash one bar outline"
 grep -q 'class="polar-bar"[^>]*stroke-dasharray="2 3"' "$POLAR_BARS" ||
@@ -764,8 +766,10 @@ grep -q 'class="legend-label-background"[^>]*rx="2" fill="#fff7ed" fill-opacity=
   fail "$LINE should back its legend labels"
 grep -q 'class="legend-label-background"[^>]*rx="3" fill="#eff6ff" fill-opacity="0.8" stroke="#1d4ed8"' "$LINE" ||
   fail "$LINE should vary legend label backgrounds"
-grep -q '<text[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"[^>]*>sin(x)</text>' "$LINE" ||
-  fail "$LINE should halo its legend labels"
+grep -q '<text[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.6"[^>]*>sin(x)</text>' "$LINE" ||
+  fail "$LINE should halo its first legend label"
+grep -q '<text[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"[^>]*>cos(x)</text>' "$LINE" ||
+  fail "$LINE should vary legend label halo opacity"
 grep -q 'class="title"[^>]*font-style="italic" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should italicize and fade its title"
 grep -q 'class="title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.9"' "$LINE" ||
@@ -999,6 +1003,8 @@ grep -q 'class="hist-value"[^>]*transform="rotate(-20 ' "$HIST_BIN" ||
   fail "$HIST_BIN should rotate bin values"
 grep -q 'class="hist-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.8"' "$HIST_BIN" ||
   fail "$HIST_BIN should halo bin values"
+grep -q 'class="hist-value"[^>]*stroke-width="5" stroke-opacity="0.4"' "$HIST_BIN" ||
+  fail "$HIST_BIN should vary bin halo opacity"
 grep -q 'class="hist-value-background"[^>]*rx="2" fill="#fef3c7" fill-opacity="0.8"' "$HIST_BIN" ||
   fail "$HIST_BIN should back bin values"
 hist_value_bg_colors=$(grep -o 'class="hist-value-background"[^>]*fill="[^"]*"' "$HIST_BIN" |
@@ -1882,6 +1888,8 @@ grep -q 'class="barh-value"[^>]*transform="rotate(8 ' "$BARH_HATCH" ||
   fail "$BARH_HATCH should rotate its value labels"
 grep -q 'class="barh-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.8"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should halo its value labels"
+grep -q 'class="barh-value"[^>]*stroke-width="4" stroke-opacity="0.5"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should vary value-label halo opacity"
 grep -q 'class="barh"[^>]*stroke-dasharray="6 4"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should dash one bar"
 barh_alphas=$(grep -o 'class="barh"[^>]*fill-opacity="[^"]*"' "$BARH_HATCH" |
@@ -2010,6 +2018,8 @@ grep -q 'class="bar-value"[^>]*transform="rotate(-12 ' "$BAR_VALUES" ||
   fail "$BAR_VALUES should rotate its value labels"
 grep -q 'class="bar-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.8"' "$BAR_VALUES" ||
   fail "$BAR_VALUES should halo its value labels"
+grep -q 'class="bar-value"[^>]*stroke-width="4" stroke-opacity="0.5"' "$BAR_VALUES" ||
+  fail "$BAR_VALUES should vary value-label halo opacity"
 bar_value_colors=$(grep -o 'class="bar-value"[^>]*fill="#[0-9a-f]*"' "$BAR_VALUES" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$bar_value_colors" -eq 4 ] ||
