@@ -1878,6 +1878,8 @@ grep -q 'class="barh-value-background"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should back its value labels"
 grep -q 'class="barh-value"[^>]*transform="rotate(8 ' "$BARH_HATCH" ||
   fail "$BARH_HATCH should rotate its value labels"
+grep -q 'class="barh-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.8"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should halo its value labels"
 grep -q 'class="barh"[^>]*stroke-dasharray="6 4"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should dash one bar"
 barh_alphas=$(grep -o 'class="barh"[^>]*fill-opacity="[^"]*"' "$BARH_HATCH" |

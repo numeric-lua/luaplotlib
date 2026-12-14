@@ -1237,8 +1237,8 @@ fig:bar(x, heights, {
 ```
 
 `valuerotation` is in degrees; the background options apply to bar and barh.
-Bar value labels accept `valuehalocolor`/`valuehalowidth`/`valuehaloalpha` and
-per-bar `valuehalocolors`/`valuehalowidths` text halos.
+Bar and barh value labels accept `valuehalocolor`/`valuehalowidth`/
+`valuehaloalpha` and per-bar `valuehalocolors`/`valuehalowidths` text halos.
 
 `barh` accepts the same per-bar `hatches`, `linestyles`, `alphas`,
 `edgealphas`, and `valuecolors` lists.

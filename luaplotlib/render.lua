@@ -2159,10 +2159,24 @@ local function render_barh(series, map_x, map_y, baseline, buf)
       bar_value_background(series, label, text_x, center + 3, value_size,
         anchor, "barh", buf)
       local transform = bar_value_transform(series, text_x, center + 3)
+      local halo_color = series.style.valuehalocolors and
+        series.style.valuehalocolors[i] or series.style.valuehalocolor
+      local halo_width = series.style.valuehalowidths and
+        series.style.valuehalowidths[i] or series.style.valuehalowidth or 2.5
+      local halo_attr = ""
+      if halo_color ~= nil and halo_width > 0 then
+        local halo_alpha = series.style.valuehaloalpha or 1
+        local halo_opacity = halo_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(halo_alpha)) or ""
+        halo_attr = string.format(
+          ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+          halo_color, util.fmt(halo_width), halo_opacity)
+      end
       buf[#buf + 1] = string.format(
-        '   <text class="barh-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s%s>%s</text>',
+        '   <text class="barh-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s%s%s>%s</text>',
         util.fmt(text_x), util.fmt(center + 3), util.fmt(value_size),
-        anchor, value_color, value_weight, transform, util.escape_xml(label))
+        anchor, value_color, value_weight, transform, halo_attr,
+        util.escape_xml(label))
     end
   end
   buf[#buf + 1] = '  </g>'

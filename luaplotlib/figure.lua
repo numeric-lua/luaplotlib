@@ -642,6 +642,11 @@ local BARH_OPTIONS = {
   valuebackgroundalpha = true,
   valuebackgroundpad = true,
   valuebackgroundcorner = true,
+  valuehalocolor = true,
+  valuehalowidth = true,
+  valuehaloalpha = true,
+  valuehalocolors = true,
+  valuehalowidths = true,
   valuecolors = true,
   xerr = true,
   ecolor = true,
@@ -7488,6 +7493,21 @@ function Figure:barh(labels_or_y, values, opts)
     valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
       "barh valuebackgroundcorner", 0)
   end
+  local valuehalocolor
+  if opts.valuehalocolor ~= nil then
+    valuehalocolor = util.check_color(opts.valuehalocolor,
+      "barh valuehalocolor")
+  end
+  local valuehalowidth = 2.5
+  if opts.valuehalowidth ~= nil then
+    valuehalowidth = util.check_number(opts.valuehalowidth,
+      "barh valuehalowidth", 0)
+  end
+  local valuehaloalpha = 1
+  if opts.valuehaloalpha ~= nil then
+    valuehaloalpha = util.check_alpha(opts.valuehaloalpha,
+      "barh valuehaloalpha")
+  end
   local xerr_lower, xerr_upper, xerr_asymmetric
   if opts.xerr ~= nil then
     xerr_lower, xerr_upper, xerr_asymmetric =
@@ -7629,6 +7649,12 @@ function Figure:barh(labels_or_y, values, opts)
     util.check_alpha)
   local barh_valuecolors = per_bar(opts.valuecolors, "barh valuecolors",
     util.check_color)
+  local barh_valuehalocolors = per_bar(opts.valuehalocolors,
+    "barh valuehalocolors", util.check_color)
+  local barh_valuehalowidths = per_bar(opts.valuehalowidths,
+    "barh valuehalowidths", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
 
   self._series[#self._series + 1] = {
     kind = "barh", x = values_v, y = positions, height = height,
@@ -7655,7 +7681,12 @@ function Figure:barh(labels_or_y, values, opts)
       linewidth = linewidth, linewidths = linewidths, hatch = hatch,
       hatches = barh_hatches, linestyles = barh_linestyles,
       alphas = barh_alphas, edgealphas = barh_edgealphas,
-      valuecolors = barh_valuecolors },
+      valuecolors = barh_valuecolors,
+      valuehalocolor = valuehalocolor,
+      valuehalowidth = valuehalowidth,
+      valuehaloalpha = valuehaloalpha,
+      valuehalocolors = barh_valuehalocolors,
+      valuehalowidths = barh_valuehalowidths },
   }
   return self
 end

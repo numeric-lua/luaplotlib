@@ -1487,7 +1487,8 @@ the bar. `valueformat` may be a `string.format` pattern or a function. Flat per-
 list per series. `hatches` entries may be `false` or `"none"`. Value-label rotation and
 background options are shared with `barh`; value labels also accept
 `valuehalocolor`/`valuehalowidth`/`valuehaloalpha` and per-bar
-`valuehalocolors`/`valuehalowidths`. The series exposes `data-align`; scenes export `widths`, `bottom`, `align`, the per-bar
+`valuehalocolors`/`valuehalowidths`; `barh` supports the same halo options.
+The series exposes `data-align`; scenes export `widths`, `bottom`, `align`, the per-bar
 style arrays, and the value-label options. `linewidth` may be one value, a flat list
 with one value per bar, or one list per series; each value controls that bar's
 outline stroke without changing its fill or the automatic range. In grouped mode that width is shared by all series in a group,
