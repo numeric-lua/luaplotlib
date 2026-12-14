@@ -1285,11 +1285,11 @@ end
 
 -- One arrow triangle in SVG user units.  Returns the three vertices and
 -- whether any of them had to be pulled back to the clip circle.
-local function stream_arrow_geometry(figure, cfg, geom, arrow, head)
+local function stream_arrow_geometry(figure, cfg, geom, arrow, head, headwidth)
   local x, y = M.point(figure, cfg, geom, arrow.theta, arrow.r)
   local radians = math.rad(arrow.angle)
   local ux, uy = math.cos(radians), math.sin(radians)
-  local half = head * 0.45
+  local half = head * (headwidth or 0.45)
   local px, py = -uy * half, ux * half
   local tip_x = x + ux * head * 0.5
   local tip_y = y + uy * head * 0.5
@@ -1328,7 +1328,8 @@ local function render_streamplot(series, figure, cfg, geom, buf)
     local line_geometry = {}
     for arrow_index, arrow in ipairs(points.arrows or {}) do
       local tip_x, tip_y, left_x, left_y, right_x, right_y, clipped =
-        stream_arrow_geometry(figure, cfg, geom, arrow, style.head)
+        stream_arrow_geometry(figure, cfg, geom, arrow, style.head,
+          style.headwidth)
       line_geometry[arrow_index] = {
         tip_x = tip_x, tip_y = tip_y,
         left_x = left_x, left_y = left_y,
@@ -1383,10 +1384,20 @@ local function render_streamplot(series, figure, cfg, geom, buf)
         table.concat(commands, " "), style.color,
         util.fmt(style.linewidth), dash, stroke_opacity)
     end
+    local arrow_alpha = style.arrowalpha or style.alpha or 1
+    local arrow_fill = arrow_alpha < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(arrow_alpha)) or ""
+    local arrow_outline = ""
+    if style.headedgecolor ~= nil and (style.headedgewidth or 1) > 0 then
+      local edge_opacity = arrow_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(arrow_alpha)) or ""
+      arrow_outline = string.format(' stroke="%s" stroke-width="%s"%s',
+        style.headedgecolor, util.fmt(style.headedgewidth or 1), edge_opacity)
+    end
     for arrow_index, arrow in ipairs(arrows) do
       local geometry = geometries[arrow_index]
       buf[#buf + 1] = string.format(
-        '    <polygon class="polar-stream-arrow" data-index="%d" data-fraction="%s" data-theta="%s" data-r="%s" data-angle="%s" data-clipped="%s" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
+        '    <polygon class="polar-stream-arrow" data-index="%d" data-fraction="%s" data-theta="%s" data-r="%s" data-angle="%s" data-clipped="%s" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
         arrow.index, util.fmt(arrow.fraction),
         util.fmt(arrow.theta), util.fmt(arrow.r),
         util.fmt(arrow.angle),
@@ -1394,7 +1405,7 @@ local function render_streamplot(series, figure, cfg, geom, buf)
         util.fmt(geometry.tip_x), util.fmt(geometry.tip_y),
         util.fmt(geometry.left_x), util.fmt(geometry.left_y),
         util.fmt(geometry.right_x), util.fmt(geometry.right_y),
-        style.color, fill_opacity)
+        style.arrowcolor or style.color, arrow_fill, arrow_outline)
     end
     buf[#buf + 1] = '   </g>'
   end
@@ -3326,6 +3337,11 @@ local function copy_style(style)
     elinewidth = style.elinewidth,
     ecolor = style.ecolor,
     head = style.head,
+    arrowcolor = style.arrowcolor,
+    arrowalpha = style.arrowalpha or style.alpha or 1,
+    headwidth = style.headwidth or 0.45,
+    headedgecolor = style.headedgecolor,
+    headedgewidth = style.headedgewidth or 1,
   }
 end
 

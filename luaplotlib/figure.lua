@@ -196,6 +196,11 @@ local POLAR_STREAMPLOT_OPTIONS = {
   arrows = true,
   arrow_fraction = true,
   head = true,
+  arrowcolor = true,
+  arrowalpha = true,
+  headwidth = true,
+  headedgecolor = true,
+  headedgewidth = true,
   degrees = true,
   theta_unit = true,
 }
@@ -3074,6 +3079,31 @@ function Figure:polar_streamplot(theta, r, u, v, opts)
     arrow_fraction = util.check_number(opts.arrow_fraction,
       "polar streamplot arrow_fraction", 0.05, 0.95)
   end
+  local arrowcolor
+  if opts.arrowcolor ~= nil then
+    arrowcolor = util.check_color(opts.arrowcolor,
+      "polar streamplot arrowcolor")
+  end
+  local arrowalpha
+  if opts.arrowalpha ~= nil then
+    arrowalpha = util.check_alpha(opts.arrowalpha,
+      "polar streamplot arrowalpha")
+  end
+  local headwidth = 0.45
+  if opts.headwidth ~= nil then
+    headwidth = util.check_number(opts.headwidth,
+      "polar streamplot headwidth", 0)
+  end
+  local headedgecolor
+  if opts.headedgecolor ~= nil then
+    headedgecolor = util.check_color(opts.headedgecolor,
+      "polar streamplot headedgecolor")
+  end
+  local headedgewidth = 1
+  if opts.headedgewidth ~= nil then
+    headedgewidth = util.check_number(opts.headedgewidth,
+      "polar streamplot headedgewidth", 0)
+  end
   local linestyle = opts.linestyle or "solid"
   if type(linestyle) ~= "string" or not LINESTYLES[linestyle] then
     fail("polar streamplot linestyle must be one of solid, dashed, dotted, " ..
@@ -3084,6 +3114,11 @@ function Figure:polar_streamplot(theta, r, u, v, opts)
   style.linewidth = linewidth
   style.linestyle = linestyle
   style.head = head
+  style.arrowcolor = arrowcolor
+  style.arrowalpha = arrowalpha
+  style.headwidth = headwidth
+  style.headedgecolor = headedgecolor
+  style.headedgewidth = headedgewidth
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {

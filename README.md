@@ -1733,8 +1733,15 @@ fig:polar_streamplot(theta_grid, r_grid, {
   { 0.3, 0.3, 0.3 },
   { 0, 0, 0 },
   { -0.3, -0.3, -0.3 },
-}, { label = "streamlines", density = 0.8, arrow_fraction = 0.6 })
+}, {
+  label = "streamlines", density = 0.8, arrow_fraction = 0.6,
+  arrowcolor = "#7c2d12", arrowalpha = 0.8, headwidth = 0.8,
+  headedgecolor = "#0f172a", headedgewidth = 1.5,
+})
 ```
+
+Streamplot arrows accept `arrowcolor`, `arrowalpha`, `headwidth`,
+`headedgecolor`, and `headedgewidth` independently from the streamline style.
 
 Annotations use data coordinates and can include a leader arrow:
 

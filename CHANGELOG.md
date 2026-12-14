@@ -41,6 +41,8 @@
 - `fig:quiver` accepts independent `shaftalphas`, `headfillalpha(s)`, and
   `headedgealpha(s)` opacity controls.
 - `fig:polar_quiver` supports the same head/shaft opacity controls.
+- `fig:polar_streamplot` arrows accept `arrowcolor`, `arrowalpha`,
+  `headwidth`, `headedgecolor`, and `headedgewidth`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

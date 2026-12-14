@@ -557,6 +557,11 @@ would retrace earlier coverage.
 | `arrows` | boolean | `true` |
 | `arrow_fraction` | number in [0.05, 0.95], fraction of arc length | `0.5` |
 | `head` | number ≥ 0, SVG user units | `6` |
+| `arrowcolor` | color string | series color |
+| `arrowalpha` | number in [0, 1] | `alpha` |
+| `headwidth` | number ≥ 0, relative to `head` | `0.45` |
+| `headedgecolor` | color string | no outline |
+| `headedgewidth` | number ≥ 0 | `1` |
 | `color` | color string | next palette color |
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 | `1.5` |
@@ -564,6 +569,8 @@ would retrace earlier coverage.
 | `alpha` | number in [0, 1] | `1` |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 
+Arrow color, opacity, width, and outline are independently styled with
+`arrowcolor`, `arrowalpha`, `headwidth`, `headedgecolor`, and `headedgewidth`.
 Each line carries one directional arrow, anchored at `arrow_fraction` of the
 line's integrated arc length rather than at a point index, so uneven spacing
 and trimmed tails cannot pull it away from the requested position. Arrows are

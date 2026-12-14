@@ -305,6 +305,8 @@ grep -q 'rotate(30 ' "$POLAR_ANNOT" ||
 STREAM=examples/output/polar-streamplot.svg
 STREAM_STYLES=examples/output/polar-streamplot-styles.svg
 STREAM_CLIP=examples/output/polar-streamplot-clip.svg
+grep -q 'class="polar-stream-arrow"[^>]*fill="#7c2d12" fill-opacity="0.8" stroke="#0f172a" stroke-width="1.5" stroke-opacity="0.8"' "$STREAM_STYLES" ||
+  fail "$STREAM_STYLES should style arrows independently"
 
 # Every streamline and arrow vertex must lie inside the frame circle.  The
 # renderer projects clipped arrow triangles back onto the circle, so exported
