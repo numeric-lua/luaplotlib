@@ -946,7 +946,9 @@ fig:legend({
   labelbackgroundpads = { 1, 2 },
   labelbackgroundcorners = { 2, 3 },
   labelbackgroundedgecolors = { "#b45309", "#1d4ed8" },
-  labelhalocolor = "#ffffff", labelhalowidth = 2,
+  labelbackgroundedgewidths = { 1, 2 },
+  labelhalocolors = { "#ffffff", "#cbd5e1" },
+  labelhalowidths = { 2, 3 },
   labelhaloalphas = per_entry_halo_alphas,
   titlehalocolor = "#ffffff", titlehalowidth = 2, haloalpha = 0.9,
   handleedgecolor = "#0f172a", handleedgewidth = 2,
@@ -1521,7 +1523,7 @@ fig:pie(values, {
   labelbackgroundpads = { 2, 3, 4, 5 },
   labelbackgroundcorners = { 3, 4, 5, 6 },
   labelbackgroundedgecolors = { "#0f172a", "#b45309", "#1d4ed8", "#6d28d9" },
-  labelbackgroundedgewidth = 1,
+  labelbackgroundedgewidths = { 1, 2, 3, 4 },
   pctbackgroundcolor = "#0f172a", pctbackgroundalpha = 0.55,
   pctbackgroundpad = 2, pctbackgroundcorner = 3,
   labelhalocolors = { "#ffffff", "#fef3c7", "#dcfce7" },
@@ -1537,7 +1539,7 @@ value per slice. Outer labels can carry background boxes through
 `labelbackgroundcorner`, `labelbackgroundedgecolor`, and
 `labelbackgroundedgewidth`; their plural `labelbackgroundcolors`,
 `labelbackgroundalphas`, `labelbackgroundpads`, `labelbackgroundcorners`, and
-`labelbackgroundedgecolors` apply one value per slice. Percentages accept the
+`labelbackgroundedgecolors`, and `labelbackgroundedgewidths` apply one value per slice. Percentages accept the
 parallel `pctbackground*`
 options. Text halos are available through `labelhalocolor`/`labelhalowidth`,
 `pcthalocolor`/`pcthalowidth`, and shared `haloalpha`; their plural

@@ -51,6 +51,9 @@
   `valuehaloalpha` and per-bin `valuehalocolors`/`valuehalowidths`.
 - `fig:bar`, `fig:barh`, `fig:hist`, and `fig:polar_bar` accept per-element
   `valuehaloalphas`; `fig:legend` accepts per-entry `labelhaloalphas`.
+- `fig:legend` accepts per-entry `labelhalocolors`, `labelhalowidths`, and
+  `labelbackgroundedgewidths`; `fig:pie` accepts per-slice
+  `labelbackgroundedgewidths` and `pctbackgroundedgewidths`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

@@ -160,6 +160,7 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelbackgroundpads` | one padding per slice | `labelbackgroundpad` |
 | `labelbackgroundcorners` | one corner radius per slice | `labelbackgroundcorner` |
 | `labelbackgroundedgecolors` | one outline color per slice | `labelbackgroundedgecolor` |
+| `labelbackgroundedgewidths` | one outline width per slice | `labelbackgroundedgewidth` |
 | `labelhalocolor` | color string | no halo |
 | `labelhalowidth` | number ≥ 0 | `2.5` |
 | `titlehalocolor` | color string | no halo |
@@ -196,6 +197,7 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `pctbackgroundpads` | one padding per slice | `pctbackgroundpad` |
 | `pctbackgroundcorners` | one corner radius per slice | `pctbackgroundcorner` |
 | `pctbackgroundedgecolors` | one outline color per slice | `pctbackgroundedgecolor` |
+| `pctbackgroundedgewidths` | one outline width per slice | `pctbackgroundedgewidth` |
 | `labelhalocolor` | color string | no halo |
 | `labelhalowidth` | number ≥ 0 | `2.5` |
 | `pcthalocolor` | color string | no halo |
@@ -1925,8 +1927,9 @@ The accepted locations are the four corners, `"upper center"`,
 padding, corner radius, and outline; `labelbackground*` does the same for each
 legend entry label; their plural arrays apply one value per entry.
 `labelhalocolor`/`labelhalowidth` and `titlehalocolor`/`titlehalowidth` add
-paint-order halos with shared `haloalpha`; `labelhaloalphas` overrides the
-label halo opacity per entry.
+paint-order halos with shared `haloalpha`; `labelhalocolors`,
+`labelhalowidths`, and `labelhaloalphas` override label halo styles per entry,
+and `labelbackgroundedgewidths` varies label box outlines per entry.
 `borderpad` expands the frame around its contents, `handlelength` sets the
 swatch length, and `fontsize` scales labels and frame geometry on Cartesian and
 polar legends. `fontweight` styles entry labels; `title_fontweight` and

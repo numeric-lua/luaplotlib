@@ -581,6 +581,7 @@ local PIE_OPTIONS = {
   labelbackgroundpads = true,
   labelbackgroundcorners = true,
   labelbackgroundedgecolors = true,
+  labelbackgroundedgewidths = true,
   pctalpha = true,
   pctbackgroundcolor = true,
   pctbackgroundalpha = true,
@@ -593,6 +594,7 @@ local PIE_OPTIONS = {
   pctbackgroundpads = true,
   pctbackgroundcorners = true,
   pctbackgroundedgecolors = true,
+  pctbackgroundedgewidths = true,
   labelhalocolor = true,
   labelhalowidth = true,
   pcthalocolor = true,
@@ -7024,6 +7026,12 @@ function Figure:pie(values, opts)
   local labelbackgroundedgecolors = pie_halo_array(
     opts.labelbackgroundedgecolors, "labelbackgroundedgecolors",
     util.check_color)
+  local labelbackgroundedgewidths = pie_halo_array(
+    opts.labelbackgroundedgewidths, "labelbackgroundedgewidths",
+    function(value, name) return util.check_number(value, name, 0) end)
+  local pctbackgroundedgewidths = pie_halo_array(
+    opts.pctbackgroundedgewidths, "pctbackgroundedgewidths",
+    function(value, name) return util.check_number(value, name, 0) end)
   local labelhalocolors = pie_halo_array(opts.labelhalocolors,
     "labelhalocolors", util.check_color)
   local labelhalowidths = pie_halo_array(opts.labelhalowidths,
@@ -7337,6 +7345,7 @@ function Figure:pie(values, opts)
     labelbackgroundpads = labelbackgroundpads,
     labelbackgroundcorners = labelbackgroundcorners,
     labelbackgroundedgecolors = labelbackgroundedgecolors,
+    labelbackgroundedgewidths = labelbackgroundedgewidths,
     pctbackgroundcolor = pctbackgroundcolor,
     pctbackgroundalpha = pctbackgroundalpha,
     pctbackgroundpad = pctbackgroundpad,
@@ -7348,6 +7357,7 @@ function Figure:pie(values, opts)
     pctbackgroundpads = pctbackgroundpads,
     pctbackgroundcorners = pctbackgroundcorners,
     pctbackgroundedgecolors = pctbackgroundedgecolors,
+    pctbackgroundedgewidths = pctbackgroundedgewidths,
     labelhalocolor = labelhalocolor,
     labelhalowidth = labelhalowidth,
     pcthalocolor = pcthalocolor,
@@ -10658,8 +10668,11 @@ function Figure:legend(opts)
       labelbackgroundpads = true,
       labelbackgroundcorners = true,
       labelbackgroundedgecolors = true,
+      labelbackgroundedgewidths = true,
       labelhalocolor = true,
+      labelhalocolors = true,
       labelhalowidth = true,
+      labelhalowidths = true,
       labelhaloalphas = true,
       titlehalocolor = true,
       titlehalowidth = true,
@@ -10858,6 +10871,15 @@ function Figure:legend(opts)
     local labelbackgroundedgecolors = legend_label_array(
       opts.labelbackgroundedgecolors, "labelbackgroundedgecolors",
       util.check_color)
+    local labelbackgroundedgewidths = legend_label_array(
+      opts.labelbackgroundedgewidths, "labelbackgroundedgewidths",
+      function(value, name) return util.check_number(value, name, 0) end)
+    local labelhalocolors = legend_label_array(opts.labelhalocolors,
+      "labelhalocolors", util.check_color)
+    local labelhalowidths = legend_label_array(opts.labelhalowidths,
+      "labelhalowidths", function(value, name)
+        return util.check_number(value, name, 0)
+      end)
     local labelhalocolor = self._legend_opts.labelhalocolor
     if opts.labelhalocolor ~= nil then
       labelhalocolor = util.check_color(opts.labelhalocolor,
@@ -11024,8 +11046,11 @@ function Figure:legend(opts)
       labelbackgroundpads = labelbackgroundpads,
       labelbackgroundcorners = labelbackgroundcorners,
       labelbackgroundedgecolors = labelbackgroundedgecolors,
+      labelbackgroundedgewidths = labelbackgroundedgewidths,
       labelhalocolor = labelhalocolor,
+      labelhalocolors = labelhalocolors,
       labelhalowidth = labelhalowidth,
+      labelhalowidths = labelhalowidths,
       labelhaloalphas = labelhaloalphas,
       titlehalocolor = titlehalocolor,
       titlehalowidth = titlehalowidth,

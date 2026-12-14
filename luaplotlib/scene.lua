@@ -468,8 +468,14 @@ function M.from_figure(figure)
         copy_array(opts.labelbackgroundcorners) or nil,
       labelbackgroundedgecolors = opts.labelbackgroundedgecolors and
         copy_array(opts.labelbackgroundedgecolors) or nil,
+      labelbackgroundedgewidths = opts.labelbackgroundedgewidths and
+        copy_array(opts.labelbackgroundedgewidths) or nil,
       labelhalocolor = opts.labelhalocolor,
       labelhalowidth = opts.labelhalowidth or 2.5,
+      labelhalocolors = opts.labelhalocolors and
+        copy_array(opts.labelhalocolors) or nil,
+      labelhalowidths = opts.labelhalowidths and
+        copy_array(opts.labelhalowidths) or nil,
       labelhaloalphas = opts.labelhaloalphas and
         copy_array(opts.labelhaloalphas) or nil,
       titlehalocolor = opts.titlehalocolor,
@@ -560,6 +566,8 @@ function M.from_figure(figure)
         copy_array(figure._pie.labelbackgroundcorners) or nil,
       labelbackgroundedgecolors = figure._pie.labelbackgroundedgecolors and
         copy_array(figure._pie.labelbackgroundedgecolors) or nil,
+      labelbackgroundedgewidths = figure._pie.labelbackgroundedgewidths and
+        copy_array(figure._pie.labelbackgroundedgewidths) or nil,
       labelfontstyles = figure._pie.labelfontstyles and
         copy_array(figure._pie.labelfontstyles) or nil,
       pctsize = figure._pie.pctsize or 12,
@@ -589,6 +597,8 @@ function M.from_figure(figure)
         copy_array(figure._pie.pctbackgroundcorners) or nil,
       pctbackgroundedgecolors = figure._pie.pctbackgroundedgecolors and
         copy_array(figure._pie.pctbackgroundedgecolors) or nil,
+      pctbackgroundedgewidths = figure._pie.pctbackgroundedgewidths and
+        copy_array(figure._pie.pctbackgroundedgewidths) or nil,
       labelhalocolor = figure._pie.labelhalocolor,
       labelhalowidth = figure._pie.labelhalowidth or 2.5,
       pcthalocolor = figure._pie.pcthalocolor,

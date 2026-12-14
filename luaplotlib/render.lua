@@ -830,8 +830,11 @@ local function render_legend(fig, geom, buf)
         opts.labelbackgroundedgecolors[entry_index] or opts.labelbackgroundedgecolor
       local edge = ""
       if edge_color ~= nil then
+        local edge_width = opts.labelbackgroundedgewidths and
+          opts.labelbackgroundedgewidths[entry_index] or
+          opts.labelbackgroundedgewidth or 1
         edge = string.format(' stroke="%s" stroke-width="%s"',
-          edge_color, util.fmt(opts.labelbackgroundedgewidth or 1))
+          edge_color, util.fmt(edge_width))
       end
       local alpha = opts.labelbackgroundalphas and
         opts.labelbackgroundalphas[entry_index] or opts.labelbackgroundalpha or 0.9
@@ -850,7 +853,9 @@ local function render_legend(fig, geom, buf)
       local style_attr = (opts.fontstyle or "normal") ~= "normal" and
         string.format(' font-style="%s"', opts.fontstyle) or ""
       label_background(entry.label, entry_x, i)
-      local label_halo = text_halo(opts.labelhalocolor, opts.labelhalowidth,
+      local label_halo = text_halo(opts.labelhalocolors and opts.labelhalocolors[i] or
+        opts.labelhalocolor, opts.labelhalowidths and
+        opts.labelhalowidths[i] or opts.labelhalowidth,
         opts.labelhaloalphas and opts.labelhaloalphas[i] or opts.haloalpha)
       buf[#buf + 1] = string.format(
         '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
@@ -867,7 +872,9 @@ local function render_legend(fig, geom, buf)
       local style_attr = (opts.fontstyle or "normal") ~= "normal" and
         string.format(' font-style="%s"', opts.fontstyle) or ""
       label_background(entry.label, entry_x + handle + handletextpad, i)
-      local label_halo = text_halo(opts.labelhalocolor, opts.labelhalowidth,
+      local label_halo = text_halo(opts.labelhalocolors and opts.labelhalocolors[i] or
+        opts.labelhalocolor, opts.labelhalowidths and
+        opts.labelhalowidths[i] or opts.labelhalowidth,
         opts.labelhaloalphas and opts.labelhaloalphas[i] or opts.haloalpha)
       buf[#buf + 1] = string.format(
         '  <text x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
@@ -3613,8 +3620,11 @@ function M.to_pie_svg(fig)
             pie.pctbackgroundedgecolors[index] or pie.pctbackgroundedgecolor
           local bg_edge = ""
           if bg_edge_color ~= nil then
+            local edge_width = pie.pctbackgroundedgewidths and
+              pie.pctbackgroundedgewidths[index] or
+              pie.pctbackgroundedgewidth or 1
             bg_edge = string.format(' stroke="%s" stroke-width="%s"',
-              bg_edge_color, util.fmt(pie.pctbackgroundedgewidth or 1))
+              bg_edge_color, util.fmt(edge_width))
           end
           local bg_alpha = pie.pctbackgroundalphas and
             pie.pctbackgroundalphas[index] or pie.pctbackgroundalpha or 0.9
@@ -3717,8 +3727,11 @@ function M.to_pie_svg(fig)
           pie.labelbackgroundedgecolors[index] or pie.labelbackgroundedgecolor
         local bg_edge = ""
         if bg_edge_color ~= nil then
+          local edge_width = pie.labelbackgroundedgewidths and
+            pie.labelbackgroundedgewidths[index] or
+            pie.labelbackgroundedgewidth or 1
           bg_edge = string.format(' stroke="%s" stroke-width="%s"',
-            bg_edge_color, util.fmt(pie.labelbackgroundedgewidth or 1))
+            bg_edge_color, util.fmt(edge_width))
         end
         local bg_alpha = pie.labelbackgroundalphas and
           pie.labelbackgroundalphas[index] or pie.labelbackgroundalpha or 0.9

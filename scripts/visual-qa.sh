@@ -768,8 +768,8 @@ grep -q 'class="legend-label-background"[^>]*rx="3" fill="#eff6ff" fill-opacity=
   fail "$LINE should vary legend label backgrounds"
 grep -q '<text[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.6"[^>]*>sin(x)</text>' "$LINE" ||
   fail "$LINE should halo its first legend label"
-grep -q '<text[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"[^>]*>cos(x)</text>' "$LINE" ||
-  fail "$LINE should vary legend label halo opacity"
+grep -q '<text[^>]*paint-order="stroke" stroke="#cbd5e1" stroke-width="3" stroke-opacity="0.9"[^>]*>cos(x)</text>' "$LINE" ||
+  fail "$LINE should vary legend label halo styles"
 grep -q 'class="title"[^>]*font-style="italic" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should italicize and fade its title"
 grep -q 'class="title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.9"' "$LINE" ||
@@ -2099,6 +2099,10 @@ grep -q 'data-explode="0"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should keep at least one slice unshifted"
 grep -q 'class="pie-label-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.85" stroke="#0f172a" stroke-width="1"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should back its labels"
+grep -q 'class="pie-label-background"[^>]*stroke="#6d28d9" stroke-width="4"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should vary label background edge widths"
+grep -q 'class="pie-percent-background"[^>]*stroke="#334155" stroke-width="4"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should vary percentage background edge widths"
 pie_label_bg_colors=$(grep -o 'class="pie-label-background"[^>]*fill="[^"]*"' "$PIE_EXPLODE" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$pie_label_bg_colors" -ge 3 ] ||
