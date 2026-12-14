@@ -293,6 +293,7 @@ local test_files = {
   "test_polar_bar_value_halo.lua",
   "test_bar_value_halo.lua",
   "test_barh_value_halo.lua",
+  "test_hist_value_halo.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

@@ -42,6 +42,8 @@ fig:hist({ 1.1, 1.3, 1.6, 2.2, 2.4, 3.1, 3.4, 3.8, 4.2, 4.8, 5.2 },
     valuebackgroundalphas = { 0.8, 0.85, 0.9, 0.95, 1 },
     valuebackgroundpads = { 2, 3, 4, 5, 6 },
     valuebackgroundcorners = { 2, 3, 4, 5, 6 },
+    valuehalocolors = { "#ffffff", "#fef3c7", "#e0f2fe", "#ede9fe", "#dcfce7" },
+    valuehalowidths = { 1, 2, 3, 4, 5 }, valuehaloalpha = 0.8,
   })
 fig:title("Per-bin histogram styling")
 fig:xlabel("value")

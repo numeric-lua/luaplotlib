@@ -313,6 +313,11 @@ local HIST_OPTIONS = {
   valuebackgroundalphas = true,
   valuebackgroundpads = true,
   valuebackgroundcorners = true,
+  valuehalocolor = true,
+  valuehalowidth = true,
+  valuehaloalpha = true,
+  valuehalocolors = true,
+  valuehalowidths = true,
 }
 
 local HIST2D_OPTIONS = {
@@ -4431,6 +4436,21 @@ function Figure:hist(values, opts)
     valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
       "hist valuebackgroundcorner", 0)
   end
+  local valuehalocolor
+  if opts.valuehalocolor ~= nil then
+    valuehalocolor = util.check_color(opts.valuehalocolor,
+      "hist valuehalocolor")
+  end
+  local valuehalowidth = 2.5
+  if opts.valuehalowidth ~= nil then
+    valuehalowidth = util.check_number(opts.valuehalowidth,
+      "hist valuehalowidth", 0)
+  end
+  local valuehaloalpha = 1
+  if opts.valuehaloalpha ~= nil then
+    valuehaloalpha = util.check_alpha(opts.valuehaloalpha,
+      "hist valuehaloalpha")
+  end
   local function per_bin_array(value, name, checker)
     if value == nil then return nil end
     if type(value) ~= "table" or #value ~= bins then
@@ -4455,6 +4475,12 @@ function Figure:hist(values, opts)
     end)
   local valuebackgroundcorners = per_bin_array(opts.valuebackgroundcorners,
     "valuebackgroundcorners", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local valuehalocolors = per_bin_array(opts.valuehalocolors,
+    "valuehalocolors", util.check_color)
+  local valuehalowidths = per_bin_array(opts.valuehalowidths,
+    "valuehalowidths", function(value, name)
       return util.check_number(value, name, 0)
     end)
   local style = checked_style(self, style_opts, "hist")
@@ -4492,6 +4518,11 @@ function Figure:hist(values, opts)
     valuebackgroundalphas = valuebackgroundalphas,
     valuebackgroundpads = valuebackgroundpads,
     valuebackgroundcorners = valuebackgroundcorners,
+    valuehalocolor = valuehalocolor,
+    valuehalowidth = valuehalowidth,
+    valuehaloalpha = valuehaloalpha,
+    valuehalocolors = valuehalocolors,
+    valuehalowidths = valuehalowidths,
     style = style,
   }
   return self

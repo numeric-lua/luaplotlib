@@ -1859,10 +1859,23 @@ local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
   end
   local weight = (series.valueweight or "normal") ~= "normal" and
     string.format(' font-weight="%s"', series.valueweight) or ""
+  local halo_color = series.valuehalocolors and
+    series.valuehalocolors[bin_index] or series.valuehalocolor
+  local halo_width = series.valuehalowidths and
+    series.valuehalowidths[bin_index] or series.valuehalowidth or 2.5
+  local halo_attr = ""
+  if halo_color ~= nil and halo_width > 0 then
+    local halo_alpha = series.valuehaloalpha or 1
+    local halo_opacity = halo_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(halo_alpha)) or ""
+    halo_attr = string.format(
+      ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+      halo_color, util.fmt(halo_width), halo_opacity)
+  end
   buf[#buf + 1] = string.format(
-    '   <text class="hist-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s%s>%s</text>',
+    '   <text class="hist-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s%s%s>%s</text>',
     util.fmt(x), util.fmt(y), util.fmt(fontsize), anchor,
-    series.valuecolor or TEXT_COLOR, weight, transform,
+    series.valuecolor or TEXT_COLOR, weight, transform, halo_attr,
     util.escape_xml(text))
 end
 

@@ -1404,6 +1404,13 @@ function M.from_figure(figure)
         copy_array(series.valuebackgroundpads) or nil
       copy.valuebackgroundcorners = series.valuebackgroundcorners and
         copy_array(series.valuebackgroundcorners) or nil
+      copy.valuehalocolor = series.valuehalocolor
+      copy.valuehalowidth = series.valuehalowidth or 2.5
+      copy.valuehaloalpha = series.valuehaloalpha or 1
+      copy.valuehalocolors = series.valuehalocolors and
+        copy_array(series.valuehalocolors) or nil
+      copy.valuehalowidths = series.valuehalowidths and
+        copy_array(series.valuehalowidths) or nil
       if copy.orientation == "horizontal" then
         if scene.xscale ~= "log" then
           if state.xmin == nil or 0 < state.xmin then state.xmin = 0 end

@@ -752,8 +752,9 @@ polar bar value labels can rotate and carry background boxes through
 `valuerotation`, `valuebackgroundcolor`, `valuebackgroundalpha`,
 `valuebackgroundpad`, and `valuebackgroundcorner`. Histograms additionally
 accept one value per bin via `valuerotations`, `valuebackgroundcolors`,
-`valuebackgroundalphas`, `valuebackgroundpads`, and
-`valuebackgroundcorners`.
+`valuebackgroundalphas`, `valuebackgroundpads`, `valuebackgroundcorners`,
+`valuehalocolors`, and `valuehalowidths`; `valuehalocolor`/`valuehalowidth`/
+`valuehaloalpha` provide halo fallbacks.
 
 Stacked layers can be styled independently:
 

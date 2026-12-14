@@ -47,6 +47,8 @@
   `valuehaloalpha` and per-bar `valuehalocolors`/`valuehalowidths`.
 - `fig:bar` value labels accept the same text halo controls and per-bar arrays.
 - `fig:barh` value labels support the same halo controls and per-bar arrays.
+- `fig:hist` bar-bin value labels accept `valuehalocolor`/`valuehalowidth`/
+  `valuehaloalpha` and per-bin `valuehalocolors`/`valuehalowidths`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
