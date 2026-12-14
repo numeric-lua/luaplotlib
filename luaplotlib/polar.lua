@@ -832,6 +832,18 @@ local function render_quiver(series, figure, cfg, geom, buf)
       entry_stroke = string.format(' stroke-opacity="%s"', alpha)
       entry_fill = string.format(' fill-opacity="%s"', alpha)
     end
+    local shaft_alpha = style.shaftalphas and
+      style.shaftalphas[index] or entry_alpha
+    local shaft_stroke = shaft_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(shaft_alpha)) or ""
+    local head_fill_alpha = style.headfillalphas and
+      style.headfillalphas[index] or style.headfillalpha or entry_alpha
+    local head_edge_alpha = style.headedgealphas and
+      style.headedgealphas[index] or style.headedgealpha or entry_alpha
+    local head_fill = head_fill_alpha < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(head_fill_alpha)) or ""
+    local head_edge_opacity = head_edge_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(head_edge_alpha)) or ""
     local u, v = series.u[index], series.v[index]
     local raw = math.sqrt(u * u + v * v)
     if raw > 1e-12 then
@@ -867,7 +879,7 @@ local function render_quiver(series, figure, cfg, geom, buf)
           '    <line class="polar-quiver-shaft" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="%s"%s/>',
           util.fmt(tail_x), util.fmt(tail_y), util.fmt(neck_x),
           util.fmt(neck_y), shaft_color, util.fmt(entry_width),
-          style.capstyle or "round", entry_stroke)
+          style.capstyle or "round", shaft_stroke)
       end
       if head > 1e-9 then
         local half = head * (entry_headwidth or 0.9) / 2
@@ -879,14 +891,14 @@ local function render_quiver(series, figure, cfg, geom, buf)
           local head_width = style.headedgewidths and
             style.headedgewidths[index] or style.headedgewidth or 1
           head_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-            head_edge, util.fmt(head_width), entry_stroke)
+            head_edge, util.fmt(head_width), head_edge_opacity)
         end
         buf[#buf + 1] = string.format(
           '    <polygon class="polar-quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
           util.fmt(tip_x), util.fmt(tip_y),
           util.fmt(neck_x + px), util.fmt(neck_y + py),
           util.fmt(neck_x - px), util.fmt(neck_y - py),
-          head_color, entry_fill, head_outline)
+          head_color, head_fill, head_outline)
       end
       buf[#buf + 1] = '   </g>'
     end
@@ -3268,6 +3280,14 @@ local function copy_style(style)
     headedgewidth = style.headedgewidth,
     headedgewidths = style.headedgewidths and
       copy_array(style.headedgewidths) or nil,
+    headfillalpha = style.headfillalpha,
+    headfillalphas = style.headfillalphas and
+      copy_array(style.headfillalphas) or nil,
+    headedgealpha = style.headedgealpha,
+    headedgealphas = style.headedgealphas and
+      copy_array(style.headedgealphas) or nil,
+    shaftalphas = style.shaftalphas and
+      copy_array(style.shaftalphas) or nil,
     capstyle = style.capstyle,
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
     markerfacecolors = style.markerfacecolors and

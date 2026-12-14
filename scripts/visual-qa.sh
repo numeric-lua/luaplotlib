@@ -233,6 +233,12 @@ quiver_field_head_edges=$(grep -o 'class="polar-quiver-head"[^>]*stroke="#[0-9a-
   fail "$QUIVER should vary head outlines"
 grep -q 'class="polar-quiver-shaft"[^>]*stroke-linecap="square"' "$QUIVER" ||
   fail "$QUIVER should use square shaft caps"
+grep -q 'class="polar-quiver-shaft"[^>]*stroke-opacity="0.5"' "$QUIVER" ||
+  fail "$QUIVER should fade shafts independently"
+grep -q 'class="polar-quiver-head"[^>]*fill-opacity="0.6"' "$QUIVER" ||
+  fail "$QUIVER should fade head fills"
+grep -q 'class="polar-quiver-head"[^>]*stroke-opacity="0.7"' "$QUIVER" ||
+  fail "$QUIVER should fade head outlines"
 
 # Polar errorbars use Cartesian-parity per-point styling arrays.
 POLAR_ANNOT=examples/output/polar-annotations.svg
