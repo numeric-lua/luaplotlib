@@ -82,6 +82,13 @@ local function copy_style(style)
     hatches = style.hatches and copy_array(style.hatches) or nil,
     edgealphas = style.edgealphas and copy_array(style.edgealphas) or nil,
     valuecolors = style.valuecolors and copy_array(style.valuecolors) or nil,
+    valuehalocolor = style.valuehalocolor,
+    valuehalowidth = style.valuehalowidth or 2.5,
+    valuehaloalpha = style.valuehaloalpha or 1,
+    valuehalocolors = style.valuehalocolors and
+      copy_array(style.valuehalocolors) or nil,
+    valuehalowidths = style.valuehalowidths and
+      copy_array(style.valuehalowidths) or nil,
     linewidths = style.linewidths and copy_array(style.linewidths) or nil,
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     markerangle = style.markerangle or 0,

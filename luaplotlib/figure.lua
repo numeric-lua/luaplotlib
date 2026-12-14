@@ -360,6 +360,11 @@ local BAR_OPTIONS = {
   valuebackgroundalpha = true,
   valuebackgroundpad = true,
   valuebackgroundcorner = true,
+  valuehalocolor = true,
+  valuehalowidth = true,
+  valuehaloalpha = true,
+  valuehalocolors = true,
+  valuehalowidths = true,
   valuecolors = true,
   hatch = true,
   hatches = true,
@@ -5299,6 +5304,12 @@ function Figure:bar(labels_or_x, values, opts, ...)
     "bar edgealphas", util.check_alpha)
   local bar_valuecolors_series = parse_per_bar(opts.valuecolors,
     "bar valuecolors", util.check_color)
+  local bar_valuehalocolors_series = parse_per_bar(opts.valuehalocolors,
+    "bar valuehalocolors", util.check_color)
+  local bar_valuehalowidths_series = parse_per_bar(opts.valuehalowidths,
+    "bar valuehalowidths", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
 
   local bar_colors_series = nil
   if opts.bar_colors ~= nil then
@@ -5431,6 +5442,21 @@ function Figure:bar(labels_or_x, values, opts, ...)
   if opts.valuebackgroundcorner ~= nil then
     valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
       "bar valuebackgroundcorner", 0)
+  end
+  local valuehalocolor
+  if opts.valuehalocolor ~= nil then
+    valuehalocolor = util.check_color(opts.valuehalocolor,
+      "bar valuehalocolor")
+  end
+  local valuehalowidth = 2.5
+  if opts.valuehalowidth ~= nil then
+    valuehalowidth = util.check_number(opts.valuehalowidth,
+      "bar valuehalowidth", 0)
+  end
+  local valuehaloalpha = 1
+  if opts.valuehaloalpha ~= nil then
+    valuehaloalpha = util.check_alpha(opts.valuehaloalpha,
+      "bar valuehaloalpha")
   end
   local hatch = opts.hatch
   if hatch ~= nil then
@@ -5632,6 +5658,13 @@ function Figure:bar(labels_or_x, values, opts, ...)
     if bar_valuecolors_series ~= nil then
       style.valuecolors = bar_valuecolors_series[i]
     end
+    style.valuehalocolor = valuehalocolor
+    style.valuehalowidth = valuehalowidth
+    style.valuehaloalpha = valuehaloalpha
+    style.valuehalocolors = bar_valuehalocolors_series and
+      bar_valuehalocolors_series[i] or nil
+    style.valuehalowidths = bar_valuehalowidths_series and
+      bar_valuehalowidths_series[i] or nil
     styles[i] = style
   end
 

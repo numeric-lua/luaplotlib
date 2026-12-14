@@ -34,6 +34,8 @@ fig:bar({ 1, 2, 3, 4 }, { 3.2, 4.8, 2.6, 5.4 }, {
   valuerotation = -12,
   valuebackgroundcolor = "#f8fafc", valuebackgroundalpha = 0.9,
   valuebackgroundpad = 4, valuebackgroundcorner = 4,
+  valuehalocolors = { "#ffffff", "#fef3c7", "#dcfce7", "#dbeafe" },
+  valuehalowidths = { 1, 2, 3, 4 }, valuehaloalpha = 0.8,
   hatches = { "/", false, ".", false },
   linestyles = { "solid", "dashed", "dotted", "solid" },
   alphas = { 0.45, 0.65, 0.8, 0.95 },

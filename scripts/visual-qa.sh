@@ -2004,6 +2004,8 @@ grep -q 'class="bar-value-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.
   fail "$BAR_VALUES should back its value labels"
 grep -q 'class="bar-value"[^>]*transform="rotate(-12 ' "$BAR_VALUES" ||
   fail "$BAR_VALUES should rotate its value labels"
+grep -q 'class="bar-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.8"' "$BAR_VALUES" ||
+  fail "$BAR_VALUES should halo its value labels"
 bar_value_colors=$(grep -o 'class="bar-value"[^>]*fill="#[0-9a-f]*"' "$BAR_VALUES" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$bar_value_colors" -eq 4 ] ||

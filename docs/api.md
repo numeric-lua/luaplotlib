@@ -1458,6 +1458,11 @@ fig:bar({ "Q1", "Q2" }, {
 | `valuebackgroundalpha` | number in [0, 1] | `0.85` |
 | `valuebackgroundpad` | number ≥ 0, SVG user units | `3` |
 | `valuebackgroundcorner` | number ≥ 0, corner radius | `3` |
+| `valuehalocolor` | color string | no halo |
+| `valuehalowidth` | number ≥ 0 | `2.5` |
+| `valuehaloalpha` | number in [0, 1] | `1` |
+| `valuehalocolors` | per-bar halo colors | `valuehalocolor` |
+| `valuehalowidths` | per-bar halo widths | `valuehalowidth` |
 | `valuecolors` | fill colors (flat or one list per series) | `valuecolor` |
 | `hatches` | per-bar patterns, `"none"`, or `false` | `hatch` |
 | `linestyles` | per-bar outline styles | `"solid"` |
@@ -1480,7 +1485,9 @@ the left edge at x instead of centering there. `show_values` draws one label per
 `valuecolor`/`valuesize`/`valueweight` and positioned `valueoffset` units from
 the bar. `valueformat` may be a `string.format` pattern or a function. Flat per-bar lists apply to a single series; grouped/stacked bars accept one
 list per series. `hatches` entries may be `false` or `"none"`. Value-label rotation and
-background options are shared with `barh`. The series exposes `data-align`; scenes export `widths`, `bottom`, `align`, the per-bar
+background options are shared with `barh`; value labels also accept
+`valuehalocolor`/`valuehalowidth`/`valuehaloalpha` and per-bar
+`valuehalocolors`/`valuehalowidths`. The series exposes `data-align`; scenes export `widths`, `bottom`, `align`, the per-bar
 style arrays, and the value-label options. `linewidth` may be one value, a flat list
 with one value per bar, or one list per series; each value controls that bar's
 outline stroke without changing its fill or the automatic range. In grouped mode that width is shared by all series in a group,
