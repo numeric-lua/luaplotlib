@@ -156,6 +156,8 @@ polar_bar_value_bg_colors=$(grep -o 'class="polar-bar-value-background"[^>]*fill
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_bar_value_bg_colors" -ge 3 ] ||
   fail "$POLAR_BARS should vary value-label backgrounds"
+grep -q 'class="polar-bar-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.8"' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should halo its value labels"
 grep -q 'class="polar-bar"[^>]*stroke-dasharray="6 4"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should dash one bar outline"
 grep -q 'class="polar-bar"[^>]*stroke-dasharray="2 3"' "$POLAR_BARS" ||

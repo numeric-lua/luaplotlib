@@ -871,10 +871,15 @@ fig:polar_bar(theta, r, {
   valuebackgroundalphas = per_bar_bg_alphas,
   valuebackgroundpads = per_bar_bg_pads,
   valuebackgroundcorners = per_bar_bg_corners,
+  valuehalocolors = per_bar_halo_colors,
+  valuehalowidths = per_bar_halo_widths,
+  valuehaloalpha = 0.8,
 })
 ```
 
-`valueformat` accepts a `string.format` pattern or a function.
+`valueformat` accepts a `string.format` pattern or a function. Value labels
+accept `valuehalocolor`/`valuehalowidth`/`valuehaloalpha` and per-bar
+`valuehalocolors`/`valuehalowidths` text halos.
 
 Polar bar outlines and labels can also vary per bar:
 

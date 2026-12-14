@@ -97,6 +97,11 @@ local POLAR_BAR_OPTIONS = {
   valuebackgroundalphas = true,
   valuebackgroundpads = true,
   valuebackgroundcorners = true,
+  valuehalocolor = true,
+  valuehalowidth = true,
+  valuehaloalpha = true,
+  valuehalocolors = true,
+  valuehalowidths = true,
   degrees = true,
   theta_unit = true,
 }
@@ -2426,6 +2431,27 @@ function Figure:polar_bar(theta, r, opts)
     end
     return out
   end
+  local valuehalocolor
+  if opts.valuehalocolor ~= nil then
+    valuehalocolor = util.check_color(opts.valuehalocolor,
+      "polar bar valuehalocolor")
+  end
+  local valuehalowidth = 2.5
+  if opts.valuehalowidth ~= nil then
+    valuehalowidth = util.check_number(opts.valuehalowidth,
+      "polar bar valuehalowidth", 0)
+  end
+  local valuehaloalpha = 1
+  if opts.valuehaloalpha ~= nil then
+    valuehaloalpha = util.check_alpha(opts.valuehaloalpha,
+      "polar bar valuehaloalpha")
+  end
+  local valuehalocolors = per_bar_array(opts.valuehalocolors,
+    "valuehalocolors", util.check_color)
+  local valuehalowidths = per_bar_array(opts.valuehalowidths,
+    "valuehalowidths", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
   local valuerotations = per_bar_array(opts.valuerotations, "valuerotations",
     function(value, name) return util.check_number(value, name) end)
   local valuebackgroundcolors = per_bar_array(opts.valuebackgroundcolors,
@@ -2466,6 +2492,11 @@ function Figure:polar_bar(theta, r, opts)
     valuebackgroundalphas = valuebackgroundalphas,
     valuebackgroundpads = valuebackgroundpads,
     valuebackgroundcorners = valuebackgroundcorners,
+    valuehalocolor = valuehalocolor,
+    valuehalowidth = valuehalowidth,
+    valuehaloalpha = valuehaloalpha,
+    valuehalocolors = valuehalocolors,
+    valuehalowidths = valuehalowidths,
     style = style,
   }
   return self

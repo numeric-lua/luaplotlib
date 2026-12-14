@@ -43,6 +43,8 @@
 - `fig:polar_quiver` supports the same head/shaft opacity controls.
 - `fig:polar_streamplot` arrows accept `arrowcolor`, `arrowalpha`,
   `headwidth`, `headedgecolor`, and `headedgewidth`.
+- `fig:polar_bar` value labels accept `valuehalocolor`/`valuehalowidth`/
+  `valuehaloalpha` and per-bar `valuehalocolors`/`valuehalowidths`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

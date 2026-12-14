@@ -39,6 +39,7 @@ local edge_colors, line_widths, alphas = {}, {}, {}
 local line_styles, edge_alphas, value_colors = {}, {}, {}
 local value_rotations, value_bg_colors, value_bg_alphas = {}, {}, {}
 local value_bg_pads, value_bg_corners = {}, {}
+local value_halo_colors, value_halo_widths = {}, {}
 local bg_palette = { "#fef3c7", "#e0f2fe", "#ede9fe", "#dcfce7" }
 local palette = { "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728" }
 local edges = { "#0c4a6e", "#7c2d12", "#14532d", "#7f1d1d" }
@@ -57,6 +58,8 @@ for i = 1, sectors do
   value_bg_alphas[i] = 0.75 + 0.2 * ((i - 1) % 3) / 2
   value_bg_pads[i] = 1 + ((i - 1) % 3)
   value_bg_corners[i] = 1 + ((i - 1) % 4)
+  value_halo_colors[i] = "#ffffff"
+  value_halo_widths[i] = 1 + ((i - 1) % 3)
 end
 
 local fig = plt.figure({ width = 620, height = 620, dpi = 100 })
@@ -78,6 +81,8 @@ fig:polar_bar(theta, radius, {
   valuebackgroundalphas = value_bg_alphas,
   valuebackgroundpads = value_bg_pads,
   valuebackgroundcorners = value_bg_corners,
+  valuehalocolors = value_halo_colors, valuehalowidths = value_halo_widths,
+  valuehaloalpha = 0.8,
   valuecolor = "#1f2937",
   valuesize = 9,
   valueweight = "bold",

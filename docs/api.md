@@ -312,7 +312,9 @@ units. `valuerotation`, `valuebackgroundcolor`, `valuebackgroundalpha`,
 `valuebackgroundpad`, and `valuebackgroundcorner` rotate labels and add
 axis-aligned background boxes. Their plural forms `valuerotations`,
 `valuebackgroundcolors`, `valuebackgroundalphas`, `valuebackgroundpads`, and
-`valuebackgroundcorners` apply one value per bar. `linestyles` and `edgealphas` vary outlines per bar. Scenes export the
+`valuebackgroundcorners` apply one value per bar. Value labels accept text
+halos through `valuehalocolor`, `valuehalowidth`, `valuehaloalpha`, and
+per-bar `valuehalocolors`/`valuehalowidths`. `linestyles` and `edgealphas` vary outlines per bar. Scenes export the
 resolved style and label options. `degrees`/`theta_unit` are accepted as in `fig:polar`.
 
 ### `fig:polar_heatmap(values, opts)` / `fig:polar_pcolormesh(values, opts)`
@@ -2103,7 +2105,7 @@ includes, but is not limited to:
 - invalid stackplot per-series opacity, edge, width, style, or hatch arrays
 - invalid errorbar error styles/caps/opacity or per-point marker color/opacity/rotation arrays
 - invalid polar errorbar error styles/caps/opacity or marker color/opacity/rotation arrays
-- invalid polar bar value-label colors, sizes, weights, formats, opacity, or offsets
+- invalid polar bar value-label colors, sizes, weights, formats, opacity, offsets, backgrounds, or halos
 - invalid polar bar per-bar outline styles/opacity or label color arrays
 - invalid bar/barh error line styles or cap styles
 - invalid colorbar width/tick/title sizes or colors

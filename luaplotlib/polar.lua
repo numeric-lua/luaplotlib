@@ -733,10 +733,23 @@ local function render_bar(series, figure, cfg, geom, buf)
               series.valuebackgroundalphas[index] or
               series.valuebackgroundalpha or 0.85))
         end
+        local halo_color = series.valuehalocolors and
+          series.valuehalocolors[index] or series.valuehalocolor
+        local halo_width = series.valuehalowidths and
+          series.valuehalowidths[index] or series.valuehalowidth or 2.5
+        local halo_attr = ""
+        if halo_color ~= nil and halo_width > 0 then
+          local halo_opacity = (series.valuehaloalpha or 1) < 1 and
+            string.format(' stroke-opacity="%s"',
+              util.fmt(series.valuehaloalpha)) or ""
+          halo_attr = string.format(
+            ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
+            halo_color, util.fmt(halo_width), halo_opacity)
+        end
         buf[#buf + 1] = string.format(
-          '   <text class="polar-bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s%s%s>%s</text>',
+          '   <text class="polar-bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s%s%s%s>%s</text>',
           util.fmt(text_x), util.fmt(text_y), util.fmt(fontsize),
-          value_color, value_opacity, weight, transform,
+          value_color, value_opacity, weight, transform, halo_attr,
           util.escape_xml(label_text))
       end
     end
@@ -3820,6 +3833,13 @@ function M.to_scene(figure)
         copy_array(series.valuebackgroundpads) or nil
       copy.valuebackgroundcorners = series.valuebackgroundcorners and
         copy_array(series.valuebackgroundcorners) or nil
+      copy.valuehalocolor = series.valuehalocolor
+      copy.valuehalowidth = series.valuehalowidth or 2.5
+      copy.valuehaloalpha = series.valuehaloalpha or 1
+      copy.valuehalocolors = series.valuehalocolors and
+        copy_array(series.valuehalocolors) or nil
+      copy.valuehalowidths = series.valuehalowidths and
+        copy_array(series.valuehalowidths) or nil
     elseif series.kind == "errorbar" then
       copy.rerr = copy_array(series.rerr)
       if series.thetaerr ~= nil then

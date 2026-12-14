@@ -290,6 +290,7 @@ local test_files = {
   "test_quiver_head_opacity.lua",
   "test_polar_quiver_head_opacity.lua",
   "test_polar_streamplot_arrow_styles.lua",
+  "test_polar_bar_value_halo.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
