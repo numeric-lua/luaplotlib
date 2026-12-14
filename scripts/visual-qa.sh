@@ -578,6 +578,10 @@ do
     fail "$svg unexpectedly contains polar output"
   fi
 done
+grep -q '<rect[^>]*height="6"[^>]*fill="#0c4a6e" stroke="#0c4a6e" stroke-width="1"' examples/output/bars-stacked.svg ||
+  fail "bars-stacked should style its legend swatches"
+grep -q '<rect[^>]*height="14"[^>]*fill="#14532d" stroke="#14532d" stroke-width="3"' examples/output/bars-stacked.svg ||
+  fail "bars-stacked should vary legend swatch heights"
 
 # 3-D camera and per-series sizes are exposed structurally.
 AXES3D=examples/output/axes3d.svg
@@ -774,10 +778,10 @@ grep -q '<text[^>]*fill="#7f1d1d" fill-opacity="0.85"[^>]*>sin(x)</text>' "$LINE
   fail "$LINE should vary legend label colors"
 grep -q '<text[^>]*fill="#1e3a8a" fill-opacity="0.95"[^>]*>cos(x)</text>' "$LINE" ||
   fail "$LINE should vary legend label opacity"
-grep -q '<line[^>]*stroke="#1f77b4"[^>]*stroke-opacity="0.7"' "$LINE" ||
-  fail "$LINE should vary legend handle opacity"
-grep -q '<line[^>]*stroke="#ff7f0e"[^>]*stroke-opacity="0.9"' "$LINE" ||
-  fail "$LINE should style second legend handle opacity"
+grep -q '<line[^>]*stroke="#7c2d12" stroke-width="3" stroke-linecap="round" stroke-opacity="0.7"' "$LINE" ||
+  fail "$LINE should style first legend swatch"
+grep -q '<line[^>]*stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-opacity="0.9"' "$LINE" ||
+  fail "$LINE should vary legend swatch color and line width"
 grep -q 'class="title"[^>]*font-style="italic" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should italicize and fade its title"
 grep -q 'class="title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.9"' "$LINE" ||
@@ -792,8 +796,6 @@ grep -q 'class="ylabel"[^>]*font-style="italic" fill-opacity="0.8"' "$LINE" ||
   fail "$LINE should italicize its y label"
 grep -q 'font-style="italic"[^>]*>sin(x)</text>' "$LINE" ||
   fail "$LINE should italicize its legend labels"
-grep -q 'stroke="#1f77b4" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"' "$LINE" ||
-  fail "$LINE should widen and fade its legend handles"
 marker_line=$(grep -o '<circle class="marker"[^>]*/>' "$LINE" | head -1)
 [ -n "$marker_line" ] || fail "$LINE has no circle markers"
 printf '%s\n' "$marker_line" | grep -q 'fill="#ffffff"' ||

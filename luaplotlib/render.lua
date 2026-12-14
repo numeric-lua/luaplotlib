@@ -604,7 +604,11 @@ end
 local function swatch(buf, kind, color, x, y, length, opts, entry_index)
   length = length or 20
   opts = opts or {}
-  local height = opts.handleheight or 9
+  if opts.handlecolors and entry_index then
+    color = opts.handlecolors[entry_index] or color
+  end
+  local height = opts.handleheights and entry_index and
+    opts.handleheights[entry_index] or opts.handleheight or 9
   local alpha = opts.handlealphas and entry_index and
     opts.handlealphas[entry_index] or opts.handlealpha or 1
   local fill_opacity = alpha < 1 and
@@ -615,14 +619,16 @@ local function swatch(buf, kind, color, x, y, length, opts, entry_index)
     opts.handleedgealphas[entry_index] or opts.handleedgealpha or alpha
   local edge_opacity = edge_alpha < 1 and
     string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-  local edge = opts.handleedgecolor
+  local edge = opts.handleedgecolors and entry_index and
+    opts.handleedgecolors[entry_index] or opts.handleedgecolor
   local edge_width = opts.handleedgewidths and entry_index and
     opts.handleedgewidths[entry_index] or opts.handleedgewidth or 1
   local rect_edge = edge ~= nil and
     string.format(' stroke="%s" stroke-width="%s"%s', edge,
       util.fmt(edge_width), edge_opacity) or ""
   if kind == "scatter" then
-    local radius = opts.handlemarkersize or 4
+    local radius = opts.handlemarkersizes and entry_index and
+      opts.handlemarkersizes[entry_index] or opts.handlemarkersize or 4
     local outline = edge ~= nil and
       string.format(' stroke="%s" stroke-width="%s"%s', edge,
         util.fmt(edge_width), edge_opacity) or ""
@@ -638,7 +644,8 @@ local function swatch(buf, kind, color, x, y, length, opts, entry_index)
       util.fmt(x), util.fmt(y - height / 2), util.fmt(length),
       util.fmt(height), color, fill_opacity, rect_edge)
   elseif kind == "quiver" then
-    local width = opts.handlelinewidth or 2
+    local width = opts.handlelinewidths and entry_index and
+      opts.handlelinewidths[entry_index] or opts.handlelinewidth or 2
     buf[#buf + 1] = string.format(
       '  <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
       util.fmt(x), util.fmt(y), util.fmt(x + length * 0.7), util.fmt(y),
@@ -649,7 +656,8 @@ local function swatch(buf, kind, color, x, y, length, opts, entry_index)
       util.fmt(y - 3.5), util.fmt(x + length * 0.65), util.fmt(y + 3.5),
       color, fill_opacity)
   else
-    local width = opts.handlelinewidth or 2.5
+    local width = opts.handlelinewidths and entry_index and
+      opts.handlelinewidths[entry_index] or opts.handlelinewidth or 2.5
     buf[#buf + 1] = string.format(
       '  <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
       util.fmt(x), util.fmt(y), util.fmt(x + length), util.fmt(y), color,

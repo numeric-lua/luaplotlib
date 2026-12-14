@@ -56,6 +56,8 @@
   `labelbackgroundedgewidths` and `pctbackgroundedgewidths`.
 - `fig:legend` accepts per-entry `labelcolors`, `labelalphas`, `handlealphas`,
   `handleedgealphas`, and `handleedgewidths`.
+- `fig:legend` accepts per-entry `handlecolors`, `handleedgecolors`,
+  `handlemarkersizes`, `handlelinewidths`, and `handleheights`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

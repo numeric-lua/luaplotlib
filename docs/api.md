@@ -1931,8 +1931,10 @@ paint-order halos with shared `haloalpha`; `labelhalocolors`,
 `labelhalowidths`, and `labelhaloalphas` override label halo styles per entry,
 and `labelbackgroundedgewidths` varies label box outlines per entry.
 `labelcolors`/`labelalphas` style label fill and opacity per entry;
-`handlealphas`, `handleedgealphas`, and `handleedgewidths` style swatch
-opacity and outlines per entry.
+`handlealphas`, `handlecolors`, `handleedgecolors`, `handlemarkersizes`,
+`handlelinewidths`, `handleheights`, `handleedgealphas`, and
+`handleedgewidths` style swatch opacity, colors, geometry, and outlines per
+entry.
 `borderpad` expands the frame around its contents, `handlelength` sets the
 swatch length, and `fontsize` scales labels and frame geometry on Cartesian and
 polar legends. `fontweight` styles entry labels; `title_fontweight` and

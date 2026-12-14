@@ -456,6 +456,16 @@ function M.from_figure(figure)
       labelalphas = opts.labelalphas and copy_array(opts.labelalphas) or nil,
       handlealphas = opts.handlealphas and
         copy_array(opts.handlealphas) or nil,
+      handlecolors = opts.handlecolors and
+        copy_array(opts.handlecolors) or nil,
+      handleedgecolors = opts.handleedgecolors and
+        copy_array(opts.handleedgecolors) or nil,
+      handlemarkersizes = opts.handlemarkersizes and
+        copy_array(opts.handlemarkersizes) or nil,
+      handlelinewidths = opts.handlelinewidths and
+        copy_array(opts.handlelinewidths) or nil,
+      handleheights = opts.handleheights and
+        copy_array(opts.handleheights) or nil,
       handleedgealphas = opts.handleedgealphas and
         copy_array(opts.handleedgealphas) or nil,
       handleedgewidths = opts.handleedgewidths and

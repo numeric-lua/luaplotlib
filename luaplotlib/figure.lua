@@ -10660,6 +10660,11 @@ function Figure:legend(opts)
       labelalpha = true,
       labelalphas = true,
       handlealphas = true,
+      handlecolors = true,
+      handleedgecolors = true,
+      handlemarkersizes = true,
+      handlelinewidths = true,
+      handleheights = true,
       handleedgealphas = true,
       handleedgewidths = true,
       labelbackgroundcolor = true,
@@ -10891,6 +10896,22 @@ function Figure:legend(opts)
       "handleedgewidths", function(value, name)
         return util.check_number(value, name, 0)
       end)
+    local handlecolors = legend_label_array(opts.handlecolors,
+      "handlecolors", util.check_color)
+    local handleedgecolors = legend_label_array(opts.handleedgecolors,
+      "handleedgecolors", util.check_color)
+    local handlemarkersizes = legend_label_array(opts.handlemarkersizes,
+      "handlemarkersizes", function(value, name)
+        return util.check_number(value, name, 0)
+      end)
+    local handlelinewidths = legend_label_array(opts.handlelinewidths,
+      "handlelinewidths", function(value, name)
+        return util.check_number(value, name, 0)
+      end)
+    local handleheights = legend_label_array(opts.handleheights,
+      "handleheights", function(value, name)
+        return util.check_number(value, name, 0)
+      end)
     local labelhalocolors = legend_label_array(opts.labelhalocolors,
       "labelhalocolors", util.check_color)
     local labelhalowidths = legend_label_array(opts.labelhalowidths,
@@ -11055,6 +11076,11 @@ function Figure:legend(opts)
       labelalpha = labelalpha,
       labelalphas = labelalphas,
       handlealphas = handlealphas,
+      handlecolors = handlecolors,
+      handleedgecolors = handleedgecolors,
+      handlemarkersizes = handlemarkersizes,
+      handlelinewidths = handlelinewidths,
+      handleheights = handleheights,
       handleedgealphas = handleedgealphas,
       handleedgewidths = handleedgewidths,
       labelbackgroundcolor = labelbackgroundcolor,

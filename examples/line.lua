@@ -145,7 +145,11 @@ fig:legend({
   handlelinewidth = 4,
   handlealpha = 0.8,
   handlealphas = { 0.7, 0.9 },
+  handlecolors = { "#7c2d12", "#1d4ed8" },
+  handlelinewidths = { 3, 5 },
+  handleheights = { 6, 12 },
   handleedgecolor = "#0f172a",
+  handleedgecolors = { "#7c2d12", "#1d4ed8" },
   handleedgealphas = { 0.6, 0.8 },
   handleedgewidths = { 1, 2 },
 })

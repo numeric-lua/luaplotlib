@@ -72,7 +72,14 @@ stacked:title("luaplotlib: stacked bars with a negative series")
 stacked:xlabel("quarter")
 stacked:ylabel("revenue")
 stacked:grid(true)
-stacked:legend({ loc = "upper left" })
+stacked:legend({
+  loc = "upper left",
+  handlecolors = { "#0c4a6e", "#7c2d12", "#14532d" },
+  handleedgecolor = "#0f172a",
+  handleedgecolors = { "#0c4a6e", "#7c2d12", "#14532d" },
+  handleheights = { 6, 10, 14 },
+  handleedgewidths = { 1, 2, 3 },
+})
 local stacked_path = outdir .. "/bars-stacked.svg"
 stacked:savefig(stacked_path)
 print("wrote " .. stacked_path)
