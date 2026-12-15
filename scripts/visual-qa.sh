@@ -1019,6 +1019,8 @@ grep -q 'class="hist-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-wid
   fail "$HIST_BIN should halo bin values"
 grep -q 'class="hist-value"[^>]*stroke-width="5" stroke-opacity="0.4"' "$HIST_BIN" ||
   fail "$HIST_BIN should vary bin halo opacity"
+grep -q 'class="hist-value-background"[^>]*stroke="#047857" stroke-width="5" stroke-opacity="0.75"' "$HIST_BIN" ||
+  fail "$HIST_BIN should vary value-box outlines"
 grep -q 'class="hist-value-background"[^>]*rx="2" fill="#fef3c7" fill-opacity="0.8"' "$HIST_BIN" ||
   fail "$HIST_BIN should back bin values"
 hist_value_bg_colors=$(grep -o 'class="hist-value-background"[^>]*fill="[^"]*"' "$HIST_BIN" |

@@ -1938,8 +1938,22 @@ local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
       series.valuebackgroundpads[bin_index] or series.valuebackgroundpad or 3
     local width = #text * fontsize * 0.62
     local left = anchor == "middle" and x - width / 2 - pad or x - pad
+    local edge_color = series.valuebackgroundedgecolors and
+      series.valuebackgroundedgecolors[bin_index] or
+      series.valuebackgroundedgecolor
+    local bg_edge = ""
+    if edge_color ~= nil then
+      local edge_width = series.valuebackgroundedgewidths and
+        series.valuebackgroundedgewidths[bin_index] or
+        series.valuebackgroundedgewidth or 1
+      local edge_alpha = series.valuebackgroundedgealpha or 1
+      local edge_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+      bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
+        edge_color, util.fmt(edge_width), edge_opacity)
+    end
     buf[#buf + 1] = string.format(
-      '   <rect class="hist-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+      '   <rect class="hist-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
       util.fmt(left), util.fmt(y - fontsize + 2 - pad),
       util.fmt(width + 2 * pad), util.fmt(fontsize + 2 * pad),
       util.fmt(series.valuebackgroundcorners and
@@ -1948,7 +1962,7 @@ local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
       background_color,
       util.fmt(series.valuebackgroundalphas and
         series.valuebackgroundalphas[bin_index] or
-        series.valuebackgroundalpha or 0.85), transform)
+        series.valuebackgroundalpha or 0.85), bg_edge, transform)
   end
   local weight = (series.valueweight or "normal") ~= "normal" and
     string.format(' font-weight="%s"', series.valueweight) or ""

@@ -75,6 +75,9 @@
 - Cartesian titles and axis labels, `tick_label_style`, and
   `polar_axes_style` ticks accept outline opacity options using the existing
   `backgroundedgealpha`/`tick_backgroundedgealpha` names.
+- `fig:hist` value-label boxes accept `valuebackgroundedgecolor`,
+  `valuebackgroundedgewidth`, `valuebackgroundedgealpha`, and per-bin
+  `valuebackgroundedgecolors`/`valuebackgroundedgewidths`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

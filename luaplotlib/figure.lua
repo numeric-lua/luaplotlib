@@ -321,6 +321,11 @@ local HIST_OPTIONS = {
   valuehalocolors = true,
   valuehalowidths = true,
   valuehaloalphas = true,
+  valuebackgroundedgecolor = true,
+  valuebackgroundedgewidth = true,
+  valuebackgroundedgealpha = true,
+  valuebackgroundedgecolors = true,
+  valuebackgroundedgewidths = true,
 }
 
 local HIST2D_OPTIONS = {
@@ -4460,6 +4465,21 @@ function Figure:hist(values, opts)
     valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
       "hist valuebackgroundcorner", 0)
   end
+  local valuebackgroundedgecolor
+  if opts.valuebackgroundedgecolor ~= nil then
+    valuebackgroundedgecolor = util.check_color(
+      opts.valuebackgroundedgecolor, "hist valuebackgroundedgecolor")
+  end
+  local valuebackgroundedgewidth = 1
+  if opts.valuebackgroundedgewidth ~= nil then
+    valuebackgroundedgewidth = util.check_number(
+      opts.valuebackgroundedgewidth, "hist valuebackgroundedgewidth", 0)
+  end
+  local valuebackgroundedgealpha = 1
+  if opts.valuebackgroundedgealpha ~= nil then
+    valuebackgroundedgealpha = util.check_alpha(
+      opts.valuebackgroundedgealpha, "hist valuebackgroundedgealpha")
+  end
   local valuehalocolor
   if opts.valuehalocolor ~= nil then
     valuehalocolor = util.check_color(opts.valuehalocolor,
@@ -4501,6 +4521,12 @@ function Figure:hist(values, opts)
     "valuebackgroundcorners", function(value, name)
       return util.check_number(value, name, 0)
     end)
+  local valuebackgroundedgecolors = per_bin_array(
+    opts.valuebackgroundedgecolors, "valuebackgroundedgecolors",
+    util.check_color)
+  local valuebackgroundedgewidths = per_bin_array(
+    opts.valuebackgroundedgewidths, "valuebackgroundedgewidths",
+    function(value, name) return util.check_number(value, name, 0) end)
   local valuehalocolors = per_bin_array(opts.valuehalocolors,
     "valuehalocolors", util.check_color)
   local valuehalowidths = per_bin_array(opts.valuehalowidths,
@@ -4544,6 +4570,11 @@ function Figure:hist(values, opts)
     valuebackgroundalphas = valuebackgroundalphas,
     valuebackgroundpads = valuebackgroundpads,
     valuebackgroundcorners = valuebackgroundcorners,
+    valuebackgroundedgecolor = valuebackgroundedgecolor,
+    valuebackgroundedgewidth = valuebackgroundedgewidth,
+    valuebackgroundedgealpha = valuebackgroundedgealpha,
+    valuebackgroundedgecolors = valuebackgroundedgecolors,
+    valuebackgroundedgewidths = valuebackgroundedgewidths,
     valuehalocolor = valuehalocolor,
     valuehalowidth = valuehalowidth,
     valuehaloalpha = valuehaloalpha,

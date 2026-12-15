@@ -851,6 +851,11 @@ Draw a histogram as adjacent filled rectangles.
 | `valuebackgroundalphas` | one opacity per bin | `valuebackgroundalpha` |
 | `valuebackgroundpads` | one padding per bin | `valuebackgroundpad` |
 | `valuebackgroundcorners` | one corner radius per bin | `valuebackgroundcorner` |
+| `valuebackgroundedgecolor` | color string | no outline |
+| `valuebackgroundedgewidth` | number ≥ 0 | `1` |
+| `valuebackgroundedgealpha` | number in [0, 1] | `1` |
+| `valuebackgroundedgecolors` | one outline color per bin | `valuebackgroundedgecolor` |
+| `valuebackgroundedgewidths` | one outline width per bin | `valuebackgroundedgewidth` |
 | `valuehalocolor` | color string | no halo |
 | `valuehalowidth` | number ≥ 0 | `2.5` |
 | `valuehaloalpha` | number in [0, 1] | `1` |
@@ -883,7 +888,10 @@ axis ranges swapped accordingly.
 step histograms. Value labels accept rotation and background boxes through the
 `valuebackground*` options; the plural forms apply one value per bin. Value
 labels also accept `valuehalocolor`/`valuehalowidth`/`valuehaloalpha` and
-per-bin `valuehalocolors`/`valuehalowidths` halos. Scenes export `show_values`, `valuecolor`, `valuesize`,
+per-bin `valuehalocolors`/`valuehalowidths` halos; value-label boxes also
+accept outlines through `valuebackgroundedgecolor`,
+`valuebackgroundedgewidth`, `valuebackgroundedgealpha`, and per-bin
+`valuebackgroundedgecolors`/`valuebackgroundedgewidths`. Scenes export `show_values`, `valuecolor`, `valuesize`,
 `valueweight`, and `valueformat`. `hatches` entries may be `false` or `"none"` to disable the
 pattern for that bin.
 `histtype = "bar"` is the existing adjacent-rectangle rendering. `"step"`
