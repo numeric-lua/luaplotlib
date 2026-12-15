@@ -78,6 +78,8 @@
 - `fig:hist` value-label boxes accept `valuebackgroundedgecolor`,
   `valuebackgroundedgewidth`, `valuebackgroundedgealpha`, and per-bin
   `valuebackgroundedgecolors`/`valuebackgroundedgewidths`.
+- `fig:polar_bar` value-label boxes support the same outline controls with
+  per-bar arrays.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

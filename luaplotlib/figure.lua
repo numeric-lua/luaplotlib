@@ -97,6 +97,11 @@ local POLAR_BAR_OPTIONS = {
   valuebackgroundalphas = true,
   valuebackgroundpads = true,
   valuebackgroundcorners = true,
+  valuebackgroundedgecolor = true,
+  valuebackgroundedgewidth = true,
+  valuebackgroundedgealpha = true,
+  valuebackgroundedgecolors = true,
+  valuebackgroundedgewidths = true,
   valuehalocolor = true,
   valuehalowidth = true,
   valuehaloalpha = true,
@@ -2460,6 +2465,21 @@ function Figure:polar_bar(theta, r, opts)
     valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
       "polar bar valuebackgroundcorner", 0)
   end
+  local valuebackgroundedgecolor
+  if opts.valuebackgroundedgecolor ~= nil then
+    valuebackgroundedgecolor = util.check_color(
+      opts.valuebackgroundedgecolor, "polar bar valuebackgroundedgecolor")
+  end
+  local valuebackgroundedgewidth = 1
+  if opts.valuebackgroundedgewidth ~= nil then
+    valuebackgroundedgewidth = util.check_number(
+      opts.valuebackgroundedgewidth, "polar bar valuebackgroundedgewidth", 0)
+  end
+  local valuebackgroundedgealpha = 1
+  if opts.valuebackgroundedgealpha ~= nil then
+    valuebackgroundedgealpha = util.check_alpha(
+      opts.valuebackgroundedgealpha, "polar bar valuebackgroundedgealpha")
+  end
   local function per_bar_array(value, name, checker)
     if value == nil then return nil end
     if type(value) ~= "table" or #value ~= #tv then
@@ -2509,6 +2529,12 @@ function Figure:polar_bar(theta, r, opts)
     "valuebackgroundcorners", function(value, name)
       return util.check_number(value, name, 0)
     end)
+  local valuebackgroundedgecolors = per_bar_array(
+    opts.valuebackgroundedgecolors, "valuebackgroundedgecolors",
+    util.check_color)
+  local valuebackgroundedgewidths = per_bar_array(
+    opts.valuebackgroundedgewidths, "valuebackgroundedgewidths",
+    function(value, name) return util.check_number(value, name, 0) end)
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
@@ -2535,6 +2561,11 @@ function Figure:polar_bar(theta, r, opts)
     valuebackgroundalphas = valuebackgroundalphas,
     valuebackgroundpads = valuebackgroundpads,
     valuebackgroundcorners = valuebackgroundcorners,
+    valuebackgroundedgecolor = valuebackgroundedgecolor,
+    valuebackgroundedgewidth = valuebackgroundedgewidth,
+    valuebackgroundedgealpha = valuebackgroundedgealpha,
+    valuebackgroundedgecolors = valuebackgroundedgecolors,
+    valuebackgroundedgewidths = valuebackgroundedgewidths,
     valuehalocolor = valuehalocolor,
     valuehalowidth = valuehalowidth,
     valuehaloalpha = valuehaloalpha,

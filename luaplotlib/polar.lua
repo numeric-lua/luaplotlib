@@ -720,8 +720,22 @@ local function render_bar(series, figure, cfg, geom, buf)
             series.valuebackgroundpad or 3
           local box_width = #label_text * fontsize * 0.62
           local box_height = fontsize
+          local edge_color = series.valuebackgroundedgecolors and
+            series.valuebackgroundedgecolors[index] or
+            series.valuebackgroundedgecolor
+          local bg_edge = ""
+          if edge_color ~= nil then
+            local edge_width = series.valuebackgroundedgewidths and
+              series.valuebackgroundedgewidths[index] or
+              series.valuebackgroundedgewidth or 1
+            local edge_alpha = series.valuebackgroundedgealpha or 1
+            local edge_opacity = edge_alpha < 1 and
+              string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+            bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
+              edge_color, util.fmt(edge_width), edge_opacity)
+          end
           buf[#buf + 1] = string.format(
-            '   <rect class="polar-bar-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"/>',
+            '   <rect class="polar-bar-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
             util.fmt(text_x - box_width / 2 - pad),
             util.fmt(text_y - box_height + 2 - pad),
             util.fmt(box_width + 2 * pad), util.fmt(box_height + 2 * pad),
@@ -731,7 +745,7 @@ local function render_bar(series, figure, cfg, geom, buf)
             background_color,
             util.fmt(series.valuebackgroundalphas and
               series.valuebackgroundalphas[index] or
-              series.valuebackgroundalpha or 0.85))
+              series.valuebackgroundalpha or 0.85), bg_edge)
         end
         local halo_color = series.valuehalocolors and
           series.valuehalocolors[index] or series.valuehalocolor
@@ -4001,6 +4015,13 @@ function M.to_scene(figure)
         copy_array(series.valuebackgroundpads) or nil
       copy.valuebackgroundcorners = series.valuebackgroundcorners and
         copy_array(series.valuebackgroundcorners) or nil
+      copy.valuebackgroundedgecolor = series.valuebackgroundedgecolor
+      copy.valuebackgroundedgewidth = series.valuebackgroundedgewidth or 1
+      copy.valuebackgroundedgealpha = series.valuebackgroundedgealpha or 1
+      copy.valuebackgroundedgecolors = series.valuebackgroundedgecolors and
+        copy_array(series.valuebackgroundedgecolors) or nil
+      copy.valuebackgroundedgewidths = series.valuebackgroundedgewidths and
+        copy_array(series.valuebackgroundedgewidths) or nil
       copy.valuehalocolor = series.valuehalocolor
       copy.valuehalowidth = series.valuehalowidth or 2.5
       copy.valuehaloalpha = series.valuehaloalpha or 1

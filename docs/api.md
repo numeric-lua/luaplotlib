@@ -322,7 +322,10 @@ axis-aligned background boxes. Their plural forms `valuerotations`,
 `valuebackgroundcolors`, `valuebackgroundalphas`, `valuebackgroundpads`, and
 `valuebackgroundcorners` apply one value per bar. Value labels accept text
 halos through `valuehalocolor`, `valuehalowidth`, `valuehaloalpha`, and
-per-bar `valuehalocolors`/`valuehalowidths`/`valuehaloalphas`. `linestyles` and `edgealphas` vary outlines per bar. Scenes export the
+per-bar `valuehalocolors`/`valuehalowidths`/`valuehaloalphas`. Value boxes
+accept outlines through `valuebackgroundedgecolor`,
+`valuebackgroundedgewidth`, `valuebackgroundedgealpha`, and per-bar
+`valuebackgroundedgecolors`/`valuebackgroundedgewidths`. `linestyles` and `edgealphas` vary outlines per bar. Scenes export the
 resolved style and label options. `degrees`/`theta_unit` are accepted as in `fig:polar`.
 
 ### `fig:polar_heatmap(values, opts)` / `fig:polar_pcolormesh(values, opts)`
