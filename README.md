@@ -955,12 +955,15 @@ fig:legend({
   labelbackgroundcorners = { 2, 3 },
   labelbackgroundedgecolors = { "#b45309", "#1d4ed8" },
   labelbackgroundedgewidths = { 1, 2 },
+  labelbackgroundedgealpha = 0.8,
+  labelbackgroundedgealphas = { 0.6, 0.9 },
   labelhalocolors = { "#ffffff", "#cbd5e1" },
   labelhalowidths = { 2, 3 },
   labelcolors = { "#7f1d1d", "#1e3a8a" },
   labelalphas = { 0.85, 0.95 },
   labelhaloalphas = per_entry_halo_alphas,
-  titlehalocolor = "#ffffff", titlehalowidth = 2, haloalpha = 0.9,
+  titlehalocolor = "#ffffff", titlehalowidth = 2, titlehaloalpha = 0.85,
+  haloalpha = 0.9,
   handlealphas = { 0.7, 0.9 },
   handlecolors = { "#7c2d12", "#1d4ed8" },
   handlelinewidths = { 3, 5 },
@@ -1171,7 +1174,8 @@ fig:colorbar_style({
   tickrotations = per_tick_rotations,
   labelpads = per_tick_label_pads,
   tickhalocolor = "#ffffff", tickhalowidth = 1.5,
-  titlehalocolor = "#ffffff", titlehalowidth = 2, haloalpha = 0.9,
+  titlehalocolor = "#ffffff", titlehalowidth = 2, titlehaloalpha = 0.85,
+  tickhaloalpha = 0.75, haloalpha = 0.9,
 })
 ```
 

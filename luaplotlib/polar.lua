@@ -2216,7 +2216,8 @@ local function render_colorbar(figure, geom, buf)
       cb.tickhalowidths[tick_index] or cb.tickhalowidth or 2.5
     if halo_color ~= nil and halo_width > 0 then
       local halo_alpha = cb.tickhaloalphas and
-        cb.tickhaloalphas[tick_index] or cb.haloalpha or 1
+        cb.tickhaloalphas[tick_index] or cb.tickhaloalpha or
+        cb.haloalpha or 1
       local halo_opacity = halo_alpha < 1 and
         string.format(' stroke-opacity="%s"', util.fmt(halo_alpha)) or ""
       tick_halo_attr = string.format(
@@ -2292,8 +2293,9 @@ local function render_colorbar(figure, geom, buf)
     end
     local title_halo_attr = ""
     if cb.titlehalocolor ~= nil and (cb.titlehalowidth or 2.5) > 0 then
-      local halo_opacity = (cb.haloalpha or 1) < 1 and
-        string.format(' stroke-opacity="%s"', util.fmt(cb.haloalpha)) or ""
+      local halo_alpha = cb.titlehaloalpha or cb.haloalpha or 1
+      local halo_opacity = halo_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(halo_alpha)) or ""
       title_halo_attr = string.format(
         ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
         cb.titlehalocolor, util.fmt(cb.titlehalowidth or 2.5), halo_opacity)
@@ -3179,7 +3181,8 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
     end
     local title_style = (opts.title_fontstyle or "normal") ~= "normal" and
       string.format(' font-style="%s"', opts.title_fontstyle) or ""
-    local title_halo = text_halo(opts.titlehalocolor, opts.titlehalowidth)
+    local title_halo = text_halo(opts.titlehalocolor, opts.titlehalowidth,
+      opts.titlehaloalpha or opts.haloalpha)
     buf[#buf + 1] = string.format(
       '   <text class="legend-title" x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s"%s%s%s text-anchor="%s">%s</text>',
       util.fmt(title_x),
@@ -3213,8 +3216,13 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
         local edge_width = opts.labelbackgroundedgewidths and
           opts.labelbackgroundedgewidths[entry_index] or
           opts.labelbackgroundedgewidth or 1
-        edge = string.format(' stroke="%s" stroke-width="%s"',
-          edge_color, util.fmt(edge_width))
+        local edge_alpha = opts.labelbackgroundedgealphas and
+          opts.labelbackgroundedgealphas[entry_index] or
+          opts.labelbackgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s',
+          edge_color, util.fmt(edge_width), edge_opacity)
       end
       local alpha = opts.labelbackgroundalphas and
         opts.labelbackgroundalphas[entry_index] or opts.labelbackgroundalpha or 0.9
@@ -3693,8 +3701,10 @@ function M.to_scene(figure)
         copy_array((figure._colorbar_style or {}).labelpads) or nil,
       titlehalocolor = (figure._colorbar_style or {}).titlehalocolor,
       titlehalowidth = (figure._colorbar_style or {}).titlehalowidth or 2.5,
+      titlehaloalpha = (figure._colorbar_style or {}).titlehaloalpha or 1,
       tickhalocolor = (figure._colorbar_style or {}).tickhalocolor,
       tickhalowidth = (figure._colorbar_style or {}).tickhalowidth or 2.5,
+      tickhaloalpha = (figure._colorbar_style or {}).tickhaloalpha or 1,
       haloalpha = (figure._colorbar_style or {}).haloalpha or 1,
       framealpha = (figure._colorbar_style or {}).framealpha or 1,
       ticklength = (figure._colorbar_style or {}).ticklength or 4,
@@ -3836,6 +3846,9 @@ function M.to_scene(figure)
         copy_array(opts.labelbackgroundedgecolors) or nil,
       labelbackgroundedgewidths = opts.labelbackgroundedgewidths and
         copy_array(opts.labelbackgroundedgewidths) or nil,
+      labelbackgroundedgealpha = opts.labelbackgroundedgealpha or 1,
+      labelbackgroundedgealphas = opts.labelbackgroundedgealphas and
+        copy_array(opts.labelbackgroundedgealphas) or nil,
       labelhalocolor = opts.labelhalocolor,
       labelhalowidth = opts.labelhalowidth or 2.5,
       labelhalocolors = opts.labelhalocolors and
@@ -3846,6 +3859,7 @@ function M.to_scene(figure)
         copy_array(opts.labelhaloalphas) or nil,
       titlehalocolor = opts.titlehalocolor,
       titlehalowidth = opts.titlehalowidth or 2.5,
+      titlehaloalpha = opts.titlehaloalpha or opts.haloalpha or 1,
       haloalpha = opts.haloalpha or 1,
       framelinewidth = opts.framelinewidth or 1,
       titlecolor = opts.titlecolor or "#222222",

@@ -9962,8 +9962,9 @@ function Figure:colorbar_style(opts)
     tickbackgroundpads = true, tickbackgroundcorners = true,
     tickbackgroundedgecolors = true, tickbackgroundedgewidths = true,
     tickbackgroundedgealphas = true,
-    titlehalocolor = true, titlehalowidth = true,
-    tickhalocolor = true, tickhalowidth = true, haloalpha = true,
+    titlehalocolor = true, titlehalowidth = true, titlehaloalpha = true,
+    tickhalocolor = true, tickhalowidth = true, tickhaloalpha = true,
+    haloalpha = true,
     tickhalocolors = true, tickhalowidths = true, tickhaloalphas = true,
     tickcolors = true, tickalphas = true, ticklengths = true,
     tickrotations = true, labelpads = true,
@@ -10215,6 +10216,10 @@ function Figure:colorbar_style(opts)
     self._colorbar_style.titlehalowidth = util.check_number(
       opts.titlehalowidth, "colorbar titlehalowidth", 0)
   end
+  if opts.titlehaloalpha ~= nil then
+    self._colorbar_style.titlehaloalpha = util.check_alpha(opts.titlehaloalpha,
+      "colorbar titlehaloalpha")
+  end
   if opts.tickhalocolor ~= nil then
     self._colorbar_style.tickhalocolor = util.check_color(
       opts.tickhalocolor, "colorbar tickhalocolor")
@@ -10222,6 +10227,10 @@ function Figure:colorbar_style(opts)
   if opts.tickhalowidth ~= nil then
     self._colorbar_style.tickhalowidth = util.check_number(
       opts.tickhalowidth, "colorbar tickhalowidth", 0)
+  end
+  if opts.tickhaloalpha ~= nil then
+    self._colorbar_style.tickhaloalpha = util.check_alpha(opts.tickhaloalpha,
+      "colorbar tickhaloalpha")
   end
   if opts.haloalpha ~= nil then
     self._colorbar_style.haloalpha = util.check_alpha(opts.haloalpha,
@@ -10986,6 +10995,8 @@ function Figure:legend(opts)
       labelbackgroundcorner = true,
       labelbackgroundedgecolor = true,
       labelbackgroundedgewidth = true,
+      labelbackgroundedgealpha = true,
+      labelbackgroundedgealphas = true,
       labelbackgroundcolors = true,
       labelbackgroundalphas = true,
       labelbackgroundpads = true,
@@ -10999,6 +11010,7 @@ function Figure:legend(opts)
       labelhaloalphas = true,
       titlehalocolor = true,
       titlehalowidth = true,
+      titlehaloalpha = true,
       haloalpha = true,
       framelinewidth = true,
       framelinestyle = true,
@@ -11157,6 +11169,12 @@ function Figure:legend(opts)
       labelbackgroundedgewidth = util.check_number(
         opts.labelbackgroundedgewidth, "legend labelbackgroundedgewidth", 0)
     end
+    local labelbackgroundedgealpha =
+      self._legend_opts.labelbackgroundedgealpha or 1
+    if opts.labelbackgroundedgealpha ~= nil then
+      labelbackgroundedgealpha = util.check_alpha(
+        opts.labelbackgroundedgealpha, "legend labelbackgroundedgealpha")
+    end
     local legend_entries = 0
     local function count_legend_entries(series_list)
       if series_list == nil then return end
@@ -11198,6 +11216,9 @@ function Figure:legend(opts)
     local labelbackgroundedgewidths = legend_label_array(
       opts.labelbackgroundedgewidths, "labelbackgroundedgewidths",
       function(value, name) return util.check_number(value, name, 0) end)
+    local labelbackgroundedgealphas = legend_label_array(
+      opts.labelbackgroundedgealphas, "labelbackgroundedgealphas",
+      util.check_alpha)
     local labelcolors = legend_label_array(opts.labelcolors,
       "labelcolors", util.check_color)
     local labelalphas = legend_label_array(opts.labelalphas,
@@ -11253,6 +11274,11 @@ function Figure:legend(opts)
     if opts.titlehalowidth ~= nil then
       titlehalowidth = util.check_number(opts.titlehalowidth,
         "legend titlehalowidth", 0)
+    end
+    local titlehaloalpha = self._legend_opts.titlehaloalpha
+    if opts.titlehaloalpha ~= nil then
+      titlehaloalpha = util.check_alpha(opts.titlehaloalpha,
+        "legend titlehaloalpha")
     end
     local haloalpha = self._legend_opts.haloalpha or 1
     if opts.haloalpha ~= nil then
@@ -11415,6 +11441,8 @@ function Figure:legend(opts)
       labelbackgroundcorners = labelbackgroundcorners,
       labelbackgroundedgecolors = labelbackgroundedgecolors,
       labelbackgroundedgewidths = labelbackgroundedgewidths,
+      labelbackgroundedgealpha = labelbackgroundedgealpha,
+      labelbackgroundedgealphas = labelbackgroundedgealphas,
       labelhalocolor = labelhalocolor,
       labelhalocolors = labelhalocolors,
       labelhalowidth = labelhalowidth,
@@ -11422,6 +11450,7 @@ function Figure:legend(opts)
       labelhaloalphas = labelhaloalphas,
       titlehalocolor = titlehalocolor,
       titlehalowidth = titlehalowidth,
+      titlehaloalpha = titlehaloalpha,
       haloalpha = haloalpha,
       framelinewidth = framelinewidth,
       framelinestyle = framelinestyle,

@@ -1955,7 +1955,9 @@ legend entry label; their plural arrays apply one value per entry.
 paint-order halos with shared `haloalpha`; `labelhalocolors`,
 `labelhalowidths`, and `labelhaloalphas` override label halo styles per entry,
 and `labelbackgroundedgewidths` varies label box outlines per entry;
-`title_backgroundedgealpha` fades the legend title box outline.
+`labelbackgroundedgealpha`/`labelbackgroundedgealphas` fade label box
+outlines, `title_backgroundedgealpha` fades the legend title box outline, and
+`titlehaloalpha` overrides the title halo opacity.
 `labelcolors`/`labelalphas` style label fill and opacity per entry;
 `handlealphas`, `handlecolors`, `handleedgecolors`, `handlemarkersizes`,
 `handlelinewidths`, `handleheights`, `handleedgealphas`, and
@@ -2302,11 +2304,13 @@ the figure for chaining.
 | `tickbackgroundedgealphas` | one outline opacity per tick | `1` |
 | `titlehalocolor` | color string | no halo |
 | `titlehalowidth` | number ≥ 0 | `2.5` |
+| `titlehaloalpha` | number in [0, 1] | `haloalpha` |
 | `tickhalocolor` | color string | no halo |
 | `tickhalowidth` | number ≥ 0 | `2.5` |
 | `tickhalocolors` | one halo color per tick | `tickhalocolor` |
 | `tickhalowidths` | one halo width per tick | `tickhalowidth` |
-| `tickhaloalphas` | one halo opacity per tick | `haloalpha` |
+| `tickhaloalphas` | one halo opacity per tick | `tickhaloalpha` |
+| `tickhaloalpha` | number in [0, 1] | `haloalpha` |
 | `tickcolors` | one color per tick | `tickcolor` |
 | `tickalphas` | one opacity per tick | `tickalpha` |
 | `ticklengths` | one tick mark length per tick | `ticklength` |

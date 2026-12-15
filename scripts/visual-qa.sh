@@ -770,12 +770,16 @@ grep -q 'font-size="13" fill="#7f1d1d" fill-opacity="0.85" font-weight="bold"' "
   fail "$LINE should style its legend labels"
 grep -q 'class="legend-title"[^>]*fill="#1f2937" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should style its legend title"
-grep -q 'class="legend-title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"' "$LINE" ||
+grep -q 'class="legend-title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.85"' "$LINE" ||
   fail "$LINE should halo its legend title"
 grep -q 'class="legend-label-background"[^>]*rx="2" fill="#fff7ed" fill-opacity="0.7" stroke="#b45309"' "$LINE" ||
   fail "$LINE should back its legend labels"
 grep -q 'class="legend-label-background"[^>]*rx="3" fill="#eff6ff" fill-opacity="0.8" stroke="#1d4ed8"' "$LINE" ||
   fail "$LINE should vary legend label backgrounds"
+grep -q 'class="legend-label-background"[^>]*stroke="#b45309" stroke-width="1" stroke-opacity="0.6"' "$LINE" ||
+  fail "$LINE should fade legend label box outlines"
+grep -q 'class="legend-title"[^>]*stroke="#ffffff" stroke-width="2" stroke-opacity="0.85"' "$LINE" ||
+  fail "$LINE should override its legend title halo opacity"
 grep -q '<text[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.6"[^>]*>sin(x)</text>' "$LINE" ||
   fail "$LINE should halo its first legend label"
 grep -q '<text[^>]*paint-order="stroke" stroke="#cbd5e1" stroke-width="3" stroke-opacity="0.9"[^>]*>cos(x)</text>' "$LINE" ||
@@ -1156,9 +1160,9 @@ grep -q 'class="colorbar-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacit
   fail "$IMSHOW should style colorbar tick backgrounds"
 grep -q 'class="colorbar-label-background"[^>]*rx="6" fill="#dcfce7" fill-opacity="0.45" stroke="#047857"' "$IMSHOW" ||
   fail "$IMSHOW should vary colorbar tick background arrays"
-grep -q 'class="colorbar-title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"' "$IMSHOW" ||
+grep -q 'class="colorbar-title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.85"' "$IMSHOW" ||
   fail "$IMSHOW should halo its colorbar title"
-grep -q 'class="colorbar-label"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.9"' "$IMSHOW" ||
+grep -q 'class="colorbar-label"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.75"' "$IMSHOW" ||
   fail "$IMSHOW should halo its colorbar ticks"
 grep -q 'class="colorbar-label"[^>]*paint-order="stroke" stroke="#dcfce7" stroke-width="3.5" stroke-opacity="0.5"' "$IMSHOW" ||
   fail "$IMSHOW should vary colorbar label halos per tick"

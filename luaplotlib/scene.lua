@@ -341,8 +341,10 @@ function M.from_figure(figure)
         copy_array((figure._colorbar_style or {}).labelpads) or nil,
       titlehalocolor = (figure._colorbar_style or {}).titlehalocolor,
       titlehalowidth = (figure._colorbar_style or {}).titlehalowidth or 2.5,
+      titlehaloalpha = (figure._colorbar_style or {}).titlehaloalpha or 1,
       tickhalocolor = (figure._colorbar_style or {}).tickhalocolor,
       tickhalowidth = (figure._colorbar_style or {}).tickhalowidth or 2.5,
+      tickhaloalpha = (figure._colorbar_style or {}).tickhaloalpha or 1,
       haloalpha = (figure._colorbar_style or {}).haloalpha or 1,
       framelinestyle = (figure._colorbar_style or {}).framelinestyle or "solid",
       tickrotation = (figure._colorbar_style or {}).tickrotation or 0,
@@ -532,6 +534,9 @@ function M.from_figure(figure)
         copy_array(opts.labelbackgroundedgecolors) or nil,
       labelbackgroundedgewidths = opts.labelbackgroundedgewidths and
         copy_array(opts.labelbackgroundedgewidths) or nil,
+      labelbackgroundedgealpha = opts.labelbackgroundedgealpha or 1,
+      labelbackgroundedgealphas = opts.labelbackgroundedgealphas and
+        copy_array(opts.labelbackgroundedgealphas) or nil,
       labelhalocolor = opts.labelhalocolor,
       labelhalowidth = opts.labelhalowidth or 2.5,
       labelhalocolors = opts.labelhalocolors and
@@ -542,6 +547,7 @@ function M.from_figure(figure)
         copy_array(opts.labelhaloalphas) or nil,
       titlehalocolor = opts.titlehalocolor,
       titlehalowidth = opts.titlehalowidth or 2.5,
+      titlehaloalpha = opts.titlehaloalpha or opts.haloalpha or 1,
       haloalpha = opts.haloalpha or 1,
       framelinewidth = opts.framelinewidth or 1,
       titlecolor = opts.titlecolor or "#222222",

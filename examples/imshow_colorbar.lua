@@ -71,8 +71,10 @@ fig:colorbar_style({
   tickhalocolor = "#ffffff", tickhalowidth = 1.5,
   tickhalocolors = { "#ffffff", "#fef3c7", "#e0f2fe", "#ede9fe", "#dcfce7" },
   tickhalowidths = { 1.5, 2, 2.5, 3, 3.5 },
-  tickhaloalphas = { 0.9, 0.8, 0.7, 0.6, 0.5 },
-  titlehalocolor = "#ffffff", titlehalowidth = 2, haloalpha = 0.9,
+  tickhaloalphas = { 0.75, 0.8, 0.7, 0.6, 0.5 },
+  tickhaloalpha = 0.75,
+  titlehalocolor = "#ffffff", titlehalowidth = 2, titlehaloalpha = 0.85,
+  haloalpha = 0.9,
 })
 
 fig:title("Image with explicit colorbar ticks")

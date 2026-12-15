@@ -82,6 +82,8 @@
   per-bar arrays.
 - `fig:bar` and `fig:barh` value-label boxes accept the same outline controls
   and per-bar arrays.
+- `fig:legend` accepts `labelbackgroundedgealpha(s)` and `titlehaloalpha`;
+  `fig:colorbar_style` accepts `titlehaloalpha` and `tickhaloalpha`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
