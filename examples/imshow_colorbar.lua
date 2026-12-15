@@ -60,7 +60,12 @@ fig:colorbar_style({
   tickbackgroundcorners = { 2, 3, 4, 5, 6 },
   tickbackgroundedgecolor = "#94a3b8",
   tickbackgroundedgecolors = { "#94a3b8", "#b45309", "#1d4ed8", "#6d28d9", "#047857" },
+  tickbackgroundedgewidths = { 1, 1.5, 2, 2.5, 3 },
+  tickbackgroundedgealphas = { 1, 0.9, 0.8, 0.7, 0.6 },
   tickhalocolor = "#ffffff", tickhalowidth = 1.5,
+  tickhalocolors = { "#ffffff", "#fef3c7", "#e0f2fe", "#ede9fe", "#dcfce7" },
+  tickhalowidths = { 1.5, 2, 2.5, 3, 3.5 },
+  tickhaloalphas = { 0.9, 0.8, 0.7, 0.6, 0.5 },
   titlehalocolor = "#ffffff", titlehalowidth = 2, haloalpha = 0.9,
 })
 

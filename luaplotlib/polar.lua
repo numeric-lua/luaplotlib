@@ -2139,6 +2139,11 @@ local function render_colorbar(figure, geom, buf)
     { "tickbackgroundpads", cb.tickbackgroundpads },
     { "tickbackgroundcorners", cb.tickbackgroundcorners },
     { "tickbackgroundedgecolors", cb.tickbackgroundedgecolors },
+    { "tickbackgroundedgewidths", cb.tickbackgroundedgewidths },
+    { "tickbackgroundedgealphas", cb.tickbackgroundedgealphas },
+    { "tickhalocolors", cb.tickhalocolors },
+    { "tickhalowidths", cb.tickhalowidths },
+    { "tickhaloalphas", cb.tickhaloalphas },
   }) do
     if spec[2] ~= nil and #spec[2] ~= #values then
       error("luaplotlib: colorbar " .. spec[1] ..
@@ -2170,12 +2175,18 @@ local function render_colorbar(figure, geom, buf)
         util.fmt(cb.tickrotation), util.fmt(label_x), util.fmt(label_y))
     end
     local tick_halo_attr = ""
-    if cb.tickhalocolor ~= nil and (cb.tickhalowidth or 2.5) > 0 then
-      local halo_opacity = (cb.haloalpha or 1) < 1 and
-        string.format(' stroke-opacity="%s"', util.fmt(cb.haloalpha)) or ""
+    local halo_color = cb.tickhalocolors and
+      cb.tickhalocolors[tick_index] or cb.tickhalocolor
+    local halo_width = cb.tickhalowidths and
+      cb.tickhalowidths[tick_index] or cb.tickhalowidth or 2.5
+    if halo_color ~= nil and halo_width > 0 then
+      local halo_alpha = cb.tickhaloalphas and
+        cb.tickhaloalphas[tick_index] or cb.haloalpha or 1
+      local halo_opacity = halo_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(halo_alpha)) or ""
       tick_halo_attr = string.format(
         ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
-        cb.tickhalocolor, util.fmt(cb.tickhalowidth or 2.5), halo_opacity)
+        halo_color, util.fmt(halo_width), halo_opacity)
     end
     local bg_color = cb.tickbackgroundcolors and
       cb.tickbackgroundcolors[tick_index] or cb.tickbackgroundcolor
@@ -2189,8 +2200,15 @@ local function render_colorbar(figure, geom, buf)
         cb.tickbackgroundedgecolors[tick_index] or
         cb.tickbackgroundedgecolor
       if edge_color ~= nil then
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"',
-          edge_color, util.fmt(cb.tickbackgroundedgewidth or 1))
+        local edge_width = cb.tickbackgroundedgewidths and
+          cb.tickbackgroundedgewidths[tick_index] or
+          cb.tickbackgroundedgewidth or 1
+        local edge_alpha = cb.tickbackgroundedgealphas and
+          cb.tickbackgroundedgealphas[tick_index] or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
+          edge_color, util.fmt(edge_width), edge_opacity)
       end
       local bg_alpha = cb.tickbackgroundalphas and
         cb.tickbackgroundalphas[tick_index] or cb.tickbackgroundalpha or 0.9
@@ -3607,6 +3625,16 @@ function M.to_scene(figure)
         copy_array((figure._colorbar_style or {}).tickbackgroundcorners) or nil,
       tickbackgroundedgecolors = (figure._colorbar_style or {}).tickbackgroundedgecolors and
         copy_array((figure._colorbar_style or {}).tickbackgroundedgecolors) or nil,
+      tickbackgroundedgewidths = (figure._colorbar_style or {}).tickbackgroundedgewidths and
+        copy_array((figure._colorbar_style or {}).tickbackgroundedgewidths) or nil,
+      tickbackgroundedgealphas = (figure._colorbar_style or {}).tickbackgroundedgealphas and
+        copy_array((figure._colorbar_style or {}).tickbackgroundedgealphas) or nil,
+      tickhalocolors = (figure._colorbar_style or {}).tickhalocolors and
+        copy_array((figure._colorbar_style or {}).tickhalocolors) or nil,
+      tickhalowidths = (figure._colorbar_style or {}).tickhalowidths and
+        copy_array((figure._colorbar_style or {}).tickhalowidths) or nil,
+      tickhaloalphas = (figure._colorbar_style or {}).tickhaloalphas and
+        copy_array((figure._colorbar_style or {}).tickhaloalphas) or nil,
       titlehalocolor = (figure._colorbar_style or {}).titlehalocolor,
       titlehalowidth = (figure._colorbar_style or {}).titlehalowidth or 2.5,
       tickhalocolor = (figure._colorbar_style or {}).tickhalocolor,

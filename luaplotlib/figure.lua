@@ -9823,9 +9823,11 @@ function Figure:colorbar_style(opts)
     tickbackgroundedgecolor = true, tickbackgroundedgewidth = true,
     tickbackgroundcolors = true, tickbackgroundalphas = true,
     tickbackgroundpads = true, tickbackgroundcorners = true,
-    tickbackgroundedgecolors = true,
+    tickbackgroundedgecolors = true, tickbackgroundedgewidths = true,
+    tickbackgroundedgealphas = true,
     titlehalocolor = true, titlehalowidth = true,
     tickhalocolor = true, tickhalowidth = true, haloalpha = true,
+    tickhalocolors = true, tickhalowidths = true, tickhaloalphas = true,
     tickrotation = true,
   }, "colorbar_style")
   if opts.width ~= nil then
@@ -9999,6 +10001,37 @@ function Figure:colorbar_style(opts)
     util.check_color)
   if tickbackgroundedgecolors ~= nil then
     self._colorbar_style.tickbackgroundedgecolors = tickbackgroundedgecolors
+  end
+  local tickbackgroundedgewidths = colorbar_tick_array(
+    opts.tickbackgroundedgewidths, "tickbackgroundedgewidths",
+    function(value, name) return util.check_number(value, name, 0) end)
+  if tickbackgroundedgewidths ~= nil then
+    self._colorbar_style.tickbackgroundedgewidths =
+      tickbackgroundedgewidths
+  end
+  local tickbackgroundedgealphas = colorbar_tick_array(
+    opts.tickbackgroundedgealphas, "tickbackgroundedgealphas",
+    util.check_alpha)
+  if tickbackgroundedgealphas ~= nil then
+    self._colorbar_style.tickbackgroundedgealphas =
+      tickbackgroundedgealphas
+  end
+  local tickhalocolors = colorbar_tick_array(opts.tickhalocolors,
+    "tickhalocolors", util.check_color)
+  if tickhalocolors ~= nil then
+    self._colorbar_style.tickhalocolors = tickhalocolors
+  end
+  local tickhalowidths = colorbar_tick_array(opts.tickhalowidths,
+    "tickhalowidths", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  if tickhalowidths ~= nil then
+    self._colorbar_style.tickhalowidths = tickhalowidths
+  end
+  local tickhaloalphas = colorbar_tick_array(opts.tickhaloalphas,
+    "tickhaloalphas", util.check_alpha)
+  if tickhaloalphas ~= nil then
+    self._colorbar_style.tickhaloalphas = tickhaloalphas
   end
   if opts.titlehalocolor ~= nil then
     self._colorbar_style.titlehalocolor = util.check_color(

@@ -2279,10 +2279,15 @@ the figure for chaining.
 | `tickbackgroundpads` | one padding per tick | `tickbackgroundpad` |
 | `tickbackgroundcorners` | one corner radius per tick | `tickbackgroundcorner` |
 | `tickbackgroundedgecolors` | one outline color per tick | `tickbackgroundedgecolor` |
+| `tickbackgroundedgewidths` | one outline width per tick | `tickbackgroundedgewidth` |
+| `tickbackgroundedgealphas` | one outline opacity per tick | `1` |
 | `titlehalocolor` | color string | no halo |
 | `titlehalowidth` | number ≥ 0 | `2.5` |
 | `tickhalocolor` | color string | no halo |
 | `tickhalowidth` | number ≥ 0 | `2.5` |
+| `tickhalocolors` | one halo color per tick | `tickhalocolor` |
+| `tickhalowidths` | one halo width per tick | `tickhalowidth` |
+| `tickhaloalphas` | one halo opacity per tick | `haloalpha` |
 | `haloalpha` | number in [0, 1] | `1` |
 | `tickrotation` | number, degrees | `0` |
 
@@ -2297,8 +2302,10 @@ fade text, `tickrotation` rotates labels, and `framealpha` fades the frame.
 `titlebackground*` optionally backs the rotated title with a box;
 `tickbackground*` does the same for individual tick labels. The plural
 `tickbackgroundcolors`, `tickbackgroundalphas`, `tickbackgroundpads`,
-`tickbackgroundcorners`, and `tickbackgroundedgecolors` apply one value per
-rendered tick and must match the tick count.
+`tickbackgroundcorners`, `tickbackgroundedgecolors`,
+`tickbackgroundedgewidths`, `tickbackgroundedgealphas`, `tickhalocolors`,
+`tickhalowidths`, and `tickhaloalphas` apply one value per rendered tick and
+must match the tick count.
 `titlehalocolor`/`titlehalowidth` and `tickhalocolor`/`tickhalowidth` add
 paint-order halos with shared `haloalpha`. The same settings apply to Cartesian
 value colorbars and the polar heatmap/contour colorbar, and scenes export
