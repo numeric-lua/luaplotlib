@@ -56,6 +56,7 @@ fig:annotate("maximum", 2.5, 3.125, {
   },
   backgroundcolor = "#ffffff",
   backgroundedgecolor = "#d62728",
+  backgroundedgealpha = 0.8,
   backgroundalpha = 0.9,
   backgroundpad = 4,
   backgroundradius = 8, backgroundlinestyle = "dashed",

@@ -116,6 +116,7 @@ local POLAR_ANNOTATE_OPTIONS = {
   arrow = true,
   backgroundcolor = true,
   backgroundedgecolor = true,
+  backgroundedgealpha = true,
   backgroundalpha = true,
   backgroundpad = true,
   backgroundradius = true,
@@ -576,6 +577,8 @@ local PIE_OPTIONS = {
   labelbackgroundcorner = true,
   labelbackgroundedgecolor = true,
   labelbackgroundedgewidth = true,
+  labelbackgroundedgealpha = true,
+  labelbackgroundedgealphas = true,
   labelbackgroundcolors = true,
   labelbackgroundalphas = true,
   labelbackgroundpads = true,
@@ -595,6 +598,8 @@ local PIE_OPTIONS = {
   pctbackgroundcorners = true,
   pctbackgroundedgecolors = true,
   pctbackgroundedgewidths = true,
+  pctbackgroundedgealpha = true,
+  pctbackgroundedgealphas = true,
   labelhalocolor = true,
   labelhalowidth = true,
   pcthalocolor = true,
@@ -602,8 +607,10 @@ local PIE_OPTIONS = {
   haloalpha = true,
   labelhalocolors = true,
   labelhalowidths = true,
+  labelhaloalphas = true,
   pcthalocolors = true,
   pcthalowidths = true,
+  pcthaloalphas = true,
   haloalphas = true,
   labelfontstyle = true,
   pctfontstyle = true,
@@ -872,6 +879,7 @@ local ANNOTATE_OPTIONS = {
   arrow = true,
   backgroundcolor = true,
   backgroundedgecolor = true,
+  backgroundedgealpha = true,
   backgroundalpha = true,
   backgroundpad = true,
   backgroundradius = true,
@@ -1238,7 +1246,8 @@ end
 
 local function checked_annotation_background(opts, context)
   if opts.backgroundcolor == nil then
-    if opts.backgroundedgecolor ~= nil or opts.backgroundalpha ~= nil or
+    if opts.backgroundedgecolor ~= nil or
+        opts.backgroundedgealpha ~= nil or opts.backgroundalpha ~= nil or
         opts.backgroundpad ~= nil or opts.backgroundradius ~= nil or
         opts.backgroundlinestyle ~= nil or opts.backgroundlinewidth ~= nil then
       fail(context .. " background options require backgroundcolor")
@@ -1251,6 +1260,11 @@ local function checked_annotation_background(opts, context)
   if opts.backgroundedgecolor ~= nil then
     edgecolor = util.check_color(opts.backgroundedgecolor,
       context .. " backgroundedgecolor")
+  end
+  local edgealpha = 1
+  if opts.backgroundedgealpha ~= nil then
+    edgealpha = util.check_alpha(opts.backgroundedgealpha,
+      context .. " backgroundedgealpha")
   end
   local alpha = 1
   if opts.backgroundalpha ~= nil then
@@ -1280,8 +1294,9 @@ local function checked_annotation_background(opts, context)
     linewidth = util.check_number(opts.backgroundlinewidth,
       context .. " backgroundlinewidth", 0)
   end
-  return { color = color, edgecolor = edgecolor, alpha = alpha, pad = pad,
-    radius = radius, linestyle = linestyle, linewidth = linewidth }
+  return { color = color, edgecolor = edgecolor, edgealpha = edgealpha,
+    alpha = alpha, pad = pad, radius = radius, linestyle = linestyle,
+    linewidth = linewidth }
 end
 
 local function checked_limit_flags(value, count, name)
@@ -6960,6 +6975,16 @@ function Figure:pie(values, opts)
     pctbackgroundedgewidth = util.check_number(opts.pctbackgroundedgewidth,
       "pie pctbackgroundedgewidth", 0)
   end
+  local pctbackgroundedgealpha = 1
+  if opts.pctbackgroundedgealpha ~= nil then
+    pctbackgroundedgealpha = util.check_alpha(opts.pctbackgroundedgealpha,
+      "pie pctbackgroundedgealpha")
+  end
+  local labelbackgroundedgealpha = 1
+  if opts.labelbackgroundedgealpha ~= nil then
+    labelbackgroundedgealpha = util.check_alpha(
+      opts.labelbackgroundedgealpha, "pie labelbackgroundedgealpha")
+  end
   local labelhalocolor
   if opts.labelhalocolor ~= nil then
     labelhalocolor = util.check_color(opts.labelhalocolor,
@@ -7045,6 +7070,16 @@ function Figure:pie(values, opts)
       return util.check_number(value, name, 0)
     end)
   local haloalphas = pie_halo_array(opts.haloalphas, "haloalphas",
+    util.check_alpha)
+  local labelhaloalphas = pie_halo_array(opts.labelhaloalphas,
+    "labelhaloalphas", util.check_alpha)
+  local pcthaloalphas = pie_halo_array(opts.pcthaloalphas,
+    "pcthaloalphas", util.check_alpha)
+  local labelbackgroundedgealphas = pie_halo_array(
+    opts.labelbackgroundedgealphas, "labelbackgroundedgealphas",
+    util.check_alpha)
+  local pctbackgroundedgealphas = pie_halo_array(
+    opts.pctbackgroundedgealphas, "pctbackgroundedgealphas",
     util.check_alpha)
   local labelweights
   local labelweight = "normal"
@@ -7346,12 +7381,16 @@ function Figure:pie(values, opts)
     labelbackgroundcorners = labelbackgroundcorners,
     labelbackgroundedgecolors = labelbackgroundedgecolors,
     labelbackgroundedgewidths = labelbackgroundedgewidths,
+    labelbackgroundedgealpha = labelbackgroundedgealpha,
+    labelbackgroundedgealphas = labelbackgroundedgealphas,
     pctbackgroundcolor = pctbackgroundcolor,
     pctbackgroundalpha = pctbackgroundalpha,
     pctbackgroundpad = pctbackgroundpad,
     pctbackgroundcorner = pctbackgroundcorner,
     pctbackgroundedgecolor = pctbackgroundedgecolor,
     pctbackgroundedgewidth = pctbackgroundedgewidth,
+    pctbackgroundedgealpha = pctbackgroundedgealpha,
+    pctbackgroundedgealphas = pctbackgroundedgealphas,
     pctbackgroundcolors = pctbackgroundcolors,
     pctbackgroundalphas = pctbackgroundalphas,
     pctbackgroundpads = pctbackgroundpads,
@@ -7363,6 +7402,8 @@ function Figure:pie(values, opts)
     pcthalocolor = pcthalocolor,
     pcthalowidth = pcthalowidth,
     haloalpha = haloalpha,
+    labelhaloalphas = labelhaloalphas,
+    pcthaloalphas = pcthaloalphas,
     labelhalocolors = labelhalocolors,
     labelhalowidths = labelhalowidths,
     pcthalocolors = pcthalocolors,

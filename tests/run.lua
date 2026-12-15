@@ -298,6 +298,7 @@ local test_files = {
   "test_edgewidth_and_legend_halo_arrays.lua",
   "test_legend_label_handle_arrays.lua",
   "test_legend_swatch_arrays.lua",
+  "test_pie_halo_box_opacity.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

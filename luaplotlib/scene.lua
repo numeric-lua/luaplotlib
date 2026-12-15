@@ -220,6 +220,7 @@ local function copy_annotation(annotation)
     copy.background = {
       color = annotation.background.color,
       edgecolor = annotation.background.edgecolor,
+      edgealpha = annotation.background.edgealpha or 1,
       alpha = annotation.background.alpha,
       pad = annotation.background.pad,
       radius = annotation.background.radius or 2,
@@ -586,6 +587,9 @@ function M.from_figure(figure)
         copy_array(figure._pie.labelbackgroundedgecolors) or nil,
       labelbackgroundedgewidths = figure._pie.labelbackgroundedgewidths and
         copy_array(figure._pie.labelbackgroundedgewidths) or nil,
+      labelbackgroundedgealpha = figure._pie.labelbackgroundedgealpha or 1,
+      labelbackgroundedgealphas = figure._pie.labelbackgroundedgealphas and
+        copy_array(figure._pie.labelbackgroundedgealphas) or nil,
       labelfontstyles = figure._pie.labelfontstyles and
         copy_array(figure._pie.labelfontstyles) or nil,
       pctsize = figure._pie.pctsize or 12,
@@ -617,11 +621,18 @@ function M.from_figure(figure)
         copy_array(figure._pie.pctbackgroundedgecolors) or nil,
       pctbackgroundedgewidths = figure._pie.pctbackgroundedgewidths and
         copy_array(figure._pie.pctbackgroundedgewidths) or nil,
+      pctbackgroundedgealpha = figure._pie.pctbackgroundedgealpha or 1,
+      pctbackgroundedgealphas = figure._pie.pctbackgroundedgealphas and
+        copy_array(figure._pie.pctbackgroundedgealphas) or nil,
       labelhalocolor = figure._pie.labelhalocolor,
       labelhalowidth = figure._pie.labelhalowidth or 2.5,
       pcthalocolor = figure._pie.pcthalocolor,
       pcthalowidth = figure._pie.pcthalowidth or 2.5,
       haloalpha = figure._pie.haloalpha or 1,
+      labelhaloalphas = figure._pie.labelhaloalphas and
+        copy_array(figure._pie.labelhaloalphas) or nil,
+      pcthaloalphas = figure._pie.pcthaloalphas and
+        copy_array(figure._pie.pcthaloalphas) or nil,
       labelhalocolors = figure._pie.labelhalocolors and
         copy_array(figure._pie.labelhalocolors) or nil,
       labelhalowidths = figure._pie.labelhalowidths and

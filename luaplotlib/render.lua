@@ -3348,8 +3348,12 @@ local function render_annotation(annotation, index, map_x, map_y, xscale, yscale
       dash = ' stroke-dasharray="2 3"'
     end
     if background.edgecolor ~= nil then
-      stroke = string.format(' stroke="%s" stroke-width="%s"%s',
-        background.edgecolor, util.fmt(background.linewidth or 1), dash)
+      local edge_alpha = background.edgealpha or 1
+      local edge_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+      stroke = string.format(' stroke="%s" stroke-width="%s"%s%s',
+        background.edgecolor, util.fmt(background.linewidth or 1), dash,
+        edge_opacity)
     end
     buf[#buf + 1] = string.format(
       '    <rect class="annotation-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -3621,8 +3625,9 @@ function M.to_pie_svg(fig)
           pie.pcthalocolors[index] or pie.pcthalocolor
         local pct_halo_width = pie.pcthalowidths and
           pie.pcthalowidths[index] or pie.pcthalowidth or 2.5
-        local pct_halo_alpha = pie.haloalphas and pie.haloalphas[index] or
-          pie.haloalpha or 1
+        local pct_halo_alpha = pie.pcthaloalphas and
+          pie.pcthaloalphas[index] or pie.haloalphas and
+          pie.haloalphas[index] or pie.haloalpha or 1
         local pct_halo_attr = ""
         if pct_halo_color ~= nil and pct_halo_width > 0 then
           local halo_opacity = pct_halo_alpha < 1 and
@@ -3646,8 +3651,15 @@ function M.to_pie_svg(fig)
             local edge_width = pie.pctbackgroundedgewidths and
               pie.pctbackgroundedgewidths[index] or
               pie.pctbackgroundedgewidth or 1
-            bg_edge = string.format(' stroke="%s" stroke-width="%s"',
-              bg_edge_color, util.fmt(edge_width))
+            local edge_alpha = pie.pctbackgroundedgealphas and
+              pie.pctbackgroundedgealphas[index] or
+              pie.pctbackgroundedgealpha or 1
+            local edge_opacity = edge_alpha < 1 and
+              string.format(' stroke-opacity="%s"',
+                util.fmt(edge_alpha)) or ""
+            bg_edge = string.format(
+              ' stroke="%s" stroke-width="%s"%s',
+              bg_edge_color, util.fmt(edge_width), edge_opacity)
           end
           local bg_alpha = pie.pctbackgroundalphas and
             pie.pctbackgroundalphas[index] or pie.pctbackgroundalpha or 0.9
@@ -3726,8 +3738,9 @@ function M.to_pie_svg(fig)
         pie.labelhalocolors[index] or pie.labelhalocolor
       local label_halo_width = pie.labelhalowidths and
         pie.labelhalowidths[index] or pie.labelhalowidth or 2.5
-      local label_halo_alpha = pie.haloalphas and pie.haloalphas[index] or
-        pie.haloalpha or 1
+      local label_halo_alpha = pie.labelhaloalphas and
+        pie.labelhaloalphas[index] or pie.haloalphas and
+        pie.haloalphas[index] or pie.haloalpha or 1
       local label_halo_attr = ""
       if label_halo_color ~= nil and label_halo_width > 0 then
         local halo_opacity = label_halo_alpha < 1 and
@@ -3753,8 +3766,15 @@ function M.to_pie_svg(fig)
           local edge_width = pie.labelbackgroundedgewidths and
             pie.labelbackgroundedgewidths[index] or
             pie.labelbackgroundedgewidth or 1
-          bg_edge = string.format(' stroke="%s" stroke-width="%s"',
-            bg_edge_color, util.fmt(edge_width))
+          local edge_alpha = pie.labelbackgroundedgealphas and
+            pie.labelbackgroundedgealphas[index] or
+            pie.labelbackgroundedgealpha or 1
+          local edge_opacity = edge_alpha < 1 and
+            string.format(' stroke-opacity="%s"',
+              util.fmt(edge_alpha)) or ""
+          bg_edge = string.format(
+            ' stroke="%s" stroke-width="%s"%s',
+            bg_edge_color, util.fmt(edge_width), edge_opacity)
         end
         local bg_alpha = pie.labelbackgroundalphas and
           pie.labelbackgroundalphas[index] or pie.labelbackgroundalpha or 0.9

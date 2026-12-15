@@ -1298,6 +1298,8 @@ grep -q 'class="annotation-text"[^>]*font-weight="bold"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should render a bold annotation"
 grep -q 'class="annotation-background" x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" rx="8" fill="#ffffff" fill-opacity="0.9" stroke="#d62728" stroke-width="2" stroke-dasharray="6 4"' \
   "$ANNOTATIONS" || fail "$ANNOTATIONS background styling is incomplete"
+grep -q 'class="annotation-background"[^>]*stroke="#d62728" stroke-width="2" stroke-dasharray="6 4" stroke-opacity="0.8"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should fade its annotation outline"
 grep -q 'class="annotation-text"[^>]*font-style="italic"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should italicize one label"
 grep -q 'class="annotation-text"[^>]*fill-opacity="0.85"' "$ANNOTATIONS" ||
@@ -2121,6 +2123,14 @@ grep -q 'class="pie-label"[^>]*paint-order="stroke" stroke="#ffffff" stroke-widt
   fail "$PIE_EXPLODE should halo its labels"
 grep -q 'class="pie-percent"[^>]*paint-order="stroke" stroke="#0f172a" stroke-width="2" stroke-opacity="0.5"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should halo its percentages"
+grep -q 'class="pie-label"[^>]*stroke="#ede9fe" stroke-width="4" stroke-opacity="0.85"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should vary label halo opacity"
+grep -q 'class="pie-percent"[^>]*stroke="#475569" stroke-width="5" stroke-opacity="0.8"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should vary percentage halo opacity"
+grep -q 'class="pie-label-background"[^>]*stroke="#6d28d9" stroke-width="4" stroke-opacity="0.7"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should fade label background outlines"
+grep -q 'class="pie-percent-background"[^>]*stroke="#334155" stroke-width="4" stroke-opacity="0.55"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should fade percentage background outlines"
 pie_halo_widths=$(grep -o 'class="pie-label"[^>]*stroke-width="[^"]*"' "$PIE_EXPLODE" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$pie_halo_widths" -ge 3 ] ||

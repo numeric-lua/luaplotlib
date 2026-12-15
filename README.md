@@ -1547,7 +1547,11 @@ value per slice. Outer labels can carry background boxes through
 `labelbackgroundcorner`, `labelbackgroundedgecolor`, and
 `labelbackgroundedgewidth`; their plural `labelbackgroundcolors`,
 `labelbackgroundalphas`, `labelbackgroundpads`, `labelbackgroundcorners`, and
-`labelbackgroundedgecolors`, and `labelbackgroundedgewidths` apply one value per slice. Percentages accept the
+`labelbackgroundedgecolors`, `labelbackgroundedgewidths`,
+`labelbackgroundedgealphas`, `pctbackgroundedgealphas`, `labelhaloalphas`,
+and `pcthaloalphas` apply one value per slice; scalar
+`labelbackgroundedgealpha`/`pctbackgroundedgealpha` set outline fallback
+opacity. Percentages accept the
 parallel `pctbackground*`
 options. Text halos are available through `labelhalocolor`/`labelhalowidth`,
 `pcthalocolor`/`pcthalowidth`, and shared `haloalpha`; their plural
@@ -1571,7 +1575,8 @@ fig:annotate("peak", 2.5, 3.1, {
 `headwidth` scales the arrowhead width relative to `head`; `linestyle`,
 `alpha`, and `capstyle` style the leader; `shrink` leaves a gap before the
 target point. Text halos use `halocolor`/`halowidth`/`haloalpha`, and
-`headedgecolor`/`headedgewidth` outline the arrow head.
+`headedgecolor`/`headedgewidth` outline the arrow head, and
+`backgroundedgealpha` fades the background outline.
 
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:

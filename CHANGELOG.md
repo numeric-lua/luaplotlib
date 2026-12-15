@@ -58,6 +58,9 @@
   `handleedgealphas`, and `handleedgewidths`.
 - `fig:legend` accepts per-entry `handlecolors`, `handleedgecolors`,
   `handlemarkersizes`, `handlelinewidths`, and `handleheights`.
+- `fig:pie` accepts separate per-slice `labelhaloalphas`/`pcthaloalphas` and
+  label/percentage background outline opacity (`*backgroundedgealpha(s)`);
+  annotations accept `backgroundedgealpha`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

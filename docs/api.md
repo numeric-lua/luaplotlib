@@ -161,6 +161,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelbackgroundcorners` | one corner radius per slice | `labelbackgroundcorner` |
 | `labelbackgroundedgecolors` | one outline color per slice | `labelbackgroundedgecolor` |
 | `labelbackgroundedgewidths` | one outline width per slice | `labelbackgroundedgewidth` |
+| `labelbackgroundedgealpha` | number in [0, 1] | `1` |
+| `labelbackgroundedgealphas` | one outline opacity per slice | `labelbackgroundedgealpha` |
 | `labelhalocolor` | color string | no halo |
 | `labelhalowidth` | number ≥ 0 | `2.5` |
 | `titlehalocolor` | color string | no halo |
@@ -170,7 +172,9 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelhalowidths` | one halo width per slice | `labelhalowidth` |
 | `pcthalocolors` | one halo color per slice | `pcthalocolor` |
 | `pcthalowidths` | one halo width per slice | `pcthalowidth` |
-| `haloalphas` | one halo opacity per slice | `haloalpha` |
+| `haloalphas` | shared halo opacity per slice | `haloalpha` |
+| `labelhaloalphas` | label halo opacity per slice | `haloalphas` |
+| `pcthaloalphas` | percentage halo opacity per slice | `haloalphas` |
 | `labelfontstyles` | one style per slice | `labelfontstyle` |
 | `labelalphas` | one opacity per slice | `labelalpha` |
 | `labelbackgroundcolor` | color string | no background |
@@ -198,6 +202,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `pctbackgroundcorners` | one corner radius per slice | `pctbackgroundcorner` |
 | `pctbackgroundedgecolors` | one outline color per slice | `pctbackgroundedgecolor` |
 | `pctbackgroundedgewidths` | one outline width per slice | `pctbackgroundedgewidth` |
+| `pctbackgroundedgealpha` | number in [0, 1] | `1` |
+| `pctbackgroundedgealphas` | one outline opacity per slice | `pctbackgroundedgealpha` |
 | `labelhalocolor` | color string | no halo |
 | `labelhalowidth` | number ≥ 0 | `2.5` |
 | `pcthalocolor` | color string | no halo |
@@ -1679,6 +1685,7 @@ individual `xlabel`/`ylabel` calls can override either side.
 | `backgroundcorner` | number ≥ 0 | `2` |
 | `backgroundedgecolor` | color string | no outline |
 | `backgroundedgewidth` | number ≥ 0 | `1` |
+| `backgroundedgealpha` | number in [0, 1] | `1` |
 | `halocolor` | color string | no halo |
 | `halowidth` | number ≥ 0 | `2.5` |
 | `haloalpha` | number in [0, 1] | `1` |
@@ -1739,7 +1746,8 @@ Background boxes work for Cartesian and polar annotations and are exported in
 scenes. `arrow = true` draws a leader line from the text to `(x, y)` using the
 annotation color. It also accepts a table with `color`, `linewidth` (or
 `width`), `head` (or `headsize`), `headwidth`, `linestyle`, `alpha`,
-`capstyle`, `shrink`, `headedgecolor`, and `headedgewidth` values. `head` is the arrowhead length in SVG user
+`capstyle`, `shrink`, `headedgecolor`, and `headedgewidth` values;
+`backgroundedgealpha` fades the background outline. `head` is the arrowhead length in SVG user
 units and defaults to `8`; `headwidth` multiplies that length for the head
 width (default `0.5`). `linestyle` accepts solid/dashed/dotted, `capstyle`
 accepts round/butt/square, `alpha` fades the line and head, and `shrink` leaves

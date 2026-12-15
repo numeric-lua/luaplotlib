@@ -2322,8 +2322,12 @@ local function render_annotations(figure, cfg, geom, buf)
         dash = ' stroke-dasharray="2 3"'
       end
       if background.edgecolor ~= nil then
-        stroke = string.format(' stroke="%s" stroke-width="%s"%s',
-          background.edgecolor, util.fmt(background.linewidth or 1), dash)
+        local edge_alpha = background.edgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        stroke = string.format(' stroke="%s" stroke-width="%s"%s%s',
+          background.edgecolor, util.fmt(background.linewidth or 1), dash,
+          edge_opacity)
       end
       buf[#buf + 1] = string.format(
         '    <rect class="annotation-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
