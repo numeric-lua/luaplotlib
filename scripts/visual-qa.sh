@@ -603,8 +603,12 @@ grep -q 'class="tick-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0
 axes3d_label_bg=$(grep -o 'class="axis-label-background"' "$AXES3D" | wc -l | tr -d ' ')
 [ "$axes3d_label_bg" -eq 3 ] ||
   fail "$AXES3D should back its three axis labels"
-grep -q 'class="axis-label-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1"' "$AXES3D" ||
+grep -q 'class="axis-label-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.8"' "$AXES3D" ||
   fail "$AXES3D should style axis label backgrounds"
+grep -q 'class="title-background"[^>]*stroke-width="1.5" stroke-opacity="0.75"' "$AXES3D" ||
+  fail "$AXES3D should fade its title background outline"
+grep -q 'class="tick-label-background"[^>]*stroke="#94a3b8" stroke-width="1" stroke-opacity="0.7"' "$AXES3D" ||
+  fail "$AXES3D should fade tick background outlines"
 grep -q 'data-box-aspect="1.25,1,0.8"' "$AXES3D" ||
   fail "$AXES3D should expose its box aspect"
 grep -q 'class="series series-line"' "$AXES3D" ||
@@ -1139,7 +1143,7 @@ grep -q 'class="colorbar-title"' "$IMSHOW" ||
   fail "$IMSHOW has no colorbar title"
 grep -q 'class="colorbar-title-background"[^>]*rx="5" fill="#f8fafc" fill-opacity="0.9" transform="rotate(-90 ' "$IMSHOW" ||
   fail "$IMSHOW should back its colorbar title"
-grep -q 'class="colorbar-title-background"[^>]*stroke="#94a3b8" stroke-width="1.5"' "$IMSHOW" ||
+grep -q 'class="colorbar-title-background"[^>]*stroke="#94a3b8" stroke-width="1.5" stroke-opacity="0.8"' "$IMSHOW" ||
   fail "$IMSHOW should outline its colorbar title background"
 imshow_tick_bg=$(grep -o 'class="colorbar-label-background"' "$IMSHOW" | wc -l | tr -d ' ')
 [ "$imshow_tick_bg" -eq 5 ] ||
@@ -1726,7 +1730,7 @@ grep -q 'class="legend-frame"[^>]*stroke-dasharray="6 4"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should dash its legend frame"
 grep -q 'class="legend-title"[^>]*font-style="italic"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should italicize its legend title"
-grep -q 'class="legend-title-background"[^>]*rx="4" fill="#fef3c7" fill-opacity="0.8" stroke="#b45309" stroke-width="1.5"' "$SCATTER_COLORS" ||
+grep -q 'class="legend-title-background"[^>]*rx="4" fill="#fef3c7" fill-opacity="0.8" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.75"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should back its legend title"
 grep -q 'class="legend-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0.8"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should back its legend labels"

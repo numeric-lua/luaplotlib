@@ -302,6 +302,7 @@ local test_files = {
   "test_colorbar_tick_background_arrays.lua",
   "test_colorbar_tick_halo_edge_arrays.lua",
   "test_colorbar_tick_geometry_arrays.lua",
+  "test_title_background_outline_alpha.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

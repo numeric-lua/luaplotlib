@@ -1643,7 +1643,8 @@ margin and move the axis label away from the plot box; `fontsize` (number >
 `loc = "left"`, `"center"` (default), or `"right"` and aligns the title to the
 axes box (Cartesian), canvas (pie/polar), or outer grid (subplots). Axis labels
 accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
-`backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`. Titles and axis labels accept
+`backgroundcorner`, `backgroundedgecolor`, `backgroundedgewidth`, and
+`backgroundedgealpha`. Titles and axis labels accept
 `halocolor`, `halowidth`, and `haloalpha` text halos. Titles can also carry a
 background box through `backgroundcolor`, `backgroundalpha`,
 `backgroundpad`, `backgroundcorner`, `backgroundedgecolor`, and
@@ -1937,7 +1938,8 @@ legend entry label; their plural arrays apply one value per entry.
 `labelhalocolor`/`labelhalowidth` and `titlehalocolor`/`titlehalowidth` add
 paint-order halos with shared `haloalpha`; `labelhalocolors`,
 `labelhalowidths`, and `labelhaloalphas` override label halo styles per entry,
-and `labelbackgroundedgewidths` varies label box outlines per entry.
+and `labelbackgroundedgewidths` varies label box outlines per entry;
+`title_backgroundedgealpha` fades the legend title box outline.
 `labelcolors`/`labelalphas` style label fill and opacity per entry;
 `handlealphas`, `handlecolors`, `handleedgecolors`, `handlemarkersizes`,
 `handlelinewidths`, `handleheights`, `handleedgealphas`, and
@@ -2268,6 +2270,7 @@ the figure for chaining.
 | `titlebackgroundcorner` | number ≥ 0 | `2` |
 | `titlebackgroundedgecolor` | color string | no outline |
 | `titlebackgroundedgewidth` | number ≥ 0 | `1` |
+| `titlebackgroundedgealpha` | number in [0, 1] | `1` |
 | `tickbackgroundcolor` | color string | no background |
 | `tickbackgroundalpha` | number in [0, 1] | `0.9` |
 | `tickbackgroundpad` | number ≥ 0 | `2` |
@@ -2418,17 +2421,17 @@ and the resolved arrays.
 
 - `title(text, { fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
-  backgroundedgecolor, backgroundedgewidth, halocolor, halowidth,
-  haloalpha })` styles the title, its optional background box, and text halo.
+  backgroundedgecolor, backgroundedgewidth, backgroundedgealpha, halocolor,
+  halowidth, haloalpha })` styles the title, its optional background box, and text halo.
 - `axes_label_style({ fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
-  backgroundedgecolor, backgroundedgewidth, halocolor, halowidth,
-  haloalpha })` styles all axis labels, background boxes, and halos.
+  backgroundedgecolor, backgroundedgewidth, backgroundedgealpha, halocolor,
+  halowidth, haloalpha })` styles all axis labels, background boxes, and halos.
 - `box_style({ color, linewidth, linestyle, alpha })` styles the 3-D box.
 - `tick_style({ fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
-  backgroundedgecolor, backgroundedgewidth, halocolor, halowidth,
-  haloalpha })` styles tick marks, labels, backgrounds, and halos.
+  backgroundedgecolor, backgroundedgewidth, backgroundedgealpha, halocolor,
+  halowidth, haloalpha })` styles tick marks, labels, backgrounds, and halos.
 - `facecolor(color)` sets the SVG canvas background.
 
 Scenes export `title_fontsize`, `title_color`, `title_fontweight`,

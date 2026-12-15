@@ -9818,6 +9818,7 @@ function Figure:colorbar_style(opts)
     titlebackgroundcolor = true, titlebackgroundalpha = true,
     titlebackgroundpad = true, titlebackgroundcorner = true,
     titlebackgroundedgecolor = true, titlebackgroundedgewidth = true,
+    titlebackgroundedgealpha = true,
     tickbackgroundcolor = true, tickbackgroundalpha = true,
     tickbackgroundpad = true, tickbackgroundcorner = true,
     tickbackgroundedgecolor = true, tickbackgroundedgewidth = true,
@@ -9938,6 +9939,10 @@ function Figure:colorbar_style(opts)
   if opts.titlebackgroundedgewidth ~= nil then
     self._colorbar_style.titlebackgroundedgewidth = util.check_number(
       opts.titlebackgroundedgewidth, "colorbar titlebackgroundedgewidth", 0)
+  end
+  if opts.titlebackgroundedgealpha ~= nil then
+    self._colorbar_style.titlebackgroundedgealpha = util.check_alpha(
+      opts.titlebackgroundedgealpha, "colorbar titlebackgroundedgealpha")
   end
   if opts.tickbackgroundcolor ~= nil then
     self._colorbar_style.tickbackgroundcolor = util.check_color(
@@ -10850,6 +10855,7 @@ function Figure:legend(opts)
       title_backgroundcorner = true,
       title_backgroundedgecolor = true,
       title_backgroundedgewidth = true,
+      title_backgroundedgealpha = true,
       titlecolor = true,
       titlealpha = true,
       title_align = true,
@@ -11187,6 +11193,12 @@ function Figure:legend(opts)
       title_backgroundedgewidth = util.check_number(
         opts.title_backgroundedgewidth, "legend title_backgroundedgewidth", 0)
     end
+    local title_backgroundedgealpha =
+      self._legend_opts.title_backgroundedgealpha or 1
+    if opts.title_backgroundedgealpha ~= nil then
+      title_backgroundedgealpha = util.check_alpha(
+        opts.title_backgroundedgealpha, "legend title_backgroundedgealpha")
+    end
     local title_align = self._legend_opts.title_align or "left"
     if opts.title_align ~= nil then
       if opts.title_align ~= "left" and opts.title_align ~= "center" and
@@ -11268,6 +11280,7 @@ function Figure:legend(opts)
       title_backgroundcorner = title_backgroundcorner,
       title_backgroundedgecolor = title_backgroundedgecolor,
       title_backgroundedgewidth = title_backgroundedgewidth,
+      title_backgroundedgealpha = title_backgroundedgealpha,
       fontweight = fontweight,
       fontstyle = fontstyle,
       title_align = title_align,

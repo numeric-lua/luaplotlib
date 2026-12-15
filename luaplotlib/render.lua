@@ -800,9 +800,12 @@ local function render_legend(fig, geom, buf)
       end
       local edge = ""
       if opts.title_backgroundedgecolor ~= nil then
-        edge = string.format(' stroke="%s" stroke-width="%s"',
+        local edge_alpha = opts.title_backgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s',
           opts.title_backgroundedgecolor,
-          util.fmt(opts.title_backgroundedgewidth or 1))
+          util.fmt(opts.title_backgroundedgewidth or 1), edge_opacity)
       end
       buf[#buf + 1] = string.format(
         '  <rect class="legend-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -1647,9 +1650,12 @@ local function render_value_colorbar(series, geom, buf, class_name,
       local text_width = #series.colorbar_label * title_size * 0.62
       local edge = ""
       if cb.titlebackgroundedgecolor ~= nil then
-        edge = string.format(' stroke="%s" stroke-width="%s"',
+        local edge_alpha = cb.titlebackgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s',
           cb.titlebackgroundedgecolor,
-          util.fmt(cb.titlebackgroundedgewidth or 1))
+          util.fmt(cb.titlebackgroundedgewidth or 1), edge_opacity)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="colorbar-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',

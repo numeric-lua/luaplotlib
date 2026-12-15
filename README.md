@@ -787,6 +787,7 @@ fig:title("Bold title", {
   backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
   backgroundpad = 4, backgroundcorner = 6,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1.5,
+  backgroundedgealpha = 0.75,
   halocolor = "#ffffff", halowidth = 2.5, haloalpha = 0.9,
 })
 fig:xlabel("x", { fontweight = "bold", fontstyle = "italic", alpha = 0.8 })
@@ -1144,6 +1145,7 @@ fig:colorbar_style({
   titlebackgroundcolor = "#f8fafc", titlebackgroundalpha = 0.9,
   titlebackgroundpad = 3, titlebackgroundcorner = 5,
   titlebackgroundedgecolor = "#94a3b8", titlebackgroundedgewidth = 1.5,
+  titlebackgroundedgealpha = 0.8,
   tickbackgroundcolor = "#f8fafc", tickbackgroundalpha = 0.85,
   tickbackgroundpad = 1, tickbackgroundcorner = 2,
   tickbackgroundcolors = per_tick_bg_colors,
@@ -1172,7 +1174,7 @@ style tick labels and marks; `labelsize`/`labelcolor` style the colorbar title.
 `titlepad` control tick and title spacing. The colorbar title can carry a
 background box through `titlebackgroundcolor`, `titlebackgroundalpha`,
 `titlebackgroundpad`, `titlebackgroundcorner`, `titlebackgroundedgecolor`, and
-`titlebackgroundedgewidth`. Tick labels accept the parallel `tickbackground*`
+`titlebackgroundedgewidth` and `titlebackgroundedgealpha`. Tick labels accept the parallel `tickbackground*`
 options; the plural `tickbackgroundcolors`, `tickbackgroundalphas`,
 `tickbackgroundpads`, `tickbackgroundcorners`, and
 `tickbackgroundedgecolors`, `tickbackgroundedgewidths`,

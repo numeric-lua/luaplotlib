@@ -69,6 +69,9 @@
   `tickhaloalphas`.
 - `fig:colorbar_style` accepts per-tick `tickcolors`, `tickalphas`,
   `ticklengths`, `tickrotations`, and `labelpads`.
+- `fig:legend` accepts `title_backgroundedgealpha`;
+  `fig:colorbar_style` accepts `titlebackgroundedgealpha`; `figure3d` title,
+  axis-label, and tick styles accept `backgroundedgealpha`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

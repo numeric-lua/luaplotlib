@@ -81,6 +81,7 @@ fig:legend({
   title_backgroundcolor = "#fef3c7", title_backgroundalpha = 0.8,
   title_backgroundpad = 3, title_backgroundcorner = 4,
   title_backgroundedgecolor = "#b45309", title_backgroundedgewidth = 1.5,
+  title_backgroundedgealpha = 0.75,
   labelbackgroundcolor = "#f8fafc", labelbackgroundalpha = 0.8,
   labelbackgroundpad = 1, labelbackgroundcorner = 2,
   framelinestyle = "dashed", framecorner = 8,

@@ -532,6 +532,7 @@ function Axes3D:title(text, opts)
       fontstyle = true, alpha = true, backgroundcolor = true,
       backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
       backgroundedgecolor = true, backgroundedgewidth = true,
+      backgroundedgealpha = true,
       halocolor = true, halowidth = true, haloalpha = true,
     }, "figure3d title")
     if opts.fontsize ~= nil then
@@ -583,6 +584,10 @@ function Axes3D:title(text, opts)
     self._title_backgroundedgewidth = util.check_number(opts.backgroundedgewidth,
       "figure3d title backgroundedgewidth", 0)
   end
+  if opts ~= nil and opts.backgroundedgealpha ~= nil then
+    self._title_backgroundedgealpha = util.check_alpha(opts.backgroundedgealpha,
+      "figure3d title backgroundedgealpha")
+  end
   if opts ~= nil and opts.halocolor ~= nil then
     self._title_halocolor = util.check_color(opts.halocolor,
       "figure3d title halocolor")
@@ -607,7 +612,8 @@ function Axes3D:axes_label_style(opts)
       fontstyle = true, fontweight = true, alpha = true,
       backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
       backgroundcorner = true, backgroundedgecolor = true,
-      backgroundedgewidth = true, halocolor = true, halowidth = true,
+      backgroundedgewidth = true, backgroundedgealpha = true,
+      halocolor = true, halowidth = true,
       haloalpha = true }, "figure3d axes label style")
   if opts.fontsize ~= nil then
     self._label_fontsize = util.check_number(opts.fontsize,
@@ -657,6 +663,10 @@ function Axes3D:axes_label_style(opts)
     self._label_backgroundedgewidth = util.check_number(opts.backgroundedgewidth,
       "figure3d label backgroundedgewidth", 0)
   end
+  if opts.backgroundedgealpha ~= nil then
+    self._label_backgroundedgealpha = util.check_alpha(opts.backgroundedgealpha,
+      "figure3d label backgroundedgealpha")
+  end
   if opts.halocolor ~= nil then
     self._label_halocolor = util.check_color(opts.halocolor,
       "figure3d label halocolor")
@@ -700,7 +710,8 @@ function Axes3D:tick_style(opts)
       fontstyle = true, fontweight = true, alpha = true,
       backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
       backgroundcorner = true, backgroundedgecolor = true,
-      backgroundedgewidth = true, halocolor = true, halowidth = true,
+      backgroundedgewidth = true, backgroundedgealpha = true,
+      halocolor = true, halowidth = true,
       haloalpha = true }, "figure3d tick style")
   if opts.fontsize ~= nil then
     self._tick_fontsize = util.check_number(opts.fontsize,
@@ -749,6 +760,10 @@ function Axes3D:tick_style(opts)
   if opts.backgroundedgewidth ~= nil then
     self._tick_backgroundedgewidth = util.check_number(opts.backgroundedgewidth,
       "figure3d tick backgroundedgewidth", 0)
+  end
+  if opts.backgroundedgealpha ~= nil then
+    self._tick_backgroundedgealpha = util.check_alpha(opts.backgroundedgealpha,
+      "figure3d tick backgroundedgealpha")
   end
   if opts.halocolor ~= nil then
     self._tick_halocolor = util.check_color(opts.halocolor,
@@ -853,9 +868,12 @@ function Axes3D:to_svg()
       local text_width = #self._title * title_size * 0.62
       local edge = ""
       if self._title_backgroundedgecolor ~= nil then
-        edge = string.format(' stroke="%s" stroke-width="%s"',
+        local edge_alpha = self._title_backgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s',
           self._title_backgroundedgecolor,
-          util.fmt(self._title_backgroundedgewidth or 1))
+          util.fmt(self._title_backgroundedgewidth or 1), edge_opacity)
       end
       add(string.format('<rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(cx - text_width / 2 - pad),
@@ -1078,9 +1096,12 @@ function Axes3D:to_svg()
     end
     local edge = ""
     if self._tick_backgroundedgecolor ~= nil then
-      edge = string.format(' stroke="%s" stroke-width="%s"',
+      local edge_alpha = self._tick_backgroundedgealpha or 1
+      local edge_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+      edge = string.format(' stroke="%s" stroke-width="%s"%s',
         self._tick_backgroundedgecolor,
-        util.fmt(self._tick_backgroundedgewidth or 1))
+        util.fmt(self._tick_backgroundedgewidth or 1), edge_opacity)
     end
     add(string.format('<rect class="tick-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
       util.fmt(box_left), util.fmt(y - tick_size + 2 - pad),
@@ -1139,9 +1160,12 @@ function Axes3D:to_svg()
     local text_width = #text * label_size * 0.62
     local edge = ""
     if self._label_backgroundedgecolor ~= nil then
-      edge = string.format(' stroke="%s" stroke-width="%s"',
+      local edge_alpha = self._label_backgroundedgealpha or 1
+      local edge_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+      edge = string.format(' stroke="%s" stroke-width="%s"%s',
         self._label_backgroundedgecolor,
-        util.fmt(self._label_backgroundedgewidth or 1))
+        util.fmt(self._label_backgroundedgewidth or 1), edge_opacity)
     end
     add(string.format('<rect class="axis-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
       util.fmt(x - text_width / 2 - pad),
@@ -1261,6 +1285,7 @@ function Axes3D:to_scene()
     title_backgroundcorner = self._title_backgroundcorner or 3,
     title_backgroundedgecolor = self._title_backgroundedgecolor,
     title_backgroundedgewidth = self._title_backgroundedgewidth or 1,
+    title_backgroundedgealpha = self._title_backgroundedgealpha or 1,
     title_halocolor = self._title_halocolor,
     title_halowidth = self._title_halowidth or 2.5,
     title_haloalpha = self._title_haloalpha or 1,
@@ -1275,6 +1300,7 @@ function Axes3D:to_scene()
     label_backgroundcorner = self._label_backgroundcorner or 2,
     label_backgroundedgecolor = self._label_backgroundedgecolor,
     label_backgroundedgewidth = self._label_backgroundedgewidth or 1,
+    label_backgroundedgealpha = self._label_backgroundedgealpha or 1,
     label_halocolor = self._label_halocolor,
     label_halowidth = self._label_halowidth or 2.5,
     label_haloalpha = self._label_haloalpha or 1,
@@ -1292,6 +1318,7 @@ function Axes3D:to_scene()
     tick_backgroundcorner = self._tick_backgroundcorner or 2,
     tick_backgroundedgecolor = self._tick_backgroundedgecolor,
     tick_backgroundedgewidth = self._tick_backgroundedgewidth or 1,
+    tick_backgroundedgealpha = self._tick_backgroundedgealpha or 1,
     tick_halocolor = self._tick_halocolor,
     tick_halowidth = self._tick_halowidth or 2.5,
     tick_haloalpha = self._tick_haloalpha or 1,
