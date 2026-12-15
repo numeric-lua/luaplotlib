@@ -2145,7 +2145,7 @@ local function bar_value_transform(series, x, y)
 end
 
 local function bar_value_background(series, label, x, y, fontsize, anchor,
-    class_name, buf)
+    class_name, buf, entry_index)
   local color = series.valuebackgroundcolor
   if color == nil then return end
   local pad = series.valuebackgroundpad or 3
@@ -2161,11 +2161,25 @@ local function bar_value_background(series, label, x, y, fontsize, anchor,
   end
   local top = y - fontsize + 2 - pad
   local transform = bar_value_transform(series, x, y)
+  local edge_color = series.style.valuebackgroundedgecolors and
+    series.style.valuebackgroundedgecolors[entry_index] or
+    series.style.valuebackgroundedgecolor
+  local bg_edge = ""
+  if edge_color ~= nil then
+    local edge_width = series.style.valuebackgroundedgewidths and
+      series.style.valuebackgroundedgewidths[entry_index] or
+      series.style.valuebackgroundedgewidth or 1
+    local edge_alpha = series.style.valuebackgroundedgealpha or 1
+    local edge_opacity = edge_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+    bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
+      edge_color, util.fmt(edge_width), edge_opacity)
+  end
   buf[#buf + 1] = string.format(
-    '   <rect class="%s-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
+    '   <rect class="%s-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
     class_name, util.fmt(left), util.fmt(top), util.fmt(width + 2 * pad),
     util.fmt(height), util.fmt(series.valuebackgroundcorner or 3), color,
-    util.fmt(series.valuebackgroundalpha or 0.85), transform)
+    util.fmt(series.valuebackgroundalpha or 0.85), bg_edge, transform)
 end
 
 local function render_barh(series, map_x, map_y, baseline, buf)
@@ -2278,7 +2292,7 @@ local function render_barh(series, map_x, map_y, baseline, buf)
       local anchor = endpoint >= 0 and "start" or "end"
       local label = bar_value_text(series, value)
       bar_value_background(series, label, text_x, center + 3, value_size,
-        anchor, "barh", buf)
+        anchor, "barh", buf, i)
       local transform = bar_value_transform(series, text_x, center + 3)
       local halo_color = series.style.valuehalocolors and
         series.style.valuehalocolors[i] or series.style.valuehalocolor
@@ -3332,7 +3346,7 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
       if top > base_y then text_y = top + value_offset + value_size end
       local label = bar_value_text(series, value)
       bar_value_background(series, label, center_x, text_y, value_size,
-        "middle", "bar", buf)
+        "middle", "bar", buf, i)
       local transform = bar_value_transform(series, center_x, text_y)
       local halo_color = series.style.valuehalocolors and
         series.style.valuehalocolors[i] or series.style.valuehalocolor

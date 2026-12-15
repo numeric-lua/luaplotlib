@@ -91,6 +91,13 @@ local function copy_style(style)
       copy_array(style.valuehalowidths) or nil,
     valuehaloalphas = style.valuehaloalphas and
       copy_array(style.valuehaloalphas) or nil,
+    valuebackgroundedgecolor = style.valuebackgroundedgecolor,
+    valuebackgroundedgewidth = style.valuebackgroundedgewidth or 1,
+    valuebackgroundedgealpha = style.valuebackgroundedgealpha or 1,
+    valuebackgroundedgecolors = style.valuebackgroundedgecolors and
+      copy_array(style.valuebackgroundedgecolors) or nil,
+    valuebackgroundedgewidths = style.valuebackgroundedgewidths and
+      copy_array(style.valuebackgroundedgewidths) or nil,
     linewidths = style.linewidths and copy_array(style.linewidths) or nil,
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     markerangle = style.markerangle or 0,

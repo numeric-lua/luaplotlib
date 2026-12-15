@@ -1485,6 +1485,11 @@ fig:bar({ "Q1", "Q2" }, {
 | `valuebackgroundalpha` | number in [0, 1] | `0.85` |
 | `valuebackgroundpad` | number ≥ 0, SVG user units | `3` |
 | `valuebackgroundcorner` | number ≥ 0, corner radius | `3` |
+| `valuebackgroundedgecolor` | color string | no outline |
+| `valuebackgroundedgewidth` | number ≥ 0 | `1` |
+| `valuebackgroundedgealpha` | number in [0, 1] | `1` |
+| `valuebackgroundedgecolors` | per-bar outline colors | `valuebackgroundedgecolor` |
+| `valuebackgroundedgewidths` | per-bar outline widths | `valuebackgroundedgewidth` |
 | `valuehalocolor` | color string | no halo |
 | `valuehalowidth` | number ≥ 0 | `2.5` |
 | `valuehaloalpha` | number in [0, 1] | `1` |

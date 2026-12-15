@@ -378,6 +378,11 @@ local BAR_OPTIONS = {
   valuebackgroundalpha = true,
   valuebackgroundpad = true,
   valuebackgroundcorner = true,
+  valuebackgroundedgecolor = true,
+  valuebackgroundedgewidth = true,
+  valuebackgroundedgealpha = true,
+  valuebackgroundedgecolors = true,
+  valuebackgroundedgewidths = true,
   valuehalocolor = true,
   valuehalowidth = true,
   valuehaloalpha = true,
@@ -669,6 +674,11 @@ local BARH_OPTIONS = {
   valuebackgroundalpha = true,
   valuebackgroundpad = true,
   valuebackgroundcorner = true,
+  valuebackgroundedgecolor = true,
+  valuebackgroundedgewidth = true,
+  valuebackgroundedgealpha = true,
+  valuebackgroundedgecolors = true,
+  valuebackgroundedgewidths = true,
   valuehalocolor = true,
   valuehalowidth = true,
   valuehaloalpha = true,
@@ -5437,6 +5447,12 @@ function Figure:bar(labels_or_x, values, opts, ...)
     end)
   local bar_valuehaloalphas_series = parse_per_bar(opts.valuehaloalphas,
     "bar valuehaloalphas", util.check_alpha)
+  local bar_valuebackgroundedgecolors_series = parse_per_bar(
+    opts.valuebackgroundedgecolors, "bar valuebackgroundedgecolors",
+    util.check_color)
+  local bar_valuebackgroundedgewidths_series = parse_per_bar(
+    opts.valuebackgroundedgewidths, "bar valuebackgroundedgewidths",
+    function(value, name) return util.check_number(value, name, 0) end)
 
   local bar_colors_series = nil
   if opts.bar_colors ~= nil then
@@ -5569,6 +5585,21 @@ function Figure:bar(labels_or_x, values, opts, ...)
   if opts.valuebackgroundcorner ~= nil then
     valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
       "bar valuebackgroundcorner", 0)
+  end
+  local valuebackgroundedgecolor
+  if opts.valuebackgroundedgecolor ~= nil then
+    valuebackgroundedgecolor = util.check_color(
+      opts.valuebackgroundedgecolor, "bar valuebackgroundedgecolor")
+  end
+  local valuebackgroundedgewidth = 1
+  if opts.valuebackgroundedgewidth ~= nil then
+    valuebackgroundedgewidth = util.check_number(
+      opts.valuebackgroundedgewidth, "bar valuebackgroundedgewidth", 0)
+  end
+  local valuebackgroundedgealpha = 1
+  if opts.valuebackgroundedgealpha ~= nil then
+    valuebackgroundedgealpha = util.check_alpha(
+      opts.valuebackgroundedgealpha, "bar valuebackgroundedgealpha")
   end
   local valuehalocolor
   if opts.valuehalocolor ~= nil then
@@ -5794,6 +5825,13 @@ function Figure:bar(labels_or_x, values, opts, ...)
       bar_valuehalowidths_series[i] or nil
     style.valuehaloalphas = bar_valuehaloalphas_series and
       bar_valuehaloalphas_series[i] or nil
+    style.valuebackgroundedgecolor = valuebackgroundedgecolor
+    style.valuebackgroundedgewidth = valuebackgroundedgewidth
+    style.valuebackgroundedgealpha = valuebackgroundedgealpha
+    style.valuebackgroundedgecolors = bar_valuebackgroundedgecolors_series and
+      bar_valuebackgroundedgecolors_series[i] or nil
+    style.valuebackgroundedgewidths = bar_valuebackgroundedgewidths_series and
+      bar_valuebackgroundedgewidths_series[i] or nil
     styles[i] = style
   end
 
@@ -7656,6 +7694,21 @@ function Figure:barh(labels_or_y, values, opts)
     valuebackgroundcorner = util.check_number(opts.valuebackgroundcorner,
       "barh valuebackgroundcorner", 0)
   end
+  local valuebackgroundedgecolor
+  if opts.valuebackgroundedgecolor ~= nil then
+    valuebackgroundedgecolor = util.check_color(
+      opts.valuebackgroundedgecolor, "barh valuebackgroundedgecolor")
+  end
+  local valuebackgroundedgewidth = 1
+  if opts.valuebackgroundedgewidth ~= nil then
+    valuebackgroundedgewidth = util.check_number(
+      opts.valuebackgroundedgewidth, "barh valuebackgroundedgewidth", 0)
+  end
+  local valuebackgroundedgealpha = 1
+  if opts.valuebackgroundedgealpha ~= nil then
+    valuebackgroundedgealpha = util.check_alpha(
+      opts.valuebackgroundedgealpha, "barh valuebackgroundedgealpha")
+  end
   local valuehalocolor
   if opts.valuehalocolor ~= nil then
     valuehalocolor = util.check_color(opts.valuehalocolor,
@@ -7820,6 +7873,12 @@ function Figure:barh(labels_or_y, values, opts)
     end)
   local barh_valuehaloalphas = per_bar(opts.valuehaloalphas,
     "barh valuehaloalphas", util.check_alpha)
+  local barh_valuebackgroundedgecolors = per_bar(
+    opts.valuebackgroundedgecolors, "barh valuebackgroundedgecolors",
+    util.check_color)
+  local barh_valuebackgroundedgewidths = per_bar(
+    opts.valuebackgroundedgewidths, "barh valuebackgroundedgewidths",
+    function(value, name) return util.check_number(value, name, 0) end)
 
   self._series[#self._series + 1] = {
     kind = "barh", x = values_v, y = positions, height = height,
@@ -7852,7 +7911,12 @@ function Figure:barh(labels_or_y, values, opts)
       valuehaloalpha = valuehaloalpha,
       valuehalocolors = barh_valuehalocolors,
       valuehalowidths = barh_valuehalowidths,
-      valuehaloalphas = barh_valuehaloalphas },
+      valuehaloalphas = barh_valuehaloalphas,
+      valuebackgroundedgecolor = valuebackgroundedgecolor,
+      valuebackgroundedgewidth = valuebackgroundedgewidth,
+      valuebackgroundedgealpha = valuebackgroundedgealpha,
+      valuebackgroundedgecolors = barh_valuebackgroundedgecolors,
+      valuebackgroundedgewidths = barh_valuebackgroundedgewidths },
   }
   return self
 end
