@@ -1146,6 +1146,8 @@ imshow_tick_bg=$(grep -o 'class="colorbar-label-background"' "$IMSHOW" | wc -l |
   fail "$IMSHOW should back every colorbar tick label"
 grep -q 'class="colorbar-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0.85"' "$IMSHOW" ||
   fail "$IMSHOW should style colorbar tick backgrounds"
+grep -q 'class="colorbar-label-background"[^>]*rx="6" fill="#dcfce7" fill-opacity="0.45" stroke="#047857"' "$IMSHOW" ||
+  fail "$IMSHOW should vary colorbar tick background arrays"
 grep -q 'class="colorbar-title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"' "$IMSHOW" ||
   fail "$IMSHOW should halo its colorbar title"
 grep -q 'class="colorbar-label"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.9"' "$IMSHOW" ||

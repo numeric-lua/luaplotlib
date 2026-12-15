@@ -9821,6 +9821,9 @@ function Figure:colorbar_style(opts)
     tickbackgroundcolor = true, tickbackgroundalpha = true,
     tickbackgroundpad = true, tickbackgroundcorner = true,
     tickbackgroundedgecolor = true, tickbackgroundedgewidth = true,
+    tickbackgroundcolors = true, tickbackgroundalphas = true,
+    tickbackgroundpads = true, tickbackgroundcorners = true,
+    tickbackgroundedgecolors = true,
     titlehalocolor = true, titlehalowidth = true,
     tickhalocolor = true, tickhalowidth = true, haloalpha = true,
     tickrotation = true,
@@ -9955,6 +9958,47 @@ function Figure:colorbar_style(opts)
   if opts.tickbackgroundedgewidth ~= nil then
     self._colorbar_style.tickbackgroundedgewidth = util.check_number(
       opts.tickbackgroundedgewidth, "colorbar tickbackgroundedgewidth", 0)
+  end
+  local function colorbar_tick_array(value, name, checker)
+    if value == nil then return nil end
+    if type(value) ~= "table" or #value == 0 then
+      fail("colorbar " .. name .. " must be a non-empty array")
+    end
+    local out = {}
+    for index = 1, #value do
+      out[index] = checker(value[index],
+        "colorbar " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
+  local tickbackgroundcolors = colorbar_tick_array(
+    opts.tickbackgroundcolors, "tickbackgroundcolors", util.check_color)
+  if tickbackgroundcolors ~= nil then
+    self._colorbar_style.tickbackgroundcolors = tickbackgroundcolors
+  end
+  local tickbackgroundalphas = colorbar_tick_array(
+    opts.tickbackgroundalphas, "tickbackgroundalphas", util.check_alpha)
+  if tickbackgroundalphas ~= nil then
+    self._colorbar_style.tickbackgroundalphas = tickbackgroundalphas
+  end
+  local tickbackgroundpads = colorbar_tick_array(opts.tickbackgroundpads,
+    "tickbackgroundpads", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  if tickbackgroundpads ~= nil then
+    self._colorbar_style.tickbackgroundpads = tickbackgroundpads
+  end
+  local tickbackgroundcorners = colorbar_tick_array(
+    opts.tickbackgroundcorners, "tickbackgroundcorners",
+    function(value, name) return util.check_number(value, name, 0) end)
+  if tickbackgroundcorners ~= nil then
+    self._colorbar_style.tickbackgroundcorners = tickbackgroundcorners
+  end
+  local tickbackgroundedgecolors = colorbar_tick_array(
+    opts.tickbackgroundedgecolors, "tickbackgroundedgecolors",
+    util.check_color)
+  if tickbackgroundedgecolors ~= nil then
+    self._colorbar_style.tickbackgroundedgecolors = tickbackgroundedgecolors
   end
   if opts.titlehalocolor ~= nil then
     self._colorbar_style.titlehalocolor = util.check_color(

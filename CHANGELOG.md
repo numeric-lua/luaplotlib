@@ -61,6 +61,9 @@
 - `fig:pie` accepts separate per-slice `labelhaloalphas`/`pcthaloalphas` and
   label/percentage background outline opacity (`*backgroundedgealpha(s)`);
   annotations accept `backgroundedgealpha`.
+- `fig:colorbar_style` accepts per-tick `tickbackgroundcolors`,
+  `tickbackgroundalphas`, `tickbackgroundpads`, `tickbackgroundcorners`, and
+  `tickbackgroundedgecolors`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

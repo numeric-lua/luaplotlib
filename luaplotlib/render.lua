@@ -1527,7 +1527,19 @@ local function render_value_colorbar(series, geom, buf, class_name,
       string.format(' stroke-opacity="%s"', util.fmt(cb.framealpha)) or "",
     frame_dash)
   local maximum_label = 0
-  for _, value in ipairs(values) do
+  for _, spec in ipairs({
+    { "tickbackgroundcolors", cb.tickbackgroundcolors },
+    { "tickbackgroundalphas", cb.tickbackgroundalphas },
+    { "tickbackgroundpads", cb.tickbackgroundpads },
+    { "tickbackgroundcorners", cb.tickbackgroundcorners },
+    { "tickbackgroundedgecolors", cb.tickbackgroundedgecolors },
+  }) do
+    if spec[2] ~= nil and #spec[2] ~= #values then
+      error("luaplotlib: colorbar " .. spec[1] ..
+        " must have one entry per tick", 2)
+    end
+  end
+  for tick_index, value in ipairs(values) do
     local fraction = span == 0 and 0 or (transform(value) - color_vmin) / span
     local tick_y = y + height - height * fraction
     local label = colorbar_format(cb, value)
@@ -1559,22 +1571,31 @@ local function render_value_colorbar(series, geom, buf, class_name,
         ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
         cb.tickhalocolor, util.fmt(cb.tickhalowidth or 2.5), halo_opacity)
     end
-    if cb.tickbackgroundcolor ~= nil then
-      local pad = cb.tickbackgroundpad or 2
+    local bg_color = cb.tickbackgroundcolors and
+      cb.tickbackgroundcolors[tick_index] or cb.tickbackgroundcolor
+    if bg_color ~= nil then
+      local pad = cb.tickbackgroundpads and
+        cb.tickbackgroundpads[tick_index] or cb.tickbackgroundpad or 2
       local tick_size = cb.ticksize or 10
       local text_width = #label * tick_size * 0.62
       local bg_edge = ""
-      if cb.tickbackgroundedgecolor ~= nil then
+      local edge_color = cb.tickbackgroundedgecolors and
+        cb.tickbackgroundedgecolors[tick_index] or
+        cb.tickbackgroundedgecolor
+      if edge_color ~= nil then
         bg_edge = string.format(' stroke="%s" stroke-width="%s"',
-          cb.tickbackgroundedgecolor,
-          util.fmt(cb.tickbackgroundedgewidth or 1))
+          edge_color, util.fmt(cb.tickbackgroundedgewidth or 1))
       end
+      local bg_alpha = cb.tickbackgroundalphas and
+        cb.tickbackgroundalphas[tick_index] or cb.tickbackgroundalpha or 0.9
+      local bg_corner = cb.tickbackgroundcorners and
+        cb.tickbackgroundcorners[tick_index] or cb.tickbackgroundcorner or 2
       buf[#buf + 1] = string.format(
         '   <rect class="colorbar-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
         util.fmt(label_x - pad), util.fmt(label_y - tick_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
-        util.fmt(cb.tickbackgroundcorner or 2), cb.tickbackgroundcolor,
-        util.fmt(cb.tickbackgroundalpha or 0.9), bg_edge, rotation_attr)
+        util.fmt(bg_corner), bg_color, util.fmt(bg_alpha), bg_edge,
+        rotation_attr)
     end
     buf[#buf + 1] = string.format(
       '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s"%s%s%s%s%s>%s</text>',
