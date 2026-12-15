@@ -72,6 +72,7 @@ fig:title("luaplotlib: numeric scatter colors", {
   backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
   backgroundpad = 4, backgroundcorner = 6,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1.5,
+  backgroundedgealpha = 0.8,
 })
 fig:xlabel("x")
 fig:ylabel("y")

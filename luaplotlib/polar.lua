@@ -2006,9 +2006,12 @@ local function render_theta_labels(figure, cfg, geom, buf)
       end
       local bg_edge = ""
       if axes_style.tick_backgroundedgecolor ~= nil then
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"',
+        local edge_alpha = axes_style.tick_backgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
           axes_style.tick_backgroundedgecolor,
-          util.fmt(axes_style.tick_backgroundedgewidth or 1))
+          util.fmt(axes_style.tick_backgroundedgewidth or 1), edge_opacity)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="theta-tick-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -2063,9 +2066,12 @@ local function render_radius_labels(figure, cfg, geom, buf)
       local text_width = #label * tick_size * 0.62
       local bg_edge = ""
       if axes_style.tick_backgroundedgecolor ~= nil then
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"',
+        local edge_alpha = axes_style.tick_backgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
           axes_style.tick_backgroundedgecolor,
-          util.fmt(axes_style.tick_backgroundedgewidth or 1))
+          util.fmt(axes_style.tick_backgroundedgewidth or 1), edge_opacity)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="r-tick-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -2503,9 +2509,12 @@ local function render_title(figure, geom, buf)
     end
     local edge = ""
     if figure._title_backgroundedgecolor ~= nil then
-      edge = string.format(' stroke="%s" stroke-width="%s"',
+      local edge_alpha = figure._title_backgroundedgealpha or 1
+      local edge_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+      edge = string.format(' stroke="%s" stroke-width="%s"%s',
         figure._title_backgroundedgecolor,
-        util.fmt(figure._title_backgroundedgewidth or 1))
+        util.fmt(figure._title_backgroundedgewidth or 1), edge_opacity)
     end
     buf[#buf + 1] = string.format(
       '  <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -3606,6 +3615,7 @@ function M.to_scene(figure)
       tick_backgroundcorner = (figure._polar_axes_style or {}).tick_backgroundcorner or 2,
       tick_backgroundedgecolor = (figure._polar_axes_style or {}).tick_backgroundedgecolor,
       tick_backgroundedgewidth = (figure._polar_axes_style or {}).tick_backgroundedgewidth or 1,
+      tick_backgroundedgealpha = (figure._polar_axes_style or {}).tick_backgroundedgealpha or 1,
       tick_halocolor = (figure._polar_axes_style or {}).tick_halocolor,
       tick_halowidth = (figure._polar_axes_style or {}).tick_halowidth or 2.5,
       tick_haloalpha = (figure._polar_axes_style or {}).tick_haloalpha or 1,
@@ -3698,6 +3708,7 @@ function M.to_scene(figure)
     title_backgroundcorner = figure._title_backgroundcorner or 3,
     title_backgroundedgecolor = figure._title_backgroundedgecolor,
     title_backgroundedgewidth = figure._title_backgroundedgewidth or 1,
+    title_backgroundedgealpha = figure._title_backgroundedgealpha or 1,
     title_halocolor = figure._title_halocolor,
     title_halowidth = figure._title_halowidth or 2.5,
     title_haloalpha = figure._title_haloalpha or 1,

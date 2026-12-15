@@ -1647,8 +1647,8 @@ accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
 `backgroundedgealpha`. Titles and axis labels accept
 `halocolor`, `halowidth`, and `haloalpha` text halos. Titles can also carry a
 background box through `backgroundcolor`, `backgroundalpha`,
-`backgroundpad`, `backgroundcorner`, `backgroundedgecolor`, and
-`backgroundedgewidth`. Calling
+`backgroundpad`, `backgroundcorner`, `backgroundedgecolor`,
+`backgroundedgewidth`, and `backgroundedgealpha`. Calling
 `title(text)` without options keeps the last alignment. Scenes export the
 resolved `title_align`. `fontsize` (number > 0), `color`,
 `fontweight = "normal" | "bold"`, `fontstyle = "normal" | "italic"`, and
@@ -2363,6 +2363,7 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `tick_backgroundcorner` | number ≥ 0 | `2` |
 | `tick_backgroundedgecolor` | color string | no outline |
 | `tick_backgroundedgewidth` | number ≥ 0 | `1` |
+| `tick_backgroundedgealpha` | number in [0, 1] | `1` |
 | `tick_halocolor` | color string | no halo |
 | `tick_halowidth` | number ≥ 0 | `2.5` |
 | `tick_haloalpha` | number in [0, 1] | `1` |

@@ -94,6 +94,7 @@ fig:tick_label_style({
   fontstyle = "italic", alpha = 0.8,
   backgroundcolor = "#f8fafc", backgroundalpha = 0.85,
   backgroundpad = 1, backgroundcorner = 2,
+  backgroundedgecolor = "#94a3b8", backgroundedgealpha = 0.7,
   halocolor = "#ffffff", halowidth = 1.5, haloalpha = 0.8,
 })
 fig:axes_style({

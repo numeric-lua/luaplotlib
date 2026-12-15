@@ -72,6 +72,9 @@
 - `fig:legend` accepts `title_backgroundedgealpha`;
   `fig:colorbar_style` accepts `titlebackgroundedgealpha`; `figure3d` title,
   axis-label, and tick styles accept `backgroundedgealpha`.
+- Cartesian titles and axis labels, `tick_label_style`, and
+  `polar_axes_style` ticks accept outline opacity options using the existing
+  `backgroundedgealpha`/`tick_backgroundedgealpha` names.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

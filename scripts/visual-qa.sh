@@ -261,7 +261,7 @@ grep -q 'class="theta-tick"[^>]*font-size="12"[^>]*font-weight="bold"' "$POLAR_A
 polar_tick_bg=$(grep -o 'class="theta-tick-background"' "$POLAR_ANNOT" | wc -l | tr -d ' ')
 [ "$polar_tick_bg" -ge 4 ] ||
   fail "$POLAR_ANNOT should back its theta ticks"
-grep -q 'class="theta-tick-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8" stroke-width="1"' "$POLAR_ANNOT" ||
+grep -q 'class="theta-tick-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.7"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style polar tick backgrounds"
 grep -q 'class="theta-tick"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.8"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should halo its polar ticks"
@@ -748,7 +748,7 @@ grep -q 'data-minor-grid="true"' "$LINE" ||
 line_tick_bg=$(grep -o 'class="tick-label-background"' "$LINE" | wc -l | tr -d ' ')
 [ "$line_tick_bg" -ge 4 ] ||
   fail "$LINE should back its tick labels"
-grep -q 'class="tick-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0.85"' "$LINE" ||
+grep -q 'class="tick-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.7"' "$LINE" ||
   fail "$LINE should style tick label backgrounds"
 grep -q 'class="tick-label"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.8"' "$LINE" ||
   fail "$LINE should halo its tick labels"
@@ -1162,8 +1162,10 @@ grep -q 'class="colorbar-label-background"[^>]*stroke="#047857" stroke-width="3"
   fail "$IMSHOW should vary colorbar tick outlines per tick"
 grep -q 'class="heatmap" data-alpha="0.8"' "$IMSHOW" ||
   fail "$IMSHOW should apply an 0.8 heatmap alpha"
-grep -q 'class="xlabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1"' "$IMSHOW" ||
+grep -q 'class="xlabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.75"' "$IMSHOW" ||
   fail "$IMSHOW should back its x label"
+grep -q 'class="ylabel-background"[^>]*stroke="#94a3b8" stroke-width="1" stroke-opacity="0.7"' "$IMSHOW" ||
+  fail "$IMSHOW should fade its y label outline"
 grep -q 'class="ylabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9"' "$IMSHOW" ||
   fail "$IMSHOW should back its y label"
 imshow_faded=$(grep -o 'class="heatmap-cell"[^>]*fill-opacity="0.8"' "$IMSHOW" |
@@ -1692,7 +1694,7 @@ hist2d_labels=$(grep -o 'class="colorbar-label"' "$HIST2D" | wc -l |
 SCATTER_COLORS=examples/output/scatter-colors.svg
 grep -q 'class="series series-scatter"[^>]*data-color-values="true"' \
   "$SCATTER_COLORS" || fail "$SCATTER_COLORS has no numeric color mapping"
-grep -q 'class="title-background"[^>]*rx="6" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1.5"' "$SCATTER_COLORS" ||
+grep -q 'class="title-background"[^>]*rx="6" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1.5" stroke-opacity="0.8"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should back its title"
 scatter_points=$(grep -o 'class="point"' "$SCATTER_COLORS" | wc -l |
   tr -d ' ')

@@ -1485,7 +1485,8 @@ angular and radial tick labels. `frame_linestyle` and `grid_linestyle` accept
 solid/dashed/dotted, `grid_alpha` fades the grid, and
 `tick_fontsize`/`tick_weight` style tick typography; `tick_backgroundcolor`,
 `tick_backgroundalpha`, `tick_backgroundpad`, `tick_backgroundcorner`,
-`tick_backgroundedgecolor`, and `tick_backgroundedgewidth` add optional boxes
+`tick_backgroundedgecolor`, `tick_backgroundedgewidth`, and
+`tick_backgroundedgealpha` add optional boxes
 behind theta and radial ticks; `tick_halocolor`, `tick_halowidth`, and
 `tick_haloalpha` add text halos.
 

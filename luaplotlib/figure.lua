@@ -5986,6 +5986,7 @@ function Figure:tick_label_style(opts)
     fontstyle = true, alpha = true, backgroundcolor = true,
     backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
     backgroundedgecolor = true, backgroundedgewidth = true,
+    backgroundedgealpha = true,
     halocolor = true, halowidth = true, haloalpha = true,
   }, "tick_label_style")
   local fontsize = self._ticklabelsize or 11
@@ -6043,6 +6044,10 @@ function Figure:tick_label_style(opts)
   if opts.backgroundedgewidth ~= nil then
     self._ticklabel_backgroundedgewidth = util.check_number(
       opts.backgroundedgewidth, "tick_label_style backgroundedgewidth", 0)
+  end
+  if opts.backgroundedgealpha ~= nil then
+    self._ticklabel_backgroundedgealpha = util.check_alpha(
+      opts.backgroundedgealpha, "tick_label_style backgroundedgealpha")
   end
   if opts.halocolor ~= nil then
     self._ticklabel_halocolor = util.check_color(opts.halocolor,
@@ -9660,7 +9665,8 @@ function Figure:polar_axes_style(opts)
     tick_weight = true, tick_backgroundcolor = true,
     tick_backgroundalpha = true, tick_backgroundpad = true,
     tick_backgroundcorner = true, tick_backgroundedgecolor = true,
-    tick_backgroundedgewidth = true, tick_halocolor = true,
+    tick_backgroundedgewidth = true, tick_backgroundedgealpha = true,
+    tick_halocolor = true,
     tick_halowidth = true, tick_haloalpha = true,
   }, "polar_axes_style")
   if opts.frame_color ~= nil then
@@ -9736,6 +9742,10 @@ function Figure:polar_axes_style(opts)
   if opts.tick_backgroundedgewidth ~= nil then
     self._polar_axes_style.tick_backgroundedgewidth = util.check_number(
       opts.tick_backgroundedgewidth, "polar tick_backgroundedgewidth", 0)
+  end
+  if opts.tick_backgroundedgealpha ~= nil then
+    self._polar_axes_style.tick_backgroundedgealpha = util.check_alpha(
+      opts.tick_backgroundedgealpha, "polar tick_backgroundedgealpha")
   end
   if opts.tick_halocolor ~= nil then
     self._polar_axes_style.tick_halocolor = util.check_color(
@@ -10119,6 +10129,7 @@ function Figure:title(text, opts)
         fontstyle = true, alpha = true, backgroundcolor = true,
         backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
         backgroundedgecolor = true, backgroundedgewidth = true,
+        backgroundedgealpha = true,
         halocolor = true, halowidth = true, haloalpha = true },
       "title")
     if opts.loc ~= nil then
@@ -10179,6 +10190,11 @@ function Figure:title(text, opts)
     backgroundedgewidth = util.check_number(opts.backgroundedgewidth,
       "title backgroundedgewidth", 0)
   end
+  local backgroundedgealpha = self._title_backgroundedgealpha or 1
+  if opts ~= nil and opts.backgroundedgealpha ~= nil then
+    backgroundedgealpha = util.check_alpha(opts.backgroundedgealpha,
+      "title backgroundedgealpha")
+  end
   local halocolor = self._title_halocolor
   if opts ~= nil and opts.halocolor ~= nil then
     halocolor = util.check_color(opts.halocolor, "title halocolor")
@@ -10204,6 +10220,7 @@ function Figure:title(text, opts)
   self._title_backgroundcorner = backgroundcorner
   self._title_backgroundedgecolor = backgroundedgecolor
   self._title_backgroundedgewidth = backgroundedgewidth
+  self._title_backgroundedgealpha = backgroundedgealpha
   self._title_halocolor = halocolor
   self._title_halowidth = halowidth
   self._title_haloalpha = haloalpha
@@ -10224,7 +10241,8 @@ function Figure:xlabel(text, opts)
         fontweight = true, fontstyle = true, alpha = true,
         backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
         backgroundcorner = true, backgroundedgecolor = true,
-        backgroundedgewidth = true, halocolor = true, halowidth = true,
+        backgroundedgewidth = true, backgroundedgealpha = true,
+        halocolor = true, halowidth = true,
         haloalpha = true }, "xlabel")
     if opts.labelpad ~= nil then
       pad = util.check_number(opts.labelpad, "xlabel labelpad", 0)
@@ -10281,6 +10299,11 @@ function Figure:xlabel(text, opts)
     backgroundedgewidth = util.check_number(opts.backgroundedgewidth,
       "xlabel backgroundedgewidth", 0)
   end
+  local backgroundedgealpha = self._xlabel_backgroundedgealpha or 1
+  if opts ~= nil and opts.backgroundedgealpha ~= nil then
+    backgroundedgealpha = util.check_alpha(opts.backgroundedgealpha,
+      "xlabel backgroundedgealpha")
+  end
   local halocolor = self._xlabel_halocolor
   if opts ~= nil and opts.halocolor ~= nil then
     halocolor = util.check_color(opts.halocolor, "xlabel halocolor")
@@ -10306,6 +10329,7 @@ function Figure:xlabel(text, opts)
   self._xlabel_backgroundcorner = backgroundcorner
   self._xlabel_backgroundedgecolor = backgroundedgecolor
   self._xlabel_backgroundedgewidth = backgroundedgewidth
+  self._xlabel_backgroundedgealpha = backgroundedgealpha
   self._xlabel_halocolor = halocolor
   self._xlabel_halowidth = halowidth
   self._xlabel_haloalpha = haloalpha
@@ -10326,7 +10350,8 @@ function Figure:ylabel(text, opts)
         fontweight = true, fontstyle = true, alpha = true,
         backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
         backgroundcorner = true, backgroundedgecolor = true,
-        backgroundedgewidth = true, halocolor = true, halowidth = true,
+        backgroundedgewidth = true, backgroundedgealpha = true,
+        halocolor = true, halowidth = true,
         haloalpha = true }, "ylabel")
     if opts.labelpad ~= nil then
       pad = util.check_number(opts.labelpad, "ylabel labelpad", 0)
@@ -10383,6 +10408,11 @@ function Figure:ylabel(text, opts)
     backgroundedgewidth = util.check_number(opts.backgroundedgewidth,
       "ylabel backgroundedgewidth", 0)
   end
+  local backgroundedgealpha = self._ylabel_backgroundedgealpha or 1
+  if opts ~= nil and opts.backgroundedgealpha ~= nil then
+    backgroundedgealpha = util.check_alpha(opts.backgroundedgealpha,
+      "ylabel backgroundedgealpha")
+  end
   local halocolor = self._ylabel_halocolor
   if opts ~= nil and opts.halocolor ~= nil then
     halocolor = util.check_color(opts.halocolor, "ylabel halocolor")
@@ -10408,6 +10438,7 @@ function Figure:ylabel(text, opts)
   self._ylabel_backgroundcorner = backgroundcorner
   self._ylabel_backgroundedgecolor = backgroundedgecolor
   self._ylabel_backgroundedgewidth = backgroundedgewidth
+  self._ylabel_backgroundedgealpha = backgroundedgealpha
   self._ylabel_halocolor = halocolor
   self._ylabel_halowidth = halowidth
   self._ylabel_haloalpha = haloalpha

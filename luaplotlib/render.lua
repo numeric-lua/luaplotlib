@@ -3584,9 +3584,12 @@ function M.to_pie_svg(fig)
       end
       local edge = ""
       if fig._title_backgroundedgecolor ~= nil then
-        edge = string.format(' stroke="%s" stroke-width="%s"',
+        local edge_alpha = fig._title_backgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s',
           fig._title_backgroundedgecolor,
-          util.fmt(fig._title_backgroundedgewidth or 1))
+          util.fmt(fig._title_backgroundedgewidth or 1), edge_opacity)
       end
       add(string.format(' <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(box_left), util.fmt(28 - title_size + 2 - pad),
@@ -4520,9 +4523,12 @@ function M.to_svg(fig)
       end
       local bg_edge = ""
       if fig._ticklabel_backgroundedgecolor ~= nil then
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"',
+        local edge_alpha = fig._ticklabel_backgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
           fig._ticklabel_backgroundedgecolor,
-          util.fmt(fig._ticklabel_backgroundedgewidth or 1))
+          util.fmt(fig._ticklabel_backgroundedgewidth or 1), edge_opacity)
       end
       printf('    <rect class="tick-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
         util.fmt(box_left),
@@ -4566,9 +4572,12 @@ function M.to_svg(fig)
       local text_width = #tick.label * tick_size * 0.62
       local bg_edge = ""
       if fig._ticklabel_backgroundedgecolor ~= nil then
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"',
+        local edge_alpha = fig._ticklabel_backgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
           fig._ticklabel_backgroundedgecolor,
-          util.fmt(fig._ticklabel_backgroundedgewidth or 1))
+          util.fmt(fig._ticklabel_backgroundedgewidth or 1), edge_opacity)
       end
       printf('    <rect class="tick-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
         util.fmt(geom.left - tick_length - 4 - label_pad - text_width - bgpad),
@@ -4617,9 +4626,12 @@ function M.to_svg(fig)
       local text_width = #fig._xlabel * label_size * 0.62
       local edge = ""
       if fig._xlabel_backgroundedgecolor ~= nil then
-        edge = string.format(' stroke="%s" stroke-width="%s"',
+        local edge_alpha = fig._xlabel_backgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s',
           fig._xlabel_backgroundedgecolor,
-          util.fmt(fig._xlabel_backgroundedgewidth or 1))
+          util.fmt(fig._xlabel_backgroundedgewidth or 1), edge_opacity)
       end
       printf('   <rect class="xlabel-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(geom.left + geom.plot_width / 2 - text_width / 2 - pad),
@@ -4661,9 +4673,12 @@ function M.to_svg(fig)
       local text_width = #fig._ylabel * label_size * 0.62
       local edge = ""
       if fig._ylabel_backgroundedgecolor ~= nil then
-        edge = string.format(' stroke="%s" stroke-width="%s"',
+        local edge_alpha = fig._ylabel_backgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s',
           fig._ylabel_backgroundedgecolor,
-          util.fmt(fig._ylabel_backgroundedgewidth or 1))
+          util.fmt(fig._ylabel_backgroundedgewidth or 1), edge_opacity)
       end
       printf('   <rect class="ylabel-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',
         util.fmt(x - text_width / 2 - pad),
@@ -4717,9 +4732,12 @@ function M.to_svg(fig)
       end
       local edge = ""
       if fig._title_backgroundedgecolor ~= nil then
-        edge = string.format(' stroke="%s" stroke-width="%s"',
+        local edge_alpha = fig._title_backgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s',
           fig._title_backgroundedgecolor,
-          util.fmt(fig._title_backgroundedgewidth or 1))
+          util.fmt(fig._title_backgroundedgewidth or 1), edge_opacity)
       end
       printf('   <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(box_left), util.fmt(title_baseline - title_size + 2 - pad),
