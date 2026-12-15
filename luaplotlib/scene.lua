@@ -321,6 +321,16 @@ function M.from_figure(figure)
         copy_array((figure._colorbar_style or {}).tickhalowidths) or nil,
       tickhaloalphas = (figure._colorbar_style or {}).tickhaloalphas and
         copy_array((figure._colorbar_style or {}).tickhaloalphas) or nil,
+      tickcolors = (figure._colorbar_style or {}).tickcolors and
+        copy_array((figure._colorbar_style or {}).tickcolors) or nil,
+      tickalphas = (figure._colorbar_style or {}).tickalphas and
+        copy_array((figure._colorbar_style or {}).tickalphas) or nil,
+      ticklengths = (figure._colorbar_style or {}).ticklengths and
+        copy_array((figure._colorbar_style or {}).ticklengths) or nil,
+      tickrotations = (figure._colorbar_style or {}).tickrotations and
+        copy_array((figure._colorbar_style or {}).tickrotations) or nil,
+      labelpads = (figure._colorbar_style or {}).labelpads and
+        copy_array((figure._colorbar_style or {}).labelpads) or nil,
       titlehalocolor = (figure._colorbar_style or {}).titlehalocolor,
       titlehalowidth = (figure._colorbar_style or {}).titlehalowidth or 2.5,
       tickhalocolor = (figure._colorbar_style or {}).tickhalocolor,

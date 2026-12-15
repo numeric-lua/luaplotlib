@@ -2144,6 +2144,11 @@ local function render_colorbar(figure, geom, buf)
     { "tickhalocolors", cb.tickhalocolors },
     { "tickhalowidths", cb.tickhalowidths },
     { "tickhaloalphas", cb.tickhaloalphas },
+    { "tickcolors", cb.tickcolors },
+    { "tickalphas", cb.tickalphas },
+    { "ticklengths", cb.ticklengths },
+    { "tickrotations", cb.tickrotations },
+    { "labelpads", cb.labelpads },
   }) do
     if spec[2] ~= nil and #spec[2] ~= #values then
       error("luaplotlib: colorbar " .. spec[1] ..
@@ -2156,23 +2161,33 @@ local function render_colorbar(figure, geom, buf)
     local label = colorbar_format(cb, value)
     local measured = text.measure(label, 10)
     if measured > max_label then max_label = measured end
+    local tick_color = cb.tickcolors and cb.tickcolors[tick_index] or
+      cb.tickcolor
+    local tick_length = cb.ticklengths and cb.ticklengths[tick_index] or
+      ticklength
     buf[#buf + 1] = string.format(
       '   <line class="colorbar-tick" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1" data-value="%s" data-fraction="%s"/>',
       util.fmt(x + width), util.fmt(tick_y),
-      util.fmt(x + width + ticklength), util.fmt(tick_y),
-      cb.tickcolor or AXIS_COLOR, util.fmt(value), util.fmt(fraction))
-    local label_x = x + width + ticklength + labelpad
+      util.fmt(x + width + tick_length), util.fmt(tick_y),
+      tick_color or AXIS_COLOR, util.fmt(value), util.fmt(fraction))
+    local entry_labelpad = cb.labelpads and cb.labelpads[tick_index] or
+      labelpad
+    local label_x = x + width + tick_length + entry_labelpad
     local label_y = tick_y + 3.5
     local weight_attr = (cb.tickweight or "normal") ~= "normal" and
       string.format(' font-weight="%s"', cb.tickweight) or ""
     local style_attr = (cb.tickfontstyle or "normal") ~= "normal" and
       string.format(' font-style="%s"', cb.tickfontstyle) or ""
-    local alpha_attr = (cb.tickalpha or 1) < 1 and
-      string.format(' fill-opacity="%s"', util.fmt(cb.tickalpha)) or ""
+    local tick_alpha = cb.tickalphas and cb.tickalphas[tick_index] or
+      cb.tickalpha or 1
+    local alpha_attr = tick_alpha < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(tick_alpha)) or ""
+    local tick_rotation = cb.tickrotations and
+      cb.tickrotations[tick_index] or cb.tickrotation or 0
     local rotation_attr = ""
-    if (cb.tickrotation or 0) ~= 0 then
+    if tick_rotation ~= 0 then
       rotation_attr = string.format(' transform="rotate(%s %s %s)"',
-        util.fmt(cb.tickrotation), util.fmt(label_x), util.fmt(label_y))
+        util.fmt(tick_rotation), util.fmt(label_x), util.fmt(label_y))
     end
     local tick_halo_attr = ""
     local halo_color = cb.tickhalocolors and
@@ -2224,7 +2239,7 @@ local function render_colorbar(figure, geom, buf)
     buf[#buf + 1] = string.format(
       '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s"%s%s%s%s%s>%s</text>',
       util.fmt(label_x), util.fmt(label_y),
-      util.fmt(cb.ticksize or 10), cb.tickcolor or TEXT_COLOR,
+      util.fmt(cb.ticksize or 10), tick_color or TEXT_COLOR,
       util.fmt(value), util.fmt(fraction), weight_attr, style_attr,
       alpha_attr, rotation_attr, tick_halo_attr, util.escape_xml(label))
   end
@@ -3635,6 +3650,16 @@ function M.to_scene(figure)
         copy_array((figure._colorbar_style or {}).tickhalowidths) or nil,
       tickhaloalphas = (figure._colorbar_style or {}).tickhaloalphas and
         copy_array((figure._colorbar_style or {}).tickhaloalphas) or nil,
+      tickcolors = (figure._colorbar_style or {}).tickcolors and
+        copy_array((figure._colorbar_style or {}).tickcolors) or nil,
+      tickalphas = (figure._colorbar_style or {}).tickalphas and
+        copy_array((figure._colorbar_style or {}).tickalphas) or nil,
+      ticklengths = (figure._colorbar_style or {}).ticklengths and
+        copy_array((figure._colorbar_style or {}).ticklengths) or nil,
+      tickrotations = (figure._colorbar_style or {}).tickrotations and
+        copy_array((figure._colorbar_style or {}).tickrotations) or nil,
+      labelpads = (figure._colorbar_style or {}).labelpads and
+        copy_array((figure._colorbar_style or {}).labelpads) or nil,
       titlehalocolor = (figure._colorbar_style or {}).titlehalocolor,
       titlehalowidth = (figure._colorbar_style or {}).titlehalowidth or 2.5,
       tickhalocolor = (figure._colorbar_style or {}).tickhalocolor,

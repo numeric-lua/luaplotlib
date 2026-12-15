@@ -2288,6 +2288,11 @@ the figure for chaining.
 | `tickhalocolors` | one halo color per tick | `tickhalocolor` |
 | `tickhalowidths` | one halo width per tick | `tickhalowidth` |
 | `tickhaloalphas` | one halo opacity per tick | `haloalpha` |
+| `tickcolors` | one color per tick | `tickcolor` |
+| `tickalphas` | one opacity per tick | `tickalpha` |
+| `ticklengths` | one tick mark length per tick | `ticklength` |
+| `tickrotations` | one rotation per tick | `tickrotation` |
+| `labelpads` | one label pad per tick | `labelpad` |
 | `haloalpha` | number in [0, 1] | `1` |
 | `tickrotation` | number, degrees | `0` |
 
@@ -2304,8 +2309,9 @@ fade text, `tickrotation` rotates labels, and `framealpha` fades the frame.
 `tickbackgroundcolors`, `tickbackgroundalphas`, `tickbackgroundpads`,
 `tickbackgroundcorners`, `tickbackgroundedgecolors`,
 `tickbackgroundedgewidths`, `tickbackgroundedgealphas`, `tickhalocolors`,
-`tickhalowidths`, and `tickhaloalphas` apply one value per rendered tick and
-must match the tick count.
+`tickhalowidths`, `tickhaloalphas`, `tickcolors`, `tickalphas`,
+`ticklengths`, `tickrotations`, and `labelpads` apply one value per rendered
+tick and must match the tick count.
 `titlehalocolor`/`titlehalowidth` and `tickhalocolor`/`tickhalowidth` add
 paint-order halos with shared `haloalpha`. The same settings apply to Cartesian
 value colorbars and the polar heatmap/contour colorbar, and scenes export

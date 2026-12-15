@@ -9828,6 +9828,8 @@ function Figure:colorbar_style(opts)
     titlehalocolor = true, titlehalowidth = true,
     tickhalocolor = true, tickhalowidth = true, haloalpha = true,
     tickhalocolors = true, tickhalowidths = true, tickhaloalphas = true,
+    tickcolors = true, tickalphas = true, ticklengths = true,
+    tickrotations = true, labelpads = true,
     tickrotation = true,
   }, "colorbar_style")
   if opts.width ~= nil then
@@ -10032,6 +10034,37 @@ function Figure:colorbar_style(opts)
     "tickhaloalphas", util.check_alpha)
   if tickhaloalphas ~= nil then
     self._colorbar_style.tickhaloalphas = tickhaloalphas
+  end
+  local tickcolors = colorbar_tick_array(opts.tickcolors,
+    "tickcolors", util.check_color)
+  if tickcolors ~= nil then
+    self._colorbar_style.tickcolors = tickcolors
+  end
+  local tickalphas = colorbar_tick_array(opts.tickalphas,
+    "tickalphas", util.check_alpha)
+  if tickalphas ~= nil then
+    self._colorbar_style.tickalphas = tickalphas
+  end
+  local ticklengths = colorbar_tick_array(opts.ticklengths,
+    "ticklengths", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  if ticklengths ~= nil then
+    self._colorbar_style.ticklengths = ticklengths
+  end
+  local tickrotations = colorbar_tick_array(opts.tickrotations,
+    "tickrotations", function(value, name)
+      return util.check_number(value, name)
+    end)
+  if tickrotations ~= nil then
+    self._colorbar_style.tickrotations = tickrotations
+  end
+  local labelpads = colorbar_tick_array(opts.labelpads,
+    "labelpads", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  if labelpads ~= nil then
+    self._colorbar_style.labelpads = labelpads
   end
   if opts.titlehalocolor ~= nil then
     self._colorbar_style.titlehalocolor = util.check_color(

@@ -67,6 +67,8 @@
 - `fig:colorbar_style` accepts per-tick `tickbackgroundedgewidths`,
   `tickbackgroundedgealphas`, `tickhalocolors`, `tickhalowidths`, and
   `tickhaloalphas`.
+- `fig:colorbar_style` accepts per-tick `tickcolors`, `tickalphas`,
+  `ticklengths`, `tickrotations`, and `labelpads`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

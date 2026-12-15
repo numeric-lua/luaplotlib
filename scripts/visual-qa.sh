@@ -1170,6 +1170,8 @@ grep -q 'data-width="22"' "$IMSHOW" ||
   fail "$IMSHOW should expose its custom colorbar width"
 grep -q 'class="colorbar-label"[^>]*font-size="12" fill="#7c2d12"' "$IMSHOW" ||
   fail "$IMSHOW should style colorbar tick labels"
+grep -q 'class="colorbar-label"[^>]*fill="#047857"[^>]*fill-opacity="0.45"' "$IMSHOW" ||
+  fail "$IMSHOW should vary colorbar tick label arrays"
 grep -q 'class="colorbar-title"[^>]*font-size="14" fill="#1f2937"' "$IMSHOW" ||
   fail "$IMSHOW should style its colorbar title"
 grep -q 'class="colorbar-frame"[^>]*stroke="#7c2d12" stroke-width="2"' "$IMSHOW" ||
