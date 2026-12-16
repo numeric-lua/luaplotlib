@@ -1348,9 +1348,9 @@ local function render_quiver(series, map_x, map_y, buf)
   for _, entry in ipairs(entries) do
     local color = style.colors and style.colors[entry.index] or style.color
     local shaft_color = style.shaftcolors and
-      style.shaftcolors[entry.index] or color
+      style.shaftcolors[entry.index] or style.shaftcolor or color
     local head_color = style.headcolors and
-      style.headcolors[entry.index] or color
+      style.headcolors[entry.index] or style.headcolor or color
     local entry_linewidth = style.linewidths and
       style.linewidths[entry.index] or style.linewidth
     local entry_alpha = style.alphas and style.alphas[entry.index] or
@@ -1362,13 +1362,15 @@ local function render_quiver(series, map_x, map_y, buf)
       entry_fill = string.format(' fill-opacity="%s"', alpha)
     end
     local shaft_alpha = style.shaftalphas and
-      style.shaftalphas[entry.index] or entry_alpha
+      style.shaftalphas[entry.index] or style.shaftalpha or entry_alpha
     local shaft_stroke = shaft_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(shaft_alpha)) or ""
     local head_fill_alpha = style.headfillalphas and
-      style.headfillalphas[entry.index] or style.headfillalpha or entry_alpha
+      style.headfillalphas[entry.index] or style.headfillalpha or
+      style.headalpha or entry_alpha
     local head_edge_alpha = style.headedgealphas and
-      style.headedgealphas[entry.index] or style.headedgealpha or entry_alpha
+      style.headedgealphas[entry.index] or style.headedgealpha or
+      style.headalpha or entry_alpha
     local head_fill = head_fill_alpha < 1 and
       string.format(' fill-opacity="%s"', util.fmt(head_fill_alpha)) or ""
     local head_edge_opacity = head_edge_alpha < 1 and
@@ -1403,7 +1405,7 @@ local function render_quiver(series, map_x, map_y, buf)
       local half = head * (entry_headwidth or 0.9) / 2
       local px, py = -uy * half, ux * half
       local head_edge = style.headedgecolors and
-        style.headedgecolors[entry.index]
+        style.headedgecolors[entry.index] or style.headedgecolor
       local head_outline = ""
       if head_edge ~= nil then
         local head_width = style.headedgewidths and

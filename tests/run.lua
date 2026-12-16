@@ -312,6 +312,7 @@ local test_files = {
   "test_axes3d_marker_opacity_styles.lua",
   "test_axes3d_surface_scalar_styles.lua",
   "test_axes3d_scalar_fallbacks.lua",
+  "test_quiver_scalar_style_fallbacks.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

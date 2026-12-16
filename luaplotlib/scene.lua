@@ -121,6 +121,11 @@ local function copy_style(style)
     headwidth = style.headwidth,
     headwidths = style.headwidths and copy_array(style.headwidths) or nil,
     heads = style.heads and copy_array(style.heads) or nil,
+    shaftcolor = style.shaftcolor,
+    headcolor = style.headcolor,
+    headedgecolor = style.headedgecolor,
+    shaftalpha = style.shaftalpha,
+    headalpha = style.headalpha,
     shaftcolors = style.shaftcolors and copy_array(style.shaftcolors) or nil,
     headcolors = style.headcolors and copy_array(style.headcolors) or nil,
     headedgecolors = style.headedgecolors and

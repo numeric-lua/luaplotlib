@@ -1570,6 +1570,10 @@ quiver_uv_heads=$(grep -o 'class="quiver-head"' "$QUIVER_UV" | wc -l |
   tr -d ' ')
 [ -n "$quiver_uv_drawn" ] && [ "$quiver_uv_heads" -eq "$quiver_uv_drawn" ] ||
   fail "$QUIVER_UV arrow heads do not match its drawn count"
+grep -q 'class="quiver-shaft"[^>]*stroke="#b91c1c"[^>]*stroke-opacity="0.5"' "$QUIVER_UV" ||
+  fail "$QUIVER_UV should style shafts from scalar fallbacks"
+grep -q 'class="quiver-head"[^>]*fill="#047857" fill-opacity="0.75" stroke="#0f172a" stroke-width="1.5" stroke-opacity="0.75"' "$QUIVER_UV" ||
+  fail "$QUIVER_UV should style heads from scalar fallbacks"
 
 # Hexbin cells, counts, and colorbar labels must stay consistent.
 HEXBIN=examples/output/hexbin.svg

@@ -37,6 +37,9 @@ fig:quiver(x, y, u, v, {
   angles = "uv",
   pivot = "middle",
   color = "#7c3aed",
+  shaftcolor = "#b91c1c", headcolor = "#047857",
+  headedgecolor = "#0f172a", headedgewidth = 1.5,
+  shaftalpha = 0.5, headalpha = 0.75,
   label = "screen-space vectors",
   max_arrows = 64,
 })

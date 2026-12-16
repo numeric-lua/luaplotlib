@@ -514,6 +514,11 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `head` | number ≥ 0 or per-vector array, SVG user units | `5` |
 | `headwidth` | number ≥ 0 or per-vector array, relative to `head` | `0.9` |
 | `alpha` | number or per-vector array in [0, 1] | `1` |
+| `shaftcolor` | scalar shaft color | `color` |
+| `headcolor` | scalar head fill | `color` |
+| `headedgecolor` | scalar head outline | no outline |
+| `shaftalpha` | scalar shaft opacity | `alpha` |
+| `headalpha` | scalar head fill/outline opacity | `alpha` |
 | `shaftcolors` | per-vector shaft colors | `color` |
 | `headcolors` | per-vector head fills | `color` |
 | `headedgecolors` | per-vector head outlines | no outline |
@@ -534,8 +539,10 @@ reports `data-count`, `data-drawn`, `data-stride`, `data-max-arrows`,
 `data-headwidth`, `data-scale`, `data-scale-mode` (`"auto"` or `"explicit"`),
 `data-pivot`, and `data-normalize`; each `polar-quiver-arrow` group reports `data-index`,
 `data-magnitude`, `data-theta`, `data-r`, and the screen-space `data-angle`.
-Head and shaft opacity can vary independently from `alpha`; the same controls
-are available on `polar_quiver`.
+Head and shaft opacity can vary independently from `alpha`; scalar
+`shaftcolor`, `headcolor`, `headedgecolor`, `shaftalpha`, and `headalpha`
+provide fallbacks for the per-vector arrays, and the same controls are
+available on `polar_quiver`.
 Arrows are clipped to the polar circle and drawn in series order above
 heatmaps and contours. Labelled quivers participate in `fig:legend()` with an
 arrow swatch and scene export under `polar.series` with `kind = "quiver"`.

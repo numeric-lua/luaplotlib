@@ -174,10 +174,15 @@ local POLAR_QUIVER_OPTIONS = {
   label = true,
   linewidth = true,
   alpha = true,
+  shaftcolor = true,
+  headcolor = true,
+  headedgecolor = true,
   shaftcolors = true,
   headcolors = true,
   headedgecolors = true,
   headedgewidth = true,
+  shaftalpha = true,
+  headalpha = true,
   headfillalpha = true,
   headfillalphas = true,
   headedgealpha = true,
@@ -791,10 +796,15 @@ local QUIVER_OPTIONS = {
   label = true,
   linewidth = true,
   alpha = true,
+  shaftcolor = true,
+  headcolor = true,
+  headedgecolor = true,
   shaftcolors = true,
   headcolors = true,
   headedgecolors = true,
   headedgewidth = true,
+  shaftalpha = true,
+  headalpha = true,
   headfillalpha = true,
   headfillalphas = true,
   headedgealpha = true,
@@ -1736,6 +1746,27 @@ function Figure:quiver(x, y, u, v, opts)
       count, #yv, #uv, #vv))
   end
 
+  local shaftcolor
+  if opts.shaftcolor ~= nil then
+    shaftcolor = util.check_color(opts.shaftcolor, "quiver shaftcolor")
+  end
+  local headcolor
+  if opts.headcolor ~= nil then
+    headcolor = util.check_color(opts.headcolor, "quiver headcolor")
+  end
+  local headedgecolor
+  if opts.headedgecolor ~= nil then
+    headedgecolor = util.check_color(opts.headedgecolor,
+      "quiver headedgecolor")
+  end
+  local shaftalpha
+  if opts.shaftalpha ~= nil then
+    shaftalpha = util.check_alpha(opts.shaftalpha, "quiver shaftalpha")
+  end
+  local headalpha
+  if opts.headalpha ~= nil then
+    headalpha = util.check_alpha(opts.headalpha, "quiver headalpha")
+  end
   local point_linewidths
   local linewidth = 1.2
   if type(opts.linewidth) == "table" then
@@ -1909,6 +1940,11 @@ function Figure:quiver(x, y, u, v, opts)
   style.headwidths = headwidths
   style.colors = point_colors
   style.alphas = alphas
+  style.shaftcolor = shaftcolor
+  style.headcolor = headcolor
+  style.headedgecolor = headedgecolor
+  style.shaftalpha = shaftalpha
+  style.headalpha = headalpha
   style.shaftcolors = shaftcolors
   style.headcolors = headcolors
   style.headedgecolors = headedgecolors
@@ -2914,6 +2950,27 @@ function Figure:polar_quiver(theta, r, u, v, opts)
       "(%d, %d, %d, %d)", count, #rv, #uv, #vv))
   end
 
+  local shaftcolor
+  if opts.shaftcolor ~= nil then
+    shaftcolor = util.check_color(opts.shaftcolor, "polar quiver shaftcolor")
+  end
+  local headcolor
+  if opts.headcolor ~= nil then
+    headcolor = util.check_color(opts.headcolor, "polar quiver headcolor")
+  end
+  local headedgecolor
+  if opts.headedgecolor ~= nil then
+    headedgecolor = util.check_color(opts.headedgecolor,
+      "polar quiver headedgecolor")
+  end
+  local shaftalpha
+  if opts.shaftalpha ~= nil then
+    shaftalpha = util.check_alpha(opts.shaftalpha, "polar quiver shaftalpha")
+  end
+  local headalpha
+  if opts.headalpha ~= nil then
+    headalpha = util.check_alpha(opts.headalpha, "polar quiver headalpha")
+  end
   local linewidths
   local linewidth = 1.2
   if type(opts.linewidth) == "table" then
@@ -3088,6 +3145,11 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   style.heads = heads
   style.headwidth = headwidth
   style.headwidths = headwidths
+  style.shaftcolor = shaftcolor
+  style.headcolor = headcolor
+  style.headedgecolor = headedgecolor
+  style.shaftalpha = shaftalpha
+  style.headalpha = headalpha
   style.shaftcolors = shaftcolors
   style.headcolors = headcolors
   style.headedgecolors = headedgecolors

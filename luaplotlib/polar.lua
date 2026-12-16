@@ -849,9 +849,9 @@ local function render_quiver(series, figure, cfg, geom, buf)
   for _, index in ipairs(indices) do
     local entry_color = style.colors and style.colors[index] or style.color
     local shaft_color = style.shaftcolors and
-      style.shaftcolors[index] or entry_color
+      style.shaftcolors[index] or style.shaftcolor or entry_color
     local head_color = style.headcolors and
-      style.headcolors[index] or entry_color
+      style.headcolors[index] or style.headcolor or entry_color
     local entry_width = style.linewidths and style.linewidths[index] or
       style.linewidth
     local entry_alpha = style.alphas and style.alphas[index] or style.alpha
@@ -862,13 +862,15 @@ local function render_quiver(series, figure, cfg, geom, buf)
       entry_fill = string.format(' fill-opacity="%s"', alpha)
     end
     local shaft_alpha = style.shaftalphas and
-      style.shaftalphas[index] or entry_alpha
+      style.shaftalphas[index] or style.shaftalpha or entry_alpha
     local shaft_stroke = shaft_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(shaft_alpha)) or ""
     local head_fill_alpha = style.headfillalphas and
-      style.headfillalphas[index] or style.headfillalpha or entry_alpha
+      style.headfillalphas[index] or style.headfillalpha or
+      style.headalpha or entry_alpha
     local head_edge_alpha = style.headedgealphas and
-      style.headedgealphas[index] or style.headedgealpha or entry_alpha
+      style.headedgealphas[index] or style.headedgealpha or
+      style.headalpha or entry_alpha
     local head_fill = head_fill_alpha < 1 and
       string.format(' fill-opacity="%s"', util.fmt(head_fill_alpha)) or ""
     local head_edge_opacity = head_edge_alpha < 1 and
@@ -914,7 +916,7 @@ local function render_quiver(series, figure, cfg, geom, buf)
         local half = head * (entry_headwidth or 0.9) / 2
         local px, py = -uy * half, ux * half
         local head_edge = style.headedgecolors and
-          style.headedgecolors[index]
+          style.headedgecolors[index] or style.headedgecolor
         local head_outline = ""
         if head_edge ~= nil then
           local head_width = style.headedgewidths and
@@ -3427,6 +3429,11 @@ local function copy_style(style)
     headwidth = style.headwidth,
     headwidths = style.headwidths and copy_array(style.headwidths) or nil,
     heads = style.heads and copy_array(style.heads) or nil,
+    shaftcolor = style.shaftcolor,
+    headcolor = style.headcolor,
+    headedgecolor = style.headedgecolor,
+    shaftalpha = style.shaftalpha,
+    headalpha = style.headalpha,
     shaftcolors = style.shaftcolors and copy_array(style.shaftcolors) or nil,
     headcolors = style.headcolors and copy_array(style.headcolors) or nil,
     headedgecolors = style.headedgecolors and
