@@ -310,6 +310,7 @@ local test_files = {
   "test_legend_colorbar_halo_opacity.lua",
   "test_bar_value_background_arrays.lua",
   "test_axes3d_marker_opacity_styles.lua",
+  "test_axes3d_surface_scalar_styles.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

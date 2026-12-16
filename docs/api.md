@@ -2431,6 +2431,11 @@ controls:
 | --- | --- | --- |
 | `showrows` | boolean | `true` |
 | `showcols` | boolean | `true` |
+| `wirecolor` | color string | series color |
+| `wirealpha` | number in [0, 1] | `alpha` |
+| `wirelinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `colcolor` | color string | series color |
+| `colalpha` | number in [0, 1] | `alpha` |
 | `wirecolors` | one color per row | series color |
 | `wirewidths` | one non-negative number per row | `linewidth` |
 | `wirealphas` | one number in [0, 1] per row | `alpha` |
@@ -2440,8 +2445,9 @@ controls:
 | `colalphas` | one number in [0, 1] per column | `alpha` |
 | `collinestyles` | `"solid"`, `"dashed"`, or `"dotted"` per column | `"solid"` |
 
-Rows follow the first dimension of `z` and columns the second; per-row and
-per-column arrays must match those counts. `showrows = false` hides row wires
+Scalar `wirecolor`/`wirealpha`/`wirelinestyle` and `colcolor`/`colalpha`
+provide fallbacks before the arrays. Rows follow the first dimension of `z`
+and columns the second; per-row and per-column arrays must match those counts. `showrows = false` hides row wires
 and `showcols = false` hides column wires. Scenes export the visibility flags
 and the resolved arrays.
 

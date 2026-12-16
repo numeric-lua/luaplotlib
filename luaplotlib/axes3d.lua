@@ -450,6 +450,26 @@ function Axes3D:surface(x, y, z, opts)
   if type(showcols) ~= "boolean" then
     error("surface showcols must be a boolean")
   end
+  local wirecolor = opts.wirecolor
+  if wirecolor ~= nil then
+    wirecolor = util.check_color(wirecolor, "surface wirecolor")
+  end
+  local wirealpha = opts.wirealpha
+  if wirealpha ~= nil then
+    wirealpha = util.check_alpha(wirealpha, "surface wirealpha")
+  end
+  local wirelinestyle = opts.wirelinestyle or "solid"
+  if not LINESTYLES[wirelinestyle] then
+    error("surface wirelinestyle must be solid, dashed, or dotted")
+  end
+  local colcolor = opts.colcolor
+  if colcolor ~= nil then
+    colcolor = util.check_color(colcolor, "surface colcolor")
+  end
+  local colalpha = opts.colalpha
+  if colalpha ~= nil then
+    colalpha = util.check_alpha(colalpha, "surface colalpha")
+  end
   local wirecolors = opts.wirecolors
   if wirecolors ~= nil then
     if #wirecolors ~= rows then
@@ -533,6 +553,9 @@ function Axes3D:surface(x, y, z, opts)
     color = opts.color or "#1f77b4", label = opts.label,
     linewidth = linewidth, alpha = alpha,
     showrows = showrows, showcols = showcols,
+    wirecolor = wirecolor, wirealpha = wirealpha,
+    wirelinestyle = wirelinestyle,
+    colcolor = colcolor, colalpha = colalpha,
     wirecolors = wirecolors, wirewidths = wirewidths,
     wirealphas = wirealphas, wirelinestyles = wirelinestyles,
     colcolors = colcolors, colwidths = colwidths,
@@ -962,13 +985,16 @@ function Axes3D:to_svg()
         s.showcols ~= false and "true" or "false"))
       if s.showrows ~= false then
         for r = 1, s.rows do
-          local color = s.wirecolors and s.wirecolors[r] or s.color
+          local color = s.wirecolors and s.wirecolors[r] or
+            s.wirecolor or s.color
           local width = s.wirewidths and s.wirewidths[r] or
             s.linewidth or 1
-          local row_alpha = s.wirealphas and s.wirealphas[r] or s.alpha
+          local row_alpha = s.wirealphas and s.wirealphas[r] or
+            s.wirealpha or s.alpha
           local opacity = (row_alpha or 1) < 1 and
             string.format(' stroke-opacity="%s"', util.fmt(row_alpha)) or ""
-          local row_style = s.wirelinestyles and s.wirelinestyles[r]
+          local row_style = s.wirelinestyles and s.wirelinestyles[r] or
+            s.wirelinestyle or "solid"
           local dash = ""
           if row_style == "dashed" then
             dash = ' stroke-dasharray="6 4"'
@@ -984,9 +1010,11 @@ function Axes3D:to_svg()
       end
       if s.showcols ~= false then
         for c = 1, s.cols do
-          local color = s.colcolors and s.colcolors[c] or s.color
+          local color = s.colcolors and s.colcolors[c] or
+            s.colcolor or s.color
           local width = s.colwidths and s.colwidths[c] or s.linewidth or 1
-          local col_alpha = s.colalphas and s.colalphas[c] or s.alpha
+          local col_alpha = s.colalphas and s.colalphas[c] or
+            s.colalpha or s.alpha
           local opacity = (col_alpha or 1) < 1 and
             string.format(' stroke-opacity="%s"', util.fmt(col_alpha)) or ""
           local col_style = s.collinestyles and s.collinestyles[c]
@@ -1278,6 +1306,11 @@ function Axes3D:to_scene()
       copy.z = copy2d(item.z, item.rows, item.cols)
       copy.showrows = item.showrows ~= false
       copy.showcols = item.showcols ~= false
+      copy.wirecolor = item.wirecolor
+      copy.wirealpha = item.wirealpha
+      copy.wirelinestyle = item.wirelinestyle or "solid"
+      copy.colcolor = item.colcolor
+      copy.colalpha = item.colalpha
       copy.wirecolors = item.wirecolors and copy1d(item.wirecolors) or nil
       copy.wirewidths = item.wirewidths and copy1d(item.wirewidths) or nil
       copy.wirealphas = item.wirealphas and copy1d(item.wirealphas) or nil

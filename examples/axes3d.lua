@@ -84,10 +84,9 @@ for c = 1, cols do
 end
 fig:surface(xs, ys, zs, {
   color = "#94a3b8", linewidth = 0.8, alpha = 0.65,
-  wirecolors = wire_colors, wirewidths = wire_widths,
-  wirealphas = wire_alphas, wirelinestyles = wire_styles,
-  colcolors = col_colors, colwidths = col_widths,
-  colalphas = col_alphas, collinestyles = col_styles,
+  wirecolor = "#b91c1c", wirealpha = 0.55, wirelinestyle = "dashed",
+  colcolor = "#0f766e", colalpha = 0.75,
+  colwidths = col_widths, collinestyles = col_styles,
 })
 
 local hx, hy, hz = {}, {}, {}

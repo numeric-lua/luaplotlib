@@ -1377,6 +1377,8 @@ Surface wireframes expose row/column visibility and independent wire styles:
 ```lua
 fig:surface(x, y, z, {
   showrows = true, showcols = false,
+  wirecolor = "#b91c1c", wirealpha = 0.55, wirelinestyle = "dashed",
+  colcolor = "#0f766e", colalpha = 0.75,
   wirecolors = per_row_colors, wirewidths = per_row_widths,
   wirealphas = per_row_alphas, wirelinestyles = per_row_styles,
   colcolors = per_col_colors, colwidths = per_col_widths,
@@ -1384,9 +1386,11 @@ fig:surface(x, y, z, {
 })
 ```
 
-`showrows`/`showcols` toggle the two wire directions. The row and column arrays
-must match the surface dimensions; colors default to the series color and
-widths to `linewidth`.
+`showrows`/`showcols` toggle the two wire directions. Scalar `wirecolor`,
+`wirealpha`, `wirelinestyle`, `colcolor`, and `colalpha` provide fallbacks
+before the per-row/per-column arrays; colors default to the series color and
+widths to `linewidth`. The row and column arrays must match the surface
+dimensions.
 
 3-D scatter styles can vary per point:
 
