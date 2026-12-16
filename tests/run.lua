@@ -316,6 +316,7 @@ local test_files = {
   "test_annotation_arrow_opacity_styles.lua",
   "test_colorbar_tick_typography_arrays.lua",
   "test_polar_axes_tick_typography.lua",
+  "test_polar_axes_tick_colors.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

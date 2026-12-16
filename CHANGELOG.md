@@ -102,6 +102,8 @@
 - `fig:polar_axes_style` accepts per-axis `theta_tick_fontsize`,
   `r_tick_fontsize`, `theta_tick_weight`, `r_tick_weight`, and shared
   `tick_fontstyle`.
+- `fig:polar_axes_style` accepts `theta_tick_color`, `r_tick_color`,
+  `tick_alpha`, `theta_tick_alpha`, and `r_tick_alpha`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

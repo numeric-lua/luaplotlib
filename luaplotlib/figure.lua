@@ -9944,7 +9944,8 @@ function Figure:polar_axes_style(opts)
     tick_backgroundedgewidth = true, tick_backgroundedgealpha = true,
     theta_tick_fontsize = true, r_tick_fontsize = true,
     theta_tick_weight = true, r_tick_weight = true,
-    tick_fontstyle = true,
+    tick_fontstyle = true, theta_tick_color = true, r_tick_color = true,
+    tick_alpha = true, theta_tick_alpha = true, r_tick_alpha = true,
     tick_halocolor = true,
     tick_halowidth = true, tick_haloalpha = true,
   }, "polar_axes_style")
@@ -10024,6 +10025,26 @@ function Figure:polar_axes_style(opts)
       fail("polar tick_fontstyle must be normal or italic")
     end
     self._polar_axes_style.tick_fontstyle = opts.tick_fontstyle
+  end
+  if opts.theta_tick_color ~= nil then
+    self._polar_axes_style.theta_tick_color = util.check_color(
+      opts.theta_tick_color, "polar theta_tick_color")
+  end
+  if opts.r_tick_color ~= nil then
+    self._polar_axes_style.r_tick_color = util.check_color(
+      opts.r_tick_color, "polar r_tick_color")
+  end
+  if opts.tick_alpha ~= nil then
+    self._polar_axes_style.tick_alpha = util.check_alpha(opts.tick_alpha,
+      "polar tick_alpha")
+  end
+  if opts.theta_tick_alpha ~= nil then
+    self._polar_axes_style.theta_tick_alpha = util.check_alpha(
+      opts.theta_tick_alpha, "polar theta_tick_alpha")
+  end
+  if opts.r_tick_alpha ~= nil then
+    self._polar_axes_style.r_tick_alpha = util.check_alpha(
+      opts.r_tick_alpha, "polar r_tick_alpha")
   end
   if opts.tick_backgroundcolor ~= nil then
     self._polar_axes_style.tick_backgroundcolor = util.check_color(

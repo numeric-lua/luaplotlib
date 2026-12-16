@@ -84,6 +84,8 @@ fig:polar_axes_style({
   theta_tick_fontsize = 13, r_tick_fontsize = 11,
   theta_tick_weight = "bold", r_tick_weight = "normal",
   tick_fontstyle = "italic",
+  theta_tick_color = "#0f766e", r_tick_color = "#b45309",
+  tick_alpha = 0.85, theta_tick_alpha = 0.95, r_tick_alpha = 0.75,
   tick_backgroundcolor = "#f8fafc", tick_backgroundalpha = 0.85,
   tick_backgroundpad = 2, tick_backgroundcorner = 3,
   tick_backgroundedgecolor = "#94a3b8", tick_backgroundedgewidth = 1,

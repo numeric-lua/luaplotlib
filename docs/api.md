@@ -2402,6 +2402,11 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `theta_tick_weight` | `"normal"` or `"bold"` | `tick_weight` |
 | `r_tick_weight` | `"normal"` or `"bold"` | `tick_weight` |
 | `tick_fontstyle` | `"normal"` or `"italic"` | `"normal"` |
+| `theta_tick_color` | color string | `tick_color` |
+| `r_tick_color` | color string | `tick_color` |
+| `tick_alpha` | number in [0, 1] | `1` |
+| `theta_tick_alpha` | number in [0, 1] | `tick_alpha` |
+| `r_tick_alpha` | number in [0, 1] | `tick_alpha` |
 | `tick_backgroundcolor` | color string | no background |
 | `tick_backgroundalpha` | number in [0, 1] | `0.9` |
 | `tick_backgroundpad` | number ≥ 0 | `2` |
@@ -2419,7 +2424,9 @@ circles; angular and radial labels share `tick_color`. `frame_linestyle` and
 `tick_fontsize`/`tick_weight` style both label sets while
 `theta_tick_fontsize`/`r_tick_fontsize` and
 `theta_tick_weight`/`r_tick_weight` override each axis; `tick_fontstyle`
-italicizes both; `tick_background*` adds
+italicizes both; `theta_tick_color`/`r_tick_color` and
+`theta_tick_alpha`/`r_tick_alpha` override each axis with `tick_color` and
+`tick_alpha` fallbacks; `tick_background*` adds
 optional boxes behind angular and radial labels; `tick_halocolor`,
 `tick_halowidth`, and `tick_haloalpha` add text halos. Scenes export
 `polar_axes_style`.
