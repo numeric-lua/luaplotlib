@@ -2445,10 +2445,11 @@ positive x/y/z scale factors. `opts.nticks` (2–10, default `5`) controls the
 tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `plot` accepts `linewidth`/`linestyle` plus per-point `colors`, `linewidths`,
 `linestyles`, `alpha`, `marker`, `markers`, `markersize`, `sizes`,
-`markerfacecolor`, `markerfillalpha`, `markeredgecolor`, `markeredgecolors`,
+`markerfacecolor`, `markerfacecolors`, `markerfillalpha`, `markerfillalphas`,
+`markeralpha`, `markeralphas`, `markeredgecolor`, `markeredgecolors`,
 `markeredgewidths`, `markeredgealpha`, `markeredgealphas`, `markerangle`, and
 `markerangles`;
-`scatter` accepts `markersize`, `marker`, `colors`, `sizes`, `markers`, `alpha`,
+`scatter` accepts `markersize`, `marker`, `colors`, `markerfacecolors`, `sizes`, `markers`, `alpha`,
 `edgecolor`, `edgecolors`, `edgewidth`, `edgealpha`, `edgealphas`, `fillalpha`,
 `fillalphas`, `markerangle`, and `markerangles`, and
 `surface`/`mesh` accept a wireframe `linewidth` and `alpha`. Line-marker and scatter color, size, marker, alpha, edge-color, width, opacity,

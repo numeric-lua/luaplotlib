@@ -134,6 +134,40 @@ function Axes3D:plot(x, y, z, opts)
     markerfillalpha = util.check_alpha(opts.markerfillalpha,
       "plot3 markerfillalpha")
   end
+  local markeralpha = nil
+  if opts.markeralpha ~= nil then
+    markeralpha = util.check_alpha(opts.markeralpha, "plot3 markeralpha")
+  end
+  local markerfacecolors = opts.markerfacecolors
+  if markerfacecolors ~= nil then
+    if #markerfacecolors ~= #xv then
+      error("plot3 markerfacecolors must have one entry per point")
+    end
+    for index = 1, #markerfacecolors do
+      markerfacecolors[index] = util.check_color(markerfacecolors[index],
+        "plot3 markerfacecolors[" .. index .. "]")
+    end
+  end
+  local markerfillalphas = opts.markerfillalphas
+  if markerfillalphas ~= nil then
+    if #markerfillalphas ~= #xv then
+      error("plot3 markerfillalphas must have one entry per point")
+    end
+    for index = 1, #markerfillalphas do
+      markerfillalphas[index] = util.check_alpha(markerfillalphas[index],
+        "plot3 markerfillalphas[" .. index .. "]")
+    end
+  end
+  local markeralphas = opts.markeralphas
+  if markeralphas ~= nil then
+    if #markeralphas ~= #xv then
+      error("plot3 markeralphas must have one entry per point")
+    end
+    for index = 1, #markeralphas do
+      markeralphas[index] = util.check_alpha(markeralphas[index],
+        "plot3 markeralphas[" .. index .. "]")
+    end
+  end
   local markers = opts.markers
   if markers ~= nil then
     if #markers ~= #xv then
@@ -227,6 +261,8 @@ function Axes3D:plot(x, y, z, opts)
     linewidths = linewidths, linestyles = linestyles, alpha = alpha,
     alphas = alphas, marker = marker, markers = markers,
     markerfacecolor = markerfacecolor, markerfillalpha = markerfillalpha,
+    markeralpha = markeralpha, markerfacecolors = markerfacecolors,
+    markerfillalphas = markerfillalphas, markeralphas = markeralphas,
     markersize = markersize, markersizes = markersizes,
     markerangle = markerangle, markerangles = markerangles,
     markeredgecolor = markeredgecolor,
@@ -276,6 +312,16 @@ function Axes3D:scatter(x, y, z, opts)
   if colors ~= nil then
     if #colors ~= #xv then
       error("scatter3 colors must have one entry per point")
+    end
+  end
+  local markerfacecolors = opts.markerfacecolors
+  if markerfacecolors ~= nil then
+    if #markerfacecolors ~= #xv then
+      error("scatter3 markerfacecolors must have one entry per point")
+    end
+    for index = 1, #markerfacecolors do
+      markerfacecolors[index] = util.check_color(markerfacecolors[index],
+        "scatter3 markerfacecolors[" .. index .. "]")
     end
   end
   local alphas
@@ -379,7 +425,8 @@ function Axes3D:scatter(x, y, z, opts)
   self._series[#self._series + 1] = { kind = "scatter", x = xv, y = yv,
     z = zv, color = opts.color or "#ff7f0e", label = opts.label,
     markersize = markersize, markersizes = markersizes, marker = marker,
-    markers = markers, colors = colors, alpha = alpha, alphas = alphas,
+    markers = markers, colors = colors,
+    markerfacecolors = markerfacecolors, alpha = alpha, alphas = alphas,
     edgecolor = edgecolor, edgecolors = edgecolors, edgewidth = edgewidth,
     edgewidths = edgewidths, markerangle = markerangle,
     markerangles = markerangles, edgealpha = edgealpha,
@@ -1062,7 +1109,8 @@ function Axes3D:to_svg()
     for i=1,#s.x do
       local px,py=project(s.x[i],s.y[i],s.z[i])
       if s.kind=="scatter" then
-        local color = s.colors and s.colors[i] or s.color
+        local color = s.markerfacecolors and s.markerfacecolors[i] or
+          s.colors and s.colors[i] or s.color
         local size = s.markersizes and s.markersizes[i] or s.markersize or 3
         local marker = s.markers and s.markers[i] or s.marker or "circle"
         local alpha = s.alphas and s.alphas[i] or s.alpha or 1
@@ -1101,7 +1149,9 @@ function Axes3D:to_svg()
           add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',qx,qy,px,py,color,util.fmt(width),dash,opacity))
         end
         if s.markers ~= nil or s.marker ~= nil then
-          local marker_alpha = s.markerfillalpha or alpha
+          local marker_alpha = s.markerfillalphas and
+            s.markerfillalphas[i] or s.markerfillalpha or
+            s.markeralphas and s.markeralphas[i] or s.markeralpha or alpha
           local fill_opacity = marker_alpha < 1 and
             string.format(' fill-opacity="%s"', util.fmt(marker_alpha)) or ""
           local marker_size = s.markersizes and s.markersizes[i] or
@@ -1113,16 +1163,19 @@ function Axes3D:to_svg()
           local outline = ""
           if edge ~= nil then
             local edge_alpha = s.markeredgealphas and
-              s.markeredgealphas[i] or s.markeredgealpha or 1
+              s.markeredgealphas[i] or s.markeredgealpha or
+              s.markeralphas and s.markeralphas[i] or s.markeralpha or 1
             local edge_opacity = edge_alpha < 1 and
               string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
             outline = string.format(' stroke="%s" stroke-width="%s"%s', edge,
               util.fmt(s.markeredgewidths and s.markeredgewidths[i] or
                 s.markeredgewidth or 1), edge_opacity)
           end
+          local marker_fill = s.markerfacecolors and
+            s.markerfacecolors[i] or s.markerfacecolor or color
           add(markers.svg(s.markers and s.markers[i] or s.marker,
             "line3d-marker", px, py,
-            marker_size, s.markerfacecolor or color, fill_opacity, outline,
+            marker_size, marker_fill, fill_opacity, outline,
             marker_angle))
         end
       end
@@ -1305,6 +1358,19 @@ function Axes3D:to_scene()
       markersizes = item.markersizes, linestyle = item.linestyle,
       marker = item.marker, markerfacecolor = item.markerfacecolor,
       markerfillalpha = item.markerfillalpha or 1,
+      markeralpha = item.markeralpha or 1,
+      markerfacecolors = item.markerfacecolors and
+        copy1d(item.markerfacecolors) or nil,
+      markerfillalphas = item.markerfillalphas and
+        copy1d(item.markerfillalphas) or nil,
+      markeralphas = item.markeralphas and
+        copy1d(item.markeralphas) or nil,
+      markerfacecolors = item.markerfacecolors and
+        copy1d(item.markerfacecolors) or nil,
+      markerfillalphas = item.markerfillalphas and
+        copy1d(item.markerfillalphas) or nil,
+      markeralphas = item.markeralphas and
+        copy1d(item.markeralphas) or nil,
       markers = item.markers, colors = item.colors,
       linewidths = item.linewidths, linestyles = item.linestyles,
       alpha = item.alpha, alphas = item.alphas, edgecolor = item.edgecolor,

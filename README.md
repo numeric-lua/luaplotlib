@@ -1418,7 +1418,7 @@ fig:scatter(x, y, z, {
 })
 ```
 
-`colors`, `sizes`, `markers`, `alpha`, `edgecolors`, `edgewidth`,
+`colors`/`markerfacecolors`, `sizes`, `markers`, `alpha`, `edgecolors`, `edgewidth`,
 `edgealphas`, `fillalphas`, and `markerangles` accept one value per point;
 `edgealpha` and `fillalpha` set scalar opacity fallbacks, and `markerangle`
 sets the shared marker rotation.
@@ -1434,7 +1434,9 @@ fig:plot(x, y, z, {
   alpha = { 0.55, 0.7, 0.85 },
   sizes = { 2, 5, 8 },
   marker = "circle", markerfacecolor = "#fca5a5",
-  markerfillalpha = 0.4,
+  markerfillalpha = 0.4, markerfacecolors = per_point_faces,
+  markerfillalphas = per_point_fill_alphas,
+  markeralpha = 0.8, markeralphas = per_point_marker_alphas,
   markeredgecolor = "#7f1d1d", markeredgealpha = 0.6,
   markeredgecolors = { "#7f1d1d", "#9a3412", "#3f6212" },
   markeredgewidths = { 1, 2, 3 },
@@ -1449,7 +1451,9 @@ Each segment uses the style at its end point; `markers` draws one marker per
 point and must match the point count. `marker` supplies a scalar shape,
 `markeredgecolor` a scalar outline color, `markeredgealpha` a scalar outline
 opacity, `markerfacecolor`/`markerfillalpha` marker fill color and opacity,
-each overridden by its per-point array.
+`markeralpha`/`markeralphas` shared/per-point marker opacity fallbacks,
+each overridden by its per-point array (`markerfacecolors`,
+`markerfillalphas`, `markeralphas`).
 
 3-D text, box, and canvas styling are configurable:
 
