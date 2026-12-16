@@ -378,9 +378,14 @@ local BAR_OPTIONS = {
   valuebackgroundalpha = true,
   valuebackgroundpad = true,
   valuebackgroundcorner = true,
+  valuebackgroundcolors = true,
+  valuebackgroundalphas = true,
+  valuebackgroundpads = true,
+  valuebackgroundcorners = true,
   valuebackgroundedgecolor = true,
   valuebackgroundedgewidth = true,
   valuebackgroundedgealpha = true,
+  valuebackgroundedgealphas = true,
   valuebackgroundedgecolors = true,
   valuebackgroundedgewidths = true,
   valuehalocolor = true,
@@ -674,9 +679,14 @@ local BARH_OPTIONS = {
   valuebackgroundalpha = true,
   valuebackgroundpad = true,
   valuebackgroundcorner = true,
+  valuebackgroundcolors = true,
+  valuebackgroundalphas = true,
+  valuebackgroundpads = true,
+  valuebackgroundcorners = true,
   valuebackgroundedgecolor = true,
   valuebackgroundedgewidth = true,
   valuebackgroundedgealpha = true,
+  valuebackgroundedgealphas = true,
   valuebackgroundedgecolors = true,
   valuebackgroundedgewidths = true,
   valuehalocolor = true,
@@ -5453,6 +5463,19 @@ function Figure:bar(labels_or_x, values, opts, ...)
   local bar_valuebackgroundedgewidths_series = parse_per_bar(
     opts.valuebackgroundedgewidths, "bar valuebackgroundedgewidths",
     function(value, name) return util.check_number(value, name, 0) end)
+  local bar_valuebackgroundcolors_series = parse_per_bar(
+    opts.valuebackgroundcolors, "bar valuebackgroundcolors", util.check_color)
+  local bar_valuebackgroundalphas_series = parse_per_bar(
+    opts.valuebackgroundalphas, "bar valuebackgroundalphas", util.check_alpha)
+  local bar_valuebackgroundpads_series = parse_per_bar(
+    opts.valuebackgroundpads, "bar valuebackgroundpads",
+    function(value, name) return util.check_number(value, name, 0) end)
+  local bar_valuebackgroundcorners_series = parse_per_bar(
+    opts.valuebackgroundcorners, "bar valuebackgroundcorners",
+    function(value, name) return util.check_number(value, name, 0) end)
+  local bar_valuebackgroundedgealphas_series = parse_per_bar(
+    opts.valuebackgroundedgealphas, "bar valuebackgroundedgealphas",
+    util.check_alpha)
 
   local bar_colors_series = nil
   if opts.bar_colors ~= nil then
@@ -5832,6 +5855,16 @@ function Figure:bar(labels_or_x, values, opts, ...)
       bar_valuebackgroundedgecolors_series[i] or nil
     style.valuebackgroundedgewidths = bar_valuebackgroundedgewidths_series and
       bar_valuebackgroundedgewidths_series[i] or nil
+    style.valuebackgroundcolors = bar_valuebackgroundcolors_series and
+      bar_valuebackgroundcolors_series[i] or nil
+    style.valuebackgroundalphas = bar_valuebackgroundalphas_series and
+      bar_valuebackgroundalphas_series[i] or nil
+    style.valuebackgroundpads = bar_valuebackgroundpads_series and
+      bar_valuebackgroundpads_series[i] or nil
+    style.valuebackgroundcorners = bar_valuebackgroundcorners_series and
+      bar_valuebackgroundcorners_series[i] or nil
+    style.valuebackgroundedgealphas = bar_valuebackgroundedgealphas_series and
+      bar_valuebackgroundedgealphas_series[i] or nil
     styles[i] = style
   end
 
@@ -7879,6 +7912,21 @@ function Figure:barh(labels_or_y, values, opts)
   local barh_valuebackgroundedgewidths = per_bar(
     opts.valuebackgroundedgewidths, "barh valuebackgroundedgewidths",
     function(value, name) return util.check_number(value, name, 0) end)
+  local barh_valuebackgroundcolors = per_bar(opts.valuebackgroundcolors,
+    "barh valuebackgroundcolors", util.check_color)
+  local barh_valuebackgroundalphas = per_bar(opts.valuebackgroundalphas,
+    "barh valuebackgroundalphas", util.check_alpha)
+  local barh_valuebackgroundpads = per_bar(opts.valuebackgroundpads,
+    "barh valuebackgroundpads", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local barh_valuebackgroundcorners = per_bar(opts.valuebackgroundcorners,
+    "barh valuebackgroundcorners", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local barh_valuebackgroundedgealphas = per_bar(
+    opts.valuebackgroundedgealphas, "barh valuebackgroundedgealphas",
+    util.check_alpha)
 
   self._series[#self._series + 1] = {
     kind = "barh", x = values_v, y = positions, height = height,
@@ -7916,7 +7964,12 @@ function Figure:barh(labels_or_y, values, opts)
       valuebackgroundedgewidth = valuebackgroundedgewidth,
       valuebackgroundedgealpha = valuebackgroundedgealpha,
       valuebackgroundedgecolors = barh_valuebackgroundedgecolors,
-      valuebackgroundedgewidths = barh_valuebackgroundedgewidths },
+      valuebackgroundedgewidths = barh_valuebackgroundedgewidths,
+      valuebackgroundcolors = barh_valuebackgroundcolors,
+      valuebackgroundalphas = barh_valuebackgroundalphas,
+      valuebackgroundpads = barh_valuebackgroundpads,
+      valuebackgroundcorners = barh_valuebackgroundcorners,
+      valuebackgroundedgealphas = barh_valuebackgroundedgealphas },
   }
   return self
 end

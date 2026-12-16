@@ -1924,8 +1924,10 @@ grep -q 'class="barh-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-wid
   fail "$BARH_HATCH should halo its value labels"
 grep -q 'class="barh-value"[^>]*stroke-width="4" stroke-opacity="0.5"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should vary value-label halo opacity"
-grep -q 'class="barh-value-background"[^>]*stroke="#6d28d9" stroke-width="4" stroke-opacity="0.75"' "$BARH_HATCH" ||
+grep -q 'class="barh-value-background"[^>]*stroke="#6d28d9" stroke-width="4" stroke-opacity="0.45"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should outline its value boxes"
+grep -q 'class="barh-value-background"[^>]*rx="7" fill="#ede9fe" fill-opacity="0.6"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should vary value-box arrays"
 grep -q 'class="barh"[^>]*stroke-dasharray="6 4"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should dash one bar"
 barh_alphas=$(grep -o 'class="barh"[^>]*fill-opacity="[^"]*"' "$BARH_HATCH" |
@@ -2056,8 +2058,10 @@ grep -q 'class="bar-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-widt
   fail "$BAR_VALUES should halo its value labels"
 grep -q 'class="bar-value"[^>]*stroke-width="4" stroke-opacity="0.5"' "$BAR_VALUES" ||
   fail "$BAR_VALUES should vary value-label halo opacity"
-grep -q 'class="bar-value-background"[^>]*stroke="#6d28d9" stroke-width="4" stroke-opacity="0.75"' "$BAR_VALUES" ||
+grep -q 'class="bar-value-background"[^>]*stroke="#6d28d9" stroke-width="4" stroke-opacity="0.45"' "$BAR_VALUES" ||
   fail "$BAR_VALUES should outline its value boxes"
+grep -q 'class="bar-value-background"[^>]*rx="7" fill="#ede9fe" fill-opacity="0.6"' "$BAR_VALUES" ||
+  fail "$BAR_VALUES should vary value-box arrays"
 bar_value_colors=$(grep -o 'class="bar-value"[^>]*fill="#[0-9a-f]*"' "$BAR_VALUES" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$bar_value_colors" -eq 4 ] ||

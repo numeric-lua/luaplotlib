@@ -2154,9 +2154,13 @@ end
 
 local function bar_value_background(series, label, x, y, fontsize, anchor,
     class_name, buf, entry_index)
-  local color = series.valuebackgroundcolor
+  local color = series.style.valuebackgroundcolors and
+    series.style.valuebackgroundcolors[entry_index] or
+    series.valuebackgroundcolor
   if color == nil then return end
-  local pad = series.valuebackgroundpad or 3
+  local pad = series.style.valuebackgroundpads and
+    series.style.valuebackgroundpads[entry_index] or
+    series.valuebackgroundpad or 3
   local width = #label * fontsize * 0.62
   local height = fontsize + 2 * pad
   local left
@@ -2177,7 +2181,9 @@ local function bar_value_background(series, label, x, y, fontsize, anchor,
     local edge_width = series.style.valuebackgroundedgewidths and
       series.style.valuebackgroundedgewidths[entry_index] or
       series.style.valuebackgroundedgewidth or 1
-    local edge_alpha = series.style.valuebackgroundedgealpha or 1
+    local edge_alpha = series.style.valuebackgroundedgealphas and
+      series.style.valuebackgroundedgealphas[entry_index] or
+      series.style.valuebackgroundedgealpha or 1
     local edge_opacity = edge_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
     bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
@@ -2186,8 +2192,13 @@ local function bar_value_background(series, label, x, y, fontsize, anchor,
   buf[#buf + 1] = string.format(
     '   <rect class="%s-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
     class_name, util.fmt(left), util.fmt(top), util.fmt(width + 2 * pad),
-    util.fmt(height), util.fmt(series.valuebackgroundcorner or 3), color,
-    util.fmt(series.valuebackgroundalpha or 0.85), bg_edge, transform)
+    util.fmt(height),
+    util.fmt(series.style.valuebackgroundcorners and
+      series.style.valuebackgroundcorners[entry_index] or
+      series.valuebackgroundcorner or 3), color,
+    util.fmt(series.style.valuebackgroundalphas and
+      series.style.valuebackgroundalphas[entry_index] or
+      series.valuebackgroundalpha or 0.85), bg_edge, transform)
 end
 
 local function render_barh(series, map_x, map_y, baseline, buf)

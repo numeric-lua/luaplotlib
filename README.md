@@ -888,8 +888,9 @@ fig:polar_bar(theta, r, {
 accept `valuehalocolor`/`valuehalowidth`/`valuehaloalpha` and per-bar
 `valuehalocolors`/`valuehalowidths`/`valuehaloalphas` text halos; value boxes
 accept `valuebackgroundedgecolor`/`valuebackgroundedgewidth`/
-`valuebackgroundedgealpha` and per-bar `valuebackgroundedgecolors`/
-`valuebackgroundedgewidths`.
+`valuebackgroundedgealpha` and per-bar `valuebackgroundcolors`/`valuebackgroundalphas`/
+`valuebackgroundpads`/`valuebackgroundcorners`/`valuebackgroundedgecolors`/
+`valuebackgroundedgewidths`/`valuebackgroundedgealphas`.
 
 Polar bar outlines and labels can also vary per bar:
 
