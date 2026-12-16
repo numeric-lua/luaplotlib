@@ -2315,7 +2315,8 @@ the figure for chaining.
 | `tickbackgroundcorners` | one corner radius per tick | `tickbackgroundcorner` |
 | `tickbackgroundedgecolors` | one outline color per tick | `tickbackgroundedgecolor` |
 | `tickbackgroundedgewidths` | one outline width per tick | `tickbackgroundedgewidth` |
-| `tickbackgroundedgealphas` | one outline opacity per tick | `1` |
+| `tickbackgroundedgealphas` | one outline opacity per tick | `tickbackgroundedgealpha` |
+| `tickbackgroundedgealpha` | number in [0, 1] | `1` |
 | `titlehalocolor` | color string | no halo |
 | `titlehalowidth` | number ≥ 0 | `2.5` |
 | `titlehaloalpha` | number in [0, 1] | `haloalpha` |
@@ -2325,6 +2326,10 @@ the figure for chaining.
 | `tickhalowidths` | one halo width per tick | `tickhalowidth` |
 | `tickhaloalphas` | one halo opacity per tick | `tickhaloalpha` |
 | `tickhaloalpha` | number in [0, 1] | `haloalpha` |
+| `tickfontstyles` | one `"normal"`/`"italic"` per tick | `tickfontstyle` |
+| `tickweights` | one `"normal"`/`"bold"` per tick | `tickweight` |
+| `ticksizes` | one number > 0 per tick | `ticksize` |
+| `tickformats` | one format string/function per tick | `tickformat` |
 | `tickcolors` | one color per tick | `tickcolor` |
 | `tickalphas` | one opacity per tick | `tickalpha` |
 | `ticklengths` | one tick mark length per tick | `ticklength` |
@@ -2347,8 +2352,9 @@ fade text, `tickrotation` rotates labels, and `framealpha` fades the frame.
 `tickbackgroundcorners`, `tickbackgroundedgecolors`,
 `tickbackgroundedgewidths`, `tickbackgroundedgealphas`, `tickhalocolors`,
 `tickhalowidths`, `tickhaloalphas`, `tickcolors`, `tickalphas`,
-`ticklengths`, `tickrotations`, and `labelpads` apply one value per rendered
-tick and must match the tick count.
+`ticklengths`, `tickrotations`, `labelpads`, `tickfontstyles`, `tickweights`,
+`ticksizes`, and `tickformats` apply one value per rendered tick and must match
+the tick count.
 `titlehalocolor`/`titlehalowidth` and `tickhalocolor`/`tickhalowidth` add
 paint-order halos with shared `haloalpha`. The same settings apply to Cartesian
 value colorbars and the polar heatmap/contour colorbar, and scenes export

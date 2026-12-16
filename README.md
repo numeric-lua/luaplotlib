@@ -1176,6 +1176,10 @@ fig:colorbar_style({
   ticklengths = per_tick_lengths,
   tickrotations = per_tick_rotations,
   labelpads = per_tick_label_pads,
+  tickfontstyles = per_tick_font_styles,
+  tickweights = per_tick_weights,
+  ticksizes = per_tick_sizes,
+  tickformats = per_tick_formats,
   tickhalocolor = "#ffffff", tickhalowidth = 1.5,
   titlehalocolor = "#ffffff", titlehalowidth = 2, titlehaloalpha = 0.85,
   tickhaloalpha = 0.75, haloalpha = 0.9,
@@ -1194,7 +1198,8 @@ options; the plural `tickbackgroundcolors`, `tickbackgroundalphas`,
 `tickbackgroundedgecolors`, `tickbackgroundedgewidths`,
 `tickbackgroundedgealphas`, `tickhalocolors`, `tickhalowidths`, and
 `tickhaloalphas`, `tickcolors`, `tickalphas`, `ticklengths`,
-`tickrotations`, and `labelpads` apply one value per rendered tick. `titlehalocolor`/`titlehalowidth` and `tickhalocolor`/`tickhalowidth`
+`tickrotations`, `labelpads`, `tickfontstyles`, `tickweights`, `ticksizes`,
+and `tickformats` apply one value per rendered tick. `titlehalocolor`/`titlehalowidth` and `tickhalocolor`/`tickhalowidth`
 add text halos with shared `haloalpha`. The same settings apply to Cartesian and polar colorbars. `tickformat` (string/function), `tickweight`, and
 `tickrotation` style labels; `titleweight` styles the title and `framealpha`
 fades the frame. `tickfontstyle`/`tickalpha` and

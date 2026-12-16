@@ -343,6 +343,7 @@ function M.from_figure(figure)
         copy_array((figure._colorbar_style or {}).tickbackgroundedgewidths) or nil,
       tickbackgroundedgealphas = (figure._colorbar_style or {}).tickbackgroundedgealphas and
         copy_array((figure._colorbar_style or {}).tickbackgroundedgealphas) or nil,
+      tickbackgroundedgealpha = (figure._colorbar_style or {}).tickbackgroundedgealpha or 1,
       tickhalocolors = (figure._colorbar_style or {}).tickhalocolors and
         copy_array((figure._colorbar_style or {}).tickhalocolors) or nil,
       tickhalowidths = (figure._colorbar_style or {}).tickhalowidths and
@@ -359,6 +360,14 @@ function M.from_figure(figure)
         copy_array((figure._colorbar_style or {}).tickrotations) or nil,
       labelpads = (figure._colorbar_style or {}).labelpads and
         copy_array((figure._colorbar_style or {}).labelpads) or nil,
+      tickfontstyles = (figure._colorbar_style or {}).tickfontstyles and
+        copy_array((figure._colorbar_style or {}).tickfontstyles) or nil,
+      tickweights = (figure._colorbar_style or {}).tickweights and
+        copy_array((figure._colorbar_style or {}).tickweights) or nil,
+      ticksizes = (figure._colorbar_style or {}).ticksizes and
+        copy_array((figure._colorbar_style or {}).ticksizes) or nil,
+      tickformats = (figure._colorbar_style or {}).tickformats and
+        copy_array((figure._colorbar_style or {}).tickformats) or nil,
       titlehalocolor = (figure._colorbar_style or {}).titlehalocolor,
       titlehalowidth = (figure._colorbar_style or {}).titlehalowidth or 2.5,
       titlehaloalpha = (figure._colorbar_style or {}).titlehaloalpha or 1,

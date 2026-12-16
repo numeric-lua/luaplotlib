@@ -1174,7 +1174,7 @@ grep -q 'class="colorbar-label"[^>]*paint-order="stroke" stroke="#ffffff" stroke
   fail "$IMSHOW should halo its colorbar ticks"
 grep -q 'class="colorbar-label"[^>]*paint-order="stroke" stroke="#dcfce7" stroke-width="3.5" stroke-opacity="0.5"' "$IMSHOW" ||
   fail "$IMSHOW should vary colorbar label halos per tick"
-grep -q 'class="colorbar-label-background"[^>]*stroke="#047857" stroke-width="3" stroke-opacity="0.6"' "$IMSHOW" ||
+grep -q 'class="colorbar-label-background"[^>]*stroke="#047857" stroke-width="3" stroke-opacity="0.62"' "$IMSHOW" ||
   fail "$IMSHOW should vary colorbar tick outlines per tick"
 grep -q 'class="heatmap" data-alpha="0.8"' "$IMSHOW" ||
   fail "$IMSHOW should apply an 0.8 heatmap alpha"
@@ -1190,7 +1190,9 @@ imshow_faded=$(grep -o 'class="heatmap-cell"[^>]*fill-opacity="0.8"' "$IMSHOW" |
   fail "$IMSHOW heatmap cells should carry the alpha opacity"
 grep -q 'data-width="22"' "$IMSHOW" ||
   fail "$IMSHOW should expose its custom colorbar width"
-grep -q 'class="colorbar-label"[^>]*font-size="12" fill="#7c2d12"' "$IMSHOW" ||
+grep -q 'class="colorbar-label"[^>]*font-size="10" fill="#7c2d12"' "$IMSHOW" ||
+  fail "$IMSHOW should style colorbar tick labels"
+grep -q 'class="colorbar-label"[^>]*font-size="12" fill="#1d4ed8"' "$IMSHOW" ||
   fail "$IMSHOW should style colorbar tick labels"
 grep -q 'class="colorbar-label"[^>]*fill="#047857"[^>]*fill-opacity="0.45"' "$IMSHOW" ||
   fail "$IMSHOW should vary colorbar tick label arrays"

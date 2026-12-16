@@ -10111,13 +10111,15 @@ function Figure:colorbar_style(opts)
     tickbackgroundcolors = true, tickbackgroundalphas = true,
     tickbackgroundpads = true, tickbackgroundcorners = true,
     tickbackgroundedgecolors = true, tickbackgroundedgewidths = true,
-    tickbackgroundedgealphas = true,
+    tickbackgroundedgealphas = true, tickbackgroundedgealpha = true,
     titlehalocolor = true, titlehalowidth = true, titlehaloalpha = true,
     tickhalocolor = true, tickhalowidth = true, tickhaloalpha = true,
     haloalpha = true,
     tickhalocolors = true, tickhalowidths = true, tickhaloalphas = true,
     tickcolors = true, tickalphas = true, ticklengths = true,
     tickrotations = true, labelpads = true,
+    tickfontstyles = true, tickweights = true, ticksizes = true,
+    tickformats = true,
     tickrotation = true,
   }, "colorbar_style")
   if opts.width ~= nil then
@@ -10310,6 +10312,10 @@ function Figure:colorbar_style(opts)
     self._colorbar_style.tickbackgroundedgealphas =
       tickbackgroundedgealphas
   end
+  if opts.tickbackgroundedgealpha ~= nil then
+    self._colorbar_style.tickbackgroundedgealpha = util.check_alpha(
+      opts.tickbackgroundedgealpha, "colorbar tickbackgroundedgealpha")
+  end
   local tickhalocolors = colorbar_tick_array(opts.tickhalocolors,
     "tickhalocolors", util.check_color)
   if tickhalocolors ~= nil then
@@ -10357,6 +10363,43 @@ function Figure:colorbar_style(opts)
     end)
   if labelpads ~= nil then
     self._colorbar_style.labelpads = labelpads
+  end
+  local tickfontstyles = colorbar_tick_array(opts.tickfontstyles,
+    "tickfontstyles", function(value, name)
+      if value ~= "normal" and value ~= "italic" then
+        fail("colorbar " .. name .. " must be normal or italic")
+      end
+      return value
+    end)
+  if tickfontstyles ~= nil then
+    self._colorbar_style.tickfontstyles = tickfontstyles
+  end
+  local tickweights = colorbar_tick_array(opts.tickweights,
+    "tickweights", function(value, name)
+      if value ~= "normal" and value ~= "bold" then
+        fail("colorbar " .. name .. " must be normal or bold")
+      end
+      return value
+    end)
+  if tickweights ~= nil then
+    self._colorbar_style.tickweights = tickweights
+  end
+  local ticksizes = colorbar_tick_array(opts.ticksizes,
+    "ticksizes", function(value, name)
+      return util.check_number(value, name, 0.1)
+    end)
+  if ticksizes ~= nil then
+    self._colorbar_style.ticksizes = ticksizes
+  end
+  local tickformats = colorbar_tick_array(opts.tickformats,
+    "tickformats", function(value, name)
+      if type(value) ~= "string" and type(value) ~= "function" then
+        fail("colorbar " .. name .. " must be a format string or function")
+      end
+      return value
+    end)
+  if tickformats ~= nil then
+    self._colorbar_style.tickformats = tickformats
   end
   if opts.titlehalocolor ~= nil then
     self._colorbar_style.titlehalocolor = util.check_color(

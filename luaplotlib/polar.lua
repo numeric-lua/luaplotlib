@@ -448,8 +448,9 @@ local function colorbar_value(value)
   return (formatted:gsub("e%+0*", "e"):gsub("e%-0*", "e-"))
 end
 
-local function colorbar_format(cb, value)
-  local formatter = cb.tickformat
+local function colorbar_format(cb, value, tick_index)
+  local formatter = cb.tickformats and tick_index and
+    cb.tickformats[tick_index] or cb.tickformat
   if type(formatter) == "function" then
     local ok, text = pcall(formatter, value)
     if ok and text ~= nil then return tostring(text) end
@@ -2171,6 +2172,10 @@ local function render_colorbar(figure, geom, buf)
     { "ticklengths", cb.ticklengths },
     { "tickrotations", cb.tickrotations },
     { "labelpads", cb.labelpads },
+    { "tickfontstyles", cb.tickfontstyles },
+    { "tickweights", cb.tickweights },
+    { "ticksizes", cb.ticksizes },
+    { "tickformats", cb.tickformats },
   }) do
     if spec[2] ~= nil and #spec[2] ~= #values then
       error("luaplotlib: colorbar " .. spec[1] ..
@@ -2180,13 +2185,16 @@ local function render_colorbar(figure, geom, buf)
   for tick_index, value in ipairs(values) do
     local fraction = (value - vmin) / span
     local tick_y = y + height - height * fraction
-    local label = colorbar_format(cb, value)
-    local measured = text.measure(label, 10)
+    local label = colorbar_format(cb, value, tick_index)
+    local measured = text.measure(label, cb.ticksizes and
+      cb.ticksizes[tick_index] or cb.ticksize or 10)
     if measured > max_label then max_label = measured end
     local tick_color = cb.tickcolors and cb.tickcolors[tick_index] or
       cb.tickcolor
     local tick_length = cb.ticklengths and cb.ticklengths[tick_index] or
       ticklength
+    local tick_size = cb.ticksizes and cb.ticksizes[tick_index] or
+      cb.ticksize or 10
     buf[#buf + 1] = string.format(
       '   <line class="colorbar-tick" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1" data-value="%s" data-fraction="%s"/>',
       util.fmt(x + width), util.fmt(tick_y),
@@ -2196,10 +2204,14 @@ local function render_colorbar(figure, geom, buf)
       labelpad
     local label_x = x + width + tick_length + entry_labelpad
     local label_y = tick_y + 3.5
-    local weight_attr = (cb.tickweight or "normal") ~= "normal" and
-      string.format(' font-weight="%s"', cb.tickweight) or ""
-    local style_attr = (cb.tickfontstyle or "normal") ~= "normal" and
-      string.format(' font-style="%s"', cb.tickfontstyle) or ""
+    local tick_weight = cb.tickweights and cb.tickweights[tick_index] or
+      cb.tickweight or "normal"
+    local weight_attr = tick_weight ~= "normal" and
+      string.format(' font-weight="%s"', tick_weight) or ""
+    local tick_fontstyle = cb.tickfontstyles and
+      cb.tickfontstyles[tick_index] or cb.tickfontstyle or "normal"
+    local style_attr = tick_fontstyle ~= "normal" and
+      string.format(' font-style="%s"', tick_fontstyle) or ""
     local tick_alpha = cb.tickalphas and cb.tickalphas[tick_index] or
       cb.tickalpha or 1
     local alpha_attr = tick_alpha < 1 and
@@ -2231,7 +2243,6 @@ local function render_colorbar(figure, geom, buf)
     if bg_color ~= nil then
       local pad = cb.tickbackgroundpads and
         cb.tickbackgroundpads[tick_index] or cb.tickbackgroundpad or 2
-      local tick_size = cb.ticksize or 10
       local text_width = #label * tick_size * 0.62
       local bg_edge = ""
       local edge_color = cb.tickbackgroundedgecolors and
@@ -2242,7 +2253,8 @@ local function render_colorbar(figure, geom, buf)
           cb.tickbackgroundedgewidths[tick_index] or
           cb.tickbackgroundedgewidth or 1
         local edge_alpha = cb.tickbackgroundedgealphas and
-          cb.tickbackgroundedgealphas[tick_index] or 1
+          cb.tickbackgroundedgealphas[tick_index] or
+          cb.tickbackgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
         bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
@@ -2262,7 +2274,7 @@ local function render_colorbar(figure, geom, buf)
     buf[#buf + 1] = string.format(
       '   <text class="colorbar-label" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start" data-value="%s" data-fraction="%s"%s%s%s%s%s>%s</text>',
       util.fmt(label_x), util.fmt(label_y),
-      util.fmt(cb.ticksize or 10), tick_color or TEXT_COLOR,
+      util.fmt(tick_size), tick_color or TEXT_COLOR,
       util.fmt(value), util.fmt(fraction), weight_attr, style_attr,
       alpha_attr, rotation_attr, tick_halo_attr, util.escape_xml(label))
   end
@@ -3707,6 +3719,7 @@ function M.to_scene(figure)
         copy_array((figure._colorbar_style or {}).tickbackgroundedgewidths) or nil,
       tickbackgroundedgealphas = (figure._colorbar_style or {}).tickbackgroundedgealphas and
         copy_array((figure._colorbar_style or {}).tickbackgroundedgealphas) or nil,
+      tickbackgroundedgealpha = (figure._colorbar_style or {}).tickbackgroundedgealpha or 1,
       tickhalocolors = (figure._colorbar_style or {}).tickhalocolors and
         copy_array((figure._colorbar_style or {}).tickhalocolors) or nil,
       tickhalowidths = (figure._colorbar_style or {}).tickhalowidths and
@@ -3723,6 +3736,14 @@ function M.to_scene(figure)
         copy_array((figure._colorbar_style or {}).tickrotations) or nil,
       labelpads = (figure._colorbar_style or {}).labelpads and
         copy_array((figure._colorbar_style or {}).labelpads) or nil,
+      tickfontstyles = (figure._colorbar_style or {}).tickfontstyles and
+        copy_array((figure._colorbar_style or {}).tickfontstyles) or nil,
+      tickweights = (figure._colorbar_style or {}).tickweights and
+        copy_array((figure._colorbar_style or {}).tickweights) or nil,
+      ticksizes = (figure._colorbar_style or {}).ticksizes and
+        copy_array((figure._colorbar_style or {}).ticksizes) or nil,
+      tickformats = (figure._colorbar_style or {}).tickformats and
+        copy_array((figure._colorbar_style or {}).tickformats) or nil,
       titlehalocolor = (figure._colorbar_style or {}).titlehalocolor,
       titlehalowidth = (figure._colorbar_style or {}).titlehalowidth or 2.5,
       titlehaloalpha = (figure._colorbar_style or {}).titlehaloalpha or 1,

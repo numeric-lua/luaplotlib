@@ -97,6 +97,8 @@
   `headedgecolor`, `shaftalpha`, and `headalpha` fallbacks.
 - Annotation arrows accept `headcolor`, `headalpha`, `headfillalpha`,
   `headedgealpha`, and `shaftalpha`.
+- `fig:colorbar_style` accepts `tickbackgroundedgealpha` and per-tick
+  `tickfontstyles`, `tickweights`, `ticksizes`, and `tickformats`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
