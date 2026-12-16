@@ -95,6 +95,8 @@
   `collinestyle`; `plot` accepts `markerfacecolor` and `markerfillalpha`.
 - `fig:quiver` and `fig:polar_quiver` accept scalar `shaftcolor`, `headcolor`,
   `headedgecolor`, `shaftalpha`, and `headalpha` fallbacks.
+- Annotation arrows accept `headcolor`, `headalpha`, `headfillalpha`,
+  `headedgealpha`, and `shaftalpha`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

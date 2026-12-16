@@ -1781,7 +1781,9 @@ units and defaults to `8`; `headwidth` multiplies that length for the head
 width (default `0.5`). `linestyle` accepts solid/dashed/dotted, `capstyle`
 accepts round/butt/square, `alpha` fades the line and head, and `shrink` leaves
 a non-negative gap before the target point. `headedgecolor`/`headedgewidth`
-outline the arrow head. Text halos use `halocolor`/`halowidth`/`haloalpha`. Set
+outline the arrow head; `headcolor`, `headalpha`, `headfillalpha`,
+`headedgealpha`, and `shaftalpha` independently style head fill/outline and
+shaft opacity. Text halos use `halocolor`/`halowidth`/`haloalpha`. Set
 `arrow = false` or omit it for plain text. If `arrow` is enabled without `xytext`, the label is offset slightly
 up-right so the leader line is visible.
 

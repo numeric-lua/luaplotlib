@@ -1340,7 +1340,7 @@ grep -q 'class="annotation-arrow"[^>]*stroke-dasharray="6 4"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should dash its arrow"
 grep -q 'class="annotation-arrow"[^>]*stroke-linecap="square"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should use square arrow caps"
-grep -q 'class="annotation-arrow"[^>]*stroke-opacity="0.75"' "$ANNOTATIONS" ||
+grep -q 'class="annotation-arrow"[^>]*stroke-opacity="0.7"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should fade its arrow"
 grep -q 'class="annotation-arrow-head"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should draw a styled arrow head"
@@ -1348,6 +1348,8 @@ grep -q 'class="annotation-text"[^>]*paint-order="stroke" stroke="#ffffff" strok
   fail "$ANNOTATIONS should halo its annotated text"
 grep -q 'class="annotation-arrow-head"[^>]*stroke="#7f1d1d" stroke-width="1.5"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should outline its arrow head"
+grep -q 'class="annotation-arrow-head"[^>]*fill="#fca5a5" fill-opacity="0.55" stroke="#7f1d1d" stroke-width="1.5" stroke-opacity="0.6"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should fade its arrow head independently"
 
 # axline must be clipped, omit polar output, and rotate y tick labels.
 AXLINE=examples/output/axline.svg

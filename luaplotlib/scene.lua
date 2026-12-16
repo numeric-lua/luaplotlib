@@ -264,6 +264,11 @@ local function copy_annotation(annotation)
       shrink = annotation.arrow.shrink or 0,
       headedgecolor = annotation.arrow.headedgecolor,
       headedgewidth = annotation.arrow.headedgewidth or 1,
+      headcolor = annotation.arrow.headcolor,
+      headalpha = annotation.arrow.headalpha or 1,
+      headfillalpha = annotation.arrow.headfillalpha or 1,
+      headedgealpha = annotation.arrow.headedgealpha or 1,
+      shaftalpha = annotation.arrow.shaftalpha or 1,
     }
   end
 

@@ -2433,12 +2433,9 @@ local function render_annotations(figure, cfg, geom, buf)
         local dash = ""
         if arrow.linestyle == "dashed" then dash = ' stroke-dasharray="6 4"'
         elseif arrow.linestyle == "dotted" then dash = ' stroke-dasharray="2 3"' end
-        local opacity = ""
-        if (arrow.alpha or 1) < 1 then
-          opacity = string.format(
-            ' stroke-opacity="%s" fill-opacity="%s"',
-            util.fmt(arrow.alpha), util.fmt(arrow.alpha))
-        end
+        local shaft_alpha = arrow.shaftalpha or arrow.alpha or 1
+        local opacity = shaft_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(shaft_alpha)) or ""
         buf[#buf + 1] = string.format(
           '    <line class="annotation-arrow" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="%s"%s%s/>',
           util.fmt(text_x), util.fmt(text_y), util.fmt(tip_x),
@@ -2451,17 +2448,30 @@ local function render_annotations(figure, cfg, geom, buf)
           local base_x, base_y = tip_x - ux * head, tip_y - uy * head
           local half = head * (arrow.headwidth or 0.5)
           local px, py = -uy * half, ux * half
-          local fill_opacity = ""
-          if (arrow.alpha or 1) < 1 then
-            fill_opacity = string.format(' fill-opacity="%s"',
-              util.fmt(arrow.alpha))
+          local head_fill_alpha = arrow.headfillalpha or
+            arrow.headalpha or arrow.alpha or 1
+          local fill_opacity = head_fill_alpha < 1 and
+            string.format(' fill-opacity="%s"',
+              util.fmt(head_fill_alpha)) or ""
+          local head_fill_color = arrow.headcolor or arrow.color or color
+          local head_stroke = ""
+          if arrow.headedgecolor ~= nil then
+            local head_edge_alpha = arrow.headedgealpha or
+              arrow.headalpha or arrow.alpha or 1
+            local edge_opacity = head_edge_alpha < 1 and
+              string.format(' stroke-opacity="%s"',
+                util.fmt(head_edge_alpha)) or ""
+            head_stroke = string.format(
+              ' stroke="%s" stroke-width="%s"%s',
+              arrow.headedgecolor, util.fmt(arrow.headedgewidth or 1),
+              edge_opacity)
           end
           buf[#buf + 1] = string.format(
-            '    <polygon class="annotation-arrow-head" points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
+            '    <polygon class="annotation-arrow-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
             util.fmt(tip_x), util.fmt(tip_y),
             util.fmt(base_x + px), util.fmt(base_y + py),
             util.fmt(base_x - px), util.fmt(base_y - py),
-            arrow.color or color, fill_opacity)
+            head_fill_color, fill_opacity, head_stroke)
         end
       end
     end
@@ -3545,6 +3555,13 @@ local function copy_annotation(annotation)
       alpha = annotation.arrow.alpha or 1,
       capstyle = annotation.arrow.capstyle or "round",
       shrink = annotation.arrow.shrink or 0,
+      headedgecolor = annotation.arrow.headedgecolor,
+      headedgewidth = annotation.arrow.headedgewidth or 1,
+      headcolor = annotation.arrow.headcolor,
+      headalpha = annotation.arrow.headalpha or 1,
+      headfillalpha = annotation.arrow.headfillalpha or 1,
+      headedgealpha = annotation.arrow.headedgealpha or 1,
+      shaftalpha = annotation.arrow.shaftalpha or 1,
     }
   end
   return copy

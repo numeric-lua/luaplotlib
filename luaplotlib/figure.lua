@@ -942,6 +942,11 @@ local ARROW_OPTIONS = {
   headwidth = true,
   headedgecolor = true,
   headedgewidth = true,
+  headcolor = true,
+  headalpha = true,
+  headfillalpha = true,
+  headedgealpha = true,
+  shaftalpha = true,
   linestyle = true,
   alpha = true,
   capstyle = true,
@@ -1258,6 +1263,31 @@ local function checked_arrow(value, color)
     headedgewidth = util.check_number(value.headedgewidth,
       "annotate arrow headedgewidth", 0)
   end
+  local headcolor
+  if value.headcolor ~= nil then
+    headcolor = util.check_color(value.headcolor,
+      "annotate arrow headcolor")
+  end
+  local headalpha
+  if value.headalpha ~= nil then
+    headalpha = util.check_alpha(value.headalpha,
+      "annotate arrow headalpha")
+  end
+  local headfillalpha
+  if value.headfillalpha ~= nil then
+    headfillalpha = util.check_alpha(value.headfillalpha,
+      "annotate arrow headfillalpha")
+  end
+  local headedgealpha
+  if value.headedgealpha ~= nil then
+    headedgealpha = util.check_alpha(value.headedgealpha,
+      "annotate arrow headedgealpha")
+  end
+  local shaftalpha
+  if value.shaftalpha ~= nil then
+    shaftalpha = util.check_alpha(value.shaftalpha,
+      "annotate arrow shaftalpha")
+  end
 
   return {
     color = arrow_color,
@@ -1270,6 +1300,11 @@ local function checked_arrow(value, color)
     shrink = shrink,
     headedgecolor = headedgecolor,
     headedgewidth = headedgewidth,
+    headcolor = headcolor,
+    headalpha = headalpha,
+    headfillalpha = headfillalpha,
+    headedgealpha = headedgealpha,
+    shaftalpha = shaftalpha,
   }
 end
 

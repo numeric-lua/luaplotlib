@@ -1618,6 +1618,8 @@ fig:annotate("peak", 2.5, 3.1, {
   arrow = {
     head = 9, headwidth = 0.8, linestyle = "dashed",
     alpha = 0.75, capstyle = "square", shrink = 4,
+    headcolor = "#fca5a5", headalpha = 0.8,
+    headfillalpha = 0.55, headedgealpha = 0.6, shaftalpha = 0.7,
     headedgecolor = "#7f1d1d", headedgewidth = 1.5,
   },
 })
@@ -1626,8 +1628,9 @@ fig:annotate("peak", 2.5, 3.1, {
 `headwidth` scales the arrowhead width relative to `head`; `linestyle`,
 `alpha`, and `capstyle` style the leader; `shrink` leaves a gap before the
 target point. Text halos use `halocolor`/`halowidth`/`haloalpha`, and
-`headedgecolor`/`headedgewidth` outline the arrow head, and
-`backgroundedgealpha` fades the background outline.
+`headedgecolor`/`headedgewidth` outline the arrow head, `headcolor`,
+`headalpha`, `headfillalpha`, `headedgealpha`, and `shaftalpha` control head
+and shaft styling, and `backgroundedgealpha` fades the background outline.
 
 Cartesian vector fields, hexagonal binning, explicit field coordinates, and
 aspect constraints are also additive:
