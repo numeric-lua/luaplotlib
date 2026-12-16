@@ -121,6 +121,10 @@ function Axes3D:plot(x, y, z, opts)
   elseif type(alpha) ~= "number" or alpha < 0 or alpha > 1 then
     error("plot3 alpha must be in [0, 1]")
   end
+  local marker = opts.marker
+  if marker ~= nil and not MARKERS[marker] then
+    error("plot3 marker must be circle, square, triangle, diamond, cross, or x")
+  end
   local markers = opts.markers
   if markers ~= nil then
     if #markers ~= #xv then
@@ -163,6 +167,11 @@ function Axes3D:plot(x, y, z, opts)
     end
     markerangle = markerangles[1]
   end
+  local markeredgecolor = opts.markeredgecolor
+  if markeredgecolor ~= nil then
+    markeredgecolor = util.check_color(markeredgecolor,
+      "plot3 markeredgecolor")
+  end
   local markeredgecolors = opts.markeredgecolors
   if markeredgecolors ~= nil then
     if #markeredgecolors ~= #xv then
@@ -187,6 +196,10 @@ function Axes3D:plot(x, y, z, opts)
   end
   local markeredgealphas = opts.markeredgealphas
   local markeredgealpha = 1
+  if opts.markeredgealpha ~= nil then
+    markeredgealpha = util.check_alpha(opts.markeredgealpha,
+      "plot3 markeredgealpha")
+  end
   if markeredgealphas ~= nil then
     if #markeredgealphas ~= #xv then
       error("plot3 markeredgealphas must have one entry per point")
@@ -203,9 +216,11 @@ function Axes3D:plot(x, y, z, opts)
     color = opts.color or "#1f77b4", label = opts.label,
     linewidth = linewidth, linestyle = linestyle, colors = colors,
     linewidths = linewidths, linestyles = linestyles, alpha = alpha,
-    alphas = alphas, markers = markers, markersize = markersize,
-    markersizes = markersizes, markerangle = markerangle,
-    markerangles = markerangles, markeredgecolors = markeredgecolors,
+    alphas = alphas, marker = marker, markers = markers,
+    markersize = markersize, markersizes = markersizes,
+    markerangle = markerangle, markerangles = markerangles,
+    markeredgecolor = markeredgecolor,
+    markeredgecolors = markeredgecolors,
     markeredgewidth = markeredgewidth, markeredgewidths = markeredgewidths,
     markeredgealpha = markeredgealpha,
     markeredgealphas = markeredgealphas }
@@ -315,6 +330,9 @@ function Axes3D:scatter(x, y, z, opts)
   end
   local edgealphas
   local edgealpha
+  if opts.edgealpha ~= nil then
+    edgealpha = util.check_alpha(opts.edgealpha, "scatter3 edgealpha")
+  end
   if opts.edgealphas ~= nil then
     if #opts.edgealphas ~= #xv then
       error("scatter3 edgealphas must have one entry per point")
@@ -331,6 +349,9 @@ function Axes3D:scatter(x, y, z, opts)
   end
   local fillalphas
   local fillalpha
+  if opts.fillalpha ~= nil then
+    fillalpha = util.check_alpha(opts.fillalpha, "scatter3 fillalpha")
+  end
   if opts.fillalphas ~= nil then
     if #opts.fillalphas ~= #xv then
       error("scatter3 fillalphas must have one entry per point")
@@ -1026,14 +1047,15 @@ function Axes3D:to_svg()
           elseif linestyle == "dotted" then dash = ' stroke-dasharray="1.5 3"' end
           add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',qx,qy,px,py,color,util.fmt(width),dash,opacity))
         end
-        if s.markers ~= nil then
+        if s.markers ~= nil or s.marker ~= nil then
           local fill_opacity = alpha < 1 and
             string.format(' fill-opacity="%s"', util.fmt(alpha)) or ""
           local marker_size = s.markersizes and s.markersizes[i] or
             s.markersize or 3
           local marker_angle = s.markerangles and s.markerangles[i] or
             s.markerangle or 0
-          local edge = s.markeredgecolors and s.markeredgecolors[i]
+          local edge = s.markeredgecolors and s.markeredgecolors[i] or
+            s.markeredgecolor
           local outline = ""
           if edge ~= nil then
             local edge_alpha = s.markeredgealphas and
@@ -1044,7 +1066,8 @@ function Axes3D:to_svg()
               util.fmt(s.markeredgewidths and s.markeredgewidths[i] or
                 s.markeredgewidth or 1), edge_opacity)
           end
-          add(markers.svg(s.markers[i], "line3d-marker", px, py,
+          add(markers.svg(s.markers and s.markers[i] or s.marker,
+            "line3d-marker", px, py,
             marker_size, color, fill_opacity, outline, marker_angle))
         end
       end
@@ -1239,6 +1262,7 @@ function Axes3D:to_scene()
       markersizes = item.markersizes and copy1d(item.markersizes) or nil,
       markerangle = item.markerangle or 0,
       markerangles = item.markerangles and copy1d(item.markerangles) or nil,
+      markeredgecolor = item.markeredgecolor,
       markeredgecolors = item.markeredgecolors and
         copy1d(item.markeredgecolors) or nil,
       markeredgewidth = item.markeredgewidth or 1,

@@ -113,6 +113,8 @@ end
 fig:plot(hx, hy, hz, {
   colors = colors, linewidths = widths,
   linestyles = styles, alpha = alphas,
+  marker = "circle", markeredgecolor = "#7f1d1d",
+  markeredgealpha = 0.6, markeredgewidth = 1.5,
 })
 fig:plot({ -1.2, -0.6, 0, 0.6 }, { 1.15, 1.2, 1.25, 1.3 },
   { 0.2, 0.5, 0.8, 1.1 }, {

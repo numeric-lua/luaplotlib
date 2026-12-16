@@ -87,6 +87,8 @@
 - `fig:bar` and `fig:barh` value-label boxes accept per-bar
   `valuebackgroundcolors`, `valuebackgroundalphas`, `valuebackgroundpads`,
   `valuebackgroundcorners`, and `valuebackgroundedgealphas`.
+- `figure3d` `plot` accepts scalar `marker`, `markeredgecolor`, and
+  `markeredgealpha`; `scatter` accepts scalar `edgealpha` and `fillalpha`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

@@ -595,6 +595,8 @@ grep -q '<text x="[^"]*" y="28"[^>]*paint-order="stroke" stroke="#ffffff" stroke
   fail "$AXES3D should halo its title"
 grep -q 'class="xlabel"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2"' "$AXES3D" ||
   fail "$AXES3D should halo its axis labels"
+grep -q 'class="line3d-marker"[^>]*stroke="#7f1d1d" stroke-width="1.5" stroke-opacity="0.6"' "$AXES3D" ||
+  fail "$AXES3D should style 3-D line markers"
 grep -q 'paint-order="stroke" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.7"' "$AXES3D" ||
   fail "$AXES3D should halo its ticks"
 axes3d_tick_bg=$(grep -o 'class="tick-label-background"' "$AXES3D" | wc -l | tr -d ' ')
@@ -653,8 +655,8 @@ grep -q 'class="series series-line"[^>]*>.*' "$AXES3D" ||
   fail "$AXES3D should draw its curve"
 grep -q 'stroke-dasharray="6 4"' "$AXES3D" ||
   fail "$AXES3D should dash its curve"
-[ "$(grep -o 'class="line3d-marker"' "$AXES3D" | wc -l | tr -d ' ')" -eq 4 ] ||
-  fail "$AXES3D should draw four styled line markers"
+[ "$(grep -o 'class="line3d-marker"' "$AXES3D" | wc -l | tr -d ' ')" -ge 4 ] ||
+  fail "$AXES3D should draw styled line markers"
 grep -q '<polygon class="line3d-marker"' "$AXES3D" ||
   fail "$AXES3D should vary line marker shapes"
 grep -q 'class="line3d-marker"[^>]*fill-opacity="0.55"' "$AXES3D" ||

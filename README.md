@@ -1406,7 +1406,8 @@ fig:scatter(x, y, z, {
 
 `colors`, `sizes`, `markers`, `alpha`, `edgecolors`, `edgewidth`,
 `edgealphas`, `fillalphas`, and `markerangles` accept one value per point;
-`markerangle` sets the shared marker rotation.
+`edgealpha` and `fillalpha` set scalar opacity fallbacks, and `markerangle`
+sets the shared marker rotation.
 
 3-D curves accept per-point segment styles and optional markers, including
 per-point marker sizes, outlines, opacity, and rotation:
@@ -1418,6 +1419,8 @@ fig:plot(x, y, z, {
   linestyles = { "solid", "dashed", "dotted" },
   alpha = { 0.55, 0.7, 0.85 },
   sizes = { 2, 5, 8 },
+  marker = "circle", markeredgecolor = "#7f1d1d",
+  markeredgealpha = 0.6,
   markeredgecolors = { "#7f1d1d", "#9a3412", "#3f6212" },
   markeredgewidths = { 1, 2, 3 },
   markeredgealphas = { 0.4, 0.6, 0.8 },
@@ -1428,7 +1431,9 @@ fig:plot(x, y, z, {
 ```
 
 Each segment uses the style at its end point; `markers` draws one marker per
-point and must match the point count.
+point and must match the point count. `marker` supplies a scalar shape,
+`markeredgecolor` a scalar outline color, and `markeredgealpha` a scalar outline
+opacity, each overridden by its per-point array.
 
 3-D text, box, and canvas styling are configurable:
 

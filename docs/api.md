@@ -2414,10 +2414,12 @@ limits; larger values zoom out. `opts.box_aspect` is a three-element table of
 positive x/y/z scale factors. `opts.nticks` (2–10, default `5`) controls the
 tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `plot` accepts `linewidth`/`linestyle` plus per-point `colors`, `linewidths`,
-`linestyles`, `alpha`, `markers`, `markersize`, `sizes`, `markeredgecolors`,
-`markeredgewidths`, `markeredgealphas`, `markerangle`, and `markerangles`; `scatter` accepts `markersize`,
-`marker`, `colors`, `sizes`, `markers`, `alpha`, `edgecolors`, `edgewidth`,
-`edgealphas`, `fillalphas`, `markerangle`, and `markerangles`, and
+`linestyles`, `alpha`, `marker`, `markers`, `markersize`, `sizes`,
+`markeredgecolor`, `markeredgecolors`, `markeredgewidths`,
+`markeredgealpha`, `markeredgealphas`, `markerangle`, and `markerangles`;
+`scatter` accepts `markersize`, `marker`, `colors`, `sizes`, `markers`, `alpha`,
+`edgecolor`, `edgecolors`, `edgewidth`, `edgealpha`, `edgealphas`, `fillalpha`,
+`fillalphas`, `markerangle`, and `markerangles`, and
 `surface`/`mesh` accept a wireframe `linewidth` and `alpha`. Line-marker and scatter color, size, marker, alpha, edge-color, width, opacity,
 and angle arrays must match the point count. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
 per-series style fields.
