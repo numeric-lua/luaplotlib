@@ -2396,7 +2396,12 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `grid_alpha` | number in [0, 1] | `1` |
 | `tick_color` | color string | `#222222` |
 | `tick_fontsize` | number > 0 | angular `11`, radial `10` |
+| `theta_tick_fontsize` | number > 0 | `tick_fontsize` |
+| `r_tick_fontsize` | number > 0 | `tick_fontsize` |
 | `tick_weight` | `"normal"` or `"bold"` | `"normal"` |
+| `theta_tick_weight` | `"normal"` or `"bold"` | `tick_weight` |
+| `r_tick_weight` | `"normal"` or `"bold"` | `tick_weight` |
+| `tick_fontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `tick_backgroundcolor` | color string | no background |
 | `tick_backgroundalpha` | number in [0, 1] | `0.9` |
 | `tick_backgroundpad` | number ≥ 0 | `2` |
@@ -2411,7 +2416,10 @@ Major tick length and the corresponding label offsets use `ticklength`;
 The frame is the outer `polar-frame` circle; the grid covers spokes and radial
 circles; angular and radial labels share `tick_color`. `frame_linestyle` and
 `grid_linestyle` control dashes, `grid_alpha` fades the grid, and
-`tick_fontsize`/`tick_weight` style both label sets; `tick_background*` adds
+`tick_fontsize`/`tick_weight` style both label sets while
+`theta_tick_fontsize`/`r_tick_fontsize` and
+`theta_tick_weight`/`r_tick_weight` override each axis; `tick_fontstyle`
+italicizes both; `tick_background*` adds
 optional boxes behind angular and radial labels; `tick_halocolor`,
 `tick_halowidth`, and `tick_haloalpha` add text halos. Scenes export
 `polar_axes_style`.

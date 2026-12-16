@@ -1997,8 +1997,14 @@ local function render_theta_labels(figure, cfg, geom, buf)
       anchor = "end"
     end
     local axes_style = figure._polar_axes_style or {}
-    local weight = (axes_style.tick_weight or "normal") ~= "normal" and
-      string.format(' font-weight="%s"', axes_style.tick_weight) or ""
+    local tick_weight = axes_style.theta_tick_weight or
+      axes_style.tick_weight or "normal"
+    local weight = tick_weight ~= "normal" and
+      string.format(' font-weight="%s"', tick_weight) or ""
+    local style_attr = (axes_style.tick_fontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', axes_style.tick_fontstyle) or ""
+    local tick_size = axes_style.theta_tick_fontsize or
+      axes_style.tick_fontsize or 11
     local theta_halo = ""
     if axes_style.tick_halocolor ~= nil and
         (axes_style.tick_halowidth or 2.5) > 0 then
@@ -2012,7 +2018,6 @@ local function render_theta_labels(figure, cfg, geom, buf)
     end
     if axes_style.tick_backgroundcolor ~= nil then
       local pad = axes_style.tick_backgroundpad or 2
-      local tick_size = axes_style.tick_fontsize or 11
       local label = cfg.theta_labels[index]
       local text_width = #label * tick_size * 0.62
       local box_left = x - pad
@@ -2039,11 +2044,10 @@ local function render_theta_labels(figure, cfg, geom, buf)
         util.fmt(axes_style.tick_backgroundalpha or 0.9), bg_edge)
     end
     buf[#buf + 1] = string.format(
-      '   <text class="theta-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s>%s</text>',
-      util.fmt(x), util.fmt(y),
-      util.fmt(axes_style.tick_fontsize or 11),
-      axes_style.tick_color or TEXT_COLOR, anchor, weight, theta_halo,
-      util.escape_xml(cfg.theta_labels[index]))
+      '   <text class="theta-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s>%s</text>',
+      util.fmt(x), util.fmt(y), util.fmt(tick_size),
+      axes_style.tick_color or TEXT_COLOR, anchor, weight, style_attr,
+      theta_halo, util.escape_xml(cfg.theta_labels[index]))
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -2063,8 +2067,14 @@ local function render_radius_labels(figure, cfg, geom, buf)
     local fraction = value / cfg.rmax
     local y, clamped = radius_label_baseline(geom, fraction)
     local axes_style = figure._polar_axes_style or {}
-    local weight = (axes_style.tick_weight or "normal") ~= "normal" and
-      string.format(' font-weight="%s"', axes_style.tick_weight) or ""
+    local tick_weight = axes_style.r_tick_weight or
+      axes_style.tick_weight or "normal"
+    local weight = tick_weight ~= "normal" and
+      string.format(' font-weight="%s"', tick_weight) or ""
+    local style_attr = (axes_style.tick_fontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', axes_style.tick_fontstyle) or ""
+    local tick_size = axes_style.r_tick_fontsize or
+      axes_style.tick_fontsize or 10
     local r_halo = ' paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"'
     if axes_style.tick_halocolor ~= nil and
         (axes_style.tick_halowidth or 2.5) > 0 then
@@ -2078,7 +2088,6 @@ local function render_radius_labels(figure, cfg, geom, buf)
     end
     if axes_style.tick_backgroundcolor ~= nil then
       local pad = axes_style.tick_backgroundpad or 2
-      local tick_size = axes_style.tick_fontsize or 10
       local label = cfg.rlabels[index]
       local text_width = #label * tick_size * 0.62
       local bg_edge = ""
@@ -2099,11 +2108,10 @@ local function render_radius_labels(figure, cfg, geom, buf)
         util.fmt(axes_style.tick_backgroundalpha or 0.9), bg_edge)
     end
     buf[#buf + 1] = string.format(
-      '   <text class="r-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start"%s data-fraction="%s" data-clamped="%s"%s>%s</text>',
-      util.fmt(geom.cx + 6), util.fmt(y),
-      util.fmt(axes_style.tick_fontsize or 10),
+      '   <text class="r-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start"%s data-fraction="%s" data-clamped="%s"%s%s>%s</text>',
+      util.fmt(geom.cx + 6), util.fmt(y), util.fmt(tick_size),
       axes_style.tick_color or TEXT_COLOR, r_halo,
-      util.fmt(fraction), clamped and "true" or "false", weight,
+      util.fmt(fraction), clamped and "true" or "false", weight, style_attr,
       util.escape_xml(cfg.rlabels[index]))
   end
   buf[#buf + 1] = '  </g>'
@@ -3667,6 +3675,11 @@ function M.to_scene(figure)
       grid_alpha = (figure._polar_axes_style or {}).grid_alpha or 1,
       tick_color = (figure._polar_axes_style or {}).tick_color or "#222222",
       tick_fontsize = (figure._polar_axes_style or {}).tick_fontsize,
+      theta_tick_fontsize = (figure._polar_axes_style or {}).theta_tick_fontsize,
+      r_tick_fontsize = (figure._polar_axes_style or {}).r_tick_fontsize,
+      theta_tick_weight = (figure._polar_axes_style or {}).theta_tick_weight,
+      r_tick_weight = (figure._polar_axes_style or {}).r_tick_weight,
+      tick_fontstyle = (figure._polar_axes_style or {}).tick_fontstyle or "normal",
       tick_backgroundcolor = (figure._polar_axes_style or {}).tick_backgroundcolor,
       tick_backgroundalpha = (figure._polar_axes_style or {}).tick_backgroundalpha or 0.9,
       tick_backgroundpad = (figure._polar_axes_style or {}).tick_backgroundpad or 2,

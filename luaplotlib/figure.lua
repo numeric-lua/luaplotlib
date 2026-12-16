@@ -9942,6 +9942,9 @@ function Figure:polar_axes_style(opts)
     tick_backgroundalpha = true, tick_backgroundpad = true,
     tick_backgroundcorner = true, tick_backgroundedgecolor = true,
     tick_backgroundedgewidth = true, tick_backgroundedgealpha = true,
+    theta_tick_fontsize = true, r_tick_fontsize = true,
+    theta_tick_weight = true, r_tick_weight = true,
+    tick_fontstyle = true,
     tick_halocolor = true,
     tick_halowidth = true, tick_haloalpha = true,
   }, "polar_axes_style")
@@ -9994,6 +9997,33 @@ function Figure:polar_axes_style(opts)
       fail("polar tick_weight must be normal or bold")
     end
     self._polar_axes_style.tick_weight = opts.tick_weight
+  end
+  if opts.theta_tick_fontsize ~= nil then
+    self._polar_axes_style.theta_tick_fontsize = util.check_number(
+      opts.theta_tick_fontsize, "polar theta_tick_fontsize", 0.1)
+  end
+  if opts.r_tick_fontsize ~= nil then
+    self._polar_axes_style.r_tick_fontsize = util.check_number(
+      opts.r_tick_fontsize, "polar r_tick_fontsize", 0.1)
+  end
+  if opts.theta_tick_weight ~= nil then
+    if opts.theta_tick_weight ~= "normal" and
+        opts.theta_tick_weight ~= "bold" then
+      fail("polar theta_tick_weight must be normal or bold")
+    end
+    self._polar_axes_style.theta_tick_weight = opts.theta_tick_weight
+  end
+  if opts.r_tick_weight ~= nil then
+    if opts.r_tick_weight ~= "normal" and opts.r_tick_weight ~= "bold" then
+      fail("polar r_tick_weight must be normal or bold")
+    end
+    self._polar_axes_style.r_tick_weight = opts.r_tick_weight
+  end
+  if opts.tick_fontstyle ~= nil then
+    if opts.tick_fontstyle ~= "normal" and opts.tick_fontstyle ~= "italic" then
+      fail("polar tick_fontstyle must be normal or italic")
+    end
+    self._polar_axes_style.tick_fontstyle = opts.tick_fontstyle
   end
   if opts.tick_backgroundcolor ~= nil then
     self._polar_axes_style.tick_backgroundcolor = util.check_color(

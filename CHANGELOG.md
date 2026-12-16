@@ -99,6 +99,9 @@
   `headedgealpha`, and `shaftalpha`.
 - `fig:colorbar_style` accepts `tickbackgroundedgealpha` and per-tick
   `tickfontstyles`, `tickweights`, `ticksizes`, and `tickformats`.
+- `fig:polar_axes_style` accepts per-axis `theta_tick_fontsize`,
+  `r_tick_fontsize`, `theta_tick_weight`, `r_tick_weight`, and shared
+  `tick_fontstyle`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
