@@ -91,6 +91,8 @@
   `markeredgealpha`; `scatter` accepts scalar `edgealpha` and `fillalpha`.
 - `figure3d` `surface`/`mesh` accept scalar `wirecolor`, `wirealpha`,
   `wirelinestyle`, `colcolor`, and `colalpha` fallbacks.
+- `figure3d` `surface`/`mesh` accept scalar `wirewidth`, `colwidth`, and
+  `collinestyle`; `plot` accepts `markerfacecolor` and `markerfillalpha`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

@@ -125,6 +125,15 @@ function Axes3D:plot(x, y, z, opts)
   if marker ~= nil and not MARKERS[marker] then
     error("plot3 marker must be circle, square, triangle, diamond, cross, or x")
   end
+  local markerfacecolor = opts.markerfacecolor
+  if markerfacecolor ~= nil then
+    markerfacecolor = util.check_color(markerfacecolor, "plot3 markerfacecolor")
+  end
+  local markerfillalpha = nil
+  if opts.markerfillalpha ~= nil then
+    markerfillalpha = util.check_alpha(opts.markerfillalpha,
+      "plot3 markerfillalpha")
+  end
   local markers = opts.markers
   if markers ~= nil then
     if #markers ~= #xv then
@@ -217,6 +226,7 @@ function Axes3D:plot(x, y, z, opts)
     linewidth = linewidth, linestyle = linestyle, colors = colors,
     linewidths = linewidths, linestyles = linestyles, alpha = alpha,
     alphas = alphas, marker = marker, markers = markers,
+    markerfacecolor = markerfacecolor, markerfillalpha = markerfillalpha,
     markersize = markersize, markersizes = markersizes,
     markerangle = markerangle, markerangles = markerangles,
     markeredgecolor = markeredgecolor,
@@ -462,6 +472,10 @@ function Axes3D:surface(x, y, z, opts)
   if not LINESTYLES[wirelinestyle] then
     error("surface wirelinestyle must be solid, dashed, or dotted")
   end
+  local wirewidth = opts.wirewidth
+  if wirewidth ~= nil and (type(wirewidth) ~= "number" or wirewidth < 0) then
+    error("surface wirewidth must be non-negative")
+  end
   local colcolor = opts.colcolor
   if colcolor ~= nil then
     colcolor = util.check_color(colcolor, "surface colcolor")
@@ -469,6 +483,14 @@ function Axes3D:surface(x, y, z, opts)
   local colalpha = opts.colalpha
   if colalpha ~= nil then
     colalpha = util.check_alpha(colalpha, "surface colalpha")
+  end
+  local colwidth = opts.colwidth
+  if colwidth ~= nil and (type(colwidth) ~= "number" or colwidth < 0) then
+    error("surface colwidth must be non-negative")
+  end
+  local collinestyle = opts.collinestyle or "solid"
+  if not LINESTYLES[collinestyle] then
+    error("surface collinestyle must be solid, dashed, or dotted")
   end
   local wirecolors = opts.wirecolors
   if wirecolors ~= nil then
@@ -554,8 +576,9 @@ function Axes3D:surface(x, y, z, opts)
     linewidth = linewidth, alpha = alpha,
     showrows = showrows, showcols = showcols,
     wirecolor = wirecolor, wirealpha = wirealpha,
-    wirelinestyle = wirelinestyle,
+    wirelinestyle = wirelinestyle, wirewidth = wirewidth,
     colcolor = colcolor, colalpha = colalpha,
+    colwidth = colwidth, collinestyle = collinestyle,
     wirecolors = wirecolors, wirewidths = wirewidths,
     wirealphas = wirealphas, wirelinestyles = wirelinestyles,
     colcolors = colcolors, colwidths = colwidths,
@@ -988,7 +1011,7 @@ function Axes3D:to_svg()
           local color = s.wirecolors and s.wirecolors[r] or
             s.wirecolor or s.color
           local width = s.wirewidths and s.wirewidths[r] or
-            s.linewidth or 1
+            s.wirewidth or s.linewidth or 1
           local row_alpha = s.wirealphas and s.wirealphas[r] or
             s.wirealpha or s.alpha
           local opacity = (row_alpha or 1) < 1 and
@@ -1012,12 +1035,14 @@ function Axes3D:to_svg()
         for c = 1, s.cols do
           local color = s.colcolors and s.colcolors[c] or
             s.colcolor or s.color
-          local width = s.colwidths and s.colwidths[c] or s.linewidth or 1
+          local width = s.colwidths and s.colwidths[c] or
+            s.colwidth or s.linewidth or 1
           local col_alpha = s.colalphas and s.colalphas[c] or
             s.colalpha or s.alpha
           local opacity = (col_alpha or 1) < 1 and
             string.format(' stroke-opacity="%s"', util.fmt(col_alpha)) or ""
-          local col_style = s.collinestyles and s.collinestyles[c]
+          local col_style = s.collinestyles and s.collinestyles[c] or
+            s.collinestyle or "solid"
           local dash = ""
           if col_style == "dashed" then
             dash = ' stroke-dasharray="6 4"'
@@ -1076,8 +1101,9 @@ function Axes3D:to_svg()
           add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',qx,qy,px,py,color,util.fmt(width),dash,opacity))
         end
         if s.markers ~= nil or s.marker ~= nil then
-          local fill_opacity = alpha < 1 and
-            string.format(' fill-opacity="%s"', util.fmt(alpha)) or ""
+          local marker_alpha = s.markerfillalpha or alpha
+          local fill_opacity = marker_alpha < 1 and
+            string.format(' fill-opacity="%s"', util.fmt(marker_alpha)) or ""
           local marker_size = s.markersizes and s.markersizes[i] or
             s.markersize or 3
           local marker_angle = s.markerangles and s.markerangles[i] or
@@ -1096,7 +1122,8 @@ function Axes3D:to_svg()
           end
           add(markers.svg(s.markers and s.markers[i] or s.marker,
             "line3d-marker", px, py,
-            marker_size, color, fill_opacity, outline, marker_angle))
+            marker_size, s.markerfacecolor or color, fill_opacity, outline,
+            marker_angle))
         end
       end
     end
@@ -1276,7 +1303,9 @@ function Axes3D:to_scene()
     local copy = { kind = item.kind, color = item.color, label = item.label,
       style = item.style, linewidth = item.linewidth, markersize = item.markersize,
       markersizes = item.markersizes, linestyle = item.linestyle,
-      marker = item.marker, markers = item.markers, colors = item.colors,
+      marker = item.marker, markerfacecolor = item.markerfacecolor,
+      markerfillalpha = item.markerfillalpha or 1,
+      markers = item.markers, colors = item.colors,
       linewidths = item.linewidths, linestyles = item.linestyles,
       alpha = item.alpha, alphas = item.alphas, edgecolor = item.edgecolor,
       edgecolors = item.edgecolors, edgewidth = item.edgewidth,
@@ -1309,8 +1338,11 @@ function Axes3D:to_scene()
       copy.wirecolor = item.wirecolor
       copy.wirealpha = item.wirealpha
       copy.wirelinestyle = item.wirelinestyle or "solid"
+      copy.wirewidth = item.wirewidth
       copy.colcolor = item.colcolor
       copy.colalpha = item.colalpha
+      copy.colwidth = item.colwidth
+      copy.collinestyle = item.collinestyle or "solid"
       copy.wirecolors = item.wirecolors and copy1d(item.wirecolors) or nil
       copy.wirewidths = item.wirewidths and copy1d(item.wirewidths) or nil
       copy.wirealphas = item.wirealphas and copy1d(item.wirealphas) or nil

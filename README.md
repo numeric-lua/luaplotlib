@@ -1377,8 +1377,10 @@ Surface wireframes expose row/column visibility and independent wire styles:
 ```lua
 fig:surface(x, y, z, {
   showrows = true, showcols = false,
-  wirecolor = "#b91c1c", wirealpha = 0.55, wirelinestyle = "dashed",
-  colcolor = "#0f766e", colalpha = 0.75,
+  wirecolor = "#b91c1c", wirewidth = 1.1,
+  wirealpha = 0.55, wirelinestyle = "dashed",
+  colcolor = "#0f766e", colwidth = 1.4, colalpha = 0.75,
+  collinestyle = "dotted",
   wirecolors = per_row_colors, wirewidths = per_row_widths,
   wirealphas = per_row_alphas, wirelinestyles = per_row_styles,
   colcolors = per_col_colors, colwidths = per_col_widths,
@@ -1387,7 +1389,8 @@ fig:surface(x, y, z, {
 ```
 
 `showrows`/`showcols` toggle the two wire directions. Scalar `wirecolor`,
-`wirealpha`, `wirelinestyle`, `colcolor`, and `colalpha` provide fallbacks
+`wirewidth`, `wirealpha`, `wirelinestyle`, `colcolor`, `colwidth`, `colalpha`,
+and `collinestyle` provide fallbacks
 before the per-row/per-column arrays; colors default to the series color and
 widths to `linewidth`. The row and column arrays must match the surface
 dimensions.
@@ -1423,8 +1426,9 @@ fig:plot(x, y, z, {
   linestyles = { "solid", "dashed", "dotted" },
   alpha = { 0.55, 0.7, 0.85 },
   sizes = { 2, 5, 8 },
-  marker = "circle", markeredgecolor = "#7f1d1d",
-  markeredgealpha = 0.6,
+  marker = "circle", markerfacecolor = "#fca5a5",
+  markerfillalpha = 0.4,
+  markeredgecolor = "#7f1d1d", markeredgealpha = 0.6,
   markeredgecolors = { "#7f1d1d", "#9a3412", "#3f6212" },
   markeredgewidths = { 1, 2, 3 },
   markeredgealphas = { 0.4, 0.6, 0.8 },
@@ -1436,8 +1440,9 @@ fig:plot(x, y, z, {
 
 Each segment uses the style at its end point; `markers` draws one marker per
 point and must match the point count. `marker` supplies a scalar shape,
-`markeredgecolor` a scalar outline color, and `markeredgealpha` a scalar outline
-opacity, each overridden by its per-point array.
+`markeredgecolor` a scalar outline color, `markeredgealpha` a scalar outline
+opacity, `markerfacecolor`/`markerfillalpha` marker fill color and opacity,
+each overridden by its per-point array.
 
 3-D text, box, and canvas styling are configurable:
 

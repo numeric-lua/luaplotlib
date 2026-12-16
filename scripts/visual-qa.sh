@@ -597,6 +597,8 @@ grep -q 'class="xlabel"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="
   fail "$AXES3D should halo its axis labels"
 grep -q 'class="line3d-marker"[^>]*stroke="#7f1d1d" stroke-width="1.5" stroke-opacity="0.6"' "$AXES3D" ||
   fail "$AXES3D should style 3-D line markers"
+grep -q 'class="line3d-marker"[^>]*fill="#fca5a5" fill-opacity="0.4"' "$AXES3D" ||
+  fail "$AXES3D should style 3-D marker faces"
 grep -q 'paint-order="stroke" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.7"' "$AXES3D" ||
   fail "$AXES3D should halo its ticks"
 axes3d_tick_bg=$(grep -o 'class="tick-label-background"' "$AXES3D" | wc -l | tr -d ' ')
@@ -623,17 +625,17 @@ grep -q '<rect class="scatter3d-marker"[^>]*width="10" height="10"' "$AXES3D" ||
   fail "$AXES3D should use per-point scatter sizes"
 grep -q 'class="series series-surface"' "$AXES3D" ||
   fail "$AXES3D should draw a surface"
-grep -q 'stroke-width="0.8"' "$AXES3D" ||
-  fail "$AXES3D should use the configured surface wire width"
+grep -q 'stroke-width="1.1"' "$AXES3D" ||
+  fail "$AXES3D should use the configured scalar surface wire width"
 grep -q 'class="series series-surface"[^>]*data-showcols="true"' "$AXES3D" ||
   fail "$AXES3D should show surface column wires"
 axes3d_wire_colors=$(grep -o 'stroke="#[0-9a-f]*" stroke-width="[0-9.]*" stroke-opacity' "$AXES3D" |
   sed -E 's/.*stroke="([^"]*)".*/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$axes3d_wire_colors" -ge 2 ] ||
   fail "$AXES3D should vary surface wire colors"
-grep -q '<line[^>]*stroke="#b91c1c" stroke-width="0.8" stroke-dasharray="6 4" stroke-opacity="0.55"' "$AXES3D" ||
+grep -q '<line[^>]*stroke="#b91c1c" stroke-width="1.1" stroke-dasharray="6 4" stroke-opacity="0.55"' "$AXES3D" ||
   fail "$AXES3D should style row wires with scalar fallbacks"
-grep -q '<line[^>]*stroke="#0f766e" stroke-width="0.7" stroke-opacity="0.75"' "$AXES3D" ||
+grep -q '<line[^>]*stroke="#0f766e" stroke-width="1.4" stroke-dasharray="2 3" stroke-opacity="0.75"' "$AXES3D" ||
   fail "$AXES3D should style column wires with scalar fallbacks"
 grep -q 'stroke-dasharray="6 4"' "$AXES3D" ||
   fail "$AXES3D should dash some surface wires"

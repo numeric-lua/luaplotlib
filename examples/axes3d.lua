@@ -84,9 +84,10 @@ for c = 1, cols do
 end
 fig:surface(xs, ys, zs, {
   color = "#94a3b8", linewidth = 0.8, alpha = 0.65,
-  wirecolor = "#b91c1c", wirealpha = 0.55, wirelinestyle = "dashed",
-  colcolor = "#0f766e", colalpha = 0.75,
-  colwidths = col_widths, collinestyles = col_styles,
+  wirecolor = "#b91c1c", wirewidth = 1.1,
+  wirealpha = 0.55, wirelinestyle = "dashed",
+  colcolor = "#0f766e", colwidth = 1.4, colalpha = 0.75,
+  collinestyle = "dotted",
 })
 
 local hx, hy, hz = {}, {}, {}
@@ -112,7 +113,9 @@ end
 fig:plot(hx, hy, hz, {
   colors = colors, linewidths = widths,
   linestyles = styles, alpha = alphas,
-  marker = "circle", markeredgecolor = "#7f1d1d",
+  marker = "circle", markerfacecolor = "#fca5a5",
+  markerfillalpha = 0.4,
+  markeredgecolor = "#7f1d1d",
   markeredgealpha = 0.6, markeredgewidth = 1.5,
 })
 fig:plot({ -1.2, -0.6, 0, 0.6 }, { 1.15, 1.2, 1.25, 1.3 },
