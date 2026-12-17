@@ -101,7 +101,9 @@ fig:axes_style({
   spinecolor = "#475569", spinelinewidth = 1.5, spinelinstyles = "dashed",
   tickcolor = "#64748b", tickwidth = 1.4, ticklength = 7,
   minortickcolor = "#94a3b8", minortickwidth = 1.2, minorticklength = 4,
-  ticklabelpad = 3,
+  ticklabelpad = 3, spinealpha = 0.75, tickalpha = 0.8,
+  minortickalpha = 0.6, tickcapstyle = "round",
+  minortickcapstyle = "square",
 })
 fig:minorticks(true)
 fig:grid(true, { minor = true })

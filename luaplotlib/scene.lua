@@ -296,6 +296,11 @@ function M.from_figure(figure)
       minortickwidth = (figure._axes_style or {}).minortickwidth,
       minorticklength = (figure._axes_style or {}).minorticklength,
       ticklabelpad = (figure._axes_style or {}).ticklabelpad or 0,
+      spinealpha = (figure._axes_style or {}).spinealpha or 1,
+      tickalpha = (figure._axes_style or {}).tickalpha or 1,
+      minortickalpha = (figure._axes_style or {}).minortickalpha or 1,
+      tickcapstyle = (figure._axes_style or {}).tickcapstyle,
+      minortickcapstyle = (figure._axes_style or {}).minortickcapstyle,
     },
     colorbar_style = {
       width = (figure._colorbar_style or {}).width or 16,

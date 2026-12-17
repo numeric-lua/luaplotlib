@@ -2376,9 +2376,16 @@ value colorbars and the polar heatmap/contour colorbar, and scenes export
 | `minortickwidth` | number ≥ 0 | `tickwidth` |
 | `minorticklength` | number ≥ 0 | 60% of `ticklength` |
 | `ticklabelpad` | number ≥ 0 | `0` |
+| `spinealpha` | number in [0, 1] | `1` |
+| `tickalpha` | number in [0, 1] | `1` |
+| `minortickalpha` | number in [0, 1] | `1` |
+| `tickcapstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
+| `minortickcapstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
 
 Major tick length and the corresponding label offsets use `ticklength`;
-`ticklabelpad` adds extra distance between ticks and labels. Twin axes inherit the same style. Scenes export
+`ticklabelpad` adds extra distance between ticks and labels. `spinealpha`,
+`tickalpha`, and `minortickalpha` fade spines/ticks, while `tickcapstyle` and
+`minortickcapstyle` set their line caps. Twin axes inherit the same style. Scenes export
 `axes_style`.
 
 ## Polar axes styling

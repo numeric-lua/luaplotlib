@@ -840,13 +840,13 @@ grep -q 'class="tick-label"[^>]*font-style="italic"' "$LINE" ||
   fail "$LINE should italicize tick labels"
 grep -q 'class="tick-label"[^>]*fill-opacity="0.8"' "$LINE" ||
   fail "$LINE should fade tick labels"
-grep -q 'class="spine"[^>]*stroke="#475569" stroke-width="1.5"' "$LINE" ||
+grep -q 'class="spine"[^>]*stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" stroke-opacity="0.75"' "$LINE" ||
   fail "$LINE should style its axes spines"
-grep -q 'class="tick-mark"[^>]*stroke="#64748b" stroke-width="1.4"' "$LINE" ||
+grep -q 'class="tick-mark"[^>]*stroke="#64748b" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.8"' "$LINE" ||
   fail "$LINE should style its tick marks"
 grep -q 'class="spine"[^>]*stroke-dasharray="6 4"' "$LINE" ||
   fail "$LINE should dash its spines"
-grep -q 'class="minor-tick-mark"[^>]*stroke="#94a3b8" stroke-width="1.2"' "$LINE" ||
+grep -q 'class="minor-tick-mark"[^>]*stroke="#94a3b8" stroke-width="1.2" stroke-linecap="square" stroke-opacity="0.6"' "$LINE" ||
   fail "$LINE should style its minor tick marks"
 grep -q 'class="tick-label"[^>]*font-weight="bold"' "$LINE" ||
   fail "$LINE should render bold tick labels"

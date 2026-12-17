@@ -1490,8 +1490,10 @@ Cartesian spines and tick marks can be styled together:
 
 ```lua
 fig:axes_style({
-  spinecolor = "#475569", spinelinewidth = 1.5,
+  spinecolor = "#475569", spinelinewidth = 1.5, spinealpha = 0.75,
   tickcolor = "#64748b", tickwidth = 1.4, ticklength = 7,
+  tickalpha = 0.8, minortickalpha = 0.6,
+  tickcapstyle = "round", minortickcapstyle = "square",
 })
 ```
 
@@ -1500,6 +1502,8 @@ fig:axes_style({
 controls major tick length and label offsets. `spinelinstyles` accepts
 solid/dashed/dotted. `minortickcolor`/`minortickwidth`/`minorticklength`
 override minor ticks independently, and `ticklabelpad` adds extra label gap.
+`spinealpha`, `tickalpha`, and `minortickalpha` fade each element;
+`tickcapstyle` and `minortickcapstyle` accept round/butt/square.
 
 Polar frames, grids, and tick labels have their own styling:
 

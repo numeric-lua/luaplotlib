@@ -10094,7 +10094,8 @@ function Figure:axes_style(opts)
     spinecolor = true, spinelinewidth = true, spinelinstyles = true,
     tickcolor = true, tickwidth = true, ticklength = true,
     minortickcolor = true, minortickwidth = true, minorticklength = true,
-    ticklabelpad = true,
+    ticklabelpad = true, spinealpha = true, tickalpha = true,
+    minortickalpha = true, tickcapstyle = true, minortickcapstyle = true,
   }, "axes_style")
   if opts.spinecolor ~= nil then
     self._axes_style.spinecolor = util.check_color(opts.spinecolor,
@@ -10139,6 +10140,33 @@ function Figure:axes_style(opts)
   if opts.ticklabelpad ~= nil then
     self._axes_style.ticklabelpad = util.check_number(opts.ticklabelpad,
       "axes ticklabelpad", 0)
+  end
+  if opts.spinealpha ~= nil then
+    self._axes_style.spinealpha = util.check_alpha(opts.spinealpha,
+      "axes spinealpha")
+  end
+  if opts.tickalpha ~= nil then
+    self._axes_style.tickalpha = util.check_alpha(opts.tickalpha,
+      "axes tickalpha")
+  end
+  if opts.minortickalpha ~= nil then
+    self._axes_style.minortickalpha = util.check_alpha(opts.minortickalpha,
+      "axes minortickalpha")
+  end
+  if opts.tickcapstyle ~= nil then
+    if opts.tickcapstyle ~= "round" and opts.tickcapstyle ~= "butt" and
+        opts.tickcapstyle ~= "square" then
+      fail("axes tickcapstyle must be round, butt, or square")
+    end
+    self._axes_style.tickcapstyle = opts.tickcapstyle
+  end
+  if opts.minortickcapstyle ~= nil then
+    if opts.minortickcapstyle ~= "round" and
+        opts.minortickcapstyle ~= "butt" and
+        opts.minortickcapstyle ~= "square" then
+      fail("axes minortickcapstyle must be round, butt, or square")
+    end
+    self._axes_style.minortickcapstyle = opts.minortickcapstyle
   end
   return self
 end

@@ -106,6 +106,8 @@
   `tick_alpha`, `theta_tick_alpha`, and `r_tick_alpha`.
 - `figure3d` `plot` accepts `markerfacecolors`, `markerfillalphas`,
   `markeralpha`, and `markeralphas`; `scatter` accepts `markerfacecolors`.
+- `fig:axes_style` accepts `spinealpha`, `tickalpha`, `minortickalpha`,
+  `tickcapstyle`, and `minortickcapstyle`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
