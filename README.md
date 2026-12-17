@@ -1510,6 +1510,7 @@ Polar frames, grids, and tick labels have their own styling:
 ```lua
 fig:polar_axes_style({
   frame_color = "#0f766e", frame_width = 2, frame_linestyle = "dashed",
+  frame_alpha = 0.8,
   grid_color = "#94a3b8", grid_width = 1.2, grid_linestyle = "dotted",
   grid_alpha = 0.7,
   tick_color = "#334155", tick_fontsize = 12, tick_weight = "bold",
@@ -1521,7 +1522,9 @@ fig:polar_axes_style({
   tick_backgroundcolor = "#f8fafc", tick_backgroundalpha = 0.85,
   tick_backgroundpad = 2, tick_backgroundcorner = 3,
   tick_backgroundedgecolor = "#94a3b8", tick_backgroundedgewidth = 1,
-  tick_halocolor = "#ffffff", tick_halowidth = 1.5, tick_haloalpha = 0.8,
+  tick_halocolor = "#ffffff", tick_halowidth = 1.5, tick_haloalpha = 0.85,
+  theta_tick_halocolor = "#f8fafc", theta_tick_halowidth = 2,
+  r_tick_halocolor = "#fef3c7", r_tick_halowidth = 2.5,
 })
 ```
 

@@ -269,8 +269,12 @@ polar_tick_bg=$(grep -o 'class="theta-tick-background"' "$POLAR_ANNOT" | wc -l |
   fail "$POLAR_ANNOT should back its theta ticks"
 grep -q 'class="theta-tick-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.7"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style polar tick backgrounds"
-grep -q 'class="theta-tick"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.8"' "$POLAR_ANNOT" ||
-  fail "$POLAR_ANNOT should halo its polar ticks"
+grep -q 'class="theta-tick"[^>]*paint-order="stroke" stroke="#f8fafc" stroke-width="2" stroke-opacity="0.85"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should halo its polar theta ticks"
+grep -q 'class="r-tick"[^>]*paint-order="stroke" stroke="#fef3c7" stroke-width="2.5" stroke-linejoin="round" stroke-opacity="0.85"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should halo its polar radial ticks"
+grep -q 'class="polar-frame"[^>]*stroke-opacity="0.8"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should fade its polar frame"
 grep -q 'class="polar-errorbar polar-errorbar-r"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dash polar error strokes"
 grep -q 'class="polar-errorbar-cap"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||

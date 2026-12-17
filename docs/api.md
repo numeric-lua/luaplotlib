@@ -2397,6 +2397,7 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `frame_color` | color string | `#333333` |
 | `frame_width` | number ≥ 0 | `1` |
 | `frame_linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `frame_alpha` | number in [0, 1] | `1` |
 | `grid_color` | color string | `#d9d9d9` |
 | `grid_width` | number ≥ 0 | `1` |
 | `grid_linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
@@ -2424,6 +2425,10 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `tick_halocolor` | color string | no halo |
 | `tick_halowidth` | number ≥ 0 | `2.5` |
 | `tick_haloalpha` | number in [0, 1] | `1` |
+| `theta_tick_halocolor` | color string | `tick_halocolor` |
+| `r_tick_halocolor` | color string | `tick_halocolor` (or white halo) |
+| `theta_tick_halowidth` | number ≥ 0 | `tick_halowidth` |
+| `r_tick_halowidth` | number ≥ 0 | `tick_halowidth` |
 
 The frame is the outer `polar-frame` circle; the grid covers spokes and radial
 circles; angular and radial labels share `tick_color`. `frame_linestyle` and
@@ -2435,7 +2440,9 @@ italicizes both; `theta_tick_color`/`r_tick_color` and
 `theta_tick_alpha`/`r_tick_alpha` override each axis with `tick_color` and
 `tick_alpha` fallbacks; `tick_background*` adds
 optional boxes behind angular and radial labels; `tick_halocolor`,
-`tick_halowidth`, and `tick_haloalpha` add text halos. Scenes export
+`tick_halowidth`, and `tick_haloalpha` add text halos;
+`theta_tick_halocolor`/`r_tick_halocolor` and `theta_tick_halowidth`/
+`r_tick_halowidth` override each tick set, and `frame_alpha` fades the frame. Scenes export
 `polar_axes_style`.
 
 ## 3-D axes

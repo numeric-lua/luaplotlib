@@ -319,6 +319,7 @@ local test_files = {
   "test_polar_axes_tick_colors.lua",
   "test_axes3d_marker_arrays.lua",
   "test_axes_style_alpha_caps.lua",
+  "test_polar_axes_frame_halos.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

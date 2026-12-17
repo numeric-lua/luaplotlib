@@ -9936,6 +9936,7 @@ end
 function Figure:polar_axes_style(opts)
   opts = util.check_options(opts, {
     frame_color = true, frame_width = true, frame_linestyle = true,
+    frame_alpha = true,
     grid_color = true, grid_width = true, grid_linestyle = true,
     grid_alpha = true, tick_color = true, tick_fontsize = true,
     tick_weight = true, tick_backgroundcolor = true,
@@ -9948,6 +9949,8 @@ function Figure:polar_axes_style(opts)
     tick_alpha = true, theta_tick_alpha = true, r_tick_alpha = true,
     tick_halocolor = true,
     tick_halowidth = true, tick_haloalpha = true,
+    theta_tick_halocolor = true, r_tick_halocolor = true,
+    theta_tick_halowidth = true, r_tick_halowidth = true,
   }, "polar_axes_style")
   if opts.frame_color ~= nil then
     self._polar_axes_style.frame_color = util.check_color(opts.frame_color,
@@ -9976,6 +9979,10 @@ function Figure:polar_axes_style(opts)
       fail("polar frame_linestyle must be solid, dashed, or dotted")
     end
     self._polar_axes_style.frame_linestyle = opts.frame_linestyle
+  end
+  if opts.frame_alpha ~= nil then
+    self._polar_axes_style.frame_alpha = util.check_alpha(opts.frame_alpha,
+      "polar frame_alpha")
   end
   if opts.grid_linestyle ~= nil then
     if opts.grid_linestyle ~= "solid" and
@@ -10085,6 +10092,22 @@ function Figure:polar_axes_style(opts)
   if opts.tick_haloalpha ~= nil then
     self._polar_axes_style.tick_haloalpha = util.check_alpha(
       opts.tick_haloalpha, "polar tick_haloalpha")
+  end
+  if opts.theta_tick_halocolor ~= nil then
+    self._polar_axes_style.theta_tick_halocolor = util.check_color(
+      opts.theta_tick_halocolor, "polar theta_tick_halocolor")
+  end
+  if opts.r_tick_halocolor ~= nil then
+    self._polar_axes_style.r_tick_halocolor = util.check_color(
+      opts.r_tick_halocolor, "polar r_tick_halocolor")
+  end
+  if opts.theta_tick_halowidth ~= nil then
+    self._polar_axes_style.theta_tick_halowidth = util.check_number(
+      opts.theta_tick_halowidth, "polar theta_tick_halowidth", 0)
+  end
+  if opts.r_tick_halowidth ~= nil then
+    self._polar_axes_style.r_tick_halowidth = util.check_number(
+      opts.r_tick_halowidth, "polar r_tick_halowidth", 0)
   end
   return self
 end

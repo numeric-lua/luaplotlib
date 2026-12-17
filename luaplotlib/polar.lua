@@ -2012,15 +2012,17 @@ local function render_theta_labels(figure, cfg, geom, buf)
     local tick_size = axes_style.theta_tick_fontsize or
       axes_style.tick_fontsize or 11
     local theta_halo = ""
-    if axes_style.tick_halocolor ~= nil and
-        (axes_style.tick_halowidth or 2.5) > 0 then
+    local theta_halo_color = axes_style.theta_tick_halocolor or
+      axes_style.tick_halocolor
+    local theta_halo_width = axes_style.theta_tick_halowidth or
+      axes_style.tick_halowidth or 2.5
+    if theta_halo_color ~= nil and theta_halo_width > 0 then
       local opacity = (axes_style.tick_haloalpha or 1) < 1 and
         string.format(' stroke-opacity="%s"',
           util.fmt(axes_style.tick_haloalpha)) or ""
       theta_halo = string.format(
         ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
-        axes_style.tick_halocolor, util.fmt(axes_style.tick_halowidth or 2.5),
-        opacity)
+        theta_halo_color, util.fmt(theta_halo_width), opacity)
     end
     if axes_style.tick_backgroundcolor ~= nil then
       local pad = axes_style.tick_backgroundpad or 2
@@ -2086,16 +2088,21 @@ local function render_radius_labels(figure, cfg, geom, buf)
       string.format(' fill-opacity="%s"', util.fmt(tick_alpha)) or ""
     local tick_size = axes_style.r_tick_fontsize or
       axes_style.tick_fontsize or 10
+    local r_halo_color = axes_style.r_tick_halocolor or
+      axes_style.tick_halocolor
+    local r_halo_width = axes_style.r_tick_halowidth or
+      axes_style.tick_halowidth or 2.5
     local r_halo = ' paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"'
-    if axes_style.tick_halocolor ~= nil and
-        (axes_style.tick_halowidth or 2.5) > 0 then
+    if (r_halo_color ~= nil or axes_style.r_tick_halowidth ~= nil) and
+        r_halo_width > 0 then
       local opacity = (axes_style.tick_haloalpha or 1) < 1 and
         string.format(' stroke-opacity="%s"',
           util.fmt(axes_style.tick_haloalpha)) or ""
       r_halo = string.format(
         ' paint-order="stroke" stroke="%s" stroke-width="%s" stroke-linejoin="round"%s',
-        axes_style.tick_halocolor, util.fmt(axes_style.tick_halowidth or 2.5),
-        opacity)
+        r_halo_color or "#ffffff", util.fmt(r_halo_width), opacity)
+    elseif axes_style.r_tick_halowidth ~= nil and r_halo_width <= 0 then
+      r_halo = ""
     end
     if axes_style.tick_backgroundcolor ~= nil then
       local pad = axes_style.tick_backgroundpad or 2
@@ -3390,11 +3397,15 @@ function M.to_svg(figure)
   elseif polar_axes_style.frame_linestyle == "dotted" then
     frame_dash = ' stroke-dasharray="2 3"'
   end
+  local frame_opacity = (polar_axes_style.frame_alpha or 1) < 1 and
+    string.format(' stroke-opacity="%s"',
+      util.fmt(polar_axes_style.frame_alpha)) or ""
   add(string.format(
-    '  <circle class="polar-frame" cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="%s"%s/>',
+    '  <circle class="polar-frame" cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="%s"%s%s/>',
     util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(geom.radius),
     polar_axes_style.frame_color or AXIS_COLOR,
-    util.fmt(polar_axes_style.frame_width or 1), frame_dash))
+    util.fmt(polar_axes_style.frame_width or 1), frame_dash,
+    frame_opacity))
   render_theta_labels(figure, cfg, geom, buf)
   add('  <g class="series-layer" clip-path="url(#' .. clip_id .. ')">')
   for _, heatmap in ipairs(state.heatmaps or {}) do
@@ -3679,6 +3690,7 @@ function M.to_scene(figure)
       frame_width = (figure._polar_axes_style or {}).frame_width or 1,
       frame_linestyle = (figure._polar_axes_style or {}).frame_linestyle or
         "solid",
+      frame_alpha = (figure._polar_axes_style or {}).frame_alpha or 1,
       grid_color = (figure._polar_axes_style or {}).grid_color or "#d9d9d9",
       grid_width = (figure._polar_axes_style or {}).grid_width or 1,
       grid_linestyle = (figure._polar_axes_style or {}).grid_linestyle or
@@ -3706,6 +3718,10 @@ function M.to_scene(figure)
       tick_halocolor = (figure._polar_axes_style or {}).tick_halocolor,
       tick_halowidth = (figure._polar_axes_style or {}).tick_halowidth or 2.5,
       tick_haloalpha = (figure._polar_axes_style or {}).tick_haloalpha or 1,
+      theta_tick_halocolor = (figure._polar_axes_style or {}).theta_tick_halocolor,
+      r_tick_halocolor = (figure._polar_axes_style or {}).r_tick_halocolor,
+      theta_tick_halowidth = (figure._polar_axes_style or {}).theta_tick_halowidth,
+      r_tick_halowidth = (figure._polar_axes_style or {}).r_tick_halowidth,
       tick_weight = (figure._polar_axes_style or {}).tick_weight or "normal",
     },
     colorbar_style = {
