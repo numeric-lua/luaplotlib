@@ -82,18 +82,14 @@ fig:colorbar_style({
 })
 
 fig:title("Image with explicit colorbar ticks")
-fig:xlabel("column", {
+fig:axis_label_style({
   backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
   backgroundpad = 3, backgroundcorner = 4,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
   backgroundedgealpha = 0.75,
 })
-fig:ylabel("row", {
-  backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
-  backgroundpad = 3, backgroundcorner = 4,
-  backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
-  backgroundedgealpha = 0.7,
-})
+fig:xlabel("column")
+fig:ylabel("row", { backgroundedgealpha = 0.7 })
 
 local path = root .. "/examples/output/imshow-colorbar.svg"
 fig:savefig(path)

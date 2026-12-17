@@ -825,10 +825,15 @@ fig:ylabel("y", { labelpad = 8 })
 fig:axis_label_style({
   fontsize = 15, color = "#334155", fontweight = "bold",
   fontstyle = "italic", alpha = 0.8,
+  backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
+  backgroundpad = 3, backgroundcorner = 4,
+  backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
+  backgroundedgealpha = 0.75,
 })
 ```
 
-Tick labels share an equivalent style call and accept optional background
+`axis_label_style` updates the same resolved fields as `xlabel`/`ylabel`,
+including optional shared background boxes. Tick labels share an equivalent style call and accept optional background
 boxes through `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
 `backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`, plus
 `halocolor`, `halowidth`, and `haloalpha` text halos:

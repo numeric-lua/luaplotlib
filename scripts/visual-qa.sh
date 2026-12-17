@@ -1194,6 +1194,8 @@ grep -q 'class="xlabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9" 
   fail "$IMSHOW should back its x label"
 grep -q 'class="ylabel-background"[^>]*stroke="#94a3b8" stroke-width="1" stroke-opacity="0.7"' "$IMSHOW" ||
   fail "$IMSHOW should fade its y label outline"
+grep -q 'class="xlabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.75"' "$IMSHOW" ||
+  fail "$IMSHOW should share axis label background styling"
 grep -q 'class="ylabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9"' "$IMSHOW" ||
   fail "$IMSHOW should back its y label"
 imshow_faded=$(grep -o 'class="heatmap-cell"[^>]*fill-opacity="0.8"' "$IMSHOW" |

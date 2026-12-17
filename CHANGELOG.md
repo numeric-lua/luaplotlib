@@ -110,6 +110,9 @@
   `tickcapstyle`, and `minortickcapstyle`.
 - `fig:polar_axes_style` accepts `frame_alpha`, `theta_tick_halocolor`,
   `r_tick_halocolor`, `theta_tick_halowidth`, and `r_tick_halowidth`.
+- `fig:axis_label_style` accepts shared background box styling:
+  `backgroundcolor`, `backgroundalpha`, `backgroundpad`, `backgroundcorner`,
+  `backgroundedgecolor`, `backgroundedgewidth`, and `backgroundedgealpha`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

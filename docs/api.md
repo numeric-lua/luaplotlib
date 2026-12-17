@@ -1695,9 +1695,17 @@ accept the same `fontstyle` and `alpha` options, exported as
 | `fontweight` | `"normal"` or `"bold"` | current weight (`"normal"`) |
 | `fontstyle` | `"normal"` or `"italic"` | current style (`"normal"`) |
 | `alpha` | number in [0, 1] | current opacity (`1`) |
+| `backgroundcolor` | color string | no background |
+| `backgroundalpha` | number in [0, 1] | `0.9` |
+| `backgroundpad` | number ≥ 0 | `2` |
+| `backgroundcorner` | number ≥ 0 | `2` |
+| `backgroundedgecolor` | color string | no outline |
+| `backgroundedgewidth` | number ≥ 0 | `1` |
+| `backgroundedgealpha` | number in [0, 1] | `1` |
 
-It updates the same resolved fields consumed by `xlabel`/`ylabel`, so later
-individual `xlabel`/`ylabel` calls can override either side.
+It updates the same resolved fields consumed by `xlabel`/`ylabel`, including
+shared background boxes and outlines, so later individual `xlabel`/`ylabel`
+calls can override either side.
 
 `fig:tick_label_style(opts)` applies one shared style to Cartesian tick labels.
 

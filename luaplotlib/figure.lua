@@ -10879,6 +10879,10 @@ function Figure:axis_label_style(opts)
   opts = util.check_options(opts, {
     fontsize = true, color = true, fontweight = true,
     fontstyle = true, alpha = true,
+    backgroundcolor = true, backgroundalpha = true,
+    backgroundpad = true, backgroundcorner = true,
+    backgroundedgecolor = true, backgroundedgewidth = true,
+    backgroundedgealpha = true,
   }, "axis_label_style")
   local fontsize = self._xlabel_fontsize or 13
   if opts.fontsize ~= nil then
@@ -10917,6 +10921,48 @@ function Figure:axis_label_style(opts)
   self._ylabel_fontstyle = fontstyle
   self._xlabel_alpha = alpha
   self._ylabel_alpha = alpha
+  if opts.backgroundcolor ~= nil then
+    local bg = util.check_color(opts.backgroundcolor,
+      "axis_label_style backgroundcolor")
+    self._xlabel_backgroundcolor = bg
+    self._ylabel_backgroundcolor = bg
+  end
+  if opts.backgroundalpha ~= nil then
+    local bg_alpha = util.check_alpha(opts.backgroundalpha,
+      "axis_label_style backgroundalpha")
+    self._xlabel_backgroundalpha = bg_alpha
+    self._ylabel_backgroundalpha = bg_alpha
+  end
+  if opts.backgroundpad ~= nil then
+    local bg_pad = util.check_number(opts.backgroundpad,
+      "axis_label_style backgroundpad", 0)
+    self._xlabel_backgroundpad = bg_pad
+    self._ylabel_backgroundpad = bg_pad
+  end
+  if opts.backgroundcorner ~= nil then
+    local bg_corner = util.check_number(opts.backgroundcorner,
+      "axis_label_style backgroundcorner", 0)
+    self._xlabel_backgroundcorner = bg_corner
+    self._ylabel_backgroundcorner = bg_corner
+  end
+  if opts.backgroundedgecolor ~= nil then
+    local bg_edge = util.check_color(opts.backgroundedgecolor,
+      "axis_label_style backgroundedgecolor")
+    self._xlabel_backgroundedgecolor = bg_edge
+    self._ylabel_backgroundedgecolor = bg_edge
+  end
+  if opts.backgroundedgewidth ~= nil then
+    local bg_width = util.check_number(opts.backgroundedgewidth,
+      "axis_label_style backgroundedgewidth", 0)
+    self._xlabel_backgroundedgewidth = bg_width
+    self._ylabel_backgroundedgewidth = bg_width
+  end
+  if opts.backgroundedgealpha ~= nil then
+    local bg_edge_alpha = util.check_alpha(opts.backgroundedgealpha,
+      "axis_label_style backgroundedgealpha")
+    self._xlabel_backgroundedgealpha = bg_edge_alpha
+    self._ylabel_backgroundedgealpha = bg_edge_alpha
+  end
   return self
 end
 
