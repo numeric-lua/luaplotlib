@@ -983,6 +983,11 @@ fig:legend({
   handleedgecolors = { "#7c2d12", "#1d4ed8" },
   handleedgealphas = { 0.6, 0.8 },
   handleedgewidths = { 1, 2 },
+  handlemarkers = { "circle", "square" },
+  handlemarkerangles = { 0, 30 },
+  handlelinestyles = { "solid", "dashed" },
+  handlemarkerfillalphas = { 0.8, 0.5 },
+  handleedgelinestyles = { "solid", "dotted" },
 })
 ```
 

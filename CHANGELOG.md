@@ -115,6 +115,8 @@
   `backgroundedgecolor`, `backgroundedgewidth`, and `backgroundedgealpha`.
 - `fig:axhspan` and `fig:axvspan` accept `edgecolor`, `edgewidth`, `edgealpha`,
   `linestyle`, and `linejoin`.
+- `fig:legend` accepts per-entry `handlemarkers`, `handlemarkerangles`,
+  `handlelinestyles`, `handlemarkerfillalphas`, and `handleedgelinestyles`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

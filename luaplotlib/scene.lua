@@ -551,6 +551,16 @@ function M.from_figure(figure)
         copy_array(opts.handlelinewidths) or nil,
       handleheights = opts.handleheights and
         copy_array(opts.handleheights) or nil,
+      handlemarkers = opts.handlemarkers and
+        copy_array(opts.handlemarkers) or nil,
+      handlemarkerangles = opts.handlemarkerangles and
+        copy_array(opts.handlemarkerangles) or nil,
+      handlelinestyles = opts.handlelinestyles and
+        copy_array(opts.handlelinestyles) or nil,
+      handlemarkerfillalphas = opts.handlemarkerfillalphas and
+        copy_array(opts.handlemarkerfillalphas) or nil,
+      handleedgelinestyles = opts.handleedgelinestyles and
+        copy_array(opts.handleedgelinestyles) or nil,
       handleedgealphas = opts.handleedgealphas and
         copy_array(opts.handleedgealphas) or nil,
       handleedgewidths = opts.handleedgewidths and

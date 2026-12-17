@@ -59,6 +59,13 @@ fig:polar({ 0, math.pi / 3, 2 * math.pi / 3 }, { 1.6, 2.4, 1.8 }, {
   markerangles = { 0, 15, 30 },
 })
 fig:title("luaplotlib: polar plot")
-fig:legend()
+fig:legend({
+  handlemarkers = { "circle", "diamond", "square" },
+  handlemarkerangles = { 0, 30, 0 },
+  handlelinestyles = { "dashed", "solid", "dotted" },
+  handlemarkerfillalphas = { 0.9, 0.5, 0.8 },
+  handleedgelinestyles = { "solid", "dashed", "dotted" },
+  handleedgecolor = "#0f172a",
+})
 fig:savefig(outdir .. "/polar.svg")
 print("wrote " .. outdir .. "/polar.svg")

@@ -3055,19 +3055,49 @@ local function polar_swatch(entry, x, y, buf, length, opts, entry_index)
     opts.handleedgecolors[entry_index] or opts.handleedgecolor
   local edge_width = opts.handleedgewidths and entry_index and
     opts.handleedgewidths[entry_index] or opts.handleedgewidth or 1
+  local line_dash = ""
+  local line_style = opts.handlelinestyles and entry_index and
+    opts.handlelinestyles[entry_index]
+  if line_style == "dashed" then
+    line_dash = ' stroke-dasharray="6 4"'
+  elseif line_style == "dotted" then
+    line_dash = ' stroke-dasharray="2 3"'
+  end
+  local edge_dash = ""
+  local edge_style = opts.handleedgelinestyles and entry_index and
+    opts.handleedgelinestyles[entry_index]
+  if edge_style == "dashed" then
+    edge_dash = ' stroke-dasharray="6 4"'
+  elseif edge_style == "dotted" then
+    edge_dash = ' stroke-dasharray="2 3"'
+  end
   local rect_edge = edge ~= nil and
-    string.format(' stroke="%s" stroke-width="%s"%s', edge,
-      util.fmt(edge_width), edge_opacity) or ""
+    string.format(' stroke="%s" stroke-width="%s"%s%s', edge,
+      util.fmt(edge_width), edge_opacity, edge_dash) or ""
   if kind == "scatter" then
     local radius = opts.handlemarkersizes and entry_index and
       opts.handlemarkersizes[entry_index] or opts.handlemarkersize or 4
     local outline = edge ~= nil and
-      string.format(' stroke="%s" stroke-width="%s"%s', edge,
-        util.fmt(edge_width), edge_opacity) or ""
-    buf[#buf + 1] = string.format(
-      '   <circle cx="%s" cy="%s" r="%s" fill="%s"%s%s/>',
-      util.fmt(x + length / 2), util.fmt(y), util.fmt(radius), color,
-      fill_opacity, outline)
+      string.format(' stroke="%s" stroke-width="%s"%s%s', edge,
+        util.fmt(edge_width), edge_opacity, edge_dash) or ""
+    local marker_fill_alpha = opts.handlemarkerfillalphas and entry_index and
+      opts.handlemarkerfillalphas[entry_index] or alpha
+    local marker_fill = marker_fill_alpha < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(marker_fill_alpha)) or ""
+    local marker_name = opts.handlemarkers and entry_index and
+      opts.handlemarkers[entry_index]
+    local marker_angle = opts.handlemarkerangles and entry_index and
+      opts.handlemarkerangles[entry_index] or 0
+    if marker_name ~= nil or (opts.handlemarkerangles and entry_index) then
+      buf[#buf + 1] = '   ' .. markers.svg(marker_name or "circle",
+        "legend-swatch-marker", x + length / 2, y, radius, color,
+        marker_fill, outline, marker_angle)
+    else
+      buf[#buf + 1] = string.format(
+        '   <circle cx="%s" cy="%s" r="%s" fill="%s"%s%s/>',
+        util.fmt(x + length / 2), util.fmt(y), util.fmt(radius), color,
+        marker_fill, outline)
+    end
   elseif kind == "heatmap" then
     local vmin = entry.vmin or 0
     local vmax = entry.vmax or vmin
@@ -3086,9 +3116,9 @@ local function polar_swatch(entry, x, y, buf, length, opts, entry_index)
     local width = opts.handlelinewidths and entry_index and
       opts.handlelinewidths[entry_index] or opts.handlelinewidth or 2
     buf[#buf + 1] = string.format(
-      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
+      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s%s/>',
       util.fmt(x), util.fmt(y), util.fmt(x + length * 0.7), util.fmt(y),
-      color, util.fmt(width), stroke_opacity)
+      color, util.fmt(width), stroke_opacity, line_dash)
     buf[#buf + 1] = string.format(
       '   <polygon points="%s,%s %s,%s %s,%s" fill="%s"%s/>',
       util.fmt(x + length), util.fmt(y), util.fmt(x + length * 0.65),
@@ -3123,9 +3153,9 @@ local function polar_swatch(entry, x, y, buf, length, opts, entry_index)
   elseif kind == "errorbar" then
     local width = opts.handlelinewidth or 2
     buf[#buf + 1] = string.format(
-      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
+      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s%s/>',
       util.fmt(x), util.fmt(y), util.fmt(x + length), util.fmt(y), color,
-      util.fmt(width), stroke_opacity)
+      util.fmt(width), stroke_opacity, line_dash)
     buf[#buf + 1] = string.format(
       '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
       util.fmt(x + length / 2), util.fmt(y - 3),
@@ -3135,9 +3165,9 @@ local function polar_swatch(entry, x, y, buf, length, opts, entry_index)
     local width = opts.handlelinewidths and entry_index and
       opts.handlelinewidths[entry_index] or opts.handlelinewidth or 2.5
     buf[#buf + 1] = string.format(
-      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s/>',
+      '   <line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"%s%s/>',
       util.fmt(x), util.fmt(y), util.fmt(x + length), util.fmt(y), color,
-      util.fmt(width), stroke_opacity)
+      util.fmt(width), stroke_opacity, line_dash)
   end
 end
 
@@ -3914,6 +3944,16 @@ function M.to_scene(figure)
         copy_array(opts.handlelinewidths) or nil,
       handleheights = opts.handleheights and
         copy_array(opts.handleheights) or nil,
+      handlemarkers = opts.handlemarkers and
+        copy_array(opts.handlemarkers) or nil,
+      handlemarkerangles = opts.handlemarkerangles and
+        copy_array(opts.handlemarkerangles) or nil,
+      handlelinestyles = opts.handlelinestyles and
+        copy_array(opts.handlelinestyles) or nil,
+      handlemarkerfillalphas = opts.handlemarkerfillalphas and
+        copy_array(opts.handlemarkerfillalphas) or nil,
+      handleedgelinestyles = opts.handleedgelinestyles and
+        copy_array(opts.handleedgelinestyles) or nil,
       handleedgealphas = opts.handleedgealphas and
         copy_array(opts.handleedgealphas) or nil,
       handleedgewidths = opts.handleedgewidths and

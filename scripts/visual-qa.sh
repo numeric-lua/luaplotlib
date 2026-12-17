@@ -44,6 +44,10 @@ grep -q '<polygon class="marker"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should vary marker shapes"
 grep -q 'rotate(30 ' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should rotate markers"
+grep -q '<line[^>]*stroke-dasharray="6 4"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should dash its legend line swatch"
+grep -q 'class="legend-swatch-marker"[^>]*fill-opacity="0.5"[^>]*stroke="#0f172a"[^>]*stroke-dasharray="6 4"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should style its legend scatter swatch"
 
 # The contour example must keep its projected lines, colorbar, rotated labels,
 # and explicit "nice" colorbar ticks.

@@ -11374,6 +11374,9 @@ function Figure:legend(opts)
       handlecolors = true,
       handleedgecolors = true,
       handlemarkersizes = true,
+      handlemarkers = true, handlemarkerangles = true,
+      handlelinestyles = true, handlemarkerfillalphas = true,
+      handleedgelinestyles = true,
       handlelinewidths = true,
       handleheights = true,
       handleedgealphas = true,
@@ -11636,6 +11639,30 @@ function Figure:legend(opts)
       "handleheights", function(value, name)
         return util.check_number(value, name, 0)
       end)
+    local handlemarkers = legend_label_array(opts.handlemarkers,
+      "handlemarkers", function(value, name)
+        return checked_marker(value, "legend " .. name)
+      end)
+    local handlemarkerangles = legend_label_array(opts.handlemarkerangles,
+      "handlemarkerangles", function(value, name)
+        return util.check_number(value, name)
+      end)
+    local handlelinestyles = legend_label_array(opts.handlelinestyles,
+      "handlelinestyles", function(value, name)
+        if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+          fail("legend " .. name .. " must be solid, dashed, or dotted")
+        end
+        return value
+      end)
+    local handlemarkerfillalphas = legend_label_array(
+      opts.handlemarkerfillalphas, "handlemarkerfillalphas", util.check_alpha)
+    local handleedgelinestyles = legend_label_array(opts.handleedgelinestyles,
+      "handleedgelinestyles", function(value, name)
+        if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+          fail("legend " .. name .. " must be solid, dashed, or dotted")
+        end
+        return value
+      end)
     local labelhalocolors = legend_label_array(opts.labelhalocolors,
       "labelhalocolors", util.check_color)
     local labelhalowidths = legend_label_array(opts.labelhalowidths,
@@ -11814,6 +11841,11 @@ function Figure:legend(opts)
       handlecolors = handlecolors,
       handleedgecolors = handleedgecolors,
       handlemarkersizes = handlemarkersizes,
+      handlemarkers = handlemarkers,
+      handlemarkerangles = handlemarkerangles,
+      handlelinestyles = handlelinestyles,
+      handlemarkerfillalphas = handlemarkerfillalphas,
+      handleedgelinestyles = handleedgelinestyles,
       handlelinewidths = handlelinewidths,
       handleheights = handleheights,
       handleedgealphas = handleedgealphas,
