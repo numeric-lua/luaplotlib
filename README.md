@@ -1318,10 +1318,12 @@ Broken horizontal bars accept per-range fills and outlines:
 ```lua
 fig:broken_barh(ranges, { y, height }, {
   colors = per_range_colors,
+  edgecolors = per_range_edge_colors,
+  edgealpha = 0.85, edgealphas = per_range_edge_alphas,
+  linestyle = "dotted", linestyles = { "solid", "dashed", "dotted" },
+  linejoin = "round", corner = 3,
   hatches = { "/", false, "." },
-  linestyles = { "solid", "dashed", "dotted" },
   alphas = per_range_alphas,
-  edgealphas = per_range_edge_alphas,
 })
 ```
 

@@ -160,6 +160,7 @@ local function copy_style(style)
     edgealpha = style.edgealpha,
     linestyle = style.linestyle,
     linejoin = style.linejoin,
+    corner = style.corner,
     markevery = style.markevery and copy_array(style.markevery) or nil,
     markerfacecolor = style.markerfacecolor,
     markeredgecolor = style.markeredgecolor,

@@ -122,6 +122,8 @@
   `frameedgealpha`.
 - `fig:stackplot` accepts scalar `hatch`, `linewidth`, `linestyle`, and
   `edgealpha` fallbacks plus per-layer `edgealphas`.
+- `fig:broken_barh` accepts `edgecolors`, `edgealpha`, `linestyle`, `linejoin`,
+  and `corner`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

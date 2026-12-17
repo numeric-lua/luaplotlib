@@ -2431,23 +2431,30 @@ local function render_broken_barh(series, map_x, map_y, buf)
     local range_alpha = style.alphas and style.alphas[index] or style.alpha
     local fill_opacity = range_alpha < 1 and
       string.format(' fill-opacity="%s"', util.fmt(range_alpha)) or ""
+    local edge = style.edgecolors and style.edgecolors[index] or
+      style.edgecolor or "#ffffff"
     local edge_alpha = style.edgealphas and style.edgealphas[index] or
-      range_alpha
+      style.edgealpha or range_alpha
     local stroke_opacity = edge_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-    local range_style = style.linestyles and style.linestyles[index]
+    local range_style = style.linestyles and style.linestyles[index] or
+      style.linestyle
     local dash = ""
     if range_style == "dashed" then
       dash = ' stroke-dasharray="6 4"'
     elseif range_style == "dotted" then
       dash = ' stroke-dasharray="2 3"'
     end
+    local join = style.linejoin ~= nil and style.linejoin ~= "miter" and
+      string.format(' stroke-linejoin="%s"', style.linejoin) or ""
+    local radius_attr = (style.corner or 0) > 0 and
+      string.format(' rx="%s"', util.fmt(style.corner)) or ""
     buf[#buf + 1] = string.format(
-      '   <rect class="broken-barh" data-index="%d" data-start="%s" data-width="%s" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+      '   <rect class="broken-barh" data-index="%d" data-start="%s" data-width="%s" x="%s" y="%s" width="%s" height="%s"%s fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
       index, util.fmt(range[1]), util.fmt(range[2]), util.fmt(left),
-      util.fmt(top), util.fmt(right - left), util.fmt(bottom - top), fill,
-      edge, util.fmt(style.linewidth or 1), fill_opacity, stroke_opacity,
-      dash)
+      util.fmt(top), util.fmt(right - left), util.fmt(bottom - top),
+      radius_attr, fill, edge, util.fmt(style.linewidth or 1), fill_opacity,
+      stroke_opacity, join, dash)
   end
   buf[#buf + 1] = '  </g>'
 end

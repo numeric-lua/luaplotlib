@@ -24,10 +24,11 @@ local fig = plt.figure({ width = 840, height = 460 })
 fig:broken_barh({ { 0, 3 }, { 5, 2 }, { 8, 1.5 } }, { 3, 0.65 }, {
   color = "#4c78a8", label = "design", linewidth = 1.5,
   colors = { "#1d4ed8", "#0ea5e9", "#14b8a6" },
+  edgecolors = { "#1e3a8a", "#0369a1", "#0f766e" },
+  edgealpha = 0.85, linejoin = "round", corner = 3,
   hatches = { "/", false, "." },
   linestyles = { "solid", "dashed", "dotted" },
   alphas = { 0.45, 0.65, 0.85 },
-  edgealphas = { 1, 0.8, 0.6 },
 })
 fig:broken_barh({ { 2, 4 }, { 7, 3 } }, { 2, 0.65 }, {
   color = "#f58518", label = "build", linewidth = 1.5,
@@ -41,9 +42,9 @@ fig:broken_barh({ { 6, 2 }, { 9, 2 } }, { 1, 0.65 }, {
   color = "#54a24b", label = "verify", linewidth = 1.5,
   colors = { "#84cc16", "#0f766e" },
   hatches = { ".", false },
-  linestyles = { "dotted", "solid" },
+  linestyle = "dotted",
   alphas = { 0.6, 0.8 },
-  edgealphas = { 0.7, 1 },
+  edgealpha = 0.8,
 })
 fig:title("Project schedule", { loc = "right" })
 fig:xlabel("week")

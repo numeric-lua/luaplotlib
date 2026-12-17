@@ -1214,14 +1214,20 @@ Draw horizontal broken bars at one y interval. `xranges` is a non-empty list of
 | `alpha` | number in [0, 1] | `1` |
 | `alphas` | one fill opacity per range in [0, 1] | `alpha` |
 | `edgecolor` | color string | `#ffffff` |
-| `edgealphas` | one outline opacity per range in [0, 1] | fill opacity |
+| `edgecolors` | one outline color per range | `edgecolor` |
+| `edgealpha` | number in [0, 1] | `1` |
+| `edgealphas` | one outline opacity per range in [0, 1] | `edgealpha` |
 | `linewidth` | number ≥ 0 | `1` |
 | `colors` | one fill color per range | `color` |
 | `hatches` | pattern, `"none"`, or `false` per range | no hatch |
-| `linestyles` | style or one per range | `"solid"` |
+| `linestyle` | style | `"solid"` |
+| `linestyles` | style or one per range | `linestyle` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `corner` | number ≥ 0 | `0` |
 
-`colors`, `hatches`, `linestyles`, `alphas`, and `edgealphas` require one entry
-per range. All ranges and the y interval participate in automatic ranging. The series
+`colors`, `edgecolors`, `hatches`, `linestyles`, `alphas`, and `edgealphas`
+require one entry per range; scalar `edgealpha`, `linestyle`, and `linejoin`
+act as fallbacks. All ranges and the y interval participate in automatic ranging. The series
 group carries `data-y` and `data-height`, each rectangle carries
 `data-index`/`data-start`/`data-width`, and labelled calls join the normal
 legend with a rectangle swatch. `to_scene()` exports `ranges`, `y`, `height`,

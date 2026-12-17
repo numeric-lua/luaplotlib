@@ -2152,6 +2152,10 @@ grep -q 'text-anchor="end">Project schedule</text>' "$BROKEN_BARH" ||
   fail "$BROKEN_BARH should use a right-aligned title"
 grep -q 'class="legend"' "$BROKEN_BARH" ||
   fail "$BROKEN_BARH has no legend"
+grep -q 'class="broken-barh"[^>]*rx="3"[^>]*stroke="#1e3a8a"[^>]*stroke-opacity="0.85" stroke-linejoin="round"' "$BROKEN_BARH" ||
+  fail "$BROKEN_BARH should style its rounded range outlines"
+grep -q 'class="broken-barh"[^>]*stroke-opacity="0.8" stroke-dasharray="2 3"' "$BROKEN_BARH" ||
+  fail "$BROKEN_BARH should use scalar dotted outline fallbacks"
 broken_colors=$(grep -o 'class="broken-barh"[^>]*fill="[^"]*"' "$BROKEN_BARH" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$broken_colors" -ge 5 ] ||

@@ -727,9 +727,14 @@ local BROKEN_BARH_OPTIONS = {
   alpha = true,
   alphas = true,
   edgecolor = true,
+  edgecolors = true,
+  edgealpha = true,
   edgealphas = true,
   linewidth = true,
+  linestyle = true,
   linestyles = true,
+  linejoin = true,
+  corner = true,
   hatch = true,
   hatches = true,
 }
@@ -8177,6 +8182,8 @@ function Figure:broken_barh(xranges, yrange, opts)
   end
   local colors_list = per_range(opts.colors, "broken_barh colors",
     util.check_color)
+  local edgecolors_list = per_range(opts.edgecolors,
+    "broken_barh edgecolors", util.check_color)
   local hatches = per_range(opts.hatches, "broken_barh hatches",
     function(value, name)
       if value == "none" then value = false end
@@ -8193,12 +8200,33 @@ function Figure:broken_barh(xranges, yrange, opts)
       end
       return value
     end)
+  local linestyle = opts.linestyle or "solid"
+  if linestyle ~= "solid" and linestyle ~= "dashed" and linestyle ~= "dotted" then
+    fail("broken_barh linestyle must be solid, dashed, or dotted")
+  end
+  local edgealpha = 1
+  if opts.edgealpha ~= nil then
+    edgealpha = util.check_alpha(opts.edgealpha, "broken_barh edgealpha")
+  end
+  local linejoin = opts.linejoin or "miter"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail("broken_barh linejoin must be miter, round, or bevel")
+  end
+  local corner = 0
+  if opts.corner ~= nil then
+    corner = util.check_number(opts.corner, "broken_barh corner", 0)
+  end
   local alphas = per_range(opts.alphas, "broken_barh alphas", util.check_alpha)
   local edgealphas = per_range(opts.edgealphas, "broken_barh edgealphas",
     util.check_alpha)
   local style = checked_style(self, opts, "broken_barh")
   style.linewidth = linewidth
   style.colors = colors_list
+  style.edgecolors = edgecolors_list
+  style.edgealpha = edgealpha
+  style.linestyle = linestyle
+  style.linejoin = linejoin
+  style.corner = corner
   style.hatches = hatches
   style.linestyles = linestyles
   style.alphas = alphas
