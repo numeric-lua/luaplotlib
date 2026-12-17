@@ -1585,8 +1585,10 @@ Formats x tick labels as calendar dates from Unix timestamps. `format` uses
 ### `fig:axhspan(y1, y2[, opts])` / `fig:axvspan(x1, x2[, opts])`
 
 Shade a horizontal or vertical data-coordinate band. Options: `color`,
-`alpha`, `label`, and `hatch`. The span extends the reduced axis range and the
-resolved hatch is exported through the series style.
+`alpha`, `label`, `hatch`, `edgecolor`, `edgewidth`, `edgealpha`, `linestyle`
+(`solid`, `dashed`, or `dotted`), and `linejoin` (`miter`, `round`, or
+`bevel`). The span extends the reduced axis range and the resolved fill/hatch
+and outline style are exported through the series style.
 
 ### `fig:loglog(x, y[, opts])` / `semilogx` / `semilogy`
 

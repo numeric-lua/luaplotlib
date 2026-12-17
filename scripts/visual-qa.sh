@@ -1410,6 +1410,10 @@ span_hatched=$(grep -o 'class="span ax[hv]span"[^>]*fill="url(#hatch-' \
   "$CONTROLS" | wc -l | tr -d ' ')
 [ "$span_hatched" -eq 2 ] ||
   fail "$CONTROLS should hatch both shaded spans"
+grep -q 'class="span axhspan"[^>]*stroke="#b45309" stroke-width="2" stroke-opacity="0.7" stroke-linejoin="round" stroke-dasharray="6 4"' "$CONTROLS" ||
+  fail "$CONTROLS should outline its horizontal span"
+grep -q 'class="span axvspan"[^>]*stroke="#047857" stroke-width="2.5" stroke-opacity="0.6" stroke-linejoin="bevel" stroke-dasharray="2 3"' "$CONTROLS" ||
+  fail "$CONTROLS should outline its vertical span"
 grep -q 'class="series series-axhline" data-xmin="0.06" data-xmax="0.4"' \
   "$CONTROLS" || fail "$CONTROLS has no fractional axhline span"
 grep -q 'class="series series-axvline" data-ymin="0.18" data-ymax="0.82"' \

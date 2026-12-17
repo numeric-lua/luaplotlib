@@ -11077,7 +11077,11 @@ local function checked_fraction_span(opts, name, minimum_key, maximum_key)
   return minimum, maximum
 end
 
-local SPAN_OPTIONS = { color = true, alpha = true, label = true, hatch = true }
+local SPAN_OPTIONS = {
+  color = true, alpha = true, label = true, hatch = true,
+  edgecolor = true, edgewidth = true, edgealpha = true,
+  linestyle = true, linejoin = true,
+}
 
 function Figure:axhspan(y1, y2, opts)
   if type(y1) ~= "number" or type(y2) ~= "number" then
@@ -11089,6 +11093,26 @@ function Figure:axhspan(y1, y2, opts)
       (type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch]) then
     fail("axhspan hatch must be /, \\, |, -, +, x, ., or o")
   end
+  local edgecolor
+  if opts.edgecolor ~= nil then
+    edgecolor = util.check_color(opts.edgecolor, "axhspan edgecolor")
+  end
+  local edgewidth = 1
+  if opts.edgewidth ~= nil then
+    edgewidth = util.check_number(opts.edgewidth, "axhspan edgewidth", 0)
+  end
+  local edgealpha = 1
+  if opts.edgealpha ~= nil then
+    edgealpha = util.check_alpha(opts.edgealpha, "axhspan edgealpha")
+  end
+  local linestyle = opts.linestyle or "solid"
+  if linestyle ~= "solid" and linestyle ~= "dashed" and linestyle ~= "dotted" then
+    fail("axhspan linestyle must be solid, dashed, or dotted")
+  end
+  local linejoin = opts.linejoin or "miter"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail("axhspan linejoin must be miter, round, or bevel")
+  end
   self._series[#self._series + 1] = {
     kind = "axhspan", y1 = y1, y2 = y2,
     style = {
@@ -11096,6 +11120,8 @@ function Figure:axhspan(y1, y2, opts)
       alpha = opts.alpha and util.check_alpha(opts.alpha, "axhspan alpha") or 0.3,
       label = opts.label,
       hatch = opts.hatch,
+      edgecolor = edgecolor, edgewidth = edgewidth,
+      edgealpha = edgealpha, linestyle = linestyle, linejoin = linejoin,
     },
   }
   return self
@@ -11111,6 +11137,26 @@ function Figure:axvspan(x1, x2, opts)
       (type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch]) then
     fail("axvspan hatch must be /, \\, |, -, +, x, ., or o")
   end
+  local edgecolor
+  if opts.edgecolor ~= nil then
+    edgecolor = util.check_color(opts.edgecolor, "axvspan edgecolor")
+  end
+  local edgewidth = 1
+  if opts.edgewidth ~= nil then
+    edgewidth = util.check_number(opts.edgewidth, "axvspan edgewidth", 0)
+  end
+  local edgealpha = 1
+  if opts.edgealpha ~= nil then
+    edgealpha = util.check_alpha(opts.edgealpha, "axvspan edgealpha")
+  end
+  local linestyle = opts.linestyle or "solid"
+  if linestyle ~= "solid" and linestyle ~= "dashed" and linestyle ~= "dotted" then
+    fail("axvspan linestyle must be solid, dashed, or dotted")
+  end
+  local linejoin = opts.linejoin or "miter"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail("axvspan linejoin must be miter, round, or bevel")
+  end
   self._series[#self._series + 1] = {
     kind = "axvspan", x1 = x1, x2 = x2,
     style = {
@@ -11118,6 +11164,8 @@ function Figure:axvspan(x1, x2, opts)
       alpha = opts.alpha and util.check_alpha(opts.alpha, "axvspan alpha") or 0.3,
       label = opts.label,
       hatch = opts.hatch,
+      edgecolor = edgecolor, edgewidth = edgewidth,
+      edgealpha = edgealpha, linestyle = linestyle, linejoin = linejoin,
     },
   }
   return self

@@ -1042,10 +1042,27 @@ local function render_span(series, map_x, map_y, geom, buf)
   local top, bottom = math.min(y1, y2), math.max(y1, y2)
   local fill = style.color
   if style.hatch then fill = "url(#" .. hatch_id(style.hatch, fill) .. ")" end
+  local edge = ""
+  if style.edgecolor ~= nil then
+    local dash = ""
+    if style.linestyle == "dashed" then
+      dash = ' stroke-dasharray="6 4"'
+    elseif style.linestyle == "dotted" then
+      dash = ' stroke-dasharray="2 3"'
+    end
+    local edge_opacity = (style.edgealpha or 1) < 1 and
+      string.format(' stroke-opacity="%s"',
+        util.fmt(style.edgealpha)) or ""
+    local join = style.linejoin ~= nil and style.linejoin ~= "miter" and
+      string.format(' stroke-linejoin="%s"', style.linejoin) or ""
+    edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+      style.edgecolor, util.fmt(style.edgewidth or 1), edge_opacity,
+      join, dash)
+  end
   buf[#buf + 1] = string.format(
-    '  <rect class="span %s" x="%s" y="%s" width="%s" height="%s" fill="%s" fill-opacity="%s"/>',
+    '  <rect class="span %s" x="%s" y="%s" width="%s" height="%s" fill="%s" fill-opacity="%s"%s/>',
     series.kind, util.fmt(left), util.fmt(top), util.fmt(right - left),
-    util.fmt(bottom - top), fill, util.fmt(style.alpha))
+    util.fmt(bottom - top), fill, util.fmt(style.alpha), edge)
 end
 
 local function render_reference(series, map_x, map_y, geom, buf)

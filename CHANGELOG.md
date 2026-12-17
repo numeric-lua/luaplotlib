@@ -113,6 +113,8 @@
 - `fig:axis_label_style` accepts shared background box styling:
   `backgroundcolor`, `backgroundalpha`, `backgroundpad`, `backgroundcorner`,
   `backgroundedgecolor`, `backgroundedgewidth`, and `backgroundedgealpha`.
+- `fig:axhspan` and `fig:axvspan` accept `edgecolor`, `edgewidth`, `edgealpha`,
+  `linestyle`, and `linejoin`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

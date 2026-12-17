@@ -408,7 +408,10 @@ fig:fill_between(x, lower, upper, {
   hatch = "/", showline = true, linecolor = "#1d4ed8",
   linewidth = 2, linestyle = "dashed", linealpha = 0.8,
 })
-fig:axhspan(-0.2, 0.2, { hatch = "." })
+fig:axhspan(-0.2, 0.2, {
+  hatch = ".", edgecolor = "#b45309", edgewidth = 2,
+  edgealpha = 0.7, linestyle = "dashed", linejoin = "round",
+})
 fig:title("Styled title", { fontsize = 20, color = "#0f172a" })
 ```
 
@@ -1943,7 +1946,7 @@ series. Series descriptors can also set `color`, `edgecolor`, and `alpha`.
 - Clipped infinite `axline` reference lines, full or fractional
   `axhline`/`axvline` spans, and marker decimation through `markevery`
 - Masked or interpolated `fill_between`/`fill_betweenx` bands with optional
-  hatch fills, plus hatched `axhspan`/`axvspan` bands
+  hatch fills, plus outlined and hatched `axhspan`/`axvspan` bands
 - Histograms with optional hatch fills, per-bin outline colors/widths, and
   styled stems with custom bases,
   markers, marker face/edge styling, vertical or horizontal orientation,

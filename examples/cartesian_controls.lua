@@ -61,9 +61,13 @@ fig:plot(x, signal, {
 })
 fig:axhspan(-0.18, 0.18, {
   color = "#fde68a", alpha = 0.35, hatch = ".", label = "neutral zone",
+  edgecolor = "#b45309", edgewidth = 2, edgealpha = 0.7,
+  linestyle = "dashed", linejoin = "round",
 })
 fig:axvspan(3.0, 3.6, {
   color = "#bbf7d0", alpha = 0.30, hatch = "|", label = "phase window",
+  edgecolor = "#047857", edgewidth = 2.5, edgealpha = 0.6,
+  linestyle = "dotted", linejoin = "bevel",
 })
 fig:axhline(0.75, {
   xmin = 0.06,

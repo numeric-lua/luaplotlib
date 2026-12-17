@@ -321,6 +321,7 @@ local test_files = {
   "test_axes_style_alpha_caps.lua",
   "test_polar_axes_frame_halos.lua",
   "test_axis_label_style_backgrounds.lua",
+  "test_span_outline_styles.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
