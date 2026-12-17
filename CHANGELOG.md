@@ -120,6 +120,8 @@
 - `fig:pie` shadows accept `shadow_edgecolor`, `shadow_edgewidth`,
   `shadow_edgealpha`, and `shadow_edgealphas`; `fig:legend` accepts
   `frameedgealpha`.
+- `fig:stackplot` accepts scalar `hatch`, `linewidth`, `linestyle`, and
+  `edgealpha` fallbacks plus per-layer `edgealphas`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

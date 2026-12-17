@@ -767,15 +767,17 @@ Stacked layers can be styled independently:
 fig:stackplot(x, series, {
   alphas = { 0.55, 0.68, 0.82 },
   edgecolors = { "#1e3a8a", "#7c2d12", "#14532d" },
-  linewidths = { 1, 2, 3 },
-  linestyles = { "solid", "dashed", "dotted" },
-  hatches = { "/", false, "." },
+  edgealpha = 0.85, edgealphas = { 0.55, 0.7, 0.9 },
+  linewidth = 2, linewidths = { 1, 2, 3 },
+  linestyle = "solid", linestyles = { "solid", "dashed", "dotted" },
+  hatch = "/", hatches = { "/", false, "." },
 })
 ```
 
-`alphas` (or an `alpha` array), `edgecolors`, `linewidths`, `linestyles`, and
-`hatches` accept one value per stacked series; hatch entries may be `false` or
-`"none"`.
+`alphas` (or an `alpha` array), `edgecolors`, `edgealphas`, `linewidths`,
+`linestyles`, and `hatches` accept one value per stacked series; hatch entries
+may be `false` or `"none"`. Scalar `edgealpha`, `linewidth`, `linestyle`, and
+`hatch` provide per-series fallbacks.
 
 Polar error/vector arrays, bold titles/labels, and legend layout controls are
 also available:

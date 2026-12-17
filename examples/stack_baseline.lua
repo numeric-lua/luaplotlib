@@ -48,6 +48,7 @@ fig:stackplot(x, series, {
   baseline = "wiggle",
   alphas = { 0.55, 0.68, 0.82 },
   edgecolors = { "#1e3a8a", "#7c2d12", "#14532d" },
+  edgealpha = 0.85, edgealphas = { 0.55, 0.7, 0.9 },
   linewidths = { 1, 2, 3 },
   linestyles = { "solid", "dashed", "dotted" },
   hatches = { "/", false, "." },

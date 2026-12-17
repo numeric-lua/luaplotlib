@@ -1177,12 +1177,18 @@ Stacked filled areas. `opts.labels` and `opts.colors` match the series list.
 | `alphas` | one opacity per series (alias array form) | `alpha` |
 | `edgecolor` | color string | series color |
 | `edgecolors` | one outline color per series | `edgecolor` |
-| `linewidths` | number ≥ 0 or one per series | `1` |
-| `linestyles` | style or one per series | `"solid"` |
-| `hatches` | pattern, `"none"`, or `false` per series | no hatch |
+| `edgealpha` | number in [0, 1] | `1` |
+| `edgealphas` | one outline opacity per series | `edgealpha` |
+| `linewidth` | number ≥ 0 | `1` |
+| `linewidths` | number ≥ 0 or one per series | `linewidth` |
+| `linestyle` | style | `"solid"` |
+| `linestyles` | style or one per series | `linestyle` |
+| `hatch` | pattern | no hatch |
+| `hatches` | pattern, `"none"`, or `false` per series | `hatch` |
 
-`alphas`/`alpha` arrays, `edgecolors`, `linewidths`, `linestyles`, and
-`hatches` provide one value per layer. `zero` starts every stack at y=0. `sym` shifts each complete stack so it is
+`alphas`/`alpha` arrays, `edgecolors`, `edgealphas`, `linewidths`,
+`linestyles`, and `hatches` provide one value per layer; scalar `edgealpha`,
+`linewidth`, `linestyle`, and `hatch` act as fallbacks. `zero` starts every stack at y=0. `sym` shifts each complete stack so it is
 centered on zero. `wiggle` shifts each stack by the average of its cumulative
 layer boundaries, which centers the visual mass while preserving every layer's
 thickness. Each fill polygon carries `data-stack="true"`, `data-baseline`, and

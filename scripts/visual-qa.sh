@@ -1937,6 +1937,8 @@ stack_widths=$(grep -o 'class="fill-between"[^>]*stroke-width="[^"]*"' "$STACK_B
   fail "$STACK_BASELINE should vary layer outline widths"
 grep -q 'class="fill-between"[^>]*stroke-dasharray="6 4"' "$STACK_BASELINE" ||
   fail "$STACK_BASELINE should dash one layer"
+grep -q 'class="fill-between"[^>]*stroke-dasharray="6 4" stroke-opacity="0.7"' "$STACK_BASELINE" ||
+  fail "$STACK_BASELINE should vary stack edge alpha"
 stack_hatches=$(grep -o 'class="fill-between"[^>]*fill="url(#hatch-' "$STACK_BASELINE" |
   wc -l | tr -d ' ')
 [ "$stack_hatches" -eq 2 ] ||

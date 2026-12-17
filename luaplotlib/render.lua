@@ -2479,11 +2479,14 @@ end
 local function render_fill(series, map_x, map_y, buf)
   local style = series.style
   local opacity = ""
-  local stroke_opacity = ""
   if style.alpha < 1 then
     opacity = string.format(' fill-opacity="%s"', util.fmt(style.alpha))
+  end
+  local edge_alpha = style.edgealpha or style.alpha
+  local stroke_opacity = ""
+  if edge_alpha < 1 then
     stroke_opacity = string.format(' stroke-opacity="%s"',
-      util.fmt(style.alpha))
+      util.fmt(edge_alpha))
   end
   local showline = series.showline ~= false
   local width = showline and (style.linewidth or 1) or 0

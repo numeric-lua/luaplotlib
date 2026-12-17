@@ -508,8 +508,13 @@ local STACK_OPTIONS = {
   alphas = true,
   edgecolor = true,
   edgecolors = true,
+  edgealpha = true,
+  edgealphas = true,
+  linewidth = true,
   linewidths = true,
+  linestyle = true,
   linestyles = true,
+  hatch = true,
   hatches = true,
   baseline = true,
 }
@@ -6861,6 +6866,34 @@ function Figure:stackplot(x, series, opts)
     end
     linestyles = checked
   end
+  local edgealpha = 1
+  if opts.edgealpha ~= nil then
+    edgealpha = util.check_alpha(opts.edgealpha, "stackplot edgealpha")
+  end
+  local edgealphas = per_series_list(opts.edgealphas, "stackplot edgealphas")
+  if edgealphas ~= nil then
+    local checked = {}
+    for index = 1, #edgealphas do
+      checked[index] = util.check_alpha(edgealphas[index],
+        "stackplot edgealphas[" .. index .. "]")
+    end
+    edgealphas = checked
+  end
+  local linewidth = nil
+  if opts.linewidth ~= nil then
+    linewidth = util.check_number(opts.linewidth, "stackplot linewidth", 0)
+  end
+  local linestyle = opts.linestyle or "solid"
+  if linestyle ~= "solid" and linestyle ~= "dashed" and
+      linestyle ~= "dotted" then
+    fail("stackplot linestyle must be solid, dashed, or dotted")
+  end
+  local hatch = opts.hatch
+  if hatch ~= nil then
+    if type(hatch) ~= "string" or not HATCH_TYPES[hatch] then
+      fail("stackplot hatch must be /, \\, |, -, +, x, ., or o")
+    end
+  end
   local hatches = per_series_list(opts.hatches, "stackplot hatches")
   if hatches ~= nil then
     local checked = {}
@@ -6922,6 +6955,8 @@ function Figure:stackplot(x, series, opts)
     if colors_list == nil then self._color_serial = self._color_serial + 1 end
     local style_hatch = nil
     if hatches ~= nil then style_hatch = hatches[index] end
+    local layer_hatch = hatch
+    if style_hatch ~= nil then layer_hatch = style_hatch end
     self._series[#self._series + 1] = {
       kind = "fill",
       x = xv,
@@ -6935,9 +6970,11 @@ function Figure:stackplot(x, series, opts)
         edgecolor = edgecolors and edgecolors[index] or
           (opts.edgecolor and util.check_color(opts.edgecolor,
             "stackplot edgecolor") or nil),
-        linewidth = linewidths and linewidths[index] or nil,
-        linestyle = linestyles and linestyles[index] or "solid",
-        hatch = style_hatch },
+        linewidth = linewidths and linewidths[index] or linewidth,
+        linestyle = linestyles and linestyles[index] or linestyle,
+        hatch = layer_hatch,
+        edgealpha = edgealphas and edgealphas[index] or edgealpha,
+      },
     }
     bottom = top
   end

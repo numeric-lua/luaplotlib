@@ -324,6 +324,7 @@ local test_files = {
   "test_span_outline_styles.lua",
   "test_legend_swatch_arrays_2.lua",
   "test_pie_shadow_and_legend_frame_alpha.lua",
+  "test_stackplot_style_fallbacks.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
