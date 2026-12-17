@@ -164,6 +164,10 @@ grep -q 'class="polar-bar-value"[^>]*paint-order="stroke" stroke="#ffffff" strok
   fail "$POLAR_BARS should halo its value labels"
 grep -q 'class="polar-bar-value-background"[^>]*stroke="#0c4a6e" stroke-width="1" stroke-opacity="0.75"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should outline its value boxes"
+polar_bar_value_bg_edge_alphas=$(grep -o 'class="polar-bar-value-background"[^>]*stroke-opacity="[^"]*"' "$POLAR_BARS" |
+  sed -E 's/.*stroke-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$polar_bar_value_bg_edge_alphas" -ge 2 ] ||
+  fail "$POLAR_BARS should vary value background edge alpha"
 grep -q 'class="polar-bar-value"[^>]*stroke-opacity="0.5"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should vary value-label halo opacity"
 grep -q 'class="polar-bar"[^>]*stroke-dasharray="6 4"' "$POLAR_BARS" ||
@@ -1030,10 +1034,8 @@ hist_bin_alphas=$(grep -o 'class="hist-bin"[^>]*fill-opacity="[^"]*"' "$HIST_BIN
   sed -E 's/.*fill-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$hist_bin_alphas" -eq 5 ] ||
   fail "$HIST_BIN should vary fill opacity"
-hist_bin_edges=$(grep -o 'class="hist-bin"[^>]*stroke-opacity="[^"]*"' "$HIST_BIN" |
-  sed -E 's/.*stroke-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
-[ "$hist_bin_edges" -ge 4 ] ||
-  fail "$HIST_BIN should vary edge opacity"
+grep -q 'class="hist-bin"[^>]*stroke-opacity="0.65"' "$HIST_BIN" ||
+  fail "$HIST_BIN should apply scalar hist edge alpha"
 grep -q 'class="hist-bin"[^>]*stroke-dasharray="6 4"' "$HIST_BIN" ||
   fail "$HIST_BIN should dash one histogram bin"
 grep -q 'class="hist-bin"[^>]*stroke-dasharray="2 3"' "$HIST_BIN" ||
@@ -1051,6 +1053,10 @@ grep -q 'class="hist-value"[^>]*stroke-width="5" stroke-opacity="0.4"' "$HIST_BI
   fail "$HIST_BIN should vary bin halo opacity"
 grep -q 'class="hist-value-background"[^>]*stroke="#047857" stroke-width="5" stroke-opacity="0.75"' "$HIST_BIN" ||
   fail "$HIST_BIN should vary value-box outlines"
+hist_value_bg_edge_alphas=$(grep -o 'class="hist-value-background"[^>]*stroke-opacity="[^"]*"' "$HIST_BIN" |
+  sed -E 's/.*stroke-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$hist_value_bg_edge_alphas" -ge 2 ] ||
+  fail "$HIST_BIN should vary value background edge alpha"
 grep -q 'class="hist-value-background"[^>]*rx="2" fill="#fef3c7" fill-opacity="0.8"' "$HIST_BIN" ||
   fail "$HIST_BIN should back bin values"
 hist_value_bg_colors=$(grep -o 'class="hist-value-background"[^>]*fill="[^"]*"' "$HIST_BIN" |
@@ -1946,6 +1952,8 @@ stack_hatches=$(grep -o 'class="fill-between"[^>]*fill="url(#hatch-' "$STACK_BAS
 
 # Horizontal bars expose hatch patterns in defs and fills.
 BARH_HATCH=examples/output/barh-hatch.svg
+grep -q 'class="barh"[^>]*stroke-opacity="0.65"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should apply scalar barh edge alpha"
 grep -q '<pattern id="hatch-' "$BARH_HATCH" ||
   fail "$BARH_HATCH has no hatch pattern definition"
 barh_hatched=$(grep -o 'class="barh"[^>]*fill="url(#hatch-' "$BARH_HATCH" |
@@ -2023,6 +2031,8 @@ barh_widths=$(grep -o 'class="barh"[^>]*stroke-width="[^"]*"' "$BARH_HATCH" |
 
 # Grouped bars support one color per bar within each series.
 BARS_GROUPED=examples/output/bars-grouped.svg
+grep -q 'class="bar"[^>]*stroke-opacity="0.6"' "$BARS_GROUPED" ||
+  fail "$BARS_GROUPED should apply scalar bar edge alpha"
 grep -q 'class="series series-bar"[^>]*data-per-bar-colors="true"' \
   "$BARS_GROUPED" || fail "$BARS_GROUPED has no per-bar colors"
 bar_fills=$(grep -o 'class="bar"[^>]*fill="[^"]*"' "$BARS_GROUPED" |

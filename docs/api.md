@@ -315,7 +315,7 @@ be non-negative. `width` is the angular span of each bar in radians and defaults
 to `0.8`; it may be a single number or an array with one width per bar. Widths
 must be greater than zero and at most `2*pi`; a full-turn bar is rendered as a
 disk. `colors` may provide one fill color per bar, while `color` and `label`
-behave like Cartesian bars. `edgecolors`, `linewidth`, and `alpha` may be one
+behave like Cartesian bars. `edgecolors`, `linewidth`, `alpha`, `edgealpha`, and `edgealphas` may be one
 value or one per bar; `color` and `colors` cannot be combined.
 `show_values` labels each positive bar at its mid-angle. `valuecolor`,
 `valuesize`, and `valueweight` style those labels; `valueformat` accepts a
@@ -330,7 +330,8 @@ halos through `valuehalocolor`, `valuehalowidth`, `valuehaloalpha`, and
 per-bar `valuehalocolors`/`valuehalowidths`/`valuehaloalphas`. Value boxes
 accept outlines through `valuebackgroundedgecolor`,
 `valuebackgroundedgewidth`, `valuebackgroundedgealpha`, and per-bar
-`valuebackgroundedgecolors`/`valuebackgroundedgewidths`. `linestyles` and `edgealphas` vary outlines per bar. Scenes export the
+`valuebackgroundedgecolors`/`valuebackgroundedgewidths`/`valuebackgroundedgealphas`.
+`linestyles`, `edgealpha`, and `edgealphas` vary outlines per bar. Scenes export the
 resolved style and label options. `degrees`/`theta_unit` are accepted as in `fig:polar`.
 
 ### `fig:polar_heatmap(values, opts)` / `fig:polar_pcolormesh(values, opts)`
@@ -688,8 +689,8 @@ the main error stroke, and `errorcapstyle` styles the caps. With `align = "edge"
 anchored at its y coordinate instead of its center. The series exposes `data-align`, `data-left`, and `data-xerr`; scenes export
 `lefts`, `align`, `xerr_lower`, `xerr_upper`, `ecolors`, `elinewidths`,
 `capsizes`, `erroralphas`, `errorevery`, `elinestyle`, and `errorcapstyle`.
-Per-bar `hatches`, `linestyles`, `alphas`, `edgealphas`, and `valuecolors`
-mirror the `bar` options and are exported through the series style.
+Per-bar `hatches`, `linestyles`, `alphas`, `edgealpha`, `edgealphas`, and
+`valuecolors` mirror the `bar` options and are exported through the series style.
 
 ### `fig:errorbar(x, y, yerr[, xerr][, opts])`
 
@@ -871,6 +872,7 @@ Draw a histogram as adjacent filled rectangles.
 | `valuebackgroundedgealpha` | number in [0, 1] | `1` |
 | `valuebackgroundedgecolors` | one outline color per bin | `valuebackgroundedgecolor` |
 | `valuebackgroundedgewidths` | one outline width per bin | `valuebackgroundedgewidth` |
+| `valuebackgroundedgealphas` | one outline opacity per bin | `valuebackgroundedgealpha` |
 | `valuehalocolor` | color string | no halo |
 | `valuehalowidth` | number ≥ 0 | `2.5` |
 | `valuehaloalpha` | number in [0, 1] | `1` |
@@ -882,7 +884,8 @@ Draw a histogram as adjacent filled rectangles.
 | `linestyles` | one edge style per bin | `"solid"` |
 | `label` | string | no legend entry |
 | `alpha` | number or one value per bin in [0, 1] | `1` |
-| `edgealphas` | one outline opacity per bin in [0, 1] | `alpha` |
+| `edgealpha` | number in [0, 1] | fill opacity |
+| `edgealphas` | one outline opacity per bin in [0, 1] | `edgealpha` or fill opacity |
 | `edgecolor` | color string | `#ffffff` |
 | `edgecolors` | one outline color per bin | `edgecolor` |
 | `density` | boolean | `false` |
@@ -1529,7 +1532,8 @@ fig:bar({ "Q1", "Q2" }, {
 | `hatches` | per-bar patterns, `"none"`, or `false` | `hatch` |
 | `linestyles` | per-bar outline styles | `"solid"` |
 | `alphas` | per-bar fill opacity in [0, 1] | `alpha` |
-| `edgealphas` | per-bar outline opacity in [0, 1] | fill opacity |
+| `edgealpha` | number in [0, 1] | fill opacity |
+| `edgealphas` | per-bar outline opacity in [0, 1] | `edgealpha` or fill opacity |
 | `yerr` | error specification (see below) | no error bars |
 | `ecolor` | color string or one per bar | series fill color |
 | `elinewidth` | number ≥ 0 or one per bar | `1` |

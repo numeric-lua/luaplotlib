@@ -124,6 +124,9 @@
   `edgealpha` fallbacks plus per-layer `edgealphas`.
 - `fig:broken_barh` accepts `edgecolors`, `edgealpha`, `linestyle`, `linejoin`,
   and `corner`.
+- `fig:bar`, `fig:barh`, `fig:hist`, and `fig:polar_bar` accept scalar
+  `edgealpha`; `fig:hist` and `fig:polar_bar` accept
+  `valuebackgroundedgealphas`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

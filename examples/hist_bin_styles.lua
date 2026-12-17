@@ -30,7 +30,7 @@ fig:hist({ 1.1, 1.3, 1.6, 2.2, 2.4, 3.1, 3.4, 3.8, 4.2, 4.8, 5.2 },
     hatches = { "/", false, "|", false, "+" },
     linestyles = { "solid", "dashed", "dotted", "solid", "dashed" },
     alpha = { 0.35, 0.45, 0.55, 0.65, 0.75 },
-    edgealphas = { 1, 0.85, 0.7, 0.55, 0.4 },
+    edgealpha = 0.65,
     edgecolor = "#1f2937",
     linewidth = { 1, 1.5, 2, 2.5, 3 },
     show_values = true, valueformat = "%d",
@@ -50,6 +50,7 @@ fig:hist({ 1.1, 1.3, 1.6, 2.2, 2.4, 3.1, 3.4, 3.8, 4.2, 4.8, 5.2 },
     valuebackgroundedgealpha = 0.75,
     valuebackgroundedgecolors = { "#0f172a", "#b45309", "#1d4ed8", "#6d28d9", "#047857" },
     valuebackgroundedgewidths = { 1, 2, 3, 4, 5 },
+    valuebackgroundedgealphas = { 0.55, 0.65, 0.5, 0.45, 0.75 },
   })
 fig:title("Per-bin histogram styling")
 fig:xlabel("value")

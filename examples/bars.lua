@@ -42,7 +42,7 @@ local adjustments = { 2, -3, -2, 4 }
 local grouped = plt.figure({ width = 800, height = 500 })
 grouped:bar(quarters, { product, services }, {
   labels = { "Product", "Services" },
-  grouped = true,
+  grouped = true, edgealpha = 0.6,
   colors = { "#1f77b4", "#ff7f0e" },
   bar_colors = {
     { "#9ecae1", "#6baed6", "#4292c6", "#2171b5" },

@@ -39,7 +39,7 @@ local edge_colors, line_widths, alphas = {}, {}, {}
 local line_styles, edge_alphas, value_colors = {}, {}, {}
 local value_rotations, value_bg_colors, value_bg_alphas = {}, {}, {}
 local value_bg_pads, value_bg_corners = {}, {}
-local value_bg_edges, value_bg_edge_widths = {}, {}
+local value_bg_edges, value_bg_edge_widths, value_bg_edge_alphas = {}, {}, {}
 local value_halo_colors, value_halo_widths, value_halo_alphas = {}, {}, {}
 local bg_palette = { "#fef3c7", "#e0f2fe", "#ede9fe", "#dcfce7" }
 local palette = { "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728" }
@@ -61,6 +61,7 @@ for i = 1, sectors do
   value_bg_corners[i] = 1 + ((i - 1) % 4)
   value_bg_edges[i] = edges[(i - 1) % #edges + 1]
   value_bg_edge_widths[i] = 1 + ((i - 1) % 3)
+  value_bg_edge_alphas[i] = 0.75 - ((i - 1) % 4) * 0.1
   value_halo_colors[i] = "#ffffff"
   value_halo_widths[i] = 1 + ((i - 1) % 3)
   value_halo_alphas[i] = 0.8 - ((i - 1) % 4) * 0.1
@@ -74,7 +75,7 @@ fig:polar_bar(theta, radius, {
   edgecolors = edge_colors,
   linewidth = line_widths,
   linestyles = line_styles,
-  edgealphas = edge_alphas,
+  edgealpha = 0.9, edgealphas = edge_alphas,
   alpha = alphas,
   show_values = true,
   valuecolors = value_colors,
@@ -90,6 +91,7 @@ fig:polar_bar(theta, radius, {
   valuebackgroundedgealpha = 0.75,
   valuebackgroundedgecolors = value_bg_edges,
   valuebackgroundedgewidths = value_bg_edge_widths,
+  valuebackgroundedgealphas = value_bg_edge_alphas,
   valuehalocolors = value_halo_colors, valuehalowidths = value_halo_widths,
   valuehaloalphas = value_halo_alphas, valuehaloalpha = 0.8,
   valuecolor = "#1f2937",

@@ -1559,6 +1559,8 @@ function M.from_figure(figure)
         copy_array(series.valuebackgroundedgecolors) or nil
       copy.valuebackgroundedgewidths = series.valuebackgroundedgewidths and
         copy_array(series.valuebackgroundedgewidths) or nil
+      copy.valuebackgroundedgealphas = series.valuebackgroundedgealphas and
+        copy_array(series.valuebackgroundedgealphas) or nil
       copy.valuehalocolor = series.valuehalocolor
       copy.valuehalowidth = series.valuehalowidth or 2.5
       copy.valuehaloalpha = series.valuehaloalpha or 1

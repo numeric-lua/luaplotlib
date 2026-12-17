@@ -653,7 +653,7 @@ local function render_bar(series, figure, cfg, geom, buf)
       local fill_opacity = bar_alpha < 1 and
         string.format(' fill-opacity="%s"', util.fmt(bar_alpha)) or ""
       local edge_alpha = style.edgealphas and style.edgealphas[index] or
-        bar_alpha
+        style.edgealpha or bar_alpha
       local stroke_opacity = edge_alpha < 1 and
         string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
       local bar_style = style.linestyles and style.linestyles[index]
@@ -729,7 +729,9 @@ local function render_bar(series, figure, cfg, geom, buf)
             local edge_width = series.valuebackgroundedgewidths and
               series.valuebackgroundedgewidths[index] or
               series.valuebackgroundedgewidth or 1
-            local edge_alpha = series.valuebackgroundedgealpha or 1
+            local edge_alpha = series.valuebackgroundedgealphas and
+              series.valuebackgroundedgealphas[index] or
+              series.valuebackgroundedgealpha or 1
             local edge_opacity = edge_alpha < 1 and
               string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
             bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
@@ -3511,6 +3513,7 @@ local function copy_style(style)
     linewidths = style.linewidths and copy_array(style.linewidths) or nil,
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     edgealphas = style.edgealphas and copy_array(style.edgealphas) or nil,
+    edgealpha = style.edgealpha,
     markerangles = style.markerangles and copy_array(style.markerangles) or nil,
     headwidth = style.headwidth,
     headwidths = style.headwidths and copy_array(style.headwidths) or nil,
@@ -4171,6 +4174,8 @@ function M.to_scene(figure)
         copy_array(series.valuebackgroundedgecolors) or nil
       copy.valuebackgroundedgewidths = series.valuebackgroundedgewidths and
         copy_array(series.valuebackgroundedgewidths) or nil
+      copy.valuebackgroundedgealphas = series.valuebackgroundedgealphas and
+        copy_array(series.valuebackgroundedgealphas) or nil
       copy.valuehalocolor = series.valuehalocolor
       copy.valuehalowidth = series.valuehalowidth or 2.5
       copy.valuehaloalpha = series.valuehaloalpha or 1

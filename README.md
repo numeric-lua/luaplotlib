@@ -731,12 +731,13 @@ fig:hist(values, {
   hatches = { "/", false, "|", "none", "+" },
   linestyles = { "solid", "dashed", "dotted" },
   alpha = per_bin_alphas,
-  edgealphas = per_bin_edge_alphas,
+  edgealpha = 0.65, edgealphas = per_bin_edge_alphas,
 })
 ```
 
 `hatches` accepts a pattern, `false`, or `"none"` per bin. All per-bin options
-require `histtype = "bar"`.
+require `histtype = "bar"`; scalar `edgealpha` is a fallback for the outline
+opacity.
 
 Histogram bins can show value labels:
 
@@ -889,6 +890,7 @@ fig:polar_bar(theta, r, {
   valuebackgroundedgewidth = 1, valuebackgroundedgealpha = 0.75,
   valuebackgroundedgecolors = per_bar_bg_edges,
   valuebackgroundedgewidths = per_bar_bg_edge_widths,
+  valuebackgroundedgealphas = per_bar_bg_edge_alphas,
   valuehalocolors = per_bar_halo_colors,
   valuehalowidths = per_bar_halo_widths,
   valuehaloalphas = per_bar_halo_alphas,
@@ -910,7 +912,8 @@ Polar bar outlines and labels can also vary per bar:
 fig:polar_bar(theta, r, {
   show_values = true,
   linestyles = { "solid", "dashed", "dotted" },
-  edgealphas = per_bar_edge_alphas,
+  edgealpha = 0.85, edgealphas = per_bar_edge_alphas,
+  valuebackgroundedgealphas = per_bar_bg_edge_alphas,
   valuecolors = per_bar_label_colors,
   valuealpha = 0.9, valueoffset = 2,
 })
@@ -1311,7 +1314,8 @@ Bar and barh value labels accept `valuehalocolor`/`valuehalowidth`/
 `valuehaloalpha` and per-bar `valuehalocolors`/`valuehalowidths` text halos.
 
 `barh` accepts the same per-bar `hatches`, `linestyles`, `alphas`,
-`edgealphas`, and `valuecolors` lists.
+`edgealphas`, `valuebackgroundedgealphas`, and `valuecolors` lists.
+`edgealpha` provides a scalar fallback for bar/barh/hist/polar-bar outlines.
 
 Broken horizontal bars accept per-range fills and outlines:
 

@@ -30,7 +30,7 @@ fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   hatches = { "/", false, ".", "none" },
   linestyles = { "solid", "dashed", "dotted", "solid" },
   alphas = { 0.5, 0.65, 0.8, 0.95 },
-  edgealphas = { 1, 0.8, 0.6, 1 },
+  edgealpha = 0.65,
   show_values = true,
   valuecolors = { "#1e3a8a", "#7c2d12", "#14532d", "#581c87" },
   valuerotation = 8,

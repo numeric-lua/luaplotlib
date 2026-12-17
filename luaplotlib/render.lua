@@ -2019,7 +2019,9 @@ local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
       local edge_width = series.valuebackgroundedgewidths and
         series.valuebackgroundedgewidths[bin_index] or
         series.valuebackgroundedgewidth or 1
-      local edge_alpha = series.valuebackgroundedgealpha or 1
+      local edge_alpha = series.valuebackgroundedgealphas and
+        series.valuebackgroundedgealphas[bin_index] or
+        series.valuebackgroundedgealpha or 1
       local edge_opacity = edge_alpha < 1 and
         string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
       bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
@@ -2124,7 +2126,7 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
           local point_fill_opacity = point_alpha < 1 and
             string.format(' fill-opacity="%s"', util.fmt(point_alpha)) or ""
           local point_edge_alpha = style.edgealphas and
-            style.edgealphas[i] or point_alpha
+            style.edgealphas[i] or style.edgealpha or point_alpha
           local point_stroke_opacity = point_edge_alpha < 1 and
             string.format(' stroke-opacity="%s"',
               util.fmt(point_edge_alpha)) or ""
@@ -2164,7 +2166,7 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
           local point_fill_opacity = point_alpha < 1 and
             string.format(' fill-opacity="%s"', util.fmt(point_alpha)) or ""
           local point_edge_alpha = style.edgealphas and
-            style.edgealphas[i] or point_alpha
+            style.edgealphas[i] or style.edgealpha or point_alpha
           local point_stroke_opacity = point_edge_alpha < 1 and
             string.format(' stroke-opacity="%s"',
               util.fmt(point_edge_alpha)) or ""
@@ -2307,7 +2309,7 @@ local function render_barh(series, map_x, map_y, baseline, buf)
     local point_fill_opacity = point_alpha < 1 and
       string.format(' fill-opacity="%s"', util.fmt(point_alpha)) or ""
     local point_edge_alpha = style.edgealphas and style.edgealphas[i] or
-      point_alpha
+      style.edgealpha or point_alpha
     local point_stroke_opacity = point_edge_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(point_edge_alpha)) or ""
     local point_style = style.linestyles and style.linestyles[i]
@@ -3369,7 +3371,7 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
     local point_fill_opacity = point_alpha < 1 and
       string.format(' fill-opacity="%s"', util.fmt(point_alpha)) or ""
     local point_edge_alpha = style.edgealphas and style.edgealphas[i] or
-      point_alpha
+      style.edgealpha or point_alpha
     local point_stroke_opacity = point_edge_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(point_edge_alpha)) or ""
     local point_style = style.linestyles and style.linestyles[i]

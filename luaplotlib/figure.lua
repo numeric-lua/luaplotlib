@@ -78,6 +78,7 @@ local POLAR_BAR_OPTIONS = {
   edgecolors = true,
   linewidth = true,
   linestyles = true,
+  edgealpha = true,
   edgealphas = true,
   show_values = true,
   valuecolor = true,
@@ -100,6 +101,7 @@ local POLAR_BAR_OPTIONS = {
   valuebackgroundedgecolor = true,
   valuebackgroundedgewidth = true,
   valuebackgroundedgealpha = true,
+  valuebackgroundedgealphas = true,
   valuebackgroundedgecolors = true,
   valuebackgroundedgewidths = true,
   valuehalocolor = true,
@@ -309,6 +311,7 @@ local HIST_OPTIONS = {
   hatches = true,
   colors = true,
   linestyles = true,
+  edgealpha = true,
   edgealphas = true,
   show_values = true,
   valuecolor = true,
@@ -334,6 +337,7 @@ local HIST_OPTIONS = {
   valuebackgroundedgecolor = true,
   valuebackgroundedgewidth = true,
   valuebackgroundedgealpha = true,
+  valuebackgroundedgealphas = true,
   valuebackgroundedgecolors = true,
   valuebackgroundedgewidths = true,
 }
@@ -404,6 +408,7 @@ local BAR_OPTIONS = {
   hatches = true,
   linestyles = true,
   alphas = true,
+  edgealpha = true,
   edgealphas = true,
   yerr = true,
   ecolor = true,
@@ -677,6 +682,7 @@ local BARH_OPTIONS = {
   hatches = true,
   linestyles = true,
   alphas = true,
+  edgealpha = true,
   edgealphas = true,
   alpha = true,
   edgecolor = true,
@@ -2485,6 +2491,10 @@ function Figure:polar_bar(theta, r, opts)
         "polar bar edgealphas[" .. index .. "]")
     end
   end
+  local edgealpha
+  if opts.edgealpha ~= nil then
+    edgealpha = util.check_alpha(opts.edgealpha, "polar bar edgealpha")
+  end
   local valuecolors
   if opts.valuecolors ~= nil then
     if type(opts.valuecolors) ~= "table" or #opts.valuecolors ~= #tv then
@@ -2511,6 +2521,7 @@ function Figure:polar_bar(theta, r, opts)
   style.alphas = alphas
   style.linestyles = linestyles
   style.edgealphas = edgealphas
+  style.edgealpha = edgealpha
 
   local show_values = opts.show_values == true
   if opts.show_values ~= nil then
@@ -2640,6 +2651,9 @@ function Figure:polar_bar(theta, r, opts)
   local valuebackgroundedgewidths = per_bar_array(
     opts.valuebackgroundedgewidths, "valuebackgroundedgewidths",
     function(value, name) return util.check_number(value, name, 0) end)
+  local valuebackgroundedgealphas = per_bar_array(
+    opts.valuebackgroundedgealphas, "valuebackgroundedgealphas",
+    util.check_alpha)
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
@@ -2671,6 +2685,7 @@ function Figure:polar_bar(theta, r, opts)
     valuebackgroundedgealpha = valuebackgroundedgealpha,
     valuebackgroundedgecolors = valuebackgroundedgecolors,
     valuebackgroundedgewidths = valuebackgroundedgewidths,
+    valuebackgroundedgealphas = valuebackgroundedgealphas,
     valuehalocolor = valuehalocolor,
     valuehalowidth = valuehalowidth,
     valuehaloalpha = valuehaloalpha,
@@ -4576,6 +4591,13 @@ function Figure:hist(values, opts)
         "hist edgealphas[" .. index .. "]")
     end
   end
+  local edgealpha
+  if opts.edgealpha ~= nil then
+    if histtype ~= "bar" then
+      fail("hist edgealpha requires histtype bar")
+    end
+    edgealpha = util.check_alpha(opts.edgealpha, "hist edgealpha")
+  end
   local show_values = opts.show_values == true
   if opts.show_values ~= nil then
     util.check_boolean(opts.show_values, "hist show_values")
@@ -4689,6 +4711,9 @@ function Figure:hist(values, opts)
   local valuebackgroundedgewidths = per_bin_array(
     opts.valuebackgroundedgewidths, "valuebackgroundedgewidths",
     function(value, name) return util.check_number(value, name, 0) end)
+  local valuebackgroundedgealphas = per_bin_array(
+    opts.valuebackgroundedgealphas, "valuebackgroundedgealphas",
+    util.check_alpha)
   local valuehalocolors = per_bin_array(opts.valuehalocolors,
     "valuehalocolors", util.check_color)
   local valuehalowidths = per_bin_array(opts.valuehalowidths,
@@ -4707,6 +4732,7 @@ function Figure:hist(values, opts)
   style.linestyles = linestyles
   style.alphas = alphas
   style.edgealphas = edgealphas
+  style.edgealpha = edgealpha
   style.edgecolors = edgecolors
 
   self._series[#self._series + 1] = {
@@ -4737,6 +4763,7 @@ function Figure:hist(values, opts)
     valuebackgroundedgealpha = valuebackgroundedgealpha,
     valuebackgroundedgecolors = valuebackgroundedgecolors,
     valuebackgroundedgewidths = valuebackgroundedgewidths,
+    valuebackgroundedgealphas = valuebackgroundedgealphas,
     valuehalocolor = valuehalocolor,
     valuehalowidth = valuehalowidth,
     valuehaloalpha = valuehaloalpha,
@@ -5558,6 +5585,10 @@ function Figure:bar(labels_or_x, values, opts, ...)
     util.check_alpha)
   local bar_edgealphas_series = parse_per_bar(opts.edgealphas,
     "bar edgealphas", util.check_alpha)
+  local bar_edgealpha
+  if opts.edgealpha ~= nil then
+    bar_edgealpha = util.check_alpha(opts.edgealpha, "bar edgealpha")
+  end
   local bar_valuecolors_series = parse_per_bar(opts.valuecolors,
     "bar valuecolors", util.check_color)
   local bar_valuehalocolors_series = parse_per_bar(opts.valuehalocolors,
@@ -5946,6 +5977,9 @@ function Figure:bar(labels_or_x, values, opts, ...)
     end
     if bar_edgealphas_series ~= nil then
       style.edgealphas = bar_edgealphas_series[i]
+    end
+    if bar_edgealpha ~= nil then
+      style.edgealpha = bar_edgealpha
     end
     if bar_valuecolors_series ~= nil then
       style.valuecolors = bar_valuecolors_series[i]
@@ -8060,6 +8094,10 @@ function Figure:barh(labels_or_y, values, opts)
   local barh_alphas = per_bar(opts.alphas, "barh alphas", util.check_alpha)
   local barh_edgealphas = per_bar(opts.edgealphas, "barh edgealphas",
     util.check_alpha)
+  local barh_edgealpha
+  if opts.edgealpha ~= nil then
+    barh_edgealpha = util.check_alpha(opts.edgealpha, "barh edgealpha")
+  end
   local barh_valuecolors = per_bar(opts.valuecolors, "barh valuecolors",
     util.check_color)
   local barh_valuehalocolors = per_bar(opts.valuehalocolors,
@@ -8116,7 +8154,8 @@ function Figure:barh(labels_or_y, values, opts)
       edgecolor = edgecolor, edgecolors = edgecolors,
       linewidth = linewidth, linewidths = linewidths, hatch = hatch,
       hatches = barh_hatches, linestyles = barh_linestyles,
-      alphas = barh_alphas, edgealphas = barh_edgealphas,
+      alphas = barh_alphas, edgealpha = barh_edgealpha,
+      edgealphas = barh_edgealphas,
       valuecolors = barh_valuecolors,
       valuehalocolor = valuehalocolor,
       valuehalowidth = valuehalowidth,
