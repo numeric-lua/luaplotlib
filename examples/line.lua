@@ -110,6 +110,7 @@ fig:grid(true, { minor = true })
 fig:legend({
   loc = "upper center",
   framealpha = 0.85,
+  frameedgealpha = 0.7,
   facecolor = "#f8fafc",
   edgecolor = "#94a3b8",
   borderpad = 11,

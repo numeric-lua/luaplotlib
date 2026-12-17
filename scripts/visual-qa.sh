@@ -788,7 +788,7 @@ grep -q 'data-labelspacing="14" data-columnspacing="24" data-handletextpad="12" 
   "$LINE" || fail "$LINE should expose legend spacing controls"
 grep -q 'fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8"' "$LINE" ||
   fail "$LINE should style its legend frame"
-grep -q 'class="legend-frame"[^>]*stroke="#94a3b8" stroke-width="2"' "$LINE" ||
+grep -q 'class="legend-frame"[^>]*stroke="#94a3b8" stroke-width="2" stroke-opacity="0.7"' "$LINE" ||
   fail "$LINE should use a two-pixel legend frame"
 grep -q 'font-size="13" fill="#7f1d1d" fill-opacity="0.85" font-weight="bold"' "$LINE" ||
   fail "$LINE should style its legend labels"
@@ -2212,12 +2212,14 @@ pie_pct_bg_colors=$(grep -o 'class="pie-percent-background"[^>]*fill="[^"]*"' "$
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$pie_pct_bg_colors" -ge 3 ] ||
   fail "$PIE_EXPLODE should vary percentage background colors"
-grep -q 'class="pie-shadow"[^>]*fill="#0f172a" fill-opacity="0.2" stroke="#020617" stroke-width="1"' "$PIE_EXPLODE" ||
+grep -q 'class="pie-shadow"[^>]*fill="#0f172a" fill-opacity="0.2" stroke="#020617" stroke-width="1" stroke-opacity="0.6"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should style its shadows"
 pie_shadow_colors=$(grep -o 'class="pie-shadow"[^>]*fill="[^"]*"' "$PIE_EXPLODE" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$pie_shadow_colors" -ge 3 ] ||
   fail "$PIE_EXPLODE should vary shadow colors"
+grep -q 'class="pie-shadow"[^>]*stroke="#0f172a" stroke-width="4" stroke-opacity="0.9"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should vary shadow edge alpha"
 grep -q 'data-explode="0.12"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should shift its largest slice"
 pie_percent=$(grep -o 'class="pie-percent"' "$PIE_EXPLODE" | wc -l |

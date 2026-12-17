@@ -3214,11 +3214,15 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
     elseif opts.framelinestyle == "dotted" then
       frame_dash = ' stroke-dasharray="2 3"'
     end
+    local frame_edge_opacity = (opts.frameedgealpha or 1) < 1 and
+      string.format(' stroke-opacity="%s"',
+        util.fmt(opts.frameedgealpha)) or ""
     buf[#buf + 1] = string.format(
-      '   <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s/>',
+      '   <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s/>',
       util.fmt(x), util.fmt(y), util.fmt(plan.width), util.fmt(plan.height),
       util.fmt(opts.framecorner or 3), facecolor, util.fmt(framealpha),
-      edgecolor, util.fmt(opts.framelinewidth or 1), frame_dash)
+      edgecolor, util.fmt(opts.framelinewidth or 1), frame_dash,
+      frame_edge_opacity)
   end
   if opts.title then
     local border = plan.borderpad or 8
@@ -3898,6 +3902,7 @@ function M.to_scene(figure)
       loc = opts.loc or "upper right",
       frame = opts.frame ~= false,
       framealpha = opts.framealpha or 0.92,
+      frameedgealpha = opts.frameedgealpha or 1,
       facecolor = opts.facecolor or "#ffffff",
       edgecolor = opts.edgecolor or "#bbbbbb",
       borderpad = opts.borderpad or 8,

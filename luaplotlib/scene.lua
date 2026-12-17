@@ -505,6 +505,7 @@ function M.from_figure(figure)
       loc = opts.loc or "upper right",
       frame = opts.frame ~= false,
       framealpha = opts.framealpha or 0.92,
+      frameedgealpha = opts.frameedgealpha or 1,
       facecolor = opts.facecolor or "#ffffff",
       edgecolor = opts.edgecolor or "#bbbbbb",
       borderpad = opts.borderpad or 8,
@@ -642,10 +643,15 @@ function M.from_figure(figure)
         copy_array(figure._pie.shadow_alphas) or nil,
       shadow_offsets = figure._pie.shadow_offsets and
         copy_array(figure._pie.shadow_offsets) or nil,
+      shadow_edgecolor = figure._pie.shadow_edgecolor,
+      shadow_edgewidth = figure._pie.shadow_edgewidth or 0,
+      shadow_edgealpha = figure._pie.shadow_edgealpha or 1,
       shadow_edgecolors = figure._pie.shadow_edgecolors and
         copy_array(figure._pie.shadow_edgecolors) or nil,
       shadow_edgewidths = figure._pie.shadow_edgewidths and
         copy_array(figure._pie.shadow_edgewidths) or nil,
+      shadow_edgealphas = figure._pie.shadow_edgealphas and
+        copy_array(figure._pie.shadow_edgealphas) or nil,
       edgecolor = figure._pie.edgecolor or "#ffffff",
       edgecolors = figure._pie.edgecolors and
         copy_array(figure._pie.edgecolors) or nil,

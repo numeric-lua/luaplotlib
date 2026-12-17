@@ -130,7 +130,10 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `shadow_colors` | one shadow color per slice | `shadow_color` |
 | `shadow_alphas` | one opacity per slice | `shadow_alpha` |
 | `shadow_offsets` | one `{dx, dy}` per slice | `shadow_dx`/`shadow_dy` |
-| `shadow_edgecolors` | one outline color per slice | no outline |
+| `shadow_edgecolor` | color string | no outline |
+| `shadow_edgewidth` | number ≥ 0 | `0` |
+| `shadow_edgealpha` | number in [0, 1] | `1` |
+| `shadow_edgecolors` | one outline color per slice | `shadow_edgecolor` |
 | `shadow_edgewidths` | one outline width per slice | `0` |
 | `alpha` | number or one value per slice in [0, 1] | `1` |
 | `edgecolor` | color string | `#ffffff` |
@@ -226,7 +229,9 @@ fraction of the radius along its mid-angle, and `shadow` draws an offset wedge
 behind each slice. `shadow` may provide one boolean per slice;
 `shadow_color`, `shadow_alpha`, `shadow_dx`, and `shadow_dy` control that
 offset copy; their plural array forms apply one value per slice, and
-`shadow_edgecolors`/`shadow_edgewidths` outline the shadows. Scenes export `shadows`, `shadow_color`, `shadow_alpha`,
+`shadow_edgecolors`/`shadow_edgewidths`/`shadow_edgealphas` outline the
+shadows, with scalar `shadow_edgecolor`/`shadow_edgewidth`/`shadow_edgealpha`
+fallbacks. Scenes export `shadows`, `shadow_color`, `shadow_alpha`,
 `shadow_dx`, and `shadow_dy`. Exploded
 wedges keep their labels, leader lines, and percentage text attached to the
 shifted slice. `edgecolor`/`edgecolors` and `linewidth` style wedge outlines,
@@ -1927,6 +1932,7 @@ No options are required.
 | `loc` | corners, edge centers, `"center"`, or `"best"` | `"upper right"` |
 | `frame` | boolean | `true` |
 | `framealpha` | number in [0, 1] | `0.92` |
+| `frameedgealpha` | number in [0, 1] | `1` |
 | `facecolor` | color string | `#ffffff` |
 | `edgecolor` | color string | `#bbbbbb` |
 | `borderpad` | number ≥ 0 | `8` |
@@ -1969,7 +1975,8 @@ No options are required.
 
 The accepted locations are the four corners, `"upper center"`,
 `"lower center"`, `"center left"`, `"center right"`, `"center"`, and `"best"`.
-`framealpha`, `facecolor`, and `edgecolor` style the frame independently;
+`framealpha`, `frameedgealpha`, `facecolor`, and `edgecolor` style the frame
+independently;
 `framelinestyle`/`framecorner` style its border. `handleedgewidth` and
 `handleedgealpha` style swatch outlines independently from `handlealpha`.
 `title_background*` draw an optional title box with independent fill, opacity,

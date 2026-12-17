@@ -117,6 +117,9 @@
   `linestyle`, and `linejoin`.
 - `fig:legend` accepts per-entry `handlemarkers`, `handlemarkerangles`,
   `handlelinestyles`, `handlemarkerfillalphas`, and `handleedgelinestyles`.
+- `fig:pie` shadows accept `shadow_edgecolor`, `shadow_edgewidth`,
+  `shadow_edgealpha`, and `shadow_edgealphas`; `fig:legend` accepts
+  `frameedgealpha`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

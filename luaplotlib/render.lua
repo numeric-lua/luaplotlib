@@ -804,11 +804,15 @@ local function render_legend(fig, geom, buf)
     elseif opts.framelinestyle == "dotted" then
       frame_dash = ' stroke-dasharray="2 3"'
     end
+    local frame_edge_opacity = (opts.frameedgealpha or 1) < 1 and
+      string.format(' stroke-opacity="%s"',
+        util.fmt(opts.frameedgealpha)) or ""
     buf[#buf + 1] = string.format(
-      '  <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s/>',
+      '  <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s/>',
       util.fmt(x), util.fmt(y), util.fmt(box_width), util.fmt(box_height),
       util.fmt(opts.framecorner or 3), facecolor, util.fmt(framealpha),
-      edgecolor, util.fmt(opts.framelinewidth or 1), frame_dash)
+      edgecolor, util.fmt(opts.framelinewidth or 1), frame_dash,
+      frame_edge_opacity)
   end
   if opts.title then
     local title_x, title_anchor = x + border, "start"
@@ -3755,13 +3759,18 @@ function M.to_pie_svg(fig)
           pie.shadow_alpha or 0.18
         local shadow_stroke = ""
         local shadow_edge = pie.shadow_edgecolors and
-          pie.shadow_edgecolors[index]
+          pie.shadow_edgecolors[index] or pie.shadow_edgecolor
         local shadow_width = pie.shadow_edgewidths and
-          pie.shadow_edgewidths[index] or 0
+          pie.shadow_edgewidths[index] or pie.shadow_edgewidth or 0
         if shadow_edge ~= nil and shadow_width > 0 then
+          local shadow_edge_alpha = pie.shadow_edgealphas and
+            pie.shadow_edgealphas[index] or pie.shadow_edgealpha or 1
+          local shadow_edge_opacity = shadow_edge_alpha < 1 and
+            string.format(' stroke-opacity="%s"',
+              util.fmt(shadow_edge_alpha)) or ""
           shadow_stroke = string.format(
-            ' stroke="%s" stroke-width="%s"', shadow_edge,
-            util.fmt(shadow_width))
+            ' stroke="%s" stroke-width="%s"%s', shadow_edge,
+            util.fmt(shadow_width), shadow_edge_opacity)
         end
         add(string.format('  <path class="pie-shadow" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" fill-opacity="%s"%s/>',
           util.fmt(slice_cx + dx), util.fmt(slice_cy + dy),

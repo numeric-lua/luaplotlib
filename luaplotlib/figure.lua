@@ -583,8 +583,12 @@ local PIE_OPTIONS = {
   shadow_colors = true,
   shadow_alphas = true,
   shadow_offsets = true,
+  shadow_edgecolor = true,
+  shadow_edgewidth = true,
+  shadow_edgealpha = true,
   shadow_edgecolors = true,
   shadow_edgewidths = true,
+  shadow_edgealphas = true,
   edgecolor = true,
   edgecolors = true,
   linewidth = true,
@@ -7050,6 +7054,21 @@ function Figure:pie(values, opts)
     end
     return out
   end
+  local shadow_edgecolor
+  if opts.shadow_edgecolor ~= nil then
+    shadow_edgecolor = util.check_color(opts.shadow_edgecolor,
+      "pie shadow_edgecolor")
+  end
+  local shadow_edgewidth = 0
+  if opts.shadow_edgewidth ~= nil then
+    shadow_edgewidth = util.check_number(opts.shadow_edgewidth,
+      "pie shadow_edgewidth", 0)
+  end
+  local shadow_edgealpha = 1
+  if opts.shadow_edgealpha ~= nil then
+    shadow_edgealpha = util.check_alpha(opts.shadow_edgealpha,
+      "pie shadow_edgealpha")
+  end
   local shadow_colors = shadow_array(opts.shadow_colors, "shadow_colors",
     util.check_color)
   local shadow_alphas = shadow_array(opts.shadow_alphas, "shadow_alphas",
@@ -7068,6 +7087,8 @@ function Figure:pie(values, opts)
     "shadow_edgewidths", function(value, name)
       return util.check_number(value, name, 0)
     end)
+  local shadow_edgealphas = shadow_array(opts.shadow_edgealphas,
+    "shadow_edgealphas", util.check_alpha)
   local edgecolor = opts.edgecolor and
     util.check_color(opts.edgecolor, "pie edgecolor") or "#ffffff"
   local edgecolors
@@ -7598,8 +7619,12 @@ function Figure:pie(values, opts)
     shadow_color = shadow_color, shadow_alpha = shadow_alpha,
     shadow_dx = shadow_dx, shadow_dy = shadow_dy,
     shadow_colors = shadow_colors, shadow_alphas = shadow_alphas,
-    shadow_offsets = shadow_offsets, shadow_edgecolors = shadow_edgecolors,
+    shadow_offsets = shadow_offsets,
+    shadow_edgecolor = shadow_edgecolor, shadow_edgewidth = shadow_edgewidth,
+    shadow_edgealpha = shadow_edgealpha,
+    shadow_edgecolors = shadow_edgecolors,
     shadow_edgewidths = shadow_edgewidths,
+    shadow_edgealphas = shadow_edgealphas,
     edgecolor = edgecolor, edgecolors = edgecolors,
     linewidth = linewidth, linewidths = linewidths, hatches = hatches,
     labelsize = labelsize, labelsizes = labelsizes,
@@ -11347,6 +11372,7 @@ function Figure:legend(opts)
       loc = true,
       frame = true,
       framealpha = true,
+      frameedgealpha = true,
       facecolor = true,
       edgecolor = true,
       borderpad = true,
@@ -11443,6 +11469,11 @@ function Figure:legend(opts)
     local framealpha = self._legend_opts.framealpha or 0.92
     if opts.framealpha ~= nil then
       framealpha = util.check_alpha(opts.framealpha, "legend framealpha")
+    end
+    local frameedgealpha = self._legend_opts.frameedgealpha or 1
+    if opts.frameedgealpha ~= nil then
+      frameedgealpha = util.check_alpha(opts.frameedgealpha,
+        "legend frameedgealpha")
     end
     local facecolor = self._legend_opts.facecolor or "#ffffff"
     if opts.facecolor ~= nil then
@@ -11816,6 +11847,7 @@ function Figure:legend(opts)
       loc = opts.loc or self._legend_opts.loc,
       frame = opts.frame == nil and self._legend_opts.frame or opts.frame,
       framealpha = framealpha,
+      frameedgealpha = frameedgealpha,
       facecolor = facecolor,
       edgecolor = edgecolor,
       borderpad = borderpad,
