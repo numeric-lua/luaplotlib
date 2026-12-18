@@ -11489,7 +11489,9 @@ function Figure:grid(enabled, opts)
       zorder = true, minor_color = true, minor_linewidth = true,
       minor_linestyle = true, minor_alpha = true,
       xcolor = true, ycolor = true, xalpha = true, yalpha = true,
-      capstyle = true }, "grid")
+      capstyle = true, minor_xcolor = true, minor_ycolor = true,
+      minor_xalpha = true, minor_yalpha = true,
+      minor_capstyle = true }, "grid")
     if opts.axis ~= nil then
       if opts.axis ~= "x" and opts.axis ~= "y" and opts.axis ~= "both" then
         fail("grid axis must be x, y, or both")
@@ -11561,6 +11563,30 @@ function Figure:grid(enabled, opts)
         fail("grid capstyle must be round, butt, or square")
       end
       self._grid_opts.capstyle = opts.capstyle
+    end
+    if opts.minor_xcolor ~= nil then
+      self._grid_opts.minor_xcolor = util.check_color(opts.minor_xcolor,
+        "grid minor_xcolor")
+    end
+    if opts.minor_ycolor ~= nil then
+      self._grid_opts.minor_ycolor = util.check_color(opts.minor_ycolor,
+        "grid minor_ycolor")
+    end
+    if opts.minor_xalpha ~= nil then
+      self._grid_opts.minor_xalpha = util.check_alpha(opts.minor_xalpha,
+        "grid minor_xalpha")
+    end
+    if opts.minor_yalpha ~= nil then
+      self._grid_opts.minor_yalpha = util.check_alpha(opts.minor_yalpha,
+        "grid minor_yalpha")
+    end
+    if opts.minor_capstyle ~= nil then
+      if opts.minor_capstyle ~= "round" and
+          opts.minor_capstyle ~= "butt" and
+          opts.minor_capstyle ~= "square" then
+        fail("grid minor_capstyle must be round, butt, or square")
+      end
+      self._grid_opts.minor_capstyle = opts.minor_capstyle
     end
   end
   self._grid = enabled

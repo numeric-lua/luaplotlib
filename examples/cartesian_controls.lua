@@ -100,6 +100,9 @@ fig:grid(true, {
   minor_linewidth = 0.6,
   minor_linestyle = "dotted",
   minor_alpha = 0.4,
+  minor_xcolor = "#f1f5f9", minor_ycolor = "#e2e8f0",
+  minor_xalpha = 0.2, minor_yalpha = 0.35,
+  minor_capstyle = "square",
 })
 fig:minorticks(true)
 fig:legend({ loc = "upper right", ncol = 2 })

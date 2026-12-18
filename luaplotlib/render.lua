@@ -4342,13 +4342,32 @@ function M.to_svg(fig)
       end
       return attrs
     end
+    local function minor_axis_attrs(axis)
+      local attrs = ""
+      local color = grid_opts["minor_" .. axis .. "color"] or
+        grid_opts[axis .. "color"]
+      if color ~= nil then
+        attrs = attrs .. ' stroke="' .. color .. '"'
+      end
+      local alpha = grid_opts["minor_" .. axis .. "alpha"] or
+        grid_opts[axis .. "alpha"]
+      if alpha ~= nil then
+        attrs = attrs .. ' stroke-opacity="' .. util.fmt(alpha) .. '"'
+      end
+      return attrs
+    end
     local cap_attr = grid_opts.capstyle ~= nil and
       (' stroke-linecap="' .. grid_opts.capstyle .. '"') or ""
+    local minor_cap_value = grid_opts.minor_capstyle or grid_opts.capstyle
+    local minor_cap_attr = minor_cap_value ~= nil and
+      (' stroke-linecap="' .. minor_cap_value .. '"') or ""
     add('  <g class="grid" stroke="' .. major.color ..
       '" stroke-width="' .. util.fmt(major.linewidth) .. '"' ..
       dash_for(major) .. opacity_for(major) .. cap_attr .. '>')
     local grid_axis = major.axis
     local x_attrs, y_attrs = axis_attrs("x"), axis_attrs("y")
+    local minor_x_attrs = minor_axis_attrs("x")
+    local minor_y_attrs = minor_axis_attrs("y")
     if grid_axis ~= "y" then
       for _, tick in ipairs(x_display) do
         local x = map_x(tick.value)
@@ -4369,13 +4388,13 @@ function M.to_svg(fig)
     if grid_opts.minor then
       add('  <g class="grid-minor" stroke="' .. minor.color ..
         '" stroke-width="' .. util.fmt(minor.linewidth) .. '"' ..
-        dash_for(minor) .. opacity_for(minor) .. cap_attr .. '>')
+        dash_for(minor) .. opacity_for(minor) .. minor_cap_attr .. '>')
       if grid_axis ~= "y" then
         for _, value in ipairs(x_minor) do
           local x = map_x(value)
           printf('   <line class="minor-grid-line" x1="%s" y1="%s" x2="%s" y2="%s"%s/>',
             util.fmt(x), util.fmt(geom.top), util.fmt(x),
-            util.fmt(geom.bottom), x_attrs)
+            util.fmt(geom.bottom), minor_x_attrs)
         end
       end
       if grid_axis ~= "x" then
@@ -4383,7 +4402,7 @@ function M.to_svg(fig)
           local y = map_y(value)
           printf('   <line class="minor-grid-line" x1="%s" y1="%s" x2="%s" y2="%s"%s/>',
             util.fmt(geom.left), util.fmt(y), util.fmt(geom.right),
-            util.fmt(y), y_attrs)
+            util.fmt(y), minor_y_attrs)
         end
       end
       add('  </g>')

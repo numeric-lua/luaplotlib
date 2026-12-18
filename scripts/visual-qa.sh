@@ -1442,8 +1442,10 @@ grep -q '<g class="grid" stroke="#cbd5e1" stroke-width="1" stroke-opacity="0.75"
   "$CONTROLS" || fail "$CONTROLS has no custom-opacity major grid"
 grep -q '<line[^>]*stroke="#94a3b8" stroke-opacity="0.55"' "$CONTROLS" ||
   fail "$CONTROLS should style x grid lines"
-grep -q '<g class="grid-minor" stroke="#e2e8f0" stroke-width="0.6" stroke-dasharray="2 3" stroke-opacity="0.4" stroke-linecap="round">' \
+grep -q '<g class="grid-minor" stroke="#e2e8f0" stroke-width="0.6" stroke-dasharray="2 3" stroke-opacity="0.4" stroke-linecap="square">' \
   "$CONTROLS" || fail "$CONTROLS has no independently styled minor grid"
+grep -q 'class="minor-grid-line"[^>]*stroke="#f1f5f9" stroke-opacity="0.2"' "$CONTROLS" ||
+  fail "$CONTROLS should style minor x grid lines"
 grep -E 'class="reference"' "$CONTROLS" | head -1 | awk '
   {
     if (!match($0, /x1="[^"]*"/)) exit 1

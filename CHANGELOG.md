@@ -136,6 +136,8 @@
   `r_tick_haloalpha`.
 - `fig:grid` accepts directional `xcolor`, `ycolor`, `xalpha`, `yalpha`, and
   `capstyle`.
+- `fig:grid` minor lines accept `minor_xcolor`, `minor_ycolor`, `minor_xalpha`,
+  `minor_yalpha`, and `minor_capstyle`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

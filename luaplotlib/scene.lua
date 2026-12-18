@@ -501,6 +501,12 @@ function M.from_figure(figure)
         linewidth = minor.linewidth,
         linestyle = minor.linestyle,
         alpha = minor.alpha,
+        xcolor = figure._grid_opts.minor_xcolor or figure._grid_opts.xcolor,
+        ycolor = figure._grid_opts.minor_ycolor or figure._grid_opts.ycolor,
+        xalpha = figure._grid_opts.minor_xalpha or figure._grid_opts.xalpha,
+        yalpha = figure._grid_opts.minor_yalpha or figure._grid_opts.yalpha,
+        capstyle = figure._grid_opts.minor_capstyle or
+          figure._grid_opts.capstyle,
       }
     end
   end

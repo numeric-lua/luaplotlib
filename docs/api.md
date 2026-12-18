@@ -1917,9 +1917,13 @@ its opacity. Override them independently with `minor_color`,
 `minor_linewidth`, `minor_linestyle`, and `minor_alpha`; the minor style still
 requires `minor = true` to draw. `xcolor`/`ycolor` and `xalpha`/`yalpha`
 override the grid strokes per direction, and `capstyle` accepts
-`"round"`, `"butt"`, or `"square"`. `to_scene()` exports resolved `grid_style`
-(including the directional overrides and `capstyle`) and, when the minor grid
-is enabled, `minor_grid_style` objects with color, width, style, and alpha.
+`"round"`, `"butt"`, or `"square"`. Minor lines accept independent directional
+overrides through `minor_xcolor`/`minor_ycolor`, `minor_xalpha`/`minor_yalpha`,
+and `minor_capstyle`, falling back to the major directional settings when
+omitted. `to_scene()` exports resolved `grid_style` (including directional
+overrides and `capstyle`) and, when the minor grid is enabled,
+`minor_grid_style` objects with color, width, style, alpha, directional
+overrides, and cap style.
 
 ### `fig:minorticks([enabled[, opts]])`
 
