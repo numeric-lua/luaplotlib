@@ -2024,8 +2024,17 @@ local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
         series.valuebackgroundedgealpha or 1
       local edge_opacity = edge_alpha < 1 and
         string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-      bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
-        edge_color, util.fmt(edge_width), edge_opacity)
+      local edge_style = series.valuebackgroundlinestyles and
+        series.valuebackgroundlinestyles[bin_index] or
+        series.valuebackgroundlinestyle
+      local edge_dash = ""
+      if edge_style == "dashed" then
+        edge_dash = ' stroke-dasharray="6 4"'
+      elseif edge_style == "dotted" then
+        edge_dash = ' stroke-dasharray="2 3"'
+      end
+      bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+        edge_color, util.fmt(edge_width), edge_opacity, edge_dash)
     end
     buf[#buf + 1] = string.format(
       '   <rect class="hist-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
@@ -2267,8 +2276,17 @@ local function bar_value_background(series, label, x, y, fontsize, anchor,
       series.style.valuebackgroundedgealpha or 1
     local edge_opacity = edge_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-    bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
-      edge_color, util.fmt(edge_width), edge_opacity)
+    local edge_style = series.style.valuebackgroundlinestyles and
+      series.style.valuebackgroundlinestyles[entry_index] or
+      series.style.valuebackgroundlinestyle
+    local edge_dash = ""
+    if edge_style == "dashed" then
+      edge_dash = ' stroke-dasharray="6 4"'
+    elseif edge_style == "dotted" then
+      edge_dash = ' stroke-dasharray="2 3"'
+    end
+    bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+      edge_color, util.fmt(edge_width), edge_opacity, edge_dash)
   end
   buf[#buf + 1] = string.format(
     '   <rect class="%s-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',

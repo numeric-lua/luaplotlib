@@ -140,6 +140,8 @@
   `minor_yalpha`, and `minor_capstyle`.
 - `fig:polar_bar` accepts scalar `linestyle` and `linejoin`; `fig:hist` accepts
   scalar `linestyle`, `linejoin`, and `linecap`.
+- `fig:bar`, `fig:barh`, `fig:hist`, and `fig:polar_bar` accept
+  `valuebackgroundlinestyle` and `valuebackgroundlinestyles`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

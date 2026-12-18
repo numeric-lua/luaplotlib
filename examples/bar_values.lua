@@ -46,6 +46,8 @@ fig:bar({ 1, 2, 3, 4 }, { 3.2, 4.8, 2.6, 5.4 }, {
   valuebackgroundpads = { 4, 5, 6, 7 },
   valuebackgroundcorners = { 4, 5, 6, 7 },
   valuebackgroundedgealphas = { 0.75, 0.65, 0.55, 0.45 },
+  valuebackgroundlinestyle = "solid",
+  valuebackgroundlinestyles = { "solid", "dashed", "dotted", "solid" },
   hatches = { "/", false, ".", false },
   linestyles = { "solid", "dashed", "dotted", "solid" },
   alphas = { 0.45, 0.65, 0.8, 0.95 },

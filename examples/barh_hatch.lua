@@ -48,6 +48,7 @@ fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   valuebackgroundpads = { 4, 5, 6, 7 },
   valuebackgroundcorners = { 4, 5, 6, 7 },
   valuebackgroundedgealphas = { 0.75, 0.65, 0.55, 0.45 },
+  valuebackgroundlinestyle = "dashed",
   height = { 0.5, 0.8, 0.6, 0.9 },
   left = { 0, 0.5, 1, 0.2 },
   align = "edge",

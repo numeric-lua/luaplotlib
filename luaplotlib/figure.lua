@@ -106,6 +106,8 @@ local POLAR_BAR_OPTIONS = {
   valuebackgroundedgealphas = true,
   valuebackgroundedgecolors = true,
   valuebackgroundedgewidths = true,
+  valuebackgroundlinestyle = true,
+  valuebackgroundlinestyles = true,
   valuehalocolor = true,
   valuehalowidth = true,
   valuehaloalpha = true,
@@ -345,6 +347,8 @@ local HIST_OPTIONS = {
   valuebackgroundedgealphas = true,
   valuebackgroundedgecolors = true,
   valuebackgroundedgewidths = true,
+  valuebackgroundlinestyle = true,
+  valuebackgroundlinestyles = true,
 }
 
 local HIST2D_OPTIONS = {
@@ -402,6 +406,8 @@ local BAR_OPTIONS = {
   valuebackgroundedgealphas = true,
   valuebackgroundedgecolors = true,
   valuebackgroundedgewidths = true,
+  valuebackgroundlinestyle = true,
+  valuebackgroundlinestyles = true,
   valuehalocolor = true,
   valuehalowidth = true,
   valuehaloalpha = true,
@@ -718,6 +724,8 @@ local BARH_OPTIONS = {
   valuebackgroundedgealphas = true,
   valuebackgroundedgecolors = true,
   valuebackgroundedgewidths = true,
+  valuebackgroundlinestyle = true,
+  valuebackgroundlinestyles = true,
   valuehalocolor = true,
   valuehalowidth = true,
   valuehaloalpha = true,
@@ -2614,6 +2622,12 @@ function Figure:polar_bar(theta, r, opts)
     valuebackgroundedgewidth = util.check_number(
       opts.valuebackgroundedgewidth, "polar bar valuebackgroundedgewidth", 0)
   end
+  local valuebackgroundlinestyle = opts.valuebackgroundlinestyle or "solid"
+  if valuebackgroundlinestyle ~= "solid" and
+      valuebackgroundlinestyle ~= "dashed" and
+      valuebackgroundlinestyle ~= "dotted" then
+    fail("polar bar valuebackgroundlinestyle must be solid, dashed, or dotted")
+  end
   local valuebackgroundedgealpha = 1
   if opts.valuebackgroundedgealpha ~= nil then
     valuebackgroundedgealpha = util.check_alpha(
@@ -2677,6 +2691,14 @@ function Figure:polar_bar(theta, r, opts)
   local valuebackgroundedgealphas = per_bar_array(
     opts.valuebackgroundedgealphas, "valuebackgroundedgealphas",
     util.check_alpha)
+  local valuebackgroundlinestyles = per_bar_array(
+    opts.valuebackgroundlinestyles, "valuebackgroundlinestyles",
+    function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
+      end
+      return value
+    end)
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
@@ -2709,6 +2731,8 @@ function Figure:polar_bar(theta, r, opts)
     valuebackgroundedgecolors = valuebackgroundedgecolors,
     valuebackgroundedgewidths = valuebackgroundedgewidths,
     valuebackgroundedgealphas = valuebackgroundedgealphas,
+    valuebackgroundlinestyle = valuebackgroundlinestyle,
+    valuebackgroundlinestyles = valuebackgroundlinestyles,
     valuehalocolor = valuehalocolor,
     valuehalowidth = valuehalowidth,
     valuehaloalpha = valuehaloalpha,
@@ -4697,6 +4721,12 @@ function Figure:hist(values, opts)
     valuebackgroundedgewidth = util.check_number(
       opts.valuebackgroundedgewidth, "hist valuebackgroundedgewidth", 0)
   end
+  local valuebackgroundlinestyle = opts.valuebackgroundlinestyle or "solid"
+  if valuebackgroundlinestyle ~= "solid" and
+      valuebackgroundlinestyle ~= "dashed" and
+      valuebackgroundlinestyle ~= "dotted" then
+    fail("hist valuebackgroundlinestyle must be solid, dashed, or dotted")
+  end
   local valuebackgroundedgealpha = 1
   if opts.valuebackgroundedgealpha ~= nil then
     valuebackgroundedgealpha = util.check_alpha(
@@ -4752,6 +4782,14 @@ function Figure:hist(values, opts)
   local valuebackgroundedgealphas = per_bin_array(
     opts.valuebackgroundedgealphas, "valuebackgroundedgealphas",
     util.check_alpha)
+  local valuebackgroundlinestyles = per_bin_array(
+    opts.valuebackgroundlinestyles, "valuebackgroundlinestyles",
+    function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
+      end
+      return value
+    end)
   local valuehalocolors = per_bin_array(opts.valuehalocolors,
     "valuehalocolors", util.check_color)
   local valuehalowidths = per_bin_array(opts.valuehalowidths,
@@ -4805,6 +4843,8 @@ function Figure:hist(values, opts)
     valuebackgroundedgecolors = valuebackgroundedgecolors,
     valuebackgroundedgewidths = valuebackgroundedgewidths,
     valuebackgroundedgealphas = valuebackgroundedgealphas,
+    valuebackgroundlinestyle = valuebackgroundlinestyle,
+    valuebackgroundlinestyles = valuebackgroundlinestyles,
     valuehalocolor = valuehalocolor,
     valuehalowidth = valuehalowidth,
     valuehaloalpha = valuehaloalpha,
@@ -5667,6 +5707,14 @@ function Figure:bar(labels_or_x, values, opts, ...)
   local bar_valuebackgroundedgealphas_series = parse_per_bar(
     opts.valuebackgroundedgealphas, "bar valuebackgroundedgealphas",
     util.check_alpha)
+  local bar_valuebackgroundlinestyles_series = parse_per_bar(
+    opts.valuebackgroundlinestyles, "bar valuebackgroundlinestyles",
+    function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
+      end
+      return value
+    end)
 
   local bar_colors_series = nil
   if opts.bar_colors ~= nil then
@@ -5814,6 +5862,12 @@ function Figure:bar(labels_or_x, values, opts, ...)
   if opts.valuebackgroundedgealpha ~= nil then
     valuebackgroundedgealpha = util.check_alpha(
       opts.valuebackgroundedgealpha, "bar valuebackgroundedgealpha")
+  end
+  local valuebackgroundlinestyle = opts.valuebackgroundlinestyle or "solid"
+  if valuebackgroundlinestyle ~= "solid" and
+      valuebackgroundlinestyle ~= "dashed" and
+      valuebackgroundlinestyle ~= "dotted" then
+    fail("bar valuebackgroundlinestyle must be solid, dashed, or dotted")
   end
   local valuehalocolor
   if opts.valuehalocolor ~= nil then
@@ -6077,6 +6131,9 @@ function Figure:bar(labels_or_x, values, opts, ...)
       bar_valuebackgroundcorners_series[i] or nil
     style.valuebackgroundedgealphas = bar_valuebackgroundedgealphas_series and
       bar_valuebackgroundedgealphas_series[i] or nil
+    style.valuebackgroundlinestyle = valuebackgroundlinestyle
+    style.valuebackgroundlinestyles = bar_valuebackgroundlinestyles_series and
+      bar_valuebackgroundlinestyles_series[i] or nil
     styles[i] = style
   end
 
@@ -8010,6 +8067,12 @@ function Figure:barh(labels_or_y, values, opts)
     valuebackgroundedgealpha = util.check_alpha(
       opts.valuebackgroundedgealpha, "barh valuebackgroundedgealpha")
   end
+  local valuebackgroundlinestyle = opts.valuebackgroundlinestyle or "solid"
+  if valuebackgroundlinestyle ~= "solid" and
+      valuebackgroundlinestyle ~= "dashed" and
+      valuebackgroundlinestyle ~= "dotted" then
+    fail("barh valuebackgroundlinestyle must be solid, dashed, or dotted")
+  end
   local valuehalocolor
   if opts.valuehalocolor ~= nil then
     valuehalocolor = util.check_color(opts.valuehalocolor,
@@ -8222,6 +8285,14 @@ function Figure:barh(labels_or_y, values, opts)
   local barh_valuebackgroundedgealphas = per_bar(
     opts.valuebackgroundedgealphas, "barh valuebackgroundedgealphas",
     util.check_alpha)
+  local barh_valuebackgroundlinestyles = per_bar(
+    opts.valuebackgroundlinestyles, "barh valuebackgroundlinestyles",
+    function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
+      end
+      return value
+    end)
 
   self._series[#self._series + 1] = {
     kind = "barh", x = values_v, y = positions, height = height,
@@ -8267,7 +8338,9 @@ function Figure:barh(labels_or_y, values, opts)
       valuebackgroundalphas = barh_valuebackgroundalphas,
       valuebackgroundpads = barh_valuebackgroundpads,
       valuebackgroundcorners = barh_valuebackgroundcorners,
-      valuebackgroundedgealphas = barh_valuebackgroundedgealphas },
+      valuebackgroundedgealphas = barh_valuebackgroundedgealphas,
+      valuebackgroundlinestyle = valuebackgroundlinestyle,
+      valuebackgroundlinestyles = barh_valuebackgroundlinestyles },
   }
   return self
 end

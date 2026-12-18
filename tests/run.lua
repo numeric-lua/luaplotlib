@@ -333,6 +333,7 @@ local test_files = {
   "test_grid_directional_styles.lua",
   "test_grid_minor_directional_styles.lua",
   "test_polar_bar_hist_line_styles.lua",
+  "test_value_background_linestyles.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

@@ -738,8 +738,17 @@ local function render_bar(series, figure, cfg, geom, buf)
               series.valuebackgroundedgealpha or 1
             local edge_opacity = edge_alpha < 1 and
               string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-            bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
-              edge_color, util.fmt(edge_width), edge_opacity)
+            local edge_style = series.valuebackgroundlinestyles and
+              series.valuebackgroundlinestyles[index] or
+              series.valuebackgroundlinestyle
+            local edge_dash = ""
+            if edge_style == "dashed" then
+              edge_dash = ' stroke-dasharray="6 4"'
+            elseif edge_style == "dotted" then
+              edge_dash = ' stroke-dasharray="2 3"'
+            end
+            bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+              edge_color, util.fmt(edge_width), edge_opacity, edge_dash)
           end
           buf[#buf + 1] = string.format(
             '   <rect class="polar-bar-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -4226,6 +4235,9 @@ function M.to_scene(figure)
         copy_array(series.valuebackgroundedgewidths) or nil
       copy.valuebackgroundedgealphas = series.valuebackgroundedgealphas and
         copy_array(series.valuebackgroundedgealphas) or nil
+      copy.valuebackgroundlinestyle = series.valuebackgroundlinestyle
+      copy.valuebackgroundlinestyles = series.valuebackgroundlinestyles and
+        copy_array(series.valuebackgroundlinestyles) or nil
       copy.valuehalocolor = series.valuehalocolor
       copy.valuehalowidth = series.valuehalowidth or 2.5
       copy.valuehaloalpha = series.valuehaloalpha or 1

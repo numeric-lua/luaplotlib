@@ -93,6 +93,7 @@ fig:polar_bar(theta, radius, {
   valuebackgroundedgecolors = value_bg_edges,
   valuebackgroundedgewidths = value_bg_edge_widths,
   valuebackgroundedgealphas = value_bg_edge_alphas,
+  valuebackgroundlinestyle = "dotted",
   valuehalocolors = value_halo_colors, valuehalowidths = value_halo_widths,
   valuehaloalphas = value_halo_alphas, valuehaloalpha = 0.8,
   valuecolor = "#1f2937",

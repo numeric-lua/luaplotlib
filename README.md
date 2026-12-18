@@ -897,6 +897,8 @@ fig:polar_bar(theta, r, {
   valuebackgroundedgecolors = per_bar_bg_edges,
   valuebackgroundedgewidths = per_bar_bg_edge_widths,
   valuebackgroundedgealphas = per_bar_bg_edge_alphas,
+  valuebackgroundlinestyle = "dashed",
+  valuebackgroundlinestyles = per_bar_bg_line_styles,
   valuehalocolors = per_bar_halo_colors,
   valuehalowidths = per_bar_halo_widths,
   valuehaloalphas = per_bar_halo_alphas,
@@ -910,7 +912,8 @@ accept `valuehalocolor`/`valuehalowidth`/`valuehaloalpha` and per-bar
 accept `valuebackgroundedgecolor`/`valuebackgroundedgewidth`/
 `valuebackgroundedgealpha` and per-bar `valuebackgroundcolors`/`valuebackgroundalphas`/
 `valuebackgroundpads`/`valuebackgroundcorners`/`valuebackgroundedgecolors`/
-`valuebackgroundedgewidths`/`valuebackgroundedgealphas`.
+`valuebackgroundedgewidths`/`valuebackgroundedgealphas`; outline dashes use
+`valuebackgroundlinestyle`/`valuebackgroundlinestyles`.
 
 Polar bar outlines and labels can also vary per bar:
 
@@ -921,6 +924,8 @@ fig:polar_bar(theta, r, {
   linejoin = "round",
   edgealpha = 0.85, edgealphas = per_bar_edge_alphas,
   valuebackgroundedgealphas = per_bar_bg_edge_alphas,
+  valuebackgroundlinestyle = "dotted",
+  valuebackgroundlinestyles = per_bar_bg_line_styles,
   valuecolors = per_bar_label_colors,
   valuealpha = 0.9, valueoffset = 2,
 })
