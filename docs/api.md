@@ -331,7 +331,8 @@ per-bar `valuehalocolors`/`valuehalowidths`/`valuehaloalphas`. Value boxes
 accept outlines through `valuebackgroundedgecolor`,
 `valuebackgroundedgewidth`, `valuebackgroundedgealpha`, and per-bar
 `valuebackgroundedgecolors`/`valuebackgroundedgewidths`/`valuebackgroundedgealphas`.
-`linestyles`, `edgealpha`, and `edgealphas` vary outlines per bar. Scenes export the
+`linestyle`/`linestyles`, `linejoin`, `edgealpha`, and `edgealphas` vary
+outlines per bar. Scenes export the
 resolved style and label options. `degrees`/`theta_unit` are accepted as in `fig:polar`.
 
 ### `fig:polar_heatmap(values, opts)` / `fig:polar_pcolormesh(values, opts)`
@@ -884,7 +885,10 @@ Draw a histogram as adjacent filled rectangles.
 | `valuehaloalphas` | one halo opacity per bin | `valuehaloalpha` |
 | `color` | color string | next palette color |
 | `colors` | one fill color per bin | `color` |
-| `linestyles` | one edge style per bin | `"solid"` |
+| `linestyle` | scalar outline/step style fallback | `"solid"` |
+| `linestyles` | one edge style per bin | `linestyle` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` for bar bins | `"miter"` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` for step strokes | `"butt"` |
 | `label` | string | no legend entry |
 | `alpha` | number or one value per bin in [0, 1] | `1` |
 | `edgealpha` | number in [0, 1] | fill opacity |

@@ -132,6 +132,8 @@ done
 POLAR_BARS=examples/output/polar-bars.svg
 grep -q 'class="series series-polar-bar" data-edgecolors="true" data-linewidths="true" data-alphas="true"' \
   "$POLAR_BARS" || fail "$POLAR_BARS should expose per-bar style arrays"
+grep -q 'class="polar-bar"[^>]*stroke-linejoin="round"' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should round polar bar line joins"
 polar_bar_edges=$(grep -o 'class="polar-bar"[^>]*stroke="[^"]*"' "$POLAR_BARS" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_bar_edges" -ge 3 ] ||
@@ -996,6 +998,8 @@ hist_filled_thick=$(grep -o   'class="hist-step-filled"[^>]*stroke-width="2.5"' 
   wc -l | tr -d ' ')
 [ "$hist_thick" -eq 1 ] && [ "$hist_filled_thick" -eq 1 ] ||
   fail "$HIST_STYLES should use a 2.5-pixel outline"
+grep -q 'class="hist-step"[^>]*stroke-dasharray="6 4" stroke-linecap="round"' "$HIST_STYLES" ||
+  fail "$HIST_STYLES should dash and cap its step outline"
 
 STEP_FILL=examples/output/step-fill.svg
 grep -q 'class="series series-step"[^>]*data-fill="true"' "$STEP_FILL" ||
@@ -1030,6 +1034,8 @@ grep -q 'class="hist-step-filled"[^>]*fill="url(#hatch-' "$HIST_STYLES" ||
   fail "$HIST_STYLES stepfilled body should use its hatch pattern"
 
 HIST_BIN=examples/output/hist-bin-styles.svg
+grep -q 'class="hist-bin"[^>]*stroke-linejoin="round"' "$HIST_BIN" ||
+  fail "$HIST_BIN should round histogram bin joins"
 hist_bin_count=$(grep -o 'class="hist-bin"' "$HIST_BIN" | wc -l | tr -d ' ')
 [ "$hist_bin_count" -eq 5 ] ||
   fail "$HIST_BIN should draw five styled bins"

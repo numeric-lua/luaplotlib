@@ -77,7 +77,9 @@ local POLAR_BAR_OPTIONS = {
   edgecolor = true,
   edgecolors = true,
   linewidth = true,
+  linestyle = true,
   linestyles = true,
+  linejoin = true,
   edgealpha = true,
   edgealphas = true,
   show_values = true,
@@ -310,7 +312,10 @@ local HIST_OPTIONS = {
   hatch = true,
   hatches = true,
   colors = true,
+  linestyle = true,
   linestyles = true,
+  linejoin = true,
+  linecap = true,
   edgealpha = true,
   edgealphas = true,
   show_values = true,
@@ -2486,6 +2491,16 @@ function Figure:polar_bar(theta, r, opts)
       linestyles[index] = value
     end
   end
+  local linestyle = opts.linestyle or "solid"
+  if linestyle ~= "solid" and linestyle ~= "dashed" and
+      linestyle ~= "dotted" then
+    fail("polar bar linestyle must be solid, dashed, or dotted")
+  end
+  local linejoin = opts.linejoin or "miter"
+  if linejoin ~= "miter" and linejoin ~= "round" and
+      linejoin ~= "bevel" then
+    fail("polar bar linejoin must be miter, round, or bevel")
+  end
   local edgealphas
   if opts.edgealphas ~= nil then
     if type(opts.edgealphas) ~= "table" or #opts.edgealphas ~= #tv then
@@ -2526,6 +2541,8 @@ function Figure:polar_bar(theta, r, opts)
   style.alpha = alpha
   style.alphas = alphas
   style.linestyles = linestyles
+  style.linestyle = linestyle
+  style.linejoin = linejoin
   style.edgealphas = edgealphas
   style.edgealpha = edgealpha
 
@@ -4565,6 +4582,21 @@ function Figure:hist(values, opts)
       linestyles[index] = value
     end
   end
+  local linestyle = opts.linestyle or "solid"
+  if linestyle ~= "solid" and linestyle ~= "dashed" and
+      linestyle ~= "dotted" then
+    fail("hist linestyle must be solid, dashed, or dotted")
+  end
+  local linejoin = opts.linejoin or "miter"
+  if linejoin ~= "miter" and linejoin ~= "round" and
+      linejoin ~= "bevel" then
+    fail("hist linejoin must be miter, round, or bevel")
+  end
+  local linecap = opts.linecap or "butt"
+  if linecap ~= "round" and linecap ~= "butt" and
+      linecap ~= "square" then
+    fail("hist linecap must be round, butt, or square")
+  end
   local style_opts = opts
   local alphas
   if type(opts.alpha) == "table" then
@@ -4736,6 +4768,9 @@ function Figure:hist(values, opts)
   style.hatches = hatches
   style.colors = hist_colors
   style.linestyles = linestyles
+  style.linestyle = linestyle
+  style.linejoin = linejoin
+  style.linecap = linecap
   style.alphas = alphas
   style.edgealphas = edgealphas
   style.edgealpha = edgealpha

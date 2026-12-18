@@ -138,6 +138,8 @@
   `capstyle`.
 - `fig:grid` minor lines accept `minor_xcolor`, `minor_ycolor`, `minor_xalpha`,
   `minor_yalpha`, and `minor_capstyle`.
+- `fig:polar_bar` accepts scalar `linestyle` and `linejoin`; `fig:hist` accepts
+  scalar `linestyle`, `linejoin`, and `linecap`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

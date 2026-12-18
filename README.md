@@ -742,7 +742,8 @@ fig:hist(values, {
 
 `hatches` accepts a pattern, `false`, or `"none"` per bin. All per-bin options
 require `histtype = "bar"`; scalar `edgealpha` is a fallback for the outline
-opacity.
+opacity, `linestyle` styles bin outlines/steps, `linejoin` rounds or bevels
+bar corners, and `linecap` caps step strokes.
 
 Histogram bins can show value labels:
 
@@ -916,7 +917,8 @@ Polar bar outlines and labels can also vary per bar:
 ```lua
 fig:polar_bar(theta, r, {
   show_values = true,
-  linestyles = { "solid", "dashed", "dotted" },
+  linestyle = "dashed", linestyles = { "solid", "dashed", "dotted" },
+  linejoin = "round",
   edgealpha = 0.85, edgealphas = per_bar_edge_alphas,
   valuebackgroundedgealphas = per_bar_bg_edge_alphas,
   valuecolors = per_bar_label_colors,

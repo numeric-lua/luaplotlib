@@ -46,6 +46,7 @@ fig:hist(first, {
 fig:hist(second, {
   bins = 22, range = { 0, 9 }, histtype = "step",
   color = "#ff7f0e", label = "sample B (step)", linewidth = 2.5,
+  linestyle = "dashed", linecap = "round",
 })
 fig:title("Histogram outline styles")
 fig:xlabel("value")

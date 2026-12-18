@@ -2077,6 +2077,16 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
   local orientation = horizontal and "horizontal" or "vertical"
   local histtype = series.histtype or "bar"
   local edge = style.edgecolor or "#ffffff"
+  local style_dash = ""
+  if style.linestyle == "dashed" then
+    style_dash = ' stroke-dasharray="6 4"'
+  elseif style.linestyle == "dotted" then
+    style_dash = ' stroke-dasharray="2 3"'
+  end
+  local join_attr = style.linejoin ~= nil and style.linejoin ~= "miter" and
+    string.format(' stroke-linejoin="%s"', style.linejoin) or ""
+  local cap_attr = style.linecap ~= nil and style.linecap ~= "butt" and
+    string.format(' stroke-linecap="%s"', style.linecap) or ""
 
   buf[#buf + 1] = string.format(
     '  <g class="series series-hist"%s data-orientation="%s" data-histtype="%s">',
@@ -2091,8 +2101,9 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
           util.fmt(style.alpha))
       end
       buf[#buf + 1] = string.format(
-        '   <polyline class="hist-step" points="%s" fill="none" stroke="%s" stroke-width="%s"%s/>',
-        points, style.color, util.fmt(style.linewidth or 1), stroke_opacity)
+        '   <polyline class="hist-step" points="%s" fill="none" stroke="%s" stroke-width="%s"%s%s%s/>',
+        points, style.color, util.fmt(style.linewidth or 1), stroke_opacity,
+        style_dash, cap_attr)
     else
       local fill = style.color
       if style.hatch then
@@ -2100,8 +2111,9 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
       end
       local stroke = style.edgecolor or style.color
       buf[#buf + 1] = string.format(
-        '   <polygon class="hist-step-filled" points="%s" fill="%s" stroke="%s" stroke-width="%s"%s/>',
-        points, fill, stroke, util.fmt(style.linewidth or 1), opacity)
+        '   <polygon class="hist-step-filled" points="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s/>',
+        points, fill, stroke, util.fmt(style.linewidth or 1), opacity,
+        join_attr)
     end
   else
     for i = 1, #series.counts do
@@ -2130,7 +2142,8 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
           local point_stroke_opacity = point_edge_alpha < 1 and
             string.format(' stroke-opacity="%s"',
               util.fmt(point_edge_alpha)) or ""
-          local point_style = style.linestyles and style.linestyles[i]
+          local point_style = style.linestyles and style.linestyles[i] or
+            style.linestyle
           local point_dash = ""
           if point_style == "dashed" then
             point_dash = ' stroke-dasharray="6 4"'
@@ -2138,12 +2151,12 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
             point_dash = ' stroke-dasharray="2 3"'
           end
           buf[#buf + 1] = string.format(
-            '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+            '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
             util.fmt(left), util.fmt(top),
             util.fmt(math.abs(value_x - x_baseline)),
             util.fmt(math.abs(y2 - y1)), fill, point_edge,
             util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
-            point_dash)
+            point_dash, join_attr)
           if series.show_values then
             hist_value_label(series, buf, hist_value_text(series, count),
               value_x + 4, top + height / 2 + 3, "start",
@@ -2170,7 +2183,8 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
           local point_stroke_opacity = point_edge_alpha < 1 and
             string.format(' stroke-opacity="%s"',
               util.fmt(point_edge_alpha)) or ""
-          local point_style = style.linestyles and style.linestyles[i]
+          local point_style = style.linestyles and style.linestyles[i] or
+            style.linestyle
           local point_dash = ""
           if point_style == "dashed" then
             point_dash = ' stroke-dasharray="6 4"'
@@ -2178,11 +2192,11 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
             point_dash = ' stroke-dasharray="2 3"'
           end
           buf[#buf + 1] = string.format(
-            '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+            '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
             util.fmt(x1), util.fmt(top), util.fmt(x2 - x1),
             util.fmt(y_baseline - top), fill, point_edge,
             util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
-            point_dash)
+            point_dash, join_attr)
           if series.show_values then
             hist_value_label(series, buf, hist_value_text(series, count),
               (x1 + x2) / 2, top - 4, "middle", series.valuesize or 10, i)
