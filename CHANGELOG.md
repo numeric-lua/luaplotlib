@@ -142,6 +142,10 @@
   scalar `linestyle`, `linejoin`, and `linecap`.
 - `fig:bar`, `fig:barh`, `fig:hist`, and `fig:polar_bar` accept
   `valuebackgroundlinestyle` and `valuebackgroundlinestyles`.
+- `fig:legend` accepts `title_backgroundlinestyle`,
+  `labelbackgroundlinestyle`, and `labelbackgroundlinestyles`; `fig:colorbar_style`
+  accepts `titlebackgroundlinestyle`, `tickbackgroundlinestyle`, and
+  `tickbackgroundlinestyles`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

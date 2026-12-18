@@ -838,9 +838,16 @@ local function render_legend(fig, geom, buf)
         local edge_alpha = opts.title_backgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s',
+        local title_dash = ""
+        if opts.title_backgroundlinestyle == "dashed" then
+          title_dash = ' stroke-dasharray="6 4"'
+        elseif opts.title_backgroundlinestyle == "dotted" then
+          title_dash = ' stroke-dasharray="2 3"'
+        end
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
           opts.title_backgroundedgecolor,
-          util.fmt(opts.title_backgroundedgewidth or 1), edge_opacity)
+          util.fmt(opts.title_backgroundedgewidth or 1), edge_opacity,
+          title_dash)
       end
       buf[#buf + 1] = string.format(
         '  <rect class="legend-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -888,8 +895,17 @@ local function render_legend(fig, geom, buf)
           opts.labelbackgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s',
-          edge_color, util.fmt(edge_width), edge_opacity)
+        local label_style = opts.labelbackgroundlinestyles and
+          opts.labelbackgroundlinestyles[entry_index] or
+          opts.labelbackgroundlinestyle
+        local label_dash = ""
+        if label_style == "dashed" then
+          label_dash = ' stroke-dasharray="6 4"'
+        elseif label_style == "dotted" then
+          label_dash = ' stroke-dasharray="2 3"'
+        end
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+          edge_color, util.fmt(edge_width), edge_opacity, label_dash)
       end
       local alpha = opts.labelbackgroundalphas and
         opts.labelbackgroundalphas[entry_index] or opts.labelbackgroundalpha or 0.9
@@ -1598,6 +1614,7 @@ local function render_value_colorbar(series, geom, buf, class_name,
     { "tickbackgroundedgecolors", cb.tickbackgroundedgecolors },
     { "tickbackgroundedgewidths", cb.tickbackgroundedgewidths },
     { "tickbackgroundedgealphas", cb.tickbackgroundedgealphas },
+    { "tickbackgroundlinestyles", cb.tickbackgroundlinestyles },
     { "tickhalocolors", cb.tickhalocolors },
     { "tickhalowidths", cb.tickhalowidths },
     { "tickhaloalphas", cb.tickhaloalphas },
@@ -1691,8 +1708,17 @@ local function render_value_colorbar(series, geom, buf, class_name,
           cb.tickbackgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
-          edge_color, util.fmt(edge_width), edge_opacity)
+        local tick_style = cb.tickbackgroundlinestyles and
+          cb.tickbackgroundlinestyles[tick_index] or
+          cb.tickbackgroundlinestyle
+        local tick_dash = ""
+        if tick_style == "dashed" then
+          tick_dash = ' stroke-dasharray="6 4"'
+        elseif tick_style == "dotted" then
+          tick_dash = ' stroke-dasharray="2 3"'
+        end
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+          edge_color, util.fmt(edge_width), edge_opacity, tick_dash)
       end
       local bg_alpha = cb.tickbackgroundalphas and
         cb.tickbackgroundalphas[tick_index] or cb.tickbackgroundalpha or 0.9
@@ -1725,9 +1751,16 @@ local function render_value_colorbar(series, geom, buf, class_name,
         local edge_alpha = cb.titlebackgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s',
+        local title_dash = ""
+        if cb.titlebackgroundlinestyle == "dashed" then
+          title_dash = ' stroke-dasharray="6 4"'
+        elseif cb.titlebackgroundlinestyle == "dotted" then
+          title_dash = ' stroke-dasharray="2 3"'
+        end
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
           cb.titlebackgroundedgecolor,
-          util.fmt(cb.titlebackgroundedgewidth or 1), edge_opacity)
+          util.fmt(cb.titlebackgroundedgewidth or 1), edge_opacity,
+          title_dash)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="colorbar-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',

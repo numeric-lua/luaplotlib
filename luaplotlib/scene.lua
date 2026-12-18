@@ -338,6 +338,8 @@ function M.from_figure(figure)
       titlebackgroundedgecolor = (figure._colorbar_style or {}).titlebackgroundedgecolor,
       titlebackgroundedgewidth = (figure._colorbar_style or {}).titlebackgroundedgewidth or 1,
       titlebackgroundedgealpha = (figure._colorbar_style or {}).titlebackgroundedgealpha or 1,
+      titlebackgroundlinestyle =
+        (figure._colorbar_style or {}).titlebackgroundlinestyle or "solid",
       tickbackgroundcolor = (figure._colorbar_style or {}).tickbackgroundcolor,
       tickbackgroundalpha = (figure._colorbar_style or {}).tickbackgroundalpha or 0.9,
       tickbackgroundpad = (figure._colorbar_style or {}).tickbackgroundpad or 2,
@@ -358,6 +360,11 @@ function M.from_figure(figure)
         copy_array((figure._colorbar_style or {}).tickbackgroundedgewidths) or nil,
       tickbackgroundedgealphas = (figure._colorbar_style or {}).tickbackgroundedgealphas and
         copy_array((figure._colorbar_style or {}).tickbackgroundedgealphas) or nil,
+      tickbackgroundlinestyle =
+        (figure._colorbar_style or {}).tickbackgroundlinestyle or "solid",
+      tickbackgroundlinestyles =
+        (figure._colorbar_style or {}).tickbackgroundlinestyles and
+        copy_array((figure._colorbar_style or {}).tickbackgroundlinestyles) or nil,
       tickbackgroundedgealpha = (figure._colorbar_style or {}).tickbackgroundedgealpha or 1,
       tickhalocolors = (figure._colorbar_style or {}).tickhalocolors and
         copy_array((figure._colorbar_style or {}).tickhalocolors) or nil,
@@ -552,6 +559,8 @@ function M.from_figure(figure)
       title_backgroundedgecolor = opts.title_backgroundedgecolor,
       title_backgroundedgewidth = opts.title_backgroundedgewidth or 1,
       title_backgroundedgealpha = opts.title_backgroundedgealpha or 1,
+      title_backgroundlinestyle =
+        opts.title_backgroundlinestyle or "solid",
       labelcolor = opts.labelcolor or "#222222",
       labelcolors = opts.labelcolors and copy_array(opts.labelcolors) or nil,
       labelalpha = opts.labelalpha or 1,
@@ -603,6 +612,9 @@ function M.from_figure(figure)
       labelbackgroundedgealpha = opts.labelbackgroundedgealpha or 1,
       labelbackgroundedgealphas = opts.labelbackgroundedgealphas and
         copy_array(opts.labelbackgroundedgealphas) or nil,
+      labelbackgroundlinestyle = opts.labelbackgroundlinestyle or "solid",
+      labelbackgroundlinestyles = opts.labelbackgroundlinestyles and
+        copy_array(opts.labelbackgroundlinestyles) or nil,
       labelhalocolor = opts.labelhalocolor,
       labelhalowidth = opts.labelhalowidth or 2.5,
       labelhalocolors = opts.labelhalocolors and

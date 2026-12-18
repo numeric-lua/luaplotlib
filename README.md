@@ -977,6 +977,7 @@ fig:legend({
   title_backgroundcolor = "#fef3c7", title_backgroundalpha = 0.8,
   title_backgroundpad = 3, title_backgroundcorner = 4,
   title_backgroundedgecolor = "#b45309", title_backgroundedgewidth = 1.5,
+  title_backgroundlinestyle = "dashed",
   labelbackgroundcolors = { "#fff7ed", "#eff6ff" },
   labelbackgroundalphas = { 0.7, 0.8 },
   labelbackgroundpads = { 1, 2 },
@@ -985,6 +986,8 @@ fig:legend({
   labelbackgroundedgewidths = { 1, 2 },
   labelbackgroundedgealpha = 0.8,
   labelbackgroundedgealphas = { 0.6, 0.9 },
+  labelbackgroundlinestyle = "solid",
+  labelbackgroundlinestyles = { "dashed", "dotted" },
   labelhalocolors = { "#ffffff", "#cbd5e1" },
   labelhalowidths = { 2, 3 },
   labelcolors = { "#7f1d1d", "#1e3a8a" },
@@ -1028,7 +1031,9 @@ Legend `title_fontweight` styles only the title; `title_fontstyle`,
 `handlealpha`. Legend titles can carry a background box through
 `title_backgroundcolor`, `title_backgroundalpha`, `title_backgroundpad`,
 `title_backgroundcorner`, `title_backgroundedgecolor`, and
-`title_backgroundedgewidth`. Entry labels accept the parallel scalar/per-entry `labelbackground*` options. `labelhalocolor`/`labelhalowidth` and `titlehalocolor`/
+`title_backgroundedgewidth` and `title_backgroundlinestyle`. Entry labels accept
+the parallel scalar/per-entry `labelbackground*` options, including
+`labelbackgroundlinestyle`/`labelbackgroundlinestyles`. `labelhalocolor`/`labelhalowidth` and `titlehalocolor`/
 `titlehalowidth` add text halos with shared `haloalpha`.
 
 Subplot spacing/margins, per-vector quiver heads, and per-point stem widths are
@@ -1188,7 +1193,7 @@ fig:colorbar_style({
   titlebackgroundcolor = "#f8fafc", titlebackgroundalpha = 0.9,
   titlebackgroundpad = 3, titlebackgroundcorner = 5,
   titlebackgroundedgecolor = "#94a3b8", titlebackgroundedgewidth = 1.5,
-  titlebackgroundedgealpha = 0.8,
+  titlebackgroundedgealpha = 0.8, titlebackgroundlinestyle = "dotted",
   tickbackgroundcolor = "#f8fafc", tickbackgroundalpha = 0.85,
   tickbackgroundpad = 1, tickbackgroundcorner = 2,
   tickbackgroundcolors = per_tick_bg_colors,
@@ -1222,7 +1227,9 @@ style tick labels and marks; `labelsize`/`labelcolor` style the colorbar title.
 `titlepad` control tick and title spacing. The colorbar title can carry a
 background box through `titlebackgroundcolor`, `titlebackgroundalpha`,
 `titlebackgroundpad`, `titlebackgroundcorner`, `titlebackgroundedgecolor`, and
-`titlebackgroundedgewidth` and `titlebackgroundedgealpha`. Tick labels accept the parallel `tickbackground*`
+`titlebackgroundedgewidth`, `titlebackgroundedgealpha`, and
+`titlebackgroundlinestyle`. Tick labels accept the parallel `tickbackground*`
+options, including `tickbackgroundlinestyle`/`tickbackgroundlinestyles`;
 options; the plural `tickbackgroundcolors`, `tickbackgroundalphas`,
 `tickbackgroundpads`, `tickbackgroundcorners`, and
 `tickbackgroundedgecolors`, `tickbackgroundedgewidths`,

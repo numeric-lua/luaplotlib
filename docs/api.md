@@ -164,8 +164,12 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelbackgroundcorners` | one corner radius per slice | `labelbackgroundcorner` |
 | `labelbackgroundedgecolors` | one outline color per slice | `labelbackgroundedgecolor` |
 | `labelbackgroundedgewidths` | one outline width per slice | `labelbackgroundedgewidth` |
+| `labelbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `labelbackgroundlinestyles` | one outline style per entry | `labelbackgroundlinestyle` |
 | `labelbackgroundedgealpha` | number in [0, 1] | `1` |
 | `labelbackgroundedgealphas` | one outline opacity per slice | `labelbackgroundedgealpha` |
+| `labelbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `labelbackgroundlinestyles` | one outline style per label | `labelbackgroundlinestyle` |
 | `labelhalocolor` | color string | no halo |
 | `labelhalowidth` | number ≥ 0 | `2.5` |
 | `titlehalocolor` | color string | no halo |
@@ -2000,6 +2004,7 @@ No options are required.
 | `title_backgroundcorner` | number ≥ 0 | `2` |
 | `title_backgroundedgecolor` | color string | no outline |
 | `title_backgroundedgewidth` | number ≥ 0 | `1` |
+| `title_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `title_fontsize` | number > 0 | `fontsize` |
 | `titlecolor` | color string | `#222222` |
 | `titlealpha` | number in [0, 1] | `1` |
@@ -2357,6 +2362,7 @@ the figure for chaining.
 | `titlebackgroundedgecolor` | color string | no outline |
 | `titlebackgroundedgewidth` | number ≥ 0 | `1` |
 | `titlebackgroundedgealpha` | number in [0, 1] | `1` |
+| `titlebackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `tickbackgroundcolor` | color string | no background |
 | `tickbackgroundalpha` | number in [0, 1] | `0.9` |
 | `tickbackgroundpad` | number ≥ 0 | `2` |
@@ -2371,6 +2377,8 @@ the figure for chaining.
 | `tickbackgroundedgewidths` | one outline width per tick | `tickbackgroundedgewidth` |
 | `tickbackgroundedgealphas` | one outline opacity per tick | `tickbackgroundedgealpha` |
 | `tickbackgroundedgealpha` | number in [0, 1] | `1` |
+| `tickbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `tickbackgroundlinestyles` | one outline style per tick | `tickbackgroundlinestyle` |
 | `titlehalocolor` | color string | no halo |
 | `titlehalowidth` | number ≥ 0 | `2.5` |
 | `titlehaloalpha` | number in [0, 1] | `haloalpha` |

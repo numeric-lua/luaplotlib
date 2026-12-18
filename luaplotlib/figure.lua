@@ -10561,7 +10561,7 @@ function Figure:colorbar_style(opts)
     titlebackgroundcolor = true, titlebackgroundalpha = true,
     titlebackgroundpad = true, titlebackgroundcorner = true,
     titlebackgroundedgecolor = true, titlebackgroundedgewidth = true,
-    titlebackgroundedgealpha = true,
+    titlebackgroundedgealpha = true, titlebackgroundlinestyle = true,
     tickbackgroundcolor = true, tickbackgroundalpha = true,
     tickbackgroundpad = true, tickbackgroundcorner = true,
     tickbackgroundedgecolor = true, tickbackgroundedgewidth = true,
@@ -10569,6 +10569,7 @@ function Figure:colorbar_style(opts)
     tickbackgroundpads = true, tickbackgroundcorners = true,
     tickbackgroundedgecolors = true, tickbackgroundedgewidths = true,
     tickbackgroundedgealphas = true, tickbackgroundedgealpha = true,
+    tickbackgroundlinestyle = true, tickbackgroundlinestyles = true,
     titlehalocolor = true, titlehalowidth = true, titlehaloalpha = true,
     tickhalocolor = true, tickhalowidth = true, tickhaloalpha = true,
     haloalpha = true,
@@ -10690,6 +10691,15 @@ function Figure:colorbar_style(opts)
     self._colorbar_style.titlebackgroundedgealpha = util.check_alpha(
       opts.titlebackgroundedgealpha, "colorbar titlebackgroundedgealpha")
   end
+  if opts.titlebackgroundlinestyle ~= nil then
+    if opts.titlebackgroundlinestyle ~= "solid" and
+        opts.titlebackgroundlinestyle ~= "dashed" and
+        opts.titlebackgroundlinestyle ~= "dotted" then
+      fail("colorbar titlebackgroundlinestyle must be solid, dashed, or dotted")
+    end
+    self._colorbar_style.titlebackgroundlinestyle =
+      opts.titlebackgroundlinestyle
+  end
   if opts.tickbackgroundcolor ~= nil then
     self._colorbar_style.tickbackgroundcolor = util.check_color(
       opts.tickbackgroundcolor, "colorbar tickbackgroundcolor")
@@ -10772,6 +10782,25 @@ function Figure:colorbar_style(opts)
   if opts.tickbackgroundedgealpha ~= nil then
     self._colorbar_style.tickbackgroundedgealpha = util.check_alpha(
       opts.tickbackgroundedgealpha, "colorbar tickbackgroundedgealpha")
+  end
+  if opts.tickbackgroundlinestyle ~= nil then
+    if opts.tickbackgroundlinestyle ~= "solid" and
+        opts.tickbackgroundlinestyle ~= "dashed" and
+        opts.tickbackgroundlinestyle ~= "dotted" then
+      fail("colorbar tickbackgroundlinestyle must be solid, dashed, or dotted")
+    end
+    self._colorbar_style.tickbackgroundlinestyle =
+      opts.tickbackgroundlinestyle
+  end
+  if opts.tickbackgroundlinestyles ~= nil then
+    self._colorbar_style.tickbackgroundlinestyles = colorbar_tick_array(
+      opts.tickbackgroundlinestyles, "tickbackgroundlinestyles",
+      function(value, name)
+        if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+          fail(name .. " must be solid, dashed, or dotted")
+        end
+        return value
+      end)
   end
   local tickhalocolors = colorbar_tick_array(opts.tickhalocolors,
     "tickhalocolors", util.check_color)
@@ -11792,6 +11821,8 @@ function Figure:legend(opts)
       labelbackgroundedgewidth = true,
       labelbackgroundedgealpha = true,
       labelbackgroundedgealphas = true,
+      labelbackgroundlinestyle = true,
+      labelbackgroundlinestyles = true,
       labelbackgroundcolors = true,
       labelbackgroundalphas = true,
       labelbackgroundpads = true,
@@ -11820,6 +11851,7 @@ function Figure:legend(opts)
       title_backgroundedgecolor = true,
       title_backgroundedgewidth = true,
       title_backgroundedgealpha = true,
+      title_backgroundlinestyle = true,
       titlecolor = true,
       titlealpha = true,
       title_align = true,
@@ -11975,6 +12007,16 @@ function Figure:legend(opts)
       labelbackgroundedgealpha = util.check_alpha(
         opts.labelbackgroundedgealpha, "legend labelbackgroundedgealpha")
     end
+    local labelbackgroundlinestyle =
+      self._legend_opts.labelbackgroundlinestyle or "solid"
+    if opts.labelbackgroundlinestyle ~= nil then
+      labelbackgroundlinestyle = opts.labelbackgroundlinestyle
+      if labelbackgroundlinestyle ~= "solid" and
+          labelbackgroundlinestyle ~= "dashed" and
+          labelbackgroundlinestyle ~= "dotted" then
+        fail("legend labelbackgroundlinestyle must be solid, dashed, or dotted")
+      end
+    end
     local legend_entries = 0
     local function count_legend_entries(series_list)
       if series_list == nil then return end
@@ -12019,6 +12061,14 @@ function Figure:legend(opts)
     local labelbackgroundedgealphas = legend_label_array(
       opts.labelbackgroundedgealphas, "labelbackgroundedgealphas",
       util.check_alpha)
+    local labelbackgroundlinestyles = legend_label_array(
+      opts.labelbackgroundlinestyles, "labelbackgroundlinestyles",
+      function(value, name)
+        if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+          fail("legend " .. name .. " must be solid, dashed, or dotted")
+        end
+        return value
+      end)
     local labelcolors = legend_label_array(opts.labelcolors,
       "labelcolors", util.check_color)
     local labelalphas = legend_label_array(opts.labelalphas,
@@ -12206,6 +12256,16 @@ function Figure:legend(opts)
       title_backgroundedgealpha = util.check_alpha(
         opts.title_backgroundedgealpha, "legend title_backgroundedgealpha")
     end
+    local title_backgroundlinestyle =
+      self._legend_opts.title_backgroundlinestyle or "solid"
+    if opts.title_backgroundlinestyle ~= nil then
+      title_backgroundlinestyle = opts.title_backgroundlinestyle
+      if title_backgroundlinestyle ~= "solid" and
+          title_backgroundlinestyle ~= "dashed" and
+          title_backgroundlinestyle ~= "dotted" then
+        fail("legend title_backgroundlinestyle must be solid, dashed, or dotted")
+      end
+    end
     local title_align = self._legend_opts.title_align or "left"
     if opts.title_align ~= nil then
       if opts.title_align ~= "left" and opts.title_align ~= "center" and
@@ -12273,6 +12333,8 @@ function Figure:legend(opts)
       labelbackgroundedgewidths = labelbackgroundedgewidths,
       labelbackgroundedgealpha = labelbackgroundedgealpha,
       labelbackgroundedgealphas = labelbackgroundedgealphas,
+      labelbackgroundlinestyle = labelbackgroundlinestyle,
+      labelbackgroundlinestyles = labelbackgroundlinestyles,
       labelhalocolor = labelhalocolor,
       labelhalocolors = labelhalocolors,
       labelhalowidth = labelhalowidth,
@@ -12297,6 +12359,7 @@ function Figure:legend(opts)
       title_backgroundedgecolor = title_backgroundedgecolor,
       title_backgroundedgewidth = title_backgroundedgewidth,
       title_backgroundedgealpha = title_backgroundedgealpha,
+      title_backgroundlinestyle = title_backgroundlinestyle,
       fontweight = fontweight,
       fontstyle = fontstyle,
       title_align = title_align,

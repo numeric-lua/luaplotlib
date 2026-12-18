@@ -2237,6 +2237,7 @@ local function render_colorbar(figure, geom, buf)
     { "tickbackgroundedgecolors", cb.tickbackgroundedgecolors },
     { "tickbackgroundedgewidths", cb.tickbackgroundedgewidths },
     { "tickbackgroundedgealphas", cb.tickbackgroundedgealphas },
+    { "tickbackgroundlinestyles", cb.tickbackgroundlinestyles },
     { "tickhalocolors", cb.tickhalocolors },
     { "tickhalowidths", cb.tickhalowidths },
     { "tickhaloalphas", cb.tickhaloalphas },
@@ -2330,8 +2331,17 @@ local function render_colorbar(figure, geom, buf)
           cb.tickbackgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s',
-          edge_color, util.fmt(edge_width), edge_opacity)
+        local tick_style = cb.tickbackgroundlinestyles and
+          cb.tickbackgroundlinestyles[tick_index] or
+          cb.tickbackgroundlinestyle
+        local tick_dash = ""
+        if tick_style == "dashed" then
+          tick_dash = ' stroke-dasharray="6 4"'
+        elseif tick_style == "dotted" then
+          tick_dash = ' stroke-dasharray="2 3"'
+        end
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+          edge_color, util.fmt(edge_width), edge_opacity, tick_dash)
       end
       local bg_alpha = cb.tickbackgroundalphas and
         cb.tickbackgroundalphas[tick_index] or cb.tickbackgroundalpha or 0.9
@@ -2364,9 +2374,16 @@ local function render_colorbar(figure, geom, buf)
         local edge_alpha = cb.titlebackgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s',
+        local title_dash = ""
+        if cb.titlebackgroundlinestyle == "dashed" then
+          title_dash = ' stroke-dasharray="6 4"'
+        elseif cb.titlebackgroundlinestyle == "dotted" then
+          title_dash = ' stroke-dasharray="2 3"'
+        end
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
           cb.titlebackgroundedgecolor,
-          util.fmt(cb.titlebackgroundedgewidth or 1), edge_opacity)
+          util.fmt(cb.titlebackgroundedgewidth or 1), edge_opacity,
+          title_dash)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="colorbar-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',
@@ -3296,9 +3313,16 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
         local edge_alpha = opts.title_backgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s',
+        local title_dash = ""
+        if opts.title_backgroundlinestyle == "dashed" then
+          title_dash = ' stroke-dasharray="6 4"'
+        elseif opts.title_backgroundlinestyle == "dotted" then
+          title_dash = ' stroke-dasharray="2 3"'
+        end
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
           opts.title_backgroundedgecolor,
-          util.fmt(opts.title_backgroundedgewidth or 1), edge_opacity)
+          util.fmt(opts.title_backgroundedgewidth or 1), edge_opacity,
+          title_dash)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="legend-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -3352,8 +3376,17 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
           opts.labelbackgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s',
-          edge_color, util.fmt(edge_width), edge_opacity)
+        local label_style = opts.labelbackgroundlinestyles and
+          opts.labelbackgroundlinestyles[entry_index] or
+          opts.labelbackgroundlinestyle
+        local label_dash = ""
+        if label_style == "dashed" then
+          label_dash = ' stroke-dasharray="6 4"'
+        elseif label_style == "dotted" then
+          label_dash = ' stroke-dasharray="2 3"'
+        end
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+          edge_color, util.fmt(edge_width), edge_opacity, label_dash)
       end
       local alpha = opts.labelbackgroundalphas and
         opts.labelbackgroundalphas[entry_index] or opts.labelbackgroundalpha or 0.9
@@ -3840,6 +3873,8 @@ function M.to_scene(figure)
       titlebackgroundedgecolor = (figure._colorbar_style or {}).titlebackgroundedgecolor,
       titlebackgroundedgewidth = (figure._colorbar_style or {}).titlebackgroundedgewidth or 1,
       titlebackgroundedgealpha = (figure._colorbar_style or {}).titlebackgroundedgealpha or 1,
+      titlebackgroundlinestyle =
+        (figure._colorbar_style or {}).titlebackgroundlinestyle or "solid",
       tickbackgroundcolor = (figure._colorbar_style or {}).tickbackgroundcolor,
       tickbackgroundalpha = (figure._colorbar_style or {}).tickbackgroundalpha or 0.9,
       tickbackgroundpad = (figure._colorbar_style or {}).tickbackgroundpad or 2,
@@ -3860,6 +3895,11 @@ function M.to_scene(figure)
         copy_array((figure._colorbar_style or {}).tickbackgroundedgewidths) or nil,
       tickbackgroundedgealphas = (figure._colorbar_style or {}).tickbackgroundedgealphas and
         copy_array((figure._colorbar_style or {}).tickbackgroundedgealphas) or nil,
+      tickbackgroundlinestyle =
+        (figure._colorbar_style or {}).tickbackgroundlinestyle or "solid",
+      tickbackgroundlinestyles =
+        (figure._colorbar_style or {}).tickbackgroundlinestyles and
+        copy_array((figure._colorbar_style or {}).tickbackgroundlinestyles) or nil,
       tickbackgroundedgealpha = (figure._colorbar_style or {}).tickbackgroundedgealpha or 1,
       tickhalocolors = (figure._colorbar_style or {}).tickhalocolors and
         copy_array((figure._colorbar_style or {}).tickhalocolors) or nil,
@@ -3995,6 +4035,8 @@ function M.to_scene(figure)
       title_backgroundedgecolor = opts.title_backgroundedgecolor,
       title_backgroundedgewidth = opts.title_backgroundedgewidth or 1,
       title_backgroundedgealpha = opts.title_backgroundedgealpha or 1,
+      title_backgroundlinestyle =
+        opts.title_backgroundlinestyle or "solid",
       labelcolor = opts.labelcolor or "#222222",
       labelcolors = opts.labelcolors and copy_array(opts.labelcolors) or nil,
       labelalpha = opts.labelalpha or 1,
@@ -4046,6 +4088,9 @@ function M.to_scene(figure)
       labelbackgroundedgealpha = opts.labelbackgroundedgealpha or 1,
       labelbackgroundedgealphas = opts.labelbackgroundedgealphas and
         copy_array(opts.labelbackgroundedgealphas) or nil,
+      labelbackgroundlinestyle = opts.labelbackgroundlinestyle or "solid",
+      labelbackgroundlinestyles = opts.labelbackgroundlinestyles and
+        copy_array(opts.labelbackgroundlinestyles) or nil,
       labelhalocolor = opts.labelhalocolor,
       labelhalowidth = opts.labelhalowidth or 2.5,
       labelhalocolors = opts.labelhalocolors and
