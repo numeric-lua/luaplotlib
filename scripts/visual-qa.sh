@@ -270,8 +270,12 @@ grep -q 'class="polar-grid"[^>]*stroke-linecap="round"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should cap its polar grid lines"
 grep -q 'class="polar-spoke"[^>]*stroke="#cbd5e1" stroke-opacity="0.5"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style polar spokes"
+grep -q 'class="polar-spoke"[^>]*stroke="#cbd5e1" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should style polar spoke width and dashes"
 grep -q 'class="polar-circle"[^>]*stroke="#94a3b8" stroke-opacity="0.7"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style polar circles"
+grep -q 'class="polar-circle"[^>]*stroke="#94a3b8" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="2 3"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should style polar ring width and dashes"
 grep -q 'class="theta-tick"[^>]*font-size="13"[^>]*font-weight="bold"[^>]*font-style="italic"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style polar tick typography"
 grep -q 'class="r-tick"[^>]*font-size="11"[^>]*font-style="italic"' "$POLAR_ANNOT" ||
@@ -283,9 +287,9 @@ polar_tick_bg=$(grep -o 'class="theta-tick-background"' "$POLAR_ANNOT" | wc -l |
   fail "$POLAR_ANNOT should back its theta ticks"
 grep -q 'class="theta-tick-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.7"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style polar tick backgrounds"
-grep -q 'class="theta-tick"[^>]*paint-order="stroke" stroke="#f8fafc" stroke-width="2" stroke-opacity="0.85"' "$POLAR_ANNOT" ||
+grep -q 'class="theta-tick"[^>]*paint-order="stroke" stroke="#f8fafc" stroke-width="2" stroke-opacity="0.65"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should halo its polar theta ticks"
-grep -q 'class="r-tick"[^>]*paint-order="stroke" stroke="#fef3c7" stroke-width="2.5" stroke-linejoin="round" stroke-opacity="0.85"' "$POLAR_ANNOT" ||
+grep -q 'class="r-tick"[^>]*paint-order="stroke" stroke="#fef3c7" stroke-width="2.5" stroke-linejoin="round" stroke-opacity="0.75"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should halo its polar radial ticks"
 grep -q 'class="polar-frame"[^>]*stroke-opacity="0.8"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade its polar frame"

@@ -10128,7 +10128,10 @@ function Figure:polar_axes_style(opts)
     frame_alpha = true,
     grid_color = true, grid_width = true, grid_linestyle = true,
     grid_alpha = true, theta_grid_color = true, r_grid_color = true,
-    theta_grid_alpha = true, r_grid_alpha = true, grid_capstyle = true, tick_color = true, tick_fontsize = true,
+    theta_grid_alpha = true, r_grid_alpha = true, grid_capstyle = true,
+    theta_grid_width = true, r_grid_width = true,
+    theta_grid_linestyle = true, r_grid_linestyle = true,
+    tick_color = true, tick_fontsize = true,
     tick_weight = true, tick_backgroundcolor = true,
     tick_backgroundalpha = true, tick_backgroundpad = true,
     tick_backgroundcorner = true, tick_backgroundedgecolor = true,
@@ -10141,6 +10144,7 @@ function Figure:polar_axes_style(opts)
     tick_halowidth = true, tick_haloalpha = true,
     theta_tick_halocolor = true, r_tick_halocolor = true,
     theta_tick_halowidth = true, r_tick_halowidth = true,
+    theta_tick_haloalpha = true, r_tick_haloalpha = true,
   }, "polar_axes_style")
   if opts.frame_color ~= nil then
     self._polar_axes_style.frame_color = util.check_color(opts.frame_color,
@@ -10208,6 +10212,28 @@ function Figure:polar_axes_style(opts)
       fail("polar grid_capstyle must be round, butt, or square")
     end
     self._polar_axes_style.grid_capstyle = opts.grid_capstyle
+  end
+  if opts.theta_grid_width ~= nil then
+    self._polar_axes_style.theta_grid_width = util.check_number(
+      opts.theta_grid_width, "polar theta_grid_width", 0)
+  end
+  if opts.r_grid_width ~= nil then
+    self._polar_axes_style.r_grid_width = util.check_number(
+      opts.r_grid_width, "polar r_grid_width", 0)
+  end
+  local function check_grid_linestyle(value, name)
+    if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+      fail("polar " .. name .. " must be solid, dashed, or dotted")
+    end
+    return value
+  end
+  if opts.theta_grid_linestyle ~= nil then
+    self._polar_axes_style.theta_grid_linestyle = check_grid_linestyle(
+      opts.theta_grid_linestyle, "theta_grid_linestyle")
+  end
+  if opts.r_grid_linestyle ~= nil then
+    self._polar_axes_style.r_grid_linestyle = check_grid_linestyle(
+      opts.r_grid_linestyle, "r_grid_linestyle")
   end
   if opts.tick_fontsize ~= nil then
     self._polar_axes_style.tick_fontsize = util.check_number(
@@ -10321,6 +10347,14 @@ function Figure:polar_axes_style(opts)
   if opts.r_tick_halowidth ~= nil then
     self._polar_axes_style.r_tick_halowidth = util.check_number(
       opts.r_tick_halowidth, "polar r_tick_halowidth", 0)
+  end
+  if opts.theta_tick_haloalpha ~= nil then
+    self._polar_axes_style.theta_tick_haloalpha = util.check_alpha(
+      opts.theta_tick_haloalpha, "polar theta_tick_haloalpha")
+  end
+  if opts.r_tick_haloalpha ~= nil then
+    self._polar_axes_style.r_tick_haloalpha = util.check_alpha(
+      opts.r_tick_haloalpha, "polar r_tick_haloalpha")
   end
   return self
 end

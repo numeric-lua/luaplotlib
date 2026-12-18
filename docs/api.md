@@ -2446,6 +2446,10 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `theta_grid_alpha` | number in [0, 1] | `grid_alpha` |
 | `r_grid_alpha` | number in [0, 1] | `grid_alpha` |
 | `grid_capstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
+| `theta_grid_width` | number ≥ 0 | `grid_width` |
+| `r_grid_width` | number ≥ 0 | `grid_width` |
+| `theta_grid_linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `grid_linestyle` |
+| `r_grid_linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `grid_linestyle` |
 | `tick_color` | color string | `#222222` |
 | `tick_fontsize` | number > 0 | angular `11`, radial `10` |
 | `theta_tick_fontsize` | number > 0 | `tick_fontsize` |
@@ -2473,12 +2477,16 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `r_tick_halocolor` | color string | `tick_halocolor` (or white halo) |
 | `theta_tick_halowidth` | number ≥ 0 | `tick_halowidth` |
 | `r_tick_halowidth` | number ≥ 0 | `tick_halowidth` |
+| `theta_tick_haloalpha` | number in [0, 1] | `tick_haloalpha` |
+| `r_tick_haloalpha` | number in [0, 1] | `tick_haloalpha` |
 
 The frame is the outer `polar-frame` circle; the grid covers spokes and radial
 circles; angular and radial labels share `tick_color`. `frame_linestyle` and
 `grid_linestyle` control dashes, `grid_alpha` fades the grid, and
-`theta_grid_color`/`r_grid_color` and `theta_grid_alpha`/`r_grid_alpha`
-override spokes and rings while `grid_capstyle` sets their line cap;
+`theta_grid_color`/`r_grid_color`, `theta_grid_alpha`/`r_grid_alpha`,
+`theta_grid_width`/`r_grid_width`, and `theta_grid_linestyle`/
+`r_grid_linestyle` override spokes and rings while `grid_capstyle` sets their
+line cap;
 `tick_fontsize`/`tick_weight` style both label sets while
 `theta_tick_fontsize`/`r_tick_fontsize` and
 `theta_tick_weight`/`r_tick_weight` override each axis; `tick_fontstyle`

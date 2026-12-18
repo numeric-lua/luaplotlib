@@ -82,6 +82,8 @@ fig:polar_axes_style({
   grid_color = "#94a3b8", grid_width = 1.2, grid_linestyle = "dotted",
   grid_alpha = 0.7, theta_grid_color = "#cbd5e1", r_grid_color = "#94a3b8",
   theta_grid_alpha = 0.5, r_grid_alpha = 0.7, grid_capstyle = "round",
+  theta_grid_width = 2, r_grid_width = 1,
+  theta_grid_linestyle = "dashed", r_grid_linestyle = "dotted",
   tick_color = "#334155", tick_fontsize = 12, tick_weight = "bold",
   theta_tick_fontsize = 13, r_tick_fontsize = 11,
   theta_tick_weight = "bold", r_tick_weight = "normal",
@@ -94,7 +96,9 @@ fig:polar_axes_style({
   tick_backgroundedgealpha = 0.7,
   tick_halocolor = "#ffffff", tick_halowidth = 1.5, tick_haloalpha = 0.85,
   theta_tick_halocolor = "#f8fafc", theta_tick_halowidth = 2,
+  theta_tick_haloalpha = 0.65,
   r_tick_halocolor = "#fef3c7", r_tick_halowidth = 2.5,
+  r_tick_haloalpha = 0.75,
 })
 fig:title("luaplotlib: polar annotations and error bars")
 fig:legend({ loc = "best" })
