@@ -134,6 +134,8 @@
 - `fig:polar_axes_style` accepts `theta_grid_width`, `r_grid_width`,
   `theta_grid_linestyle`, `r_grid_linestyle`, `theta_tick_haloalpha`, and
   `r_tick_haloalpha`.
+- `fig:grid` accepts directional `xcolor`, `ycolor`, `xalpha`, `yalpha`, and
+  `capstyle`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

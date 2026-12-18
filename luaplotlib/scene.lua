@@ -489,6 +489,11 @@ function M.from_figure(figure)
       alpha = major.alpha,
       axis = major.axis,
       zorder = figure._grid_opts.zorder or "back",
+      xcolor = figure._grid_opts.xcolor,
+      ycolor = figure._grid_opts.ycolor,
+      xalpha = figure._grid_opts.xalpha,
+      yalpha = figure._grid_opts.yalpha,
+      capstyle = figure._grid_opts.capstyle,
     }
     if figure._grid_opts and figure._grid_opts.minor then
       scene.minor_grid_style = {

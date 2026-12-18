@@ -1438,9 +1438,11 @@ grep -q 'class="series series-axhline" data-xmin="0.06" data-xmax="0.4"' \
   "$CONTROLS" || fail "$CONTROLS has no fractional axhline span"
 grep -q 'class="series series-axvline" data-ymin="0.18" data-ymax="0.82"' \
   "$CONTROLS" || fail "$CONTROLS has no fractional axvline span"
-grep -q '<g class="grid" stroke="#cbd5e1" stroke-width="1" stroke-opacity="0.75">' \
+grep -q '<g class="grid" stroke="#cbd5e1" stroke-width="1" stroke-opacity="0.75" stroke-linecap="round">' \
   "$CONTROLS" || fail "$CONTROLS has no custom-opacity major grid"
-grep -q '<g class="grid-minor" stroke="#e2e8f0" stroke-width="0.6" stroke-dasharray="2 3" stroke-opacity="0.4">' \
+grep -q '<line[^>]*stroke="#94a3b8" stroke-opacity="0.55"' "$CONTROLS" ||
+  fail "$CONTROLS should style x grid lines"
+grep -q '<g class="grid-minor" stroke="#e2e8f0" stroke-width="0.6" stroke-dasharray="2 3" stroke-opacity="0.4" stroke-linecap="round">' \
   "$CONTROLS" || fail "$CONTROLS has no independently styled minor grid"
 grep -E 'class="reference"' "$CONTROLS" | head -1 | awk '
   {

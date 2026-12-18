@@ -93,6 +93,8 @@ fig:grid(true, {
   color = "#cbd5e1",
   linewidth = 1,
   alpha = 0.75,
+  xcolor = "#94a3b8", ycolor = "#cbd5e1",
+  xalpha = 0.55, yalpha = 0.75, capstyle = "round",
   minor = true,
   minor_color = "#e2e8f0",
   minor_linewidth = 0.6,

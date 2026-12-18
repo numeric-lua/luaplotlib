@@ -184,6 +184,8 @@ fig:fill_between(x, lower, upper, { where = mask, interpolate = true })
 -- Major and minor grids accept independent color, width, dash, and alpha.
 fig:grid(true, {
   alpha = 0.7,
+  xcolor = "#94a3b8", ycolor = "#cbd5e1",
+  xalpha = 0.55, yalpha = 0.7, capstyle = "round",
   minor = true,
   minor_color = "#e2e8f0",
   minor_linestyle = "dotted",

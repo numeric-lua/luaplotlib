@@ -1915,9 +1915,11 @@ adds a fainter minor grid at the minor tick intervals. Minor grid lines use the
 color, width, and dash pattern, defaulting to 65% of the major width and 60% of
 its opacity. Override them independently with `minor_color`,
 `minor_linewidth`, `minor_linestyle`, and `minor_alpha`; the minor style still
-requires `minor = true` to draw. `to_scene()` exports resolved `grid_style` and,
-when the minor grid is enabled, `minor_grid_style` objects with color, width,
-style, alpha, and (for the major style) axis.
+requires `minor = true` to draw. `xcolor`/`ycolor` and `xalpha`/`yalpha`
+override the grid strokes per direction, and `capstyle` accepts
+`"round"`, `"butt"`, or `"square"`. `to_scene()` exports resolved `grid_style`
+(including the directional overrides and `capstyle`) and, when the minor grid
+is enabled, `minor_grid_style` objects with color, width, style, and alpha.
 
 ### `fig:minorticks([enabled[, opts]])`
 
