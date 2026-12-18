@@ -1533,7 +1533,8 @@ fig:polar_axes_style({
   frame_color = "#0f766e", frame_width = 2, frame_linestyle = "dashed",
   frame_alpha = 0.8,
   grid_color = "#94a3b8", grid_width = 1.2, grid_linestyle = "dotted",
-  grid_alpha = 0.7,
+  grid_alpha = 0.7, theta_grid_color = "#cbd5e1", r_grid_color = "#94a3b8",
+  theta_grid_alpha = 0.5, r_grid_alpha = 0.7, grid_capstyle = "round",
   tick_color = "#334155", tick_fontsize = 12, tick_weight = "bold",
   theta_tick_fontsize = 13, r_tick_fontsize = 11,
   theta_tick_weight = "bold", r_tick_weight = "normal",
@@ -1553,6 +1554,8 @@ fig:polar_axes_style({
 `grid_color`/`grid_width` style spokes and radial circles; `tick_color` styles
 angular and radial tick labels. `frame_linestyle` and `grid_linestyle` accept
 solid/dashed/dotted, `grid_alpha` fades the grid, and
+`theta_grid_color`/`r_grid_color` with `theta_grid_alpha`/`r_grid_alpha`
+override spokes and rings while `grid_capstyle` sets their line cap;
 `tick_fontsize`/`tick_weight` style tick typography; `tick_backgroundcolor`,
 `tick_backgroundalpha`, `tick_backgroundpad`, `tick_backgroundcorner`,
 `tick_backgroundedgecolor`, `tick_backgroundedgewidth`, and

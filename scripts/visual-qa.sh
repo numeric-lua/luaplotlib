@@ -266,6 +266,12 @@ grep -q 'class="polar-frame"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dash its polar frame"
 grep -q 'class="polar-grid"[^>]*stroke-dasharray="2 3"[^>]*stroke-opacity="0.7"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dot and fade its polar grid"
+grep -q 'class="polar-grid"[^>]*stroke-linecap="round"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should cap its polar grid lines"
+grep -q 'class="polar-spoke"[^>]*stroke="#cbd5e1" stroke-opacity="0.5"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should style polar spokes"
+grep -q 'class="polar-circle"[^>]*stroke="#94a3b8" stroke-opacity="0.7"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should style polar circles"
 grep -q 'class="theta-tick"[^>]*font-size="13"[^>]*font-weight="bold"[^>]*font-style="italic"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style polar tick typography"
 grep -q 'class="r-tick"[^>]*font-size="11"[^>]*font-style="italic"' "$POLAR_ANNOT" ||

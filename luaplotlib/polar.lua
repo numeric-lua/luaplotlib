@@ -1961,24 +1961,40 @@ local function render_grid(figure, cfg, geom, buf)
     grid_opacity = string.format(' stroke-opacity="%s"',
       util.fmt(axes_style.grid_alpha))
   end
+  local grid_cap = axes_style.grid_capstyle ~= nil and
+    string.format(' stroke-linecap="%s"', axes_style.grid_capstyle) or ""
+  local function grid_override(color_key, alpha_key)
+    local attrs = ""
+    if axes_style[color_key] ~= nil then
+      attrs = attrs .. string.format(' stroke="%s"', axes_style[color_key])
+    end
+    if axes_style[alpha_key] ~= nil then
+      attrs = attrs .. string.format(' stroke-opacity="%s"',
+        util.fmt(axes_style[alpha_key]))
+    end
+    return attrs
+  end
+  local theta_override = grid_override("theta_grid_color", "theta_grid_alpha")
+  local r_override = grid_override("r_grid_color", "r_grid_alpha")
   buf[#buf + 1] = string.format(
-    '  <g class="polar-grid" stroke="%s" stroke-width="%s"%s%s>',
+    '  <g class="polar-grid" stroke="%s" stroke-width="%s"%s%s%s>',
     axes_style.grid_color or GRID_COLOR,
-    util.fmt(axes_style.grid_width or 1), grid_dash, grid_opacity)
+    util.fmt(axes_style.grid_width or 1), grid_dash, grid_opacity, grid_cap)
   for _, angle in ipairs(cfg.theta_angles) do
     local display = state.theta_zero + state.theta_direction * angle
     local x = geom.cx + geom.radius * math.cos(display)
     local y = geom.cy - geom.radius * math.sin(display)
     buf[#buf + 1] = string.format(
-      '   <line class="polar-spoke" x1="%s" y1="%s" x2="%s" y2="%s"/>',
-      util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(x), util.fmt(y))
+      '   <line class="polar-spoke" x1="%s" y1="%s" x2="%s" y2="%s"%s/>',
+      util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(x), util.fmt(y),
+      theta_override)
   end
   for _, value in ipairs(cfg.rticks) do
     if value < cfg.rmax * (1 - 1e-9) then
       buf[#buf + 1] = string.format(
-        '   <circle class="polar-circle" cx="%s" cy="%s" r="%s" fill="none"/>',
+        '   <circle class="polar-circle" cx="%s" cy="%s" r="%s" fill="none"%s/>',
         util.fmt(geom.cx), util.fmt(geom.cy),
-        util.fmt(geom.radius * value / cfg.rmax))
+        util.fmt(geom.radius * value / cfg.rmax), r_override)
     end
   end
   buf[#buf + 1] = '  </g>'
@@ -3733,6 +3749,11 @@ function M.to_scene(figure)
       grid_linestyle = (figure._polar_axes_style or {}).grid_linestyle or
         "solid",
       grid_alpha = (figure._polar_axes_style or {}).grid_alpha or 1,
+      theta_grid_color = (figure._polar_axes_style or {}).theta_grid_color,
+      r_grid_color = (figure._polar_axes_style or {}).r_grid_color,
+      theta_grid_alpha = (figure._polar_axes_style or {}).theta_grid_alpha,
+      r_grid_alpha = (figure._polar_axes_style or {}).r_grid_alpha,
+      grid_capstyle = (figure._polar_axes_style or {}).grid_capstyle,
       tick_color = (figure._polar_axes_style or {}).tick_color or "#222222",
       tick_fontsize = (figure._polar_axes_style or {}).tick_fontsize,
       theta_tick_fontsize = (figure._polar_axes_style or {}).theta_tick_fontsize,

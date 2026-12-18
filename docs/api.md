@@ -2437,6 +2437,11 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `grid_width` | number ≥ 0 | `1` |
 | `grid_linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `grid_alpha` | number in [0, 1] | `1` |
+| `theta_grid_color` | color string | `grid_color` |
+| `r_grid_color` | color string | `grid_color` |
+| `theta_grid_alpha` | number in [0, 1] | `grid_alpha` |
+| `r_grid_alpha` | number in [0, 1] | `grid_alpha` |
+| `grid_capstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
 | `tick_color` | color string | `#222222` |
 | `tick_fontsize` | number > 0 | angular `11`, radial `10` |
 | `theta_tick_fontsize` | number > 0 | `tick_fontsize` |
@@ -2468,6 +2473,8 @@ Major tick length and the corresponding label offsets use `ticklength`;
 The frame is the outer `polar-frame` circle; the grid covers spokes and radial
 circles; angular and radial labels share `tick_color`. `frame_linestyle` and
 `grid_linestyle` control dashes, `grid_alpha` fades the grid, and
+`theta_grid_color`/`r_grid_color` and `theta_grid_alpha`/`r_grid_alpha`
+override spokes and rings while `grid_capstyle` sets their line cap;
 `tick_fontsize`/`tick_weight` style both label sets while
 `theta_tick_fontsize`/`r_tick_fontsize` and
 `theta_tick_weight`/`r_tick_weight` override each axis; `tick_fontstyle`
