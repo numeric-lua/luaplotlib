@@ -2312,7 +2312,8 @@ local function render_barh(series, map_x, map_y, baseline, buf)
       style.edgealpha or point_alpha
     local point_stroke_opacity = point_edge_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(point_edge_alpha)) or ""
-    local point_style = style.linestyles and style.linestyles[i]
+    local point_style = style.linestyles and style.linestyles[i] or
+      style.linestyle
     local point_dash = ""
     if point_style == "dashed" then
       point_dash = ' stroke-dasharray="6 4"'
@@ -2343,14 +2344,17 @@ local function render_barh(series, map_x, map_y, baseline, buf)
         error_opacity = string.format(' stroke-opacity="%s"',
           util.fmt(error_alpha))
       end
+      local error_style = series.elinestyles and series.elinestyles[i] or
+        series.elinestyle
       local error_dash = ""
-      if series.elinestyle == "dashed" then
+      if error_style == "dashed" then
         error_dash = ' stroke-dasharray="6 4"'
-      elseif series.elinestyle == "dotted" then
+      elseif error_style == "dotted" then
         error_dash = ' stroke-dasharray="2 3"'
       end
-      local error_cap = string.format(' stroke-linecap="%s"',
-        series.errorcapstyle or "round")
+      local error_capstyle = series.errorcapstyles and
+        series.errorcapstyles[i] or series.errorcapstyle or "round"
+      local error_cap = string.format(' stroke-linecap="%s"', error_capstyle)
       buf[#buf + 1] = string.format(
         '   <line class="barh-error" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
         util.fmt(error_left), util.fmt(center), util.fmt(error_right),
@@ -3374,7 +3378,8 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
       style.edgealpha or point_alpha
     local point_stroke_opacity = point_edge_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(point_edge_alpha)) or ""
-    local point_style = style.linestyles and style.linestyles[i]
+    local point_style = style.linestyles and style.linestyles[i] or
+      style.linestyle
     local point_dash = ""
     if point_style == "dashed" then
       point_dash = ' stroke-dasharray="6 4"'
@@ -3406,14 +3411,17 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
         error_opacity = string.format(' stroke-opacity="%s"',
           util.fmt(error_alpha))
       end
+      local error_style = series.elinestyles and series.elinestyles[i] or
+        series.elinestyle
       local error_dash = ""
-      if series.elinestyle == "dashed" then
+      if error_style == "dashed" then
         error_dash = ' stroke-dasharray="6 4"'
-      elseif series.elinestyle == "dotted" then
+      elseif error_style == "dotted" then
         error_dash = ' stroke-dasharray="2 3"'
       end
-      local error_cap = string.format(' stroke-linecap="%s"',
-        series.errorcapstyle or "round")
+      local error_capstyle = series.errorcapstyles and
+        series.errorcapstyles[i] or series.errorcapstyle or "round"
+      local error_cap = string.format(' stroke-linecap="%s"', error_capstyle)
       buf[#buf + 1] = string.format(
         '   <line class="bar-error" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
         util.fmt(center_x), util.fmt(upper_y), util.fmt(center_x),

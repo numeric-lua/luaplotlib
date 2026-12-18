@@ -1216,7 +1216,11 @@ function M.from_figure(figure)
         copy.erroralphas = series.erroralphas and
           copy_array(series.erroralphas) or nil
         copy.elinestyle = series.elinestyle or "solid"
+        copy.elinestyles = series.elinestyles and
+          copy_array(series.elinestyles) or nil
         copy.errorcapstyle = series.errorcapstyle or "round"
+        copy.errorcapstyles = series.errorcapstyles and
+          copy_array(series.errorcapstyles) or nil
       end
       copy.bar_colors = series.bar_colors and copy_array(series.bar_colors) or nil
       copy.show_values = series.show_values and true or false
@@ -1462,7 +1466,11 @@ function M.from_figure(figure)
           copy_array(series.erroralphas) or nil
         copy.errorevery = series.errorevery or 1
         copy.elinestyle = series.elinestyle or "solid"
+        copy.elinestyles = series.elinestyles and
+          copy_array(series.elinestyles) or nil
         copy.errorcapstyle = series.errorcapstyle or "round"
+        copy.errorcapstyles = series.errorcapstyles and
+          copy_array(series.errorcapstyles) or nil
       end
       copy.grouped = mode == "grouped"
       copy.stacked = mode == "stacked"

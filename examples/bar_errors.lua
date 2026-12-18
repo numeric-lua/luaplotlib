@@ -47,7 +47,9 @@ fig:bar({ "Q1", "Q2", "Q3", "Q4" }, {
   erroralpha = { 0.5, 0.7, 0.85, 1 },
   errorevery = 2,
   elinestyle = "dashed",
+  elinestyles = { "dashed", "dashed", "dotted", "dotted" },
   errorcapstyle = "square",
+  errorcapstyles = { "square", "square", "round", "round" },
   show_values = false,
 })
 fig:title("luaplotlib: bars with asymmetric errors")

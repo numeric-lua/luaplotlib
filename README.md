@@ -1315,7 +1315,9 @@ Bar and barh value labels accept `valuehalocolor`/`valuehalowidth`/
 
 `barh` accepts the same per-bar `hatches`, `linestyles`, `alphas`,
 `edgealphas`, `valuebackgroundedgealphas`, and `valuecolors` lists.
-`edgealpha` provides a scalar fallback for bar/barh/hist/polar-bar outlines.
+`edgealpha` provides a scalar fallback for bar/barh/hist/polar-bar outlines,
+and `linestyle` supplies a scalar fallback for bar/barh outlines. Bar and barh
+error strokes accept per-bar `elinestyles` and `errorcapstyles`.
 
 Broken horizontal bars accept per-range fills and outlines:
 

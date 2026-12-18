@@ -28,7 +28,7 @@ fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   edgecolors = { "#1f2937", "#7c3aed", "#0f766e", "#b45309" },
   linewidth = { 1, 2, 3, 4 },
   hatches = { "/", false, ".", "none" },
-  linestyles = { "solid", "dashed", "dotted", "solid" },
+  linestyle = "dashed",
   alphas = { 0.5, 0.65, 0.8, 0.95 },
   edgealpha = 0.65,
   show_values = true,
@@ -58,7 +58,9 @@ fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   errorevery = 2,
   erroralpha = { 0.5, 0.75, 0.6, 1 },
   elinestyle = "dotted",
+  elinestyles = { "dotted", "dotted", "dashed", "dashed" },
   errorcapstyle = "butt",
+  errorcapstyles = { "butt", "butt", "round", "round" },
   label = "effort",
 })
 fig:title("Horizontal bars with hatching")

@@ -406,6 +406,7 @@ local BAR_OPTIONS = {
   valuecolors = true,
   hatch = true,
   hatches = true,
+  linestyle = true,
   linestyles = true,
   alphas = true,
   edgealpha = true,
@@ -418,6 +419,8 @@ local BAR_OPTIONS = {
   erroralpha = true,
   elinestyle = true,
   errorcapstyle = true,
+  elinestyles = true,
+  errorcapstyles = true,
 }
 
 local FILL_OPTIONS = {
@@ -680,6 +683,7 @@ local BARH_OPTIONS = {
   linewidth = true,
   hatch = true,
   hatches = true,
+  linestyle = true,
   linestyles = true,
   alphas = true,
   edgealpha = true,
@@ -724,6 +728,8 @@ local BARH_OPTIONS = {
   erroralpha = true,
   elinestyle = true,
   errorcapstyle = true,
+  elinestyles = true,
+  errorcapstyles = true,
 }
 
 local BROKEN_BARH_OPTIONS = {
@@ -5581,6 +5587,14 @@ function Figure:bar(labels_or_x, values, opts, ...)
       end
       return value
     end)
+  local bar_linestyle = "solid"
+  if opts.linestyle ~= nil then
+    bar_linestyle = opts.linestyle
+    if bar_linestyle ~= "solid" and bar_linestyle ~= "dashed" and
+        bar_linestyle ~= "dotted" then
+      fail("bar linestyle must be solid, dashed, or dotted")
+    end
+  end
   local bar_alphas_series = parse_per_bar(opts.alphas, "bar alphas",
     util.check_alpha)
   local bar_edgealphas_series = parse_per_bar(opts.edgealphas,
@@ -5840,6 +5854,7 @@ function Figure:bar(labels_or_x, values, opts, ...)
   local yerr_components
   local bar_ecolor, bar_elinewidth, bar_capsize
   local bar_ecolors, bar_elinewidths, bar_capsizes
+  local bar_elinestyles, bar_errorcapstyles
   local bar_erroralphas, bar_erroralpha
   local bar_errorevery = 1
   local bar_elinestyle = "solid"
@@ -5931,10 +5946,25 @@ function Figure:bar(labels_or_x, values, opts, ...)
         bar_errorcapstyle ~= "square" then
       fail("bar errorcapstyle must be round, butt, or square")
     end
+    bar_elinestyles = parse_per_bar(opts.elinestyles, "bar elinestyles",
+      function(value, name)
+        if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+          fail(name .. " must be solid, dashed, or dotted")
+        end
+        return value
+      end)
+    bar_errorcapstyles = parse_per_bar(opts.errorcapstyles,
+      "bar errorcapstyles", function(value, name)
+        if value ~= "round" and value ~= "butt" and value ~= "square" then
+          fail(name .. " must be round, butt, or square")
+        end
+        return value
+      end)
   elseif opts.ecolor ~= nil or opts.elinewidth ~= nil or
       opts.capsize ~= nil or opts.errorevery ~= nil or
       opts.erroralpha ~= nil or opts.elinestyle ~= nil or
-      opts.errorcapstyle ~= nil then
+      opts.errorcapstyle ~= nil or opts.elinestyles ~= nil or
+      opts.errorcapstyles ~= nil then
     fail("bar error style options require yerr")
   end
 
@@ -5971,6 +6001,8 @@ function Figure:bar(labels_or_x, values, opts, ...)
     end
     if bar_linestyles_series ~= nil then
       style.linestyles = bar_linestyles_series[i]
+    else
+      style.linestyle = bar_linestyle
     end
     if bar_alphas_series ~= nil then
       style.alphas = bar_alphas_series[i]
@@ -6099,7 +6131,10 @@ function Figure:bar(labels_or_x, values, opts, ...)
       entry.erroralphas = bar_erroralphas
       entry.errorevery = bar_errorevery
       entry.elinestyle = bar_elinestyle
+      entry.elinestyles = bar_elinestyles and bar_elinestyles[i] or nil
       entry.errorcapstyle = bar_errorcapstyle
+      entry.errorcapstyles = bar_errorcapstyles and
+        bar_errorcapstyles[i] or nil
     end
     self._series[#self._series + 1] = entry
   end
@@ -8041,7 +8076,8 @@ function Figure:barh(labels_or_y, values, opts)
   if opts.xerr == nil and (opts.ecolor ~= nil or opts.elinewidth ~= nil or
       opts.capsize ~= nil or opts.errorevery ~= nil or
       opts.erroralpha ~= nil or opts.elinestyle ~= nil or
-      opts.errorcapstyle ~= nil) then
+      opts.errorcapstyle ~= nil or opts.elinestyles ~= nil or
+      opts.errorcapstyles ~= nil) then
     fail("barh error style options require xerr")
   end
   local lefts
@@ -8075,6 +8111,20 @@ function Figure:barh(labels_or_y, values, opts)
     end
     return checked
   end
+  local barh_elinestyles = per_bar(opts.elinestyles, "barh elinestyles",
+    function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
+      end
+      return value
+    end)
+  local barh_errorcapstyles = per_bar(opts.errorcapstyles,
+    "barh errorcapstyles", function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
   local barh_hatches = per_bar(opts.hatches, "barh hatches",
     function(value, name)
       if value == "none" then value = false end
@@ -8091,6 +8141,14 @@ function Figure:barh(labels_or_y, values, opts)
       end
       return value
     end)
+  local barh_linestyle = "solid"
+  if opts.linestyle ~= nil then
+    barh_linestyle = opts.linestyle
+    if barh_linestyle ~= "solid" and barh_linestyle ~= "dashed" and
+        barh_linestyle ~= "dotted" then
+      fail("barh linestyle must be solid, dashed, or dotted")
+    end
+  end
   local barh_alphas = per_bar(opts.alphas, "barh alphas", util.check_alpha)
   local barh_edgealphas = per_bar(opts.edgealphas, "barh edgealphas",
     util.check_alpha)
@@ -8140,7 +8198,8 @@ function Figure:barh(labels_or_y, values, opts)
     capsize = barh_capsize, capsizes = barh_capsizes,
     errorevery = barh_errorevery,
     erroralpha = barh_erroralpha, erroralphas = barh_erroralphas,
-    elinestyle = barh_elinestyle, errorcapstyle = barh_errorcapstyle,
+    elinestyle = barh_elinestyle, elinestyles = barh_elinestyles,
+    errorcapstyle = barh_errorcapstyle, errorcapstyles = barh_errorcapstyles,
     bar_colors = bar_colors, show_values = opts.show_values == true,
     valuecolor = valuecolor, valuesize = valuesize,
     valueweight = valueweight, valueoffset = valueoffset,
@@ -8153,8 +8212,9 @@ function Figure:barh(labels_or_y, values, opts)
     style = { color = color, label = opts.label, alpha = alpha,
       edgecolor = edgecolor, edgecolors = edgecolors,
       linewidth = linewidth, linewidths = linewidths, hatch = hatch,
-      hatches = barh_hatches, linestyles = barh_linestyles,
-      alphas = barh_alphas, edgealpha = barh_edgealpha,
+      hatches = barh_hatches, linestyle = barh_linestyle,
+      linestyles = barh_linestyles, alphas = barh_alphas,
+      edgealpha = barh_edgealpha,
       edgealphas = barh_edgealphas,
       valuecolors = barh_valuecolors,
       valuehalocolor = valuehalocolor,

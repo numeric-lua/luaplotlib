@@ -1960,6 +1960,8 @@ stack_hatches=$(grep -o 'class="fill-between"[^>]*fill="url(#hatch-' "$STACK_BAS
 BARH_HATCH=examples/output/barh-hatch.svg
 grep -q 'class="barh"[^>]*stroke-opacity="0.65"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should apply scalar barh edge alpha"
+grep -q 'class="barh"[^>]*stroke-dasharray="6 4"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should apply scalar barh linestyle"
 grep -q '<pattern id="hatch-' "$BARH_HATCH" ||
   fail "$BARH_HATCH has no hatch pattern definition"
 barh_hatched=$(grep -o 'class="barh"[^>]*fill="url(#hatch-' "$BARH_HATCH" |
@@ -2024,6 +2026,10 @@ barh_capsizes=$(grep -o 'class="barh-error-cap" x1="[^"]*" y1="[^"]*" x2="[^"]*"
   fail "$BARH_HATCH should vary error cap sizes"
 grep -q 'class="barh-error"[^>]*stroke-dasharray="2 3"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should dot its error lines"
+grep -q 'class="barh-error"[^>]*stroke-dasharray="6 4"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should vary error line styles"
+grep -q 'class="barh-error-cap"[^>]*stroke-linecap="round"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should vary error cap styles"
 grep -q 'class="barh-error-cap"[^>]*stroke-linecap="butt"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should use butt error caps"
 barh_ealphas=$(grep -o 'class="barh-error"[^>]*stroke-opacity="[^"]*"' "$BARH_HATCH" |
@@ -2039,6 +2045,8 @@ barh_widths=$(grep -o 'class="barh"[^>]*stroke-width="[^"]*"' "$BARH_HATCH" |
 BARS_GROUPED=examples/output/bars-grouped.svg
 grep -q 'class="bar"[^>]*stroke-opacity="0.6"' "$BARS_GROUPED" ||
   fail "$BARS_GROUPED should apply scalar bar edge alpha"
+grep -q 'class="bar"[^>]*stroke-dasharray="6 4"' "$BARS_GROUPED" ||
+  fail "$BARS_GROUPED should apply scalar bar linestyle"
 grep -q 'class="series series-bar"[^>]*data-per-bar-colors="true"' \
   "$BARS_GROUPED" || fail "$BARS_GROUPED has no per-bar colors"
 bar_fills=$(grep -o 'class="bar"[^>]*fill="[^"]*"' "$BARS_GROUPED" |
@@ -2093,6 +2101,10 @@ bar_cap_sizes=$(grep -o 'class="bar-error-cap" x1="[^"]*"[^>]*x2="[^"]*"' "$BAR_
   fail "$BAR_ERRORS should vary cap sizes"
 grep -q 'class="bar-error"[^>]*stroke-dasharray="6 4"' "$BAR_ERRORS" ||
   fail "$BAR_ERRORS should dash its error lines"
+grep -q 'class="bar-error"[^>]*stroke-dasharray="2 3"' "$BAR_ERRORS" ||
+  fail "$BAR_ERRORS should vary error line styles"
+grep -q 'class="bar-error-cap"[^>]*stroke-linecap="round"' "$BAR_ERRORS" ||
+  fail "$BAR_ERRORS should vary error cap styles"
 grep -q 'class="bar-error-cap"[^>]*stroke-linecap="square"' "$BAR_ERRORS" ||
   fail "$BAR_ERRORS should use square error caps"
 if grep -Eqi 'nan|inf' "$BAR_ERRORS"; then

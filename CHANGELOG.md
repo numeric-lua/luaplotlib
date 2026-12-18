@@ -129,6 +129,8 @@
   `valuebackgroundedgealphas`.
 - `fig:polar_axes_style` accepts `theta_grid_color`, `r_grid_color`,
   `theta_grid_alpha`, `r_grid_alpha`, and `grid_capstyle`.
+- `fig:bar` and `fig:barh` accept `elinestyles`, `errorcapstyles`, and a scalar
+  `linestyle` fallback.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

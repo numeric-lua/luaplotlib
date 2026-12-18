@@ -476,7 +476,9 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `caplinecolor` | color string or per-point array | error color |
 | `caplinewidth` | number ≥ 0 or per-point array | error width |
 | `elinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `elinestyles` | per-bar error line styles | `elinestyle` |
 | `errorcapstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
+| `errorcapstyles` | per-bar error cap styles | `errorcapstyle` |
 | `erroralpha` | number in [0, 1] | `1` |
 The connecting line is drawn unless `linestyle = "none"`. `elinestyle`,
 `errorcapstyle`, and `erroralpha` style only the error strokes/caps. Marker
@@ -689,8 +691,9 @@ the main error stroke, and `errorcapstyle` styles the caps. With `align = "edge"
 anchored at its y coordinate instead of its center. The series exposes `data-align`, `data-left`, and `data-xerr`; scenes export
 `lefts`, `align`, `xerr_lower`, `xerr_upper`, `ecolors`, `elinewidths`,
 `capsizes`, `erroralphas`, `errorevery`, `elinestyle`, and `errorcapstyle`.
-Per-bar `hatches`, `linestyles`, `alphas`, `edgealpha`, `edgealphas`, and
-`valuecolors` mirror the `bar` options and are exported through the series style.
+Per-bar `hatches`, `linestyle`/`linestyles`, `alphas`, `edgealpha`,
+`edgealphas`, `elinestyles`, `errorcapstyles`, and `valuecolors` mirror the
+`bar` options and are exported through the series style.
 
 ### `fig:errorbar(x, y, yerr[, xerr][, opts])`
 
@@ -1530,7 +1533,8 @@ fig:bar({ "Q1", "Q2" }, {
 | `valuehaloalphas` | per-bar halo opacity | `valuehaloalpha` |
 | `valuecolors` | fill colors (flat or one list per series) | `valuecolor` |
 | `hatches` | per-bar patterns, `"none"`, or `false` | `hatch` |
-| `linestyles` | per-bar outline styles | `"solid"` |
+| `linestyle` | scalar outline style fallback | `"solid"` |
+| `linestyles` | per-bar outline styles | `linestyle` |
 | `alphas` | per-bar fill opacity in [0, 1] | `alpha` |
 | `edgealpha` | number in [0, 1] | fill opacity |
 | `edgealphas` | per-bar outline opacity in [0, 1] | `edgealpha` or fill opacity |
