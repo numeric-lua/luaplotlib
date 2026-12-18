@@ -297,6 +297,10 @@ grep -q 'class="r-tick"[^>]*paint-order="stroke" stroke="#fef3c7" stroke-width="
   fail "$POLAR_ANNOT should halo its polar radial ticks"
 grep -q 'class="polar-frame"[^>]*stroke-opacity="0.8"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade its polar frame"
+grep -q 'class="theta-tick-background"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should dash its theta tick boxes"
+grep -q 'class="r-tick-background"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should dash its r tick boxes"
 grep -q 'class="polar-errorbar polar-errorbar-r"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dash polar error strokes"
 grep -q 'class="polar-errorbar-cap"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||
@@ -814,6 +818,10 @@ grep -q 'class="legend-title"[^>]*fill="#1f2937" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should style its legend title"
 grep -q 'class="legend-title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.85"' "$LINE" ||
   fail "$LINE should halo its legend title"
+grep -q 'class="title-background"[^>]*stroke-dasharray="6 4"' "$LINE" ||
+  fail "$LINE should dash its title box"
+grep -q 'class="tick-label-background"[^>]*stroke-dasharray="2 3"' "$LINE" ||
+  fail "$LINE should dot its tick label boxes"
 grep -q 'class="legend-label-background"[^>]*rx="2" fill="#fff7ed" fill-opacity="0.7" stroke="#b45309"' "$LINE" ||
   fail "$LINE should back its legend labels"
 grep -q 'class="legend-label-background"[^>]*rx="3" fill="#eff6ff" fill-opacity="0.8" stroke="#1d4ed8"' "$LINE" ||
@@ -1236,6 +1244,10 @@ grep -q 'class="ylabel-background"[^>]*stroke="#94a3b8" stroke-width="1" stroke-
   fail "$IMSHOW should fade its y label outline"
 grep -q 'class="xlabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.75"' "$IMSHOW" ||
   fail "$IMSHOW should share axis label background styling"
+grep -q 'class="xlabel-background"[^>]*stroke-dasharray="6 4"' "$IMSHOW" ||
+  fail "$IMSHOW should dash its x label box"
+grep -q 'class="ylabel-background"[^>]*stroke-dasharray="2 3"' "$IMSHOW" ||
+  fail "$IMSHOW should dot its y label box"
 grep -q 'class="ylabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9"' "$IMSHOW" ||
   fail "$IMSHOW should back its y label"
 imshow_faded=$(grep -o 'class="heatmap-cell"[^>]*fill-opacity="0.8"' "$IMSHOW" |

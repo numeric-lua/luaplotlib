@@ -93,7 +93,7 @@ fig:polar_axes_style({
   tick_backgroundcolor = "#f8fafc", tick_backgroundalpha = 0.85,
   tick_backgroundpad = 2, tick_backgroundcorner = 3,
   tick_backgroundedgecolor = "#94a3b8", tick_backgroundedgewidth = 1,
-  tick_backgroundedgealpha = 0.7,
+  tick_backgroundedgealpha = 0.7, tick_backgroundlinestyle = "dashed",
   tick_halocolor = "#ffffff", tick_halowidth = 1.5, tick_haloalpha = 0.85,
   theta_tick_halocolor = "#f8fafc", theta_tick_halowidth = 2,
   theta_tick_haloalpha = 0.65,

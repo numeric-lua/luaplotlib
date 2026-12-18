@@ -335,6 +335,7 @@ local test_files = {
   "test_polar_bar_hist_line_styles.lua",
   "test_value_background_linestyles.lua",
   "test_text_box_dash_styles.lua",
+  "test_title_axes_tick_box_dashes.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

@@ -840,7 +840,7 @@ fig:axis_label_style({
   backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
   backgroundpad = 3, backgroundcorner = 4,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
-  backgroundedgealpha = 0.75,
+  backgroundedgealpha = 0.75, backgroundlinestyle = "dashed",
 })
 ```
 
@@ -1586,7 +1586,7 @@ line cap;
 `tick_fontsize`/`tick_weight` style tick typography; `tick_backgroundcolor`,
 `tick_backgroundalpha`, `tick_backgroundpad`, `tick_backgroundcorner`,
 `tick_backgroundedgecolor`, `tick_backgroundedgewidth`, and
-`tick_backgroundedgealpha` add optional boxes
+`tick_backgroundedgealpha`/`tick_backgroundlinestyle` add optional boxes
 behind theta and radial ticks; `tick_halocolor`, `tick_halowidth`, and
 `tick_haloalpha` add text halos.
 

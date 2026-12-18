@@ -1742,6 +1742,7 @@ accept the same `fontstyle` and `alpha` options, exported as
 | `backgroundedgecolor` | color string | no outline |
 | `backgroundedgewidth` | number ≥ 0 | `1` |
 | `backgroundedgealpha` | number in [0, 1] | `1` |
+| `backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 
 It updates the same resolved fields consumed by `xlabel`/`ylabel`, including
 shared background boxes and outlines, so later individual `xlabel`/`ylabel`
@@ -1763,6 +1764,7 @@ calls can override either side.
 | `backgroundedgecolor` | color string | no outline |
 | `backgroundedgewidth` | number ≥ 0 | `1` |
 | `backgroundedgealpha` | number in [0, 1] | `1` |
+| `backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `halocolor` | color string | no halo |
 | `halowidth` | number ≥ 0 | `2.5` |
 | `haloalpha` | number in [0, 1] | `1` |
@@ -2493,6 +2495,7 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `tick_backgroundedgecolor` | color string | no outline |
 | `tick_backgroundedgewidth` | number ≥ 0 | `1` |
 | `tick_backgroundedgealpha` | number in [0, 1] | `1` |
+| `tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `tick_halocolor` | color string | no halo |
 | `tick_halowidth` | number ≥ 0 | `2.5` |
 | `tick_haloalpha` | number in [0, 1] | `1` |

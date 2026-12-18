@@ -6391,7 +6391,7 @@ function Figure:tick_label_style(opts)
     fontstyle = true, alpha = true, backgroundcolor = true,
     backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
     backgroundedgecolor = true, backgroundedgewidth = true,
-    backgroundedgealpha = true,
+    backgroundedgealpha = true, backgroundlinestyle = true,
     halocolor = true, halowidth = true, haloalpha = true,
   }, "tick_label_style")
   local fontsize = self._ticklabelsize or 11
@@ -6453,6 +6453,14 @@ function Figure:tick_label_style(opts)
   if opts.backgroundedgealpha ~= nil then
     self._ticklabel_backgroundedgealpha = util.check_alpha(
       opts.backgroundedgealpha, "tick_label_style backgroundedgealpha")
+  end
+  if opts.backgroundlinestyle ~= nil then
+    if opts.backgroundlinestyle ~= "solid" and
+        opts.backgroundlinestyle ~= "dashed" and
+        opts.backgroundlinestyle ~= "dotted" then
+      fail("tick_label_style backgroundlinestyle must be solid, dashed, or dotted")
+    end
+    self._ticklabel_backgroundlinestyle = opts.backgroundlinestyle
   end
   if opts.halocolor ~= nil then
     self._ticklabel_halocolor = util.check_color(opts.halocolor,
@@ -10244,6 +10252,7 @@ function Figure:polar_axes_style(opts)
     tick_backgroundalpha = true, tick_backgroundpad = true,
     tick_backgroundcorner = true, tick_backgroundedgecolor = true,
     tick_backgroundedgewidth = true, tick_backgroundedgealpha = true,
+    tick_backgroundlinestyle = true,
     theta_tick_fontsize = true, r_tick_fontsize = true,
     theta_tick_weight = true, r_tick_weight = true,
     tick_fontstyle = true, theta_tick_color = true, r_tick_color = true,
@@ -10427,6 +10436,15 @@ function Figure:polar_axes_style(opts)
   if opts.tick_backgroundedgealpha ~= nil then
     self._polar_axes_style.tick_backgroundedgealpha = util.check_alpha(
       opts.tick_backgroundedgealpha, "polar tick_backgroundedgealpha")
+  end
+  if opts.tick_backgroundlinestyle ~= nil then
+    if opts.tick_backgroundlinestyle ~= "solid" and
+        opts.tick_backgroundlinestyle ~= "dashed" and
+        opts.tick_backgroundlinestyle ~= "dotted" then
+      fail("polar tick_backgroundlinestyle must be solid, dashed, or dotted")
+    end
+    self._polar_axes_style.tick_backgroundlinestyle =
+      opts.tick_backgroundlinestyle
   end
   if opts.tick_halocolor ~= nil then
     self._polar_axes_style.tick_halocolor = util.check_color(
@@ -10943,7 +10961,7 @@ function Figure:title(text, opts)
         fontstyle = true, alpha = true, backgroundcolor = true,
         backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
         backgroundedgecolor = true, backgroundedgewidth = true,
-        backgroundedgealpha = true,
+        backgroundedgealpha = true, backgroundlinestyle = true,
         halocolor = true, halowidth = true, haloalpha = true },
       "title")
     if opts.loc ~= nil then
@@ -11009,6 +11027,14 @@ function Figure:title(text, opts)
     backgroundedgealpha = util.check_alpha(opts.backgroundedgealpha,
       "title backgroundedgealpha")
   end
+  local backgroundlinestyle = self._title_backgroundlinestyle or "solid"
+  if opts ~= nil and opts.backgroundlinestyle ~= nil then
+    backgroundlinestyle = opts.backgroundlinestyle
+    if backgroundlinestyle ~= "solid" and backgroundlinestyle ~= "dashed" and
+        backgroundlinestyle ~= "dotted" then
+      fail("title backgroundlinestyle must be solid, dashed, or dotted")
+    end
+  end
   local halocolor = self._title_halocolor
   if opts ~= nil and opts.halocolor ~= nil then
     halocolor = util.check_color(opts.halocolor, "title halocolor")
@@ -11035,6 +11061,7 @@ function Figure:title(text, opts)
   self._title_backgroundedgecolor = backgroundedgecolor
   self._title_backgroundedgewidth = backgroundedgewidth
   self._title_backgroundedgealpha = backgroundedgealpha
+  self._title_backgroundlinestyle = backgroundlinestyle
   self._title_halocolor = halocolor
   self._title_halowidth = halowidth
   self._title_haloalpha = haloalpha
@@ -11056,6 +11083,7 @@ function Figure:xlabel(text, opts)
         backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
         backgroundcorner = true, backgroundedgecolor = true,
         backgroundedgewidth = true, backgroundedgealpha = true,
+        backgroundlinestyle = true,
         halocolor = true, halowidth = true,
         haloalpha = true }, "xlabel")
     if opts.labelpad ~= nil then
@@ -11118,6 +11146,14 @@ function Figure:xlabel(text, opts)
     backgroundedgealpha = util.check_alpha(opts.backgroundedgealpha,
       "xlabel backgroundedgealpha")
   end
+  local backgroundlinestyle = self._xlabel_backgroundlinestyle or "solid"
+  if opts ~= nil and opts.backgroundlinestyle ~= nil then
+    backgroundlinestyle = opts.backgroundlinestyle
+    if backgroundlinestyle ~= "solid" and backgroundlinestyle ~= "dashed" and
+        backgroundlinestyle ~= "dotted" then
+      fail("xlabel backgroundlinestyle must be solid, dashed, or dotted")
+    end
+  end
   local halocolor = self._xlabel_halocolor
   if opts ~= nil and opts.halocolor ~= nil then
     halocolor = util.check_color(opts.halocolor, "xlabel halocolor")
@@ -11144,6 +11180,7 @@ function Figure:xlabel(text, opts)
   self._xlabel_backgroundedgecolor = backgroundedgecolor
   self._xlabel_backgroundedgewidth = backgroundedgewidth
   self._xlabel_backgroundedgealpha = backgroundedgealpha
+  self._xlabel_backgroundlinestyle = backgroundlinestyle
   self._xlabel_halocolor = halocolor
   self._xlabel_halowidth = halowidth
   self._xlabel_haloalpha = haloalpha
@@ -11165,6 +11202,7 @@ function Figure:ylabel(text, opts)
         backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
         backgroundcorner = true, backgroundedgecolor = true,
         backgroundedgewidth = true, backgroundedgealpha = true,
+        backgroundlinestyle = true,
         halocolor = true, halowidth = true,
         haloalpha = true }, "ylabel")
     if opts.labelpad ~= nil then
@@ -11227,6 +11265,14 @@ function Figure:ylabel(text, opts)
     backgroundedgealpha = util.check_alpha(opts.backgroundedgealpha,
       "ylabel backgroundedgealpha")
   end
+  local backgroundlinestyle = self._ylabel_backgroundlinestyle or "solid"
+  if opts ~= nil and opts.backgroundlinestyle ~= nil then
+    backgroundlinestyle = opts.backgroundlinestyle
+    if backgroundlinestyle ~= "solid" and backgroundlinestyle ~= "dashed" and
+        backgroundlinestyle ~= "dotted" then
+      fail("ylabel backgroundlinestyle must be solid, dashed, or dotted")
+    end
+  end
   local halocolor = self._ylabel_halocolor
   if opts ~= nil and opts.halocolor ~= nil then
     halocolor = util.check_color(opts.halocolor, "ylabel halocolor")
@@ -11253,6 +11299,7 @@ function Figure:ylabel(text, opts)
   self._ylabel_backgroundedgecolor = backgroundedgecolor
   self._ylabel_backgroundedgewidth = backgroundedgewidth
   self._ylabel_backgroundedgealpha = backgroundedgealpha
+  self._ylabel_backgroundlinestyle = backgroundlinestyle
   self._ylabel_halocolor = halocolor
   self._ylabel_halowidth = halowidth
   self._ylabel_haloalpha = haloalpha
@@ -11266,7 +11313,7 @@ function Figure:axis_label_style(opts)
     backgroundcolor = true, backgroundalpha = true,
     backgroundpad = true, backgroundcorner = true,
     backgroundedgecolor = true, backgroundedgewidth = true,
-    backgroundedgealpha = true,
+    backgroundedgealpha = true, backgroundlinestyle = true,
   }, "axis_label_style")
   local fontsize = self._xlabel_fontsize or 13
   if opts.fontsize ~= nil then
@@ -11346,6 +11393,15 @@ function Figure:axis_label_style(opts)
       "axis_label_style backgroundedgealpha")
     self._xlabel_backgroundedgealpha = bg_edge_alpha
     self._ylabel_backgroundedgealpha = bg_edge_alpha
+  end
+  if opts.backgroundlinestyle ~= nil then
+    if opts.backgroundlinestyle ~= "solid" and
+        opts.backgroundlinestyle ~= "dashed" and
+        opts.backgroundlinestyle ~= "dotted" then
+      fail("axis_label_style backgroundlinestyle must be solid, dashed, or dotted")
+    end
+    self._xlabel_backgroundlinestyle = opts.backgroundlinestyle
+    self._ylabel_backgroundlinestyle = opts.backgroundlinestyle
   end
   return self
 end

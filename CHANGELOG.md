@@ -146,6 +146,9 @@
   `labelbackgroundlinestyle`, and `labelbackgroundlinestyles`; `fig:colorbar_style`
   accepts `titlebackgroundlinestyle`, `tickbackgroundlinestyle`, and
   `tickbackgroundlinestyles`.
+- `fig:title`, `fig:xlabel`, `fig:ylabel`, `fig:tick_label_style`, and
+  `fig:axis_label_style` accept `backgroundlinestyle`;
+  `fig:polar_axes_style` accepts `tick_backgroundlinestyle`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
