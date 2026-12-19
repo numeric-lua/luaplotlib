@@ -3363,12 +3363,15 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
     local frame_edge_opacity = (opts.frameedgealpha or 1) < 1 and
       string.format(' stroke-opacity="%s"',
         util.fmt(opts.frameedgealpha)) or ""
+    local frame_join = opts.framelinejoin ~= nil and
+      opts.framelinejoin ~= "miter" and
+      string.format(' stroke-linejoin="%s"', opts.framelinejoin) or ""
     buf[#buf + 1] = string.format(
-      '   <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s/>',
+      '   <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
       util.fmt(x), util.fmt(y), util.fmt(plan.width), util.fmt(plan.height),
       util.fmt(opts.framecorner or 3), facecolor, util.fmt(framealpha),
       edgecolor, util.fmt(opts.framelinewidth or 1), frame_dash,
-      frame_edge_opacity)
+      frame_edge_opacity, frame_join)
   end
   if opts.title then
     local border = plan.borderpad or 8
@@ -4171,6 +4174,7 @@ function M.to_scene(figure)
       handleedgealpha = opts.handleedgealpha or opts.handlealpha or 1,
       handleedgewidth = opts.handleedgewidth or 1,
       framelinestyle = opts.framelinestyle or "solid",
+      framelinejoin = opts.framelinejoin or "miter",
       framecorner = opts.framecorner or 3,
       title_fontstyle = opts.title_fontstyle or "normal",
       title_backgroundcolor = opts.title_backgroundcolor,

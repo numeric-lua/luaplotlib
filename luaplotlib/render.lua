@@ -807,12 +807,15 @@ local function render_legend(fig, geom, buf)
     local frame_edge_opacity = (opts.frameedgealpha or 1) < 1 and
       string.format(' stroke-opacity="%s"',
         util.fmt(opts.frameedgealpha)) or ""
+    local frame_join = opts.framelinejoin ~= nil and
+      opts.framelinejoin ~= "miter" and
+      string.format(' stroke-linejoin="%s"', opts.framelinejoin) or ""
     buf[#buf + 1] = string.format(
-      '  <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s/>',
+      '  <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
       util.fmt(x), util.fmt(y), util.fmt(box_width), util.fmt(box_height),
       util.fmt(opts.framecorner or 3), facecolor, util.fmt(framealpha),
       edgecolor, util.fmt(opts.framelinewidth or 1), frame_dash,
-      frame_edge_opacity)
+      frame_edge_opacity, frame_join)
   end
   if opts.title then
     local title_x, title_anchor = x + border, "start"
@@ -2618,6 +2621,10 @@ local function render_fill(series, map_x, map_y, buf)
       util.fmt(series.linealpha))
   end
   local edge_opacity = line_opacity ~= "" and line_opacity or stroke_opacity
+  local join_attr = style.linejoin ~= nil and style.linejoin ~= "miter" and
+    string.format(' stroke-linejoin="%s"', style.linejoin) or ""
+  local cap_attr = style.linecap ~= nil and style.linecap ~= "butt" and
+    string.format(' stroke-linecap="%s"', style.linecap) or ""
   if series.where == nil and not series.interpolate then
     local points = fill_polygon_points({
       kind = "fill", x = series.x, y1 = series.y1, y2 = series.y2,
@@ -2630,9 +2637,9 @@ local function render_fill(series, map_x, map_y, buf)
     local fill = style.color
     if style.hatch then fill = "url(#" .. hatch_id(style.hatch, fill) .. ")" end
     buf[#buf + 1] = string.format(
-      '  <polygon class="fill-between"%s points="%s" fill="%s"%s stroke="%s" stroke-width="%s"%s%s/>',
+      '  <polygon class="fill-between"%s points="%s" fill="%s"%s stroke="%s" stroke-width="%s"%s%s%s%s/>',
       stack, points, fill, opacity, linecolor,
-      util.fmt(width), dash, edge_opacity)
+      util.fmt(width), dash, edge_opacity, join_attr, cap_attr)
     return
   end
 
@@ -2644,9 +2651,9 @@ local function render_fill(series, map_x, map_y, buf)
     local fill = style.color
     if style.hatch then fill = "url(#" .. hatch_id(style.hatch, fill) .. ")" end
     buf[#buf + 1] = string.format(
-      '   <polygon class="fill-between" data-index="%d" points="%s" fill="%s"%s stroke="%s" stroke-width="%s"%s%s/>',
+      '   <polygon class="fill-between" data-index="%d" points="%s" fill="%s"%s stroke="%s" stroke-width="%s"%s%s%s%s/>',
       index, fill_polygon_points(run, map_x, map_y), fill, opacity,
-      linecolor, util.fmt(width), dash, edge_opacity)
+      linecolor, util.fmt(width), dash, edge_opacity, join_attr, cap_attr)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -2672,6 +2679,10 @@ local function render_fillx(series, map_x, map_y, buf)
   local edge_opacity = line_opacity ~= "" and line_opacity or
     (edge_alpha < 1 and string.format(' stroke-opacity="%s"',
       util.fmt(edge_alpha)) or "")
+  local join_attr = style.linejoin ~= nil and style.linejoin ~= "miter" and
+    string.format(' stroke-linejoin="%s"', style.linejoin) or ""
+  local cap_attr = style.linecap ~= nil and style.linecap ~= "butt" and
+    string.format(' stroke-linecap="%s"', style.linecap) or ""
   if series.where == nil and not series.interpolate then
     local points = fill_polygon_points({
       kind = "fillx", y = series.y, x1 = series.x1, x2 = series.x2,
@@ -2679,9 +2690,9 @@ local function render_fillx(series, map_x, map_y, buf)
     local fill = style.color
     if style.hatch then fill = "url(#" .. hatch_id(style.hatch, fill) .. ")" end
     buf[#buf + 1] = string.format(
-      '  <polygon class="fill-betweenx" points="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s/>',
+      '  <polygon class="fill-betweenx" points="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
       points, fill, util.fmt(style.alpha), linecolor, util.fmt(width),
-      dash, edge_opacity)
+      dash, edge_opacity, join_attr, cap_attr)
     return
   end
 
@@ -2696,9 +2707,9 @@ local function render_fillx(series, map_x, map_y, buf)
     local fill = style.color
     if style.hatch then fill = "url(#" .. hatch_id(style.hatch, fill) .. ")" end
     buf[#buf + 1] = string.format(
-      '   <polygon class="fill-betweenx" data-index="%d" points="%s" fill="%s"%s stroke="%s" stroke-width="%s"%s%s/>',
+      '   <polygon class="fill-betweenx" data-index="%d" points="%s" fill="%s"%s stroke="%s" stroke-width="%s"%s%s%s%s/>',
       index, fill_polygon_points(run, map_x, map_y), fill, opacity,
-      linecolor, util.fmt(width), dash, edge_opacity)
+      linecolor, util.fmt(width), dash, edge_opacity, join_attr, cap_attr)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -4756,6 +4767,10 @@ function M.to_svg(fig)
   local spine_opacity = (axes_style.spinealpha or 1) < 1 and
     string.format(' stroke-opacity="%s"',
       util.fmt(axes_style.spinealpha)) or ""
+  local spine_cap = axes_style.spinecapstyle ~= nil and
+    string.format(' stroke-linecap="%s"', axes_style.spinecapstyle) or ""
+  local spine_join = axes_style.spinejoinstyle ~= nil and
+    string.format(' stroke-linejoin="%s"', axes_style.spinejoinstyle) or ""
   local tick_opacity = (axes_style.tickalpha or 1) < 1 and
     string.format(' stroke-opacity="%s"',
       util.fmt(axes_style.tickalpha)) or ""
@@ -4774,10 +4789,10 @@ function M.to_svg(fig)
 
   if twin ~= nil then
     add('  <g class="twin-axis">')
-    printf('   <path class="spine" d="M %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"%s%s/>',
+    printf('   <path class="spine" d="M %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"%s%s%s%s/>',
       util.fmt(geom.right), util.fmt(geom.top), util.fmt(geom.right),
       util.fmt(geom.bottom), spine_color, spine_width, spine_dash,
-      spine_opacity)
+      spine_opacity, spine_cap, spine_join)
     for _, tick in ipairs(twin_y_display) do
       local y = map_y2(tick.value)
       printf('   <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
@@ -4814,10 +4829,10 @@ function M.to_svg(fig)
 
   if twiny ~= nil then
     add('  <g class="twiny-axis">')
-    printf('   <path class="spine" d="M %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"%s%s/>',
+    printf('   <path class="spine" d="M %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"%s%s%s%s/>',
       util.fmt(geom.left), util.fmt(geom.top), util.fmt(geom.right),
       util.fmt(geom.top), spine_color, spine_width, spine_dash,
-      spine_opacity)
+      spine_opacity, spine_cap, spine_join)
     for _, value in ipairs(twiny_xaxis.ticks) do
       local x = map_x2(value)
       printf('   <line class="tick-mark" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
@@ -4840,10 +4855,11 @@ function M.to_svg(fig)
   end
 
   add('  <g class="axes">')
-  printf('   <path class="spine" d="M %s %s L %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"%s%s/>',
+  printf('   <path class="spine" d="M %s %s L %s %s L %s %s" fill="none" stroke="%s" stroke-width="%s"%s%s%s%s/>',
     util.fmt(geom.left), util.fmt(geom.top), util.fmt(geom.left),
     util.fmt(geom.bottom), util.fmt(geom.right), util.fmt(geom.bottom),
-    spine_color, spine_width, spine_dash, spine_opacity)
+    spine_color, spine_width, spine_dash, spine_opacity, spine_cap,
+    spine_join)
 
   add('   <g class="ticks x-ticks">')
   local tick_halo_attr = ""

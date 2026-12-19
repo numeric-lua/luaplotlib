@@ -840,7 +840,7 @@ grep -q 'data-labelspacing="14" data-columnspacing="24" data-handletextpad="12" 
   "$LINE" || fail "$LINE should expose legend spacing controls"
 grep -q 'fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8"' "$LINE" ||
   fail "$LINE should style its legend frame"
-grep -q 'class="legend-frame"[^>]*stroke="#94a3b8" stroke-width="2" stroke-opacity="0.7"' "$LINE" ||
+grep -q 'class="legend-frame"[^>]*stroke="#94a3b8" stroke-width="2" stroke-opacity="0.7" stroke-linejoin="round"' "$LINE" ||
   fail "$LINE should use a two-pixel legend frame"
 grep -q 'font-size="13" fill="#7f1d1d" fill-opacity="0.85" font-weight="bold"' "$LINE" ||
   fail "$LINE should style its legend labels"
@@ -918,7 +918,7 @@ grep -q 'class="tick-label"[^>]*font-style="italic"' "$LINE" ||
   fail "$LINE should italicize tick labels"
 grep -q 'class="tick-label"[^>]*fill-opacity="0.8"' "$LINE" ||
   fail "$LINE should fade tick labels"
-grep -q 'class="spine"[^>]*stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" stroke-opacity="0.75"' "$LINE" ||
+grep -q 'class="spine"[^>]*stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="bevel"' "$LINE" ||
   fail "$LINE should style its axes spines"
 grep -q 'class="tick-mark"[^>]*stroke="#64748b" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.8"' "$LINE" ||
   fail "$LINE should style its tick marks"
@@ -1510,7 +1510,7 @@ fill_hatched=$(grep -o 'class="fill-between"[^>]*fill="url(#hatch-' "$CONTROLS" 
   wc -l | tr -d ' ')
 [ "$fill_hatched" -eq "$fill_segments" ] ||
   fail "$CONTROLS fill segments should use their hatch pattern"
-grep -q 'class="fill-between"[^>]*stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4" stroke-opacity="0.8"' "$CONTROLS" ||
+grep -q 'class="fill-between"[^>]*stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4" stroke-opacity="0.8" stroke-linejoin="round" stroke-linecap="square"' "$CONTROLS" ||
   fail "$CONTROLS should style its fill boundaries"
 span_hatched=$(grep -o 'class="span ax[hv]span"[^>]*fill="url(#hatch-' \
   "$CONTROLS" | wc -l | tr -d ' ')

@@ -457,6 +457,8 @@ local FILL_OPTIONS = {
   linestyle = true,
   linealpha = true,
   edgealpha = true,
+  linejoin = true,
+  linecap = true,
 }
 
 local STEP_OPTIONS = {
@@ -6737,6 +6739,16 @@ function Figure:fill_between(x, y1, y2, opts)
     style.edgealpha = util.check_alpha(opts.edgealpha,
       "fill_between edgealpha")
   end
+  style.linejoin = opts.linejoin or "miter"
+  if style.linejoin ~= "miter" and style.linejoin ~= "round" and
+      style.linejoin ~= "bevel" then
+    fail("fill_between linejoin must be miter, round, or bevel")
+  end
+  style.linecap = opts.linecap or "butt"
+  if style.linecap ~= "round" and style.linecap ~= "butt" and
+      style.linecap ~= "square" then
+    fail("fill_between linecap must be round, butt, or square")
+  end
   if opts.hatch ~= nil then
     if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
       fail("fill_between hatch must be /, \\, |, -, +, x, ., or o")
@@ -6769,6 +6781,16 @@ function Figure:fill_betweenx(y, x1, x2, opts)
   if opts.edgealpha ~= nil then
     style.edgealpha = util.check_alpha(opts.edgealpha,
       "fill_betweenx edgealpha")
+  end
+  style.linejoin = opts.linejoin or "miter"
+  if style.linejoin ~= "miter" and style.linejoin ~= "round" and
+      style.linejoin ~= "bevel" then
+    fail("fill_betweenx linejoin must be miter, round, or bevel")
+  end
+  style.linecap = opts.linecap or "butt"
+  if style.linecap ~= "round" and style.linecap ~= "butt" and
+      style.linecap ~= "square" then
+    fail("fill_betweenx linecap must be round, butt, or square")
   end
   if opts.hatch ~= nil then
     if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
@@ -10863,6 +10885,7 @@ function Figure:axes_style(opts)
     minortickcolor = true, minortickwidth = true, minorticklength = true,
     ticklabelpad = true, spinealpha = true, tickalpha = true,
     minortickalpha = true, tickcapstyle = true, minortickcapstyle = true,
+    spinecapstyle = true, spinejoinstyle = true,
   }, "axes_style")
   if opts.spinecolor ~= nil then
     self._axes_style.spinecolor = util.check_color(opts.spinecolor,
@@ -10934,6 +10957,20 @@ function Figure:axes_style(opts)
       fail("axes minortickcapstyle must be round, butt, or square")
     end
     self._axes_style.minortickcapstyle = opts.minortickcapstyle
+  end
+  if opts.spinecapstyle ~= nil then
+    if opts.spinecapstyle ~= "round" and opts.spinecapstyle ~= "butt" and
+        opts.spinecapstyle ~= "square" then
+      fail("axes spinecapstyle must be round, butt, or square")
+    end
+    self._axes_style.spinecapstyle = opts.spinecapstyle
+  end
+  if opts.spinejoinstyle ~= nil then
+    if opts.spinejoinstyle ~= "miter" and opts.spinejoinstyle ~= "round" and
+        opts.spinejoinstyle ~= "bevel" then
+      fail("axes spinejoinstyle must be miter, round, or bevel")
+    end
+    self._axes_style.spinejoinstyle = opts.spinejoinstyle
   end
   return self
 end
@@ -12337,6 +12374,7 @@ function Figure:legend(opts)
       haloalpha = true,
       framelinewidth = true,
       framelinestyle = true,
+      framelinejoin = true,
       framecorner = true,
       title_fontsize = true,
       title_fontweight = true,
@@ -12687,6 +12725,14 @@ function Figure:legend(opts)
         fail("legend framelinestyle must be solid, dashed, or dotted")
       end
     end
+    local framelinejoin = self._legend_opts.framelinejoin or "miter"
+    if opts.framelinejoin ~= nil then
+      framelinejoin = opts.framelinejoin
+      if framelinejoin ~= "miter" and framelinejoin ~= "round" and
+          framelinejoin ~= "bevel" then
+        fail("legend framelinejoin must be miter, round, or bevel")
+      end
+    end
     local framecorner = self._legend_opts.framecorner or 3
     if opts.framecorner ~= nil then
       framecorner = util.check_number(opts.framecorner,
@@ -12874,6 +12920,7 @@ function Figure:legend(opts)
       haloalpha = haloalpha,
       framelinewidth = framelinewidth,
       framelinestyle = framelinestyle,
+      framelinejoin = framelinejoin,
       framecorner = framecorner,
       titlecolor = titlecolor,
       titlealpha = titlealpha,

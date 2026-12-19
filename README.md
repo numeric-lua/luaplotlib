@@ -285,7 +285,7 @@ Legends, markers, error bars, and ECDF curves add the final control set:
 ```lua
 fig:legend({
   loc = "center right",     -- also upper/lower center, center left/right
-  framealpha = 0.75, frameedgealpha = 0.7,
+  framealpha = 0.75, frameedgealpha = 0.7, framelinejoin = "round",
   facecolor = "#f8fafc",
   edgecolor = "#94a3b8",
 })
@@ -413,6 +413,7 @@ fig:pie(values, {
 fig:fill_between(x, lower, upper, {
   hatch = "/", showline = true, linecolor = "#1d4ed8",
   linewidth = 2, linestyle = "dashed", edgealpha = 0.8,
+  linejoin = "round", linecap = "square",
 })
 fig:axhspan(-0.2, 0.2, {
   hatch = ".", edgecolor = "#b45309", edgewidth = 2,
@@ -428,8 +429,7 @@ and percentages accept scalar or per-slice `fontstyle`/`alpha` via
 `edgealpha(s)` fades wedge outlines. Fill bands
 and shaded spans use the shared hatch patterns. `fill_between` and
 `fill_betweenx` can outline their boundaries with `showline`, `linecolor`,
-`linewidth`, `linestyle`, `linealpha`, and `edgealpha` for polygon border
-opacity; the width defaults to zero for
+`linewidth`, `linestyle`, `linealpha`, `edgealpha`, `linejoin`, and `linecap`; the width defaults to zero for
 `fill_between` and one for `fill_betweenx`. `title` now accepts
 `fontsize`/`color` for Cartesian, pie, polar, and subplot titles; scenes export
 the resolved style.
@@ -1550,6 +1550,7 @@ fig:axes_style({
   tickcolor = "#64748b", tickwidth = 1.4, ticklength = 7,
   tickalpha = 0.8, minortickalpha = 0.6,
   tickcapstyle = "round", minortickcapstyle = "square",
+  spinecapstyle = "round", spinejoinstyle = "bevel",
 })
 ```
 
@@ -1559,7 +1560,8 @@ controls major tick length and label offsets. `spinelinstyles` accepts
 solid/dashed/dotted. `minortickcolor`/`minortickwidth`/`minorticklength`
 override minor ticks independently, and `ticklabelpad` adds extra label gap.
 `spinealpha`, `tickalpha`, and `minortickalpha` fade each element;
-`tickcapstyle` and `minortickcapstyle` accept round/butt/square.
+`tickcapstyle` and `minortickcapstyle` accept round/butt/square, while
+`spinecapstyle` and `spinejoinstyle` style spine ends/corners.
 
 Polar frames, grids, and tick labels have their own styling:
 

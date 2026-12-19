@@ -180,6 +180,9 @@
   `labelbackgroundlinejoins` and `pctbackgroundlinejoin`/
   `pctbackgroundlinejoins`; `fig:polar_axes_style` accepts per-axis
   `theta_tick_backgroundlinejoin`/`r_tick_backgroundlinejoin`.
+- `fig:fill_between`/`fig:fill_betweenx` accept `linejoin` and `linecap`;
+  `fig:axes_style` accepts `spinecapstyle`/`spinejoinstyle`; `fig:legend`
+  accepts `framelinejoin`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

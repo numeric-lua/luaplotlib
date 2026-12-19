@@ -107,7 +107,8 @@ fig:axes_style({
   minortickcolor = "#94a3b8", minortickwidth = 1.2, minorticklength = 4,
   ticklabelpad = 3, spinealpha = 0.75, tickalpha = 0.8,
   minortickalpha = 0.6, tickcapstyle = "round",
-  minortickcapstyle = "square",
+  minortickcapstyle = "square", spinecapstyle = "round",
+  spinejoinstyle = "bevel",
 })
 fig:minorticks(true)
 fig:grid(true, { minor = true })
@@ -160,7 +161,7 @@ fig:legend({
   labelhaloalphas = { 0.6, 0.9 },
   titlehalocolor = "#ffffff", titlehalowidth = 2, titlehaloalpha = 0.85,
   haloalpha = 0.9,
-  framelinewidth = 2,
+  framelinewidth = 2, framelinejoin = "round",
   handlelinewidth = 4,
   handlealpha = 0.8,
   handlealphas = { 0.7, 0.9 },

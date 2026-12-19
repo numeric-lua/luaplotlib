@@ -316,6 +316,8 @@ function M.from_figure(figure)
       tickalpha = (figure._axes_style or {}).tickalpha or 1,
       minortickalpha = (figure._axes_style or {}).minortickalpha or 1,
       tickcapstyle = (figure._axes_style or {}).tickcapstyle,
+      spinecapstyle = (figure._axes_style or {}).spinecapstyle,
+      spinejoinstyle = (figure._axes_style or {}).spinejoinstyle,
       minortickcapstyle = (figure._axes_style or {}).minortickcapstyle,
     },
     colorbar_style = {
@@ -573,6 +575,7 @@ function M.from_figure(figure)
       handleedgealpha = opts.handleedgealpha or opts.handlealpha or 1,
       handleedgewidth = opts.handleedgewidth or 1,
       framelinestyle = opts.framelinestyle or "solid",
+      framelinejoin = opts.framelinejoin or "miter",
       framecorner = opts.framecorner or 3,
       title_fontstyle = opts.title_fontstyle or "normal",
       title_backgroundcolor = opts.title_backgroundcolor,

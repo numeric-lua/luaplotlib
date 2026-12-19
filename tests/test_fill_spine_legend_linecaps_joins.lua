@@ -1,0 +1,61 @@
+local plt = require("luaplotlib")
+
+test("fill_between and fill_betweenx accept line joins and caps", function()
+  local fig = plt.figure()
+  fig:fill_between({ 1, 2, 3 }, { 1, 2, 1 }, { 2, 3, 2 }, {
+    linejoin = "round", linecap = "square",
+  })
+  local svg = fig:to_svg()
+  assert_match(svg, 'class="fill%-between"[^>]*stroke%-linejoin="round" stroke%-linecap="square"')
+  local style = fig:to_scene().series[1].style
+  assert_equal(style.linejoin, "round")
+  assert_equal(style.linecap, "square")
+
+  local figx = plt.figure()
+  figx:fill_betweenx({ 1, 2, 3 }, { 1, 2, 1 }, { 2, 3, 2 }, {
+    linejoin = "bevel", linecap = "round",
+  })
+  assert_match(figx:to_svg(), 'class="fill%-betweenx"[^>]*stroke%-linejoin="bevel" stroke%-linecap="round"')
+  assert_equal(figx:to_scene().series[1].style.linejoin, "bevel")
+  assert_error("must be miter, round, or bevel", function()
+    plt.figure():fill_between({1,2},{1,2},{2,3},{ linejoin = "bad" })
+  end)
+  assert_error("must be round, butt, or square", function()
+    plt.figure():fill_betweenx({1,2},{1,2},{2,3},{ linecap = "bad" })
+  end)
+end)
+
+test("Cartesian spines accept cap and join styles", function()
+  local fig = plt.figure()
+  fig:plot({ 1, 2 }, { 2, 3 })
+  fig:axes_style({ spinecapstyle = "round", spinejoinstyle = "bevel" })
+  local svg = fig:to_svg()
+  assert_match(svg, 'class="spine"[^>]*stroke%-linecap="round" stroke%-linejoin="bevel"')
+  local style = fig:to_scene().axes_style
+  assert_equal(style.spinecapstyle, "round")
+  assert_equal(style.spinejoinstyle, "bevel")
+  assert_error("must be round, butt, or square", function()
+    plt.figure():axes_style({ spinecapstyle = "bad" })
+  end)
+  assert_error("must be miter, round, or bevel", function()
+    plt.figure():axes_style({ spinejoinstyle = "bad" })
+  end)
+end)
+
+test("legend frames accept line joins on Cartesian and polar figures", function()
+  local fig = plt.figure()
+  fig:plot({ 1, 2 }, { 2, 3 }, { label = "l" })
+  fig:legend({ framelinejoin = "round" })
+  assert_match(fig:to_svg(), 'class="legend%-frame"[^>]*stroke%-linejoin="round"')
+  assert_equal(fig:to_scene().legend_style.framelinejoin, "round")
+
+  local polar = plt.figure({ width = 480, height = 480 })
+  polar:polar({ 0, 1 }, { 2, 3 }, { label = "l" })
+  polar:legend({ framelinejoin = "bevel" })
+  assert_match(polar:to_svg(), 'class="legend%-frame"[^>]*stroke%-linejoin="bevel"')
+  assert_equal(polar:to_scene().polar.legend.framelinejoin, "bevel")
+  assert_error("must be miter, round, or bevel", function()
+    local f = plt.figure(); f:plot({1,2},{2,3},{label="l"})
+    f:legend({ framelinejoin = "bad" })
+  end)
+end)

@@ -1119,6 +1119,8 @@ and an interpolation switch:
 | `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `linealpha` | number in [0, 1] | `1` |
 | `edgealpha` | number in [0, 1], polygon border opacity | `alpha` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 
 A contiguous run of `true` mask entries becomes one polygon. With
 `interpolate = true`, a run that begins or ends next to a hidden sample gains a
@@ -2024,6 +2026,7 @@ No options are required.
 | `labelalpha` | number in [0, 1] | `1` |
 | `framelinewidth` | number ≥ 0 | `1` |
 | `framelinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `framelinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `framecorner` | number ≥ 0, frame corner radius | `3` |
 | `title_fontweight` | `"normal"` or `"bold"` | `"bold"` |
 | `title_fontstyle` | `"normal"` or `"italic"` | `"normal"` |
@@ -2476,6 +2479,8 @@ value colorbars and the polar heatmap/contour colorbar, and scenes export
 | `minortickalpha` | number in [0, 1] | `1` |
 | `tickcapstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
 | `minortickcapstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
+| `spinecapstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
+| `spinejoinstyle` | `"miter"`, `"round"`, or `"bevel"` | SVG default |
 
 Major tick length and the corresponding label offsets use `ticklength`;
 `ticklabelpad` adds extra distance between ticks and labels. `spinealpha`,
