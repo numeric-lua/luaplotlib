@@ -1583,8 +1583,10 @@ fig:polar_axes_style({
   tick_backgroundedgecolor = "#94a3b8", tick_backgroundedgewidth = 1,
   theta_tick_backgroundcolor = "#f8fafc", theta_tick_backgroundalpha = 0.85,
   theta_tick_backgroundlinestyle = "dashed",
+  theta_tick_backgroundlinejoin = "bevel",
   r_tick_backgroundcolor = "#fef3c7", r_tick_backgroundalpha = 0.75,
   r_tick_backgroundlinestyle = "dotted",
+  r_tick_backgroundlinejoin = "round",
   theta_tick_backgroundpad = 2, theta_tick_backgroundcorner = 3,
   theta_tick_backgroundedgewidth = 1,
   r_tick_backgroundpad = 4, r_tick_backgroundcorner = 5,
@@ -1609,7 +1611,8 @@ line cap;
 `tick_backgroundalpha`, `tick_backgroundpad`, `tick_backgroundcorner`,
 `tick_backgroundedgecolor`, `tick_backgroundedgewidth`, and
 `tick_backgroundedgealpha`/`tick_backgroundlinestyle`/
-`tick_backgroundlinejoin` and per-axis
+`tick_backgroundlinejoin` and per-axis line-join overrides through
+`theta_tick_backgroundlinejoin`/`r_tick_backgroundlinejoin`, plus per-axis
 `theta_tick_background*`/`r_tick_background*` color, alpha, edge-alpha,
 line-style, padding, corner, and edge-width overrides add optional boxes behind
 theta and radial ticks; `tick_halocolor`, `tick_halowidth`, and
@@ -1703,7 +1706,8 @@ value per slice. Outer labels can carry background boxes through
 `labelbackgroundalphas`, `labelbackgroundpads`, `labelbackgroundcorners`, and
 `labelbackgroundedgecolors`, `labelbackgroundedgewidths`,
 `labelbackgroundedgealphas`, `labelbackgroundlinestyles`,
-`pctbackgroundlinestyles`, `pctbackgroundedgealphas`, `labelhaloalphas`,
+`labelbackgroundlinejoins`, `pctbackgroundlinestyles`,
+`pctbackgroundlinejoins`, `pctbackgroundedgealphas`, `labelhaloalphas`,
 and `pcthaloalphas` apply one value per slice; scalar
 `labelbackgroundedgealpha`/`pctbackgroundedgealpha` set outline fallback
 opacity. Percentages accept the

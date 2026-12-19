@@ -3993,10 +3993,16 @@ function M.to_pie_svg(fig)
             elseif pct_bg_style == "dotted" then
               pct_bg_dash = ' stroke-dasharray="2 3"'
             end
+            local pct_bg_join_style = pie.pctbackgroundlinejoins and
+              pie.pctbackgroundlinejoins[index] or
+              pie.pctbackgroundlinejoin
+            local pct_bg_join = pct_bg_join_style ~= nil and
+              pct_bg_join_style ~= "miter" and
+              string.format(' stroke-linejoin="%s"', pct_bg_join_style) or ""
             bg_edge = string.format(
-              ' stroke="%s" stroke-width="%s"%s%s',
+              ' stroke="%s" stroke-width="%s"%s%s%s',
               bg_edge_color, util.fmt(edge_width), edge_opacity,
-              pct_bg_dash)
+              pct_bg_dash, pct_bg_join)
           end
           local bg_alpha = pie.pctbackgroundalphas and
             pie.pctbackgroundalphas[index] or pie.pctbackgroundalpha or 0.9
@@ -4123,10 +4129,16 @@ function M.to_pie_svg(fig)
           elseif label_bg_style == "dotted" then
             label_bg_dash = ' stroke-dasharray="2 3"'
           end
+          local label_bg_join_style = pie.labelbackgroundlinejoins and
+            pie.labelbackgroundlinejoins[index] or
+            pie.labelbackgroundlinejoin
+          local label_bg_join = label_bg_join_style ~= nil and
+            label_bg_join_style ~= "miter" and
+            string.format(' stroke-linejoin="%s"', label_bg_join_style) or ""
           bg_edge = string.format(
-            ' stroke="%s" stroke-width="%s"%s%s',
+            ' stroke="%s" stroke-width="%s"%s%s%s',
             bg_edge_color, util.fmt(edge_width), edge_opacity,
-            label_bg_dash)
+            label_bg_dash, label_bg_join)
         end
         local bg_alpha = pie.labelbackgroundalphas and
           pie.labelbackgroundalphas[index] or pie.labelbackgroundalpha or 0.9

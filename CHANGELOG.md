@@ -176,6 +176,10 @@
 - `fig:title`, `fig:xlabel`, `fig:ylabel`, `fig:axis_label_style`, and
   `fig:tick_label_style` accept `backgroundlinejoin`;
   `fig:polar_axes_style` accepts `tick_backgroundlinejoin`.
+- `fig:pie`/`fig:donut` accept `labelbackgroundlinejoin`/
+  `labelbackgroundlinejoins` and `pctbackgroundlinejoin`/
+  `pctbackgroundlinejoins`; `fig:polar_axes_style` accepts per-axis
+  `theta_tick_backgroundlinejoin`/`r_tick_backgroundlinejoin`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

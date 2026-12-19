@@ -2105,10 +2105,11 @@ local function render_theta_labels(figure, cfg, geom, buf)
         elseif bg_style == "dotted" then
           bg_dash = ' stroke-dasharray="2 3"'
         end
-        local bg_join = axes_style.tick_backgroundlinejoin ~= nil and
-          axes_style.tick_backgroundlinejoin ~= "miter" and
-          string.format(' stroke-linejoin="%s"',
-            axes_style.tick_backgroundlinejoin) or ""
+        local theta_bg_join = axes_style.theta_tick_backgroundlinejoin or
+          axes_style.tick_backgroundlinejoin
+        local bg_join = theta_bg_join ~= nil and
+          theta_bg_join ~= "miter" and
+          string.format(' stroke-linejoin="%s"', theta_bg_join) or ""
         bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
           theta_bg_edge_color,
           util.fmt(axes_style.theta_tick_backgroundedgewidth or
@@ -2203,10 +2204,11 @@ local function render_radius_labels(figure, cfg, geom, buf)
         elseif bg_style == "dotted" then
           bg_dash = ' stroke-dasharray="2 3"'
         end
-        local bg_join = axes_style.tick_backgroundlinejoin ~= nil and
-          axes_style.tick_backgroundlinejoin ~= "miter" and
-          string.format(' stroke-linejoin="%s"',
-            axes_style.tick_backgroundlinejoin) or ""
+        local r_bg_join = axes_style.r_tick_backgroundlinejoin or
+          axes_style.tick_backgroundlinejoin
+        local bg_join = r_bg_join ~= nil and
+          r_bg_join ~= "miter" and
+          string.format(' stroke-linejoin="%s"', r_bg_join) or ""
         bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
           r_bg_edge_color,
           util.fmt(axes_style.r_tick_backgroundedgewidth or
@@ -3955,6 +3957,10 @@ function M.to_scene(figure)
         (figure._polar_axes_style or {}).theta_tick_backgroundlinestyle,
       r_tick_backgroundlinestyle =
         (figure._polar_axes_style or {}).r_tick_backgroundlinestyle,
+      theta_tick_backgroundlinejoin =
+        (figure._polar_axes_style or {}).theta_tick_backgroundlinejoin,
+      r_tick_backgroundlinejoin =
+        (figure._polar_axes_style or {}).r_tick_backgroundlinejoin,
       theta_tick_backgroundpad =
         (figure._polar_axes_style or {}).theta_tick_backgroundpad,
       r_tick_backgroundpad =

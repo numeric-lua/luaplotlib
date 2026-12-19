@@ -644,6 +644,8 @@ local PIE_OPTIONS = {
   labelbackgroundedgealphas = true,
   labelbackgroundlinestyle = true,
   labelbackgroundlinestyles = true,
+  labelbackgroundlinejoin = true,
+  labelbackgroundlinejoins = true,
   labelbackgroundcolors = true,
   labelbackgroundalphas = true,
   labelbackgroundpads = true,
@@ -667,6 +669,8 @@ local PIE_OPTIONS = {
   pctbackgroundedgealphas = true,
   pctbackgroundlinestyle = true,
   pctbackgroundlinestyles = true,
+  pctbackgroundlinejoin = true,
+  pctbackgroundlinejoins = true,
   labelhalocolor = true,
   labelhalowidth = true,
   pcthalocolor = true,
@@ -7607,6 +7611,12 @@ function Figure:pie(values, opts)
       pctbackgroundlinestyle ~= "dotted" then
     fail("pie pctbackgroundlinestyle must be solid, dashed, or dotted")
   end
+  local pctbackgroundlinejoin = opts.pctbackgroundlinejoin or "miter"
+  if pctbackgroundlinejoin ~= "miter" and
+      pctbackgroundlinejoin ~= "round" and
+      pctbackgroundlinejoin ~= "bevel" then
+    fail("pie pctbackgroundlinejoin must be miter, round, or bevel")
+  end
   local labelbackgroundedgealpha = 1
   if opts.labelbackgroundedgealpha ~= nil then
     labelbackgroundedgealpha = util.check_alpha(
@@ -7617,6 +7627,12 @@ function Figure:pie(values, opts)
       labelbackgroundlinestyle ~= "dashed" and
       labelbackgroundlinestyle ~= "dotted" then
     fail("pie labelbackgroundlinestyle must be solid, dashed, or dotted")
+  end
+  local labelbackgroundlinejoin = opts.labelbackgroundlinejoin or "miter"
+  if labelbackgroundlinejoin ~= "miter" and
+      labelbackgroundlinejoin ~= "round" and
+      labelbackgroundlinejoin ~= "bevel" then
+    fail("pie labelbackgroundlinejoin must be miter, round, or bevel")
   end
   local labelhalocolor
   if opts.labelhalocolor ~= nil then
@@ -7726,6 +7742,18 @@ function Figure:pie(values, opts)
   local pctbackgroundlinestyles = pie_halo_array(
     opts.pctbackgroundlinestyles, "pctbackgroundlinestyles",
     pie_line_style)
+  local function pie_line_join(value, name)
+    if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+      fail(name .. " must be miter, round, or bevel")
+    end
+    return value
+  end
+  local labelbackgroundlinejoins = pie_halo_array(
+    opts.labelbackgroundlinejoins, "labelbackgroundlinejoins",
+    pie_line_join)
+  local pctbackgroundlinejoins = pie_halo_array(
+    opts.pctbackgroundlinejoins, "pctbackgroundlinejoins",
+    pie_line_join)
   local labelweights
   local labelweight = "normal"
   if type(opts.labelweight) == "table" then
@@ -8056,6 +8084,8 @@ function Figure:pie(values, opts)
     labelbackgroundedgealphas = labelbackgroundedgealphas,
     labelbackgroundlinestyle = labelbackgroundlinestyle,
     labelbackgroundlinestyles = labelbackgroundlinestyles,
+    labelbackgroundlinejoin = labelbackgroundlinejoin,
+    labelbackgroundlinejoins = labelbackgroundlinejoins,
     pctbackgroundcolor = pctbackgroundcolor,
     pctbackgroundalpha = pctbackgroundalpha,
     pctbackgroundpad = pctbackgroundpad,
@@ -8066,6 +8096,8 @@ function Figure:pie(values, opts)
     pctbackgroundedgealphas = pctbackgroundedgealphas,
     pctbackgroundlinestyle = pctbackgroundlinestyle,
     pctbackgroundlinestyles = pctbackgroundlinestyles,
+    pctbackgroundlinejoin = pctbackgroundlinejoin,
+    pctbackgroundlinejoins = pctbackgroundlinejoins,
     pctbackgroundcolors = pctbackgroundcolors,
     pctbackgroundalphas = pctbackgroundalphas,
     pctbackgroundpads = pctbackgroundpads,
@@ -10482,6 +10514,8 @@ function Figure:polar_axes_style(opts)
     r_tick_backgroundalpha = true,
     theta_tick_backgroundlinestyle = true,
     r_tick_backgroundlinestyle = true,
+    theta_tick_backgroundlinejoin = true,
+    r_tick_backgroundlinejoin = true,
     theta_tick_backgroundpad = true, r_tick_backgroundpad = true,
     theta_tick_backgroundcorner = true, r_tick_backgroundcorner = true,
     theta_tick_backgroundedgewidth = true,
@@ -10731,6 +10765,22 @@ function Figure:polar_axes_style(opts)
     self._polar_axes_style.r_tick_backgroundlinestyle =
       check_tick_bg_style(opts.r_tick_backgroundlinestyle,
         "r_tick_backgroundlinestyle")
+  end
+  local function check_tick_bg_join(value, name)
+    if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+      fail("polar " .. name .. " must be miter, round, or bevel")
+    end
+    return value
+  end
+  if opts.theta_tick_backgroundlinejoin ~= nil then
+    self._polar_axes_style.theta_tick_backgroundlinejoin =
+      check_tick_bg_join(opts.theta_tick_backgroundlinejoin,
+        "theta_tick_backgroundlinejoin")
+  end
+  if opts.r_tick_backgroundlinejoin ~= nil then
+    self._polar_axes_style.r_tick_backgroundlinejoin =
+      check_tick_bg_join(opts.r_tick_backgroundlinejoin,
+        "r_tick_backgroundlinejoin")
   end
   if opts.theta_tick_backgroundpad ~= nil then
     self._polar_axes_style.theta_tick_backgroundpad = util.check_number(

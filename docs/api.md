@@ -172,6 +172,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelbackgroundedgealphas` | one outline opacity per slice | `labelbackgroundedgealpha` |
 | `labelbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `labelbackgroundlinestyles` | one outline style per slice | `labelbackgroundlinestyle` |
+| `labelbackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `labelbackgroundlinejoins` | one outline join per slice | `labelbackgroundlinejoin` |
 | `labelbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `labelbackgroundlinestyles` | one outline style per label | `labelbackgroundlinestyle` |
 | `labelhalocolor` | color string | no halo |
@@ -217,6 +219,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `pctbackgroundedgealphas` | one outline opacity per slice | `pctbackgroundedgealpha` |
 | `pctbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `pctbackgroundlinestyles` | one outline style per slice | `pctbackgroundlinestyle` |
+| `pctbackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `pctbackgroundlinejoins` | one outline join per slice | `pctbackgroundlinejoin` |
 | `labelhalocolor` | color string | no halo |
 | `labelhalowidth` | number ≥ 0 | `2.5` |
 | `pcthalocolor` | color string | no halo |
@@ -2532,6 +2536,8 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `r_tick_backgroundalpha` | number in [0, 1] | `tick_backgroundalpha` |
 | `theta_tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `tick_backgroundlinestyle` |
 | `r_tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `tick_backgroundlinestyle` |
+| `theta_tick_backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `tick_backgroundlinejoin` |
+| `r_tick_backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `tick_backgroundlinejoin` |
 | `theta_tick_backgroundpad` | number ≥ 0 | `tick_backgroundpad` |
 | `r_tick_backgroundpad` | number ≥ 0 | `tick_backgroundpad` |
 | `theta_tick_backgroundcorner` | number ≥ 0 | `tick_backgroundcorner` |

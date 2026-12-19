@@ -305,8 +305,12 @@ grep -q 'class="theta-tick-background"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT
   fail "$POLAR_ANNOT should dash its theta tick boxes"
 grep -q 'class="r-tick-background"[^>]*stroke-dasharray="2 3"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dot its r tick boxes"
-grep -q 'class="theta-tick-background"[^>]*stroke-linejoin="round"' "$POLAR_ANNOT" ||
+grep -q 'class="theta-tick-background"[^>]*stroke-linejoin="bevel"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should join its tick boxes"
+grep -q 'class="theta-tick-background"[^>]*stroke-linejoin="bevel"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should join theta tick boxes"
+grep -q 'class="r-tick-background"[^>]*stroke-linejoin="round"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should join r tick boxes"
 grep -q 'class="theta-tick-background"[^>]*stroke-opacity="0.5"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade theta tick box outlines"
 grep -q 'class="r-tick-background"[^>]*stroke-opacity="0.9"' "$POLAR_ANNOT" ||
@@ -2337,6 +2341,10 @@ grep -q 'class="pie-label-background"[^>]*stroke-dasharray="6 4"' "$PIE_EXPLODE"
   fail "$PIE_EXPLODE should dash label boxes"
 grep -q 'class="pie-percent-background"[^>]*stroke-dasharray="2 3"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should dot percent boxes"
+grep -q 'class="pie-label-background"[^>]*stroke-linejoin="bevel"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should join label boxes"
+grep -q 'class="pie-percent-background"[^>]*stroke-linejoin="bevel"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should join percent boxes"
 grep -q 'class="pie-label-line"[^>]*stroke-linecap="square"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should vary leader caps"
 pie_halo_widths=$(grep -o 'class="pie-label"[^>]*stroke-width="[^"]*"' "$PIE_EXPLODE" |

@@ -643,6 +643,9 @@ function M.from_figure(figure)
       labelbackgroundlinejoin = opts.labelbackgroundlinejoin or "miter",
       labelbackgroundlinejoins = opts.labelbackgroundlinejoins and
         copy_array(opts.labelbackgroundlinejoins) or nil,
+      labelbackgroundlinejoin = opts.labelbackgroundlinejoin or "miter",
+      labelbackgroundlinejoins = opts.labelbackgroundlinejoins and
+        copy_array(opts.labelbackgroundlinejoins) or nil,
       labelbackgroundlinestyle = opts.labelbackgroundlinestyle or "solid",
       labelbackgroundlinestyles = opts.labelbackgroundlinestyles and
         copy_array(opts.labelbackgroundlinestyles) or nil,
@@ -756,6 +759,9 @@ function M.from_figure(figure)
       labelbackgroundlinestyle = figure._pie.labelbackgroundlinestyle or "solid",
       labelbackgroundlinestyles = figure._pie.labelbackgroundlinestyles and
         copy_array(figure._pie.labelbackgroundlinestyles) or nil,
+      labelbackgroundlinejoin = figure._pie.labelbackgroundlinejoin or "miter",
+      labelbackgroundlinejoins = figure._pie.labelbackgroundlinejoins and
+        copy_array(figure._pie.labelbackgroundlinejoins) or nil,
       labelfontstyles = figure._pie.labelfontstyles and
         copy_array(figure._pie.labelfontstyles) or nil,
       pctsize = figure._pie.pctsize or 12,
@@ -793,6 +799,9 @@ function M.from_figure(figure)
       pctbackgroundlinestyle = figure._pie.pctbackgroundlinestyle or "solid",
       pctbackgroundlinestyles = figure._pie.pctbackgroundlinestyles and
         copy_array(figure._pie.pctbackgroundlinestyles) or nil,
+      pctbackgroundlinejoin = figure._pie.pctbackgroundlinejoin or "miter",
+      pctbackgroundlinejoins = figure._pie.pctbackgroundlinejoins and
+        copy_array(figure._pie.pctbackgroundlinejoins) or nil,
       labelhalocolor = figure._pie.labelhalocolor,
       labelhalowidth = figure._pie.labelhalowidth or 2.5,
       pcthalocolor = figure._pie.pcthalocolor,
