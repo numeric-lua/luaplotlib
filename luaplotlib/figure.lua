@@ -10883,6 +10883,7 @@ function Figure:colorbar_style(opts)
     titlebackgroundpad = true, titlebackgroundcorner = true,
     titlebackgroundedgecolor = true, titlebackgroundedgewidth = true,
     titlebackgroundedgealpha = true, titlebackgroundlinestyle = true,
+    titlebackgroundlinejoin = true,
     tickbackgroundcolor = true, tickbackgroundalpha = true,
     tickbackgroundpad = true, tickbackgroundcorner = true,
     tickbackgroundedgecolor = true, tickbackgroundedgewidth = true,
@@ -10891,6 +10892,7 @@ function Figure:colorbar_style(opts)
     tickbackgroundedgecolors = true, tickbackgroundedgewidths = true,
     tickbackgroundedgealphas = true, tickbackgroundedgealpha = true,
     tickbackgroundlinestyle = true, tickbackgroundlinestyles = true,
+    tickbackgroundlinejoin = true, tickbackgroundlinejoins = true,
     titlehalocolor = true, titlehalowidth = true, titlehaloalpha = true,
     tickhalocolor = true, tickhalowidth = true, tickhaloalpha = true,
     haloalpha = true,
@@ -11021,6 +11023,15 @@ function Figure:colorbar_style(opts)
     self._colorbar_style.titlebackgroundlinestyle =
       opts.titlebackgroundlinestyle
   end
+  if opts.titlebackgroundlinejoin ~= nil then
+    if opts.titlebackgroundlinejoin ~= "miter" and
+        opts.titlebackgroundlinejoin ~= "round" and
+        opts.titlebackgroundlinejoin ~= "bevel" then
+      fail("colorbar titlebackgroundlinejoin must be miter, round, or bevel")
+    end
+    self._colorbar_style.titlebackgroundlinejoin =
+      opts.titlebackgroundlinejoin
+  end
   if opts.tickbackgroundcolor ~= nil then
     self._colorbar_style.tickbackgroundcolor = util.check_color(
       opts.tickbackgroundcolor, "colorbar tickbackgroundcolor")
@@ -11119,6 +11130,25 @@ function Figure:colorbar_style(opts)
       function(value, name)
         if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
           fail(name .. " must be solid, dashed, or dotted")
+        end
+        return value
+      end)
+  end
+  if opts.tickbackgroundlinejoin ~= nil then
+    if opts.tickbackgroundlinejoin ~= "miter" and
+        opts.tickbackgroundlinejoin ~= "round" and
+        opts.tickbackgroundlinejoin ~= "bevel" then
+      fail("colorbar tickbackgroundlinejoin must be miter, round, or bevel")
+    end
+    self._colorbar_style.tickbackgroundlinejoin =
+      opts.tickbackgroundlinejoin
+  end
+  if opts.tickbackgroundlinejoins ~= nil then
+    self._colorbar_style.tickbackgroundlinejoins = colorbar_tick_array(
+      opts.tickbackgroundlinejoins, "tickbackgroundlinejoins",
+      function(value, name)
+        if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+          fail(name .. " must be miter, round, or bevel")
         end
         return value
       end)
@@ -12182,6 +12212,8 @@ function Figure:legend(opts)
       labelbackgroundedgealphas = true,
       labelbackgroundlinestyle = true,
       labelbackgroundlinestyles = true,
+      labelbackgroundlinejoin = true,
+      labelbackgroundlinejoins = true,
       labelbackgroundcolors = true,
       labelbackgroundalphas = true,
       labelbackgroundpads = true,
@@ -12211,6 +12243,7 @@ function Figure:legend(opts)
       title_backgroundedgewidth = true,
       title_backgroundedgealpha = true,
       title_backgroundlinestyle = true,
+      title_backgroundlinejoin = true,
       titlecolor = true,
       titlealpha = true,
       title_align = true,
@@ -12376,6 +12409,16 @@ function Figure:legend(opts)
         fail("legend labelbackgroundlinestyle must be solid, dashed, or dotted")
       end
     end
+    local labelbackgroundlinejoin =
+      self._legend_opts.labelbackgroundlinejoin or "miter"
+    if opts.labelbackgroundlinejoin ~= nil then
+      labelbackgroundlinejoin = opts.labelbackgroundlinejoin
+      if labelbackgroundlinejoin ~= "miter" and
+          labelbackgroundlinejoin ~= "round" and
+          labelbackgroundlinejoin ~= "bevel" then
+        fail("legend labelbackgroundlinejoin must be miter, round, or bevel")
+      end
+    end
     local legend_entries = 0
     local function count_legend_entries(series_list)
       if series_list == nil then return end
@@ -12425,6 +12468,14 @@ function Figure:legend(opts)
       function(value, name)
         if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
           fail("legend " .. name .. " must be solid, dashed, or dotted")
+        end
+        return value
+      end)
+    local labelbackgroundlinejoins = legend_label_array(
+      opts.labelbackgroundlinejoins, "labelbackgroundlinejoins",
+      function(value, name)
+        if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+          fail("legend " .. name .. " must be miter, round, or bevel")
         end
         return value
       end)
@@ -12625,6 +12676,16 @@ function Figure:legend(opts)
         fail("legend title_backgroundlinestyle must be solid, dashed, or dotted")
       end
     end
+    local title_backgroundlinejoin =
+      self._legend_opts.title_backgroundlinejoin or "miter"
+    if opts.title_backgroundlinejoin ~= nil then
+      title_backgroundlinejoin = opts.title_backgroundlinejoin
+      if title_backgroundlinejoin ~= "miter" and
+          title_backgroundlinejoin ~= "round" and
+          title_backgroundlinejoin ~= "bevel" then
+        fail("legend title_backgroundlinejoin must be miter, round, or bevel")
+      end
+    end
     local title_align = self._legend_opts.title_align or "left"
     if opts.title_align ~= nil then
       if opts.title_align ~= "left" and opts.title_align ~= "center" and
@@ -12694,6 +12755,8 @@ function Figure:legend(opts)
       labelbackgroundedgealphas = labelbackgroundedgealphas,
       labelbackgroundlinestyle = labelbackgroundlinestyle,
       labelbackgroundlinestyles = labelbackgroundlinestyles,
+      labelbackgroundlinejoin = labelbackgroundlinejoin,
+      labelbackgroundlinejoins = labelbackgroundlinejoins,
       labelhalocolor = labelhalocolor,
       labelhalocolors = labelhalocolors,
       labelhalowidth = labelhalowidth,
@@ -12719,6 +12782,7 @@ function Figure:legend(opts)
       title_backgroundedgewidth = title_backgroundedgewidth,
       title_backgroundedgealpha = title_backgroundedgealpha,
       title_backgroundlinestyle = title_backgroundlinestyle,
+      title_backgroundlinejoin = title_backgroundlinejoin,
       fontweight = fontweight,
       fontstyle = fontstyle,
       title_align = title_align,

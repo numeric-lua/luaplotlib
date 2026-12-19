@@ -169,6 +169,10 @@
   `fill_betweenx` accept `edgealpha`.
 - `fig:bar`, `fig:barh`, `fig:hist`, and `fig:polar_bar` accept
   `valuebackgroundlinejoin` and `valuebackgroundlinejoins`.
+- `fig:legend` accepts `title_backgroundlinejoin`,
+  `labelbackgroundlinejoin`, and `labelbackgroundlinejoins`;
+  `fig:colorbar_style` accepts `titlebackgroundlinejoin`,
+  `tickbackgroundlinejoin`, and `tickbackgroundlinejoins`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

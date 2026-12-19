@@ -844,10 +844,14 @@ local function render_legend(fig, geom, buf)
         elseif opts.title_backgroundlinestyle == "dotted" then
           title_dash = ' stroke-dasharray="2 3"'
         end
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+        local title_join = opts.title_backgroundlinejoin ~= nil and
+          opts.title_backgroundlinejoin ~= "miter" and
+          string.format(' stroke-linejoin="%s"',
+            opts.title_backgroundlinejoin) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
           opts.title_backgroundedgecolor,
           util.fmt(opts.title_backgroundedgewidth or 1), edge_opacity,
-          title_dash)
+          title_dash, title_join)
       end
       buf[#buf + 1] = string.format(
         '  <rect class="legend-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -904,8 +908,15 @@ local function render_legend(fig, geom, buf)
         elseif label_style == "dotted" then
           label_dash = ' stroke-dasharray="2 3"'
         end
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
-          edge_color, util.fmt(edge_width), edge_opacity, label_dash)
+        local label_join_style = opts.labelbackgroundlinejoins and
+          opts.labelbackgroundlinejoins[entry_index] or
+          opts.labelbackgroundlinejoin
+        local label_join = label_join_style ~= nil and
+          label_join_style ~= "miter" and
+          string.format(' stroke-linejoin="%s"', label_join_style) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+          edge_color, util.fmt(edge_width), edge_opacity, label_dash,
+          label_join)
       end
       local alpha = opts.labelbackgroundalphas and
         opts.labelbackgroundalphas[entry_index] or opts.labelbackgroundalpha or 0.9
@@ -1616,6 +1627,7 @@ local function render_value_colorbar(series, geom, buf, class_name,
     { "tickbackgroundedgewidths", cb.tickbackgroundedgewidths },
     { "tickbackgroundedgealphas", cb.tickbackgroundedgealphas },
     { "tickbackgroundlinestyles", cb.tickbackgroundlinestyles },
+    { "tickbackgroundlinejoins", cb.tickbackgroundlinejoins },
     { "tickhalocolors", cb.tickhalocolors },
     { "tickhalowidths", cb.tickhalowidths },
     { "tickhaloalphas", cb.tickhaloalphas },
@@ -1718,8 +1730,15 @@ local function render_value_colorbar(series, geom, buf, class_name,
         elseif tick_style == "dotted" then
           tick_dash = ' stroke-dasharray="2 3"'
         end
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
-          edge_color, util.fmt(edge_width), edge_opacity, tick_dash)
+        local tick_join_style = cb.tickbackgroundlinejoins and
+          cb.tickbackgroundlinejoins[tick_index] or
+          cb.tickbackgroundlinejoin
+        local tick_join = tick_join_style ~= nil and
+          tick_join_style ~= "miter" and
+          string.format(' stroke-linejoin="%s"', tick_join_style) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+          edge_color, util.fmt(edge_width), edge_opacity, tick_dash,
+          tick_join)
       end
       local bg_alpha = cb.tickbackgroundalphas and
         cb.tickbackgroundalphas[tick_index] or cb.tickbackgroundalpha or 0.9
@@ -1758,10 +1777,14 @@ local function render_value_colorbar(series, geom, buf, class_name,
         elseif cb.titlebackgroundlinestyle == "dotted" then
           title_dash = ' stroke-dasharray="2 3"'
         end
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+        local cb_title_join = cb.titlebackgroundlinejoin ~= nil and
+          cb.titlebackgroundlinejoin ~= "miter" and
+          string.format(' stroke-linejoin="%s"',
+            cb.titlebackgroundlinejoin) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
           cb.titlebackgroundedgecolor,
           util.fmt(cb.titlebackgroundedgewidth or 1), edge_opacity,
-          title_dash)
+          title_dash, cb_title_join)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="colorbar-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',

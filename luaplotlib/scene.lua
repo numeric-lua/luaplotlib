@@ -346,6 +346,8 @@ function M.from_figure(figure)
       titlebackgroundedgealpha = (figure._colorbar_style or {}).titlebackgroundedgealpha or 1,
       titlebackgroundlinestyle =
         (figure._colorbar_style or {}).titlebackgroundlinestyle or "solid",
+      titlebackgroundlinejoin =
+        (figure._colorbar_style or {}).titlebackgroundlinejoin or "miter",
       tickbackgroundcolor = (figure._colorbar_style or {}).tickbackgroundcolor,
       tickbackgroundalpha = (figure._colorbar_style or {}).tickbackgroundalpha or 0.9,
       tickbackgroundpad = (figure._colorbar_style or {}).tickbackgroundpad or 2,
@@ -371,6 +373,11 @@ function M.from_figure(figure)
       tickbackgroundlinestyles =
         (figure._colorbar_style or {}).tickbackgroundlinestyles and
         copy_array((figure._colorbar_style or {}).tickbackgroundlinestyles) or nil,
+      tickbackgroundlinejoin =
+        (figure._colorbar_style or {}).tickbackgroundlinejoin or "miter",
+      tickbackgroundlinejoins =
+        (figure._colorbar_style or {}).tickbackgroundlinejoins and
+        copy_array((figure._colorbar_style or {}).tickbackgroundlinejoins) or nil,
       tickbackgroundedgealpha = (figure._colorbar_style or {}).tickbackgroundedgealpha or 1,
       tickhalocolors = (figure._colorbar_style or {}).tickhalocolors and
         copy_array((figure._colorbar_style or {}).tickhalocolors) or nil,
@@ -572,6 +579,8 @@ function M.from_figure(figure)
       title_backgroundedgealpha = opts.title_backgroundedgealpha or 1,
       title_backgroundlinestyle =
         opts.title_backgroundlinestyle or "solid",
+      title_backgroundlinejoin =
+        opts.title_backgroundlinejoin or "miter",
       labelcolor = opts.labelcolor or "#222222",
       labelcolors = opts.labelcolors and copy_array(opts.labelcolors) or nil,
       labelalpha = opts.labelalpha or 1,
@@ -626,6 +635,9 @@ function M.from_figure(figure)
       labelbackgroundlinestyle = opts.labelbackgroundlinestyle or "solid",
       labelbackgroundlinestyles = opts.labelbackgroundlinestyles and
         copy_array(opts.labelbackgroundlinestyles) or nil,
+      labelbackgroundlinejoin = opts.labelbackgroundlinejoin or "miter",
+      labelbackgroundlinejoins = opts.labelbackgroundlinejoins and
+        copy_array(opts.labelbackgroundlinejoins) or nil,
       labelbackgroundlinestyle = opts.labelbackgroundlinestyle or "solid",
       labelbackgroundlinestyles = opts.labelbackgroundlinestyles and
         copy_array(opts.labelbackgroundlinestyles) or nil,

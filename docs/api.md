@@ -166,6 +166,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelbackgroundedgewidths` | one outline width per slice | `labelbackgroundedgewidth` |
 | `labelbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `labelbackgroundlinestyles` | one outline style per entry | `labelbackgroundlinestyle` |
+| `labelbackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `labelbackgroundlinejoins` | one outline join per entry | `labelbackgroundlinejoin` |
 | `labelbackgroundedgealpha` | number in [0, 1] | `1` |
 | `labelbackgroundedgealphas` | one outline opacity per slice | `labelbackgroundedgealpha` |
 | `labelbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
@@ -2025,6 +2027,7 @@ No options are required.
 | `title_backgroundedgecolor` | color string | no outline |
 | `title_backgroundedgewidth` | number ≥ 0 | `1` |
 | `title_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `title_backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `title_fontsize` | number > 0 | `fontsize` |
 | `titlecolor` | color string | `#222222` |
 | `titlealpha` | number in [0, 1] | `1` |
@@ -2383,6 +2386,7 @@ the figure for chaining.
 | `titlebackgroundedgewidth` | number ≥ 0 | `1` |
 | `titlebackgroundedgealpha` | number in [0, 1] | `1` |
 | `titlebackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `titlebackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `tickbackgroundcolor` | color string | no background |
 | `tickbackgroundalpha` | number in [0, 1] | `0.9` |
 | `tickbackgroundpad` | number ≥ 0 | `2` |
@@ -2399,6 +2403,8 @@ the figure for chaining.
 | `tickbackgroundedgealpha` | number in [0, 1] | `1` |
 | `tickbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `tickbackgroundlinestyles` | one outline style per tick | `tickbackgroundlinestyle` |
+| `tickbackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `tickbackgroundlinejoins` | one outline join per tick | `tickbackgroundlinejoin` |
 | `titlehalocolor` | color string | no halo |
 | `titlehalowidth` | number ≥ 0 | `2.5` |
 | `titlehaloalpha` | number in [0, 1] | `haloalpha` |

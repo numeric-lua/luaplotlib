@@ -858,6 +858,10 @@ grep -q 'class="legend-label-background"[^>]*stroke-dasharray="6 4"' "$LINE" ||
   fail "$LINE should dash its legend label box"
 grep -q 'class="legend-label-background"[^>]*stroke-dasharray="2 3"' "$LINE" ||
   fail "$LINE should dot a legend label box"
+grep -q 'class="legend-title-background"[^>]*stroke-linejoin="round"' "$LINE" ||
+  fail "$LINE should join its legend title box"
+grep -q 'class="legend-label-background"[^>]*stroke-linejoin="bevel"' "$LINE" ||
+  fail "$LINE should join its legend label boxes"
 grep -q 'class="legend-title"[^>]*stroke="#ffffff" stroke-width="2" stroke-opacity="0.85"' "$LINE" ||
   fail "$LINE should override its legend title halo opacity"
 grep -q '<text[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.6"[^>]*>sin(x)</text>' "$LINE" ||
@@ -1251,6 +1255,10 @@ grep -q 'class="colorbar-title-background"[^>]*stroke-dasharray="2 3"' "$IMSHOW"
   fail "$IMSHOW should dot its colorbar title background"
 grep -q 'class="colorbar-label-background"[^>]*stroke-dasharray="6 4"' "$IMSHOW" ||
   fail "$IMSHOW should dash its colorbar tick backgrounds"
+grep -q 'class="colorbar-title-background"[^>]*stroke-linejoin="round"' "$IMSHOW" ||
+  fail "$IMSHOW should join its colorbar title box"
+grep -q 'class="colorbar-label-background"[^>]*stroke-linejoin="bevel"' "$IMSHOW" ||
+  fail "$IMSHOW should join its colorbar tick boxes"
 imshow_tick_bg=$(grep -o 'class="colorbar-label-background"' "$IMSHOW" | wc -l | tr -d ' ')
 [ "$imshow_tick_bg" -eq 5 ] ||
   fail "$IMSHOW should back every colorbar tick label"
