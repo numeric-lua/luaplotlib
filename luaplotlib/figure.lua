@@ -10311,6 +10311,12 @@ function Figure:polar_axes_style(opts)
     tick_backgroundlinestyle = true,
     theta_tick_backgroundedgealpha = true,
     r_tick_backgroundedgealpha = true,
+    theta_tick_backgroundcolor = true,
+    r_tick_backgroundcolor = true,
+    theta_tick_backgroundalpha = true,
+    r_tick_backgroundalpha = true,
+    theta_tick_backgroundlinestyle = true,
+    r_tick_backgroundlinestyle = true,
     theta_tick_fontsize = true, r_tick_fontsize = true,
     theta_tick_weight = true, r_tick_weight = true,
     tick_fontstyle = true, theta_tick_color = true, r_tick_color = true,
@@ -10513,6 +10519,38 @@ function Figure:polar_axes_style(opts)
     self._polar_axes_style.r_tick_backgroundedgealpha = util.check_alpha(
       opts.r_tick_backgroundedgealpha,
       "polar r_tick_backgroundedgealpha")
+  end
+  if opts.theta_tick_backgroundcolor ~= nil then
+    self._polar_axes_style.theta_tick_backgroundcolor = util.check_color(
+      opts.theta_tick_backgroundcolor, "polar theta_tick_backgroundcolor")
+  end
+  if opts.r_tick_backgroundcolor ~= nil then
+    self._polar_axes_style.r_tick_backgroundcolor = util.check_color(
+      opts.r_tick_backgroundcolor, "polar r_tick_backgroundcolor")
+  end
+  if opts.theta_tick_backgroundalpha ~= nil then
+    self._polar_axes_style.theta_tick_backgroundalpha = util.check_alpha(
+      opts.theta_tick_backgroundalpha, "polar theta_tick_backgroundalpha")
+  end
+  if opts.r_tick_backgroundalpha ~= nil then
+    self._polar_axes_style.r_tick_backgroundalpha = util.check_alpha(
+      opts.r_tick_backgroundalpha, "polar r_tick_backgroundalpha")
+  end
+  local function check_tick_bg_style(value, name)
+    if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+      fail("polar " .. name .. " must be solid, dashed, or dotted")
+    end
+    return value
+  end
+  if opts.theta_tick_backgroundlinestyle ~= nil then
+    self._polar_axes_style.theta_tick_backgroundlinestyle =
+      check_tick_bg_style(opts.theta_tick_backgroundlinestyle,
+        "theta_tick_backgroundlinestyle")
+  end
+  if opts.r_tick_backgroundlinestyle ~= nil then
+    self._polar_axes_style.r_tick_backgroundlinestyle =
+      check_tick_bg_style(opts.r_tick_backgroundlinestyle,
+        "r_tick_backgroundlinestyle")
   end
   if opts.tick_halocolor ~= nil then
     self._polar_axes_style.tick_halocolor = util.check_color(

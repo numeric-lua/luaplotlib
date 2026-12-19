@@ -155,6 +155,10 @@
 - `figure3d` title/label/tick styles accept `backgroundlinestyle`;
   `box_style` accepts `capstyle`; `fig:polar_axes_style` accepts per-axis
   `theta_tick_backgroundedgealpha` and `r_tick_backgroundedgealpha`.
+- `fig:polar_axes_style` accepts `theta_tick_backgroundcolor`,
+  `r_tick_backgroundcolor`, `theta_tick_backgroundalpha`,
+  `r_tick_backgroundalpha`, `theta_tick_backgroundlinestyle`, and
+  `r_tick_backgroundlinestyle`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

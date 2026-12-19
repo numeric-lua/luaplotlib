@@ -2069,7 +2069,8 @@ local function render_theta_labels(figure, cfg, geom, buf)
         ' paint-order="stroke" stroke="%s" stroke-width="%s"%s',
         theta_halo_color, util.fmt(theta_halo_width), opacity)
     end
-    if axes_style.tick_backgroundcolor ~= nil then
+    if axes_style.tick_backgroundcolor ~= nil or
+        axes_style.theta_tick_backgroundcolor ~= nil then
       local pad = axes_style.tick_backgroundpad or 2
       local label = cfg.theta_labels[index]
       local text_width = #label * tick_size * 0.62
@@ -2085,10 +2086,12 @@ local function render_theta_labels(figure, cfg, geom, buf)
           axes_style.tick_backgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        local bg_style = axes_style.theta_tick_backgroundlinestyle or
+          axes_style.tick_backgroundlinestyle
         local bg_dash = ""
-        if axes_style.tick_backgroundlinestyle == "dashed" then
+        if bg_style == "dashed" then
           bg_dash = ' stroke-dasharray="6 4"'
-        elseif axes_style.tick_backgroundlinestyle == "dotted" then
+        elseif bg_style == "dotted" then
           bg_dash = ' stroke-dasharray="2 3"'
         end
         bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
@@ -2101,8 +2104,10 @@ local function render_theta_labels(figure, cfg, geom, buf)
         util.fmt(box_left), util.fmt(y - tick_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
         util.fmt(axes_style.tick_backgroundcorner or 2),
-        axes_style.tick_backgroundcolor,
-        util.fmt(axes_style.tick_backgroundalpha or 0.9), bg_edge)
+        axes_style.theta_tick_backgroundcolor or
+          axes_style.tick_backgroundcolor,
+        util.fmt(axes_style.theta_tick_backgroundalpha or
+          axes_style.tick_backgroundalpha or 0.9), bg_edge)
     end
     buf[#buf + 1] = string.format(
       '   <text class="theta-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s>%s</text>',
@@ -2159,7 +2164,8 @@ local function render_radius_labels(figure, cfg, geom, buf)
     elseif axes_style.r_tick_halowidth ~= nil and r_halo_width <= 0 then
       r_halo = ""
     end
-    if axes_style.tick_backgroundcolor ~= nil then
+    if axes_style.tick_backgroundcolor ~= nil or
+        axes_style.r_tick_backgroundcolor ~= nil then
       local pad = axes_style.tick_backgroundpad or 2
       local label = cfg.rlabels[index]
       local text_width = #label * tick_size * 0.62
@@ -2169,10 +2175,12 @@ local function render_radius_labels(figure, cfg, geom, buf)
           axes_style.tick_backgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        local bg_style = axes_style.r_tick_backgroundlinestyle or
+          axes_style.tick_backgroundlinestyle
         local bg_dash = ""
-        if axes_style.tick_backgroundlinestyle == "dashed" then
+        if bg_style == "dashed" then
           bg_dash = ' stroke-dasharray="6 4"'
-        elseif axes_style.tick_backgroundlinestyle == "dotted" then
+        elseif bg_style == "dotted" then
           bg_dash = ' stroke-dasharray="2 3"'
         end
         bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
@@ -2185,8 +2193,9 @@ local function render_radius_labels(figure, cfg, geom, buf)
         util.fmt(geom.cx + 6 - pad), util.fmt(y - tick_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
         util.fmt(axes_style.tick_backgroundcorner or 2),
-        axes_style.tick_backgroundcolor,
-        util.fmt(axes_style.tick_backgroundalpha or 0.9), bg_edge)
+        axes_style.r_tick_backgroundcolor or axes_style.tick_backgroundcolor,
+        util.fmt(axes_style.r_tick_backgroundalpha or
+          axes_style.tick_backgroundalpha or 0.9), bg_edge)
     end
     buf[#buf + 1] = string.format(
       '   <text class="r-tick" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="start"%s data-fraction="%s" data-clamped="%s"%s%s%s>%s</text>',
@@ -3870,6 +3879,18 @@ function M.to_scene(figure)
         (figure._polar_axes_style or {}).theta_tick_backgroundedgealpha,
       r_tick_backgroundedgealpha =
         (figure._polar_axes_style or {}).r_tick_backgroundedgealpha,
+      theta_tick_backgroundcolor =
+        (figure._polar_axes_style or {}).theta_tick_backgroundcolor,
+      r_tick_backgroundcolor =
+        (figure._polar_axes_style or {}).r_tick_backgroundcolor,
+      theta_tick_backgroundalpha =
+        (figure._polar_axes_style or {}).theta_tick_backgroundalpha,
+      r_tick_backgroundalpha =
+        (figure._polar_axes_style or {}).r_tick_backgroundalpha,
+      theta_tick_backgroundlinestyle =
+        (figure._polar_axes_style or {}).theta_tick_backgroundlinestyle,
+      r_tick_backgroundlinestyle =
+        (figure._polar_axes_style or {}).r_tick_backgroundlinestyle,
       tick_halocolor = (figure._polar_axes_style or {}).tick_halocolor,
       tick_halowidth = (figure._polar_axes_style or {}).tick_halowidth or 2.5,
       tick_haloalpha = (figure._polar_axes_style or {}).tick_haloalpha or 1,

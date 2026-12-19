@@ -2503,6 +2503,12 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `theta_tick_backgroundedgealpha` | number in [0, 1] | `tick_backgroundedgealpha` |
 | `r_tick_backgroundedgealpha` | number in [0, 1] | `tick_backgroundedgealpha` |
+| `theta_tick_backgroundcolor` | color string | `tick_backgroundcolor` |
+| `r_tick_backgroundcolor` | color string | `tick_backgroundcolor` |
+| `theta_tick_backgroundalpha` | number in [0, 1] | `tick_backgroundalpha` |
+| `r_tick_backgroundalpha` | number in [0, 1] | `tick_backgroundalpha` |
+| `theta_tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `tick_backgroundlinestyle` |
+| `r_tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `tick_backgroundlinestyle` |
 | `tick_halocolor` | color string | no halo |
 | `tick_halowidth` | number ≥ 0 | `2.5` |
 | `tick_haloalpha` | number in [0, 1] | `1` |
@@ -2525,8 +2531,9 @@ line cap;
 `theta_tick_weight`/`r_tick_weight` override each axis; `tick_fontstyle`
 italicizes both; `theta_tick_color`/`r_tick_color` and
 `theta_tick_alpha`/`r_tick_alpha` override each axis with `tick_color` and
-`tick_alpha` fallbacks; `tick_background*` adds
-optional boxes behind angular and radial labels; `tick_halocolor`,
+`tick_alpha` fallbacks; `tick_background*` adds optional boxes behind angular
+and radial labels, with per-axis color/alpha/line-style overrides through
+`theta_tick_background*`/`r_tick_background*`; `tick_halocolor`,
 `tick_halowidth`, and `tick_haloalpha` add text halos;
 `theta_tick_halocolor`/`r_tick_halocolor` and `theta_tick_halowidth`/
 `r_tick_halowidth` override each tick set, and `frame_alpha` fades the frame. Scenes export

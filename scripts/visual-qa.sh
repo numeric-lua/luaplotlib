@@ -299,12 +299,16 @@ grep -q 'class="polar-frame"[^>]*stroke-opacity="0.8"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade its polar frame"
 grep -q 'class="theta-tick-background"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dash its theta tick boxes"
-grep -q 'class="r-tick-background"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
-  fail "$POLAR_ANNOT should dash its r tick boxes"
+grep -q 'class="r-tick-background"[^>]*stroke-dasharray="2 3"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should dot its r tick boxes"
 grep -q 'class="theta-tick-background"[^>]*stroke-opacity="0.5"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade theta tick box outlines"
 grep -q 'class="r-tick-background"[^>]*stroke-opacity="0.9"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade r tick box outlines"
+grep -q 'class="theta-tick-background"[^>]*fill="#f8fafc" fill-opacity="0.85"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should style theta tick boxes per axis"
+grep -q 'class="r-tick-background"[^>]*fill="#fef3c7" fill-opacity="0.75"[^>]*stroke-dasharray="2 3"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should style r tick boxes per axis"
 grep -q 'class="polar-errorbar polar-errorbar-r"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dash polar error strokes"
 grep -q 'class="polar-errorbar-cap"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||
