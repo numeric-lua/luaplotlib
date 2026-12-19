@@ -1761,6 +1761,7 @@ accept the same `fontstyle` and `alpha` options, exported as
 | `backgroundedgewidth` | number ≥ 0 | `1` |
 | `backgroundedgealpha` | number in [0, 1] | `1` |
 | `backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 
 It updates the same resolved fields consumed by `xlabel`/`ylabel`, including
 shared background boxes and outlines, so later individual `xlabel`/`ylabel`
@@ -1783,6 +1784,7 @@ calls can override either side.
 | `backgroundedgewidth` | number ≥ 0 | `1` |
 | `backgroundedgealpha` | number in [0, 1] | `1` |
 | `backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `halocolor` | color string | no halo |
 | `halowidth` | number ≥ 0 | `2.5` |
 | `haloalpha` | number in [0, 1] | `1` |
@@ -1830,6 +1832,7 @@ Annotations are rendered above the series and clipped to the plot rectangle.
 | `backgroundpad` | number ≥ 0 | `3` |
 | `backgroundradius` | number ≥ 0 | `2` |
 | `backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `backgroundlinewidth` | number ≥ 0 | `1` |
 | `backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `backgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
@@ -2520,6 +2523,7 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `tick_backgroundedgewidth` | number ≥ 0 | `1` |
 | `tick_backgroundedgealpha` | number in [0, 1] | `1` |
 | `tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `tick_backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `theta_tick_backgroundedgealpha` | number in [0, 1] | `tick_backgroundedgealpha` |
 | `r_tick_backgroundedgealpha` | number in [0, 1] | `tick_backgroundedgealpha` |
 | `theta_tick_backgroundcolor` | color string | `tick_backgroundcolor` |

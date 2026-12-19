@@ -843,6 +843,7 @@ fig:axis_label_style({
   backgroundpad = 3, backgroundcorner = 4,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
   backgroundedgealpha = 0.75, backgroundlinestyle = "dashed",
+  backgroundlinejoin = "round",
 })
 ```
 
@@ -1607,7 +1608,8 @@ line cap;
 `tick_fontsize`/`tick_weight` style tick typography; `tick_backgroundcolor`,
 `tick_backgroundalpha`, `tick_backgroundpad`, `tick_backgroundcorner`,
 `tick_backgroundedgecolor`, `tick_backgroundedgewidth`, and
-`tick_backgroundedgealpha`/`tick_backgroundlinestyle` and per-axis
+`tick_backgroundedgealpha`/`tick_backgroundlinestyle`/
+`tick_backgroundlinejoin` and per-axis
 `theta_tick_background*`/`r_tick_background*` color, alpha, edge-alpha,
 line-style, padding, corner, and edge-width overrides add optional boxes behind
 theta and radial ticks; `tick_halocolor`, `tick_halowidth`, and

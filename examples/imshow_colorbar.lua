@@ -91,10 +91,11 @@ fig:axis_label_style({
   backgroundpad = 3, backgroundcorner = 4,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
   backgroundedgealpha = 0.75, backgroundlinestyle = "dashed",
+  backgroundlinejoin = "round",
 })
 fig:xlabel("column")
 fig:ylabel("row", { backgroundedgealpha = 0.7,
-  backgroundlinestyle = "dotted" })
+  backgroundlinestyle = "dotted", backgroundlinejoin = "bevel" })
 
 local path = root .. "/examples/output/imshow-colorbar.svg"
 fig:savefig(path)

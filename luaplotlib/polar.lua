@@ -2105,11 +2105,15 @@ local function render_theta_labels(figure, cfg, geom, buf)
         elseif bg_style == "dotted" then
           bg_dash = ' stroke-dasharray="2 3"'
         end
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+        local bg_join = axes_style.tick_backgroundlinejoin ~= nil and
+          axes_style.tick_backgroundlinejoin ~= "miter" and
+          string.format(' stroke-linejoin="%s"',
+            axes_style.tick_backgroundlinejoin) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
           theta_bg_edge_color,
           util.fmt(axes_style.theta_tick_backgroundedgewidth or
             axes_style.tick_backgroundedgewidth or 1), edge_opacity,
-          bg_dash)
+          bg_dash, bg_join)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="theta-tick-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -2199,11 +2203,15 @@ local function render_radius_labels(figure, cfg, geom, buf)
         elseif bg_style == "dotted" then
           bg_dash = ' stroke-dasharray="2 3"'
         end
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+        local bg_join = axes_style.tick_backgroundlinejoin ~= nil and
+          axes_style.tick_backgroundlinejoin ~= "miter" and
+          string.format(' stroke-linejoin="%s"',
+            axes_style.tick_backgroundlinejoin) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
           r_bg_edge_color,
           util.fmt(axes_style.r_tick_backgroundedgewidth or
             axes_style.tick_backgroundedgewidth or 1), edge_opacity,
-          bg_dash)
+          bg_dash, bg_join)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="r-tick-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -2709,10 +2717,14 @@ local function render_title(figure, geom, buf)
       elseif figure._title_backgroundlinestyle == "dotted" then
         bg_dash = ' stroke-dasharray="2 3"'
       end
-      edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+      local title_join = figure._title_backgroundlinejoin ~= nil and
+        figure._title_backgroundlinejoin ~= "miter" and
+        string.format(' stroke-linejoin="%s"',
+          figure._title_backgroundlinejoin) or ""
+      edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
         figure._title_backgroundedgecolor,
         util.fmt(figure._title_backgroundedgewidth or 1), edge_opacity,
-        bg_dash)
+        bg_dash, title_join)
     end
     buf[#buf + 1] = string.format(
       '  <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -3925,6 +3937,8 @@ function M.to_scene(figure)
       tick_backgroundedgealpha = (figure._polar_axes_style or {}).tick_backgroundedgealpha or 1,
       tick_backgroundlinestyle =
         (figure._polar_axes_style or {}).tick_backgroundlinestyle or "solid",
+      tick_backgroundlinejoin =
+        (figure._polar_axes_style or {}).tick_backgroundlinejoin or "miter",
       theta_tick_backgroundedgealpha =
         (figure._polar_axes_style or {}).theta_tick_backgroundedgealpha,
       r_tick_backgroundedgealpha =
@@ -4083,6 +4097,7 @@ function M.to_scene(figure)
     title_backgroundedgewidth = figure._title_backgroundedgewidth or 1,
     title_backgroundedgealpha = figure._title_backgroundedgealpha or 1,
     title_backgroundlinestyle = figure._title_backgroundlinestyle or "solid",
+    title_backgroundlinejoin = figure._title_backgroundlinejoin or "miter",
     title_halocolor = figure._title_halocolor,
     title_halowidth = figure._title_halowidth or 2.5,
     title_haloalpha = figure._title_haloalpha or 1,

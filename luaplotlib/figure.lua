@@ -6529,6 +6529,7 @@ function Figure:tick_label_style(opts)
     backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
     backgroundedgecolor = true, backgroundedgewidth = true,
     backgroundedgealpha = true, backgroundlinestyle = true,
+    backgroundlinejoin = true,
     halocolor = true, halowidth = true, haloalpha = true,
   }, "tick_label_style")
   local fontsize = self._ticklabelsize or 11
@@ -6598,6 +6599,14 @@ function Figure:tick_label_style(opts)
       fail("tick_label_style backgroundlinestyle must be solid, dashed, or dotted")
     end
     self._ticklabel_backgroundlinestyle = opts.backgroundlinestyle
+  end
+  if opts.backgroundlinejoin ~= nil then
+    if opts.backgroundlinejoin ~= "miter" and
+        opts.backgroundlinejoin ~= "round" and
+        opts.backgroundlinejoin ~= "bevel" then
+      fail("tick_label_style backgroundlinejoin must be miter, round, or bevel")
+    end
+    self._ticklabel_backgroundlinejoin = opts.backgroundlinejoin
   end
   if opts.halocolor ~= nil then
     self._ticklabel_halocolor = util.check_color(opts.halocolor,
@@ -10464,7 +10473,7 @@ function Figure:polar_axes_style(opts)
     tick_backgroundalpha = true, tick_backgroundpad = true,
     tick_backgroundcorner = true, tick_backgroundedgecolor = true,
     tick_backgroundedgewidth = true, tick_backgroundedgealpha = true,
-    tick_backgroundlinestyle = true,
+    tick_backgroundlinestyle = true, tick_backgroundlinejoin = true,
     theta_tick_backgroundedgealpha = true,
     r_tick_backgroundedgealpha = true,
     theta_tick_backgroundcolor = true,
@@ -10671,6 +10680,15 @@ function Figure:polar_axes_style(opts)
     end
     self._polar_axes_style.tick_backgroundlinestyle =
       opts.tick_backgroundlinestyle
+  end
+  if opts.tick_backgroundlinejoin ~= nil then
+    if opts.tick_backgroundlinejoin ~= "miter" and
+        opts.tick_backgroundlinejoin ~= "round" and
+        opts.tick_backgroundlinejoin ~= "bevel" then
+      fail("polar tick_backgroundlinejoin must be miter, round, or bevel")
+    end
+    self._polar_axes_style.tick_backgroundlinejoin =
+      opts.tick_backgroundlinejoin
   end
   if opts.theta_tick_backgroundedgealpha ~= nil then
     self._polar_axes_style.theta_tick_backgroundedgealpha = util.check_alpha(
@@ -11295,6 +11313,7 @@ function Figure:title(text, opts)
         backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
         backgroundedgecolor = true, backgroundedgewidth = true,
         backgroundedgealpha = true, backgroundlinestyle = true,
+        backgroundlinejoin = true,
         halocolor = true, halowidth = true, haloalpha = true },
       "title")
     if opts.loc ~= nil then
@@ -11368,6 +11387,14 @@ function Figure:title(text, opts)
       fail("title backgroundlinestyle must be solid, dashed, or dotted")
     end
   end
+  local backgroundlinejoin = self._title_backgroundlinejoin or "miter"
+  if opts ~= nil and opts.backgroundlinejoin ~= nil then
+    backgroundlinejoin = opts.backgroundlinejoin
+    if backgroundlinejoin ~= "miter" and backgroundlinejoin ~= "round" and
+        backgroundlinejoin ~= "bevel" then
+      fail("title backgroundlinejoin must be miter, round, or bevel")
+    end
+  end
   local halocolor = self._title_halocolor
   if opts ~= nil and opts.halocolor ~= nil then
     halocolor = util.check_color(opts.halocolor, "title halocolor")
@@ -11395,6 +11422,7 @@ function Figure:title(text, opts)
   self._title_backgroundedgewidth = backgroundedgewidth
   self._title_backgroundedgealpha = backgroundedgealpha
   self._title_backgroundlinestyle = backgroundlinestyle
+  self._title_backgroundlinejoin = backgroundlinejoin
   self._title_halocolor = halocolor
   self._title_halowidth = halowidth
   self._title_haloalpha = haloalpha
@@ -11416,7 +11444,7 @@ function Figure:xlabel(text, opts)
         backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
         backgroundcorner = true, backgroundedgecolor = true,
         backgroundedgewidth = true, backgroundedgealpha = true,
-        backgroundlinestyle = true,
+        backgroundlinestyle = true, backgroundlinejoin = true,
         halocolor = true, halowidth = true,
         haloalpha = true }, "xlabel")
     if opts.labelpad ~= nil then
@@ -11487,6 +11515,14 @@ function Figure:xlabel(text, opts)
       fail("xlabel backgroundlinestyle must be solid, dashed, or dotted")
     end
   end
+  local backgroundlinejoin = self._xlabel_backgroundlinejoin or "miter"
+  if opts ~= nil and opts.backgroundlinejoin ~= nil then
+    backgroundlinejoin = opts.backgroundlinejoin
+    if backgroundlinejoin ~= "miter" and backgroundlinejoin ~= "round" and
+        backgroundlinejoin ~= "bevel" then
+      fail("xlabel backgroundlinejoin must be miter, round, or bevel")
+    end
+  end
   local halocolor = self._xlabel_halocolor
   if opts ~= nil and opts.halocolor ~= nil then
     halocolor = util.check_color(opts.halocolor, "xlabel halocolor")
@@ -11514,6 +11550,7 @@ function Figure:xlabel(text, opts)
   self._xlabel_backgroundedgewidth = backgroundedgewidth
   self._xlabel_backgroundedgealpha = backgroundedgealpha
   self._xlabel_backgroundlinestyle = backgroundlinestyle
+  self._xlabel_backgroundlinejoin = backgroundlinejoin
   self._xlabel_halocolor = halocolor
   self._xlabel_halowidth = halowidth
   self._xlabel_haloalpha = haloalpha
@@ -11535,7 +11572,7 @@ function Figure:ylabel(text, opts)
         backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
         backgroundcorner = true, backgroundedgecolor = true,
         backgroundedgewidth = true, backgroundedgealpha = true,
-        backgroundlinestyle = true,
+        backgroundlinestyle = true, backgroundlinejoin = true,
         halocolor = true, halowidth = true,
         haloalpha = true }, "ylabel")
     if opts.labelpad ~= nil then
@@ -11606,6 +11643,14 @@ function Figure:ylabel(text, opts)
       fail("ylabel backgroundlinestyle must be solid, dashed, or dotted")
     end
   end
+  local backgroundlinejoin = self._ylabel_backgroundlinejoin or "miter"
+  if opts ~= nil and opts.backgroundlinejoin ~= nil then
+    backgroundlinejoin = opts.backgroundlinejoin
+    if backgroundlinejoin ~= "miter" and backgroundlinejoin ~= "round" and
+        backgroundlinejoin ~= "bevel" then
+      fail("ylabel backgroundlinejoin must be miter, round, or bevel")
+    end
+  end
   local halocolor = self._ylabel_halocolor
   if opts ~= nil and opts.halocolor ~= nil then
     halocolor = util.check_color(opts.halocolor, "ylabel halocolor")
@@ -11633,6 +11678,7 @@ function Figure:ylabel(text, opts)
   self._ylabel_backgroundedgewidth = backgroundedgewidth
   self._ylabel_backgroundedgealpha = backgroundedgealpha
   self._ylabel_backgroundlinestyle = backgroundlinestyle
+  self._ylabel_backgroundlinejoin = backgroundlinejoin
   self._ylabel_halocolor = halocolor
   self._ylabel_halowidth = halowidth
   self._ylabel_haloalpha = haloalpha
@@ -11647,6 +11693,7 @@ function Figure:axis_label_style(opts)
     backgroundpad = true, backgroundcorner = true,
     backgroundedgecolor = true, backgroundedgewidth = true,
     backgroundedgealpha = true, backgroundlinestyle = true,
+    backgroundlinejoin = true,
   }, "axis_label_style")
   local fontsize = self._xlabel_fontsize or 13
   if opts.fontsize ~= nil then
@@ -11735,6 +11782,15 @@ function Figure:axis_label_style(opts)
     end
     self._xlabel_backgroundlinestyle = opts.backgroundlinestyle
     self._ylabel_backgroundlinestyle = opts.backgroundlinestyle
+  end
+  if opts.backgroundlinejoin ~= nil then
+    if opts.backgroundlinejoin ~= "miter" and
+        opts.backgroundlinejoin ~= "round" and
+        opts.backgroundlinejoin ~= "bevel" then
+      fail("axis_label_style backgroundlinejoin must be miter, round, or bevel")
+    end
+    self._xlabel_backgroundlinejoin = opts.backgroundlinejoin
+    self._ylabel_backgroundlinejoin = opts.backgroundlinejoin
   end
   return self
 end

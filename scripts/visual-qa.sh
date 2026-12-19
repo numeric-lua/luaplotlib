@@ -305,6 +305,8 @@ grep -q 'class="theta-tick-background"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT
   fail "$POLAR_ANNOT should dash its theta tick boxes"
 grep -q 'class="r-tick-background"[^>]*stroke-dasharray="2 3"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dot its r tick boxes"
+grep -q 'class="theta-tick-background"[^>]*stroke-linejoin="round"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should join its tick boxes"
 grep -q 'class="theta-tick-background"[^>]*stroke-opacity="0.5"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade theta tick box outlines"
 grep -q 'class="r-tick-background"[^>]*stroke-opacity="0.9"' "$POLAR_ANNOT" ||
@@ -846,6 +848,10 @@ grep -q 'class="title-background"[^>]*stroke-dasharray="6 4"' "$LINE" ||
   fail "$LINE should dash its title box"
 grep -q 'class="tick-label-background"[^>]*stroke-dasharray="2 3"' "$LINE" ||
   fail "$LINE should dot its tick label boxes"
+grep -q 'class="title-background"[^>]*stroke-linejoin="round"' "$LINE" ||
+  fail "$LINE should join its title box"
+grep -q 'class="tick-label-background"[^>]*stroke-linejoin="bevel"' "$LINE" ||
+  fail "$LINE should join its tick label boxes"
 grep -q 'class="legend-label-background"[^>]*rx="2" fill="#fff7ed" fill-opacity="0.7" stroke="#b45309"' "$LINE" ||
   fail "$LINE should back its legend labels"
 grep -q 'class="legend-label-background"[^>]*rx="3" fill="#eff6ff" fill-opacity="0.8" stroke="#1d4ed8"' "$LINE" ||
@@ -1286,6 +1292,10 @@ grep -q 'class="xlabel-background"[^>]*stroke-dasharray="6 4"' "$IMSHOW" ||
   fail "$IMSHOW should dash its x label box"
 grep -q 'class="ylabel-background"[^>]*stroke-dasharray="2 3"' "$IMSHOW" ||
   fail "$IMSHOW should dot its y label box"
+grep -q 'class="xlabel-background"[^>]*stroke-linejoin="round"' "$IMSHOW" ||
+  fail "$IMSHOW should join its x label box"
+grep -q 'class="ylabel-background"[^>]*stroke-linejoin="bevel"' "$IMSHOW" ||
+  fail "$IMSHOW should join its y label box"
 grep -q 'class="ylabel-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9"' "$IMSHOW" ||
   fail "$IMSHOW should back its y label"
 imshow_faded=$(grep -o 'class="heatmap-cell"[^>]*fill-opacity="0.8"' "$IMSHOW" |
