@@ -1524,8 +1524,9 @@ fig:facecolor("#f8fafc")
 
 `title` accepts `fontsize`/`color`/`fontweight`/`fontstyle`/`alpha` and the
 `background*` box options; `axes_label_style` styles all axis labels, including
-`fontweight`/`fontstyle`/`alpha` and shared `background*` box options; `box_style` styles the frame with
-solid/dashed/dotted `linestyle` and `alpha`; `tick_style` adds
+`fontweight`/`fontstyle`/`alpha` and shared `background*` box options (including
+`backgroundlinestyle`); `box_style` styles the frame with solid/dashed/dotted
+`linestyle`, `alpha`, and `capstyle`; `tick_style` adds
 `fontweight`/`fontstyle`/`alpha` and shared background boxes to ticks; `facecolor` sets the canvas color.
 
 Cartesian spines and tick marks can be styled together:
@@ -1586,7 +1587,8 @@ line cap;
 `tick_fontsize`/`tick_weight` style tick typography; `tick_backgroundcolor`,
 `tick_backgroundalpha`, `tick_backgroundpad`, `tick_backgroundcorner`,
 `tick_backgroundedgecolor`, `tick_backgroundedgewidth`, and
-`tick_backgroundedgealpha`/`tick_backgroundlinestyle` add optional boxes
+`tick_backgroundedgealpha`/`tick_backgroundlinestyle` and per-axis
+`theta_tick_backgroundedgealpha`/`r_tick_backgroundedgealpha` add optional boxes
 behind theta and radial ticks; `tick_halocolor`, `tick_halowidth`, and
 `tick_haloalpha` add text halos.
 

@@ -646,7 +646,7 @@ function Axes3D:title(text, opts)
       fontstyle = true, alpha = true, backgroundcolor = true,
       backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
       backgroundedgecolor = true, backgroundedgewidth = true,
-      backgroundedgealpha = true,
+      backgroundedgealpha = true, backgroundlinestyle = true,
       halocolor = true, halowidth = true, haloalpha = true,
     }, "figure3d title")
     if opts.fontsize ~= nil then
@@ -702,6 +702,14 @@ function Axes3D:title(text, opts)
     self._title_backgroundedgealpha = util.check_alpha(opts.backgroundedgealpha,
       "figure3d title backgroundedgealpha")
   end
+  if opts ~= nil and opts.backgroundlinestyle ~= nil then
+    if opts.backgroundlinestyle ~= "solid" and
+        opts.backgroundlinestyle ~= "dashed" and
+        opts.backgroundlinestyle ~= "dotted" then
+      error("figure3d title backgroundlinestyle must be solid, dashed, or dotted")
+    end
+    self._title_backgroundlinestyle = opts.backgroundlinestyle
+  end
   if opts ~= nil and opts.halocolor ~= nil then
     self._title_halocolor = util.check_color(opts.halocolor,
       "figure3d title halocolor")
@@ -727,6 +735,7 @@ function Axes3D:axes_label_style(opts)
       backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
       backgroundcorner = true, backgroundedgecolor = true,
       backgroundedgewidth = true, backgroundedgealpha = true,
+      backgroundlinestyle = true,
       halocolor = true, halowidth = true,
       haloalpha = true }, "figure3d axes label style")
   if opts.fontsize ~= nil then
@@ -781,6 +790,14 @@ function Axes3D:axes_label_style(opts)
     self._label_backgroundedgealpha = util.check_alpha(opts.backgroundedgealpha,
       "figure3d label backgroundedgealpha")
   end
+  if opts.backgroundlinestyle ~= nil then
+    if opts.backgroundlinestyle ~= "solid" and
+        opts.backgroundlinestyle ~= "dashed" and
+        opts.backgroundlinestyle ~= "dotted" then
+      error("figure3d label backgroundlinestyle must be solid, dashed, or dotted")
+    end
+    self._label_backgroundlinestyle = opts.backgroundlinestyle
+  end
   if opts.halocolor ~= nil then
     self._label_halocolor = util.check_color(opts.halocolor,
       "figure3d label halocolor")
@@ -798,7 +815,8 @@ end
 
 function Axes3D:box_style(opts)
   opts = util.check_options(opts, { color = true, linewidth = true,
-      linestyle = true, alpha = true }, "figure3d box style")
+      linestyle = true, alpha = true, capstyle = true },
+      "figure3d box style")
   if opts.color ~= nil then
     self._box_color = util.check_color(opts.color, "figure3d box color")
   end
@@ -816,6 +834,13 @@ function Axes3D:box_style(opts)
   if opts.alpha ~= nil then
     self._box_alpha = util.check_alpha(opts.alpha, "figure3d box alpha")
   end
+  if opts.capstyle ~= nil then
+    if opts.capstyle ~= "round" and opts.capstyle ~= "butt" and
+        opts.capstyle ~= "square" then
+      error("figure3d box capstyle must be round, butt, or square")
+    end
+    self._box_capstyle = opts.capstyle
+  end
   return self
 end
 
@@ -825,6 +850,7 @@ function Axes3D:tick_style(opts)
       backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
       backgroundcorner = true, backgroundedgecolor = true,
       backgroundedgewidth = true, backgroundedgealpha = true,
+      backgroundlinestyle = true,
       halocolor = true, halowidth = true,
       haloalpha = true }, "figure3d tick style")
   if opts.fontsize ~= nil then
@@ -878,6 +904,14 @@ function Axes3D:tick_style(opts)
   if opts.backgroundedgealpha ~= nil then
     self._tick_backgroundedgealpha = util.check_alpha(opts.backgroundedgealpha,
       "figure3d tick backgroundedgealpha")
+  end
+  if opts.backgroundlinestyle ~= nil then
+    if opts.backgroundlinestyle ~= "solid" and
+        opts.backgroundlinestyle ~= "dashed" and
+        opts.backgroundlinestyle ~= "dotted" then
+      error("figure3d tick backgroundlinestyle must be solid, dashed, or dotted")
+    end
+    self._tick_backgroundlinestyle = opts.backgroundlinestyle
   end
   if opts.halocolor ~= nil then
     self._tick_halocolor = util.check_color(opts.halocolor,
@@ -985,9 +1019,16 @@ function Axes3D:to_svg()
         local edge_alpha = self._title_backgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s',
+        local bg_dash = ""
+        if self._title_backgroundlinestyle == "dashed" then
+          bg_dash = ' stroke-dasharray="6 4"'
+        elseif self._title_backgroundlinestyle == "dotted" then
+          bg_dash = ' stroke-dasharray="2 3"'
+        end
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
           self._title_backgroundedgecolor,
-          util.fmt(self._title_backgroundedgewidth or 1), edge_opacity)
+          util.fmt(self._title_backgroundedgewidth or 1), edge_opacity,
+          bg_dash)
       end
       add(string.format('<rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(cx - text_width / 2 - pad),
@@ -1019,10 +1060,12 @@ function Axes3D:to_svg()
     end
     local opacity = (self._box_alpha or 1) < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(self._box_alpha)) or ""
+    local cap = self._box_capstyle ~= nil and
+      string.format(' stroke-linecap="%s"', self._box_capstyle) or ""
     for _, p in ipairs(pairs) do
       local a, c = corners[p[1]], corners[p[2]]
       local x1,y1 = project(a[1],a[2],a[3]); local x2,y2=project(c[1],c[2],c[3])
-      add(string.format('<line class="axes3d-box-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke-width="%s"%s%s/>',x1,y1,x2,y2,util.fmt(self._box_linewidth or 1),dash,opacity))
+      add(string.format('<line class="axes3d-box-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke-width="%s"%s%s%s/>',x1,y1,x2,y2,util.fmt(self._box_linewidth or 1),dash,opacity,cap))
     end
   end
   add('</g>')
@@ -1230,9 +1273,16 @@ function Axes3D:to_svg()
       local edge_alpha = self._tick_backgroundedgealpha or 1
       local edge_opacity = edge_alpha < 1 and
         string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-      edge = string.format(' stroke="%s" stroke-width="%s"%s',
+      local bg_dash = ""
+      if self._tick_backgroundlinestyle == "dashed" then
+        bg_dash = ' stroke-dasharray="6 4"'
+      elseif self._tick_backgroundlinestyle == "dotted" then
+        bg_dash = ' stroke-dasharray="2 3"'
+      end
+      edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
         self._tick_backgroundedgecolor,
-        util.fmt(self._tick_backgroundedgewidth or 1), edge_opacity)
+        util.fmt(self._tick_backgroundedgewidth or 1), edge_opacity,
+        bg_dash)
     end
     add(string.format('<rect class="tick-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
       util.fmt(box_left), util.fmt(y - tick_size + 2 - pad),
@@ -1294,9 +1344,16 @@ function Axes3D:to_svg()
       local edge_alpha = self._label_backgroundedgealpha or 1
       local edge_opacity = edge_alpha < 1 and
         string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-      edge = string.format(' stroke="%s" stroke-width="%s"%s',
+      local bg_dash = ""
+      if self._label_backgroundlinestyle == "dashed" then
+        bg_dash = ' stroke-dasharray="6 4"'
+      elseif self._label_backgroundlinestyle == "dotted" then
+        bg_dash = ' stroke-dasharray="2 3"'
+      end
+      edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
         self._label_backgroundedgecolor,
-        util.fmt(self._label_backgroundedgewidth or 1), edge_opacity)
+        util.fmt(self._label_backgroundedgewidth or 1), edge_opacity,
+        bg_dash)
     end
     add(string.format('<rect class="axis-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
       util.fmt(x - text_width / 2 - pad),
@@ -1441,6 +1498,7 @@ function Axes3D:to_scene()
     title_backgroundedgecolor = self._title_backgroundedgecolor,
     title_backgroundedgewidth = self._title_backgroundedgewidth or 1,
     title_backgroundedgealpha = self._title_backgroundedgealpha or 1,
+    title_backgroundlinestyle = self._title_backgroundlinestyle or "solid",
     title_halocolor = self._title_halocolor,
     title_halowidth = self._title_halowidth or 2.5,
     title_haloalpha = self._title_haloalpha or 1,
@@ -1456,6 +1514,7 @@ function Axes3D:to_scene()
     label_backgroundedgecolor = self._label_backgroundedgecolor,
     label_backgroundedgewidth = self._label_backgroundedgewidth or 1,
     label_backgroundedgealpha = self._label_backgroundedgealpha or 1,
+    label_backgroundlinestyle = self._label_backgroundlinestyle or "solid",
     label_halocolor = self._label_halocolor,
     label_halowidth = self._label_halowidth or 2.5,
     label_haloalpha = self._label_haloalpha or 1,
@@ -1463,6 +1522,7 @@ function Axes3D:to_scene()
     box_linewidth = self._box_linewidth or 1,
     box_linestyle = self._box_linestyle or "solid",
     box_alpha = self._box_alpha or 1,
+    box_capstyle = self._box_capstyle,
     tick_fontsize = self._tick_fontsize or 10,
     tick_fontstyle = self._tick_fontstyle or "normal",
     tick_fontweight = self._tick_fontweight or "normal",
@@ -1474,6 +1534,7 @@ function Axes3D:to_scene()
     tick_backgroundedgecolor = self._tick_backgroundedgecolor,
     tick_backgroundedgewidth = self._tick_backgroundedgewidth or 1,
     tick_backgroundedgealpha = self._tick_backgroundedgealpha or 1,
+    tick_backgroundlinestyle = self._tick_backgroundlinestyle or "solid",
     tick_halocolor = self._tick_halocolor,
     tick_halowidth = self._tick_halowidth or 2.5,
     tick_haloalpha = self._tick_haloalpha or 1,

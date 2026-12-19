@@ -289,7 +289,7 @@ grep -q 'class="r-tick"[^>]*fill="#b45309"[^>]*fill-opacity="0.75"' "$POLAR_ANNO
 polar_tick_bg=$(grep -o 'class="theta-tick-background"' "$POLAR_ANNOT" | wc -l | tr -d ' ')
 [ "$polar_tick_bg" -ge 4 ] ||
   fail "$POLAR_ANNOT should back its theta ticks"
-grep -q 'class="theta-tick-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.7"' "$POLAR_ANNOT" ||
+grep -q 'class="theta-tick-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.5"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style polar tick backgrounds"
 grep -q 'class="theta-tick"[^>]*paint-order="stroke" stroke="#f8fafc" stroke-width="2" stroke-opacity="0.65"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should halo its polar theta ticks"
@@ -301,6 +301,10 @@ grep -q 'class="theta-tick-background"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT
   fail "$POLAR_ANNOT should dash its theta tick boxes"
 grep -q 'class="r-tick-background"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dash its r tick boxes"
+grep -q 'class="theta-tick-background"[^>]*stroke-opacity="0.5"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should fade theta tick box outlines"
+grep -q 'class="r-tick-background"[^>]*stroke-opacity="0.9"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should fade r tick box outlines"
 grep -q 'class="polar-errorbar polar-errorbar-r"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dash polar error strokes"
 grep -q 'class="polar-errorbar-cap"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||
@@ -695,6 +699,14 @@ grep -q 'class="axes3d-ticks"[^>]*font-weight="bold"' "$AXES3D" ||
   fail "$AXES3D should bold its ticks"
 grep -q 'class="axes3d-box-line"[^>]*stroke-dasharray="6 4" stroke-opacity="0.7"' "$AXES3D" ||
   fail "$AXES3D should dash and fade its box"
+grep -q 'class="axes3d-box-line"[^>]*stroke-linecap="round"' "$AXES3D" ||
+  fail "$AXES3D should round box line caps"
+grep -q 'class="title-background"[^>]*stroke-dasharray="6 4"' "$AXES3D" ||
+  fail "$AXES3D should dash its title background"
+grep -q 'class="axis-label-background"[^>]*stroke-dasharray="2 3"' "$AXES3D" ||
+  fail "$AXES3D should dot its label backgrounds"
+grep -q 'class="tick-label-background"[^>]*stroke-dasharray="6 4"' "$AXES3D" ||
+  fail "$AXES3D should dash its tick backgrounds"
 grep -q 'class="series series-line"[^>]*>.*' "$AXES3D" ||
   fail "$AXES3D should draw its curve"
 grep -q 'stroke-dasharray="6 4"' "$AXES3D" ||

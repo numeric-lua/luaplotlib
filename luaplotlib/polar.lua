@@ -2081,7 +2081,8 @@ local function render_theta_labels(figure, cfg, geom, buf)
       end
       local bg_edge = ""
       if axes_style.tick_backgroundedgecolor ~= nil then
-        local edge_alpha = axes_style.tick_backgroundedgealpha or 1
+        local edge_alpha = axes_style.theta_tick_backgroundedgealpha or
+          axes_style.tick_backgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
         local bg_dash = ""
@@ -2164,7 +2165,8 @@ local function render_radius_labels(figure, cfg, geom, buf)
       local text_width = #label * tick_size * 0.62
       local bg_edge = ""
       if axes_style.tick_backgroundedgecolor ~= nil then
-        local edge_alpha = axes_style.tick_backgroundedgealpha or 1
+        local edge_alpha = axes_style.r_tick_backgroundedgealpha or
+          axes_style.tick_backgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
         local bg_dash = ""
@@ -3864,6 +3866,10 @@ function M.to_scene(figure)
       tick_backgroundedgealpha = (figure._polar_axes_style or {}).tick_backgroundedgealpha or 1,
       tick_backgroundlinestyle =
         (figure._polar_axes_style or {}).tick_backgroundlinestyle or "solid",
+      theta_tick_backgroundedgealpha =
+        (figure._polar_axes_style or {}).theta_tick_backgroundedgealpha,
+      r_tick_backgroundedgealpha =
+        (figure._polar_axes_style or {}).r_tick_backgroundedgealpha,
       tick_halocolor = (figure._polar_axes_style or {}).tick_halocolor,
       tick_halowidth = (figure._polar_axes_style or {}).tick_halowidth or 2.5,
       tick_haloalpha = (figure._polar_axes_style or {}).tick_haloalpha or 1,

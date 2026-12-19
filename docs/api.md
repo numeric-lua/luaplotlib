@@ -2501,6 +2501,8 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `tick_backgroundedgewidth` | number ≥ 0 | `1` |
 | `tick_backgroundedgealpha` | number in [0, 1] | `1` |
 | `tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `theta_tick_backgroundedgealpha` | number in [0, 1] | `tick_backgroundedgealpha` |
+| `r_tick_backgroundedgealpha` | number in [0, 1] | `tick_backgroundedgealpha` |
 | `tick_halocolor` | color string | no halo |
 | `tick_halowidth` | number ≥ 0 | `2.5` |
 | `tick_haloalpha` | number in [0, 1] | `1` |
@@ -2590,17 +2592,21 @@ and the resolved arrays.
 
 - `title(text, { fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
-  backgroundedgecolor, backgroundedgewidth, backgroundedgealpha, halocolor,
-  halowidth, haloalpha })` styles the title, its optional background box, and text halo.
+  backgroundedgecolor, backgroundedgewidth, backgroundedgealpha,
+  backgroundlinestyle, halocolor, halowidth, haloalpha })` styles the title, its
+  optional background box, and text halo.
 - `axes_label_style({ fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
-  backgroundedgecolor, backgroundedgewidth, backgroundedgealpha, halocolor,
-  halowidth, haloalpha })` styles all axis labels, background boxes, and halos.
-- `box_style({ color, linewidth, linestyle, alpha })` styles the 3-D box.
+  backgroundedgecolor, backgroundedgewidth, backgroundedgealpha,
+  backgroundlinestyle, halocolor, halowidth, haloalpha })` styles all axis
+  labels, background boxes, and halos.
+- `box_style({ color, linewidth, linestyle, alpha, capstyle })` styles the 3-D
+  box.
 - `tick_style({ fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
-  backgroundedgecolor, backgroundedgewidth, backgroundedgealpha, halocolor,
-  halowidth, haloalpha })` styles tick marks, labels, backgrounds, and halos.
+  backgroundedgecolor, backgroundedgewidth, backgroundedgealpha,
+  backgroundlinestyle, halocolor, halowidth, haloalpha })` styles tick marks,
+  labels, backgrounds, and halos.
 - `facecolor(color)` sets the SVG canvas background.
 
 Scenes export `title_fontsize`, `title_color`, `title_fontweight`,

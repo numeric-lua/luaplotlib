@@ -152,6 +152,9 @@
 - `fig:pie`/`fig:donut` accept `labelbackgroundlinestyle`/
   `labelbackgroundlinestyles`, `pctbackgroundlinestyle`/
   `pctbackgroundlinestyles`, and `leader_capstyle`.
+- `figure3d` title/label/tick styles accept `backgroundlinestyle`;
+  `box_style` accepts `capstyle`; `fig:polar_axes_style` accepts per-axis
+  `theta_tick_backgroundedgealpha` and `r_tick_backgroundedgealpha`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

@@ -10309,6 +10309,8 @@ function Figure:polar_axes_style(opts)
     tick_backgroundcorner = true, tick_backgroundedgecolor = true,
     tick_backgroundedgewidth = true, tick_backgroundedgealpha = true,
     tick_backgroundlinestyle = true,
+    theta_tick_backgroundedgealpha = true,
+    r_tick_backgroundedgealpha = true,
     theta_tick_fontsize = true, r_tick_fontsize = true,
     theta_tick_weight = true, r_tick_weight = true,
     tick_fontstyle = true, theta_tick_color = true, r_tick_color = true,
@@ -10501,6 +10503,16 @@ function Figure:polar_axes_style(opts)
     end
     self._polar_axes_style.tick_backgroundlinestyle =
       opts.tick_backgroundlinestyle
+  end
+  if opts.theta_tick_backgroundedgealpha ~= nil then
+    self._polar_axes_style.theta_tick_backgroundedgealpha = util.check_alpha(
+      opts.theta_tick_backgroundedgealpha,
+      "polar theta_tick_backgroundedgealpha")
+  end
+  if opts.r_tick_backgroundedgealpha ~= nil then
+    self._polar_axes_style.r_tick_backgroundedgealpha = util.check_alpha(
+      opts.r_tick_backgroundedgealpha,
+      "polar r_tick_backgroundedgealpha")
   end
   if opts.tick_halocolor ~= nil then
     self._polar_axes_style.tick_halocolor = util.check_color(

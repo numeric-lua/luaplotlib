@@ -34,7 +34,7 @@ fig:title("luaplotlib: 3-D camera and series styles", {
   backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
   backgroundpad = 4, backgroundcorner = 6,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1.5,
-  backgroundedgealpha = 0.75,
+  backgroundedgealpha = 0.75, backgroundlinestyle = "dashed",
   halocolor = "#ffffff", halowidth = 2.5, haloalpha = 0.9,
 })
 fig:axes_label_style({ fontsize = 13, color = "#334155",
@@ -42,16 +42,16 @@ fig:axes_label_style({ fontsize = 13, color = "#334155",
   backgroundcolor = "#f8fafc", backgroundalpha = 0.9,
   backgroundpad = 3, backgroundcorner = 4,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
-  backgroundedgealpha = 0.8,
+  backgroundedgealpha = 0.8, backgroundlinestyle = "dotted",
   halocolor = "#ffffff", halowidth = 2, haloalpha = 0.8 })
 fig:box_style({ color = "#64748b", linewidth = 1.2,
-  linestyle = "dashed", alpha = 0.7 })
+  linestyle = "dashed", alpha = 0.7, capstyle = "round" })
 fig:tick_style({ fontsize = 11, color = "#475569",
   fontstyle = "italic", fontweight = "bold", alpha = 0.75,
   backgroundcolor = "#f8fafc", backgroundalpha = 0.85,
   backgroundpad = 1, backgroundcorner = 2,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
-  backgroundedgealpha = 0.7,
+  backgroundedgealpha = 0.7, backgroundlinestyle = "dashed",
   halocolor = "#ffffff", halowidth = 1.5, haloalpha = 0.7 })
 
 local rows, cols = 7, 9
