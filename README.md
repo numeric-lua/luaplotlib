@@ -1572,6 +1572,10 @@ fig:polar_axes_style({
   theta_tick_backgroundlinestyle = "dashed",
   r_tick_backgroundcolor = "#fef3c7", r_tick_backgroundalpha = 0.75,
   r_tick_backgroundlinestyle = "dotted",
+  theta_tick_backgroundpad = 2, theta_tick_backgroundcorner = 3,
+  theta_tick_backgroundedgewidth = 1,
+  r_tick_backgroundpad = 4, r_tick_backgroundcorner = 5,
+  r_tick_backgroundedgewidth = 2,
   tick_halocolor = "#ffffff", tick_halowidth = 1.5, tick_haloalpha = 0.85,
   theta_tick_halocolor = "#f8fafc", theta_tick_halowidth = 2,
   theta_tick_haloalpha = 0.65,
@@ -1592,8 +1596,9 @@ line cap;
 `tick_backgroundalpha`, `tick_backgroundpad`, `tick_backgroundcorner`,
 `tick_backgroundedgecolor`, `tick_backgroundedgewidth`, and
 `tick_backgroundedgealpha`/`tick_backgroundlinestyle` and per-axis
-`theta_tick_background*`/`r_tick_background*` color, alpha, edge-alpha, and
-line-style overrides add optional boxes behind theta and radial ticks; `tick_halocolor`, `tick_halowidth`, and
+`theta_tick_background*`/`r_tick_background*` color, alpha, edge-alpha,
+line-style, padding, corner, and edge-width overrides add optional boxes behind
+theta and radial ticks; `tick_halocolor`, `tick_halowidth`, and
 `tick_haloalpha` add text halos.
 
 Pie slice styling and label distances also accept per-slice arrays:

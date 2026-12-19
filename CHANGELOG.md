@@ -159,6 +159,8 @@
   `r_tick_backgroundcolor`, `theta_tick_backgroundalpha`,
   `r_tick_backgroundalpha`, `theta_tick_backgroundlinestyle`, and
   `r_tick_backgroundlinestyle`.
+- `fig:polar_axes_style` accepts per-axis `tick_backgroundpad`,
+  `tick_backgroundcorner`, and `tick_backgroundedgewidth` overrides.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

@@ -309,6 +309,8 @@ grep -q 'class="theta-tick-background"[^>]*fill="#f8fafc" fill-opacity="0.85"[^>
   fail "$POLAR_ANNOT should style theta tick boxes per axis"
 grep -q 'class="r-tick-background"[^>]*fill="#fef3c7" fill-opacity="0.75"[^>]*stroke-dasharray="2 3"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style r tick boxes per axis"
+grep -q 'class="r-tick-background"[^>]*rx="5" fill="#fef3c7" fill-opacity="0.75"[^>]*stroke-width="2"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should size r tick boxes per axis"
 grep -q 'class="polar-errorbar polar-errorbar-r"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dash polar error strokes"
 grep -q 'class="polar-errorbar-cap"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||

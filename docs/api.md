@@ -2509,6 +2509,12 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `r_tick_backgroundalpha` | number in [0, 1] | `tick_backgroundalpha` |
 | `theta_tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `tick_backgroundlinestyle` |
 | `r_tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `tick_backgroundlinestyle` |
+| `theta_tick_backgroundpad` | number ≥ 0 | `tick_backgroundpad` |
+| `r_tick_backgroundpad` | number ≥ 0 | `tick_backgroundpad` |
+| `theta_tick_backgroundcorner` | number ≥ 0 | `tick_backgroundcorner` |
+| `r_tick_backgroundcorner` | number ≥ 0 | `tick_backgroundcorner` |
+| `theta_tick_backgroundedgewidth` | number ≥ 0 | `tick_backgroundedgewidth` |
+| `r_tick_backgroundedgewidth` | number ≥ 0 | `tick_backgroundedgewidth` |
 | `tick_halocolor` | color string | no halo |
 | `tick_halowidth` | number ≥ 0 | `2.5` |
 | `tick_haloalpha` | number in [0, 1] | `1` |

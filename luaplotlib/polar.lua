@@ -2071,7 +2071,8 @@ local function render_theta_labels(figure, cfg, geom, buf)
     end
     if axes_style.tick_backgroundcolor ~= nil or
         axes_style.theta_tick_backgroundcolor ~= nil then
-      local pad = axes_style.tick_backgroundpad or 2
+      local pad = axes_style.theta_tick_backgroundpad or
+        axes_style.tick_backgroundpad or 2
       local label = cfg.theta_labels[index]
       local text_width = #label * tick_size * 0.62
       local box_left = x - pad
@@ -2096,14 +2097,16 @@ local function render_theta_labels(figure, cfg, geom, buf)
         end
         bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
           axes_style.tick_backgroundedgecolor,
-          util.fmt(axes_style.tick_backgroundedgewidth or 1), edge_opacity,
+          util.fmt(axes_style.theta_tick_backgroundedgewidth or
+            axes_style.tick_backgroundedgewidth or 1), edge_opacity,
           bg_dash)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="theta-tick-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(box_left), util.fmt(y - tick_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
-        util.fmt(axes_style.tick_backgroundcorner or 2),
+        util.fmt(axes_style.theta_tick_backgroundcorner or
+          axes_style.tick_backgroundcorner or 2),
         axes_style.theta_tick_backgroundcolor or
           axes_style.tick_backgroundcolor,
         util.fmt(axes_style.theta_tick_backgroundalpha or
@@ -2166,7 +2169,8 @@ local function render_radius_labels(figure, cfg, geom, buf)
     end
     if axes_style.tick_backgroundcolor ~= nil or
         axes_style.r_tick_backgroundcolor ~= nil then
-      local pad = axes_style.tick_backgroundpad or 2
+      local pad = axes_style.r_tick_backgroundpad or
+        axes_style.tick_backgroundpad or 2
       local label = cfg.rlabels[index]
       local text_width = #label * tick_size * 0.62
       local bg_edge = ""
@@ -2185,14 +2189,16 @@ local function render_radius_labels(figure, cfg, geom, buf)
         end
         bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
           axes_style.tick_backgroundedgecolor,
-          util.fmt(axes_style.tick_backgroundedgewidth or 1), edge_opacity,
+          util.fmt(axes_style.r_tick_backgroundedgewidth or
+            axes_style.tick_backgroundedgewidth or 1), edge_opacity,
           bg_dash)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="r-tick-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(geom.cx + 6 - pad), util.fmt(y - tick_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
-        util.fmt(axes_style.tick_backgroundcorner or 2),
+        util.fmt(axes_style.r_tick_backgroundcorner or
+          axes_style.tick_backgroundcorner or 2),
         axes_style.r_tick_backgroundcolor or axes_style.tick_backgroundcolor,
         util.fmt(axes_style.r_tick_backgroundalpha or
           axes_style.tick_backgroundalpha or 0.9), bg_edge)
@@ -3891,6 +3897,18 @@ function M.to_scene(figure)
         (figure._polar_axes_style or {}).theta_tick_backgroundlinestyle,
       r_tick_backgroundlinestyle =
         (figure._polar_axes_style or {}).r_tick_backgroundlinestyle,
+      theta_tick_backgroundpad =
+        (figure._polar_axes_style or {}).theta_tick_backgroundpad,
+      r_tick_backgroundpad =
+        (figure._polar_axes_style or {}).r_tick_backgroundpad,
+      theta_tick_backgroundcorner =
+        (figure._polar_axes_style or {}).theta_tick_backgroundcorner,
+      r_tick_backgroundcorner =
+        (figure._polar_axes_style or {}).r_tick_backgroundcorner,
+      theta_tick_backgroundedgewidth =
+        (figure._polar_axes_style or {}).theta_tick_backgroundedgewidth,
+      r_tick_backgroundedgewidth =
+        (figure._polar_axes_style or {}).r_tick_backgroundedgewidth,
       tick_halocolor = (figure._polar_axes_style or {}).tick_halocolor,
       tick_halowidth = (figure._polar_axes_style or {}).tick_halowidth or 2.5,
       tick_haloalpha = (figure._polar_axes_style or {}).tick_haloalpha or 1,

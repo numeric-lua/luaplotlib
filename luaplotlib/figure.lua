@@ -10317,6 +10317,10 @@ function Figure:polar_axes_style(opts)
     r_tick_backgroundalpha = true,
     theta_tick_backgroundlinestyle = true,
     r_tick_backgroundlinestyle = true,
+    theta_tick_backgroundpad = true, r_tick_backgroundpad = true,
+    theta_tick_backgroundcorner = true, r_tick_backgroundcorner = true,
+    theta_tick_backgroundedgewidth = true,
+    r_tick_backgroundedgewidth = true,
     theta_tick_fontsize = true, r_tick_fontsize = true,
     theta_tick_weight = true, r_tick_weight = true,
     tick_fontstyle = true, theta_tick_color = true, r_tick_color = true,
@@ -10551,6 +10555,32 @@ function Figure:polar_axes_style(opts)
     self._polar_axes_style.r_tick_backgroundlinestyle =
       check_tick_bg_style(opts.r_tick_backgroundlinestyle,
         "r_tick_backgroundlinestyle")
+  end
+  if opts.theta_tick_backgroundpad ~= nil then
+    self._polar_axes_style.theta_tick_backgroundpad = util.check_number(
+      opts.theta_tick_backgroundpad, "polar theta_tick_backgroundpad", 0)
+  end
+  if opts.r_tick_backgroundpad ~= nil then
+    self._polar_axes_style.r_tick_backgroundpad = util.check_number(
+      opts.r_tick_backgroundpad, "polar r_tick_backgroundpad", 0)
+  end
+  if opts.theta_tick_backgroundcorner ~= nil then
+    self._polar_axes_style.theta_tick_backgroundcorner = util.check_number(
+      opts.theta_tick_backgroundcorner, "polar theta_tick_backgroundcorner", 0)
+  end
+  if opts.r_tick_backgroundcorner ~= nil then
+    self._polar_axes_style.r_tick_backgroundcorner = util.check_number(
+      opts.r_tick_backgroundcorner, "polar r_tick_backgroundcorner", 0)
+  end
+  if opts.theta_tick_backgroundedgewidth ~= nil then
+    self._polar_axes_style.theta_tick_backgroundedgewidth =
+      util.check_number(opts.theta_tick_backgroundedgewidth,
+        "polar theta_tick_backgroundedgewidth", 0)
+  end
+  if opts.r_tick_backgroundedgewidth ~= nil then
+    self._polar_axes_style.r_tick_backgroundedgewidth = util.check_number(
+      opts.r_tick_backgroundedgewidth,
+      "polar r_tick_backgroundedgewidth", 0)
   end
   if opts.tick_halocolor ~= nil then
     self._polar_axes_style.tick_halocolor = util.check_color(
