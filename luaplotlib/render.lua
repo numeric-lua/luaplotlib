@@ -3934,9 +3934,19 @@ function M.to_pie_svg(fig)
             local edge_opacity = edge_alpha < 1 and
               string.format(' stroke-opacity="%s"',
                 util.fmt(edge_alpha)) or ""
+            local pct_bg_style = pie.pctbackgroundlinestyles and
+              pie.pctbackgroundlinestyles[index] or
+              pie.pctbackgroundlinestyle
+            local pct_bg_dash = ""
+            if pct_bg_style == "dashed" then
+              pct_bg_dash = ' stroke-dasharray="6 4"'
+            elseif pct_bg_style == "dotted" then
+              pct_bg_dash = ' stroke-dasharray="2 3"'
+            end
             bg_edge = string.format(
-              ' stroke="%s" stroke-width="%s"%s',
-              bg_edge_color, util.fmt(edge_width), edge_opacity)
+              ' stroke="%s" stroke-width="%s"%s%s',
+              bg_edge_color, util.fmt(edge_width), edge_opacity,
+              pct_bg_dash)
           end
           local bg_alpha = pie.pctbackgroundalphas and
             pie.pctbackgroundalphas[index] or pie.pctbackgroundalpha or 0.9
@@ -3980,9 +3990,14 @@ function M.to_pie_svg(fig)
           pie.leader_alphas[index] or pie.leader_alpha or 1
         local leader_opacity = leader_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(leader_alpha)) or ""
-        add(string.format('  <line class="pie-label-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
+        local leader_capstyle = pie.leader_capstyles and
+          pie.leader_capstyles[index] or pie.leader_capstyle
+        local leader_cap = leader_capstyle ~= nil and
+          string.format(' stroke-linecap="%s"', leader_capstyle) or ""
+        add(string.format('  <line class="pie-label-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
           util.fmt(edge_x), util.fmt(edge_y), util.fmt(lx), util.fmt(ly),
-          leader_color, util.fmt(leader_width), leader_dash, leader_opacity))
+          leader_color, util.fmt(leader_width), leader_dash, leader_opacity,
+          leader_cap))
       end
       local anchor = math.cos(math.rad(middle)) >= 0 and "start" or "end"
       local rotation = 0
@@ -4049,9 +4064,19 @@ function M.to_pie_svg(fig)
           local edge_opacity = edge_alpha < 1 and
             string.format(' stroke-opacity="%s"',
               util.fmt(edge_alpha)) or ""
+          local label_bg_style = pie.labelbackgroundlinestyles and
+            pie.labelbackgroundlinestyles[index] or
+            pie.labelbackgroundlinestyle
+          local label_bg_dash = ""
+          if label_bg_style == "dashed" then
+            label_bg_dash = ' stroke-dasharray="6 4"'
+          elseif label_bg_style == "dotted" then
+            label_bg_dash = ' stroke-dasharray="2 3"'
+          end
           bg_edge = string.format(
-            ' stroke="%s" stroke-width="%s"%s',
-            bg_edge_color, util.fmt(edge_width), edge_opacity)
+            ' stroke="%s" stroke-width="%s"%s%s',
+            bg_edge_color, util.fmt(edge_width), edge_opacity,
+            label_bg_dash)
         end
         local bg_alpha = pie.labelbackgroundalphas and
           pie.labelbackgroundalphas[index] or pie.labelbackgroundalpha or 0.9

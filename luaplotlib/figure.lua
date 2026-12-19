@@ -632,6 +632,8 @@ local PIE_OPTIONS = {
   labelbackgroundedgewidth = true,
   labelbackgroundedgealpha = true,
   labelbackgroundedgealphas = true,
+  labelbackgroundlinestyle = true,
+  labelbackgroundlinestyles = true,
   labelbackgroundcolors = true,
   labelbackgroundalphas = true,
   labelbackgroundpads = true,
@@ -653,6 +655,8 @@ local PIE_OPTIONS = {
   pctbackgroundedgewidths = true,
   pctbackgroundedgealpha = true,
   pctbackgroundedgealphas = true,
+  pctbackgroundlinestyle = true,
+  pctbackgroundlinestyles = true,
   labelhalocolor = true,
   labelhalowidth = true,
   pcthalocolor = true,
@@ -678,6 +682,7 @@ local PIE_OPTIONS = {
   leader_color = true,
   leader_width = true,
   leader_linestyle = true,
+  leader_capstyle = true,
   leader_alpha = true,
   leader_visible = true,
   rotatelabels = true,
@@ -7447,10 +7452,22 @@ function Figure:pie(values, opts)
     pctbackgroundedgealpha = util.check_alpha(opts.pctbackgroundedgealpha,
       "pie pctbackgroundedgealpha")
   end
+  local pctbackgroundlinestyle = opts.pctbackgroundlinestyle or "solid"
+  if pctbackgroundlinestyle ~= "solid" and
+      pctbackgroundlinestyle ~= "dashed" and
+      pctbackgroundlinestyle ~= "dotted" then
+    fail("pie pctbackgroundlinestyle must be solid, dashed, or dotted")
+  end
   local labelbackgroundedgealpha = 1
   if opts.labelbackgroundedgealpha ~= nil then
     labelbackgroundedgealpha = util.check_alpha(
       opts.labelbackgroundedgealpha, "pie labelbackgroundedgealpha")
+  end
+  local labelbackgroundlinestyle = opts.labelbackgroundlinestyle or "solid"
+  if labelbackgroundlinestyle ~= "solid" and
+      labelbackgroundlinestyle ~= "dashed" and
+      labelbackgroundlinestyle ~= "dotted" then
+    fail("pie labelbackgroundlinestyle must be solid, dashed, or dotted")
   end
   local labelhalocolor
   if opts.labelhalocolor ~= nil then
@@ -7548,6 +7565,18 @@ function Figure:pie(values, opts)
   local pctbackgroundedgealphas = pie_halo_array(
     opts.pctbackgroundedgealphas, "pctbackgroundedgealphas",
     util.check_alpha)
+  local function pie_line_style(value, name)
+    if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+      fail(name .. " must be solid, dashed, or dotted")
+    end
+    return value
+  end
+  local labelbackgroundlinestyles = pie_halo_array(
+    opts.labelbackgroundlinestyles, "labelbackgroundlinestyles",
+    pie_line_style)
+  local pctbackgroundlinestyles = pie_halo_array(
+    opts.pctbackgroundlinestyles, "pctbackgroundlinestyles",
+    pie_line_style)
   local labelweights
   local labelweight = "normal"
   if type(opts.labelweight) == "table" then
@@ -7753,6 +7782,28 @@ function Figure:pie(values, opts)
       fail("pie leader_linestyle must be solid, dashed, or dotted")
     end
   end
+  local leader_capstyles
+  local leader_capstyle = nil
+  if type(opts.leader_capstyle) == "table" then
+    if #opts.leader_capstyle ~= #values_v then
+      fail("pie leader_capstyle array must have one entry per slice")
+    end
+    leader_capstyles = {}
+    for index = 1, #opts.leader_capstyle do
+      local style = opts.leader_capstyle[index]
+      if style ~= "round" and style ~= "butt" and style ~= "square" then
+        fail("pie leader_capstyle must be round, butt, or square")
+      end
+      leader_capstyles[index] = style
+    end
+    leader_capstyle = leader_capstyles[1]
+  elseif opts.leader_capstyle ~= nil then
+    leader_capstyle = opts.leader_capstyle
+    if leader_capstyle ~= "round" and leader_capstyle ~= "butt" and
+        leader_capstyle ~= "square" then
+      fail("pie leader_capstyle must be round, butt, or square")
+    end
+  end
   local leader_alphas
   local leader_alpha = 1
   if type(opts.leader_alpha) == "table" then
@@ -7854,6 +7905,8 @@ function Figure:pie(values, opts)
     labelbackgroundedgewidths = labelbackgroundedgewidths,
     labelbackgroundedgealpha = labelbackgroundedgealpha,
     labelbackgroundedgealphas = labelbackgroundedgealphas,
+    labelbackgroundlinestyle = labelbackgroundlinestyle,
+    labelbackgroundlinestyles = labelbackgroundlinestyles,
     pctbackgroundcolor = pctbackgroundcolor,
     pctbackgroundalpha = pctbackgroundalpha,
     pctbackgroundpad = pctbackgroundpad,
@@ -7862,6 +7915,8 @@ function Figure:pie(values, opts)
     pctbackgroundedgewidth = pctbackgroundedgewidth,
     pctbackgroundedgealpha = pctbackgroundedgealpha,
     pctbackgroundedgealphas = pctbackgroundedgealphas,
+    pctbackgroundlinestyle = pctbackgroundlinestyle,
+    pctbackgroundlinestyles = pctbackgroundlinestyles,
     pctbackgroundcolors = pctbackgroundcolors,
     pctbackgroundalphas = pctbackgroundalphas,
     pctbackgroundpads = pctbackgroundpads,
@@ -7893,6 +7948,7 @@ function Figure:pie(values, opts)
     leader_color = leader_color, leader_colors = leader_colors,
     leader_width = leader_width, leader_widths = leader_widths,
     leader_linestyle = leader_linestyle, leader_styles = leader_styles,
+    leader_capstyle = leader_capstyle, leader_capstyles = leader_capstyles,
     leader_alpha = leader_alpha, leader_alphas = leader_alphas,
     leader_visible = leader_visible, leader_visibles = leader_visibles,
     rotatelabels = rotatelabels, counterclock = counterclock,

@@ -620,6 +620,9 @@ function M.from_figure(figure)
       labelbackgroundlinestyle = opts.labelbackgroundlinestyle or "solid",
       labelbackgroundlinestyles = opts.labelbackgroundlinestyles and
         copy_array(opts.labelbackgroundlinestyles) or nil,
+      labelbackgroundlinestyle = opts.labelbackgroundlinestyle or "solid",
+      labelbackgroundlinestyles = opts.labelbackgroundlinestyles and
+        copy_array(opts.labelbackgroundlinestyles) or nil,
       labelhalocolor = opts.labelhalocolor,
       labelhalowidth = opts.labelhalowidth or 2.5,
       labelhalocolors = opts.labelhalocolors and
@@ -727,6 +730,9 @@ function M.from_figure(figure)
       labelbackgroundedgealpha = figure._pie.labelbackgroundedgealpha or 1,
       labelbackgroundedgealphas = figure._pie.labelbackgroundedgealphas and
         copy_array(figure._pie.labelbackgroundedgealphas) or nil,
+      labelbackgroundlinestyle = figure._pie.labelbackgroundlinestyle or "solid",
+      labelbackgroundlinestyles = figure._pie.labelbackgroundlinestyles and
+        copy_array(figure._pie.labelbackgroundlinestyles) or nil,
       labelfontstyles = figure._pie.labelfontstyles and
         copy_array(figure._pie.labelfontstyles) or nil,
       pctsize = figure._pie.pctsize or 12,
@@ -761,6 +767,9 @@ function M.from_figure(figure)
       pctbackgroundedgealpha = figure._pie.pctbackgroundedgealpha or 1,
       pctbackgroundedgealphas = figure._pie.pctbackgroundedgealphas and
         copy_array(figure._pie.pctbackgroundedgealphas) or nil,
+      pctbackgroundlinestyle = figure._pie.pctbackgroundlinestyle or "solid",
+      pctbackgroundlinestyles = figure._pie.pctbackgroundlinestyles and
+        copy_array(figure._pie.pctbackgroundlinestyles) or nil,
       labelhalocolor = figure._pie.labelhalocolor,
       labelhalowidth = figure._pie.labelhalowidth or 2.5,
       pcthalocolor = figure._pie.pcthalocolor,
@@ -800,6 +809,9 @@ function M.from_figure(figure)
       leader_widths = figure._pie.leader_widths and
         copy_array(figure._pie.leader_widths) or nil,
       leader_linestyle = figure._pie.leader_linestyle or "solid",
+      leader_capstyle = figure._pie.leader_capstyle,
+      leader_capstyles = figure._pie.leader_capstyles and
+        copy_array(figure._pie.leader_capstyles) or nil,
       leader_styles = figure._pie.leader_styles and
         copy_array(figure._pie.leader_styles) or nil,
       leader_alpha = figure._pie.leader_alpha or 1,

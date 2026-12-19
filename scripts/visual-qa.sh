@@ -2277,6 +2277,12 @@ grep -q 'class="pie-label-background"[^>]*stroke="#6d28d9" stroke-width="4" stro
   fail "$PIE_EXPLODE should fade label background outlines"
 grep -q 'class="pie-percent-background"[^>]*stroke="#334155" stroke-width="4" stroke-opacity="0.55"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should fade percentage background outlines"
+grep -q 'class="pie-label-background"[^>]*stroke-dasharray="6 4"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should dash label boxes"
+grep -q 'class="pie-percent-background"[^>]*stroke-dasharray="2 3"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should dot percent boxes"
+grep -q 'class="pie-label-line"[^>]*stroke-linecap="square"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should vary leader caps"
 pie_halo_widths=$(grep -o 'class="pie-label"[^>]*stroke-width="[^"]*"' "$PIE_EXPLODE" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$pie_halo_widths" -ge 3 ] ||

@@ -52,6 +52,8 @@ fig:pie({ 34, 26, 22, 18 }, {
   labelbackgroundedgewidths = { 1, 2, 3, 4 },
   labelbackgroundedgealpha = 0.9,
   labelbackgroundedgealphas = { 1, 0.9, 0.8, 0.7 },
+  labelbackgroundlinestyle = "solid",
+  labelbackgroundlinestyles = { "solid", "dashed", "dotted", "solid" },
   pctbackgroundcolors = { "#0f172a", "#1e293b", "#334155", "#475569" },
   pctbackgroundalphas = { 0.55, 0.6, 0.65, 0.7 },
   pctbackgroundpads = { 1, 2, 3, 4 },
@@ -60,6 +62,8 @@ fig:pie({ 34, 26, 22, 18 }, {
   pctbackgroundedgewidths = { 1, 2, 3, 4 },
   pctbackgroundedgealpha = 0.9,
   pctbackgroundedgealphas = { 1, 0.85, 0.7, 0.55 },
+  pctbackgroundlinestyle = "dashed",
+  pctbackgroundlinestyles = { "dashed", "dotted", "dashed", "dotted" },
   labelhalocolors = { "#ffffff", "#fef3c7", "#dcfce7", "#ede9fe" },
   labelhalowidths = { 1, 2, 3, 4 },
   pcthalocolors = { "#0f172a", "#1e293b", "#334155", "#475569" },
@@ -70,6 +74,7 @@ fig:pie({ 34, 26, 22, 18 }, {
   leader_color = { "#1f2937", "#7c2d12", "#14532d", "#581c87" },
   leader_width = { 1, 2, 1.5, 2.5 },
   leader_linestyle = { "solid", "dashed", "dotted", "solid" },
+  leader_capstyle = { "round", "butt", "square", "round" },
   leader_alpha = { 0.5, 0.75, 0.6, 1 },
 })
 fig:title("Effort by phase")

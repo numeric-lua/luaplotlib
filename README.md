@@ -1612,13 +1612,14 @@ fig:pie(values, {
   leader_color = { "#1f2937", "#7c2d12", "#14532d" },
   leader_width = { 1, 2, 1.5 },
   leader_linestyle = { "solid", "dashed", "dotted" },
+  leader_capstyle = { "round", "butt", "square" },
   leader_alpha = { 0.5, 0.75, 1 },
   leader_visible = { true, true, false },
 })
 ```
 
-`leader_color`, `leader_width`, `leader_linestyle`, `leader_alpha`, and
-`leader_visible` accept one value per slice.
+`leader_color`, `leader_width`, `leader_linestyle`, `leader_capstyle`,
+`leader_alpha`, and `leader_visible` accept one value per slice.
 
 Pie shadows are configurable too:
 
@@ -1673,10 +1674,11 @@ fig:pie(values, {
 value per slice. Outer labels can carry background boxes through
 `labelbackgroundcolor`, `labelbackgroundalpha`, `labelbackgroundpad`,
 `labelbackgroundcorner`, `labelbackgroundedgecolor`, and
-`labelbackgroundedgewidth`; their plural `labelbackgroundcolors`,
+`labelbackgroundedgewidth` and `labelbackgroundlinestyle`; their plural `labelbackgroundcolors`,
 `labelbackgroundalphas`, `labelbackgroundpads`, `labelbackgroundcorners`, and
 `labelbackgroundedgecolors`, `labelbackgroundedgewidths`,
-`labelbackgroundedgealphas`, `pctbackgroundedgealphas`, `labelhaloalphas`,
+`labelbackgroundedgealphas`, `labelbackgroundlinestyles`,
+`pctbackgroundlinestyles`, `pctbackgroundedgealphas`, `labelhaloalphas`,
 and `pcthaloalphas` apply one value per slice; scalar
 `labelbackgroundedgealpha`/`pctbackgroundedgealpha` set outline fallback
 opacity. Percentages accept the

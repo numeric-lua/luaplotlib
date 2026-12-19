@@ -169,6 +169,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelbackgroundedgealpha` | number in [0, 1] | `1` |
 | `labelbackgroundedgealphas` | one outline opacity per slice | `labelbackgroundedgealpha` |
 | `labelbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `labelbackgroundlinestyles` | one outline style per slice | `labelbackgroundlinestyle` |
+| `labelbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `labelbackgroundlinestyles` | one outline style per label | `labelbackgroundlinestyle` |
 | `labelhalocolor` | color string | no halo |
 | `labelhalowidth` | number ≥ 0 | `2.5` |
@@ -211,6 +213,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `pctbackgroundedgewidths` | one outline width per slice | `pctbackgroundedgewidth` |
 | `pctbackgroundedgealpha` | number in [0, 1] | `1` |
 | `pctbackgroundedgealphas` | one outline opacity per slice | `pctbackgroundedgealpha` |
+| `pctbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `pctbackgroundlinestyles` | one outline style per slice | `pctbackgroundlinestyle` |
 | `labelhalocolor` | color string | no halo |
 | `labelhalowidth` | number ≥ 0 | `2.5` |
 | `pcthalocolor` | color string | no halo |
@@ -221,6 +225,7 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `leader_color` | color string or one per slice | `#777777` |
 | `leader_width` | number ≥ 0 or one per slice | `1` |
 | `leader_linestyle` | style or one per slice | `"solid"` |
+| `leader_capstyle` | `"round"`, `"butt"`, or `"square"` or one per slice | SVG default |
 | `leader_alpha` | number or one per slice in [0, 1] | `1` |
 | `leader_visible` | boolean or one per slice | `true` |
 | `rotatelabels` | boolean | `false` |
