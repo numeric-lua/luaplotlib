@@ -2633,6 +2633,10 @@ local function render_fillx(series, map_x, map_y, buf)
     line_opacity = string.format(' stroke-opacity="%s"',
       util.fmt(series.linealpha))
   end
+  local edge_alpha = style.edgealpha or style.alpha
+  local edge_opacity = line_opacity ~= "" and line_opacity or
+    (edge_alpha < 1 and string.format(' stroke-opacity="%s"',
+      util.fmt(edge_alpha)) or "")
   if series.where == nil and not series.interpolate then
     local points = fill_polygon_points({
       kind = "fillx", y = series.y, x1 = series.x1, x2 = series.x2,
@@ -2642,7 +2646,7 @@ local function render_fillx(series, map_x, map_y, buf)
     buf[#buf + 1] = string.format(
       '  <polygon class="fill-betweenx" points="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s/>',
       points, fill, util.fmt(style.alpha), linecolor, util.fmt(width),
-      dash, line_opacity)
+      dash, edge_opacity)
     return
   end
 
@@ -2659,7 +2663,7 @@ local function render_fillx(series, map_x, map_y, buf)
     buf[#buf + 1] = string.format(
       '   <polygon class="fill-betweenx" data-index="%d" points="%s" fill="%s"%s stroke="%s" stroke-width="%s"%s%s/>',
       index, fill_polygon_points(run, map_x, map_y), fill, opacity,
-      linecolor, util.fmt(width), dash, line_opacity)
+      linecolor, util.fmt(width), dash, edge_opacity)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -3609,9 +3613,15 @@ local function render_annotation(annotation, index, map_x, map_y, xscale, yscale
       local edge_alpha = background.edgealpha or 1
       local edge_opacity = edge_alpha < 1 and
         string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-      stroke = string.format(' stroke="%s" stroke-width="%s"%s%s',
+      local join = background.linejoin ~= nil and
+        background.linejoin ~= "miter" and
+        string.format(' stroke-linejoin="%s"', background.linejoin) or ""
+      local cap = background.linecap ~= nil and
+        background.linecap ~= "butt" and
+        string.format(' stroke-linecap="%s"', background.linecap) or ""
+      stroke = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
         background.edgecolor, util.fmt(background.linewidth or 1), dash,
-        edge_opacity)
+        edge_opacity, join, cap)
     end
     buf[#buf + 1] = string.format(
       '    <rect class="annotation-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -4563,8 +4573,6 @@ function M.to_svg(fig)
         local row_alpha = style.alphas and style.alphas[row] or style.alpha
         local row_linestyle = style.linestyles and style.linestyles[row] or
           style.linestyle
-        local row_cap = style.capstyle ~= nil and style.capstyle ~= "butt" and
-          string.format(' stroke-linecap="%s"', style.capstyle) or ""
         for _, value in ipairs(events) do
           event_index = event_index + 1
           local event_color = series.eventcolors and
@@ -4588,6 +4596,11 @@ function M.to_svg(fig)
           elseif linestyle == "dotted" then
             dash = ' stroke-dasharray="1.5 3"'
           end
+          local event_capstyle = series.eventcapstyles and
+            series.eventcapstyles[event_index] or
+            (style.capstyles and style.capstyles[row]) or style.capstyle
+          local row_cap = event_capstyle ~= nil and event_capstyle ~= "butt" and
+            string.format(' stroke-linecap="%s"', event_capstyle) or ""
           local line
           if horizontal then
             local y = map_y(value)

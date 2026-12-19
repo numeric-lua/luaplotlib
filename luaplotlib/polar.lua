@@ -2544,9 +2544,15 @@ local function render_annotations(figure, cfg, geom, buf)
         local edge_alpha = background.edgealpha or 1
         local edge_opacity = edge_alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-        stroke = string.format(' stroke="%s" stroke-width="%s"%s%s',
+        local join = background.linejoin ~= nil and
+          background.linejoin ~= "miter" and
+          string.format(' stroke-linejoin="%s"', background.linejoin) or ""
+        local cap = background.linecap ~= nil and
+          background.linecap ~= "butt" and
+          string.format(' stroke-linecap="%s"', background.linecap) or ""
+        stroke = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           background.edgecolor, util.fmt(background.linewidth or 1), dash,
-          edge_opacity)
+          edge_opacity, join, cap)
       end
       buf[#buf + 1] = string.format(
         '    <rect class="annotation-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -3743,6 +3749,8 @@ local function copy_annotation(annotation)
       radius = annotation.background.radius or 2,
       linestyle = annotation.background.linestyle or "solid",
       linewidth = annotation.background.linewidth or 1,
+      linejoin = annotation.background.linejoin or "miter",
+      linecap = annotation.background.linecap or "butt",
     }
   end
 

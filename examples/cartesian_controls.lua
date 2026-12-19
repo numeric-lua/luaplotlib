@@ -49,7 +49,7 @@ fig:fill_between(x, lower, upper, {
   interpolate = true,
   color = "#4c78a8",
   edgecolor = "#2f5f8f", showline = true, linecolor = "#1d4ed8",
-  linewidth = 2, linestyle = "dashed", linealpha = 0.8,
+  linewidth = 2, linestyle = "dashed", edgealpha = 0.8,
   alpha = 0.32,
   hatch = "/",
   label = "active band",

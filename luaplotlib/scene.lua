@@ -259,6 +259,8 @@ local function copy_annotation(annotation)
       radius = annotation.background.radius or 2,
       linestyle = annotation.background.linestyle or "solid",
       linewidth = annotation.background.linewidth or 1,
+      linejoin = annotation.background.linejoin or "miter",
+      linecap = annotation.background.linecap or "butt",
     }
   end
 
@@ -1132,6 +1134,8 @@ function M.from_figure(figure)
         copy_array(series.eventlinestyles) or nil
       copy.eventalphas = series.eventalphas and
         copy_array(series.eventalphas) or nil
+      copy.eventcapstyles = series.eventcapstyles and
+        copy_array(series.eventcapstyles) or nil
       copy.colors = series.colors and copy_array(series.colors) or nil
       copy.labels = series.labels and copy_array(series.labels) or nil
       local horizontal = copy.orientation == "horizontal"

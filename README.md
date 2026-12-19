@@ -338,7 +338,8 @@ fig:annotate("peak", 2.5, 4.1, {
   backgroundalpha = 0.9,
   backgroundpad = 4,
   backgroundradius = 8, backgroundlinestyle = "dashed",
-  backgroundlinewidth = 2,
+  backgroundlinewidth = 2, backgroundlinejoin = "round",
+  backgroundlinecap = "square",
   fontstyle = "italic", textalpha = 0.85,
 })
 
@@ -352,7 +353,7 @@ fig:hist2d(x, y, { show_empty = true })
 `bar_colors` now accepts one flat list for a single series or one list per
 series for grouped/stacked bars. Annotation backgrounds use approximate
 Helvetica/Arial metrics to size the box; `backgroundpad` expands it around the
-text, `backgroundradius` rounds it, and `backgroundlinestyle`/`backgroundlinewidth`
+text, `backgroundradius` rounds it, and `backgroundlinestyle`/`backgroundlinewidth`/`backgroundlinejoin`/`backgroundlinecap`
 style its edge. `fontstyle = "italic"` and `textalpha` style the annotation text. Axis label padding increases the corresponding layout margin, moving the
 plot box away from the label. Pie distances are radius multipliers, and
 `hist2d` includes zero-count cells when `show_empty` is true.
@@ -411,7 +412,7 @@ fig:pie(values, {
 })
 fig:fill_between(x, lower, upper, {
   hatch = "/", showline = true, linecolor = "#1d4ed8",
-  linewidth = 2, linestyle = "dashed", linealpha = 0.8,
+  linewidth = 2, linestyle = "dashed", edgealpha = 0.8,
 })
 fig:axhspan(-0.2, 0.2, {
   hatch = ".", edgecolor = "#b45309", edgewidth = 2,
@@ -427,7 +428,8 @@ and percentages accept scalar or per-slice `fontstyle`/`alpha` via
 `edgealpha(s)` fades wedge outlines. Fill bands
 and shaded spans use the shared hatch patterns. `fill_between` and
 `fill_betweenx` can outline their boundaries with `showline`, `linecolor`,
-`linewidth`, `linestyle`, and `linealpha`; the width defaults to zero for
+`linewidth`, `linestyle`, `linealpha`, and `edgealpha` for polygon border
+opacity; the width defaults to zero for
 `fill_between` and one for `fill_betweenx`. `title` now accepts
 `fontsize`/`color` for Cartesian, pie, polar, and subplot titles; scenes export
 the resolved style.

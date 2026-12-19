@@ -1006,6 +1006,8 @@ grep -q 'class="event" data-row="1" data-offset="1" data-length="0.5"' "$EVENT" 
   fail "$EVENT should expose per-event offsets and lengths"
 grep -q 'class="event"[^>]*stroke-linecap="round"' "$EVENT" ||
   fail "$EVENT should cap its event lines"
+grep -q 'class="event"[^>]*stroke-linecap="square"' "$EVENT" ||
+  fail "$EVENT should vary event line caps"
 grep -q 'class="event"[^>]*stroke-width="4" stroke-dasharray="6 4" stroke-opacity="0.8"' "$EVENT" ||
   fail "$EVENT should style event width/style/opacity independently"
 event_colors=$(grep -o '<line class="event"[^>]*stroke="[^"]*"' "$EVENT" |
@@ -1422,6 +1424,8 @@ grep -q 'class="annotation-background" x="[^"]*" y="[^"]*" width="[^"]*" height=
   "$ANNOTATIONS" || fail "$ANNOTATIONS background styling is incomplete"
 grep -q 'class="annotation-background"[^>]*stroke="#d62728" stroke-width="2" stroke-dasharray="6 4" stroke-opacity="0.8"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should fade its annotation outline"
+grep -q 'class="annotation-background"[^>]*stroke-linejoin="round" stroke-linecap="square"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should join/cap its annotation background"
 grep -q 'class="annotation-text"[^>]*font-style="italic"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should italicize one label"
 grep -q 'class="annotation-text"[^>]*fill-opacity="0.85"' "$ANNOTATIONS" ||

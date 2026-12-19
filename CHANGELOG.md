@@ -164,6 +164,9 @@
 - `fig:polar_axes_style` accepts per-axis tick background edge colors;
   `fig:quiver`/`fig:polar_quiver` accept `capstyles`; `fig:eventplot` accepts
   scalar `capstyle`.
+- Annotations accept `backgroundlinejoin`/`backgroundlinecap`; `fig:eventplot`
+  accepts per-row `capstyle` tables and `eventcapstyles`; `fill_between`/
+  `fill_betweenx` accept `edgealpha`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

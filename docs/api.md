@@ -1046,7 +1046,8 @@ becomes one lane, and rows are offset at `1, 2, 3, ...` by default.
 | `eventlinewidths` | one non-negative width per event | row width |
 | `eventlinestyles` | one style per event | row style |
 | `eventalphas` | one opacity per event in [0, 1] | row opacity |
-| `capstyle` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `eventcapstyles` | one cap style per event | row/scalar capstyle |
+| `capstyle` | `"round"`, `"butt"`, or `"square"` or one per row | `"butt"` |
 | `labels` | array with one axis label per row | no labels |
 | `linestyle` | style string or one per row | `"solid"` |
 | `linewidth` | number ≥ 0 or one value per row | `2` |
@@ -1108,6 +1109,7 @@ and an interpolation switch:
 | `linewidth` | number ≥ 0 | `0` for `fill_between`, `1` for `fill_betweenx` |
 | `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `linealpha` | number in [0, 1] | `1` |
+| `edgealpha` | number in [0, 1], polygon border opacity | `alpha` |
 
 A contiguous run of `true` mask entries becomes one polygon. With
 `interpolate = true`, a run that begins or ends next to a hidden sample gains a
@@ -1822,6 +1824,8 @@ Annotations are rendered above the series and clipped to the plot rectangle.
 | `backgroundradius` | number ≥ 0 | `2` |
 | `backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `backgroundlinewidth` | number ≥ 0 | `1` |
+| `backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `backgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `rotation` | number in [-180, 180], degrees | `0` |
 
 `rotation` rotates the text around its anchor; background boxes stay

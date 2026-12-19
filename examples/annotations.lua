@@ -62,7 +62,8 @@ fig:annotate("maximum", 2.5, 3.125, {
   backgroundalpha = 0.9,
   backgroundpad = 4,
   backgroundradius = 8, backgroundlinestyle = "dashed",
-  backgroundlinewidth = 2,
+  backgroundlinewidth = 2, backgroundlinejoin = "round",
+  backgroundlinecap = "square",
   fontstyle = "italic", textalpha = 0.85,
 })
 fig:annotate("smooth arc", 1.0, 2.0, {

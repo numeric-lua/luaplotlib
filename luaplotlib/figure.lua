@@ -133,6 +133,8 @@ local POLAR_ANNOTATE_OPTIONS = {
   backgroundradius = true,
   backgroundlinestyle = true,
   backgroundlinewidth = true,
+  backgroundlinejoin = true,
+  backgroundlinecap = true,
   fontstyle = true,
   textalpha = true,
   halocolor = true,
@@ -448,6 +450,7 @@ local FILL_OPTIONS = {
   linewidth = true,
   linestyle = true,
   linealpha = true,
+  edgealpha = true,
 }
 
 local STEP_OPTIONS = {
@@ -971,6 +974,8 @@ local ANNOTATE_OPTIONS = {
   backgroundradius = true,
   backgroundlinestyle = true,
   backgroundlinewidth = true,
+  backgroundlinejoin = true,
+  backgroundlinecap = true,
   fontstyle = true,
   textalpha = true,
   halocolor = true,
@@ -1415,9 +1420,17 @@ local function checked_annotation_background(opts, context)
     linewidth = util.check_number(opts.backgroundlinewidth,
       context .. " backgroundlinewidth", 0)
   end
+  local linejoin = opts.backgroundlinejoin or "miter"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail(context .. " backgroundlinejoin must be miter, round, or bevel")
+  end
+  local linecap = opts.backgroundlinecap or "butt"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail(context .. " backgroundlinecap must be round, butt, or square")
+  end
   return { color = color, edgecolor = edgecolor, edgealpha = edgealpha,
     alpha = alpha, pad = pad, radius = radius, linestyle = linestyle,
-    linewidth = linewidth }
+    linewidth = linewidth, linejoin = linejoin, linecap = linecap }
 end
 
 local function checked_limit_flags(value, count, name)
@@ -4136,6 +4149,7 @@ local EVENT_OPTIONS = {
   orientation = true, lineoffsets = true, linelengths = true,
   eventlengths = true, eventoffsets = true, eventlinewidths = true,
   eventlinestyles = true, eventalphas = true, capstyle = true,
+  eventcapstyles = true,
 }
 
 -- Normalize one eventplot layout value into one entry per event row. A scalar
@@ -4246,6 +4260,13 @@ function Figure:eventplot(positions, opts)
     end)
   local event_alphas = event_array(opts.eventalphas, "eventalphas",
     function(value, name) return util.check_alpha(value, name) end)
+  local event_capstyles = event_array(opts.eventcapstyles,
+    "eventcapstyles", function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
   local row_linewidths
   local row_alphas
   local alpha_value = 1
@@ -4303,12 +4324,27 @@ function Figure:eventplot(positions, opts)
     if type(opts.alpha) == "table" then style_opts.alpha = alpha_value end
     if type(opts.linestyle) == "table" then style_opts.linestyle = linestyle end
   end
+  local row_capstyles
   local capstyle = opts.capstyle or "butt"
-  if capstyle ~= "round" and capstyle ~= "butt" and capstyle ~= "square" then
+  if type(capstyle) == "table" then
+    if #capstyle ~= #rows then
+      fail("eventplot capstyle array must have one entry per row")
+    end
+    row_capstyles = {}
+    for index = 1, #capstyle do
+      local value = capstyle[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail("eventplot capstyle[" .. index .. "] must be round, butt, or square")
+      end
+      row_capstyles[index] = value
+    end
+    capstyle = row_capstyles[1]
+  elseif capstyle ~= "round" and capstyle ~= "butt" and capstyle ~= "square" then
     fail("eventplot capstyle must be round, butt, or square")
   end
   local style = checked_style(self, style_opts, "eventplot")
   style.capstyle = capstyle
+  style.capstyles = row_capstyles
   style.linewidth = linewidth
   style.linewidths = row_linewidths
   style.alpha = alpha_value
@@ -4322,7 +4358,7 @@ function Figure:eventplot(positions, opts)
     colors = row_colors, eventcolors = event_colors,
     eventlengths = event_lengths, eventoffsets = event_offsets,
     eventlinewidths = event_widths, eventlinestyles = event_styles,
-    eventalphas = event_alphas,
+    eventalphas = event_alphas, eventcapstyles = event_capstyles,
     labels = row_labels, style = style,
   }
   if row_labels ~= nil then
@@ -6627,6 +6663,10 @@ function Figure:fill_between(x, y1, y2, opts)
   local line = checked_fill_line(opts, "fill_between", 0)
   local style = checked_style(self, opts, "fill_between")
   style.linewidth = line.linewidth
+  if opts.edgealpha ~= nil then
+    style.edgealpha = util.check_alpha(opts.edgealpha,
+      "fill_between edgealpha")
+  end
   if opts.hatch ~= nil then
     if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
       fail("fill_between hatch must be /, \\, |, -, +, x, ., or o")
@@ -6656,6 +6696,10 @@ function Figure:fill_betweenx(y, x1, x2, opts)
   local line = checked_fill_line(opts, "fill_betweenx", 1)
   local style = checked_style(self, opts, "fill_betweenx")
   style.linewidth = line.linewidth
+  if opts.edgealpha ~= nil then
+    style.edgealpha = util.check_alpha(opts.edgealpha,
+      "fill_betweenx edgealpha")
+  end
   if opts.hatch ~= nil then
     if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
       fail("fill_betweenx hatch must be /, \\, |, -, +, x, ., or o")
