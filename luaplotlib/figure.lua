@@ -108,6 +108,8 @@ local POLAR_BAR_OPTIONS = {
   valuebackgroundedgewidths = true,
   valuebackgroundlinestyle = true,
   valuebackgroundlinestyles = true,
+  valuebackgroundlinejoin = true,
+  valuebackgroundlinejoins = true,
   valuehalocolor = true,
   valuehalowidth = true,
   valuehaloalpha = true,
@@ -352,6 +354,8 @@ local HIST_OPTIONS = {
   valuebackgroundedgewidths = true,
   valuebackgroundlinestyle = true,
   valuebackgroundlinestyles = true,
+  valuebackgroundlinejoin = true,
+  valuebackgroundlinejoins = true,
 }
 
 local HIST2D_OPTIONS = {
@@ -411,6 +415,8 @@ local BAR_OPTIONS = {
   valuebackgroundedgewidths = true,
   valuebackgroundlinestyle = true,
   valuebackgroundlinestyles = true,
+  valuebackgroundlinejoin = true,
+  valuebackgroundlinejoins = true,
   valuehalocolor = true,
   valuehalowidth = true,
   valuehaloalpha = true,
@@ -735,6 +741,8 @@ local BARH_OPTIONS = {
   valuebackgroundedgewidths = true,
   valuebackgroundlinestyle = true,
   valuebackgroundlinestyles = true,
+  valuebackgroundlinejoin = true,
+  valuebackgroundlinejoins = true,
   valuehalocolor = true,
   valuehalowidth = true,
   valuehaloalpha = true,
@@ -2664,6 +2672,12 @@ function Figure:polar_bar(theta, r, opts)
       valuebackgroundlinestyle ~= "dotted" then
     fail("polar bar valuebackgroundlinestyle must be solid, dashed, or dotted")
   end
+  local valuebackgroundlinejoin = opts.valuebackgroundlinejoin or "miter"
+  if valuebackgroundlinejoin ~= "miter" and
+      valuebackgroundlinejoin ~= "round" and
+      valuebackgroundlinejoin ~= "bevel" then
+    fail("polar bar valuebackgroundlinejoin must be miter, round, or bevel")
+  end
   local valuebackgroundedgealpha = 1
   if opts.valuebackgroundedgealpha ~= nil then
     valuebackgroundedgealpha = util.check_alpha(
@@ -2735,6 +2749,14 @@ function Figure:polar_bar(theta, r, opts)
       end
       return value
     end)
+  local valuebackgroundlinejoins = per_bar_array(
+    opts.valuebackgroundlinejoins, "valuebackgroundlinejoins",
+    function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
@@ -2769,6 +2791,8 @@ function Figure:polar_bar(theta, r, opts)
     valuebackgroundedgealphas = valuebackgroundedgealphas,
     valuebackgroundlinestyle = valuebackgroundlinestyle,
     valuebackgroundlinestyles = valuebackgroundlinestyles,
+    valuebackgroundlinejoin = valuebackgroundlinejoin,
+    valuebackgroundlinejoins = valuebackgroundlinejoins,
     valuehalocolor = valuehalocolor,
     valuehalowidth = valuehalowidth,
     valuehaloalpha = valuehaloalpha,
@@ -4807,6 +4831,12 @@ function Figure:hist(values, opts)
       valuebackgroundlinestyle ~= "dotted" then
     fail("hist valuebackgroundlinestyle must be solid, dashed, or dotted")
   end
+  local valuebackgroundlinejoin = opts.valuebackgroundlinejoin or "miter"
+  if valuebackgroundlinejoin ~= "miter" and
+      valuebackgroundlinejoin ~= "round" and
+      valuebackgroundlinejoin ~= "bevel" then
+    fail("hist valuebackgroundlinejoin must be miter, round, or bevel")
+  end
   local valuebackgroundedgealpha = 1
   if opts.valuebackgroundedgealpha ~= nil then
     valuebackgroundedgealpha = util.check_alpha(
@@ -4870,6 +4900,14 @@ function Figure:hist(values, opts)
       end
       return value
     end)
+  local valuebackgroundlinejoins = per_bin_array(
+    opts.valuebackgroundlinejoins, "valuebackgroundlinejoins",
+    function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
   local valuehalocolors = per_bin_array(opts.valuehalocolors,
     "valuehalocolors", util.check_color)
   local valuehalowidths = per_bin_array(opts.valuehalowidths,
@@ -4925,6 +4963,8 @@ function Figure:hist(values, opts)
     valuebackgroundedgealphas = valuebackgroundedgealphas,
     valuebackgroundlinestyle = valuebackgroundlinestyle,
     valuebackgroundlinestyles = valuebackgroundlinestyles,
+    valuebackgroundlinejoin = valuebackgroundlinejoin,
+    valuebackgroundlinejoins = valuebackgroundlinejoins,
     valuehalocolor = valuehalocolor,
     valuehalowidth = valuehalowidth,
     valuehaloalpha = valuehaloalpha,
@@ -5795,6 +5835,14 @@ function Figure:bar(labels_or_x, values, opts, ...)
       end
       return value
     end)
+  local bar_valuebackgroundlinejoins_series = parse_per_bar(
+    opts.valuebackgroundlinejoins, "bar valuebackgroundlinejoins",
+    function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
 
   local bar_colors_series = nil
   if opts.bar_colors ~= nil then
@@ -5948,6 +5996,12 @@ function Figure:bar(labels_or_x, values, opts, ...)
       valuebackgroundlinestyle ~= "dashed" and
       valuebackgroundlinestyle ~= "dotted" then
     fail("bar valuebackgroundlinestyle must be solid, dashed, or dotted")
+  end
+  local valuebackgroundlinejoin = opts.valuebackgroundlinejoin or "miter"
+  if valuebackgroundlinejoin ~= "miter" and
+      valuebackgroundlinejoin ~= "round" and
+      valuebackgroundlinejoin ~= "bevel" then
+    fail("bar valuebackgroundlinejoin must be miter, round, or bevel")
   end
   local valuehalocolor
   if opts.valuehalocolor ~= nil then
@@ -6214,6 +6268,9 @@ function Figure:bar(labels_or_x, values, opts, ...)
     style.valuebackgroundlinestyle = valuebackgroundlinestyle
     style.valuebackgroundlinestyles = bar_valuebackgroundlinestyles_series and
       bar_valuebackgroundlinestyles_series[i] or nil
+    style.valuebackgroundlinejoin = valuebackgroundlinejoin
+    style.valuebackgroundlinejoins = bar_valuebackgroundlinejoins_series and
+      bar_valuebackgroundlinejoins_series[i] or nil
     styles[i] = style
   end
 
@@ -8220,6 +8277,12 @@ function Figure:barh(labels_or_y, values, opts)
       valuebackgroundlinestyle ~= "dotted" then
     fail("barh valuebackgroundlinestyle must be solid, dashed, or dotted")
   end
+  local valuebackgroundlinejoin = opts.valuebackgroundlinejoin or "miter"
+  if valuebackgroundlinejoin ~= "miter" and
+      valuebackgroundlinejoin ~= "round" and
+      valuebackgroundlinejoin ~= "bevel" then
+    fail("barh valuebackgroundlinejoin must be miter, round, or bevel")
+  end
   local valuehalocolor
   if opts.valuehalocolor ~= nil then
     valuehalocolor = util.check_color(opts.valuehalocolor,
@@ -8440,6 +8503,14 @@ function Figure:barh(labels_or_y, values, opts)
       end
       return value
     end)
+  local barh_valuebackgroundlinejoins = per_bar(
+    opts.valuebackgroundlinejoins, "barh valuebackgroundlinejoins",
+    function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
 
   self._series[#self._series + 1] = {
     kind = "barh", x = values_v, y = positions, height = height,
@@ -8487,7 +8558,9 @@ function Figure:barh(labels_or_y, values, opts)
       valuebackgroundcorners = barh_valuebackgroundcorners,
       valuebackgroundedgealphas = barh_valuebackgroundedgealphas,
       valuebackgroundlinestyle = valuebackgroundlinestyle,
-      valuebackgroundlinestyles = barh_valuebackgroundlinestyles },
+      valuebackgroundlinestyles = barh_valuebackgroundlinestyles,
+      valuebackgroundlinejoin = valuebackgroundlinejoin,
+      valuebackgroundlinejoins = barh_valuebackgroundlinejoins },
   }
   return self
 end

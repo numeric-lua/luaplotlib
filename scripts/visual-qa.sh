@@ -172,6 +172,8 @@ polar_bar_value_bg_edge_alphas=$(grep -o 'class="polar-bar-value-background"[^>]
   fail "$POLAR_BARS should vary value background edge alpha"
 grep -q 'class="polar-bar-value-background"[^>]*stroke-dasharray="2 3"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should dot its value backgrounds"
+grep -q 'class="polar-bar-value-background"[^>]*stroke-linejoin="round"' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should join its value box outlines"
 grep -q 'class="polar-bar-value"[^>]*stroke-opacity="0.5"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should vary value-label halo opacity"
 grep -q 'class="polar-bar"[^>]*stroke-dasharray="6 4"' "$POLAR_BARS" ||
@@ -1117,6 +1119,8 @@ hist_value_bg_edge_alphas=$(grep -o 'class="hist-value-background"[^>]*stroke-op
   fail "$HIST_BIN should vary value background edge alpha"
 grep -q 'class="hist-value-background"[^>]*stroke-dasharray="6 4"' "$HIST_BIN" ||
   fail "$HIST_BIN should dash its value backgrounds"
+grep -q 'class="hist-value-background"[^>]*stroke-linejoin="bevel"' "$HIST_BIN" ||
+  fail "$HIST_BIN should join its value box outlines"
 grep -q 'class="hist-value-background"[^>]*rx="2" fill="#fef3c7" fill-opacity="0.8"' "$HIST_BIN" ||
   fail "$HIST_BIN should back bin values"
 hist_value_bg_colors=$(grep -o 'class="hist-value-background"[^>]*fill="[^"]*"' "$HIST_BIN" |
@@ -2054,6 +2058,8 @@ grep -q 'class="barh-value-background"[^>]*stroke="#6d28d9" stroke-width="4" str
   fail "$BARH_HATCH should outline its value boxes"
 grep -q 'class="barh-value-background"[^>]*stroke-dasharray="6 4"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should dash its value backgrounds"
+grep -q 'class="barh-value-background"[^>]*stroke-linejoin="bevel"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should join its value box outlines"
 grep -q 'class="barh-value-background"[^>]*rx="7" fill="#ede9fe" fill-opacity="0.6"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should vary value-box arrays"
 grep -q 'class="barh"[^>]*stroke-dasharray="6 4"' "$BARH_HATCH" ||
@@ -2194,6 +2200,8 @@ grep -q 'class="bar-value-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.
   fail "$BAR_VALUES should back its value labels"
 grep -q 'class="bar-value-background"[^>]*stroke-opacity="0.65" stroke-dasharray="6 4"' "$BAR_VALUES" ||
   fail "$BAR_VALUES should style value background dashes"
+grep -q 'class="bar-value-background"[^>]*stroke-linejoin="bevel"' "$BAR_VALUES" ||
+  fail "$BAR_VALUES should join its value box outlines"
 grep -q 'class="bar-value"[^>]*transform="rotate(-12 ' "$BAR_VALUES" ||
   fail "$BAR_VALUES should rotate its value labels"
 grep -q 'class="bar-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.8"' "$BAR_VALUES" ||

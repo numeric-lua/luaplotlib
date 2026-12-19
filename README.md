@@ -901,6 +901,8 @@ fig:polar_bar(theta, r, {
   valuebackgroundedgealphas = per_bar_bg_edge_alphas,
   valuebackgroundlinestyle = "dashed",
   valuebackgroundlinestyles = per_bar_bg_line_styles,
+  valuebackgroundlinejoin = "round",
+  valuebackgroundlinejoins = per_bar_bg_line_joins,
   valuehalocolors = per_bar_halo_colors,
   valuehalowidths = per_bar_halo_widths,
   valuehaloalphas = per_bar_halo_alphas,
@@ -928,6 +930,8 @@ fig:polar_bar(theta, r, {
   valuebackgroundedgealphas = per_bar_bg_edge_alphas,
   valuebackgroundlinestyle = "dotted",
   valuebackgroundlinestyles = per_bar_bg_line_styles,
+  valuebackgroundlinejoin = "bevel",
+  valuebackgroundlinejoins = per_bar_bg_line_joins,
   valuecolors = per_bar_label_colors,
   valuealpha = 0.9, valueoffset = 2,
 })

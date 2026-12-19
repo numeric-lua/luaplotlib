@@ -340,7 +340,8 @@ per-bar `valuehalocolors`/`valuehalowidths`/`valuehaloalphas`. Value boxes
 accept outlines through `valuebackgroundedgecolor`,
 `valuebackgroundedgewidth`, `valuebackgroundedgealpha`, and per-bar
 `valuebackgroundedgecolors`/`valuebackgroundedgewidths`/`valuebackgroundedgealphas`;
-value-box dashes use `valuebackgroundlinestyle`/`valuebackgroundlinestyles`.
+value-box dashes use `valuebackgroundlinestyle`/`valuebackgroundlinestyles`
+and joins use `valuebackgroundlinejoin`/`valuebackgroundlinejoins`.
 `linestyle`/`linestyles`, `linejoin`, `edgealpha`, and `edgealphas` vary
 outlines per bar. Scenes export the
 resolved style and label options. `degrees`/`theta_unit` are accepted as in `fig:polar`.
@@ -892,6 +893,8 @@ Draw a histogram as adjacent filled rectangles.
 | `valuebackgroundedgealphas` | one outline opacity per bin | `valuebackgroundedgealpha` |
 | `valuebackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `valuebackgroundlinestyles` | one outline style per bin | `valuebackgroundlinestyle` |
+| `valuebackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `valuebackgroundlinejoins` | one outline join per bin | `valuebackgroundlinejoin` |
 | `valuehalocolor` | color string | no halo |
 | `valuehalowidth` | number ≥ 0 | `2.5` |
 | `valuehaloalpha` | number in [0, 1] | `1` |
@@ -1549,6 +1552,8 @@ fig:bar({ "Q1", "Q2" }, {
 | `valuebackgroundedgealphas` | per-bar outline opacity | `valuebackgroundedgealpha` |
 | `valuebackgroundlinestyle` | scalar outline style | `"solid"` |
 | `valuebackgroundlinestyles` | per-bar outline styles | `valuebackgroundlinestyle` |
+| `valuebackgroundlinejoin` | scalar outline join | `"miter"` |
+| `valuebackgroundlinejoins` | per-bar outline joins | `valuebackgroundlinejoin` |
 | `valuehalocolor` | color string | no halo |
 | `valuehalowidth` | number ≥ 0 | `2.5` |
 | `valuehaloalpha` | number in [0, 1] | `1` |

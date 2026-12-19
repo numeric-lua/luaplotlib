@@ -2067,8 +2067,14 @@ local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
       elseif edge_style == "dotted" then
         edge_dash = ' stroke-dasharray="2 3"'
       end
-      bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
-        edge_color, util.fmt(edge_width), edge_opacity, edge_dash)
+      local edge_join_style = series.valuebackgroundlinejoins and
+        series.valuebackgroundlinejoins[bin_index] or
+        series.valuebackgroundlinejoin
+      local edge_join = edge_join_style ~= nil and
+        edge_join_style ~= "miter" and
+        string.format(' stroke-linejoin="%s"', edge_join_style) or ""
+      bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        edge_color, util.fmt(edge_width), edge_opacity, edge_dash, edge_join)
     end
     buf[#buf + 1] = string.format(
       '   <rect class="hist-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
@@ -2319,8 +2325,14 @@ local function bar_value_background(series, label, x, y, fontsize, anchor,
     elseif edge_style == "dotted" then
       edge_dash = ' stroke-dasharray="2 3"'
     end
-    bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
-      edge_color, util.fmt(edge_width), edge_opacity, edge_dash)
+    local edge_join_style = series.style.valuebackgroundlinejoins and
+      series.style.valuebackgroundlinejoins[entry_index] or
+      series.style.valuebackgroundlinejoin
+    local edge_join = edge_join_style ~= nil and
+      edge_join_style ~= "miter" and
+      string.format(' stroke-linejoin="%s"', edge_join_style) or ""
+    bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+      edge_color, util.fmt(edge_width), edge_opacity, edge_dash, edge_join)
   end
   buf[#buf + 1] = string.format(
     '   <rect class="%s-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',

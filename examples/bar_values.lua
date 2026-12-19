@@ -48,6 +48,8 @@ fig:bar({ 1, 2, 3, 4 }, { 3.2, 4.8, 2.6, 5.4 }, {
   valuebackgroundedgealphas = { 0.75, 0.65, 0.55, 0.45 },
   valuebackgroundlinestyle = "solid",
   valuebackgroundlinestyles = { "solid", "dashed", "dotted", "solid" },
+  valuebackgroundlinejoin = "round",
+  valuebackgroundlinejoins = { "round", "bevel", "round", "bevel" },
   hatches = { "/", false, ".", false },
   linestyles = { "solid", "dashed", "dotted", "solid" },
   alphas = { 0.45, 0.65, 0.8, 0.95 },

@@ -112,6 +112,9 @@ local function copy_style(style)
     valuebackgroundlinestyle = style.valuebackgroundlinestyle,
     valuebackgroundlinestyles = style.valuebackgroundlinestyles and
       copy_array(style.valuebackgroundlinestyles) or nil,
+    valuebackgroundlinejoin = style.valuebackgroundlinejoin,
+    valuebackgroundlinejoins = style.valuebackgroundlinejoins and
+      copy_array(style.valuebackgroundlinejoins) or nil,
     linewidths = style.linewidths and copy_array(style.linewidths) or nil,
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     markerangle = style.markerangle or 0,
@@ -1621,6 +1624,9 @@ function M.from_figure(figure)
       copy.valuebackgroundlinestyle = series.valuebackgroundlinestyle
       copy.valuebackgroundlinestyles = series.valuebackgroundlinestyles and
         copy_array(series.valuebackgroundlinestyles) or nil
+      copy.valuebackgroundlinejoin = series.valuebackgroundlinejoin
+      copy.valuebackgroundlinejoins = series.valuebackgroundlinejoins and
+        copy_array(series.valuebackgroundlinejoins) or nil
       copy.valuehalocolor = series.valuehalocolor
       copy.valuehalowidth = series.valuehalowidth or 2.5
       copy.valuehaloalpha = series.valuehaloalpha or 1

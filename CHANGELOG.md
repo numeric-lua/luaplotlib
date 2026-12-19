@@ -167,6 +167,8 @@
 - Annotations accept `backgroundlinejoin`/`backgroundlinecap`; `fig:eventplot`
   accepts per-row `capstyle` tables and `eventcapstyles`; `fill_between`/
   `fill_betweenx` accept `edgealpha`.
+- `fig:bar`, `fig:barh`, `fig:hist`, and `fig:polar_bar` accept
+  `valuebackgroundlinejoin` and `valuebackgroundlinejoins`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
