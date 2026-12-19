@@ -251,6 +251,8 @@ quiver_field_head_edges=$(grep -o 'class="polar-quiver-head"[^>]*stroke="#[0-9a-
   fail "$QUIVER should vary head outlines"
 grep -q 'class="polar-quiver-shaft"[^>]*stroke-linecap="square"' "$QUIVER" ||
   fail "$QUIVER should use square shaft caps"
+grep -q 'class="polar-quiver-shaft"[^>]*stroke-linecap="round"' "$QUIVER" ||
+  fail "$QUIVER should vary quiver caps"
 grep -q 'class="polar-quiver-shaft"[^>]*stroke-opacity="0.5"' "$QUIVER" ||
   fail "$QUIVER should fade shafts independently"
 grep -q 'class="polar-quiver-head"[^>]*fill-opacity="0.6"' "$QUIVER" ||
@@ -311,6 +313,8 @@ grep -q 'class="r-tick-background"[^>]*fill="#fef3c7" fill-opacity="0.75"[^>]*st
   fail "$POLAR_ANNOT should style r tick boxes per axis"
 grep -q 'class="r-tick-background"[^>]*rx="5" fill="#fef3c7" fill-opacity="0.75"[^>]*stroke-width="2"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should size r tick boxes per axis"
+grep -q 'class="r-tick-background"[^>]*stroke="#b45309"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should color r tick box outlines"
 grep -q 'class="polar-errorbar polar-errorbar-r"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dash polar error strokes"
 grep -q 'class="polar-errorbar-cap"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||
@@ -1000,6 +1004,8 @@ grep -q 'stroke-dasharray="1.5 3"' "$EVENT" ||
   fail "$EVENT is missing its dotted event pattern"
 grep -q 'class="event" data-row="1" data-offset="1" data-length="0.5"' "$EVENT" ||
   fail "$EVENT should expose per-event offsets and lengths"
+grep -q 'class="event"[^>]*stroke-linecap="round"' "$EVENT" ||
+  fail "$EVENT should cap its event lines"
 grep -q 'class="event"[^>]*stroke-width="4" stroke-dasharray="6 4" stroke-opacity="0.8"' "$EVENT" ||
   fail "$EVENT should style event width/style/opacity independently"
 event_colors=$(grep -o '<line class="event"[^>]*stroke="[^"]*"' "$EVENT" |
@@ -1629,6 +1635,8 @@ quiver_head_edges=$(grep -o 'class="quiver-head"[^>]*stroke="[^"]*"' "$QUIVER_CA
   fail "$QUIVER_CART should vary head outlines"
 grep -q 'class="quiver-shaft"[^>]*stroke-linecap="square"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should use square shaft caps"
+grep -q 'class="quiver-shaft"[^>]*stroke-linecap="round"' "$QUIVER_CART" ||
+  fail "$QUIVER_CART should vary quiver caps"
 grep -q 'class="quiver-shaft"[^>]*stroke-opacity="0.5"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should fade shafts independently"
 grep -q 'class="quiver-head"[^>]*fill-opacity="0.6"' "$QUIVER_CART" ||

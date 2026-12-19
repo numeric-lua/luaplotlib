@@ -42,6 +42,7 @@ local arrow_alphas = {}
 local shaft_colors, head_colors = {}, {}
 local head_edges, head_edge_widths = {}, {}
 local shaft_alphas, head_fill_alphas, head_edge_alphas = {}, {}, {}
+local arrow_capstyles = {}
 local index = 0
 for row = 0, 6 do
   for column = 0, 8 do
@@ -65,6 +66,7 @@ for row = 0, 6 do
     shaft_alphas[index] = 0.5 + 0.1 * ((row + column) % 4)
     head_fill_alphas[index] = 0.6 + 0.1 * ((row + column) % 3)
     head_edge_alphas[index] = 0.7 + 0.1 * ((row + column) % 3)
+    arrow_capstyles[index] = (row + column) % 2 == 0 and "round" or "square"
   end
 end
 
@@ -84,7 +86,7 @@ fig:quiver(x, y, u, v, {
   shaftalphas = shaft_alphas,
   headfillalphas = head_fill_alphas,
   headedgealphas = head_edge_alphas,
-  capstyle = "square",
+  capstyle = "square", capstyles = arrow_capstyles,
   max_arrows = 128,
 })
 fig:title("luaplotlib: Cartesian quiver")

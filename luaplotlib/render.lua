@@ -1465,7 +1465,8 @@ local function render_quiver(series, map_x, map_y, buf)
         '    <line class="quiver-shaft" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="%s"%s/>',
         util.fmt(tail_x), util.fmt(tail_y), util.fmt(neck_x),
         util.fmt(neck_y), shaft_color, util.fmt(entry_linewidth),
-        style.capstyle or "round", shaft_stroke)
+        style.capstyles and style.capstyles[entry.index] or
+          style.capstyle or "round", shaft_stroke)
     end
     if head > 1e-9 then
       local entry_headwidth = style.headwidths and
@@ -4562,6 +4563,8 @@ function M.to_svg(fig)
         local row_alpha = style.alphas and style.alphas[row] or style.alpha
         local row_linestyle = style.linestyles and style.linestyles[row] or
           style.linestyle
+        local row_cap = style.capstyle ~= nil and style.capstyle ~= "butt" and
+          string.format(' stroke-linecap="%s"', style.capstyle) or ""
         for _, value in ipairs(events) do
           event_index = event_index + 1
           local event_color = series.eventcolors and
@@ -4590,18 +4593,18 @@ function M.to_svg(fig)
             local y = map_y(value)
             local x1, x2 = map_x(offset - half), map_x(offset + half)
             line = string.format(
-              '   <line class="event" data-row="%d" data-offset="%s" data-length="%s" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
+              '   <line class="event" data-row="%d" data-offset="%s" data-length="%s" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
               row, util.fmt(offset), util.fmt(length),
               util.fmt(x1), util.fmt(y), util.fmt(x2), util.fmt(y),
-              event_color, util.fmt(width), dash, opacity)
+              event_color, util.fmt(width), dash, opacity, row_cap)
           else
             local x = map_x(value)
             local y1, y2 = map_y(offset - half), map_y(offset + half)
             line = string.format(
-              '   <line class="event" data-row="%d" data-offset="%s" data-length="%s" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
+              '   <line class="event" data-row="%d" data-offset="%s" data-length="%s" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
               row, util.fmt(offset), util.fmt(length),
               util.fmt(x), util.fmt(y1), util.fmt(x), util.fmt(y2),
-              event_color, util.fmt(width), dash, opacity)
+              event_color, util.fmt(width), dash, opacity, row_cap)
           end
           if linestyle ~= "none" then buf[#buf + 1] = line end
         end

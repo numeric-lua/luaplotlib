@@ -548,6 +548,7 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `headedgealpha` | number in [0, 1] | `alpha` |
 | `headedgealphas` | per-vector head outline opacity | `headedgealpha` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
+| `capstyles` | per-vector shaft cap styles | `capstyle` |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 
 Large fields are decimated deterministically: when the input has more vectors
@@ -832,6 +833,8 @@ the arrows stay legible on linear and log axes.
 | `normalize` | boolean | `false` |
 | `angles` | `"xy"` or `"uv"` | `"xy"` |
 | `alpha` | number or per-vector array in [0, 1] | `1` |
+| `capstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
+| `capstyles` | per-vector shaft cap styles | `capstyle` |
 
 With `scale` omitted, the largest glyph is automatically drawn 18 SVG units
 long. An explicit `scale` multiplies the screen-space displacement produced by
@@ -1043,6 +1046,7 @@ becomes one lane, and rows are offset at `1, 2, 3, ...` by default.
 | `eventlinewidths` | one non-negative width per event | row width |
 | `eventlinestyles` | one style per event | row style |
 | `eventalphas` | one opacity per event in [0, 1] | row opacity |
+| `capstyle` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `labels` | array with one axis label per row | no labels |
 | `linestyle` | style string or one per row | `"solid"` |
 | `linewidth` | number ≥ 0 or one value per row | `2` |
@@ -2515,6 +2519,8 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `r_tick_backgroundcorner` | number ≥ 0 | `tick_backgroundcorner` |
 | `theta_tick_backgroundedgewidth` | number ≥ 0 | `tick_backgroundedgewidth` |
 | `r_tick_backgroundedgewidth` | number ≥ 0 | `tick_backgroundedgewidth` |
+| `theta_tick_backgroundedgecolor` | color string | `tick_backgroundedgecolor` |
+| `r_tick_backgroundedgecolor` | color string | `tick_backgroundedgecolor` |
 | `tick_halocolor` | color string | no halo |
 | `tick_halowidth` | number ≥ 0 | `2.5` |
 | `tick_haloalpha` | number in [0, 1] | `1` |

@@ -47,6 +47,7 @@ fig:eventplot({
   alpha = { 0.5, 0.75, 1 },
   linestyle = { "dashed", "dotted", "solid" },
   label = "events",
+  capstyle = "round",
 })
 fig:title("Horizontal event lanes")
 fig:xlabel("lane offset")

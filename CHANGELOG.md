@@ -161,6 +161,9 @@
   `r_tick_backgroundlinestyle`.
 - `fig:polar_axes_style` accepts per-axis `tick_backgroundpad`,
   `tick_backgroundcorner`, and `tick_backgroundedgewidth` overrides.
+- `fig:polar_axes_style` accepts per-axis tick background edge colors;
+  `fig:quiver`/`fig:polar_quiver` accept `capstyles`; `fig:eventplot` accepts
+  scalar `capstyle`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

@@ -195,6 +195,7 @@ local POLAR_QUIVER_OPTIONS = {
   headedgealphas = true,
   shaftalphas = true,
   capstyle = true,
+  capstyles = true,
   head = true,
   headwidth = true,
   scale = true,
@@ -855,6 +856,7 @@ local QUIVER_OPTIONS = {
   headedgealphas = true,
   shaftalphas = true,
   capstyle = true,
+  capstyles = true,
   head = true,
   headwidth = true,
   scale = true,
@@ -2010,9 +2012,25 @@ function Figure:quiver(x, y, u, v, opts)
   if capstyle ~= "round" and capstyle ~= "butt" and capstyle ~= "square" then
     fail("quiver capstyle must be round, butt, or square")
   end
+  local capstyles
+  if opts.capstyles ~= nil then
+    if type(opts.capstyles) ~= "table" or #opts.capstyles ~= count then
+      fail("quiver capstyles must match the number of vectors")
+    end
+    capstyles = {}
+    for index = 1, #opts.capstyles do
+      local value = opts.capstyles[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail("quiver capstyles[" .. index .. "] must be round, butt, or square")
+      end
+      capstyles[index] = value
+    end
+  end
   local style = checked_style(self, style_opts, "quiver")
   style.linewidth = linewidth
   style.linewidths = point_linewidths
+  style.capstyle = capstyle
+  style.capstyles = capstyles
   style.head = head
   style.heads = heads
   style.headwidth = headwidth
@@ -3252,11 +3270,27 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   if capstyle ~= "round" and capstyle ~= "butt" and capstyle ~= "square" then
     fail("polar quiver capstyle must be round, butt, or square")
   end
+  local capstyles
+  if opts.capstyles ~= nil then
+    if type(opts.capstyles) ~= "table" or #opts.capstyles ~= count then
+      fail("polar quiver capstyles must match the number of vectors")
+    end
+    capstyles = {}
+    for index = 1, #opts.capstyles do
+      local value = opts.capstyles[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail("polar quiver capstyles[" .. index .. "] must be round, butt, or square")
+      end
+      capstyles[index] = value
+    end
+  end
   local style = checked_style(self, style_opts, "polar quiver")
   style.linewidth = linewidth
   style.linewidths = linewidths
   style.colors = point_colors
   style.alphas = alphas
+  style.capstyle = capstyle
+  style.capstyles = capstyles
   style.head = head
   style.heads = heads
   style.headwidth = headwidth
@@ -4101,7 +4135,7 @@ local EVENT_OPTIONS = {
   linewidth = true, linestyle = true, alpha = true,
   orientation = true, lineoffsets = true, linelengths = true,
   eventlengths = true, eventoffsets = true, eventlinewidths = true,
-  eventlinestyles = true, eventalphas = true,
+  eventlinestyles = true, eventalphas = true, capstyle = true,
 }
 
 -- Normalize one eventplot layout value into one entry per event row. A scalar
@@ -4269,7 +4303,12 @@ function Figure:eventplot(positions, opts)
     if type(opts.alpha) == "table" then style_opts.alpha = alpha_value end
     if type(opts.linestyle) == "table" then style_opts.linestyle = linestyle end
   end
+  local capstyle = opts.capstyle or "butt"
+  if capstyle ~= "round" and capstyle ~= "butt" and capstyle ~= "square" then
+    fail("eventplot capstyle must be round, butt, or square")
+  end
   local style = checked_style(self, style_opts, "eventplot")
+  style.capstyle = capstyle
   style.linewidth = linewidth
   style.linewidths = row_linewidths
   style.alpha = alpha_value
@@ -10321,6 +10360,8 @@ function Figure:polar_axes_style(opts)
     theta_tick_backgroundcorner = true, r_tick_backgroundcorner = true,
     theta_tick_backgroundedgewidth = true,
     r_tick_backgroundedgewidth = true,
+    theta_tick_backgroundedgecolor = true,
+    r_tick_backgroundedgecolor = true,
     theta_tick_fontsize = true, r_tick_fontsize = true,
     theta_tick_weight = true, r_tick_weight = true,
     tick_fontstyle = true, theta_tick_color = true, r_tick_color = true,
@@ -10581,6 +10622,15 @@ function Figure:polar_axes_style(opts)
     self._polar_axes_style.r_tick_backgroundedgewidth = util.check_number(
       opts.r_tick_backgroundedgewidth,
       "polar r_tick_backgroundedgewidth", 0)
+  end
+  if opts.theta_tick_backgroundedgecolor ~= nil then
+    self._polar_axes_style.theta_tick_backgroundedgecolor = util.check_color(
+      opts.theta_tick_backgroundedgecolor,
+      "polar theta_tick_backgroundedgecolor")
+  end
+  if opts.r_tick_backgroundedgecolor ~= nil then
+    self._polar_axes_style.r_tick_backgroundedgecolor = util.check_color(
+      opts.r_tick_backgroundedgecolor, "polar r_tick_backgroundedgecolor")
   end
   if opts.tick_halocolor ~= nil then
     self._polar_axes_style.tick_halocolor = util.check_color(

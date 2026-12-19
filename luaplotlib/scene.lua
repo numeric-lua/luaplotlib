@@ -73,6 +73,7 @@ local function copy_style(style)
     meanmarker = style.meanmarker,
     meansize = style.meansize,
     capstyle = style.capstyle,
+    capstyles = style.capstyles and copy_array(style.capstyles) or nil,
     marker = style.marker,
     markersize = style.markersize,
     markers = style.markers and copy_array(style.markers) or nil,

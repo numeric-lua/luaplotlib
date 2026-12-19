@@ -926,7 +926,8 @@ local function render_quiver(series, figure, cfg, geom, buf)
           '    <line class="polar-quiver-shaft" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="%s"%s/>',
           util.fmt(tail_x), util.fmt(tail_y), util.fmt(neck_x),
           util.fmt(neck_y), shaft_color, util.fmt(entry_width),
-          style.capstyle or "round", shaft_stroke)
+          style.capstyles and style.capstyles[index] or style.capstyle or "round",
+          shaft_stroke)
       end
       if head > 1e-9 then
         local half = head * (entry_headwidth or 0.9) / 2
@@ -2082,7 +2083,9 @@ local function render_theta_labels(figure, cfg, geom, buf)
         box_left = x - text_width - pad
       end
       local bg_edge = ""
-      if axes_style.tick_backgroundedgecolor ~= nil then
+      local theta_bg_edge_color = axes_style.theta_tick_backgroundedgecolor or
+        axes_style.tick_backgroundedgecolor
+      if theta_bg_edge_color ~= nil then
         local edge_alpha = axes_style.theta_tick_backgroundedgealpha or
           axes_style.tick_backgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
@@ -2096,7 +2099,7 @@ local function render_theta_labels(figure, cfg, geom, buf)
           bg_dash = ' stroke-dasharray="2 3"'
         end
         bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
-          axes_style.tick_backgroundedgecolor,
+          theta_bg_edge_color,
           util.fmt(axes_style.theta_tick_backgroundedgewidth or
             axes_style.tick_backgroundedgewidth or 1), edge_opacity,
           bg_dash)
@@ -2174,7 +2177,9 @@ local function render_radius_labels(figure, cfg, geom, buf)
       local label = cfg.rlabels[index]
       local text_width = #label * tick_size * 0.62
       local bg_edge = ""
-      if axes_style.tick_backgroundedgecolor ~= nil then
+      local r_bg_edge_color = axes_style.r_tick_backgroundedgecolor or
+        axes_style.tick_backgroundedgecolor
+      if r_bg_edge_color ~= nil then
         local edge_alpha = axes_style.r_tick_backgroundedgealpha or
           axes_style.tick_backgroundedgealpha or 1
         local edge_opacity = edge_alpha < 1 and
@@ -2188,7 +2193,7 @@ local function render_radius_labels(figure, cfg, geom, buf)
           bg_dash = ' stroke-dasharray="2 3"'
         end
         bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
-          axes_style.tick_backgroundedgecolor,
+          r_bg_edge_color,
           util.fmt(axes_style.r_tick_backgroundedgewidth or
             axes_style.tick_backgroundedgewidth or 1), edge_opacity,
           bg_dash)
@@ -3656,6 +3661,7 @@ local function copy_style(style)
     shaftalphas = style.shaftalphas and
       copy_array(style.shaftalphas) or nil,
     capstyle = style.capstyle,
+    capstyles = style.capstyles and copy_array(style.capstyles) or nil,
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
     markerfacecolors = style.markerfacecolors and
       copy_array(style.markerfacecolors) or nil,
@@ -3909,6 +3915,10 @@ function M.to_scene(figure)
         (figure._polar_axes_style or {}).theta_tick_backgroundedgewidth,
       r_tick_backgroundedgewidth =
         (figure._polar_axes_style or {}).r_tick_backgroundedgewidth,
+      theta_tick_backgroundedgecolor =
+        (figure._polar_axes_style or {}).theta_tick_backgroundedgecolor,
+      r_tick_backgroundedgecolor =
+        (figure._polar_axes_style or {}).r_tick_backgroundedgecolor,
       tick_halocolor = (figure._polar_axes_style or {}).tick_halocolor,
       tick_halowidth = (figure._polar_axes_style or {}).tick_halowidth or 2.5,
       tick_haloalpha = (figure._polar_axes_style or {}).tick_haloalpha or 1,

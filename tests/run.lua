@@ -340,6 +340,7 @@ local test_files = {
   "test_axes3d_box_dashes_and_polar_tick_bg_alpha.lua",
   "test_polar_tick_background_overrides.lua",
   "test_polar_tick_background_geometry.lua",
+  "test_quiver_event_caps_and_polar_edge_colors.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
