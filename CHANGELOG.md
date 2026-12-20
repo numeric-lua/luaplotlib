@@ -194,6 +194,8 @@
   `fig:pie`/`fig:donut` accept per-slice `shadow_linejoins`.
 - `fig:contour`/`fig:polar_contour` accept per-level `linecaps`/`linejoins`;
   `fig:polar_streamplot` accepts `linecap`, `linejoin`, and `headlinejoin`.
+- `fig:colorbar_style` accepts `ticklinewidth`/`ticklinewidths` and
+  `tickcapstyle`/`tickcapstyles`; tick lines honor `tickalpha`/`tickalphas`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

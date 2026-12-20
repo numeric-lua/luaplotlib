@@ -2454,6 +2454,10 @@ the figure for chaining.
 | `tickformats` | one format string/function per tick | `tickformat` |
 | `tickcolors` | one color per tick | `tickcolor` |
 | `tickalphas` | one opacity per tick | `tickalpha` |
+| `ticklinewidth` | number ≥ 0 | `1` |
+| `ticklinewidths` | one line width per tick | `ticklinewidth` |
+| `tickcapstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
+| `tickcapstyles` | one cap style per tick | `tickcapstyle` |
 | `ticklengths` | one tick mark length per tick | `ticklength` |
 | `tickrotations` | one rotation per tick | `tickrotation` |
 | `labelpads` | one label pad per tick | `labelpad` |

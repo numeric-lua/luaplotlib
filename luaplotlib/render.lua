@@ -1654,6 +1654,8 @@ local function render_value_colorbar(series, geom, buf, class_name,
     { "tickcolors", cb.tickcolors },
     { "tickalphas", cb.tickalphas },
     { "ticklengths", cb.ticklengths },
+    { "ticklinewidths", cb.ticklinewidths },
+    { "tickcapstyles", cb.tickcapstyles },
     { "tickrotations", cb.tickrotations },
     { "labelpads", cb.labelpads },
     { "tickfontstyles", cb.tickfontstyles },
@@ -1679,11 +1681,22 @@ local function render_value_colorbar(series, geom, buf, class_name,
       ticklength
     local tick_size = cb.ticksizes and cb.ticksizes[tick_index] or
       cb.ticksize or 10
+    local tick_line_width = cb.ticklinewidths and
+      cb.ticklinewidths[tick_index] or cb.ticklinewidth or 1
+    local tick_cap = cb.tickcapstyles and cb.tickcapstyles[tick_index] or
+      cb.tickcapstyle
+    local tick_cap_attr = tick_cap ~= nil and
+      string.format(' stroke-linecap="%s"', tick_cap) or ""
+    local tick_alpha = cb.tickalphas and cb.tickalphas[tick_index] or
+      cb.tickalpha or 1
+    local tick_line_opacity = tick_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(tick_alpha)) or ""
     buf[#buf + 1] = string.format(
-      '   <line class="colorbar-tick" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1" data-value="%s" data-fraction="%s"/>',
+      '   <line class="colorbar-tick" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" data-value="%s" data-fraction="%s"%s%s/>',
       util.fmt(x + width), util.fmt(tick_y),
       util.fmt(x + width + tick_length), util.fmt(tick_y),
-      tick_color or AXIS_COLOR, util.fmt(value), util.fmt(fraction))
+      tick_color or AXIS_COLOR, util.fmt(tick_line_width), util.fmt(value),
+      util.fmt(fraction), tick_cap_attr, tick_line_opacity)
     local entry_labelpad = cb.labelpads and cb.labelpads[tick_index] or
       labelpad
     local label_x = x + width + tick_length + entry_labelpad
@@ -1696,8 +1709,6 @@ local function render_value_colorbar(series, geom, buf, class_name,
       cb.tickfontstyles[tick_index] or cb.tickfontstyle or "normal"
     local style_attr = tick_fontstyle ~= "normal" and
       string.format(' font-style="%s"', tick_fontstyle) or ""
-    local tick_alpha = cb.tickalphas and cb.tickalphas[tick_index] or
-      cb.tickalpha or 1
     local alpha_attr = tick_alpha < 1 and
       string.format(' fill-opacity="%s"', util.fmt(tick_alpha)) or ""
     local tick_rotation = cb.tickrotations and

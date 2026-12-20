@@ -11220,6 +11220,8 @@ function Figure:colorbar_style(opts)
     haloalpha = true,
     tickhalocolors = true, tickhalowidths = true, tickhaloalphas = true,
     tickcolors = true, tickalphas = true, ticklengths = true,
+    ticklinewidth = true, ticklinewidths = true,
+    tickcapstyle = true, tickcapstyles = true,
     tickrotations = true, labelpads = true,
     tickfontstyles = true, tickweights = true, ticksizes = true,
     tickformats = true,
@@ -11256,6 +11258,17 @@ function Figure:colorbar_style(opts)
   if opts.ticklength ~= nil then
     self._colorbar_style.ticklength = util.check_number(opts.ticklength,
       "colorbar ticklength", 0)
+  end
+  if opts.ticklinewidth ~= nil then
+    self._colorbar_style.ticklinewidth = util.check_number(
+      opts.ticklinewidth, "colorbar ticklinewidth", 0)
+  end
+  if opts.tickcapstyle ~= nil then
+    if opts.tickcapstyle ~= "round" and opts.tickcapstyle ~= "butt" and
+        opts.tickcapstyle ~= "square" then
+      fail("colorbar tickcapstyle must be round, butt, or square")
+    end
+    self._colorbar_style.tickcapstyle = opts.tickcapstyle
   end
   if opts.labelpad ~= nil then
     self._colorbar_style.labelpad = util.check_number(opts.labelpad,
@@ -11508,6 +11521,23 @@ function Figure:colorbar_style(opts)
     end)
   if ticklengths ~= nil then
     self._colorbar_style.ticklengths = ticklengths
+  end
+  local ticklinewidths = colorbar_tick_array(opts.ticklinewidths,
+    "ticklinewidths", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  if ticklinewidths ~= nil then
+    self._colorbar_style.ticklinewidths = ticklinewidths
+  end
+  local tickcapstyles = colorbar_tick_array(opts.tickcapstyles,
+    "tickcapstyles", function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
+  if tickcapstyles ~= nil then
+    self._colorbar_style.tickcapstyles = tickcapstyles
   end
   local tickrotations = colorbar_tick_array(opts.tickrotations,
     "tickrotations", function(value, name)

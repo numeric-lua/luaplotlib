@@ -399,6 +399,12 @@ function M.from_figure(figure)
         copy_array((figure._colorbar_style or {}).tickalphas) or nil,
       ticklengths = (figure._colorbar_style or {}).ticklengths and
         copy_array((figure._colorbar_style or {}).ticklengths) or nil,
+      ticklinewidth = (figure._colorbar_style or {}).ticklinewidth or 1,
+      ticklinewidths = (figure._colorbar_style or {}).ticklinewidths and
+        copy_array((figure._colorbar_style or {}).ticklinewidths) or nil,
+      tickcapstyle = (figure._colorbar_style or {}).tickcapstyle,
+      tickcapstyles = (figure._colorbar_style or {}).tickcapstyles and
+        copy_array((figure._colorbar_style or {}).tickcapstyles) or nil,
       tickrotations = (figure._colorbar_style or {}).tickrotations and
         copy_array((figure._colorbar_style or {}).tickrotations) or nil,
       labelpads = (figure._colorbar_style or {}).labelpads and
