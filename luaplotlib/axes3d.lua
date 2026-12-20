@@ -75,6 +75,11 @@ function Axes3D:plot(x, y, z, opts)
   if not LINESTYLES[linestyle] then
     error("plot3 linestyle must be solid, dashed, or dotted")
   end
+  local linecap = opts.linecap
+  if linecap ~= nil and linecap ~= "round" and linecap ~= "butt" and
+      linecap ~= "square" then
+    error("plot3 linecap must be round, butt, or square")
+  end
   local colors = opts.colors
   if colors ~= nil then
     if #colors ~= #xv then
@@ -257,8 +262,9 @@ function Axes3D:plot(x, y, z, opts)
   end
   self._series[#self._series + 1] = { kind = "line", x = xv, y = yv, z = zv,
     color = opts.color or "#1f77b4", label = opts.label,
-    linewidth = linewidth, linestyle = linestyle, colors = colors,
-    linewidths = linewidths, linestyles = linestyles, alpha = alpha,
+    linewidth = linewidth, linestyle = linestyle, linecap = linecap,
+    colors = colors, linewidths = linewidths, linestyles = linestyles,
+    alpha = alpha,
     alphas = alphas, marker = marker, markers = markers,
     markerfacecolor = markerfacecolor, markerfillalpha = markerfillalpha,
     markeralpha = markeralpha, markerfacecolors = markerfacecolors,
@@ -519,6 +525,11 @@ function Axes3D:surface(x, y, z, opts)
   if not LINESTYLES[wirelinestyle] then
     error("surface wirelinestyle must be solid, dashed, or dotted")
   end
+  local wirelinecap = opts.wirelinecap
+  if wirelinecap ~= nil and wirelinecap ~= "round" and
+      wirelinecap ~= "butt" and wirelinecap ~= "square" then
+    error("surface wirelinecap must be round, butt, or square")
+  end
   local wirewidth = opts.wirewidth
   if wirewidth ~= nil and (type(wirewidth) ~= "number" or wirewidth < 0) then
     error("surface wirewidth must be non-negative")
@@ -538,6 +549,11 @@ function Axes3D:surface(x, y, z, opts)
   local collinestyle = opts.collinestyle or "solid"
   if not LINESTYLES[collinestyle] then
     error("surface collinestyle must be solid, dashed, or dotted")
+  end
+  local collinecap = opts.collinecap
+  if collinecap ~= nil and collinecap ~= "round" and
+      collinecap ~= "butt" and collinecap ~= "square" then
+    error("surface collinecap must be round, butt, or square")
   end
   local wirecolors = opts.wirecolors
   if wirecolors ~= nil then
@@ -579,6 +595,18 @@ function Axes3D:surface(x, y, z, opts)
       end
     end
   end
+  local wirelinecaps = opts.wirelinecaps
+  if wirelinecaps ~= nil then
+    if #wirelinecaps ~= rows then
+      error("surface wirelinecaps must have one cap per row")
+    end
+    for index = 1, #wirelinecaps do
+      local value = wirelinecaps[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        error("surface wirelinecaps must be round, butt, or square")
+      end
+    end
+  end
   local colcolors = opts.colcolors
   if colcolors ~= nil and #colcolors ~= cols then
     error("surface colcolors must have one color per column")
@@ -617,6 +645,18 @@ function Axes3D:surface(x, y, z, opts)
       end
     end
   end
+  local collinecaps = opts.collinecaps
+  if collinecaps ~= nil then
+    if #collinecaps ~= cols then
+      error("surface collinecaps must have one cap per column")
+    end
+    for index = 1, #collinecaps do
+      local value = collinecaps[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        error("surface collinecaps must be round, butt, or square")
+      end
+    end
+  end
   self._series[#self._series + 1] = {
     kind = "surface", x = xx, y = yy, z = zz, rows = rows, cols = cols,
     color = opts.color or "#1f77b4", label = opts.label,
@@ -630,6 +670,8 @@ function Axes3D:surface(x, y, z, opts)
     wirealphas = wirealphas, wirelinestyles = wirelinestyles,
     colcolors = colcolors, colwidths = colwidths,
     colalphas = colalphas, collinestyles = collinestyles,
+    wirelinecap = wirelinecap, collinecap = collinecap,
+    wirelinecaps = wirelinecaps, collinecaps = collinecaps,
   }
   return self
 end
@@ -1143,10 +1185,14 @@ function Axes3D:to_svg()
           elseif row_style == "dotted" then
             dash = ' stroke-dasharray="2 3"'
           end
+          local row_cap = s.wirelinecaps and s.wirelinecaps[r] or
+            s.wirelinecap
+          local cap = row_cap ~= nil and
+            string.format(' stroke-linecap="%s"', row_cap) or ""
           for c = 1, s.cols - 1 do
             local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
             local x2,y2 = project(s.x[r][c+1], s.y[r][c+1], s.z[r][c+1])
-            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',x1,y1,x2,y2,color,util.fmt(width),dash,opacity))
+            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',x1,y1,x2,y2,color,util.fmt(width),dash,opacity,cap))
           end
         end
       end
@@ -1168,10 +1214,14 @@ function Axes3D:to_svg()
           elseif col_style == "dotted" then
             dash = ' stroke-dasharray="2 3"'
           end
+          local col_cap = s.collinecaps and s.collinecaps[c] or
+            s.collinecap
+          local cap = col_cap ~= nil and
+            string.format(' stroke-linecap="%s"', col_cap) or ""
           for r = 1, s.rows - 1 do
             local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
             local x2,y2 = project(s.x[r+1][c], s.y[r+1][c], s.z[r+1][c])
-            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',x1,y1,x2,y2,color,util.fmt(width),dash,opacity))
+            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',x1,y1,x2,y2,color,util.fmt(width),dash,opacity,cap))
           end
         end
       end
@@ -1218,7 +1268,9 @@ function Axes3D:to_svg()
           local dash = ""
           if linestyle == "dashed" then dash = ' stroke-dasharray="6 4"'
           elseif linestyle == "dotted" then dash = ' stroke-dasharray="1.5 3"' end
-          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',qx,qy,px,py,color,util.fmt(width),dash,opacity))
+          local cap = s.linecap ~= nil and s.linecap ~= "butt" and
+            string.format(' stroke-linecap="%s"', s.linecap) or ""
+          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',qx,qy,px,py,color,util.fmt(width),dash,opacity,cap))
         end
         if s.markers ~= nil or s.marker ~= nil then
           local marker_alpha = s.markerfillalphas and
@@ -1450,6 +1502,7 @@ function Axes3D:to_scene()
     local copy = { kind = item.kind, color = item.color, label = item.label,
       style = item.style, linewidth = item.linewidth, markersize = item.markersize,
       markersizes = item.markersizes, linestyle = item.linestyle,
+      linecap = item.linecap,
       marker = item.marker, markerfacecolor = item.markerfacecolor,
       markerfillalpha = item.markerfillalpha or 1,
       markeralpha = item.markeralpha or 1,
@@ -1513,6 +1566,12 @@ function Axes3D:to_scene()
       copy.colalphas = item.colalphas and copy1d(item.colalphas) or nil
       copy.collinestyles = item.collinestyles and
         copy1d(item.collinestyles) or nil
+      copy.wirelinecap = item.wirelinecap
+      copy.collinecap = item.collinecap
+      copy.wirelinecaps = item.wirelinecaps and
+        copy1d(item.wirelinecaps) or nil
+      copy.collinecaps = item.collinecaps and
+        copy1d(item.collinecaps) or nil
     else
       copy.x = copy1d(item.x); copy.y = copy1d(item.y); copy.z = copy1d(item.z)
     end

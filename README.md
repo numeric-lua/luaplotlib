@@ -1442,7 +1442,7 @@ Surface wireframes expose row/column visibility and independent wire styles:
 fig:surface(x, y, z, {
   showrows = true, showcols = false,
   wirecolor = "#b91c1c", wirewidth = 1.1,
-  wirealpha = 0.55, wirelinestyle = "dashed",
+  wirealpha = 0.55, wirelinestyle = "dashed", wirelinecap = "round",
   colcolor = "#0f766e", colwidth = 1.4, colalpha = 0.75,
   collinestyle = "dotted",
   wirecolors = per_row_colors, wirewidths = per_row_widths,
@@ -1453,7 +1453,8 @@ fig:surface(x, y, z, {
 ```
 
 `showrows`/`showcols` toggle the two wire directions. Scalar `wirecolor`,
-`wirewidth`, `wirealpha`, `wirelinestyle`, `colcolor`, `colwidth`, `colalpha`,
+`wirewidth`, `wirealpha`, `wirelinestyle`, `wirelinecap`,
+`colcolor`, `colwidth`, `colalpha`, `collinestyle`, `collinecap`,
 and `collinestyle` provide fallbacks
 before the per-row/per-column arrays; colors default to the series color and
 widths to `linewidth`. The row and column arrays must match the surface

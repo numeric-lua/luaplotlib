@@ -693,7 +693,10 @@ grep -q 'class="scatter3d-marker"[^>]*fill="#7c2d12" fill-opacity="0.6"' "$AXES3
   fail "$AXES3D should use scatter marker face colors"
 grep -q 'class="series series-surface"' "$AXES3D" ||
   fail "$AXES3D should draw a surface"
-grep -q 'stroke-width="1.1"' "$AXES3D" ||
+grep -q '<line[^>]*stroke-linecap="round"' "$AXES3D" ||
+  fail "$AXES3D should round 3-D line caps"
+grep -q '<line[^>]*stroke-linecap="square"' "$AXES3D" ||
+  fail "$AXES3D should square surface column caps"grep -q 'stroke-width="1.1"' "$AXES3D" ||
   fail "$AXES3D should use the configured scalar surface wire width"
 grep -q 'class="series series-surface"[^>]*data-showcols="true"' "$AXES3D" ||
   fail "$AXES3D should show surface column wires"

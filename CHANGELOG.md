@@ -196,6 +196,8 @@
   `fig:polar_streamplot` accepts `linecap`, `linejoin`, and `headlinejoin`.
 - `fig:colorbar_style` accepts `ticklinewidth`/`ticklinewidths` and
   `tickcapstyle`/`tickcapstyles`; tick lines honor `tickalpha`/`tickalphas`.
+- `figure3d` `plot` accepts `linecap`; `surface`/`mesh` accept
+  `wirelinecap`/`wirelinecaps` and `collinecap`/`collinecaps`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
