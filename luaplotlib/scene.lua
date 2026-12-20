@@ -717,6 +717,8 @@ function M.from_figure(figure)
       shadow_edgewidth = figure._pie.shadow_edgewidth or 0,
       shadow_edgealpha = figure._pie.shadow_edgealpha or 1,
       shadow_linejoin = figure._pie.shadow_linejoin or "miter",
+      shadow_linejoins = figure._pie.shadow_linejoins and
+        copy_array(figure._pie.shadow_linejoins) or nil,
       shadow_edgecolors = figure._pie.shadow_edgecolors and
         copy_array(figure._pie.shadow_edgecolors) or nil,
       shadow_edgewidths = figure._pie.shadow_edgewidths and

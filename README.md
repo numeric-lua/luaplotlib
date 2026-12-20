@@ -1380,7 +1380,8 @@ fig:polar_quiver(theta, r, u, v, { alpha = { 0.4, 0.7, 1 } })
 ```
 
 Violin `bandwidth` accepts one value per sample. Contour `linewidth` and
-`linestyle` accept one value per level. Cartesian and polar quiver `alpha`
+`linestyle` accept one value per level; `linecap` and `linejoin` style
+contour strokes. Cartesian and polar quiver `alpha`
 accept one value per vector.
 
 Polar contours and boxplot fliers are array-aware too:
@@ -1661,6 +1662,7 @@ fig:pie(values, {
   shadow_dx = 6, shadow_dy = 6,
   shadow_edgecolor = "#020617", shadow_edgewidth = 1,
   shadow_edgealpha = 0.6, shadow_linejoin = "round",
+  shadow_linejoins = { "round", "bevel", "round", "bevel" },
   shadow_colors = per_slice_shadow_colors,
   shadow_alphas = per_slice_shadow_alphas,
   shadow_offsets = per_slice_shadow_offsets,

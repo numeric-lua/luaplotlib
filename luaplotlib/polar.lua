@@ -1758,10 +1758,12 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
         local x, y = contour_position(figure, cfg, geom, contour, u, v)
         points[#points + 1] = util.fmt(x) .. " " .. util.fmt(y)
       end
+      local level_cap = style.linecap or "round"
+      local level_join = style.linejoin or "round"
       buf[#buf + 1] = string.format(
-        '    <path class="polar-contour-line" d="M %s L %s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"%s%s/>',
+        '    <path class="polar-contour-line" d="M %s L %s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="%s" stroke-linejoin="%s"%s%s/>',
         points[1], table.concat(points, " L ", 2), level_color,
-        util.fmt(level_width), dash, level_opacity)
+        util.fmt(level_width), level_cap, level_join, dash, level_opacity)
     end
     local plan = contour_label_plan(figure, cfg, geom, contour, level_data,
       occupied)
@@ -3698,6 +3700,7 @@ local function copy_style(style)
     linewidths = style.linewidths and copy_array(style.linewidths) or nil,
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     linejoin = style.linejoin,
+    linecap = style.linecap,
     edgealphas = style.edgealphas and copy_array(style.edgealphas) or nil,
     edgealpha = style.edgealpha,
     markerangles = style.markerangles and copy_array(style.markerangles) or nil,

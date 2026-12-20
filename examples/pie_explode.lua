@@ -35,6 +35,7 @@ fig:pie({ 34, 26, 22, 18 }, {
   shadow_offsets = { { 4, 4 }, { 6, 6 }, { 5, 7 }, { 8, 5 } },
   shadow_edgecolor = "#020617", shadow_edgewidth = 1,
   shadow_edgealpha = 0.6, shadow_linejoin = "round",
+  shadow_linejoins = { "round", "bevel", "round", "bevel" },
   shadow_edgecolors = { "#020617", "#1e293b", "#334155", "#0f172a" },
   shadow_edgewidths = { 1, 2, 3, 4 },
   shadow_edgealphas = { 0.6, 0.7, 0.8, 0.9 },

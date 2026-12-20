@@ -134,6 +134,7 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `shadow_edgewidth` | number ≥ 0 | `0` |
 | `shadow_edgealpha` | number in [0, 1] | `1` |
 | `shadow_linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `shadow_linejoins` | one line join per slice | `shadow_linejoin` |
 | `shadow_edgecolors` | one outline color per slice | `shadow_edgecolor` |
 | `shadow_edgewidths` | one outline width per slice | `0` |
 | `alpha` | number or one value per slice in [0, 1] | `1` |
@@ -422,6 +423,8 @@ line/scatter/bar/error-bar series.
 | `alphas` | one opacity per level | `alpha` |
 | `linewidth` | number ≥ 0 or one value per level | `1.5` |
 | `linestyle` | style or one style per level | `"solid"` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"round"` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"round"` |
 | `alpha` | number in [0, 1] | `1` |
 | `labels` | boolean | `false` |
 | `label_fontsize` | number > 0 | `10` |
@@ -1507,7 +1510,8 @@ box. `labelalpha`, `label_halo_color`, `label_halo_width`, and
 `label_backgroundedgecolor`/`label_backgroundedgewidth` provide scalar border
 fallbacks. `colors` and `alphas` also accept one value per level;
 `linewidth` and `linestyle` also accept one value per level, and
-`opts.linestyle` uses the shared line styles. Scenes export the resolved
+`opts.linestyle` uses the shared line styles. `linecap` and `linejoin` style
+contour strokes (Cartesian defaults butt/miter). Scenes export the resolved
 per-level style and label halo fields.
 
 ### `fig:bar(labels_or_x, values, opts)`

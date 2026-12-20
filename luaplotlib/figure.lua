@@ -262,6 +262,8 @@ local POLAR_CONTOUR_OPTIONS = {
   alphas = true,
   linewidth = true,
   linestyle = true,
+  linecap = true,
+  linejoin = true,
   alpha = true,
   label = true,
   labels = true,
@@ -627,6 +629,7 @@ local PIE_OPTIONS = {
   shadow_edgecolor = true,
   shadow_edgewidth = true,
   shadow_linejoin = true,
+  shadow_linejoins = true,
   shadow_edgealpha = true,
   shadow_edgecolors = true,
   shadow_edgewidths = true,
@@ -841,6 +844,8 @@ local CONTOUR_OPTIONS = {
   label_halo_widths = true,
   label_halo_alphas = true,
   linestyle = true,
+  linecap = true,
+  linejoin = true,
   x = true,
   y = true,
 }
@@ -3763,6 +3768,14 @@ function Figure:polar_contour(values, opts)
   elseif not LINESTYLES[linestyle] then
     fail("polar contour linestyle must be one of solid, dashed, dotted, or none")
   end
+  local linecap = opts.linecap or "round"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("polar contour linecap must be round, butt, or square")
+  end
+  local linejoin = opts.linejoin or "round"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail("polar contour linejoin must be miter, round, or bevel")
+  end
   local alpha = 1
   if opts.alpha ~= nil then
     alpha = util.check_alpha(opts.alpha, "polar contour alpha")
@@ -3955,6 +3968,8 @@ function Figure:polar_contour(values, opts)
       label = opts.label,
       linewidth = linewidth,
       linestyle = linestyle,
+      linecap = linecap,
+      linejoin = linejoin,
       alpha = alpha,
     },
   }
@@ -7957,6 +7972,13 @@ function Figure:pie(values, opts)
       shadow_linejoin ~= "bevel" then
     fail("pie shadow_linejoin must be miter, round, or bevel")
   end
+  local shadow_linejoins = pie_halo_array(opts.shadow_linejoins,
+    "shadow_linejoins", function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
   local function alpha_array(value, name)
     if value == nil then return nil end
     if type(value) ~= "table" or #value ~= #values_v then
@@ -8179,6 +8201,7 @@ function Figure:pie(values, opts)
     shadow_edgecolor = shadow_edgecolor, shadow_edgewidth = shadow_edgewidth,
     shadow_edgealpha = shadow_edgealpha,
     shadow_linejoin = shadow_linejoin,
+    shadow_linejoins = shadow_linejoins,
     shadow_edgecolors = shadow_edgecolors,
     shadow_edgewidths = shadow_edgewidths,
     shadow_edgealphas = shadow_edgealphas,
@@ -8965,6 +8988,14 @@ function Figure:contour(values, opts)
     end
     linestyle = linestyles[1]
   elseif not LINESTYLES[linestyle] then fail("invalid contour linestyle") end
+  local linecap = opts.linecap or "butt"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("contour linecap must be round, butt, or square")
+  end
+  local linejoin = opts.linejoin or "miter"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail("contour linejoin must be miter, round, or bevel")
+  end
   if opts.labels ~= nil then util.check_boolean(opts.labels, "contour labels") end
   local label_fontsize = 10
   if opts.label_fontsize ~= nil then
@@ -9166,6 +9197,7 @@ function Figure:contour(values, opts)
         label = opts.label,
         linewidth = linewidths and linewidths[level_index] or linewidth,
         linestyle = linestyles and linestyles[level_index] or linestyle,
+        linecap = linecap, linejoin = linejoin,
         alpha = level_alphas and level_alphas[level_index] or alpha },
     }
   end

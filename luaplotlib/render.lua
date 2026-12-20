@@ -2918,13 +2918,20 @@ local function render_contour(series, map_x, map_y, buf)
   elseif series.style.linestyle == "dotted" then dash = ' stroke-dasharray="2 3"' end
   local opacity = (series.style.alpha or 1) < 1 and
     string.format(' stroke-opacity="%s"', util.fmt(series.style.alpha)) or ""
+  local cap = series.style.linecap ~= nil and
+    series.style.linecap ~= "butt" and
+    string.format(' stroke-linecap="%s"', series.style.linecap) or ""
+  local join = series.style.linejoin ~= nil and
+    series.style.linejoin ~= "miter" and
+    string.format(' stroke-linejoin="%s"', series.style.linejoin) or ""
   buf[#buf + 1] = '  <g class="contour">'
   for _, segment in ipairs(series.segments) do
     buf[#buf + 1] = string.format(
-      '   <line class="contour-segment" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
+      '   <line class="contour-segment" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
       util.fmt(map_x(segment[1])), util.fmt(map_y(segment[2])),
       util.fmt(map_x(segment[3])), util.fmt(map_y(segment[4])),
-      series.style.color, util.fmt(series.style.linewidth), dash, opacity)
+      series.style.color, util.fmt(series.style.linewidth), dash, opacity,
+      cap, join)
   end
   if series.level_label and series.segments[1] then
     local segment = series.segments[1]
@@ -3946,9 +3953,11 @@ function M.to_pie_svg(fig)
           local shadow_edge_opacity = shadow_edge_alpha < 1 and
             string.format(' stroke-opacity="%s"',
               util.fmt(shadow_edge_alpha)) or ""
-          local shadow_join = pie.shadow_linejoin ~= nil and
-            pie.shadow_linejoin ~= "miter" and
-            string.format(' stroke-linejoin="%s"', pie.shadow_linejoin) or ""
+          local shadow_join_style = pie.shadow_linejoins and
+            pie.shadow_linejoins[index] or pie.shadow_linejoin
+          local shadow_join = shadow_join_style ~= nil and
+            shadow_join_style ~= "miter" and
+            string.format(' stroke-linejoin="%s"', shadow_join_style) or ""
           shadow_stroke = string.format(
             ' stroke="%s" stroke-width="%s"%s%s', shadow_edge,
             util.fmt(shadow_width), shadow_edge_opacity, shadow_join)

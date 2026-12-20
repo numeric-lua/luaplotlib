@@ -104,7 +104,8 @@ grep -q 'class="polar-contour-line"[^>]*stroke-dasharray="6 4"' "$CONTOUR" ||
   fail "$CONTOUR should draw dashed contour levels"
 grep -q 'class="polar-contour-line"[^>]*stroke-dasharray="1.5 3"' "$CONTOUR" ||
   fail "$CONTOUR should draw dotted contour levels"
-[ "$rotated_count" -eq "$label_count" ] ||
+grep -q 'class="polar-contour-line"[^>]*stroke-linecap="butt" stroke-linejoin="bevel"' "$CONTOUR" ||
+  fail "$CONTOUR should style contour caps and joins"[ "$rotated_count" -eq "$label_count" ] ||
   fail "$CONTOUR has $label_count contour labels but only $rotated_count are rotated"
 
 level_count=$(grep -o 'data-levels="[0-9]*"' "$CONTOUR" | head -1 |
@@ -2375,6 +2376,8 @@ grep -q 'class="pie-slice"[^>]*stroke-linejoin="bevel"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should join slice outlines"
 grep -q 'class="pie-shadow"[^>]*stroke-linejoin="round"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should join shadow outlines"
+grep -q 'class="pie-shadow"[^>]*stroke-linejoin="bevel"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should vary shadow line joins"
 grep -q 'class="pie-label-line"[^>]*stroke-linecap="square"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should vary leader caps"
 pie_halo_widths=$(grep -o 'class="pie-label"[^>]*stroke-width="[^"]*"' "$PIE_EXPLODE" |
