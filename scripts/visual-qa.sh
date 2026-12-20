@@ -725,6 +725,12 @@ grep -q 'class="axis-label-background"[^>]*stroke-dasharray="2 3"' "$AXES3D" ||
   fail "$AXES3D should dot its label backgrounds"
 grep -q 'class="tick-label-background"[^>]*stroke-dasharray="6 4"' "$AXES3D" ||
   fail "$AXES3D should dash its tick backgrounds"
+grep -q 'class="title-background"[^>]*stroke-linejoin="round"' "$AXES3D" ||
+  fail "$AXES3D should join its title background"
+grep -q 'class="axis-label-background"[^>]*stroke-linejoin="bevel"' "$AXES3D" ||
+  fail "$AXES3D should join its label backgrounds"
+grep -q 'class="tick-label-background"[^>]*stroke-linejoin="round"' "$AXES3D" ||
+  fail "$AXES3D should join its tick backgrounds"
 grep -q 'class="series series-line"[^>]*>.*' "$AXES3D" ||
   fail "$AXES3D should draw its curve"
 grep -q 'stroke-dasharray="6 4"' "$AXES3D" ||
@@ -1336,6 +1342,8 @@ grep -q 'class="colorbar-title"[^>]*font-style="italic" fill-opacity="0.9"' "$IM
   fail "$IMSHOW should italicize and fade its colorbar title"
 grep -q 'class="colorbar-frame"[^>]*stroke-dasharray="6 4"' "$IMSHOW" ||
   fail "$IMSHOW should dash its colorbar frame"
+grep -q 'class="colorbar-frame"[^>]*stroke-linejoin="round"' "$IMSHOW" ||
+  fail "$IMSHOW should join its colorbar frame"
 
 # Asymmetric error bars must expose both modes.
 ERRORBAR=examples/output/errorbar.svg
@@ -1729,6 +1737,8 @@ hexbin_sum=$(grep -o 'class="hexbin-cell"[^>]*data-count="[0-9]*"' "$HEXBIN" |
   awk '{ total += $1 } END { print total + 0 }')
 [ "$hexbin_sum" -gt 0 ] && [ "$hexbin_sum" -le "$hexbin_points" ] ||
   fail "$HEXBIN cell counts do not fit its input point count"
+grep -q 'class="hexbin-cell"[^>]*stroke-opacity="0.55"' "$HEXBIN" ||
+  fail "$HEXBIN should fade cell outlines"
 grep -q 'class="colorbar hexbin-colorbar"' "$HEXBIN" ||
   fail "$HEXBIN has no count colorbar"
 grep -q 'class="series series-hexbin"[^>]*data-norm="log"' "$HEXBIN" ||
@@ -1835,6 +1845,8 @@ hist2d_sum=$(grep -o 'class="hist2d-cell"[^>]*data-count="[0-9]*"' "$HIST2D" |
   awk '{ total += $1 } END { print total + 0 }')
 [ "$hist2d_sum" -eq "$hist2d_inside" ] ||
   fail "$HIST2D cell counts sum to $hist2d_sum, expected $hist2d_inside"
+grep -q 'class="hist2d-cell"[^>]*stroke-opacity="0.55"' "$HIST2D" ||
+  fail "$HIST2D should fade cell outlines"
 grep -q 'class="colorbar hist2d-colorbar"' "$HIST2D" ||
   fail "$HIST2D has no hist2d colorbar"
 hist2d_ticks=$(grep -o 'data-ticks="[0-9]*"' "$HIST2D" | head -1 |

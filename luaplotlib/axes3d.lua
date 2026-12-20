@@ -647,6 +647,7 @@ function Axes3D:title(text, opts)
       backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
       backgroundedgecolor = true, backgroundedgewidth = true,
       backgroundedgealpha = true, backgroundlinestyle = true,
+      backgroundlinejoin = true,
       halocolor = true, halowidth = true, haloalpha = true,
     }, "figure3d title")
     if opts.fontsize ~= nil then
@@ -710,6 +711,14 @@ function Axes3D:title(text, opts)
     end
     self._title_backgroundlinestyle = opts.backgroundlinestyle
   end
+  if opts ~= nil and opts.backgroundlinejoin ~= nil then
+    if opts.backgroundlinejoin ~= "miter" and
+        opts.backgroundlinejoin ~= "round" and
+        opts.backgroundlinejoin ~= "bevel" then
+      error("figure3d title backgroundlinejoin must be miter, round, or bevel")
+    end
+    self._title_backgroundlinejoin = opts.backgroundlinejoin
+  end
   if opts ~= nil and opts.halocolor ~= nil then
     self._title_halocolor = util.check_color(opts.halocolor,
       "figure3d title halocolor")
@@ -735,7 +744,7 @@ function Axes3D:axes_label_style(opts)
       backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
       backgroundcorner = true, backgroundedgecolor = true,
       backgroundedgewidth = true, backgroundedgealpha = true,
-      backgroundlinestyle = true,
+      backgroundlinestyle = true, backgroundlinejoin = true,
       halocolor = true, halowidth = true,
       haloalpha = true }, "figure3d axes label style")
   if opts.fontsize ~= nil then
@@ -798,6 +807,14 @@ function Axes3D:axes_label_style(opts)
     end
     self._label_backgroundlinestyle = opts.backgroundlinestyle
   end
+  if opts.backgroundlinejoin ~= nil then
+    if opts.backgroundlinejoin ~= "miter" and
+        opts.backgroundlinejoin ~= "round" and
+        opts.backgroundlinejoin ~= "bevel" then
+      error("figure3d label backgroundlinejoin must be miter, round, or bevel")
+    end
+    self._label_backgroundlinejoin = opts.backgroundlinejoin
+  end
   if opts.halocolor ~= nil then
     self._label_halocolor = util.check_color(opts.halocolor,
       "figure3d label halocolor")
@@ -850,7 +867,7 @@ function Axes3D:tick_style(opts)
       backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
       backgroundcorner = true, backgroundedgecolor = true,
       backgroundedgewidth = true, backgroundedgealpha = true,
-      backgroundlinestyle = true,
+      backgroundlinestyle = true, backgroundlinejoin = true,
       halocolor = true, halowidth = true,
       haloalpha = true }, "figure3d tick style")
   if opts.fontsize ~= nil then
@@ -912,6 +929,14 @@ function Axes3D:tick_style(opts)
       error("figure3d tick backgroundlinestyle must be solid, dashed, or dotted")
     end
     self._tick_backgroundlinestyle = opts.backgroundlinestyle
+  end
+  if opts.backgroundlinejoin ~= nil then
+    if opts.backgroundlinejoin ~= "miter" and
+        opts.backgroundlinejoin ~= "round" and
+        opts.backgroundlinejoin ~= "bevel" then
+      error("figure3d tick backgroundlinejoin must be miter, round, or bevel")
+    end
+    self._tick_backgroundlinejoin = opts.backgroundlinejoin
   end
   if opts.halocolor ~= nil then
     self._tick_halocolor = util.check_color(opts.halocolor,
@@ -1025,10 +1050,14 @@ function Axes3D:to_svg()
         elseif self._title_backgroundlinestyle == "dotted" then
           bg_dash = ' stroke-dasharray="2 3"'
         end
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+        local bg_join = self._title_backgroundlinejoin ~= nil and
+          self._title_backgroundlinejoin ~= "miter" and
+          string.format(' stroke-linejoin="%s"',
+            self._title_backgroundlinejoin) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
           self._title_backgroundedgecolor,
           util.fmt(self._title_backgroundedgewidth or 1), edge_opacity,
-          bg_dash)
+          bg_dash, bg_join)
       end
       add(string.format('<rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(cx - text_width / 2 - pad),
@@ -1279,10 +1308,14 @@ function Axes3D:to_svg()
       elseif self._tick_backgroundlinestyle == "dotted" then
         bg_dash = ' stroke-dasharray="2 3"'
       end
-      edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+      local bg_join = self._tick_backgroundlinejoin ~= nil and
+        self._tick_backgroundlinejoin ~= "miter" and
+        string.format(' stroke-linejoin="%s"',
+          self._tick_backgroundlinejoin) or ""
+      edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
         self._tick_backgroundedgecolor,
         util.fmt(self._tick_backgroundedgewidth or 1), edge_opacity,
-        bg_dash)
+        bg_dash, bg_join)
     end
     add(string.format('<rect class="tick-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
       util.fmt(box_left), util.fmt(y - tick_size + 2 - pad),
@@ -1350,10 +1383,14 @@ function Axes3D:to_svg()
       elseif self._label_backgroundlinestyle == "dotted" then
         bg_dash = ' stroke-dasharray="2 3"'
       end
-      edge = string.format(' stroke="%s" stroke-width="%s"%s%s',
+      local bg_join = self._label_backgroundlinejoin ~= nil and
+        self._label_backgroundlinejoin ~= "miter" and
+        string.format(' stroke-linejoin="%s"',
+          self._label_backgroundlinejoin) or ""
+      edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
         self._label_backgroundedgecolor,
         util.fmt(self._label_backgroundedgewidth or 1), edge_opacity,
-        bg_dash)
+        bg_dash, bg_join)
     end
     add(string.format('<rect class="axis-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
       util.fmt(x - text_width / 2 - pad),
@@ -1499,6 +1536,7 @@ function Axes3D:to_scene()
     title_backgroundedgewidth = self._title_backgroundedgewidth or 1,
     title_backgroundedgealpha = self._title_backgroundedgealpha or 1,
     title_backgroundlinestyle = self._title_backgroundlinestyle or "solid",
+    title_backgroundlinejoin = self._title_backgroundlinejoin or "miter",
     title_halocolor = self._title_halocolor,
     title_halowidth = self._title_halowidth or 2.5,
     title_haloalpha = self._title_haloalpha or 1,
@@ -1515,6 +1553,7 @@ function Axes3D:to_scene()
     label_backgroundedgewidth = self._label_backgroundedgewidth or 1,
     label_backgroundedgealpha = self._label_backgroundedgealpha or 1,
     label_backgroundlinestyle = self._label_backgroundlinestyle or "solid",
+    label_backgroundlinejoin = self._label_backgroundlinejoin or "miter",
     label_halocolor = self._label_halocolor,
     label_halowidth = self._label_halowidth or 2.5,
     label_haloalpha = self._label_haloalpha or 1,
@@ -1535,6 +1574,7 @@ function Axes3D:to_scene()
     tick_backgroundedgewidth = self._tick_backgroundedgewidth or 1,
     tick_backgroundedgealpha = self._tick_backgroundedgealpha or 1,
     tick_backgroundlinestyle = self._tick_backgroundlinestyle or "solid",
+    tick_backgroundlinejoin = self._tick_backgroundlinejoin or "miter",
     tick_halocolor = self._tick_halocolor,
     tick_halowidth = self._tick_halowidth or 2.5,
     tick_haloalpha = self._tick_haloalpha or 1,

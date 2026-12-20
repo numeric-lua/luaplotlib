@@ -844,6 +844,7 @@ fig:axis_label_style({
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
   backgroundedgealpha = 0.75, backgroundlinestyle = "dashed",
   backgroundlinejoin = "round",
+  backgroundlinejoin = "round",
 })
 ```
 
@@ -1538,7 +1539,7 @@ fig:facecolor("#f8fafc")
 `title` accepts `fontsize`/`color`/`fontweight`/`fontstyle`/`alpha` and the
 `background*` box options; `axes_label_style` styles all axis labels, including
 `fontweight`/`fontstyle`/`alpha` and shared `background*` box options (including
-`backgroundlinestyle`); `box_style` styles the frame with solid/dashed/dotted
+`backgroundlinestyle`/`backgroundlinejoin`); `box_style` styles the frame with solid/dashed/dotted
 `linestyle`, `alpha`, and `capstyle`; `tick_style` adds
 `fontweight`/`fontstyle`/`alpha` and shared background boxes to ticks; `facecolor` sets the canvas color.
 

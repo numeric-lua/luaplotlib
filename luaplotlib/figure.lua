@@ -371,6 +371,7 @@ local HIST2D_OPTIONS = {
   colorbar_tick_values = true,
   alpha = true,
   edgecolor = true,
+  edgealpha = true,
   linewidth = true,
   show_empty = true,
   label = true,
@@ -849,6 +850,7 @@ local HEXBIN_OPTIONS = {
   colorbar_tick_values = true,
   alpha = true,
   edgecolor = true,
+  edgealpha = true,
   linewidth = true,
   label = true,
 }
@@ -5205,6 +5207,9 @@ function Figure:hist2d(x, y, opts)
   if opts.linewidth ~= nil then
     linewidth = util.check_number(opts.linewidth, "hist2d linewidth", 0)
   end
+  if opts.edgealpha ~= nil then
+    style.edgealpha = util.check_alpha(opts.edgealpha, "hist2d edgealpha")
+  end
   if colorbar then self._colorbar = true end
 
   self._series[#self._series + 1] = {
@@ -5421,6 +5426,9 @@ function Figure:hexbin(x, y, opts)
   local linewidth = 0.5
   if opts.linewidth ~= nil then
     linewidth = util.check_number(opts.linewidth, "hexbin linewidth", 0)
+  end
+  if opts.edgealpha ~= nil then
+    style.edgealpha = util.check_alpha(opts.edgealpha, "hexbin edgealpha")
   end
 
   self._colorbar = colorbar
@@ -10984,6 +10992,7 @@ function Figure:colorbar_style(opts)
     tickformat = true, tickweight = true, titleweight = true,
     tickfontstyle = true, tickalpha = true,
     titlefontstyle = true, titlealpha = true, framelinestyle = true,
+    framelinejoin = true,
     titlebackgroundcolor = true, titlebackgroundalpha = true,
     titlebackgroundpad = true, titlebackgroundcorner = true,
     titlebackgroundedgecolor = true, titlebackgroundedgewidth = true,
@@ -11377,6 +11386,13 @@ function Figure:colorbar_style(opts)
       fail("colorbar framelinestyle must be solid, dashed, or dotted")
     end
     self._colorbar_style.framelinestyle = opts.framelinestyle
+  end
+  if opts.framelinejoin ~= nil then
+    if opts.framelinejoin ~= "miter" and opts.framelinejoin ~= "round" and
+        opts.framelinejoin ~= "bevel" then
+      fail("colorbar framelinejoin must be miter, round, or bevel")
+    end
+    self._colorbar_style.framelinejoin = opts.framelinejoin
   end
   if opts.tickrotation ~= nil then
     self._colorbar_style.tickrotation = util.check_number(opts.tickrotation,

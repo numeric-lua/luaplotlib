@@ -2272,14 +2272,17 @@ local function render_colorbar(figure, geom, buf)
   elseif cb.framelinestyle == "dotted" then
     frame_dash = ' stroke-dasharray="2 3"'
   end
+  local frame_join = cb.framelinejoin ~= nil and
+    cb.framelinejoin ~= "miter" and
+    string.format(' stroke-linejoin="%s"', cb.framelinejoin) or ""
   buf[#buf + 1] = string.format(
-    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"%s%s/>',
+    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"%s%s%s/>',
     util.fmt(x - 0.5), util.fmt(y - 0.5), util.fmt(width + 1),
     util.fmt(height + 1), cb.framecolor or AXIS_COLOR,
     util.fmt(cb.framelinewidth or 1),
     (cb.framealpha or 1) < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(cb.framealpha)) or "",
-    frame_dash)
+    frame_dash, frame_join)
 
   local max_label = 0
   for _, spec in ipairs({
@@ -4001,6 +4004,7 @@ function M.to_scene(figure)
       framecolor = (figure._colorbar_style or {}).framecolor or "#333333",
       framelinewidth = (figure._colorbar_style or {}).framelinewidth or 1,
       framelinestyle = (figure._colorbar_style or {}).framelinestyle or "solid",
+      framelinejoin = (figure._colorbar_style or {}).framelinejoin or "miter",
       tickfontstyle = (figure._colorbar_style or {}).tickfontstyle or "normal",
       tickalpha = (figure._colorbar_style or {}).tickalpha or 1,
       titlefontstyle = (figure._colorbar_style or {}).titlefontstyle or "normal",

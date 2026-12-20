@@ -976,6 +976,7 @@ the shared heat palette.
 | `colorbar_ticks` | integer in [2, 10] | `3` |
 | `colorbar_tick_values` | non-empty numeric table | uniform ticks |
 | `edgecolor` | color string | `#ffffff` |
+| `edgealpha` | number in [0, 1] | `1` |
 | `linewidth` | number ≥ 0 | `0.5` |
 | `show_empty` | boolean | `false` |
 | `color`, `label`, `alpha` | normal series style | palette/`1` |
@@ -1020,6 +1021,7 @@ by its point count.
 | `colorbar_ticks` | integer in [2, 10] | `3` |
 | `colorbar_tick_values` | non-empty numeric table | uniform ticks |
 | `edgecolor` | color string | `#ffffff` |
+| `edgealpha` | number in [0, 1] | `1` |
 | `linewidth` | number ≥ 0 | `0.5` |
 | `color`, `label`, `alpha` | normal series style | palette/`1` |
 
@@ -2026,6 +2028,7 @@ No options are required.
 | `labelalpha` | number in [0, 1] | `1` |
 | `framelinewidth` | number ≥ 0 | `1` |
 | `framelinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `framelinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `framelinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `framecorner` | number ≥ 0, frame corner radius | `3` |
 | `title_fontweight` | `"normal"` or `"bold"` | `"bold"` |

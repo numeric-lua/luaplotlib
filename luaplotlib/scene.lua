@@ -413,6 +413,7 @@ function M.from_figure(figure)
       tickhaloalpha = (figure._colorbar_style or {}).tickhaloalpha or 1,
       haloalpha = (figure._colorbar_style or {}).haloalpha or 1,
       framelinestyle = (figure._colorbar_style or {}).framelinestyle or "solid",
+      framelinejoin = (figure._colorbar_style or {}).framelinejoin or "miter",
       tickrotation = (figure._colorbar_style or {}).tickrotation or 0,
     },
     width = figure.width,

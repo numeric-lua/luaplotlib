@@ -1519,6 +1519,8 @@ local function render_hexbin(series, map_x, map_y, buf)
   if style.alpha < 1 then
     opacity = string.format(' fill-opacity="%s"', util.fmt(style.alpha))
   end
+  local edge_opacity = style.edgealpha ~= nil and style.edgealpha < 1 and
+    string.format(' stroke-opacity="%s"', util.fmt(style.edgealpha)) or ""
   buf[#buf + 1] = string.format(
     '  <g class="series series-hexbin" data-bins="%d" data-points="%d" data-gridsize="%d" data-mincnt="%d" data-norm="%s" data-vmin="%s" data-vmax="%s"%s>',
     #series.cells, series.point_count, series.gridsize, series.mincnt,
@@ -1540,11 +1542,11 @@ local function render_hexbin(series, map_x, map_y, buf)
       util.fmt(right), util.fmt(lower), util.fmt(center_x), util.fmt(bottom),
       util.fmt(left), util.fmt(lower), util.fmt(left), util.fmt(upper))
     buf[#buf + 1] = string.format(
-      '   <polygon class="hexbin-cell" data-row="%d" data-col="%d" data-count="%d" data-x="%s" data-y="%s" points="%s" fill="%s" stroke="%s" stroke-width="%s"%s/>',
+      '   <polygon class="hexbin-cell" data-row="%d" data-col="%d" data-count="%d" data-x="%s" data-y="%s" points="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s/>',
       cell.row, cell.column, cell.count, util.fmt(cell.x), util.fmt(cell.y),
       points, colors.heat(cell.color_value or cell.count,
         series.color_vmin or series.vmin, series.color_vmax or series.vmax),
-      series.edgecolor, util.fmt(series.linewidth), opacity)
+      series.edgecolor, util.fmt(series.linewidth), opacity, edge_opacity)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -1612,14 +1614,17 @@ local function render_value_colorbar(series, geom, buf, class_name,
   elseif cb.framelinestyle == "dotted" then
     frame_dash = ' stroke-dasharray="2 3"'
   end
+  local frame_join = cb.framelinejoin ~= nil and
+    cb.framelinejoin ~= "miter" and
+    string.format(' stroke-linejoin="%s"', cb.framelinejoin) or ""
   buf[#buf + 1] = string.format(
-    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"%s%s/>',
+    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"%s%s%s/>',
     util.fmt(x - 0.5), util.fmt(y - 0.5), util.fmt(width + 1),
     util.fmt(height + 1), cb.framecolor or AXIS_COLOR,
     util.fmt(cb.framelinewidth or 1),
     (cb.framealpha or 1) < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(cb.framealpha)) or "",
-    frame_dash)
+    frame_dash, frame_join)
   local maximum_label = 0
   for _, spec in ipairs({
     { "tickbackgroundcolors", cb.tickbackgroundcolors },
@@ -1839,6 +1844,8 @@ local function render_hist2d(series, map_x, map_y, buf)
   if style.alpha < 1 then
     opacity = string.format(' fill-opacity="%s"', util.fmt(style.alpha))
   end
+  local edge_opacity = style.edgealpha ~= nil and style.edgealpha < 1 and
+    string.format(' stroke-opacity="%s"', util.fmt(style.edgealpha)) or ""
   local norm = series.density and "density" or "count"
   buf[#buf + 1] = string.format(
     '  <g class="series series-hist2d" data-points="%d" data-inside="%d" data-bins-x="%d" data-bins-y="%d" data-norm="%s" data-color-norm="%s" data-show-empty="%s" data-vmin="%s" data-vmax="%s" data-explicit-bins="%s"%s>',
@@ -1854,14 +1861,14 @@ local function render_hist2d(series, map_x, map_y, buf)
     local left = math.min(x0, x1)
     local top = math.min(y0, y1)
     buf[#buf + 1] = string.format(
-      '   <rect class="hist2d-cell" data-row="%d" data-col="%d" data-count="%d" data-value="%s" data-x0="%s" data-x1="%s" data-y0="%s" data-y1="%s" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s/>',
+      '   <rect class="hist2d-cell" data-row="%d" data-col="%d" data-count="%d" data-value="%s" data-x0="%s" data-x1="%s" data-y0="%s" data-y1="%s" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s/>',
       cell.row, cell.column, cell.count, util.fmt(cell.value),
       util.fmt(cell.x0), util.fmt(cell.x1), util.fmt(cell.y0),
       util.fmt(cell.y1), util.fmt(left), util.fmt(top),
       util.fmt(math.abs(x1 - x0)), util.fmt(math.abs(y1 - y0)),
       colors.heat(cell.color_value or cell.value,
         series.color_vmin or series.vmin, series.color_vmax or series.vmax),
-      series.edgecolor, util.fmt(series.linewidth), opacity)
+      series.edgecolor, util.fmt(series.linewidth), opacity, edge_opacity)
   end
   buf[#buf + 1] = '  </g>'
 end
