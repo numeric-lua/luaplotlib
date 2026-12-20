@@ -80,6 +80,11 @@ function Axes3D:plot(x, y, z, opts)
       linecap ~= "square" then
     error("plot3 linecap must be round, butt, or square")
   end
+  local linejoin = opts.linejoin
+  if linejoin ~= nil and linejoin ~= "miter" and linejoin ~= "round" and
+      linejoin ~= "bevel" then
+    error("plot3 linejoin must be miter, round, or bevel")
+  end
   local colors = opts.colors
   if colors ~= nil then
     if #colors ~= #xv then
@@ -263,7 +268,7 @@ function Axes3D:plot(x, y, z, opts)
   self._series[#self._series + 1] = { kind = "line", x = xv, y = yv, z = zv,
     color = opts.color or "#1f77b4", label = opts.label,
     linewidth = linewidth, linestyle = linestyle, linecap = linecap,
-    colors = colors, linewidths = linewidths, linestyles = linestyles,
+    linejoin = linejoin, colors = colors, linewidths = linewidths, linestyles = linestyles,
     alpha = alpha,
     alphas = alphas, marker = marker, markers = markers,
     markerfacecolor = markerfacecolor, markerfillalpha = markerfillalpha,
@@ -530,6 +535,11 @@ function Axes3D:surface(x, y, z, opts)
       wirelinecap ~= "butt" and wirelinecap ~= "square" then
     error("surface wirelinecap must be round, butt, or square")
   end
+  local wirelinejoin = opts.wirelinejoin
+  if wirelinejoin ~= nil and wirelinejoin ~= "miter" and
+      wirelinejoin ~= "round" and wirelinejoin ~= "bevel" then
+    error("surface wirelinejoin must be miter, round, or bevel")
+  end
   local wirewidth = opts.wirewidth
   if wirewidth ~= nil and (type(wirewidth) ~= "number" or wirewidth < 0) then
     error("surface wirewidth must be non-negative")
@@ -554,6 +564,11 @@ function Axes3D:surface(x, y, z, opts)
   if collinecap ~= nil and collinecap ~= "round" and
       collinecap ~= "butt" and collinecap ~= "square" then
     error("surface collinecap must be round, butt, or square")
+  end
+  local collinejoin = opts.collinejoin
+  if collinejoin ~= nil and collinejoin ~= "miter" and
+      collinejoin ~= "round" and collinejoin ~= "bevel" then
+    error("surface collinejoin must be miter, round, or bevel")
   end
   local wirecolors = opts.wirecolors
   if wirecolors ~= nil then
@@ -607,6 +622,18 @@ function Axes3D:surface(x, y, z, opts)
       end
     end
   end
+  local wirelinejoins = opts.wirelinejoins
+  if wirelinejoins ~= nil then
+    if #wirelinejoins ~= rows then
+      error("surface wirelinejoins must have one join per row")
+    end
+    for index = 1, #wirelinejoins do
+      local value = wirelinejoins[index]
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        error("surface wirelinejoins must be miter, round, or bevel")
+      end
+    end
+  end
   local colcolors = opts.colcolors
   if colcolors ~= nil and #colcolors ~= cols then
     error("surface colcolors must have one color per column")
@@ -657,6 +684,18 @@ function Axes3D:surface(x, y, z, opts)
       end
     end
   end
+  local collinejoins = opts.collinejoins
+  if collinejoins ~= nil then
+    if #collinejoins ~= cols then
+      error("surface collinejoins must have one join per column")
+    end
+    for index = 1, #collinejoins do
+      local value = collinejoins[index]
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        error("surface collinejoins must be miter, round, or bevel")
+      end
+    end
+  end
   self._series[#self._series + 1] = {
     kind = "surface", x = xx, y = yy, z = zz, rows = rows, cols = cols,
     color = opts.color or "#1f77b4", label = opts.label,
@@ -672,6 +711,8 @@ function Axes3D:surface(x, y, z, opts)
     colalphas = colalphas, collinestyles = collinestyles,
     wirelinecap = wirelinecap, collinecap = collinecap,
     wirelinecaps = wirelinecaps, collinecaps = collinecaps,
+    wirelinejoin = wirelinejoin, collinejoin = collinejoin,
+    wirelinejoins = wirelinejoins, collinejoins = collinejoins,
   }
   return self
 end
@@ -1189,10 +1230,14 @@ function Axes3D:to_svg()
             s.wirelinecap
           local cap = row_cap ~= nil and
             string.format(' stroke-linecap="%s"', row_cap) or ""
+          local row_join = s.wirelinejoins and s.wirelinejoins[r] or
+            s.wirelinejoin
+          local join = row_join ~= nil and row_join ~= "miter" and
+            string.format(' stroke-linejoin="%s"', row_join) or ""
           for c = 1, s.cols - 1 do
             local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
             local x2,y2 = project(s.x[r][c+1], s.y[r][c+1], s.z[r][c+1])
-            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',x1,y1,x2,y2,color,util.fmt(width),dash,opacity,cap))
+            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',x1,y1,x2,y2,color,util.fmt(width),dash,opacity,cap,join))
           end
         end
       end
@@ -1218,10 +1263,14 @@ function Axes3D:to_svg()
             s.collinecap
           local cap = col_cap ~= nil and
             string.format(' stroke-linecap="%s"', col_cap) or ""
+          local col_join = s.collinejoins and s.collinejoins[c] or
+            s.collinejoin
+          local join = col_join ~= nil and col_join ~= "miter" and
+            string.format(' stroke-linejoin="%s"', col_join) or ""
           for r = 1, s.rows - 1 do
             local x1,y1 = project(s.x[r][c], s.y[r][c], s.z[r][c])
             local x2,y2 = project(s.x[r+1][c], s.y[r+1][c], s.z[r+1][c])
-            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',x1,y1,x2,y2,color,util.fmt(width),dash,opacity,cap))
+            add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',x1,y1,x2,y2,color,util.fmt(width),dash,opacity,cap,join))
           end
         end
       end
@@ -1270,7 +1319,9 @@ function Axes3D:to_svg()
           elseif linestyle == "dotted" then dash = ' stroke-dasharray="1.5 3"' end
           local cap = s.linecap ~= nil and s.linecap ~= "butt" and
             string.format(' stroke-linecap="%s"', s.linecap) or ""
-          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',qx,qy,px,py,color,util.fmt(width),dash,opacity,cap))
+          local join = s.linejoin ~= nil and s.linejoin ~= "miter" and
+            string.format(' stroke-linejoin="%s"', s.linejoin) or ""
+          add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',qx,qy,px,py,color,util.fmt(width),dash,opacity,cap,join))
         end
         if s.markers ~= nil or s.marker ~= nil then
           local marker_alpha = s.markerfillalphas and
@@ -1502,7 +1553,7 @@ function Axes3D:to_scene()
     local copy = { kind = item.kind, color = item.color, label = item.label,
       style = item.style, linewidth = item.linewidth, markersize = item.markersize,
       markersizes = item.markersizes, linestyle = item.linestyle,
-      linecap = item.linecap,
+      linecap = item.linecap, linejoin = item.linejoin,
       marker = item.marker, markerfacecolor = item.markerfacecolor,
       markerfillalpha = item.markerfillalpha or 1,
       markeralpha = item.markeralpha or 1,
@@ -1572,6 +1623,12 @@ function Axes3D:to_scene()
         copy1d(item.wirelinecaps) or nil
       copy.collinecaps = item.collinecaps and
         copy1d(item.collinecaps) or nil
+      copy.wirelinejoin = item.wirelinejoin
+      copy.collinejoin = item.collinejoin
+      copy.wirelinejoins = item.wirelinejoins and
+        copy1d(item.wirelinejoins) or nil
+      copy.collinejoins = item.collinejoins and
+        copy1d(item.collinejoins) or nil
     else
       copy.x = copy1d(item.x); copy.y = copy1d(item.y); copy.z = copy1d(item.z)
     end

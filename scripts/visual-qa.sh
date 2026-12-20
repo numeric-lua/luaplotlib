@@ -696,7 +696,11 @@ grep -q 'class="series series-surface"' "$AXES3D" ||
 grep -q '<line[^>]*stroke-linecap="round"' "$AXES3D" ||
   fail "$AXES3D should round 3-D line caps"
 grep -q '<line[^>]*stroke-linecap="square"' "$AXES3D" ||
-  fail "$AXES3D should square surface column caps"grep -q 'stroke-width="1.1"' "$AXES3D" ||
+  fail "$AXES3D should square surface column caps"
+grep -q '<line[^>]*stroke-linejoin="bevel"' "$AXES3D" ||
+  fail "$AXES3D should bevel 3-D line joins"
+grep -q '<line[^>]*stroke-linejoin="round"' "$AXES3D" ||
+  fail "$AXES3D should round surface column joins"grep -q 'stroke-width="1.1"' "$AXES3D" ||
   fail "$AXES3D should use the configured scalar surface wire width"
 grep -q 'class="series series-surface"[^>]*data-showcols="true"' "$AXES3D" ||
   fail "$AXES3D should show surface column wires"

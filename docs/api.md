@@ -2621,7 +2621,7 @@ and radial labels, with per-axis color/alpha/line-style overrides through
 limits; larger values zoom out. `opts.box_aspect` is a three-element table of
 positive x/y/z scale factors. `opts.nticks` (2–10, default `5`) controls the
 tick count on all axes, and `opts.showbox = false` hides the box and ticks.
-`plot` accepts `linewidth`/`linestyle`/`linecap` plus per-point `colors`, `linewidths`,
+`plot` accepts `linewidth`/`linestyle`/`linecap`/`linejoin` plus per-point `colors`, `linewidths`,
 `linestyles`, `alpha`, `marker`, `markers`, `markersize`, `sizes`,
 `markerfacecolor`, `markerfacecolors`, `markerfillalpha`, `markerfillalphas`,
 `markeralpha`, `markeralphas`, `markeredgecolor`, `markeredgecolors`,
@@ -2646,21 +2646,25 @@ controls:
 | `wirealpha` | number in [0, 1] | `alpha` |
 | `wirelinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `wirelinecap` | `"round"`, `"butt"`, or `"square"` | SVG default |
+| `wirelinejoin` | `"miter"`, `"round"`, or `"bevel"` | SVG default |
 | `colcolor` | color string | series color |
 | `colwidth` | number ≥ 0 | `linewidth` |
 | `colalpha` | number in [0, 1] | `alpha` |
 | `collinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `collinecap` | `"round"`, `"butt"`, or `"square"` | SVG default |
+| `collinejoin` | `"miter"`, `"round"`, or `"bevel"` | SVG default |
 | `wirecolors` | one color per row | series color |
 | `wirewidths` | one non-negative number per row | `linewidth` |
 | `wirealphas` | one number in [0, 1] per row | `alpha` |
 | `wirelinestyles` | `"solid"`, `"dashed"`, or `"dotted"` per row | `"solid"` |
 | `wirelinecaps` | one cap style per row | `wirelinecap` |
+| `wirelinejoins` | one join style per row | `wirelinejoin` |
 | `colcolors` | one color per column | series color |
 | `colwidths` | one non-negative number per column | `linewidth` |
 | `colalphas` | one number in [0, 1] per column | `alpha` |
 | `collinestyles` | `"solid"`, `"dashed"`, or `"dotted"` per column | `"solid"` |
 | `collinecaps` | one cap style per column | `collinecap` |
+| `collinejoins` | one join style per column | `collinejoin` |
 
 Scalar `wirecolor`/`wirewidth`/`wirealpha`/`wirelinestyle` and
 `colcolor`/`colwidth`/`colalpha`/`collinestyle` provide fallbacks before the

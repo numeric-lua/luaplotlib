@@ -89,8 +89,10 @@ fig:surface(xs, ys, zs, {
   color = "#94a3b8", linewidth = 0.8, alpha = 0.65,
   wirecolor = "#b91c1c", wirewidth = 1.1,
   wirealpha = 0.55, wirelinestyle = "dashed", wirelinecap = "round",
+  wirelinejoin = "bevel",
   colcolor = "#0f766e", colwidth = 1.4, colalpha = 0.75,
   collinestyle = "dotted", collinecap = "square",
+  collinejoin = "round",
 })
 
 local hx, hy, hz = {}, {}, {}
@@ -116,6 +118,7 @@ end
 fig:plot(hx, hy, hz, {
   colors = colors, linewidths = widths,
   linestyles = styles, alpha = alphas, linecap = "round",
+  linejoin = "bevel",
   marker = "circle", markerfacecolor = "#fca5a5",
   markerfillalpha = 0.4,
   markeredgecolor = "#7f1d1d",

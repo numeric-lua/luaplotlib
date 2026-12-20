@@ -1443,6 +1443,7 @@ fig:surface(x, y, z, {
   showrows = true, showcols = false,
   wirecolor = "#b91c1c", wirewidth = 1.1,
   wirealpha = 0.55, wirelinestyle = "dashed", wirelinecap = "round",
+  wirelinejoin = "bevel",
   colcolor = "#0f766e", colwidth = 1.4, colalpha = 0.75,
   collinestyle = "dotted",
   wirecolors = per_row_colors, wirewidths = per_row_widths,
@@ -1453,8 +1454,9 @@ fig:surface(x, y, z, {
 ```
 
 `showrows`/`showcols` toggle the two wire directions. Scalar `wirecolor`,
-`wirewidth`, `wirealpha`, `wirelinestyle`, `wirelinecap`,
+`wirewidth`, `wirealpha`, `wirelinestyle`, `wirelinecap`, `wirelinejoin`,
 `colcolor`, `colwidth`, `colalpha`, `collinestyle`, `collinecap`,
+`collinejoin`,
 and `collinestyle` provide fallbacks
 before the per-row/per-column arrays; colors default to the series color and
 widths to `linewidth`. The row and column arrays must match the surface

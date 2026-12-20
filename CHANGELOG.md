@@ -198,6 +198,8 @@
   `tickcapstyle`/`tickcapstyles`; tick lines honor `tickalpha`/`tickalphas`.
 - `figure3d` `plot` accepts `linecap`; `surface`/`mesh` accept
   `wirelinecap`/`wirelinecaps` and `collinecap`/`collinecaps`.
+- `figure3d` `plot` accepts `linejoin`; `surface`/`mesh` accept
+  `wirelinejoin`/`wirelinejoins` and `collinejoin`/`collinejoins`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
