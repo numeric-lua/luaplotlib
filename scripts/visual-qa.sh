@@ -105,7 +105,9 @@ grep -q 'class="polar-contour-line"[^>]*stroke-dasharray="6 4"' "$CONTOUR" ||
 grep -q 'class="polar-contour-line"[^>]*stroke-dasharray="1.5 3"' "$CONTOUR" ||
   fail "$CONTOUR should draw dotted contour levels"
 grep -q 'class="polar-contour-line"[^>]*stroke-linecap="butt" stroke-linejoin="bevel"' "$CONTOUR" ||
-  fail "$CONTOUR should style contour caps and joins"[ "$rotated_count" -eq "$label_count" ] ||
+  fail "$CONTOUR should style contour caps and joins"
+grep -q 'class="polar-contour-line"[^>]*stroke-linecap="square" stroke-linejoin="bevel"' "$CONTOUR" ||
+  fail "$CONTOUR should vary contour caps and joins per level"[ "$rotated_count" -eq "$label_count" ] ||
   fail "$CONTOUR has $label_count contour labels but only $rotated_count are rotated"
 
 level_count=$(grep -o 'data-levels="[0-9]*"' "$CONTOUR" | head -1 |
@@ -372,7 +374,10 @@ STREAM_STYLES=examples/output/polar-streamplot-styles.svg
 STREAM_CLIP=examples/output/polar-streamplot-clip.svg
 grep -q 'class="polar-stream-arrow"[^>]*fill="#7c2d12" fill-opacity="0.8" stroke="#0f172a" stroke-width="1.5" stroke-opacity="0.8"' "$STREAM_STYLES" ||
   fail "$STREAM_STYLES should style arrows independently"
-
+grep -q 'class="polar-streamline-path"[^>]*stroke-linecap="butt" stroke-linejoin="bevel"' "$STREAM_STYLES" ||
+  fail "$STREAM_STYLES should style streamline caps and joins"
+grep -q 'class="polar-stream-arrow"[^>]*stroke-linejoin="round"' "$STREAM_STYLES" ||
+  fail "$STREAM_STYLES should join arrowheads"
 # Every streamline and arrow vertex must lie inside the frame circle.  The
 # renderer projects clipped arrow triangles back onto the circle, so exported
 # coordinates stay inside even when the glyph would have crossed the frame.

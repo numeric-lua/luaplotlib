@@ -1440,9 +1440,10 @@ local function render_streamplot(series, figure, cfg, geom, buf)
           point_index == 1 and "M" or "L", util.fmt(x), util.fmt(y))
       end
       buf[#buf + 1] = string.format(
-        '    <path class="polar-streamline-path" d="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"%s%s/>',
+        '    <path class="polar-streamline-path" d="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="%s" stroke-linejoin="%s"%s%s/>',
         table.concat(commands, " "), style.color,
-        util.fmt(style.linewidth), dash, stroke_opacity)
+        util.fmt(style.linewidth), style.linecap or "round",
+        style.linejoin or "round", dash, stroke_opacity)
     end
     local arrow_alpha = style.arrowalpha or style.alpha or 1
     local arrow_fill = arrow_alpha < 1 and
@@ -1451,8 +1452,12 @@ local function render_streamplot(series, figure, cfg, geom, buf)
     if style.headedgecolor ~= nil and (style.headedgewidth or 1) > 0 then
       local edge_opacity = arrow_alpha < 1 and
         string.format(' stroke-opacity="%s"', util.fmt(arrow_alpha)) or ""
-      arrow_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-        style.headedgecolor, util.fmt(style.headedgewidth or 1), edge_opacity)
+      local head_join = style.headlinejoin ~= nil and
+        style.headlinejoin ~= "miter" and
+        string.format(' stroke-linejoin="%s"', style.headlinejoin) or ""
+      arrow_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
+        style.headedgecolor, util.fmt(style.headedgewidth or 1), edge_opacity,
+        head_join)
     end
     for arrow_index, arrow in ipairs(arrows) do
       local geometry = geometries[arrow_index]
@@ -1758,8 +1763,10 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
         local x, y = contour_position(figure, cfg, geom, contour, u, v)
         points[#points + 1] = util.fmt(x) .. " " .. util.fmt(y)
       end
-      local level_cap = style.linecap or "round"
-      local level_join = style.linejoin or "round"
+      local level_cap = style.linecaps and style.linecaps[level_index] or
+        style.linecap or "round"
+      local level_join = style.linejoins and style.linejoins[level_index] or
+        style.linejoin or "round"
       buf[#buf + 1] = string.format(
         '    <path class="polar-contour-line" d="M %s L %s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="%s" stroke-linejoin="%s"%s%s/>',
         points[1], table.concat(points, " L ", 2), level_color,
@@ -3701,6 +3708,8 @@ local function copy_style(style)
     linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     linejoin = style.linejoin,
     linecap = style.linecap,
+    linejoins = style.linejoins and copy_array(style.linejoins) or nil,
+    linecaps = style.linecaps and copy_array(style.linecaps) or nil,
     edgealphas = style.edgealphas and copy_array(style.edgealphas) or nil,
     edgealpha = style.edgealpha,
     markerangles = style.markerangles and copy_array(style.markerangles) or nil,

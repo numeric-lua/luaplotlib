@@ -171,6 +171,8 @@ local function copy_style(style)
     linestyle = style.linestyle,
     linejoin = style.linejoin,
     linecap = style.linecap,
+    linejoins = style.linejoins and copy_array(style.linejoins) or nil,
+    linecaps = style.linecaps and copy_array(style.linecaps) or nil,
     corner = style.corner,
     markevery = style.markevery and copy_array(style.markevery) or nil,
     markerfacecolor = style.markerfacecolor,

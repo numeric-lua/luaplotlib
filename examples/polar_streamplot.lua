@@ -87,6 +87,7 @@ styled:polar_streamplot(theta, r, u, v, {
   arrow_fraction = 0.65,
   arrowcolor = "#7c2d12", arrowalpha = 0.8, headwidth = 0.8,
   headedgecolor = "#0f172a", headedgewidth = 1.5,
+  linecap = "butt", linejoin = "bevel", headlinejoin = "round",
 })
 styled:title("luaplotlib: dashed streamlines")
 styled:legend({ loc = "best" })

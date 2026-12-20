@@ -63,6 +63,8 @@ fig:polar_contour(values, {
   linewidth = { 1.0, 1.4, 2.0, 2.6 },
   linestyle = { "solid", "dashed", "dotted", "solid" },
   linecap = "butt", linejoin = "bevel",
+  linecaps = { "round", "butt", "square", "round" },
+  linejoins = { "miter", "bevel", "bevel", "round" },
   labels = true,
   label_fontsize = 11, label_color = "#7c2d12",
   label_format = "%.2f", label_weight = "bold",

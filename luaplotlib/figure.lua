@@ -217,6 +217,8 @@ local POLAR_STREAMPLOT_OPTIONS = {
   label = true,
   linewidth = true,
   linestyle = true,
+  linecap = true,
+  linejoin = true,
   alpha = true,
   density = true,
   step = true,
@@ -264,6 +266,8 @@ local POLAR_CONTOUR_OPTIONS = {
   linestyle = true,
   linecap = true,
   linejoin = true,
+  linecaps = true,
+  linejoins = true,
   alpha = true,
   label = true,
   labels = true,
@@ -846,6 +850,8 @@ local CONTOUR_OPTIONS = {
   linestyle = true,
   linecap = true,
   linejoin = true,
+  linecaps = true,
+  linejoins = true,
   x = true,
   y = true,
 }
@@ -3558,10 +3564,26 @@ function Figure:polar_streamplot(theta, r, u, v, opts)
     fail("polar streamplot linestyle must be one of solid, dashed, dotted, " ..
       "or none")
   end
+  local linecap = opts.linecap or "round"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("polar streamplot linecap must be round, butt, or square")
+  end
+  local linejoin = opts.linejoin or "round"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail("polar streamplot linejoin must be miter, round, or bevel")
+  end
+  local headlinejoin = opts.headlinejoin or "miter"
+  if headlinejoin ~= "miter" and headlinejoin ~= "round" and
+      headlinejoin ~= "bevel" then
+    fail("polar streamplot headlinejoin must be miter, round, or bevel")
+  end
 
   local style = checked_style(self, opts, "polar streamplot")
   style.linewidth = linewidth
   style.linestyle = linestyle
+  style.linecap = linecap
+  style.linejoin = linejoin
+  style.headlinejoin = headlinejoin
   style.head = head
   style.arrowcolor = arrowcolor
   style.arrowalpha = arrowalpha
@@ -3776,6 +3798,38 @@ function Figure:polar_contour(values, opts)
   if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
     fail("polar contour linejoin must be miter, round, or bevel")
   end
+  local linecaps
+  if opts.linecaps ~= nil then
+    if type(opts.linecaps) ~= "table" or
+        #opts.linecaps ~= #checked_levels then
+      fail("polar contour linecaps must match the number of levels")
+    end
+    linecaps = {}
+    for index = 1, #opts.linecaps do
+      local value = opts.linecaps[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail("polar contour linecaps[" .. index .. "] must be round, butt, or square")
+      end
+      linecaps[index] = value
+    end
+    linecap = linecaps[1]
+  end
+  local linejoins
+  if opts.linejoins ~= nil then
+    if type(opts.linejoins) ~= "table" or
+        #opts.linejoins ~= #checked_levels then
+      fail("polar contour linejoins must match the number of levels")
+    end
+    linejoins = {}
+    for index = 1, #opts.linejoins do
+      local value = opts.linejoins[index]
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail("polar contour linejoins[" .. index .. "] must be miter, round, or bevel")
+      end
+      linejoins[index] = value
+    end
+    linejoin = linejoins[1]
+  end
   local alpha = 1
   if opts.alpha ~= nil then
     alpha = util.check_alpha(opts.alpha, "polar contour alpha")
@@ -3970,6 +4024,8 @@ function Figure:polar_contour(values, opts)
       linestyle = linestyle,
       linecap = linecap,
       linejoin = linejoin,
+      linecaps = linecaps,
+      linejoins = linejoins,
       alpha = alpha,
     },
   }
@@ -8996,6 +9052,36 @@ function Figure:contour(values, opts)
   if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
     fail("contour linejoin must be miter, round, or bevel")
   end
+  local linecaps
+  if opts.linecaps ~= nil then
+    if type(opts.linecaps) ~= "table" or #opts.linecaps ~= #levels then
+      fail("contour linecaps must have one entry per level")
+    end
+    linecaps = {}
+    for index = 1, #opts.linecaps do
+      local value = opts.linecaps[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail("contour linecaps[" .. index .. "] must be round, butt, or square")
+      end
+      linecaps[index] = value
+    end
+    linecap = linecaps[1]
+  end
+  local linejoins
+  if opts.linejoins ~= nil then
+    if type(opts.linejoins) ~= "table" or #opts.linejoins ~= #levels then
+      fail("contour linejoins must have one entry per level")
+    end
+    linejoins = {}
+    for index = 1, #opts.linejoins do
+      local value = opts.linejoins[index]
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail("contour linejoins[" .. index .. "] must be miter, round, or bevel")
+      end
+      linejoins[index] = value
+    end
+    linejoin = linejoins[1]
+  end
   if opts.labels ~= nil then util.check_boolean(opts.labels, "contour labels") end
   local label_fontsize = 10
   if opts.label_fontsize ~= nil then
@@ -9197,7 +9283,8 @@ function Figure:contour(values, opts)
         label = opts.label,
         linewidth = linewidths and linewidths[level_index] or linewidth,
         linestyle = linestyles and linestyles[level_index] or linestyle,
-        linecap = linecap, linejoin = linejoin,
+        linecap = linecaps and linecaps[level_index] or linecap,
+        linejoin = linejoins and linejoins[level_index] or linejoin,
         alpha = level_alphas and level_alphas[level_index] or alpha },
     }
   end

@@ -192,6 +192,8 @@
   annotation arrows accept `headlinejoin`.
 - `fig:contour`/`fig:polar_contour` accept `linecap` and `linejoin`;
   `fig:pie`/`fig:donut` accept per-slice `shadow_linejoins`.
+- `fig:contour`/`fig:polar_contour` accept per-level `linecaps`/`linejoins`;
+  `fig:polar_streamplot` accepts `linecap`, `linejoin`, and `headlinejoin`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

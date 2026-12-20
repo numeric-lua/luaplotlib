@@ -425,6 +425,8 @@ line/scatter/bar/error-bar series.
 | `linestyle` | style or one style per level | `"solid"` |
 | `linecap` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"round"` |
+| `linecaps` | one cap style per level | `linecap` |
+| `linejoins` | one join style per level | `linejoin` |
 | `alpha` | number in [0, 1] | `1` |
 | `labels` | boolean | `false` |
 | `label_fontsize` | number > 0 | `10` |
@@ -480,6 +482,8 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 | `1.5` |
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"round"` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"round"` |
 | `marker` | marker name, `true`, or `false` | `"circle"` |
 | `markersize` | number > 0 or per-point array | `4` |
 | `markerfacecolor` | color string or per-point array | series color |
@@ -617,6 +621,7 @@ would retrace earlier coverage.
 | `headwidth` | number ≥ 0, relative to `head` | `0.45` |
 | `headedgecolor` | color string | no outline |
 | `headedgewidth` | number ≥ 0 | `1` |
+| `headlinejoin` | `"miter"`, `"round"`, or `"bevel"` for arrowheads | `"miter"` |
 | `color` | color string | next palette color |
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 | `1.5` |
@@ -1511,7 +1516,8 @@ box. `labelalpha`, `label_halo_color`, `label_halo_width`, and
 fallbacks. `colors` and `alphas` also accept one value per level;
 `linewidth` and `linestyle` also accept one value per level, and
 `opts.linestyle` uses the shared line styles. `linecap` and `linejoin` style
-contour strokes (Cartesian defaults butt/miter). Scenes export the resolved
+contour strokes (Cartesian defaults butt/miter); `linecaps`/`linejoins` accept
+one value per level. Scenes export the resolved
 per-level style and label halo fields.
 
 ### `fig:bar(labels_or_x, values, opts)`

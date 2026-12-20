@@ -1932,6 +1932,7 @@ fig:polar_streamplot(theta_grid, r_grid, {
   label = "streamlines", density = 0.8, arrow_fraction = 0.6,
   arrowcolor = "#7c2d12", arrowalpha = 0.8, headwidth = 0.8,
   headedgecolor = "#0f172a", headedgewidth = 1.5,
+  linecap = "butt", linejoin = "bevel", headlinejoin = "round",
 })
 ```
 
