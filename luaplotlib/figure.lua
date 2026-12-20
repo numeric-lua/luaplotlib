@@ -372,6 +372,7 @@ local HIST2D_OPTIONS = {
   alpha = true,
   edgecolor = true,
   edgealpha = true,
+  linejoin = true,
   linewidth = true,
   show_empty = true,
   label = true,
@@ -622,12 +623,15 @@ local PIE_OPTIONS = {
   shadow_offsets = true,
   shadow_edgecolor = true,
   shadow_edgewidth = true,
+  shadow_linejoin = true,
   shadow_edgealpha = true,
   shadow_edgecolors = true,
   shadow_edgewidths = true,
   shadow_edgealphas = true,
   edgecolor = true,
   edgecolors = true,
+  linejoin = true,
+  linejoins = true,
   linewidth = true,
   hatch = true,
   labelsize = true,
@@ -851,6 +855,7 @@ local HEXBIN_OPTIONS = {
   alpha = true,
   edgecolor = true,
   edgealpha = true,
+  linejoin = true,
   linewidth = true,
   label = true,
 }
@@ -5210,6 +5215,11 @@ function Figure:hist2d(x, y, opts)
   if opts.edgealpha ~= nil then
     style.edgealpha = util.check_alpha(opts.edgealpha, "hist2d edgealpha")
   end
+  style.linejoin = opts.linejoin or "miter"
+  if style.linejoin ~= "miter" and style.linejoin ~= "round" and
+      style.linejoin ~= "bevel" then
+    fail("hist2d linejoin must be miter, round, or bevel")
+  end
   if colorbar then self._colorbar = true end
 
   self._series[#self._series + 1] = {
@@ -5429,6 +5439,11 @@ function Figure:hexbin(x, y, opts)
   end
   if opts.edgealpha ~= nil then
     style.edgealpha = util.check_alpha(opts.edgealpha, "hexbin edgealpha")
+  end
+  style.linejoin = opts.linejoin or "miter"
+  if style.linejoin ~= "miter" and style.linejoin ~= "round" and
+      style.linejoin ~= "bevel" then
+    fail("hexbin linejoin must be miter, round, or bevel")
   end
 
   self._colorbar = colorbar
@@ -7870,6 +7885,22 @@ function Figure:pie(values, opts)
   if opts.edgealpha ~= nil then
     edgealpha = util.check_alpha(opts.edgealpha, "pie edgealpha")
   end
+  local linejoin = opts.linejoin or "miter"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail("pie linejoin must be miter, round, or bevel")
+  end
+  local linejoins = pie_halo_array(opts.linejoins, "linejoins",
+    function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
+  local shadow_linejoin = opts.shadow_linejoin or "miter"
+  if shadow_linejoin ~= "miter" and shadow_linejoin ~= "round" and
+      shadow_linejoin ~= "bevel" then
+    fail("pie shadow_linejoin must be miter, round, or bevel")
+  end
   local function alpha_array(value, name)
     if value == nil then return nil end
     if type(value) ~= "table" or #value ~= #values_v then
@@ -8091,6 +8122,7 @@ function Figure:pie(values, opts)
     shadow_offsets = shadow_offsets,
     shadow_edgecolor = shadow_edgecolor, shadow_edgewidth = shadow_edgewidth,
     shadow_edgealpha = shadow_edgealpha,
+    shadow_linejoin = shadow_linejoin,
     shadow_edgecolors = shadow_edgecolors,
     shadow_edgewidths = shadow_edgewidths,
     shadow_edgealphas = shadow_edgealphas,
@@ -8154,6 +8186,7 @@ function Figure:pie(values, opts)
     pctalpha = pctalpha, pctfontstyle = pctfontstyle,
     pctalphas = pctalphas, pctfontstyles = pctfontstyles,
     edgealpha = edgealpha, edgealphas = edgealphas,
+    linejoin = linejoin, linejoins = linejoins,
     labeldistance = labeldistance, labeldistances = labeldistances,
     pctdistance = pctdistance, pctdistances = pctdistances,
     leader_color = leader_color, leader_colors = leader_colors,
@@ -11964,6 +11997,7 @@ end
 
 local REFERENCE_OPTIONS = {
   color = true, linewidth = true, linestyle = true, alpha = true, label = true,
+  capstyle = true,
 }
 
 local function reference_style(figure, opts, name, extra_options)
@@ -11982,6 +12016,13 @@ local function reference_style(figure, opts, name, extra_options)
   style.linestyle = opts.linestyle or "dashed"
   if not LINESTYLES[style.linestyle] then
     fail(name .. " linestyle must be one of solid, dashed, dotted, or none")
+  end
+  if opts.capstyle ~= nil then
+    if opts.capstyle ~= "round" and opts.capstyle ~= "butt" and
+        opts.capstyle ~= "square" then
+      fail(name .. " capstyle must be round, butt, or square")
+    end
+    style.capstyle = opts.capstyle
   end
   return style
 end

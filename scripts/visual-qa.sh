@@ -1528,6 +1528,10 @@ grep -q 'class="span axhspan"[^>]*stroke="#b45309" stroke-width="2" stroke-opaci
   fail "$CONTROLS should outline its horizontal span"
 grep -q 'class="span axvspan"[^>]*stroke="#047857" stroke-width="2.5" stroke-opacity="0.6" stroke-linejoin="bevel" stroke-dasharray="2 3"' "$CONTROLS" ||
   fail "$CONTROLS should outline its vertical span"
+grep -q 'class="reference"[^>]*stroke-linecap="round"' "$CONTROLS" ||
+  fail "$CONTROLS should cap reference lines"
+grep -q 'class="reference"[^>]*stroke-linecap="square"' "$CONTROLS" ||
+  fail "$CONTROLS should vary reference caps"
 grep -q 'class="series series-axhline" data-xmin="0.06" data-xmax="0.4"' \
   "$CONTROLS" || fail "$CONTROLS has no fractional axhline span"
 grep -q 'class="series series-axvline" data-ymin="0.18" data-ymax="0.82"' \
@@ -1739,6 +1743,8 @@ hexbin_sum=$(grep -o 'class="hexbin-cell"[^>]*data-count="[0-9]*"' "$HEXBIN" |
   fail "$HEXBIN cell counts do not fit its input point count"
 grep -q 'class="hexbin-cell"[^>]*stroke-opacity="0.55"' "$HEXBIN" ||
   fail "$HEXBIN should fade cell outlines"
+grep -q 'class="hexbin-cell"[^>]*stroke-linejoin="round"' "$HEXBIN" ||
+  fail "$HEXBIN should join cell outlines"
 grep -q 'class="colorbar hexbin-colorbar"' "$HEXBIN" ||
   fail "$HEXBIN has no count colorbar"
 grep -q 'class="series series-hexbin"[^>]*data-norm="log"' "$HEXBIN" ||
@@ -1847,6 +1853,8 @@ hist2d_sum=$(grep -o 'class="hist2d-cell"[^>]*data-count="[0-9]*"' "$HIST2D" |
   fail "$HIST2D cell counts sum to $hist2d_sum, expected $hist2d_inside"
 grep -q 'class="hist2d-cell"[^>]*stroke-opacity="0.55"' "$HIST2D" ||
   fail "$HIST2D should fade cell outlines"
+grep -q 'class="hist2d-cell"[^>]*stroke-linejoin="round"' "$HIST2D" ||
+  fail "$HIST2D should join cell outlines"
 grep -q 'class="colorbar hist2d-colorbar"' "$HIST2D" ||
   fail "$HIST2D has no hist2d colorbar"
 hist2d_ticks=$(grep -o 'data-ticks="[0-9]*"' "$HIST2D" | head -1 |
@@ -2357,6 +2365,10 @@ grep -q 'class="pie-label-background"[^>]*stroke-linejoin="bevel"' "$PIE_EXPLODE
   fail "$PIE_EXPLODE should join label boxes"
 grep -q 'class="pie-percent-background"[^>]*stroke-linejoin="bevel"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should join percent boxes"
+grep -q 'class="pie-slice"[^>]*stroke-linejoin="bevel"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should join slice outlines"
+grep -q 'class="pie-shadow"[^>]*stroke-linejoin="round"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should join shadow outlines"
 grep -q 'class="pie-label-line"[^>]*stroke-linecap="square"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should vary leader caps"
 pie_halo_widths=$(grep -o 'class="pie-label"[^>]*stroke-width="[^"]*"' "$PIE_EXPLODE" |

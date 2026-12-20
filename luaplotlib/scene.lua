@@ -712,6 +712,7 @@ function M.from_figure(figure)
       shadow_edgecolor = figure._pie.shadow_edgecolor,
       shadow_edgewidth = figure._pie.shadow_edgewidth or 0,
       shadow_edgealpha = figure._pie.shadow_edgealpha or 1,
+      shadow_linejoin = figure._pie.shadow_linejoin or "miter",
       shadow_edgecolors = figure._pie.shadow_edgecolors and
         copy_array(figure._pie.shadow_edgecolors) or nil,
       shadow_edgewidths = figure._pie.shadow_edgewidths and
@@ -830,6 +831,9 @@ function M.from_figure(figure)
       edgealpha = figure._pie.edgealpha or 1,
       edgealphas = figure._pie.edgealphas and
         copy_array(figure._pie.edgealphas) or nil,
+      linejoin = figure._pie.linejoin or "miter",
+      linejoins = figure._pie.linejoins and
+        copy_array(figure._pie.linejoins) or nil,
       counterclock = figure._pie.counterclock and true or false,
       alphas = figure._pie.alphas and copy_array(figure._pie.alphas) or nil,
       labeldistance = figure._pie.labeldistance or 1.08,

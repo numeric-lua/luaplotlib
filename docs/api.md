@@ -133,6 +133,7 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `shadow_edgecolor` | color string | no outline |
 | `shadow_edgewidth` | number ≥ 0 | `0` |
 | `shadow_edgealpha` | number in [0, 1] | `1` |
+| `shadow_linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `shadow_edgecolors` | one outline color per slice | `shadow_edgecolor` |
 | `shadow_edgewidths` | one outline width per slice | `0` |
 | `alpha` | number or one value per slice in [0, 1] | `1` |
@@ -141,6 +142,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `linewidth` | number ≥ 0 or one value per slice | `1.5` |
 | `edgealpha` | number in [0, 1] | `1` |
 | `edgealphas` | one opacity per slice | `edgealpha` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `linejoins` | per-slice wedge line joins | `linejoin` |
 | `hatch` | hatch string or one per slice | none |
 | `labelsize` | number > 0 or one per slice | `12` |
 | `labelcolor` | color string or one per slice | `#222222` |
@@ -977,6 +980,7 @@ the shared heat palette.
 | `colorbar_tick_values` | non-empty numeric table | uniform ticks |
 | `edgecolor` | color string | `#ffffff` |
 | `edgealpha` | number in [0, 1] | `1` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `linewidth` | number ≥ 0 | `0.5` |
 | `show_empty` | boolean | `false` |
 | `color`, `label`, `alpha` | normal series style | palette/`1` |
@@ -1022,6 +1026,7 @@ by its point count.
 | `colorbar_tick_values` | non-empty numeric table | uniform ticks |
 | `edgecolor` | color string | `#ffffff` |
 | `edgealpha` | number in [0, 1] | `1` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `linewidth` | number ≥ 0 | `0.5` |
 | `color`, `label`, `alpha` | normal series style | palette/`1` |
 
@@ -1663,7 +1668,7 @@ both axes, `semilogx` sets x, and `semilogy` sets y.
 
 Draw a horizontal or vertical reference line in data coordinates. Options:
 `color`, `linewidth`, `linestyle` (`solid`, `dashed`, `dotted`, `none`),
-`alpha`, and `label`. A horizontal line extends the y range; a vertical line
+`capstyle` (`round`, `butt`, or `square`), `alpha`, and `label`. A horizontal line extends the y range; a vertical line
 extends the x range. `axhline` also accepts `xmin`/`xmax` and `axvline` accepts
 `ymin`/`ymax` as axes-fraction endpoints in `[0, 1]` (defaults `0` and `1`).
 The fractions only change the visible screen span; they do not change the data

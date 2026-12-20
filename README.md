@@ -1660,7 +1660,7 @@ fig:pie(values, {
   shadow_color = "#334155", shadow_alpha = 0.25,
   shadow_dx = 6, shadow_dy = 6,
   shadow_edgecolor = "#020617", shadow_edgewidth = 1,
-  shadow_edgealpha = 0.6,
+  shadow_edgealpha = 0.6, shadow_linejoin = "round",
   shadow_colors = per_slice_shadow_colors,
   shadow_alphas = per_slice_shadow_alphas,
   shadow_offsets = per_slice_shadow_offsets,

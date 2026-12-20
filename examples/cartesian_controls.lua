@@ -74,7 +74,7 @@ fig:axhline(0.75, {
   xmin = 0.06,
   xmax = 0.40,
   color = "#d62728",
-  linewidth = 1.6,
+  linewidth = 1.6, capstyle = "round",
   label = "partial target",
 })
 fig:axvline(4.2, {
@@ -82,7 +82,7 @@ fig:axvline(4.2, {
   ymax = 0.82,
   color = "#9467bd",
   linewidth = 1.6,
-  linestyle = "dotted",
+  linestyle = "dotted", capstyle = "square",
   label = "phase marker",
 })
 fig:title("luaplotlib: Cartesian controls")

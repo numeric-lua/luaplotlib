@@ -50,7 +50,7 @@ fig:hexbin(x, y, {
   colorbar_label = "points per cell",
   colorbar_ticks = 5,
   norm = "log",
-  edgecolor = "#ffffff", edgealpha = 0.55,
+  edgecolor = "#ffffff", edgealpha = 0.55, linejoin = "round",
   linewidth = 0.6,
   alpha = 0.95,
 })

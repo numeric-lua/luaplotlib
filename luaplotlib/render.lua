@@ -1136,6 +1136,8 @@ local function render_reference(series, map_x, map_y, geom, buf)
   elseif style.linestyle == "dotted" then dash = ' stroke-dasharray="1.5 3"' end
   local opacity = style.alpha < 1 and
     string.format(' stroke-opacity="%s"', util.fmt(style.alpha)) or ""
+  local cap = style.capstyle ~= nil and
+    string.format(' stroke-linecap="%s"', style.capstyle) or ""
   local label = style.label and
     string.format(' data-label="%s"', attribute(style.label)) or ""
   if series.kind == "axhline" then
@@ -1148,9 +1150,9 @@ local function render_reference(series, map_x, map_y, geom, buf)
       '  <g class="series series-%s" data-xmin="%s" data-xmax="%s"%s>',
       series.kind, util.fmt(xmin), util.fmt(xmax), label)
     buf[#buf + 1] = string.format(
-      '   <line class="reference" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
+      '   <line class="reference" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
       util.fmt(x1), util.fmt(y), util.fmt(x2), util.fmt(y),
-      style.color, util.fmt(style.linewidth), dash, opacity)
+      style.color, util.fmt(style.linewidth), dash, opacity, cap)
   else
     local ymin = series.ymin or 0
     local ymax = series.ymax or 1
@@ -1161,9 +1163,9 @@ local function render_reference(series, map_x, map_y, geom, buf)
       '  <g class="series series-%s" data-ymin="%s" data-ymax="%s"%s>',
       series.kind, util.fmt(ymin), util.fmt(ymax), label)
     buf[#buf + 1] = string.format(
-      '   <line class="reference" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
+      '   <line class="reference" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
       util.fmt(x), util.fmt(y1), util.fmt(x), util.fmt(y2),
-      style.color, util.fmt(style.linewidth), dash, opacity)
+      style.color, util.fmt(style.linewidth), dash, opacity, cap)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -1228,10 +1230,12 @@ local function render_axline(series, map_x, map_y, geom, buf)
     util.fmt(series.x1), util.fmt(series.y1), util.fmt(series.x2),
     util.fmt(series.y2), clipped and "true" or "false", label)
   if style.linestyle ~= "none" then
+    local cap = style.capstyle ~= nil and
+      string.format(' stroke-linecap="%s"', style.capstyle) or ""
     buf[#buf + 1] = string.format(
-      '   <line class="reference axline" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
+      '   <line class="reference axline" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
       util.fmt(x0), util.fmt(y0), util.fmt(x1), util.fmt(y1), style.color,
-      util.fmt(style.linewidth), dash, opacity)
+      util.fmt(style.linewidth), dash, opacity, cap)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -1521,6 +1525,8 @@ local function render_hexbin(series, map_x, map_y, buf)
   end
   local edge_opacity = style.edgealpha ~= nil and style.edgealpha < 1 and
     string.format(' stroke-opacity="%s"', util.fmt(style.edgealpha)) or ""
+  local cell_join = style.linejoin ~= nil and style.linejoin ~= "miter" and
+    string.format(' stroke-linejoin="%s"', style.linejoin) or ""
   buf[#buf + 1] = string.format(
     '  <g class="series series-hexbin" data-bins="%d" data-points="%d" data-gridsize="%d" data-mincnt="%d" data-norm="%s" data-vmin="%s" data-vmax="%s"%s>',
     #series.cells, series.point_count, series.gridsize, series.mincnt,
@@ -1542,11 +1548,12 @@ local function render_hexbin(series, map_x, map_y, buf)
       util.fmt(right), util.fmt(lower), util.fmt(center_x), util.fmt(bottom),
       util.fmt(left), util.fmt(lower), util.fmt(left), util.fmt(upper))
     buf[#buf + 1] = string.format(
-      '   <polygon class="hexbin-cell" data-row="%d" data-col="%d" data-count="%d" data-x="%s" data-y="%s" points="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s/>',
+      '   <polygon class="hexbin-cell" data-row="%d" data-col="%d" data-count="%d" data-x="%s" data-y="%s" points="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
       cell.row, cell.column, cell.count, util.fmt(cell.x), util.fmt(cell.y),
       points, colors.heat(cell.color_value or cell.count,
         series.color_vmin or series.vmin, series.color_vmax or series.vmax),
-      series.edgecolor, util.fmt(series.linewidth), opacity, edge_opacity)
+      series.edgecolor, util.fmt(series.linewidth), opacity, edge_opacity,
+      cell_join)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -1846,6 +1853,8 @@ local function render_hist2d(series, map_x, map_y, buf)
   end
   local edge_opacity = style.edgealpha ~= nil and style.edgealpha < 1 and
     string.format(' stroke-opacity="%s"', util.fmt(style.edgealpha)) or ""
+  local cell_join = style.linejoin ~= nil and style.linejoin ~= "miter" and
+    string.format(' stroke-linejoin="%s"', style.linejoin) or ""
   local norm = series.density and "density" or "count"
   buf[#buf + 1] = string.format(
     '  <g class="series series-hist2d" data-points="%d" data-inside="%d" data-bins-x="%d" data-bins-y="%d" data-norm="%s" data-color-norm="%s" data-show-empty="%s" data-vmin="%s" data-vmax="%s" data-explicit-bins="%s"%s>',
@@ -1861,14 +1870,15 @@ local function render_hist2d(series, map_x, map_y, buf)
     local left = math.min(x0, x1)
     local top = math.min(y0, y1)
     buf[#buf + 1] = string.format(
-      '   <rect class="hist2d-cell" data-row="%d" data-col="%d" data-count="%d" data-value="%s" data-x0="%s" data-x1="%s" data-y0="%s" data-y1="%s" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s/>',
+      '   <rect class="hist2d-cell" data-row="%d" data-col="%d" data-count="%d" data-value="%s" data-x0="%s" data-x1="%s" data-y0="%s" data-y1="%s" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
       cell.row, cell.column, cell.count, util.fmt(cell.value),
       util.fmt(cell.x0), util.fmt(cell.x1), util.fmt(cell.y0),
       util.fmt(cell.y1), util.fmt(left), util.fmt(top),
       util.fmt(math.abs(x1 - x0)), util.fmt(math.abs(y1 - y0)),
       colors.heat(cell.color_value or cell.value,
         series.color_vmin or series.vmin, series.color_vmax or series.vmax),
-      series.edgecolor, util.fmt(series.linewidth), opacity, edge_opacity)
+      series.edgecolor, util.fmt(series.linewidth), opacity, edge_opacity,
+      cell_join)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -3928,9 +3938,12 @@ function M.to_pie_svg(fig)
           local shadow_edge_opacity = shadow_edge_alpha < 1 and
             string.format(' stroke-opacity="%s"',
               util.fmt(shadow_edge_alpha)) or ""
+          local shadow_join = pie.shadow_linejoin ~= nil and
+            pie.shadow_linejoin ~= "miter" and
+            string.format(' stroke-linejoin="%s"', pie.shadow_linejoin) or ""
           shadow_stroke = string.format(
-            ' stroke="%s" stroke-width="%s"%s', shadow_edge,
-            util.fmt(shadow_width), shadow_edge_opacity)
+            ' stroke="%s" stroke-width="%s"%s%s', shadow_edge,
+            util.fmt(shadow_width), shadow_edge_opacity, shadow_join)
         end
         add(string.format('  <path class="pie-shadow" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" fill-opacity="%s"%s/>',
           util.fmt(slice_cx + dx), util.fmt(slice_cy + dy),
@@ -3943,11 +3956,16 @@ function M.to_pie_svg(fig)
         pie.edgealpha or 1
       local edge_opacity = edge_alpha < 1 and
         string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-      add(string.format('  <path class="pie-slice" data-explode="%s" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s%s/>',
+      local slice_join_style = pie.linejoins and pie.linejoins[index] or
+        pie.linejoin
+      local slice_join = slice_join_style ~= nil and
+        slice_join_style ~= "miter" and
+        string.format(' stroke-linejoin="%s"', slice_join_style) or ""
+      add(string.format('  <path class="pie-slice" data-explode="%s" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
         util.fmt(slice.explode or 0), util.fmt(slice_cx), util.fmt(slice_cy),
         util.fmt(x1), util.fmt(y1), util.fmt(radius), util.fmt(radius),
         large, arc_sweep, util.fmt(x2), util.fmt(y2), slice_fill,
-        slice_edge, util.fmt(slice_width), opacity, edge_opacity))
+        slice_edge, util.fmt(slice_width), opacity, edge_opacity, slice_join))
       if pie.autopct then
         local pct_distance = pie.pctdistances and pie.pctdistances[index] or
           pie.pctdistance or 0.64

@@ -54,7 +54,7 @@ fig:hist2d(x, y, {
   colorbar_ticks = 5,
   color_norm = "log",
   show_empty = true,
-  edgecolor = "#f8fafc", edgealpha = 0.55,
+  edgecolor = "#f8fafc", edgealpha = 0.55, linejoin = "round",
   linewidth = 0.45,
   alpha = 0.96,
 })

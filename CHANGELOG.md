@@ -185,6 +185,9 @@
   accepts `framelinejoin`.
 - `fig:hist2d`/`fig:hexbin` accept `edgealpha`; `figure3d` text box styles
   accept `backgroundlinejoin`; `fig:colorbar_style` accepts `framelinejoin`.
+- `fig:hist2d`/`fig:hexbin` accept `linejoin`; `fig:pie`/`fig:donut` accept
+  `linejoin`/`linejoins` and `shadow_linejoin`; reference lines accept
+  `capstyle`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
