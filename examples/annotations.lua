@@ -51,7 +51,7 @@ fig:annotate("maximum", 2.5, 3.125, {
   halocolor = "#ffffff", halowidth = 2.5, haloalpha = 0.8,
   arrow = {
     color = "#d62728", linewidth = 2, head = 9, headwidth = 0.8,
-    linestyle = "dashed", alpha = 0.75, capstyle = "square", shrink = 4,
+    linestyle = "dashed", alpha = 0.75, capstyle = "square", headlinejoin = "round", shrink = 4,
     headedgecolor = "#7f1d1d", headedgewidth = 1.5,
     headcolor = "#fca5a5", headalpha = 0.8,
     headfillalpha = 0.55, headedgealpha = 0.6, shaftalpha = 0.7,

@@ -191,6 +191,8 @@ local POLAR_QUIVER_OPTIONS = {
   headcolors = true,
   headedgecolors = true,
   headedgewidth = true,
+  headlinejoin = true,
+  headlinejoins = true,
   shaftalpha = true,
   headalpha = true,
   headfillalpha = true,
@@ -229,6 +231,7 @@ local POLAR_STREAMPLOT_OPTIONS = {
   headwidth = true,
   headedgecolor = true,
   headedgewidth = true,
+  headlinejoin = true,
   degrees = true,
   theta_unit = true,
 }
@@ -872,6 +875,8 @@ local QUIVER_OPTIONS = {
   headcolors = true,
   headedgecolors = true,
   headedgewidth = true,
+  headlinejoin = true,
+  headlinejoins = true,
   shaftalpha = true,
   headalpha = true,
   headfillalpha = true,
@@ -1014,6 +1019,7 @@ local ARROW_OPTIONS = {
   headwidth = true,
   headedgecolor = true,
   headedgewidth = true,
+  headlinejoin = true,
   headcolor = true,
   headalpha = true,
   headfillalpha = true,
@@ -1335,6 +1341,11 @@ local function checked_arrow(value, color)
     headedgewidth = util.check_number(value.headedgewidth,
       "annotate arrow headedgewidth", 0)
   end
+  local headlinejoin = value.headlinejoin or "miter"
+  if headlinejoin ~= "miter" and headlinejoin ~= "round" and
+      headlinejoin ~= "bevel" then
+    fail("annotate arrow headlinejoin must be miter, round, or bevel")
+  end
   local headcolor
   if value.headcolor ~= nil then
     headcolor = util.check_color(value.headcolor,
@@ -1372,6 +1383,7 @@ local function checked_arrow(value, color)
     shrink = shrink,
     headedgecolor = headedgecolor,
     headedgewidth = headedgewidth,
+    headlinejoin = headlinejoin,
     headcolor = headcolor,
     headalpha = headalpha,
     headfillalpha = headfillalpha,
@@ -2060,11 +2072,33 @@ function Figure:quiver(x, y, u, v, opts)
       capstyles[index] = value
     end
   end
+  local headlinejoin = opts.headlinejoin or "miter"
+  if headlinejoin ~= "miter" and headlinejoin ~= "round" and
+      headlinejoin ~= "bevel" then
+    fail("quiver headlinejoin must be miter, round, or bevel")
+  end
+  local headlinejoins
+  if opts.headlinejoins ~= nil then
+    if type(opts.headlinejoins) ~= "table" or
+        #opts.headlinejoins ~= count then
+      fail("quiver headlinejoins must match the number of vectors")
+    end
+    headlinejoins = {}
+    for index = 1, #opts.headlinejoins do
+      local value = opts.headlinejoins[index]
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail("quiver headlinejoins[" .. index .. "] must be miter, round, or bevel")
+      end
+      headlinejoins[index] = value
+    end
+  end
   local style = checked_style(self, style_opts, "quiver")
   style.linewidth = linewidth
   style.linewidths = point_linewidths
   style.capstyle = capstyle
   style.capstyles = capstyles
+  style.headlinejoin = headlinejoin
+  style.headlinejoins = headlinejoins
   style.head = head
   style.heads = heads
   style.headwidth = headwidth
@@ -3334,6 +3368,26 @@ function Figure:polar_quiver(theta, r, u, v, opts)
       capstyles[index] = value
     end
   end
+  local headlinejoin = opts.headlinejoin or "miter"
+  if headlinejoin ~= "miter" and headlinejoin ~= "round" and
+      headlinejoin ~= "bevel" then
+    fail("polar quiver headlinejoin must be miter, round, or bevel")
+  end
+  local headlinejoins
+  if opts.headlinejoins ~= nil then
+    if type(opts.headlinejoins) ~= "table" or
+        #opts.headlinejoins ~= count then
+      fail("polar quiver headlinejoins must match the number of vectors")
+    end
+    headlinejoins = {}
+    for index = 1, #opts.headlinejoins do
+      local value = opts.headlinejoins[index]
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail("polar quiver headlinejoins[" .. index .. "] must be miter, round, or bevel")
+      end
+      headlinejoins[index] = value
+    end
+  end
   local style = checked_style(self, style_opts, "polar quiver")
   style.linewidth = linewidth
   style.linewidths = linewidths
@@ -3341,6 +3395,8 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   style.alphas = alphas
   style.capstyle = capstyle
   style.capstyles = capstyles
+  style.headlinejoin = headlinejoin
+  style.headlinejoins = headlinejoins
   style.head = head
   style.heads = heads
   style.headwidth = headwidth

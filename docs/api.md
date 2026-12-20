@@ -559,6 +559,8 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `headedgealphas` | per-vector head outline opacity | `headedgealpha` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `capstyles` | per-vector shaft cap styles | `capstyle` |
+| `headlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `headlinejoins` | per-vector head line joins | `headlinejoin` |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 
 Large fields are decimated deterministically: when the input has more vectors
@@ -845,6 +847,8 @@ the arrows stay legible on linear and log axes.
 | `alpha` | number or per-vector array in [0, 1] | `1` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `capstyles` | per-vector shaft cap styles | `capstyle` |
+| `headlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `headlinejoins` | per-vector head line joins | `headlinejoin` |
 
 With `scale` omitted, the largest glyph is automatically drawn 18 SVG units
 long. An explicit `scale` multiplies the screen-space displacement produced by
@@ -1861,11 +1865,13 @@ Background boxes work for Cartesian and polar annotations and are exported in
 scenes. `arrow = true` draws a leader line from the text to `(x, y)` using the
 annotation color. It also accepts a table with `color`, `linewidth` (or
 `width`), `head` (or `headsize`), `headwidth`, `linestyle`, `alpha`,
-`capstyle`, `shrink`, `headedgecolor`, and `headedgewidth` values;
+`capstyle`, `headlinejoin`, `shrink`, `headedgecolor`, and `headedgewidth`
+values;
 `backgroundedgealpha` fades the background outline. `head` is the arrowhead length in SVG user
 units and defaults to `8`; `headwidth` multiplies that length for the head
 width (default `0.5`). `linestyle` accepts solid/dashed/dotted, `capstyle`
-accepts round/butt/square, `alpha` fades the line and head, and `shrink` leaves
+accepts round/butt/square, `headlinejoin` accepts miter/round/bevel, and `alpha`
+fades the line and head, and `shrink` leaves
 a non-negative gap before the target point. `headedgecolor`/`headedgewidth`
 outline the arrow head; `headcolor`, `headalpha`, `headfillalpha`,
 `headedgealpha`, and `shaftalpha` independently style head fill/outline and

@@ -87,6 +87,7 @@ fig:quiver(x, y, u, v, {
   headfillalphas = head_fill_alphas,
   headedgealphas = head_edge_alphas,
   capstyle = "square", capstyles = arrow_capstyles,
+  headlinejoin = "round",
   max_arrows = 128,
 })
 fig:title("luaplotlib: Cartesian quiver")

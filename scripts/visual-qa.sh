@@ -255,6 +255,8 @@ grep -q 'class="polar-quiver-shaft"[^>]*stroke-linecap="square"' "$QUIVER" ||
   fail "$QUIVER should use square shaft caps"
 grep -q 'class="polar-quiver-shaft"[^>]*stroke-linecap="round"' "$QUIVER" ||
   fail "$QUIVER should vary quiver caps"
+grep -q 'class="polar-quiver-head"[^>]*stroke-linejoin="round"' "$QUIVER" ||
+  fail "$QUIVER should round arrowhead joins"
 grep -q 'class="polar-quiver-shaft"[^>]*stroke-opacity="0.5"' "$QUIVER" ||
   fail "$QUIVER should fade shafts independently"
 grep -q 'class="polar-quiver-head"[^>]*fill-opacity="0.6"' "$QUIVER" ||
@@ -1460,6 +1462,8 @@ grep -q 'class="annotation-background"[^>]*stroke="#d62728" stroke-width="2" str
   fail "$ANNOTATIONS should fade its annotation outline"
 grep -q 'class="annotation-background"[^>]*stroke-linejoin="round" stroke-linecap="square"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should join/cap its annotation background"
+grep -q 'class="annotation-arrow-head"[^>]*stroke-linejoin="round"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should round arrowhead joins"
 grep -q 'class="annotation-text"[^>]*font-style="italic"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should italicize one label"
 grep -q 'class="annotation-text"[^>]*fill-opacity="0.85"' "$ANNOTATIONS" ||
@@ -1679,6 +1683,8 @@ grep -q 'class="quiver-shaft"[^>]*stroke-linecap="square"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should use square shaft caps"
 grep -q 'class="quiver-shaft"[^>]*stroke-linecap="round"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should vary quiver caps"
+grep -q 'class="quiver-head"[^>]*stroke-linejoin="round"' "$QUIVER_CART" ||
+  fail "$QUIVER_CART should round arrowhead joins"
 grep -q 'class="quiver-shaft"[^>]*stroke-opacity="0.5"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should fade shafts independently"
 grep -q 'class="quiver-head"[^>]*fill-opacity="0.6"' "$QUIVER_CART" ||

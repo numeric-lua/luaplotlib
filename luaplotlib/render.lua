@@ -1497,8 +1497,13 @@ local function render_quiver(series, map_x, map_y, buf)
       if head_edge ~= nil then
         local head_width = style.headedgewidths and
           style.headedgewidths[entry.index] or style.headedgewidth or 1
-        head_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-          head_edge, util.fmt(head_width), head_edge_opacity)
+        local head_join_style = style.headlinejoins and
+          style.headlinejoins[entry.index] or style.headlinejoin
+        local head_join = head_join_style ~= nil and
+          head_join_style ~= "miter" and
+          string.format(' stroke-linejoin="%s"', head_join_style) or ""
+        head_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
+          head_edge, util.fmt(head_width), head_edge_opacity, head_join)
       end
       buf[#buf + 1] = string.format(
         '    <polygon class="quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
@@ -3734,10 +3739,13 @@ local function render_annotation(annotation, index, map_x, map_y, xscale, yscale
           local edge_opacity = head_edge_alpha < 1 and
             string.format(' stroke-opacity="%s"',
               util.fmt(head_edge_alpha)) or ""
+          local head_join = arrow.headlinejoin ~= nil and
+            arrow.headlinejoin ~= "miter" and
+            string.format(' stroke-linejoin="%s"', arrow.headlinejoin) or ""
           head_stroke = string.format(
-            ' stroke="%s" stroke-width="%s"%s',
+            ' stroke="%s" stroke-width="%s"%s%s',
             arrow.headedgecolor, util.fmt(arrow.headedgewidth or 1),
-            edge_opacity)
+            edge_opacity, head_join)
         end
         buf[#buf + 1] = string.format(
           '    <polygon class="annotation-arrow-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',

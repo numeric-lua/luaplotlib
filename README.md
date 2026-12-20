@@ -1737,7 +1737,7 @@ fig:annotate("peak", 2.5, 3.1, {
 ```
 
 `headwidth` scales the arrowhead width relative to `head`; `linestyle`,
-`alpha`, and `capstyle` style the leader; `shrink` leaves a gap before the
+`alpha`, `capstyle`, and `headlinejoin` style the leader/head; `shrink` leaves a gap before the
 target point. Text halos use `halocolor`/`halowidth`/`haloalpha`, and
 `headedgecolor`/`headedgewidth` outline the arrow head, `headcolor`,
 `headalpha`, `headfillalpha`, `headedgealpha`, and `shaftalpha` control head

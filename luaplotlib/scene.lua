@@ -138,6 +138,9 @@ local function copy_style(style)
     headedgecolors = style.headedgecolors and
       copy_array(style.headedgecolors) or nil,
     headedgewidth = style.headedgewidth,
+    headlinejoin = style.headlinejoin,
+    headlinejoins = style.headlinejoins and
+      copy_array(style.headlinejoins) or nil,
     headedgewidths = style.headedgewidths and
       copy_array(style.headedgewidths) or nil,
     headfillalpha = style.headfillalpha,
@@ -280,6 +283,7 @@ local function copy_annotation(annotation)
       shrink = annotation.arrow.shrink or 0,
       headedgecolor = annotation.arrow.headedgecolor,
       headedgewidth = annotation.arrow.headedgewidth or 1,
+      headlinejoin = annotation.arrow.headlinejoin or "miter",
       headcolor = annotation.arrow.headcolor,
       headalpha = annotation.arrow.headalpha or 1,
       headfillalpha = annotation.arrow.headfillalpha or 1,

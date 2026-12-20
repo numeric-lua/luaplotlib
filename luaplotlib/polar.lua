@@ -945,8 +945,13 @@ local function render_quiver(series, figure, cfg, geom, buf)
         if head_edge ~= nil then
           local head_width = style.headedgewidths and
             style.headedgewidths[index] or style.headedgewidth or 1
-          head_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-            head_edge, util.fmt(head_width), head_edge_opacity)
+          local head_join_style = style.headlinejoins and
+            style.headlinejoins[index] or style.headlinejoin
+          local head_join = head_join_style ~= nil and
+            head_join_style ~= "miter" and
+            string.format(' stroke-linejoin="%s"', head_join_style) or ""
+          head_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
+            head_edge, util.fmt(head_width), head_edge_opacity, head_join)
         end
         buf[#buf + 1] = string.format(
           '    <polygon class="polar-quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
@@ -2637,10 +2642,13 @@ local function render_annotations(figure, cfg, geom, buf)
             local edge_opacity = head_edge_alpha < 1 and
               string.format(' stroke-opacity="%s"',
                 util.fmt(head_edge_alpha)) or ""
+            local head_join = arrow.headlinejoin ~= nil and
+              arrow.headlinejoin ~= "miter" and
+              string.format(' stroke-linejoin="%s"', arrow.headlinejoin) or ""
             head_stroke = string.format(
-              ' stroke="%s" stroke-width="%s"%s',
+              ' stroke="%s" stroke-width="%s"%s%s',
               arrow.headedgecolor, util.fmt(arrow.headedgewidth or 1),
-              edge_opacity)
+              edge_opacity, head_join)
           end
           buf[#buf + 1] = string.format(
             '    <polygon class="annotation-arrow-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
@@ -3706,6 +3714,9 @@ local function copy_style(style)
     headedgecolors = style.headedgecolors and
       copy_array(style.headedgecolors) or nil,
     headedgewidth = style.headedgewidth,
+    headlinejoin = style.headlinejoin,
+    headlinejoins = style.headlinejoins and
+      copy_array(style.headlinejoins) or nil,
     headedgewidths = style.headedgewidths and
       copy_array(style.headedgewidths) or nil,
     headfillalpha = style.headfillalpha,
@@ -3817,6 +3828,7 @@ local function copy_annotation(annotation)
       shrink = annotation.arrow.shrink or 0,
       headedgecolor = annotation.arrow.headedgecolor,
       headedgewidth = annotation.arrow.headedgewidth or 1,
+      headlinejoin = annotation.arrow.headlinejoin or "miter",
       headcolor = annotation.arrow.headcolor,
       headalpha = annotation.arrow.headalpha or 1,
       headfillalpha = annotation.arrow.headfillalpha or 1,

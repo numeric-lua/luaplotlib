@@ -188,6 +188,8 @@
 - `fig:hist2d`/`fig:hexbin` accept `linejoin`; `fig:pie`/`fig:donut` accept
   `linejoin`/`linejoins` and `shadow_linejoin`; reference lines accept
   `capstyle`.
+- `fig:quiver`/`fig:polar_quiver` accept `headlinejoin` and `headlinejoins`;
+  annotation arrows accept `headlinejoin`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
