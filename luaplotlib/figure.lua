@@ -1043,6 +1043,7 @@ local ARROW_OPTIONS = {
   headedgecolor = true,
   headedgewidth = true,
   headlinejoin = true,
+  headlinestyle = true,
   headcolor = true,
   headalpha = true,
   headfillalpha = true,
@@ -1369,6 +1370,11 @@ local function checked_arrow(value, color)
       headlinejoin ~= "bevel" then
     fail("annotate arrow headlinejoin must be miter, round, or bevel")
   end
+  local headlinestyle = value.headlinestyle or "solid"
+  if headlinestyle ~= "solid" and headlinestyle ~= "dashed" and
+      headlinestyle ~= "dotted" and headlinestyle ~= "none" then
+    fail("annotate arrow headlinestyle must be solid, dashed, dotted, or none")
+  end
   local headcolor
   if value.headcolor ~= nil then
     headcolor = util.check_color(value.headcolor,
@@ -1407,6 +1413,7 @@ local function checked_arrow(value, color)
     headedgecolor = headedgecolor,
     headedgewidth = headedgewidth,
     headlinejoin = headlinejoin,
+    headlinestyle = headlinestyle,
     headcolor = headcolor,
     headalpha = headalpha,
     headfillalpha = headfillalpha,

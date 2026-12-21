@@ -710,7 +710,11 @@ grep -q '<line[^>]*stroke-linejoin="round"' "$AXES3D" ||
 grep -q 'class="scatter3d-marker"[^>]*stroke-linejoin="bevel"' "$AXES3D" ||
   fail "$AXES3D should bevel scatter3d marker outlines"
 grep -q 'class="line3d-marker"[^>]*stroke-linejoin="round"' "$AXES3D" ||
-  fail "$AXES3D should round plot3 marker outlines"grep -q 'stroke-width="1.1"' "$AXES3D" ||
+  fail "$AXES3D should round plot3 marker outlines"
+grep -q 'class="scatter3d-marker"[^>]*stroke-dasharray="6 4"' "$AXES3D" ||
+  fail "$AXES3D should dash scatter3d marker outlines"
+grep -q 'class="line3d-marker"[^>]*stroke-dasharray="2 3"' "$AXES3D" ||
+  fail "$AXES3D should dot plot3 marker outlines"grep -q 'stroke-width="1.1"' "$AXES3D" ||
   fail "$AXES3D should use the configured scalar surface wire width"
 grep -q 'class="series series-surface"[^>]*data-showcols="true"' "$AXES3D" ||
   fail "$AXES3D should show surface column wires"
@@ -1503,6 +1507,8 @@ grep -q 'class="annotation-background"[^>]*stroke-linejoin="round" stroke-lineca
   fail "$ANNOTATIONS should join/cap its annotation background"
 grep -q 'class="annotation-arrow-head"[^>]*stroke-linejoin="round"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should round arrowhead joins"
+grep -q 'class="annotation-arrow-head"[^>]*stroke-dasharray="6 4"' "$ANNOTATIONS" ||
+  fail "$ANNOTATIONS should dash arrowhead outlines"
 grep -q 'class="annotation-text"[^>]*font-style="italic"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should italicize one label"
 grep -q 'class="annotation-text"[^>]*fill-opacity="0.85"' "$ANNOTATIONS" ||

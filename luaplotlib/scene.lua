@@ -290,6 +290,7 @@ local function copy_annotation(annotation)
       headedgecolor = annotation.arrow.headedgecolor,
       headedgewidth = annotation.arrow.headedgewidth or 1,
       headlinejoin = annotation.arrow.headlinejoin or "miter",
+      headlinestyle = annotation.arrow.headlinestyle or "solid",
       headcolor = annotation.arrow.headcolor,
       headalpha = annotation.arrow.headalpha or 1,
       headfillalpha = annotation.arrow.headfillalpha or 1,

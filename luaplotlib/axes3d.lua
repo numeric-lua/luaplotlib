@@ -282,6 +282,26 @@ function Axes3D:plot(x, y, z, opts)
       end
     end
   end
+  local markeredgelinestyle = opts.markeredgelinestyle or "solid"
+  if markeredgelinestyle ~= "solid" and markeredgelinestyle ~= "dashed" and
+      markeredgelinestyle ~= "dotted" and markeredgelinestyle ~= "none" then
+    error("plot3 markeredgelinestyle must be solid, dashed, dotted, or none")
+  end
+  local markeredgelinestyles
+  if opts.markeredgelinestyles ~= nil then
+    if #opts.markeredgelinestyles ~= #xv then
+      error("plot3 markeredgelinestyles must have one entry per point")
+    end
+    markeredgelinestyles = {}
+    for index = 1, #opts.markeredgelinestyles do
+      local value = opts.markeredgelinestyles[index]
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" and
+          value ~= "none" then
+        error("plot3 markeredgelinestyles must be solid, dashed, dotted, or none")
+      end
+      markeredgelinestyles[index] = value
+    end
+  end
   self._series[#self._series + 1] = { kind = "line", x = xv, y = yv, z = zv,
     color = opts.color or "#1f77b4", label = opts.label,
     linewidth = linewidth, linestyle = linestyle, linecap = linecap,
@@ -298,7 +318,9 @@ function Axes3D:plot(x, y, z, opts)
     markeredgewidth = markeredgewidth, markeredgewidths = markeredgewidths,
     markeredgealpha = markeredgealpha,
     markeredgealphas = markeredgealphas,
-    markeredgejoin = markeredgejoin, markeredgejoins = markeredgejoins }
+    markeredgejoin = markeredgejoin, markeredgejoins = markeredgejoins,
+    markeredgelinestyle = markeredgelinestyle,
+    markeredgelinestyles = markeredgelinestyles }
   return self
 end
 
@@ -449,6 +471,26 @@ function Axes3D:scatter(x, y, z, opts)
       end
     end
   end
+  local edgelinestyle = opts.edgelinestyle or "solid"
+  if edgelinestyle ~= "solid" and edgelinestyle ~= "dashed" and
+      edgelinestyle ~= "dotted" and edgelinestyle ~= "none" then
+    error("scatter3 edgelinestyle must be solid, dashed, dotted, or none")
+  end
+  local edgelinestyles
+  if opts.edgelinestyles ~= nil then
+    if #opts.edgelinestyles ~= #xv then
+      error("scatter3 edgelinestyles must have one entry per point")
+    end
+    edgelinestyles = {}
+    for index = 1, #opts.edgelinestyles do
+      local value = opts.edgelinestyles[index]
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" and
+          value ~= "none" then
+        error("scatter3 edgelinestyles must be solid, dashed, dotted, or none")
+      end
+      edgelinestyles[index] = value
+    end
+  end
   local fillalphas
   local fillalpha
   if opts.fillalpha ~= nil then
@@ -477,7 +519,8 @@ function Axes3D:scatter(x, y, z, opts)
     edgewidths = edgewidths, markerangle = markerangle,
     markerangles = markerangles, edgealpha = edgealpha,
     edgealphas = edgealphas, fillalpha = fillalpha, fillalphas = fillalphas,
-    edgejoin = edgejoin, edgejoins = edgejoins }
+    edgejoin = edgejoin, edgejoins = edgejoins,
+    edgelinestyle = edgelinestyle, edgelinestyles = edgelinestyles }
   return self
 end
 
@@ -1331,13 +1374,21 @@ function Axes3D:to_svg()
           string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
         local edge = s.edgecolors and s.edgecolors[i] or s.edgecolor
         local outline = ""
-        if edge ~= nil then
+        local edge_style = s.edgelinestyles and s.edgelinestyles[i] or
+          s.edgelinestyle or "solid"
+        if edge ~= nil and edge_style ~= "none" then
           local join_style = s.edgejoins and s.edgejoins[i] or s.edgejoin
           local join = join_style ~= nil and join_style ~= "miter" and
             string.format(' stroke-linejoin="%s"', join_style) or ""
-          outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
+          local dash = ""
+          if edge_style == "dashed" then
+            dash = ' stroke-dasharray="6 4"'
+          elseif edge_style == "dotted" then
+            dash = ' stroke-dasharray="2 3"'
+          end
+          outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
             edge, util.fmt(s.edgewidths and s.edgewidths[i] or
-              s.edgewidth or 1), stroke_opacity, join)
+              s.edgewidth or 1), stroke_opacity, join, dash)
         end
         local angle = s.markerangles and s.markerangles[i] or
           s.markerangle or 0
@@ -1375,7 +1426,9 @@ function Axes3D:to_svg()
           local edge = s.markeredgecolors and s.markeredgecolors[i] or
             s.markeredgecolor
           local outline = ""
-          if edge ~= nil then
+          local edge_style = s.markeredgelinestyles and
+            s.markeredgelinestyles[i] or s.markeredgelinestyle or "solid"
+          if edge ~= nil and edge_style ~= "none" then
             local edge_alpha = s.markeredgealphas and
               s.markeredgealphas[i] or s.markeredgealpha or
               s.markeralphas and s.markeralphas[i] or s.markeralpha or 1
@@ -1385,9 +1438,16 @@ function Axes3D:to_svg()
               s.markeredgejoins[i] or s.markeredgejoin
             local join = join_style ~= nil and join_style ~= "miter" and
               string.format(' stroke-linejoin="%s"', join_style) or ""
-            outline = string.format(' stroke="%s" stroke-width="%s"%s%s', edge,
-              util.fmt(s.markeredgewidths and s.markeredgewidths[i] or
-                s.markeredgewidth or 1), edge_opacity, join)
+            local dash = ""
+            if edge_style == "dashed" then
+              dash = ' stroke-dasharray="6 4"'
+            elseif edge_style == "dotted" then
+              dash = ' stroke-dasharray="2 3"'
+            end
+            outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+              edge, util.fmt(s.markeredgewidths and
+                s.markeredgewidths[i] or s.markeredgewidth or 1),
+              edge_opacity, join, dash)
           end
           local marker_fill = s.markerfacecolors and
             s.markerfacecolors[i] or s.markerfacecolor or color
@@ -1623,6 +1683,9 @@ function Axes3D:to_scene()
       edgealphas = item.edgealphas and copy1d(item.edgealphas) or nil,
       edgejoin = item.edgejoin,
       edgejoins = item.edgejoins and copy1d(item.edgejoins) or nil,
+      edgelinestyle = item.edgelinestyle,
+      edgelinestyles = item.edgelinestyles and
+        copy1d(item.edgelinestyles) or nil,
       fillalpha = item.fillalpha or 1,
       fillalphas = item.fillalphas and copy1d(item.fillalphas) or nil,
       markersizes = item.markersizes and copy1d(item.markersizes) or nil,
@@ -1639,7 +1702,10 @@ function Axes3D:to_scene()
         copy1d(item.markeredgealphas) or nil,
       markeredgejoin = item.markeredgejoin,
       markeredgejoins = item.markeredgejoins and
-        copy1d(item.markeredgejoins) or nil }
+        copy1d(item.markeredgejoins) or nil,
+      markeredgelinestyle = item.markeredgelinestyle,
+      markeredgelinestyles = item.markeredgelinestyles and
+        copy1d(item.markeredgelinestyles) or nil }
     if item.kind == "surface" then
       copy.rows = item.rows; copy.cols = item.cols
       copy.x = copy2d(item.x, item.rows, item.cols)

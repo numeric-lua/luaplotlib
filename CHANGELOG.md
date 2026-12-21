@@ -211,6 +211,9 @@
 - `fig:pie`/`fig:donut` accept `linestyle`/`linestyles` and
   `shadow_linestyle`/`shadow_linestyles`; `fig:colorbar_style` accepts
   `ticklabelalpha`/`ticklabelalphas`.
+- `figure3d` `scatter` accepts `edgelinestyle`/`edgelinestyles`, `plot`
+  accepts `markeredgelinestyle`/`markeredgelinestyles`, and annotation
+  arrows accept `headlinestyle`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

@@ -1887,13 +1887,14 @@ Background boxes work for Cartesian and polar annotations and are exported in
 scenes. `arrow = true` draws a leader line from the text to `(x, y)` using the
 annotation color. It also accepts a table with `color`, `linewidth` (or
 `width`), `head` (or `headsize`), `headwidth`, `linestyle`, `alpha`,
-`capstyle`, `headlinejoin`, `shrink`, `headedgecolor`, and `headedgewidth`
-values;
+`capstyle`, `headlinejoin`, `headlinestyle`, `shrink`, `headedgecolor`, and
+`headedgewidth` values;
 `backgroundedgealpha` fades the background outline. `head` is the arrowhead length in SVG user
 units and defaults to `8`; `headwidth` multiplies that length for the head
 width (default `0.5`). `linestyle` accepts solid/dashed/dotted, `capstyle`
-accepts round/butt/square, `headlinejoin` accepts miter/round/bevel, and `alpha`
-fades the line and head, and `shrink` leaves
+accepts round/butt/square, `headlinejoin` accepts miter/round/bevel,
+`headlinestyle` accepts solid/dashed/dotted/none, and `alpha` fades the line
+and head, and `shrink` leaves
 a non-negative gap before the target point. `headedgecolor`/`headedgewidth`
 outline the arrow head; `headcolor`, `headalpha`, `headfillalpha`,
 `headedgealpha`, and `shaftalpha` independently style head fill/outline and
@@ -2647,11 +2648,12 @@ tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `markerfacecolor`, `markerfacecolors`, `markerfillalpha`, `markerfillalphas`,
 `markeralpha`, `markeralphas`, `markeredgecolor`, `markeredgecolors`,
 `markeredgewidths`, `markeredgealpha`, `markeredgealphas`,
-`markeredgejoin`, `markeredgejoins`, `markerangle`, and `markerangles`;
+`markeredgejoin`, `markeredgejoins`, `markeredgelinestyle`,
+`markeredgelinestyles`, `markerangle`, and `markerangles`;
 `scatter` accepts `markersize`, `marker`, `colors`, `markerfacecolors`, `sizes`, `markers`, `alpha`,
 `edgecolor`, `edgecolors`, `edgewidth`, `edgealpha`, `edgealphas`,
-`edgejoin`, `edgejoins`, `fillalpha`, `fillalphas`, `markerangle`, and
-`markerangles`, and
+`edgejoin`, `edgejoins`, `edgelinestyle`, `edgelinestyles`, `fillalpha`,
+`fillalphas`, `markerangle`, and `markerangles`, and
 `surface`/`mesh` accept a wireframe `linewidth` and `alpha`. Line-marker and scatter color, size, marker, alpha, edge-color, width, opacity,
 and angle arrays must match the point count. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
 per-series style fields.

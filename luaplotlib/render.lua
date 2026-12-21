@@ -3795,7 +3795,8 @@ local function render_annotation(annotation, index, map_x, map_y, xscale, yscale
             util.fmt(head_fill_alpha)) or ""
         local head_fill_color = arrow.headcolor or arrow.color or color
         local head_stroke = ""
-        if arrow.headedgecolor ~= nil then
+        local head_style = arrow.headlinestyle or "solid"
+        if arrow.headedgecolor ~= nil and head_style ~= "none" then
           local head_edge_alpha = arrow.headedgealpha or
             arrow.headalpha or arrow.alpha or 1
           local edge_opacity = head_edge_alpha < 1 and
@@ -3804,10 +3805,16 @@ local function render_annotation(annotation, index, map_x, map_y, xscale, yscale
           local head_join = arrow.headlinejoin ~= nil and
             arrow.headlinejoin ~= "miter" and
             string.format(' stroke-linejoin="%s"', arrow.headlinejoin) or ""
+          local head_dash = ""
+          if head_style == "dashed" then
+            head_dash = ' stroke-dasharray="6 4"'
+          elseif head_style == "dotted" then
+            head_dash = ' stroke-dasharray="2 3"'
+          end
           head_stroke = string.format(
-            ' stroke="%s" stroke-width="%s"%s%s',
+            ' stroke="%s" stroke-width="%s"%s%s%s',
             arrow.headedgecolor, util.fmt(arrow.headedgewidth or 1),
-            edge_opacity, head_join)
+            edge_opacity, head_join, head_dash)
         end
         buf[#buf + 1] = string.format(
           '    <polygon class="annotation-arrow-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
