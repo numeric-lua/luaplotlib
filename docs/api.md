@@ -1410,6 +1410,8 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `capwidth` | number ≥ 0 or one per sample | body width |
 | `meanmarker` | marker name or one per sample | `"circle"` |
 | `meanmarkeredgecolors` | one outline color per sample | no outline |
+| `meanmarkeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `meanmarkeredgejoins` | one outline join per sample | `meanmarkeredgejoin` |
 | `meanmarkeredgewidths` | one outline width per sample | `1` |
 | `meanmarkeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `meanmarkeredgejoins` | one outline join per sample | `meanmarkeredgejoin` |
@@ -1499,6 +1501,10 @@ each sample's extrema and normalized to the widest body.
 | `medianwidth` | number ≥ 0 or one per sample | `2` |
 | `quartilewidth` | number ≥ 0 or one per sample | `1` |
 | `extremaedgewidth` | number ≥ 0 or one per sample | no outline |
+| `extremaedgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `extremaedgejoins` | one outline join per sample | `extremaedgejoin` |
+| `extremaedgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `extremaedgelinestyles` | one outline style per sample | `extremaedgelinestyle` |
 | `extremamarker` | marker name or one per sample | `"circle"` |
 | `extremaedgecolors` | one outline color per sample | `extremacolor` |
 | `extremaalphas` | one opacity per sample | `1` |
@@ -1509,7 +1515,9 @@ each sample's extrema and normalized to the widest body.
 `alpha`/`edgecolors`/`linewidth`/`linestyle`/`mediancolor`/`meanlinecolor`/
 `quartilecolor`/`centercolor`/`centerwidth`/`extremacolor`/`extremasize`/
 `meancolor`/`medianwidth`/`quartilewidth`/`extremaedgewidth`/`meanmarker`/
-`meansize`/`extremamarker`/`extremaedgecolors`/`extremaalphas`/
+`extremaedgejoin`/`extremaedgejoins`/`extremaedgelinestyle`/
+`extremaedgelinestyles`/`meansize`/`extremamarker`/`extremaedgecolors`/
+`extremaalphas`/
 `meanmarkeredgecolors`/`meanmarkerangles` may be one value or one per sample. Each violin is a separate
 series with class `series-violin` and exposes `data-width`. Bodies are
 `violin-body` polygons; medians are `violin-median` lines, quartiles are

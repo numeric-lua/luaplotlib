@@ -613,10 +613,16 @@ local VIOLIN_OPTIONS = {
   extremacolor = true,
   extremasize = true,
   extremaedgewidth = true,
+  extremaedgejoin = true,
+  extremaedgejoins = true,
+  extremaedgelinestyle = true,
+  extremaedgelinestyles = true,
   extremamarker = true,
   extremaedgecolors = true,
   extremaalphas = true,
   meanmarkeredgecolors = true,
+  meanmarkeredgejoin = true,
+  meanmarkeredgejoins = true,
   meanmarkerangles = true,
   meancolor = true,
   medianwidth = true,
@@ -10470,6 +10476,33 @@ function Figure:violinplot(values, opts)
     "violinplot extremaalphas", 1, util.check_alpha)
   local meanmarkeredgecolors = optional_per_sample(opts.meanmarkeredgecolors,
     "violinplot meanmarkeredgecolors", nil, util.check_color)
+  local extremaedgejoins, extremaedgejoin = optional_per_sample(
+    opts.extremaedgejoins, "violinplot extremaedgejoins", nil,
+    function(value, name)
+      return checked_marker_join(value, "violinplot", name)
+    end)
+  if opts.extremaedgejoin ~= nil then
+    extremaedgejoin = checked_marker_join(opts.extremaedgejoin, "violinplot",
+      "extremaedgejoin")
+  end
+  local extremaedgelinestyles, extremaedgelinestyle = optional_per_sample(
+    opts.extremaedgelinestyles, "violinplot extremaedgelinestyles", nil,
+    function(value, name)
+      return checked_marker_linestyle(value, "violinplot", name)
+    end)
+  if opts.extremaedgelinestyle ~= nil then
+    extremaedgelinestyle = checked_marker_linestyle(
+      opts.extremaedgelinestyle, "violinplot", "extremaedgelinestyle")
+  end
+  local meanmarkeredgejoins, meanmarkeredgejoin = optional_per_sample(
+    opts.meanmarkeredgejoins, "violinplot meanmarkeredgejoins", nil,
+    function(value, name)
+      return checked_marker_join(value, "violinplot", name)
+    end)
+  if opts.meanmarkeredgejoin ~= nil then
+    meanmarkeredgejoin = checked_marker_join(opts.meanmarkeredgejoin,
+      "violinplot", "meanmarkeredgejoin")
+  end
   local meanmarkerangles, meanmarkerangle = optional_per_sample(
     opts.meanmarkerangles, "violinplot meanmarkerangles", 0,
     function(value, name) return util.check_number(value, name) end)
@@ -10614,6 +10647,12 @@ function Figure:violinplot(values, opts)
       extremaalpha
     style.meanmarkeredgecolor = meanmarkeredgecolors and
       meanmarkeredgecolors[index] or nil
+    style.meanmarkeredgejoin = meanmarkeredgejoins and
+      meanmarkeredgejoins[index] or meanmarkeredgejoin
+    style.extremaedgejoin = extremaedgejoins and
+      extremaedgejoins[index] or extremaedgejoin
+    style.extremaedgelinestyle = extremaedgelinestyles and
+      extremaedgelinestyles[index] or extremaedgelinestyle
     style.meanmarkerangle = meanmarkerangles and
       meanmarkerangles[index] or meanmarkerangle
     style.medianlinestyle = medianlinestyles and

@@ -680,9 +680,15 @@ fig:violinplot(samples, {
   extremasize = { 2, 5 },
   extremamarker = { "circle", "square", "diamond" },
   extremaedgecolors = { "#7f1d1d", "#065f46", "#4c1d95" },
+  extremaedgejoin = "miter",
+  extremaedgejoins = { "round", "bevel", "round" },
+  extremaedgelinestyle = "dashed",
+  extremaedgelinestyles = { "dashed", "dotted", "solid" },
   extremaalphas = { 0.6, 0.8, 1 },
   meancolor = { "#1d4ed8", "#0f766e" },
   meanmarkeredgecolors = { "#0f172a", "#1e293b", "#334155" },
+  meanmarkeredgejoin = "round",
+  meanmarkeredgejoins = { "round", "bevel", "round" },
   meanmarkerangles = { 0, 15, 30 },
 })
 ```

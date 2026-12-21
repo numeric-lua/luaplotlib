@@ -42,6 +42,9 @@ fig:violinplot(samples, {
   showmedians = true,
   showquartiles = true,
   showmeans = true,
+  meanmarkeredgecolors = { "#1e3a8a", "#7c2d12", "#14532d" },
+  meanmarkeredgejoin = "round",
+  meanmarkeredgejoins = { "round", "bevel", "round" },
 })
 fig:title("Horizontal violin distributions")
 fig:xlabel("measured value")

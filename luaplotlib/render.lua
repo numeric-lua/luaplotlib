@@ -3118,17 +3118,34 @@ local function render_violin(series, map_x, map_y, buf)
   local extrema_fill_opacity = extrema_alpha < 1 and
     string.format(' fill-opacity="%s"', util.fmt(extrema_alpha)) or ""
   local extrema_outline = ""
-  if style.extremaedgewidth ~= nil then
+  local extrema_style = style.extremaedgelinestyle or "solid"
+  if style.extremaedgewidth ~= nil and extrema_style ~= "none" then
     local extrema_edge = style.extremaedgecolor or extrema_color
     local extrema_stroke_opacity = extrema_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(extrema_alpha)) or ""
-    extrema_outline = string.format(' stroke="%s" stroke-width="%s"%s',
+    local extrema_join_style = style.extremaedgejoin
+    local extrema_join = extrema_join_style ~= nil and
+      extrema_join_style ~= "miter" and
+      string.format(' stroke-linejoin="%s"', extrema_join_style) or ""
+    local extrema_dash = ""
+    if extrema_style == "dashed" then
+      extrema_dash = ' stroke-dasharray="6 4"'
+    elseif extrema_style == "dotted" then
+      extrema_dash = ' stroke-dasharray="2 3"'
+    end
+    extrema_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
       extrema_edge, util.fmt(style.extremaedgewidth),
-      extrema_stroke_opacity)
+      extrema_stroke_opacity, extrema_join, extrema_dash)
   end
   local mean_edge = style.meanmarkeredgecolor
-  local mean_marker_outline = mean_edge ~= nil and
-    string.format(' stroke="%s" stroke-width="1"', mean_edge) or ""
+  local mean_marker_outline = ""
+  if mean_edge ~= nil then
+    local mean_join_style = style.meanmarkeredgejoin
+    local mean_join = mean_join_style ~= nil and mean_join_style ~= "miter" and
+      string.format(' stroke-linejoin="%s"', mean_join_style) or ""
+    mean_marker_outline = string.format(' stroke="%s" stroke-width="1"%s',
+      mean_edge, mean_join)
+  end
   local mean_marker_angle = style.meanmarkerangle or 0
   local label = ""
   if style.label ~= nil then

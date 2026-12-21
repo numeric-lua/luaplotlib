@@ -2075,7 +2075,10 @@ violin_extrema_edges=$(grep -o 'class="violin-extrema"[^>]*stroke-width="[^"]*"'
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_extrema_edges" -eq 3 ] ||
   fail "$VIOLIN should outline extrema points"
-
+grep -q 'class="violin-extrema"[^>]*stroke-linejoin="bevel"' "$VIOLIN" ||
+  fail "$VIOLIN should vary violin extrema edge joins"
+grep -q 'class="violin-extrema"[^>]*stroke-dasharray="2 3"' "$VIOLIN" ||
+  fail "$VIOLIN should vary violin extrema outline dashes"
 VIOLIN_H=examples/output/violin-horizontal.svg
 grep -q 'class="series series-violin"[^>]*data-orientation="horizontal"' \
   "$VIOLIN_H" || fail "$VIOLIN_H is not a horizontal violin plot"
@@ -2087,7 +2090,8 @@ violin_h_means=$(grep -o 'class="violin-mean-marker"' "$VIOLIN_H" | wc -l |
   tr -d ' ')
 [ "$violin_h_means" -eq 3 ] ||
   fail "$VIOLIN_H should draw one mean marker per violin"
-violin_widths=$(grep -o 'class="series series-violin"[^>]*data-width="[^"]*"' "$VIOLIN_H" |
+grep -q 'class="violin-mean-marker"[^>]*stroke-linejoin="bevel"' "$VIOLIN_H" ||
+  fail "$VIOLIN_H should vary violin mean marker joins"violin_widths=$(grep -o 'class="series series-violin"[^>]*data-width="[^"]*"' "$VIOLIN_H" |
   sed -E 's/.*data-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_widths" -eq 3 ] ||
   fail "$VIOLIN_H should use three distinct violin widths"

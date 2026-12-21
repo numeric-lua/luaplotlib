@@ -364,6 +364,7 @@ local test_files = {
   "test_2d_marker_linejoins.lua",
   "test_2d_marker_linestyles.lua",
   "test_boxplot_marker_joins_styles.lua",
+  "test_violin_marker_joins_styles.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

@@ -69,6 +69,8 @@ local function copy_style(style)
     extremacolor = style.extremacolor,
     extremasize = style.extremasize,
     extremaedgewidth = style.extremaedgewidth,
+    extremaedgejoin = style.extremaedgejoin,
+    extremaedgelinestyle = style.extremaedgelinestyle,
     meancolor = style.meancolor,
     medianwidth = style.medianwidth,
     quartilewidth = style.quartilewidth,
