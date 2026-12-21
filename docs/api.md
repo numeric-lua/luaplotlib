@@ -1378,6 +1378,10 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `flier_edgecolor` | color string | box edge color |
 | `flier_edgecolors` | one outline color per sample | `flier_edgecolor` |
 | `flier_edgewidth` | number ≥ 0 or one per sample | `1.5` |
+| `flier_edgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `flier_edgejoins` | one outline join per sample | `flier_edgejoin` |
+| `flier_edgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `flier_edgelinestyles` | one outline style per sample | `flier_edgelinestyle` |
 | `flier_alpha` | number in [0, 1] | `1` |
 | `flier_alphas` | one opacity per sample | `flier_alpha` |
 | `flier_markerangle` | number, degrees | `0` |
@@ -1407,6 +1411,8 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `meanmarker` | marker name or one per sample | `"circle"` |
 | `meanmarkeredgecolors` | one outline color per sample | no outline |
 | `meanmarkeredgewidths` | one outline width per sample | `1` |
+| `meanmarkeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `meanmarkeredgejoins` | one outline join per sample | `meanmarkeredgejoin` |
 | `meanmarkeralphas` | one opacity per sample | `1` |
 | `meanmarkerangle` | number, degrees | `0` |
 | `meanmarkerangles` | one angle per sample, degrees | `meanmarkerangle` |
@@ -1416,7 +1422,8 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 `width`, `colors`, `edgecolors`, `alpha`, `linewidth`, `linestyle`,
 `mediancolor`, `meanlinecolor`, `capstyle`, `medianwidth`, `whiskerwidth`,
 `capwidth`, `meanmarker`, `meansize`, `meanmarkeredgecolors`,
-`meanmarkeredgewidths`, `meanmarkeralphas`, and `meanmarkerangles` may be one
+`meanmarkeredgewidths`, `meanmarkeredgejoin`, `meanmarkeredgejoins`,
+`meanmarkeralphas`, and `meanmarkerangles` may be one
 scalar or one value per sample;
 `alpha` scales each filled box body against the normal quarter opacity;
 `boxalpha` overrides that body opacity directly. Component line styles accept

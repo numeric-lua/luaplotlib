@@ -959,6 +959,10 @@ local BOX_OPTIONS = {
   flier_color = true,
   flier_edgecolor = true,
   flier_edgecolors = true,
+  flier_edgejoin = true,
+  flier_edgejoins = true,
+  flier_edgelinestyle = true,
+  flier_edgelinestyles = true,
   flier_edgewidth = true,
   flier_alpha = true,
   flier_alphas = true,
@@ -979,6 +983,8 @@ local BOX_OPTIONS = {
   meansize = true,
   meanmarkeredgecolors = true,
   meanmarkeredgewidths = true,
+  meanmarkeredgejoin = true,
+  meanmarkeredgejoins = true,
   meanmarkeralphas = true,
   meanmarkerangle = true,
   meanmarkerangles = true,
@@ -9821,6 +9827,15 @@ function Figure:boxplot(values, opts)
     "boxplot meanmarkeredgewidths", nil, function(value, name)
       return util.check_number(value, name, 0)
     end)
+  local meanmarkeredgejoins, meanmarkeredgejoin = optional_per_sample(
+    opts.meanmarkeredgejoins, "boxplot meanmarkeredgejoins", nil,
+    function(value, name)
+      return checked_marker_join(value, "boxplot", name)
+    end)
+  if opts.meanmarkeredgejoin ~= nil then
+    meanmarkeredgejoin = checked_marker_join(opts.meanmarkeredgejoin,
+      "boxplot", "meanmarkeredgejoin")
+  end
   local meanmarkeralphas, meanmarkeralpha = optional_per_sample(
     opts.meanmarkeralphas, "boxplot meanmarkeralphas", 1, util.check_alpha)
   local meanmarkerangles, meanmarkerangle = optional_per_sample(
@@ -9913,6 +9928,24 @@ function Figure:boxplot(values, opts)
     flier_edgewidth = util.check_number(opts.flier_edgewidth,
       "boxplot flier_edgewidth", 0)
   end
+  local flier_edgejoin
+  if opts.flier_edgejoin ~= nil then
+    flier_edgejoin = checked_marker_join(opts.flier_edgejoin, "boxplot",
+      "flier_edgejoin")
+  end
+  local flier_edgejoins = flier_option_array(opts.flier_edgejoins,
+    "flier_edgejoins", function(value, name)
+      return checked_marker_join(value, "boxplot", name)
+    end)
+  local flier_edgelinestyle
+  if opts.flier_edgelinestyle ~= nil then
+    flier_edgelinestyle = checked_marker_linestyle(
+      opts.flier_edgelinestyle, "boxplot", "flier_edgelinestyle")
+  end
+  local flier_edgelinestyles = flier_option_array(opts.flier_edgelinestyles,
+    "flier_edgelinestyles", function(value, name)
+      return checked_marker_linestyle(value, "boxplot", name)
+    end)
   local flier_alpha = 1
   if opts.flier_alpha ~= nil then
     flier_alpha = util.check_alpha(opts.flier_alpha, "boxplot flier_alpha")
@@ -9997,6 +10030,10 @@ function Figure:boxplot(values, opts)
         flier_edgecolor,
       flier_edgewidth = flier_edgewidths and flier_edgewidths[index] or
         flier_edgewidth,
+      flier_edgejoin = flier_edgejoins and flier_edgejoins[index] or
+        flier_edgejoin,
+      flier_edgelinestyle = flier_edgelinestyles and
+        flier_edgelinestyles[index] or flier_edgelinestyle,
       flier_alpha = flier_alphas and flier_alphas[index] or flier_alpha,
       flier_markerangle = flier_markerangles and
         flier_markerangles[index] or flier_markerangle,
@@ -10032,6 +10069,8 @@ function Figure:boxplot(values, opts)
           meanmarkeredgecolors[index] or nil,
         meanmarkeredgewidth = meanmarkeredgewidths and
           meanmarkeredgewidths[index] or 1,
+        meanmarkeredgejoin = meanmarkeredgejoins and
+          meanmarkeredgejoins[index] or meanmarkeredgejoin,
         meanmarkeralpha = meanmarkeralphas and meanmarkeralphas[index] or
           meanmarkeralpha,
         meanmarkerangle = meanmarkerangles and

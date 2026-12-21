@@ -3281,8 +3281,12 @@ local function render_box(series, map_x, map_y, buf)
   if mean_edge ~= nil then
     local edge_opacity = mean_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(mean_alpha)) or ""
-    mean_outline = string.format(' stroke="%s" stroke-width="%s"%s', mean_edge,
-      util.fmt(series.style.meanmarkeredgewidth or 1), edge_opacity)
+    local mean_join_style = series.style.meanmarkeredgejoin
+    local mean_join = mean_join_style ~= nil and mean_join_style ~= "miter" and
+      string.format(' stroke-linejoin="%s"', mean_join_style) or ""
+    mean_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
+      mean_edge, util.fmt(series.style.meanmarkeredgewidth or 1),
+      edge_opacity, mean_join)
   end
   local mean_angle = series.style.meanmarkerangle or 0
   local horizontal = series.orientation == "horizontal"
@@ -3456,8 +3460,23 @@ local function render_box(series, map_x, map_y, buf)
       string.format(' fill-opacity="%s"', util.fmt(flier_alpha)) or ""
     local outline_opacity = flier_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(flier_alpha)) or ""
-    local outline = string.format(' stroke="%s" stroke-width="%s"%s',
-      flier_edge, util.fmt(flier_width), outline_opacity)
+    local flier_join_style = series.flier_edgejoin
+    local flier_join = flier_join_style ~= nil and
+      flier_join_style ~= "miter" and
+      string.format(' stroke-linejoin="%s"', flier_join_style) or ""
+    local flier_line_style = series.flier_edgelinestyle or "solid"
+    local flier_dash = ""
+    if flier_line_style == "dashed" then
+      flier_dash = ' stroke-dasharray="6 4"'
+    elseif flier_line_style == "dotted" then
+      flier_dash = ' stroke-dasharray="2 3"'
+    elseif flier_line_style == "none" then
+      flier_join = ""
+    end
+    local outline = flier_line_style ~= "none" and
+      string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        flier_edge, util.fmt(flier_width), outline_opacity, flier_join,
+        flier_dash) or ""
     for _, value in ipairs(series.outliers) do
       local x = horizontal and map_x(value) or center
       local y = horizontal and center or map_y(value)

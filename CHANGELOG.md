@@ -218,6 +218,9 @@
   `scatter` accepts `edgejoin`/`edgejoins` (Cartesian and polar).
 - 2-D `plot`/`errorbar` accept `markeredgelinestyle`/`markeredgelinestyles`,
   and `scatter` accepts `edgelinestyle`/`edgelinestyles` (Cartesian and polar).
+- `fig:boxplot` accepts `flier_edgejoin`/`flier_edgejoins`,
+  `flier_edgelinestyle`/`flier_edgelinestyles`, and
+  `meanmarkeredgejoin`/`meanmarkeredgejoins`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

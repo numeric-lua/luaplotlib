@@ -1403,6 +1403,10 @@ fig:boxplot(samples, {
   flier_color = { "#1e3a8a", "#7c2d12", "#14532d" },
   flier_edgecolors = { "#0f172a", "#991b1b", "#065f46" },
   flier_edgewidth = { 1, 2, 3 },
+  flier_edgejoin = "miter",
+  flier_edgejoins = { "round", "bevel", "round" },
+  flier_edgelinestyle = "dashed",
+  flier_edgelinestyles = { "dashed", "dotted", "dashed" },
   flier_alphas = { 0.5, 0.75, 1 },
   flier_markerangles = { 0, 15, 30 },
 })
