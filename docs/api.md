@@ -566,6 +566,8 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `headedgealphas` | per-vector head outline opacity | `headedgealpha` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `capstyles` | per-vector shaft cap styles | `capstyle` |
+| `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `linestyles` | per-vector shaft line styles | `linestyle` |
 | `headlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `headlinejoins` | per-vector head line joins | `headlinejoin` |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
@@ -855,6 +857,8 @@ the arrows stay legible on linear and log axes.
 | `alpha` | number or per-vector array in [0, 1] | `1` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `capstyles` | per-vector shaft cap styles | `capstyle` |
+| `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `linestyles` | per-vector shaft line styles | `linestyle` |
 | `headlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `headlinejoins` | per-vector head line joins | `headlinejoin` |
 
@@ -2461,6 +2465,8 @@ the figure for chaining.
 | `ticklinewidths` | one line width per tick | `ticklinewidth` |
 | `tickcapstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
 | `tickcapstyles` | one cap style per tick | `tickcapstyle` |
+| `ticklinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `ticklinestyles` | one line style per tick | `ticklinestyle` |
 | `ticklengths` | one tick mark length per tick | `ticklength` |
 | `tickrotations` | one rotation per tick | `tickrotation` |
 | `labelpads` | one label pad per tick | `labelpad` |

@@ -204,6 +204,8 @@
   `handlelinejoin`/`handlelinejoins`, and `handleedgejoin`.
 - `figure3d` `plot` accepts `markeredgejoin`/`markeredgejoins`; `scatter`
   accepts `edgejoin`/`edgejoins`; `fig:legend` accepts `handleedgejoins`.
+- `fig:quiver`/`fig:polar_quiver` accept `linestyle`/`linestyles`;
+  `fig:colorbar_style` accepts `ticklinestyle`/`ticklinestyles`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

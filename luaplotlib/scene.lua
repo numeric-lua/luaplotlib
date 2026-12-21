@@ -27,6 +27,7 @@ local function copy_style(style)
     label = style.label,
     linewidth = style.linewidth,
     linestyle = style.linestyle,
+    linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     mediancolor = style.mediancolor,
     meanlinecolor = style.meanlinecolor,
     medianwidth = style.medianwidth,
@@ -405,6 +406,9 @@ function M.from_figure(figure)
       tickcapstyle = (figure._colorbar_style or {}).tickcapstyle,
       tickcapstyles = (figure._colorbar_style or {}).tickcapstyles and
         copy_array((figure._colorbar_style or {}).tickcapstyles) or nil,
+      ticklinestyle = (figure._colorbar_style or {}).ticklinestyle or "solid",
+      ticklinestyles = (figure._colorbar_style or {}).ticklinestyles and
+        copy_array((figure._colorbar_style or {}).ticklinestyles) or nil,
       tickrotations = (figure._colorbar_style or {}).tickrotations and
         copy_array((figure._colorbar_style or {}).tickrotations) or nil,
       labelpads = (figure._colorbar_style or {}).labelpads and

@@ -260,6 +260,8 @@ grep -q 'class="polar-quiver-shaft"[^>]*stroke-linecap="round"' "$QUIVER" ||
   fail "$QUIVER should vary quiver caps"
 grep -q 'class="polar-quiver-head"[^>]*stroke-linejoin="round"' "$QUIVER" ||
   fail "$QUIVER should round arrowhead joins"
+grep -q 'class="polar-quiver-shaft"[^>]*stroke-dasharray="6 4"' "$QUIVER" ||
+  fail "$QUIVER should dash quiver shafts"
 grep -q 'class="polar-quiver-shaft"[^>]*stroke-opacity="0.5"' "$QUIVER" ||
   fail "$QUIVER should fade shafts independently"
 grep -q 'class="polar-quiver-head"[^>]*fill-opacity="0.6"' "$QUIVER" ||
@@ -1355,6 +1357,10 @@ grep -q 'class="colorbar-tick"[^>]*stroke-width="3"[^>]*stroke-linecap="butt"' "
   fail "$IMSHOW should style colorbar tick widths and caps"
 grep -q 'class="colorbar-tick"[^>]*stroke-opacity="0.65"' "$IMSHOW" ||
   fail "$IMSHOW should fade colorbar tick lines"
+grep -q 'class="colorbar-tick"[^>]*stroke-dasharray="6 4"' "$IMSHOW" ||
+  fail "$IMSHOW should dash colorbar tick lines"
+grep -q 'class="colorbar-tick"[^>]*stroke-dasharray="2 3"' "$IMSHOW" ||
+  fail "$IMSHOW should vary colorbar tick dashes"
 grep -q 'class="colorbar-label"[^>]*font-weight="bold"' "$IMSHOW" ||
   fail "$IMSHOW should bold its colorbar labels"
 grep -q 'class="colorbar-title"[^>]*font-weight="bold"' "$IMSHOW" ||
@@ -1712,6 +1718,8 @@ grep -q 'class="quiver-shaft"[^>]*stroke-linecap="round"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should vary quiver caps"
 grep -q 'class="quiver-head"[^>]*stroke-linejoin="round"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should round arrowhead joins"
+grep -q 'class="quiver-shaft"[^>]*stroke-dasharray="6 4"' "$QUIVER_CART" ||
+  fail "$QUIVER_CART should dash quiver shafts"
 grep -q 'class="quiver-shaft"[^>]*stroke-opacity="0.5"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should fade shafts independently"
 grep -q 'class="quiver-head"[^>]*fill-opacity="0.6"' "$QUIVER_CART" ||

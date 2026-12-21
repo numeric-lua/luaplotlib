@@ -923,18 +923,27 @@ local function render_quiver(series, figure, cfg, geom, buf)
       local neck_x = tip_x - ux * head
       local neck_y = tip_y - uy * head
       local angle = math.deg(math.atan2(dy, dx))
+      local entry_style = style.linestyles and style.linestyles[index] or
+        style.linestyle or "solid"
+      local shaft_dash = ""
+      if entry_style == "dashed" then
+        shaft_dash = ' stroke-dasharray="6 4"'
+      elseif entry_style == "dotted" then
+        shaft_dash = ' stroke-dasharray="2 3"'
+      end
 
       buf[#buf + 1] = string.format(
         '   <g class="polar-quiver-arrow" data-index="%d" data-magnitude="%s" data-theta="%s" data-r="%s" data-angle="%s">',
         index, util.fmt(magnitude), util.fmt(theta), util.fmt(r),
         util.fmt(angle))
-      if entry_width > 0 and length - head > 1e-9 then
+      if entry_width > 0 and length - head > 1e-9 and
+          entry_style ~= "none" then
         buf[#buf + 1] = string.format(
-          '    <line class="polar-quiver-shaft" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="%s"%s/>',
+          '    <line class="polar-quiver-shaft" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="%s"%s%s/>',
           util.fmt(tail_x), util.fmt(tail_y), util.fmt(neck_x),
           util.fmt(neck_y), shaft_color, util.fmt(entry_width),
           style.capstyles and style.capstyles[index] or style.capstyle or "round",
-          shaft_stroke)
+          shaft_stroke, shaft_dash)
       end
       if head > 1e-9 then
         local half = head * (entry_headwidth or 0.9) / 2
@@ -2317,6 +2326,7 @@ local function render_colorbar(figure, geom, buf)
     { "ticklengths", cb.ticklengths },
     { "ticklinewidths", cb.ticklinewidths },
     { "tickcapstyles", cb.tickcapstyles },
+    { "ticklinestyles", cb.ticklinestyles },
     { "tickrotations", cb.tickrotations },
     { "labelpads", cb.labelpads },
     { "tickfontstyles", cb.tickfontstyles },
@@ -2352,12 +2362,20 @@ local function render_colorbar(figure, geom, buf)
       cb.tickalpha or 1
     local tick_line_opacity = tick_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(tick_alpha)) or ""
+    local tick_line_style = cb.ticklinestyles and
+      cb.ticklinestyles[tick_index] or cb.ticklinestyle or "solid"
+    local tick_dash = ""
+    if tick_line_style == "dashed" then
+      tick_dash = ' stroke-dasharray="6 4"'
+    elseif tick_line_style == "dotted" then
+      tick_dash = ' stroke-dasharray="2 3"'
+    end
     buf[#buf + 1] = string.format(
-      '   <line class="colorbar-tick" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" data-value="%s" data-fraction="%s"%s%s/>',
+      '   <line class="colorbar-tick" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" data-value="%s" data-fraction="%s"%s%s%s/>',
       util.fmt(x + width), util.fmt(tick_y),
       util.fmt(x + width + tick_length), util.fmt(tick_y),
       tick_color or AXIS_COLOR, util.fmt(tick_line_width), util.fmt(value),
-      util.fmt(fraction), tick_cap_attr, tick_line_opacity)
+      util.fmt(fraction), tick_cap_attr, tick_line_opacity, tick_dash)
     local entry_labelpad = cb.labelpads and cb.labelpads[tick_index] or
       labelpad
     local label_x = x + width + tick_length + entry_labelpad
@@ -3720,6 +3738,7 @@ local function copy_style(style)
     label = style.label,
     linewidth = style.linewidth,
     linestyle = style.linestyle,
+    linestyles = style.linestyles and copy_array(style.linestyles) or nil,
     marker = style.marker,
     markersize = style.markersize,
     markers = style.markers and copy_array(style.markers) or nil,
@@ -4115,6 +4134,9 @@ function M.to_scene(figure)
       tickcapstyle = (figure._colorbar_style or {}).tickcapstyle,
       tickcapstyles = (figure._colorbar_style or {}).tickcapstyles and
         copy_array((figure._colorbar_style or {}).tickcapstyles) or nil,
+      ticklinestyle = (figure._colorbar_style or {}).ticklinestyle or "solid",
+      ticklinestyles = (figure._colorbar_style or {}).ticklinestyles and
+        copy_array((figure._colorbar_style or {}).ticklinestyles) or nil,
       tickrotations = (figure._colorbar_style or {}).tickrotations and
         copy_array((figure._colorbar_style or {}).tickrotations) or nil,
       labelpads = (figure._colorbar_style or {}).labelpads and
