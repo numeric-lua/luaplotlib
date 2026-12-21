@@ -852,6 +852,8 @@ grep -q 'class="marker"[^>]*fill-opacity="0.55"' "$LINE" ||
   fail "$LINE should fade marker fills"
 grep -q 'class="marker"[^>]*stroke-opacity="0.65"' "$LINE" ||
   fail "$LINE should fade marker outlines"
+grep -q 'class="marker"[^>]*stroke-linejoin="round"' "$LINE" ||
+  fail "$LINE should join plot markers"
 grep -q 'rotate(30 ' "$LINE" ||
   fail "$LINE should rotate markers"
 grep -q 'data-minorticks="both"' "$LINE" ||
@@ -1456,6 +1458,8 @@ errorbar_marker_widths=$(grep -o 'class="marker"[^>]*stroke-width="[^"]*"' "$ERR
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$errorbar_marker_widths" -ge 3 ] ||
   fail "$ERRORBAR should vary marker outline widths"
+grep -q 'class="marker"[^>]*stroke-linejoin="bevel"' "$ERRORBAR" ||
+  fail "$ERRORBAR should vary errorbar marker joins"
 grep -q 'data-xlolims="true" data-xuplims="true"' "$ERRORBAR" ||
   fail "$ERRORBAR should expose x limit flags"
 errorbar_colors=$(grep -o 'class="errorbar"[^>]*stroke="[^"]*"' "$ERRORBAR" |
@@ -1937,6 +1941,8 @@ scatter_shapes=$(grep -oE '<(circle|rect|polygon) class="point"' "$SCATTER_COLOR
   sed -E 's/<([a-z]+).*/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$scatter_shapes" -eq 3 ] ||
   fail "$SCATTER_COLORS should mix circles, squares, and polygon markers"
+grep -q 'class="point"[^>]*stroke-linejoin="round"' "$SCATTER_COLORS" ||
+  fail "$SCATTER_COLORS should join scatter markers"
 scatter_alphas=$(grep -o 'class="point"[^>]*fill-opacity="[^"]*"' "$SCATTER_COLORS" |
   sed -E 's/.*fill-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$scatter_alphas" -gt 3 ] ||

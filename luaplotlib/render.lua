@@ -1320,8 +1320,12 @@ local function render_line(series, map_x, map_y, buf)
       if marker_edge ~= nil then
         local edge_width = style.markeredgewidths and
           style.markeredgewidths[i] or style.markeredgewidth or 1
-        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-          marker_edge, util.fmt(edge_width), marker_stroke_opacity)
+        local join_style = style.markeredgejoins and
+          style.markeredgejoins[i] or style.markeredgejoin
+        local join = join_style ~= nil and join_style ~= "miter" and
+          string.format(' stroke-linejoin="%s"', join_style) or ""
+        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
+          marker_edge, util.fmt(edge_width), marker_stroke_opacity, join)
       end
       local marker_name = style.markers and style.markers[i] or
         style.marker or "circle"
@@ -1363,8 +1367,12 @@ local function render_scatter(series, map_x, map_y, buf)
     local width = style.linewidths and style.linewidths[i] or style.linewidth
     local point_outline = ""
     if edge ~= nil then
-      point_outline = string.format(' stroke="%s" stroke-width="%s"',
-        edge, util.fmt(width))
+      local join_style = style.edgejoins and style.edgejoins[i] or
+        style.edgejoin
+      local join = join_style ~= nil and join_style ~= "miter" and
+        string.format(' stroke-linejoin="%s"', join_style) or ""
+      point_outline = string.format(' stroke="%s" stroke-width="%s"%s',
+        edge, util.fmt(width), join)
     end
     local fade = ""
     if alpha < 1 then

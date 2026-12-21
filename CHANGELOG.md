@@ -214,6 +214,8 @@
 - `figure3d` `scatter` accepts `edgelinestyle`/`edgelinestyles`, `plot`
   accepts `markeredgelinestyle`/`markeredgelinestyles`, and annotation
   arrows accept `headlinestyle`.
+- 2-D `plot`/`errorbar` accept `markeredgejoin`/`markeredgejoins`, and
+  `scatter` accepts `edgejoin`/`edgejoins` (Cartesian and polar).
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

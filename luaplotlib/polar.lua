@@ -552,9 +552,13 @@ local function render_line(series, figure, cfg, geom, buf)
       if edge ~= nil then
         local stroke_opacity = style.alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(style.alpha)) or ""
-        outline = string.format(' stroke="%s" stroke-width="%s"%s', edge,
+        local join_style = style.markeredgejoins and
+          style.markeredgejoins[index] or style.markeredgejoin
+        local join = join_style ~= nil and join_style ~= "miter" and
+          string.format(' stroke-linejoin="%s"', join_style) or ""
+        outline = string.format(' stroke="%s" stroke-width="%s"%s%s', edge,
           util.fmt(style.markeredgewidths and style.markeredgewidths[index] or
-            1), stroke_opacity)
+            1), stroke_opacity, join)
       end
       local angle = style.markerangles and style.markerangles[index] or 0
       buf[#buf + 1] = markers.svg(marker_name, "marker", x, y,
@@ -589,8 +593,12 @@ local function render_scatter(series, figure, cfg, geom, buf)
     local width = style.linewidths and style.linewidths[index] or style.linewidth
     local point_outline = ""
     if edge ~= nil then
-      point_outline = string.format(' stroke="%s" stroke-width="%s"',
-        edge, util.fmt(width))
+      local join_style = style.edgejoins and style.edgejoins[index] or
+        style.edgejoin
+      local join = join_style ~= nil and join_style ~= "miter" and
+        string.format(' stroke-linejoin="%s"', join_style) or ""
+      point_outline = string.format(' stroke="%s" stroke-width="%s"%s',
+        edge, util.fmt(width), join)
     end
     local fade = ""
     if alpha < 1 then
@@ -1987,8 +1995,12 @@ local function render_errorbar(series, figure, cfg, geom, buf)
       if marker_edge ~= nil then
         local edge_width = style.markeredgewidths and
           style.markeredgewidths[index] or style.markeredgewidth or 1
-        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-          marker_edge, util.fmt(edge_width), marker_stroke_opacity)
+        local join_style = style.markeredgejoins and
+          style.markeredgejoins[index] or style.markeredgejoin
+        local join = join_style ~= nil and join_style ~= "miter" and
+          string.format(' stroke-linejoin="%s"', join_style) or ""
+        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
+          marker_edge, util.fmt(edge_width), marker_stroke_opacity, join)
       end
       local marker_angle = style.markerangles and
         style.markerangles[index] or 0
@@ -3775,6 +3787,8 @@ local function copy_style(style)
     linecaps = style.linecaps and copy_array(style.linecaps) or nil,
     edgealphas = style.edgealphas and copy_array(style.edgealphas) or nil,
     edgealpha = style.edgealpha,
+    edgejoin = style.edgejoin,
+    edgejoins = style.edgejoins and copy_array(style.edgejoins) or nil,
     markerangles = style.markerangles and copy_array(style.markerangles) or nil,
     headwidth = style.headwidth,
     headwidths = style.headwidths and copy_array(style.headwidths) or nil,
@@ -3814,6 +3828,9 @@ local function copy_style(style)
       copy_array(style.markeredgecolors) or nil,
     markeredgewidths = style.markeredgewidths and
       copy_array(style.markeredgewidths) or nil,
+    markeredgejoin = style.markeredgejoin,
+    markeredgejoins = style.markeredgejoins and
+      copy_array(style.markeredgejoins) or nil,
     markeredgealpha = style.markeredgealpha,
     markeredgealphas = style.markeredgealphas and
       copy_array(style.markeredgealphas) or nil,

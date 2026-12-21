@@ -27,6 +27,8 @@ local PLOT_OPTIONS = {
   markerfacecolor = true,
   markeredgecolor = true,
   markeredgewidth = true,
+  markeredgejoin = true,
+  markeredgejoins = true,
   markerfillalpha = true,
   markerfillalphas = true,
   markeredgealpha = true,
@@ -48,6 +50,8 @@ local POLAR_LINE_OPTIONS = {
   markeredgecolors = true,
   markeredgewidth = true,
   markeredgewidths = true,
+  markeredgejoin = true,
+  markeredgejoins = true,
   alpha = true,
   degrees = true,
   theta_unit = true,
@@ -61,6 +65,8 @@ local POLAR_SCATTER_OPTIONS = {
   markersize = true,
   alpha = true,
   edgecolor = true,
+  edgejoin = true,
+  edgejoins = true,
   linewidth = true,
   marker = true,
   markerangle = true,
@@ -157,6 +163,8 @@ local POLAR_ERRORBAR_OPTIONS = {
   markerfacecolor = true,
   markeredgecolor = true,
   markeredgewidth = true,
+  markeredgejoin = true,
+  markeredgejoins = true,
   markeredgealpha = true,
   markeredgealphas = true,
   markerfillalpha = true,
@@ -304,6 +312,8 @@ local SCATTER_OPTIONS = {
   markersize = true,
   alpha = true,
   edgecolor = true,
+  edgejoin = true,
+  edgejoins = true,
   linewidth = true,
   marker = true,
   markerangle = true,
@@ -984,6 +994,8 @@ local ERRORBAR_OPTIONS = {
   markerfacecolor = true,
   markeredgecolor = true,
   markeredgewidth = true,
+  markeredgejoin = true,
+  markeredgejoins = true,
   markeredgealpha = true,
   markeredgealphas = true,
   markerfillalpha = true,
@@ -1218,6 +1230,26 @@ local function checked_marker_widths(value, count, context)
   return widths
 end
 
+local function checked_marker_join(value, context, name)
+  if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+    fail(context .. " " .. name .. " must be miter, round, or bevel")
+  end
+  return value
+end
+
+local function checked_marker_joins(value, count, context, name)
+  if value == nil then return nil end
+  if type(value) ~= "table" or #value ~= count then
+    fail(context .. " " .. name .. " must match the number of points")
+  end
+  local out = {}
+  for index = 1, count do
+    out[index] = checked_marker_join(value[index], context,
+      name .. "[" .. index .. "]")
+  end
+  return out
+end
+
 local function checked_marker_style(opts, context, style)
   if opts.markerfacecolor ~= nil then
     style.markerfacecolor = util.check_color(opts.markerfacecolor,
@@ -1230,6 +1262,10 @@ local function checked_marker_style(opts, context, style)
   if opts.markeredgewidth ~= nil then
     style.markeredgewidth = util.check_number(opts.markeredgewidth,
       context .. " markeredgewidth", 0)
+  end
+  if opts.markeredgejoin ~= nil then
+    style.markeredgejoin = checked_marker_join(opts.markeredgejoin, context,
+      "markeredgejoin")
   end
   return style
 end
@@ -1862,6 +1898,8 @@ function Figure:plot(x, y, opts)
         "plot markeredgealphas[" .. index .. "]")
     end
   end
+  local markeredgejoins = checked_marker_joins(opts.markeredgejoins, #xv,
+    "plot", "markeredgejoins")
   local style = checked_style(self, opts, "plot")
   style.linewidth = linewidth
   style.linestyle = linestyle
@@ -1874,6 +1912,7 @@ function Figure:plot(x, y, opts)
   style.markerfillalphas = markerfillalphas
   style.markeredgealpha = markeredgealpha
   style.markeredgealphas = markeredgealphas
+  style.markeredgejoins = markeredgejoins
   style.markevery = checked_markevery(opts.markevery, #xv, "plot")
   checked_marker_style(opts, "plot", style)
 
@@ -2392,6 +2431,13 @@ function Figure:polar(theta, r, opts)
     markeredgewidths = {}
     for index = 1, #tv do markeredgewidths[index] = value end
   end
+  local markeredgejoin
+  if opts.markeredgejoin ~= nil then
+    markeredgejoin = checked_marker_join(opts.markeredgejoin, "polar",
+      "markeredgejoin")
+  end
+  local markeredgejoins = checked_marker_joins(opts.markeredgejoins, #tv,
+    "polar", "markeredgejoins")
   local style = checked_style(self, opts, "polar")
   style.linewidth = linewidth
   style.linestyle = linestyle
@@ -2402,6 +2448,8 @@ function Figure:polar(theta, r, opts)
   style.markerangles = markerangles
   style.markeredgecolors = markeredgecolors
   style.markeredgewidths = markeredgewidths
+  style.markeredgejoin = markeredgejoin
+  style.markeredgejoins = markeredgejoins
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
@@ -2526,6 +2574,12 @@ function Figure:polar_scatter(theta, r, opts)
     end
     style_opts.alpha = 1
   end
+  local edgejoin
+  if opts.edgejoin ~= nil then
+    edgejoin = checked_marker_join(opts.edgejoin, "polar scatter", "edgejoin")
+  end
+  local edgejoins = checked_marker_joins(opts.edgejoins, #tv,
+    "polar scatter", "edgejoins")
   local style = checked_style(self, style_opts, "polar scatter")
   local marker_list, marker = checked_markers(opts.marker, #tv,
     "polar scatter")
@@ -2535,6 +2589,8 @@ function Figure:polar_scatter(theta, r, opts)
   style.radii = radii
   style.colors = point_colors
   style.edgecolors = point_edgecolors
+  style.edgejoin = edgejoin
+  style.edgejoins = edgejoins
   style.alphas = point_alphas
   style.linewidth = linewidth
   style.linewidths = point_linewidths
@@ -3125,6 +3181,10 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   end
   local markeredgealphas = per_point_array(opts.markeredgealphas,
     "markeredgealphas", util.check_alpha)
+  local markeredgejoins = per_point_array(opts.markeredgejoins,
+    "markeredgejoins", function(value, name)
+      return checked_marker_join(value, "polar errorbar", name)
+    end)
   local markerfillalpha
   if opts.markerfillalpha ~= nil then
     markerfillalpha = util.check_alpha(opts.markerfillalpha,
@@ -3186,6 +3246,7 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   style.markeredgecolors = markeredgecolors
   style.markeredgealpha = markeredgealpha
   style.markeredgealphas = markeredgealphas
+  style.markeredgejoins = markeredgejoins
   style.markerfillalpha = markerfillalpha
   style.markerfillalphas = markerfillalphas
   style.markerangles = markerangles
@@ -4381,6 +4442,12 @@ function Figure:scatter(x, y, opts)
     end
     style_opts.alpha = 1
   end
+  local edgejoin
+  if opts.edgejoin ~= nil then
+    edgejoin = checked_marker_join(opts.edgejoin, "scatter", "edgejoin")
+  end
+  local edgejoins = checked_marker_joins(opts.edgejoins, #xv, "scatter",
+    "edgejoins")
   local style = checked_style(self, style_opts, "scatter")
   local marker_list, marker = checked_markers(opts.marker, #xv, "scatter")
   style.marker = marker
@@ -4389,6 +4456,8 @@ function Figure:scatter(x, y, opts)
   style.radii = radii
   style.colors = point_colors
   style.edgecolors = point_edgecolors
+  style.edgejoin = edgejoin
+  style.edgejoins = edgejoins
   style.alphas = point_alphas
   style.linewidth = linewidth
   style.linewidths = point_linewidths
@@ -10588,6 +10657,10 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
   end
   local markeredgealphas = per_point_array(opts.markeredgealphas,
     "markeredgealphas", util.check_alpha)
+  local markeredgejoins = per_point_array(opts.markeredgejoins,
+    "markeredgejoins", function(value, name)
+      return checked_marker_join(value, "errorbar", name)
+    end)
   local markerfillalpha
   if opts.markerfillalpha ~= nil then
     markerfillalpha = util.check_alpha(opts.markerfillalpha,
@@ -10750,6 +10823,7 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
   style.ecolors = point_ecolors
   style.markeredgealpha = markeredgealpha
   style.markeredgealphas = markeredgealphas
+  style.markeredgejoins = markeredgejoins
   style.markerfillalpha = markerfillalpha
   style.markerfillalphas = markerfillalphas
   style.markerangles = markerangles
