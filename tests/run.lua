@@ -355,6 +355,7 @@ local test_files = {
   "test_colorbar_tick_lines.lua",
   "test_3d_linecaps.lua",
   "test_3d_linejoins.lua",
+  "test_legend_handle_caps_joins.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

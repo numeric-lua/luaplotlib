@@ -624,6 +624,13 @@ function M.from_figure(figure)
         copy_array(opts.handlemarkerangles) or nil,
       handlelinestyles = opts.handlelinestyles and
         copy_array(opts.handlelinestyles) or nil,
+      handlelinecap = opts.handlelinecap or "round",
+      handlelinecaps = opts.handlelinecaps and
+        copy_array(opts.handlelinecaps) or nil,
+      handlelinejoin = opts.handlelinejoin or "miter",
+      handlelinejoins = opts.handlelinejoins and
+        copy_array(opts.handlelinejoins) or nil,
+      handleedgejoin = opts.handleedgejoin or "miter",
       handlemarkerfillalphas = opts.handlemarkerfillalphas and
         copy_array(opts.handlemarkerfillalphas) or nil,
       handleedgelinestyles = opts.handleedgelinestyles and

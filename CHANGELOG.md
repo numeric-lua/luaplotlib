@@ -200,6 +200,8 @@
   `wirelinecap`/`wirelinecaps` and `collinecap`/`collinecaps`.
 - `figure3d` `plot` accepts `linejoin`; `surface`/`mesh` accept
   `wirelinejoin`/`wirelinejoins` and `collinejoin`/`collinejoins`.
+- `fig:legend` accepts `handlelinecap`/`handlelinecaps`,
+  `handlelinejoin`/`handlelinejoins`, and `handleedgejoin`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

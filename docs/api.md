@@ -2093,6 +2093,9 @@ outlines, `title_backgroundedgealpha` fades the legend title box outline, and
 entry; `handlemarkers`, `handlemarkerangles`, `handlelinestyles`,
 `handlemarkerfillalphas`, and `handleedgelinestyles` add per-entry marker
 shape/angle, line dashes, marker fill opacity, and outline dashes.
+`handlelinecap`/`handlelinecaps` style swatch line caps,
+`handlelinejoin`/`handlelinejoins` style swatch line joins, and
+`handleedgejoin` joins swatch outlines (rectangles and markers).
 `borderpad` expands the frame around its contents, `handlelength` sets the
 swatch length, and `fontsize` scales labels and frame geometry on Cartesian and
 polar legends. `fontweight` styles entry labels; `title_fontweight` and

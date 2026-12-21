@@ -863,6 +863,10 @@ grep -q 'fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8"' "$LINE" ||
   fail "$LINE should style its legend frame"
 grep -q 'class="legend-frame"[^>]*stroke="#94a3b8" stroke-width="2" stroke-opacity="0.7" stroke-linejoin="round"' "$LINE" ||
   fail "$LINE should use a two-pixel legend frame"
+grep -q '<line[^>]*stroke-linecap="square"' "$LINE" ||
+  fail "$LINE should square legend handle caps"
+grep -q '<line[^>]*stroke-linejoin="bevel"' "$LINE" ||
+  fail "$LINE should bevel legend handle joins"
 grep -q 'font-size="13" fill="#7f1d1d" fill-opacity="0.85" font-weight="bold"' "$LINE" ||
   fail "$LINE should style its legend labels"
 grep -q 'class="legend-title"[^>]*fill="#1f2937" fill-opacity="0.9"' "$LINE" ||
@@ -905,7 +909,7 @@ grep -q '<text[^>]*fill="#1e3a8a" fill-opacity="0.95"[^>]*>cos(x)</text>' "$LINE
   fail "$LINE should vary legend label opacity"
 grep -q '<line[^>]*stroke="#7c2d12" stroke-width="3" stroke-linecap="round" stroke-opacity="0.7"' "$LINE" ||
   fail "$LINE should style first legend swatch"
-grep -q '<line[^>]*stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-opacity="0.9"' "$LINE" ||
+grep -q '<line[^>]*stroke="#1d4ed8" stroke-width="5" stroke-linecap="square" stroke-opacity="0.9"' "$LINE" ||
   fail "$LINE should vary legend swatch color and line width"
 grep -q 'class="title"[^>]*font-style="italic" fill-opacity="0.9"' "$LINE" ||
   fail "$LINE should italicize and fade its title"
