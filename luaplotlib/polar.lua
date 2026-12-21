@@ -549,16 +549,25 @@ local function render_line(series, figure, cfg, geom, buf)
         style.marker or "circle"
       local edge = style.markeredgecolors and style.markeredgecolors[index]
       local outline = ""
-      if edge ~= nil then
+      local edge_style = style.markeredgelinestyles and
+        style.markeredgelinestyles[index] or style.markeredgelinestyle or
+        "solid"
+      if edge ~= nil and edge_style ~= "none" then
         local stroke_opacity = style.alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(style.alpha)) or ""
         local join_style = style.markeredgejoins and
           style.markeredgejoins[index] or style.markeredgejoin
         local join = join_style ~= nil and join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', join_style) or ""
-        outline = string.format(' stroke="%s" stroke-width="%s"%s%s', edge,
+        local dash = ""
+        if edge_style == "dashed" then
+          dash = ' stroke-dasharray="6 4"'
+        elseif edge_style == "dotted" then
+          dash = ' stroke-dasharray="2 3"'
+        end
+        outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s', edge,
           util.fmt(style.markeredgewidths and style.markeredgewidths[index] or
-            1), stroke_opacity, join)
+            1), stroke_opacity, join, dash)
       end
       local angle = style.markerangles and style.markerangles[index] or 0
       buf[#buf + 1] = markers.svg(marker_name, "marker", x, y,
@@ -592,13 +601,21 @@ local function render_scatter(series, figure, cfg, geom, buf)
     local edge = style.edgecolors and style.edgecolors[index] or style.edgecolor
     local width = style.linewidths and style.linewidths[index] or style.linewidth
     local point_outline = ""
-    if edge ~= nil then
+    local edge_style = style.edgelinestyles and style.edgelinestyles[index] or
+      style.edgelinestyle or "solid"
+    if edge ~= nil and edge_style ~= "none" then
       local join_style = style.edgejoins and style.edgejoins[index] or
         style.edgejoin
       local join = join_style ~= nil and join_style ~= "miter" and
         string.format(' stroke-linejoin="%s"', join_style) or ""
-      point_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-        edge, util.fmt(width), join)
+      local dash = ""
+      if edge_style == "dashed" then
+        dash = ' stroke-dasharray="6 4"'
+      elseif edge_style == "dotted" then
+        dash = ' stroke-dasharray="2 3"'
+      end
+      point_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
+        edge, util.fmt(width), join, dash)
     end
     local fade = ""
     if alpha < 1 then
@@ -1992,15 +2009,24 @@ local function render_errorbar(series, figure, cfg, geom, buf)
       local marker_edge = style.markeredgecolors and
         style.markeredgecolors[index] or style.markeredgecolor
       local marker_outline = ""
-      if marker_edge ~= nil then
+      local edge_style = style.markeredgelinestyles and
+        style.markeredgelinestyles[index] or style.markeredgelinestyle or
+        "solid"
+      if marker_edge ~= nil and edge_style ~= "none" then
         local edge_width = style.markeredgewidths and
           style.markeredgewidths[index] or style.markeredgewidth or 1
         local join_style = style.markeredgejoins and
           style.markeredgejoins[index] or style.markeredgejoin
         local join = join_style ~= nil and join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', join_style) or ""
-        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
-          marker_edge, util.fmt(edge_width), marker_stroke_opacity, join)
+        local dash = ""
+        if edge_style == "dashed" then
+          dash = ' stroke-dasharray="6 4"'
+        elseif edge_style == "dotted" then
+          dash = ' stroke-dasharray="2 3"'
+        end
+        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+          marker_edge, util.fmt(edge_width), marker_stroke_opacity, join, dash)
       end
       local marker_angle = style.markerangles and
         style.markerangles[index] or 0
@@ -3789,6 +3815,9 @@ local function copy_style(style)
     edgealpha = style.edgealpha,
     edgejoin = style.edgejoin,
     edgejoins = style.edgejoins and copy_array(style.edgejoins) or nil,
+    edgelinestyle = style.edgelinestyle,
+    edgelinestyles = style.edgelinestyles and
+      copy_array(style.edgelinestyles) or nil,
     markerangles = style.markerangles and copy_array(style.markerangles) or nil,
     headwidth = style.headwidth,
     headwidths = style.headwidths and copy_array(style.headwidths) or nil,
@@ -3831,6 +3860,9 @@ local function copy_style(style)
     markeredgejoin = style.markeredgejoin,
     markeredgejoins = style.markeredgejoins and
       copy_array(style.markeredgejoins) or nil,
+    markeredgelinestyle = style.markeredgelinestyle,
+    markeredgelinestyles = style.markeredgelinestyles and
+      copy_array(style.markeredgelinestyles) or nil,
     markeredgealpha = style.markeredgealpha,
     markeredgealphas = style.markeredgealphas and
       copy_array(style.markeredgealphas) or nil,

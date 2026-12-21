@@ -1317,15 +1317,23 @@ local function render_line(series, map_x, map_y, buf)
       local marker_edge = style.markeredgecolors and
         style.markeredgecolors[i] or style.markeredgecolor
       local marker_outline = ""
-      if marker_edge ~= nil then
+      local edge_style = style.markeredgelinestyles and
+        style.markeredgelinestyles[i] or style.markeredgelinestyle or "solid"
+      if marker_edge ~= nil and edge_style ~= "none" then
         local edge_width = style.markeredgewidths and
           style.markeredgewidths[i] or style.markeredgewidth or 1
         local join_style = style.markeredgejoins and
           style.markeredgejoins[i] or style.markeredgejoin
         local join = join_style ~= nil and join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', join_style) or ""
-        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
-          marker_edge, util.fmt(edge_width), marker_stroke_opacity, join)
+        local dash = ""
+        if edge_style == "dashed" then
+          dash = ' stroke-dasharray="6 4"'
+        elseif edge_style == "dotted" then
+          dash = ' stroke-dasharray="2 3"'
+        end
+        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+          marker_edge, util.fmt(edge_width), marker_stroke_opacity, join, dash)
       end
       local marker_name = style.markers and style.markers[i] or
         style.marker or "circle"
@@ -1366,13 +1374,21 @@ local function render_scatter(series, map_x, map_y, buf)
     local edge = style.edgecolors and style.edgecolors[i] or style.edgecolor
     local width = style.linewidths and style.linewidths[i] or style.linewidth
     local point_outline = ""
-    if edge ~= nil then
+    local edge_style = style.edgelinestyles and style.edgelinestyles[i] or
+      style.edgelinestyle or "solid"
+    if edge ~= nil and edge_style ~= "none" then
       local join_style = style.edgejoins and style.edgejoins[i] or
         style.edgejoin
       local join = join_style ~= nil and join_style ~= "miter" and
         string.format(' stroke-linejoin="%s"', join_style) or ""
-      point_outline = string.format(' stroke="%s" stroke-width="%s"%s',
-        edge, util.fmt(width), join)
+      local dash = ""
+      if edge_style == "dashed" then
+        dash = ' stroke-dasharray="6 4"'
+      elseif edge_style == "dotted" then
+        dash = ' stroke-dasharray="2 3"'
+      end
+      point_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
+        edge, util.fmt(width), join, dash)
     end
     local fade = ""
     if alpha < 1 then

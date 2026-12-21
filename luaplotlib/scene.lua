@@ -166,6 +166,9 @@ local function copy_style(style)
     markeredgejoin = style.markeredgejoin,
     markeredgejoins = style.markeredgejoins and
       copy_array(style.markeredgejoins) or nil,
+    markeredgelinestyle = style.markeredgelinestyle,
+    markeredgelinestyles = style.markeredgelinestyles and
+      copy_array(style.markeredgelinestyles) or nil,
     elinestyle = style.elinestyle,
     errorcapstyle = style.errorcapstyle,
     erroralpha = style.erroralpha,
@@ -177,6 +180,9 @@ local function copy_style(style)
     edgealpha = style.edgealpha,
     edgejoin = style.edgejoin,
     edgejoins = style.edgejoins and copy_array(style.edgejoins) or nil,
+    edgelinestyle = style.edgelinestyle,
+    edgelinestyles = style.edgelinestyles and
+      copy_array(style.edgelinestyles) or nil,
     linestyle = style.linestyle,
     linejoin = style.linejoin,
     linecap = style.linecap,

@@ -88,6 +88,8 @@ Draw a connected line series.
 | `markeredgewidths` | one width per point | `markeredgewidth` |
 | `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `markeredgejoins` | one outline join per point | `markeredgejoin` |
+| `markeredgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `markeredgelinestyles` | one outline style per point | `markeredgelinestyle` |
 | `markerangle` | number, degrees | `0` |
 | `markerangles` | one angle per point, degrees | `markerangle` |
 | `markeredgealpha` | number in [0, 1] | `alpha` |
@@ -293,8 +295,9 @@ on the opposite side of the origin. Both arrays must be non-empty, finite, and
 the same length. Options are `color`, `label`, `linewidth`, `linestyle`,
 `marker`, `markers`, `markersize`, `markerangle`, `markerangles`,
 `markeredgecolor`, `markeredgecolors`, `markeredgewidth`,
-`markeredgewidths`, `markeredgejoin`, `markeredgejoins`, and `alpha`, with the
-same validation as `plot`.
+`markeredgewidths`, `markeredgejoin`, `markeredgejoins`,
+`markeredgelinestyle`, `markeredgelinestyles`, and `alpha`, with the same
+validation as `plot`.
 `degrees = true` (or `theta_unit = "degrees"`) interprets the theta values as
 degrees and converts them to radians immediately; the two options cannot be
 combined. Per-point `markers`, `markersize`, `markeredgecolors`,
@@ -315,8 +318,8 @@ finite. `marker` selects circle (the default), square, triangle, diamond, cross,
 or x. `size` (or its `markersize`/`s` aliases) is a marker radius in SVG user
 units and may be a single number or an array with one radius per point. `color`
 may be a single color or an array with one fill color per point; `alpha`,
-`edgecolor`, `edgejoin`, `edgejoins`, and `linewidth` behave like Cartesian
-`scatter`. Sizes and color
+`edgecolor`, `edgejoin`, `edgejoins`, `edgelinestyle`, `edgelinestyles`, and
+`linewidth` behave like Cartesian `scatter`. Sizes and color
 arrays must match the number of points. `degrees`/`theta_unit` are accepted as
 in `fig:polar`.
 
@@ -499,6 +502,8 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` |
 | `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `markeredgejoins` | per-point outline joins | `markeredgejoin` |
+| `markeredgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `markeredgelinestyles` | per-point outline styles | `markeredgelinestyle` |
 | `markeredgealpha` | number in [0, 1] | `alpha` |
 | `markeredgealphas` | per-point outline opacity | `markeredgealpha` |
 | `markerfillalpha` | number in [0, 1] | `alpha` |
@@ -791,8 +796,8 @@ track the upper side for compatibility, and `yerr_asymmetric`/
 `errorbar(x, y, yerr, opts)` is accepted when the fourth argument is an options
 table; an asymmetric `xerr` table in that position is treated as error data.
 Errorbar markers accept the same `markerfacecolor`, `markeredgecolor`,
-`markeredgewidth`, `markeredgejoin`, and `markeredgejoins` options as line
-markers. Marker outline/fill opacity and
+`markeredgewidth`, `markeredgejoin`, `markeredgejoins`,
+`markeredgelinestyle`, and `markeredgelinestyles` options as line markers. Marker outline/fill opacity and
 rotation are independently configurable per point. `errorevery = n` keeps every line
 vertex and marker but draws error bars only at
 the first point and every nth point after it. The group exposes
@@ -825,6 +830,8 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | `edgecolor` | color string or per-point color array | no outline |
 | `edgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `edgejoins` | one outline join per point | `edgejoin` |
+| `edgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `edgelinestyles` | one outline style per point | `edgelinestyle` |
 | `linewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
 | `c` | numeric array matching the points | unset |
 | `vmin` / `vmax` | finite numbers with `vmax > vmin` | `c` minimum / maximum |

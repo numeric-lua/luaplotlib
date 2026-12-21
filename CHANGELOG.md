@@ -216,6 +216,8 @@
   arrows accept `headlinestyle`.
 - 2-D `plot`/`errorbar` accept `markeredgejoin`/`markeredgejoins`, and
   `scatter` accepts `edgejoin`/`edgejoins` (Cartesian and polar).
+- 2-D `plot`/`errorbar` accept `markeredgelinestyle`/`markeredgelinestyles`,
+  and `scatter` accepts `edgelinestyle`/`edgelinestyles` (Cartesian and polar).
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

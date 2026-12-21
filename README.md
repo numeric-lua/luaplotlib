@@ -294,7 +294,7 @@ fig:plot(x, y, {
   marker = "circle",
   markerfacecolor = "#ffffff",
   markeredgecolor = "#1f77b4",
-  markeredgejoin = "round",
+  markeredgejoin = "round", markeredgelinestyle = "dashed",
   markeredgewidth = 1.2,
 })
 

@@ -62,7 +62,7 @@ fig:plot(x, sin_x, {
   markevery = 8,
   markerfacecolor = "#ffffff",
   markeredgecolor = "#1f77b4",
-  markeredgejoin = "round",
+  markeredgejoin = "round", markeredgelinestyle = "dashed",
   markeredgewidth = 1.2,
 })
 fig:plot(x, cos_x, {
