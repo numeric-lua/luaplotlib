@@ -135,6 +135,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `shadow_edgealpha` | number in [0, 1] | `1` |
 | `shadow_linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `shadow_linejoins` | one line join per slice | `shadow_linejoin` |
+| `shadow_linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `shadow_linestyles` | one line style per slice | `shadow_linestyle` |
 | `shadow_edgecolors` | one outline color per slice | `shadow_edgecolor` |
 | `shadow_edgewidths` | one outline width per slice | `0` |
 | `alpha` | number or one value per slice in [0, 1] | `1` |
@@ -145,6 +147,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `edgealphas` | one opacity per slice | `edgealpha` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `linejoins` | per-slice wedge line joins | `linejoin` |
+| `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `linestyles` | per-slice wedge line styles | `linestyle` |
 | `hatch` | hatch string or one per slice | none |
 | `labelsize` | number > 0 or one per slice | `12` |
 | `labelcolor` | color string or one per slice | `#222222` |
@@ -2473,6 +2477,8 @@ the figure for chaining.
 | `ticklinestyles` | one line style per tick | `ticklinestyle` |
 | `ticklinealpha` | number in [0, 1] | `tickalpha` |
 | `ticklinealphas` | one line opacity per tick | `ticklinealpha` |
+| `ticklabelalpha` | number in [0, 1] | `tickalpha` |
+| `ticklabelalphas` | one label opacity per tick | `ticklabelalpha` |
 | `ticklengths` | one tick mark length per tick | `ticklength` |
 | `tickrotations` | one rotation per tick | `tickrotation` |
 | `labelpads` | one label pad per tick | `labelpad` |

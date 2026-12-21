@@ -1670,6 +1670,8 @@ fig:pie(values, {
   shadow_edgecolor = "#020617", shadow_edgewidth = 1,
   shadow_edgealpha = 0.6, shadow_linejoin = "round",
   shadow_linejoins = { "round", "bevel", "round", "bevel" },
+  shadow_linestyle = "dotted",
+  shadow_linestyles = { "dashed", "dotted", "solid", "dashed" },
   shadow_colors = per_slice_shadow_colors,
   shadow_alphas = per_slice_shadow_alphas,
   shadow_offsets = per_slice_shadow_offsets,

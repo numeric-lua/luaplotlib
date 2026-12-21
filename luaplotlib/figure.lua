@@ -638,6 +638,8 @@ local PIE_OPTIONS = {
   shadow_edgewidth = true,
   shadow_linejoin = true,
   shadow_linejoins = true,
+  shadow_linestyle = true,
+  shadow_linestyles = true,
   shadow_edgealpha = true,
   shadow_edgecolors = true,
   shadow_edgewidths = true,
@@ -646,6 +648,8 @@ local PIE_OPTIONS = {
   edgecolors = true,
   linejoin = true,
   linejoins = true,
+  linestyle = true,
+  linestyles = true,
   linewidth = true,
   hatch = true,
   labelsize = true,
@@ -8117,6 +8121,16 @@ function Figure:pie(values, opts)
       end
       return value
     end)
+  local function pie_line_style(value, name)
+    if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+      fail(name .. " must be solid, dashed, or dotted")
+    end
+    return value
+  end
+  local linestyle = opts.linestyle or "solid"
+  linestyle = pie_line_style(linestyle, "pie linestyle")
+  local linestyles = pie_halo_array(opts.linestyles, "linestyles",
+    pie_line_style)
   local shadow_linejoin = opts.shadow_linejoin or "miter"
   if shadow_linejoin ~= "miter" and shadow_linejoin ~= "round" and
       shadow_linejoin ~= "bevel" then
@@ -8126,6 +8140,18 @@ function Figure:pie(values, opts)
     "shadow_linejoins", function(value, name)
       if value ~= "miter" and value ~= "round" and value ~= "bevel" then
         fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
+  local shadow_linestyle = opts.shadow_linestyle or "solid"
+  if shadow_linestyle ~= "solid" and shadow_linestyle ~= "dashed" and
+      shadow_linestyle ~= "dotted" then
+    fail("pie shadow_linestyle must be solid, dashed, or dotted")
+  end
+  local shadow_linestyles = pie_halo_array(opts.shadow_linestyles,
+    "shadow_linestyles", function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
       end
       return value
     end)
@@ -8352,6 +8378,8 @@ function Figure:pie(values, opts)
     shadow_edgealpha = shadow_edgealpha,
     shadow_linejoin = shadow_linejoin,
     shadow_linejoins = shadow_linejoins,
+    shadow_linestyle = shadow_linestyle,
+    shadow_linestyles = shadow_linestyles,
     shadow_edgecolors = shadow_edgecolors,
     shadow_edgewidths = shadow_edgewidths,
     shadow_edgealphas = shadow_edgealphas,
@@ -8416,6 +8444,7 @@ function Figure:pie(values, opts)
     pctalphas = pctalphas, pctfontstyles = pctfontstyles,
     edgealpha = edgealpha, edgealphas = edgealphas,
     linejoin = linejoin, linejoins = linejoins,
+    linestyle = linestyle, linestyles = linestyles,
     labeldistance = labeldistance, labeldistances = labeldistances,
     pctdistance = pctdistance, pctdistances = pctdistances,
     leader_color = leader_color, leader_colors = leader_colors,
@@ -11318,6 +11347,7 @@ function Figure:colorbar_style(opts)
     tickcapstyle = true, tickcapstyles = true,
     ticklinestyle = true, ticklinestyles = true,
     ticklinealpha = true, ticklinealphas = true,
+    ticklabelalpha = true, ticklabelalphas = true,
     tickrotations = true, labelpads = true,
     tickfontstyles = true, tickweights = true, ticksizes = true,
     tickformats = true,
@@ -11376,6 +11406,10 @@ function Figure:colorbar_style(opts)
   if opts.ticklinealpha ~= nil then
     self._colorbar_style.ticklinealpha = util.check_alpha(
       opts.ticklinealpha, "colorbar ticklinealpha")
+  end
+  if opts.ticklabelalpha ~= nil then
+    self._colorbar_style.ticklabelalpha = util.check_alpha(
+      opts.ticklabelalpha, "colorbar ticklabelalpha")
   end
   if opts.labelpad ~= nil then
     self._colorbar_style.labelpad = util.check_number(opts.labelpad,
@@ -11660,6 +11694,11 @@ function Figure:colorbar_style(opts)
     "ticklinealphas", util.check_alpha)
   if ticklinealphas ~= nil then
     self._colorbar_style.ticklinealphas = ticklinealphas
+  end
+  local ticklabelalphas = colorbar_tick_array(opts.ticklabelalphas,
+    "ticklabelalphas", util.check_alpha)
+  if ticklabelalphas ~= nil then
+    self._colorbar_style.ticklabelalphas = ticklabelalphas
   end
   local tickrotations = colorbar_tick_array(opts.tickrotations,
     "tickrotations", function(value, name)

@@ -1365,6 +1365,8 @@ grep -q 'class="colorbar-tick"[^>]*stroke-dasharray="2 3"' "$IMSHOW" ||
   fail "$IMSHOW should vary colorbar tick dashes"
 grep -q 'class="colorbar-tick"[^>]*stroke-opacity="0.25"' "$IMSHOW" ||
   fail "$IMSHOW should fade colorbar tick lines independently"
+grep -q 'class="colorbar-label"[^>]*fill-opacity="0.5"' "$IMSHOW" ||
+  fail "$IMSHOW should fade colorbar labels independently"
 grep -q 'class="colorbar-label"[^>]*font-weight="bold"' "$IMSHOW" ||
   fail "$IMSHOW should bold its colorbar labels"
 grep -q 'class="colorbar-title"[^>]*font-weight="bold"' "$IMSHOW" ||
@@ -2418,6 +2420,10 @@ grep -q 'class="pie-shadow"[^>]*stroke-linejoin="round"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should join shadow outlines"
 grep -q 'class="pie-shadow"[^>]*stroke-linejoin="bevel"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should vary shadow line joins"
+grep -q 'class="pie-slice"[^>]*stroke-dasharray="6 4"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should dash slice outlines"
+grep -q 'class="pie-shadow"[^>]*stroke-dasharray="6 4"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should dash shadow outlines"
 grep -q 'class="pie-label-line"[^>]*stroke-linecap="square"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should vary leader caps"
 pie_halo_widths=$(grep -o 'class="pie-label"[^>]*stroke-width="[^"]*"' "$PIE_EXPLODE" |

@@ -1687,6 +1687,7 @@ local function render_value_colorbar(series, geom, buf, class_name,
     { "tickcapstyles", cb.tickcapstyles },
     { "ticklinestyles", cb.ticklinestyles },
     { "ticklinealphas", cb.ticklinealphas },
+    { "ticklabelalphas", cb.ticklabelalphas },
     { "tickrotations", cb.tickrotations },
     { "labelpads", cb.labelpads },
     { "tickfontstyles", cb.tickfontstyles },
@@ -1750,8 +1751,10 @@ local function render_value_colorbar(series, geom, buf, class_name,
       cb.tickfontstyles[tick_index] or cb.tickfontstyle or "normal"
     local style_attr = tick_fontstyle ~= "normal" and
       string.format(' font-style="%s"', tick_fontstyle) or ""
-    local alpha_attr = tick_alpha < 1 and
-      string.format(' fill-opacity="%s"', util.fmt(tick_alpha)) or ""
+    local tick_label_alpha = cb.ticklabelalphas and
+      cb.ticklabelalphas[tick_index] or cb.ticklabelalpha or tick_alpha
+    local alpha_attr = tick_label_alpha < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(tick_label_alpha)) or ""
     local tick_rotation = cb.tickrotations and
       cb.tickrotations[tick_index] or cb.tickrotation or 0
     local rotation_attr = ""
@@ -4010,9 +4013,18 @@ function M.to_pie_svg(fig)
           local shadow_join = shadow_join_style ~= nil and
             shadow_join_style ~= "miter" and
             string.format(' stroke-linejoin="%s"', shadow_join_style) or ""
+          local shadow_style = pie.shadow_linestyles and
+            pie.shadow_linestyles[index] or pie.shadow_linestyle or "solid"
+          local shadow_dash = ""
+          if shadow_style == "dashed" then
+            shadow_dash = ' stroke-dasharray="6 4"'
+          elseif shadow_style == "dotted" then
+            shadow_dash = ' stroke-dasharray="2 3"'
+          end
           shadow_stroke = string.format(
-            ' stroke="%s" stroke-width="%s"%s%s', shadow_edge,
-            util.fmt(shadow_width), shadow_edge_opacity, shadow_join)
+            ' stroke="%s" stroke-width="%s"%s%s%s', shadow_edge,
+            util.fmt(shadow_width), shadow_edge_opacity, shadow_join,
+            shadow_dash)
         end
         add(string.format('  <path class="pie-shadow" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" fill-opacity="%s"%s/>',
           util.fmt(slice_cx + dx), util.fmt(slice_cy + dy),
@@ -4030,11 +4042,20 @@ function M.to_pie_svg(fig)
       local slice_join = slice_join_style ~= nil and
         slice_join_style ~= "miter" and
         string.format(' stroke-linejoin="%s"', slice_join_style) or ""
-      add(string.format('  <path class="pie-slice" data-explode="%s" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+      local slice_style = pie.linestyles and pie.linestyles[index] or
+        pie.linestyle or "solid"
+      local slice_dash = ""
+      if slice_style == "dashed" then
+        slice_dash = ' stroke-dasharray="6 4"'
+      elseif slice_style == "dotted" then
+        slice_dash = ' stroke-dasharray="2 3"'
+      end
+      add(string.format('  <path class="pie-slice" data-explode="%s" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
         util.fmt(slice.explode or 0), util.fmt(slice_cx), util.fmt(slice_cy),
         util.fmt(x1), util.fmt(y1), util.fmt(radius), util.fmt(radius),
         large, arc_sweep, util.fmt(x2), util.fmt(y2), slice_fill,
-        slice_edge, util.fmt(slice_width), opacity, edge_opacity, slice_join))
+        slice_edge, util.fmt(slice_width), opacity, edge_opacity, slice_join,
+        slice_dash))
       if pie.autopct then
         local pct_distance = pie.pctdistances and pie.pctdistances[index] or
           pie.pctdistance or 0.64

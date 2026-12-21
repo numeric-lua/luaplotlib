@@ -415,6 +415,9 @@ function M.from_figure(figure)
       ticklinealpha = (figure._colorbar_style or {}).ticklinealpha,
       ticklinealphas = (figure._colorbar_style or {}).ticklinealphas and
         copy_array((figure._colorbar_style or {}).ticklinealphas) or nil,
+      ticklabelalpha = (figure._colorbar_style or {}).ticklabelalpha,
+      ticklabelalphas = (figure._colorbar_style or {}).ticklabelalphas and
+        copy_array((figure._colorbar_style or {}).ticklabelalphas) or nil,
       tickrotations = (figure._colorbar_style or {}).tickrotations and
         copy_array((figure._colorbar_style or {}).tickrotations) or nil,
       labelpads = (figure._colorbar_style or {}).labelpads and
@@ -746,6 +749,9 @@ function M.from_figure(figure)
       shadow_linejoin = figure._pie.shadow_linejoin or "miter",
       shadow_linejoins = figure._pie.shadow_linejoins and
         copy_array(figure._pie.shadow_linejoins) or nil,
+      shadow_linestyle = figure._pie.shadow_linestyle or "solid",
+      shadow_linestyles = figure._pie.shadow_linestyles and
+        copy_array(figure._pie.shadow_linestyles) or nil,
       shadow_edgecolors = figure._pie.shadow_edgecolors and
         copy_array(figure._pie.shadow_edgecolors) or nil,
       shadow_edgewidths = figure._pie.shadow_edgewidths and
@@ -867,6 +873,9 @@ function M.from_figure(figure)
       linejoin = figure._pie.linejoin or "miter",
       linejoins = figure._pie.linejoins and
         copy_array(figure._pie.linejoins) or nil,
+      linestyle = figure._pie.linestyle or "solid",
+      linestyles = figure._pie.linestyles and
+        copy_array(figure._pie.linestyles) or nil,
       counterclock = figure._pie.counterclock and true or false,
       alphas = figure._pie.alphas and copy_array(figure._pie.alphas) or nil,
       labeldistance = figure._pie.labeldistance or 1.08,

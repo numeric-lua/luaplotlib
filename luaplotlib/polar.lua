@@ -2337,6 +2337,7 @@ local function render_colorbar(figure, geom, buf)
     { "tickcapstyles", cb.tickcapstyles },
     { "ticklinestyles", cb.ticklinestyles },
     { "ticklinealphas", cb.ticklinealphas },
+    { "ticklabelalphas", cb.ticklabelalphas },
     { "tickrotations", cb.tickrotations },
     { "labelpads", cb.labelpads },
     { "tickfontstyles", cb.tickfontstyles },
@@ -2400,8 +2401,10 @@ local function render_colorbar(figure, geom, buf)
       cb.tickfontstyles[tick_index] or cb.tickfontstyle or "normal"
     local style_attr = tick_fontstyle ~= "normal" and
       string.format(' font-style="%s"', tick_fontstyle) or ""
-    local alpha_attr = tick_alpha < 1 and
-      string.format(' fill-opacity="%s"', util.fmt(tick_alpha)) or ""
+    local tick_label_alpha = cb.ticklabelalphas and
+      cb.ticklabelalphas[tick_index] or cb.ticklabelalpha or tick_alpha
+    local alpha_attr = tick_label_alpha < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(tick_label_alpha)) or ""
     local tick_rotation = cb.tickrotations and
       cb.tickrotations[tick_index] or cb.tickrotation or 0
     local rotation_attr = ""
@@ -4155,6 +4158,9 @@ function M.to_scene(figure)
       ticklinealpha = (figure._colorbar_style or {}).ticklinealpha,
       ticklinealphas = (figure._colorbar_style or {}).ticklinealphas and
         copy_array((figure._colorbar_style or {}).ticklinealphas) or nil,
+      ticklabelalpha = (figure._colorbar_style or {}).ticklabelalpha,
+      ticklabelalphas = (figure._colorbar_style or {}).ticklabelalphas and
+        copy_array((figure._colorbar_style or {}).ticklabelalphas) or nil,
       tickrotations = (figure._colorbar_style or {}).tickrotations and
         copy_array((figure._colorbar_style or {}).tickrotations) or nil,
       labelpads = (figure._colorbar_style or {}).labelpads and
