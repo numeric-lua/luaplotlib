@@ -193,6 +193,8 @@ local POLAR_QUIVER_OPTIONS = {
   headedgewidth = true,
   headlinejoin = true,
   headlinejoins = true,
+  headlinestyle = true,
+  headlinestyles = true,
   shaftalpha = true,
   headalpha = true,
   headfillalpha = true,
@@ -890,6 +892,8 @@ local QUIVER_OPTIONS = {
   headedgewidth = true,
   headlinejoin = true,
   headlinejoins = true,
+  headlinestyle = true,
+  headlinestyles = true,
   shaftalpha = true,
   headalpha = true,
   headfillalpha = true,
@@ -2126,6 +2130,26 @@ function Figure:quiver(x, y, u, v, opts)
       linestyles[index] = value
     end
   end
+  local headlinestyle = opts.headlinestyle or "solid"
+  if not LINESTYLES[headlinestyle] then
+    fail("quiver headlinestyle must be one of solid, dashed, dotted, or none")
+  end
+  local headlinestyles
+  if opts.headlinestyles ~= nil then
+    if type(opts.headlinestyles) ~= "table" or
+        #opts.headlinestyles ~= count then
+      fail("quiver headlinestyles must match the number of vectors")
+    end
+    headlinestyles = {}
+    for index = 1, #opts.headlinestyles do
+      local value = opts.headlinestyles[index]
+      if not LINESTYLES[value] then
+        fail("quiver headlinestyles[" .. index ..
+          "] must be solid, dashed, dotted, or none")
+      end
+      headlinestyles[index] = value
+    end
+  end
   local style = checked_style(self, style_opts, "quiver")
   style.linewidth = linewidth
   style.linewidths = point_linewidths
@@ -2135,6 +2159,8 @@ function Figure:quiver(x, y, u, v, opts)
   style.headlinejoins = headlinejoins
   style.linestyle = linestyle
   style.linestyles = linestyles
+  style.headlinestyle = headlinestyle
+  style.headlinestyles = headlinestyles
   style.head = head
   style.heads = heads
   style.headwidth = headwidth
@@ -3443,6 +3469,26 @@ function Figure:polar_quiver(theta, r, u, v, opts)
       linestyles[index] = value
     end
   end
+  local headlinestyle = opts.headlinestyle or "solid"
+  if not LINESTYLES[headlinestyle] then
+    fail("polar quiver headlinestyle must be one of solid, dashed, dotted, or none")
+  end
+  local headlinestyles
+  if opts.headlinestyles ~= nil then
+    if type(opts.headlinestyles) ~= "table" or
+        #opts.headlinestyles ~= count then
+      fail("polar quiver headlinestyles must match the number of vectors")
+    end
+    headlinestyles = {}
+    for index = 1, #opts.headlinestyles do
+      local value = opts.headlinestyles[index]
+      if not LINESTYLES[value] then
+        fail("polar quiver headlinestyles[" .. index ..
+          "] must be solid, dashed, dotted, or none")
+      end
+      headlinestyles[index] = value
+    end
+  end
   local style = checked_style(self, style_opts, "polar quiver")
   style.linewidth = linewidth
   style.linewidths = linewidths
@@ -3454,6 +3500,8 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   style.headlinejoins = headlinejoins
   style.linestyle = linestyle
   style.linestyles = linestyles
+  style.headlinestyle = headlinestyle
+  style.headlinestyles = headlinestyles
   style.head = head
   style.heads = heads
   style.headwidth = headwidth
@@ -11269,6 +11317,7 @@ function Figure:colorbar_style(opts)
     ticklinewidth = true, ticklinewidths = true,
     tickcapstyle = true, tickcapstyles = true,
     ticklinestyle = true, ticklinestyles = true,
+    ticklinealpha = true, ticklinealphas = true,
     tickrotations = true, labelpads = true,
     tickfontstyles = true, tickweights = true, ticksizes = true,
     tickformats = true,
@@ -11323,6 +11372,10 @@ function Figure:colorbar_style(opts)
       fail("colorbar ticklinestyle must be solid, dashed, or dotted")
     end
     self._colorbar_style.ticklinestyle = opts.ticklinestyle
+  end
+  if opts.ticklinealpha ~= nil then
+    self._colorbar_style.ticklinealpha = util.check_alpha(
+      opts.ticklinealpha, "colorbar ticklinealpha")
   end
   if opts.labelpad ~= nil then
     self._colorbar_style.labelpad = util.check_number(opts.labelpad,
@@ -11602,6 +11655,11 @@ function Figure:colorbar_style(opts)
     end)
   if ticklinestyles ~= nil then
     self._colorbar_style.ticklinestyles = ticklinestyles
+  end
+  local ticklinealphas = colorbar_tick_array(opts.ticklinealphas,
+    "ticklinealphas", util.check_alpha)
+  if ticklinealphas ~= nil then
+    self._colorbar_style.ticklinealphas = ticklinealphas
   end
   local tickrotations = colorbar_tick_array(opts.tickrotations,
     "tickrotations", function(value, name)

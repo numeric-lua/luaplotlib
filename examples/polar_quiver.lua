@@ -90,7 +90,7 @@ fig:polar_quiver(theta, r, u, v, {
   headedgealphas = head_edge_alphas,
   capstyle = "square", capstyles = arrow_capstyles,
   linestyle = "dashed",
-  headlinejoin = "round",
+  headlinejoin = "round", headlinestyle = "dashed",
 })
 fig:title("luaplotlib: polar quiver vector field")
 fig:legend({ loc = "best" })

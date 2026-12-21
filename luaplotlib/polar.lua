@@ -951,7 +951,9 @@ local function render_quiver(series, figure, cfg, geom, buf)
         local head_edge = style.headedgecolors and
           style.headedgecolors[index] or style.headedgecolor
         local head_outline = ""
-        if head_edge ~= nil then
+        local head_style = style.headlinestyles and
+          style.headlinestyles[index] or style.headlinestyle or "solid"
+        if head_edge ~= nil and head_style ~= "none" then
           local head_width = style.headedgewidths and
             style.headedgewidths[index] or style.headedgewidth or 1
           local head_join_style = style.headlinejoins and
@@ -959,8 +961,15 @@ local function render_quiver(series, figure, cfg, geom, buf)
           local head_join = head_join_style ~= nil and
             head_join_style ~= "miter" and
             string.format(' stroke-linejoin="%s"', head_join_style) or ""
-          head_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
-            head_edge, util.fmt(head_width), head_edge_opacity, head_join)
+          local head_dash = ""
+          if head_style == "dashed" then
+            head_dash = ' stroke-dasharray="6 4"'
+          elseif head_style == "dotted" then
+            head_dash = ' stroke-dasharray="2 3"'
+          end
+          head_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+            head_edge, util.fmt(head_width), head_edge_opacity, head_join,
+            head_dash)
         end
         buf[#buf + 1] = string.format(
           '    <polygon class="polar-quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
@@ -2327,6 +2336,7 @@ local function render_colorbar(figure, geom, buf)
     { "ticklinewidths", cb.ticklinewidths },
     { "tickcapstyles", cb.tickcapstyles },
     { "ticklinestyles", cb.ticklinestyles },
+    { "ticklinealphas", cb.ticklinealphas },
     { "tickrotations", cb.tickrotations },
     { "labelpads", cb.labelpads },
     { "tickfontstyles", cb.tickfontstyles },
@@ -2360,8 +2370,10 @@ local function render_colorbar(figure, geom, buf)
       string.format(' stroke-linecap="%s"', tick_cap) or ""
     local tick_alpha = cb.tickalphas and cb.tickalphas[tick_index] or
       cb.tickalpha or 1
-    local tick_line_opacity = tick_alpha < 1 and
-      string.format(' stroke-opacity="%s"', util.fmt(tick_alpha)) or ""
+    local tick_line_alpha = cb.ticklinealphas and
+      cb.ticklinealphas[tick_index] or cb.ticklinealpha or tick_alpha
+    local tick_line_opacity = tick_line_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(tick_line_alpha)) or ""
     local tick_line_style = cb.ticklinestyles and
       cb.ticklinestyles[tick_index] or cb.ticklinestyle or "solid"
     local tick_dash = ""
@@ -3770,6 +3782,9 @@ local function copy_style(style)
     headlinejoin = style.headlinejoin,
     headlinejoins = style.headlinejoins and
       copy_array(style.headlinejoins) or nil,
+    headlinestyle = style.headlinestyle,
+    headlinestyles = style.headlinestyles and
+      copy_array(style.headlinestyles) or nil,
     headedgewidths = style.headedgewidths and
       copy_array(style.headedgewidths) or nil,
     headfillalpha = style.headfillalpha,
@@ -4137,6 +4152,9 @@ function M.to_scene(figure)
       ticklinestyle = (figure._colorbar_style or {}).ticklinestyle or "solid",
       ticklinestyles = (figure._colorbar_style or {}).ticklinestyles and
         copy_array((figure._colorbar_style or {}).ticklinestyles) or nil,
+      ticklinealpha = (figure._colorbar_style or {}).ticklinealpha,
+      ticklinealphas = (figure._colorbar_style or {}).ticklinealphas and
+        copy_array((figure._colorbar_style or {}).ticklinealphas) or nil,
       tickrotations = (figure._colorbar_style or {}).tickrotations and
         copy_array((figure._colorbar_style or {}).tickrotations) or nil,
       labelpads = (figure._colorbar_style or {}).labelpads and

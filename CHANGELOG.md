@@ -206,6 +206,8 @@
   accepts `edgejoin`/`edgejoins`; `fig:legend` accepts `handleedgejoins`.
 - `fig:quiver`/`fig:polar_quiver` accept `linestyle`/`linestyles`;
   `fig:colorbar_style` accepts `ticklinestyle`/`ticklinestyles`.
+- `fig:quiver`/`fig:polar_quiver` accept `headlinestyle`/`headlinestyles`;
+  `fig:colorbar_style` accepts `ticklinealpha`/`ticklinealphas`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

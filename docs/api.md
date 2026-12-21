@@ -569,6 +569,8 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `linestyles` | per-vector shaft line styles | `linestyle` |
 | `headlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `headlinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `headlinestyles` | per-vector head outline styles | `headlinestyle` |
 | `headlinejoins` | per-vector head line joins | `headlinejoin` |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 
@@ -860,6 +862,8 @@ the arrows stay legible on linear and log axes.
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `linestyles` | per-vector shaft line styles | `linestyle` |
 | `headlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `headlinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `headlinestyles` | per-vector head outline styles | `headlinestyle` |
 | `headlinejoins` | per-vector head line joins | `headlinejoin` |
 
 With `scale` omitted, the largest glyph is automatically drawn 18 SVG units
@@ -2467,6 +2471,8 @@ the figure for chaining.
 | `tickcapstyles` | one cap style per tick | `tickcapstyle` |
 | `ticklinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `ticklinestyles` | one line style per tick | `ticklinestyle` |
+| `ticklinealpha` | number in [0, 1] | `tickalpha` |
+| `ticklinealphas` | one line opacity per tick | `ticklinealpha` |
 | `ticklengths` | one tick mark length per tick | `ticklength` |
 | `tickrotations` | one rotation per tick | `tickrotation` |
 | `labelpads` | one label pad per tick | `labelpad` |

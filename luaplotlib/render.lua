@@ -1514,7 +1514,9 @@ local function render_quiver(series, map_x, map_y, buf)
       local head_edge = style.headedgecolors and
         style.headedgecolors[entry.index] or style.headedgecolor
       local head_outline = ""
-      if head_edge ~= nil then
+      local head_style = style.headlinestyles and
+        style.headlinestyles[entry.index] or style.headlinestyle or "solid"
+      if head_edge ~= nil and head_style ~= "none" then
         local head_width = style.headedgewidths and
           style.headedgewidths[entry.index] or style.headedgewidth or 1
         local head_join_style = style.headlinejoins and
@@ -1522,8 +1524,15 @@ local function render_quiver(series, map_x, map_y, buf)
         local head_join = head_join_style ~= nil and
           head_join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', head_join_style) or ""
-        head_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
-          head_edge, util.fmt(head_width), head_edge_opacity, head_join)
+        local head_dash = ""
+        if head_style == "dashed" then
+          head_dash = ' stroke-dasharray="6 4"'
+        elseif head_style == "dotted" then
+          head_dash = ' stroke-dasharray="2 3"'
+        end
+        head_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+          head_edge, util.fmt(head_width), head_edge_opacity, head_join,
+          head_dash)
       end
       buf[#buf + 1] = string.format(
         '    <polygon class="quiver-head" points="%s,%s %s,%s %s,%s" fill="%s"%s%s/>',
@@ -1677,6 +1686,7 @@ local function render_value_colorbar(series, geom, buf, class_name,
     { "ticklinewidths", cb.ticklinewidths },
     { "tickcapstyles", cb.tickcapstyles },
     { "ticklinestyles", cb.ticklinestyles },
+    { "ticklinealphas", cb.ticklinealphas },
     { "tickrotations", cb.tickrotations },
     { "labelpads", cb.labelpads },
     { "tickfontstyles", cb.tickfontstyles },
@@ -1710,8 +1720,10 @@ local function render_value_colorbar(series, geom, buf, class_name,
       string.format(' stroke-linecap="%s"', tick_cap) or ""
     local tick_alpha = cb.tickalphas and cb.tickalphas[tick_index] or
       cb.tickalpha or 1
-    local tick_line_opacity = tick_alpha < 1 and
-      string.format(' stroke-opacity="%s"', util.fmt(tick_alpha)) or ""
+    local tick_line_alpha = cb.ticklinealphas and
+      cb.ticklinealphas[tick_index] or cb.ticklinealpha or tick_alpha
+    local tick_line_opacity = tick_line_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(tick_line_alpha)) or ""
     local tick_line_style = cb.ticklinestyles and
       cb.ticklinestyles[tick_index] or cb.ticklinestyle or "solid"
     local tick_dash = ""

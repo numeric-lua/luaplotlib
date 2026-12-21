@@ -53,6 +53,8 @@ fig:colorbar_style({
   tickcapstyles = { "round", "butt", "square", "butt", "round" },
   ticklinestyle = "dashed",
   ticklinestyles = { "solid", "dashed", "dotted", "solid", "dashed" },
+  ticklinealpha = 0.35,
+  ticklinealphas = { 0.85, 0.65, 0.45, 0.35, 0.25 },
   tickrotations = { -20, -15, -10, -5, 0 },
   labelpads = { 6, 7, 8, 9, 10 },
   tickfontstyles = { "italic", "normal", "italic", "normal", "italic" },

@@ -142,6 +142,9 @@ local function copy_style(style)
     headlinejoin = style.headlinejoin,
     headlinejoins = style.headlinejoins and
       copy_array(style.headlinejoins) or nil,
+    headlinestyle = style.headlinestyle,
+    headlinestyles = style.headlinestyles and
+      copy_array(style.headlinestyles) or nil,
     headedgewidths = style.headedgewidths and
       copy_array(style.headedgewidths) or nil,
     headfillalpha = style.headfillalpha,
@@ -409,6 +412,9 @@ function M.from_figure(figure)
       ticklinestyle = (figure._colorbar_style or {}).ticklinestyle or "solid",
       ticklinestyles = (figure._colorbar_style or {}).ticklinestyles and
         copy_array((figure._colorbar_style or {}).ticklinestyles) or nil,
+      ticklinealpha = (figure._colorbar_style or {}).ticklinealpha,
+      ticklinealphas = (figure._colorbar_style or {}).ticklinealphas and
+        copy_array((figure._colorbar_style or {}).ticklinealphas) or nil,
       tickrotations = (figure._colorbar_style or {}).tickrotations and
         copy_array((figure._colorbar_style or {}).tickrotations) or nil,
       labelpads = (figure._colorbar_style or {}).labelpads and
