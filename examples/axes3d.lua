@@ -123,6 +123,7 @@ fig:plot(hx, hy, hz, {
   markerfillalpha = 0.4,
   markeredgecolor = "#7f1d1d",
   markeredgealpha = 0.6, markeredgewidth = 1.5,
+  markeredgejoin = "round",
 })
 fig:plot({ -1.2, -0.6, 0, 0.6 }, { 1.15, 1.2, 1.25, 1.3 },
   { 0.2, 0.5, 0.8, 1.1 }, {
@@ -138,6 +139,7 @@ fig:plot({ -1.2, -0.6, 0, 0.6 }, { 1.15, 1.2, 1.25, 1.3 },
     markeralphas = { 0.3, 0.4, 0.5, 0.6 },
     markeredgecolors = { "#7f1d1d", "#9a3412", "#3f6212", "#115e59" },
     markeredgewidths = { 1, 2, 3, 4 },
+    markeredgejoins = { "round", "bevel", "round", "bevel" },
     markeredgealphas = { 0.4, 0.6, 0.8, 1 },
     markerangles = { 0, 15, 30, 45 },
   })
@@ -150,6 +152,7 @@ fig:scatter({ -0.6, 0, 0.6 }, { -0.6, 0, 0.6 }, { 0.7, 1.1, 1.4 }, {
   edgecolors = { "#7f1d1d", "#92400e", "#065f46" },
   edgewidth = { 1, 2, 3 },
   edgealphas = { 0.5, 0.75, 1 },
+  edgejoin = "round", edgejoins = { "round", "bevel", "round" },
   fillalphas = { 0.4, 0.6, 0.9 },
   markerangles = { 0, 15, 30 },
 })

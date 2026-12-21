@@ -2628,11 +2628,12 @@ tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `linestyles`, `alpha`, `marker`, `markers`, `markersize`, `sizes`,
 `markerfacecolor`, `markerfacecolors`, `markerfillalpha`, `markerfillalphas`,
 `markeralpha`, `markeralphas`, `markeredgecolor`, `markeredgecolors`,
-`markeredgewidths`, `markeredgealpha`, `markeredgealphas`, `markerangle`, and
-`markerangles`;
+`markeredgewidths`, `markeredgealpha`, `markeredgealphas`,
+`markeredgejoin`, `markeredgejoins`, `markerangle`, and `markerangles`;
 `scatter` accepts `markersize`, `marker`, `colors`, `markerfacecolors`, `sizes`, `markers`, `alpha`,
-`edgecolor`, `edgecolors`, `edgewidth`, `edgealpha`, `edgealphas`, `fillalpha`,
-`fillalphas`, `markerangle`, and `markerangles`, and
+`edgecolor`, `edgecolors`, `edgewidth`, `edgealpha`, `edgealphas`,
+`edgejoin`, `edgejoins`, `fillalpha`, `fillalphas`, `markerangle`, and
+`markerangles`, and
 `surface`/`mesh` accept a wireframe `linewidth` and `alpha`. Line-marker and scatter color, size, marker, alpha, edge-color, width, opacity,
 and angle arrays must match the point count. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
 per-series style fields.

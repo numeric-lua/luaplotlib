@@ -79,6 +79,8 @@ stacked:legend({
   handleedgecolors = { "#0c4a6e", "#7c2d12", "#14532d" },
   handleheights = { 6, 10, 14 },
   handleedgewidths = { 1, 2, 3 },
+  handleedgejoin = "miter",
+  handleedgejoins = { "round", "bevel", "round" },
 })
 local stacked_path = outdir .. "/bars-stacked.svg"
 stacked:savefig(stacked_path)

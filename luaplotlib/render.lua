@@ -631,9 +631,10 @@ local function swatch(buf, kind, color, x, y, length, opts, entry_index)
     opts.handlelinejoins[entry_index] or opts.handlelinejoin
   local line_join = line_join_style ~= nil and line_join_style ~= "miter" and
     string.format(' stroke-linejoin="%s"', line_join_style) or ""
-  local edge_join = opts.handleedgejoin ~= nil and
-    opts.handleedgejoin ~= "miter" and
-    string.format(' stroke-linejoin="%s"', opts.handleedgejoin) or ""
+  local edge_join_style = opts.handleedgejoins and entry_index and
+    opts.handleedgejoins[entry_index] or opts.handleedgejoin
+  local edge_join = edge_join_style ~= nil and edge_join_style ~= "miter" and
+    string.format(' stroke-linejoin="%s"', edge_join_style) or ""
   local line_dash = ""
   local line_style = opts.handlelinestyles and entry_index and
     opts.handlelinestyles[entry_index]

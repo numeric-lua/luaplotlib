@@ -631,6 +631,8 @@ function M.from_figure(figure)
       handlelinejoins = opts.handlelinejoins and
         copy_array(opts.handlelinejoins) or nil,
       handleedgejoin = opts.handleedgejoin or "miter",
+      handleedgejoins = opts.handleedgejoins and
+        copy_array(opts.handleedgejoins) or nil,
       handlemarkerfillalphas = opts.handlemarkerfillalphas and
         copy_array(opts.handlemarkerfillalphas) or nil,
       handleedgelinestyles = opts.handleedgelinestyles and

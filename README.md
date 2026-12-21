@@ -1011,6 +1011,7 @@ fig:legend({
   handlelinecap = "round", handlelinecaps = { "round", "square" },
   handlelinejoin = "round", handlelinejoins = { "bevel", "round" },
   handleedgejoin = "bevel",
+  handleedgejoins = { "bevel", "round" },
   handleheights = { 6, 12 },
   handleedgecolor = "#0f172a",
   handleedgecolors = { "#7c2d12", "#1d4ed8" },

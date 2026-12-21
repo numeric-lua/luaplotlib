@@ -265,6 +265,23 @@ function Axes3D:plot(x, y, z, opts)
     end
     markeredgealpha = markeredgealphas[1]
   end
+  local markeredgejoin = opts.markeredgejoin
+  if markeredgejoin ~= nil and markeredgejoin ~= "miter" and
+      markeredgejoin ~= "round" and markeredgejoin ~= "bevel" then
+    error("plot3 markeredgejoin must be miter, round, or bevel")
+  end
+  local markeredgejoins = opts.markeredgejoins
+  if markeredgejoins ~= nil then
+    if #markeredgejoins ~= #xv then
+      error("plot3 markeredgejoins must have one entry per point")
+    end
+    for index = 1, #markeredgejoins do
+      local value = markeredgejoins[index]
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        error("plot3 markeredgejoins must be miter, round, or bevel")
+      end
+    end
+  end
   self._series[#self._series + 1] = { kind = "line", x = xv, y = yv, z = zv,
     color = opts.color or "#1f77b4", label = opts.label,
     linewidth = linewidth, linestyle = linestyle, linecap = linecap,
@@ -280,7 +297,8 @@ function Axes3D:plot(x, y, z, opts)
     markeredgecolors = markeredgecolors,
     markeredgewidth = markeredgewidth, markeredgewidths = markeredgewidths,
     markeredgealpha = markeredgealpha,
-    markeredgealphas = markeredgealphas }
+    markeredgealphas = markeredgealphas,
+    markeredgejoin = markeredgejoin, markeredgejoins = markeredgejoins }
   return self
 end
 
@@ -414,6 +432,23 @@ function Axes3D:scatter(x, y, z, opts)
     end
     edgealpha = edgealphas[1]
   end
+  local edgejoin = opts.edgejoin
+  if edgejoin ~= nil and edgejoin ~= "miter" and edgejoin ~= "round" and
+      edgejoin ~= "bevel" then
+    error("scatter3 edgejoin must be miter, round, or bevel")
+  end
+  local edgejoins = opts.edgejoins
+  if edgejoins ~= nil then
+    if #edgejoins ~= #xv then
+      error("scatter3 edgejoins must have one entry per point")
+    end
+    for index = 1, #edgejoins do
+      local value = edgejoins[index]
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        error("scatter3 edgejoins must be miter, round, or bevel")
+      end
+    end
+  end
   local fillalphas
   local fillalpha
   if opts.fillalpha ~= nil then
@@ -441,7 +476,8 @@ function Axes3D:scatter(x, y, z, opts)
     edgecolor = edgecolor, edgecolors = edgecolors, edgewidth = edgewidth,
     edgewidths = edgewidths, markerangle = markerangle,
     markerangles = markerangles, edgealpha = edgealpha,
-    edgealphas = edgealphas, fillalpha = fillalpha, fillalphas = fillalphas }
+    edgealphas = edgealphas, fillalpha = fillalpha, fillalphas = fillalphas,
+    edgejoin = edgejoin, edgejoins = edgejoins }
   return self
 end
 
@@ -1296,9 +1332,12 @@ function Axes3D:to_svg()
         local edge = s.edgecolors and s.edgecolors[i] or s.edgecolor
         local outline = ""
         if edge ~= nil then
-          outline = string.format(' stroke="%s" stroke-width="%s"%s',
+          local join_style = s.edgejoins and s.edgejoins[i] or s.edgejoin
+          local join = join_style ~= nil and join_style ~= "miter" and
+            string.format(' stroke-linejoin="%s"', join_style) or ""
+          outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
             edge, util.fmt(s.edgewidths and s.edgewidths[i] or
-              s.edgewidth or 1), stroke_opacity)
+              s.edgewidth or 1), stroke_opacity, join)
         end
         local angle = s.markerangles and s.markerangles[i] or
           s.markerangle or 0
@@ -1342,9 +1381,13 @@ function Axes3D:to_svg()
               s.markeralphas and s.markeralphas[i] or s.markeralpha or 1
             local edge_opacity = edge_alpha < 1 and
               string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
-            outline = string.format(' stroke="%s" stroke-width="%s"%s', edge,
+            local join_style = s.markeredgejoins and
+              s.markeredgejoins[i] or s.markeredgejoin
+            local join = join_style ~= nil and join_style ~= "miter" and
+              string.format(' stroke-linejoin="%s"', join_style) or ""
+            outline = string.format(' stroke="%s" stroke-width="%s"%s%s', edge,
               util.fmt(s.markeredgewidths and s.markeredgewidths[i] or
-                s.markeredgewidth or 1), edge_opacity)
+                s.markeredgewidth or 1), edge_opacity, join)
           end
           local marker_fill = s.markerfacecolors and
             s.markerfacecolors[i] or s.markerfacecolor or color
@@ -1578,6 +1621,8 @@ function Axes3D:to_scene()
       markerangles = item.markerangles and copy1d(item.markerangles) or nil,
       edgealpha = item.edgealpha or 1,
       edgealphas = item.edgealphas and copy1d(item.edgealphas) or nil,
+      edgejoin = item.edgejoin,
+      edgejoins = item.edgejoins and copy1d(item.edgejoins) or nil,
       fillalpha = item.fillalpha or 1,
       fillalphas = item.fillalphas and copy1d(item.fillalphas) or nil,
       markersizes = item.markersizes and copy1d(item.markersizes) or nil,
@@ -1591,7 +1636,10 @@ function Axes3D:to_scene()
         copy1d(item.markeredgewidths) or nil,
       markeredgealpha = item.markeredgealpha or 1,
       markeredgealphas = item.markeredgealphas and
-        copy1d(item.markeredgealphas) or nil }
+        copy1d(item.markeredgealphas) or nil,
+      markeredgejoin = item.markeredgejoin,
+      markeredgejoins = item.markeredgejoins and
+        copy1d(item.markeredgejoins) or nil }
     if item.kind == "surface" then
       copy.rows = item.rows; copy.cols = item.cols
       copy.x = copy2d(item.x, item.rows, item.cols)

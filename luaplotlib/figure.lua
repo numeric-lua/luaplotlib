@@ -12606,7 +12606,7 @@ function Figure:legend(opts)
       handlelinewidths = true,
       handlelinecap = true, handlelinecaps = true,
       handlelinejoin = true, handlelinejoins = true,
-      handleedgejoin = true,
+      handleedgejoin = true, handleedgejoins = true,
       handleheights = true,
       handleedgealphas = true,
       handleedgewidths = true,
@@ -12950,6 +12950,13 @@ function Figure:legend(opts)
         end
         return value
       end)
+    local handleedgejoins = legend_label_array(opts.handleedgejoins,
+      "handleedgejoins", function(value, name)
+        if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+          fail(name .. " must be miter, round, or bevel")
+        end
+        return value
+      end)
     local handleheights = legend_label_array(opts.handleheights,
       "handleheights", function(value, name)
         return util.check_number(value, name, 0)
@@ -13193,6 +13200,7 @@ function Figure:legend(opts)
       handlelinejoin = handlelinejoin,
       handlelinejoins = handlelinejoins,
       handleedgejoin = handleedgejoin,
+      handleedgejoins = handleedgejoins,
       handlemarkerfillalphas = handlemarkerfillalphas,
       handleedgelinestyles = handleedgelinestyles,
       handlelinewidths = handlelinewidths,

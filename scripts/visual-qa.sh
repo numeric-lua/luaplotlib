@@ -648,6 +648,8 @@ grep -q '<rect[^>]*height="6"[^>]*fill="#0c4a6e" stroke="#0c4a6e" stroke-width="
   fail "bars-stacked should style its legend swatches"
 grep -q '<rect[^>]*height="14"[^>]*fill="#14532d" stroke="#14532d" stroke-width="3"' examples/output/bars-stacked.svg ||
   fail "bars-stacked should vary legend swatch heights"
+grep -q '<rect[^>]*height="6"[^>]*stroke-linejoin="round"' examples/output/bars-stacked.svg ||
+  fail "bars-stacked should vary legend swatch outline joins"
 
 # 3-D camera and per-series sizes are exposed structurally.
 AXES3D=examples/output/axes3d.svg
@@ -700,7 +702,11 @@ grep -q '<line[^>]*stroke-linecap="square"' "$AXES3D" ||
 grep -q '<line[^>]*stroke-linejoin="bevel"' "$AXES3D" ||
   fail "$AXES3D should bevel 3-D line joins"
 grep -q '<line[^>]*stroke-linejoin="round"' "$AXES3D" ||
-  fail "$AXES3D should round surface column joins"grep -q 'stroke-width="1.1"' "$AXES3D" ||
+  fail "$AXES3D should round surface column joins"
+grep -q 'class="scatter3d-marker"[^>]*stroke-linejoin="bevel"' "$AXES3D" ||
+  fail "$AXES3D should bevel scatter3d marker outlines"
+grep -q 'class="line3d-marker"[^>]*stroke-linejoin="round"' "$AXES3D" ||
+  fail "$AXES3D should round plot3 marker outlines"grep -q 'stroke-width="1.1"' "$AXES3D" ||
   fail "$AXES3D should use the configured scalar surface wire width"
 grep -q 'class="series series-surface"[^>]*data-showcols="true"' "$AXES3D" ||
   fail "$AXES3D should show surface column wires"
