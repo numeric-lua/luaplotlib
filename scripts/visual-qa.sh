@@ -1266,6 +1266,12 @@ box_meanline_colors=$(grep -o 'class="box-mean-line"[^>]*stroke="[^"]*"' "$BOX_H
   fail "$BOX_H should vary mean-line colors"
 grep -q 'class="box-mean-line"[^>]*stroke-width="2.5" stroke-dasharray="4 2" stroke-opacity="0.6"' "$BOX_H" ||
   fail "$BOX_H should style box mean-line width, dash, and alpha"
+grep -q 'class="box-whisker"[^>]*stroke-linecap="square"' "$BOX_H" ||
+  fail "$BOX_H should vary box whisker caps"
+grep -q 'class="box box-notch"[^>]*stroke-linejoin="bevel"' "$BOX_H" ||
+  fail "$BOX_H should vary box outline joins"
+grep -q 'class="box-mean-line"[^>]*stroke-linecap="round"' "$BOX_H" ||
+  fail "$BOX_H should round box mean-line caps"
 grep -q 'class="box-cap"[^>]*stroke-linecap="square"' "$BOX_H" ||
   fail "$BOX_H should style box caps"
 box_median_widths=$(grep -o 'class="box-median"[^>]*stroke-width="[^"]*"' "$BOX_H" |

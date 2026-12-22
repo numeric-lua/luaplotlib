@@ -34,6 +34,8 @@ local function copy_style(style)
     meanlinewidth = style.meanlinewidth,
     meanlinealpha = style.meanlinealpha,
     meanlinecap = style.meanlinecap,
+    boxlinejoin = style.boxlinejoin,
+    whiskerlinecap = style.whiskerlinecap,
     meanlinewidth = style.meanlinewidth,
     meanlinealpha = style.meanlinealpha,
     medianwidth = style.medianwidth,

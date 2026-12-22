@@ -240,6 +240,8 @@
   `meanlinewidth`/`meanlinewidths`, and `meanlinealpha`/`meanlinealphas`.
 - `fig:violinplot` accepts `meanlinewidth`/`meanlinewidths`,
   `meanlinealpha`/`meanlinealphas`, and `meanlinecap`.
+- `fig:boxplot` accepts `meanlinecap`, `boxlinejoin`/`boxlinejoins`, and
+  `whiskerlinecap`/`whiskerlinecaps`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

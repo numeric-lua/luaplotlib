@@ -1444,6 +1444,11 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `meanlinewidths` | one mean-line width per sample | `meanlinewidth` |
 | `meanlinealpha` | number in [0, 1] | `1` |
 | `meanlinealphas` | one mean-line opacity per sample | `meanlinealpha` |
+| `meanlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `boxlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `boxlinejoins` | one box join per sample | `boxlinejoin` |
+| `whiskerlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `whiskerlinecaps` | one whisker cap per sample | `whiskerlinecap` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"`, or one per sample | `"butt"` |
 | `medianwidth` | number ≥ 0 or one per sample | `2` |
 | `whiskerwidth` | number ≥ 0 or one per sample | body width |

@@ -1030,6 +1030,11 @@ local BOX_OPTIONS = {
   meanlinewidths = true,
   meanlinealpha = true,
   meanlinealphas = true,
+  meanlinecap = true,
+  boxlinejoin = true,
+  boxlinejoins = true,
+  whiskerlinecap = true,
+  whiskerlinecaps = true,
   capstyle = true,
   medianwidth = true,
   whiskerwidth = true,
@@ -10136,6 +10141,31 @@ function Figure:boxplot(values, opts)
     meanlinealpha = util.check_alpha(opts.meanlinealpha,
       "boxplot meanlinealpha")
   end
+  local function box_join_checker(value, name)
+    if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+      fail(name .. " must be miter, round, or bevel")
+    end
+    return value
+  end
+  local function box_cap_checker(value, name)
+    if value ~= "round" and value ~= "butt" and value ~= "square" then
+      fail(name .. " must be round, butt, or square")
+    end
+    return value
+  end
+  local box_linejoins, box_linejoin = box_meanline_array(opts.boxlinejoins,
+    "boxplot boxlinejoins", "miter", box_join_checker)
+  if opts.boxlinejoin ~= nil then
+    box_linejoin = box_join_checker(opts.boxlinejoin, "boxplot boxlinejoin")
+  end
+  local whisker_linecaps, whisker_linecap = box_meanline_array(
+    opts.whiskerlinecaps, "boxplot whiskerlinecaps", "butt", box_cap_checker)
+  if opts.whiskerlinecap ~= nil then
+    whisker_linecap = box_cap_checker(opts.whiskerlinecap,
+      "boxplot whiskerlinecap")
+  end
+  local meanlinecap = opts.meanlinecap or "butt"
+  meanlinecap = box_cap_checker(meanlinecap, "boxplot meanlinecap")
   local capstyles
   local capstyle
   if type(opts.capstyle) == "table" then
@@ -10447,6 +10477,11 @@ function Figure:boxplot(values, opts)
           meanlinewidth,
         meanlinealpha = meanline_alphas and meanline_alphas[index] or
           meanlinealpha,
+        meanlinecap = meanlinecap,
+        boxlinejoin = box_linejoins and box_linejoins[index] or
+          box_linejoin,
+        whiskerlinecap = whisker_linecaps and whisker_linecaps[index] or
+          whisker_linecap,
         capstyle = capstyles and capstyles[index] or capstyle,
         medianwidth = medianwidths and medianwidths[index] or
           (opts.medianwidth ~= nil and medianwidth) or nil,
