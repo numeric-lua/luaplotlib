@@ -3509,18 +3509,31 @@ local function render_box(series, map_x, map_y, buf)
 
   if series.showmeans then
     if series.meanline then
+      local mean_line_style = series.style.meanlinestyle or "dashed"
+      local mean_line_dash = ""
+      if mean_line_style == "dashed" then
+        mean_line_dash = ' stroke-dasharray="4 2"'
+      elseif mean_line_style == "dotted" then
+        mean_line_dash = ' stroke-dasharray="2 3"'
+      end
+      local mean_line_width = series.style.meanlinewidth or 1.5
+      local mean_line_alpha = series.style.meanlinealpha or 1
+      local mean_line_opacity = mean_line_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(mean_line_alpha)) or ""
       if horizontal then
         buf[#buf + 1] = string.format(
-          '   <line class="box-mean-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.5" stroke-dasharray="4 2"/>',
+          '   <line class="box-mean-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
           util.fmt(mean_screen), util.fmt(math.min(position_a, position_b)),
           util.fmt(mean_screen), util.fmt(math.max(position_a, position_b)),
-          mean_color)
+          mean_color, util.fmt(mean_line_width), mean_line_dash,
+          mean_line_opacity)
       else
         buf[#buf + 1] = string.format(
-          '   <line class="box-mean-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.5" stroke-dasharray="4 2"/>',
+          '   <line class="box-mean-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
           util.fmt(math.min(position_a, position_b)), util.fmt(mean_screen),
           util.fmt(math.max(position_a, position_b)), util.fmt(mean_screen),
-          mean_color)
+          mean_color, util.fmt(mean_line_width), mean_line_dash,
+          mean_line_opacity)
       end
     elseif horizontal then
       buf[#buf + 1] = markers.svg(meanmarker, "box-mean-marker",

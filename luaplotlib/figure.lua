@@ -1019,6 +1019,12 @@ local BOX_OPTIONS = {
   linestyle = true,
   mediancolor = true,
   meanlinecolor = true,
+  meanlinestyle = true,
+  meanlinestyles = true,
+  meanlinewidth = true,
+  meanlinewidths = true,
+  meanlinealpha = true,
+  meanlinealphas = true,
   capstyle = true,
   medianwidth = true,
   whiskerwidth = true,
@@ -10082,6 +10088,49 @@ function Figure:boxplot(values, opts)
   elseif opts.meanlinecolor ~= nil then
     util.check_color(opts.meanlinecolor, "boxplot meanlinecolor")
   end
+  local function box_meanline_array(value, name, default, checker)
+    local list
+    local scalar = default
+    if type(value) == "table" then
+      if #value ~= #samples then
+        fail(name .. " must have one entry per sample")
+      end
+      list = {}
+      for index = 1, #value do
+        list[index] = checker(value[index], name .. "[" .. index .. "]")
+      end
+      scalar = list[1]
+    elseif value ~= nil then
+      scalar = checker(value, name)
+    end
+    return list, scalar
+  end
+  local function meanline_style_checker(value, name)
+    if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+      fail(name .. " must be solid, dashed, or dotted")
+    end
+    return value
+  end
+  local meanline_styles, meanlinestyle = box_meanline_array(
+    opts.meanlinestyles, "boxplot meanlinestyles", "dashed",
+    meanline_style_checker)
+  if opts.meanlinestyle ~= nil then
+    meanlinestyle = meanline_style_checker(opts.meanlinestyle,
+      "boxplot meanlinestyle")
+  end
+  local meanline_widths, meanlinewidth = box_meanline_array(
+    opts.meanlinewidths, "boxplot meanlinewidths", 1.5,
+    function(value, name) return util.check_number(value, name, 0) end)
+  if opts.meanlinewidth ~= nil then
+    meanlinewidth = util.check_number(opts.meanlinewidth,
+      "boxplot meanlinewidth", 0)
+  end
+  local meanline_alphas, meanlinealpha = box_meanline_array(
+    opts.meanlinealphas, "boxplot meanlinealphas", 1, util.check_alpha)
+  if opts.meanlinealpha ~= nil then
+    meanlinealpha = util.check_alpha(opts.meanlinealpha,
+      "boxplot meanlinealpha")
+  end
   local capstyles
   local capstyle
   if type(opts.capstyle) == "table" then
@@ -10387,6 +10436,12 @@ function Figure:boxplot(values, opts)
           opts.mediancolor,
         meanlinecolor = meanlinecolors and meanlinecolors[index] or
           opts.meanlinecolor,
+        meanlinestyle = meanline_styles and meanline_styles[index] or
+          meanlinestyle,
+        meanlinewidth = meanline_widths and meanline_widths[index] or
+          meanlinewidth,
+        meanlinealpha = meanline_alphas and meanline_alphas[index] or
+          meanlinealpha,
         capstyle = capstyles and capstyles[index] or capstyle,
         medianwidth = medianwidths and medianwidths[index] or
           (opts.medianwidth ~= nil and medianwidth) or nil,

@@ -1264,6 +1264,8 @@ box_meanline_colors=$(grep -o 'class="box-mean-line"[^>]*stroke="[^"]*"' "$BOX_H
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$box_meanline_colors" -eq 3 ] ||
   fail "$BOX_H should vary mean-line colors"
+grep -q 'class="box-mean-line"[^>]*stroke-width="2.5" stroke-dasharray="4 2" stroke-opacity="0.6"' "$BOX_H" ||
+  fail "$BOX_H should style box mean-line width, dash, and alpha"
 grep -q 'class="box-cap"[^>]*stroke-linecap="square"' "$BOX_H" ||
   fail "$BOX_H should style box caps"
 box_median_widths=$(grep -o 'class="box-median"[^>]*stroke-width="[^"]*"' "$BOX_H" |

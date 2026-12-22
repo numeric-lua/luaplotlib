@@ -236,6 +236,8 @@
   `fig:polar_bar` accepts `linejoins` and `linecap`/`linecaps`.
 - `fig:hist` accepts `linejoins`/`linecaps` and `linealpha`/`linealphas`;
   `fig:ecdf` accepts `linecap` and `linejoin`.
+- `fig:boxplot` accepts `meanlinestyle`/`meanlinestyles`,
+  `meanlinewidth`/`meanlinewidths`, and `meanlinealpha`/`meanlinealphas`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

@@ -1438,6 +1438,12 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `boxalphas` | one opacity per sample | `boxalpha` |
 | `mediancolor` | color string or one per sample | box edge |
 | `meanlinecolor` | color string or one per sample | box edge |
+| `meanlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"dashed"` |
+| `meanlinestyles` | one mean-line style per sample | `meanlinestyle` |
+| `meanlinewidth` | number ≥ 0 | `1.5` |
+| `meanlinewidths` | one mean-line width per sample | `meanlinewidth` |
+| `meanlinealpha` | number in [0, 1] | `1` |
+| `meanlinealphas` | one mean-line opacity per sample | `meanlinealpha` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"`, or one per sample | `"butt"` |
 | `medianwidth` | number ≥ 0 or one per sample | `2` |
 | `whiskerwidth` | number ≥ 0 or one per sample | body width |
@@ -1456,7 +1462,8 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `color`, `label` | series style | palette / no legend entry |
 
 `width`, `colors`, `edgecolors`, `alpha`, `linewidth`, `linestyle`,
-`mediancolor`, `meanlinecolor`, `capstyle`, `medianwidth`, `whiskerwidth`,
+`mediancolor`, `meanlinecolor`, `meanlinestyle`, `meanlinewidth`,
+`meanlinealpha`, `capstyle`, `medianwidth`, `whiskerwidth`,
 `capwidth`, `meanmarker`, `meansize`, `meanmarkeredgecolors`,
 `meanmarkeredgewidths`, `meanmarkeredgejoin`, `meanmarkeredgejoins`,
 `meanmarkeralphas`, and `meanmarkerangles` may be one
