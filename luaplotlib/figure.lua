@@ -847,7 +847,12 @@ local BROKEN_BARH_OPTIONS = {
   linestyle = true,
   linestyles = true,
   linejoin = true,
+  linejoins = true,
+  linecap = true,
+  linealpha = true,
+  linealphas = true,
   corner = true,
+  corners = true,
   hatch = true,
   hatches = true,
 }
@@ -9290,10 +9295,32 @@ function Figure:broken_barh(xranges, yrange, opts)
   if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
     fail("broken_barh linejoin must be miter, round, or bevel")
   end
+  local linejoins = per_range(opts.linejoins, "broken_barh linejoins",
+    function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
+  local linecap = opts.linecap or "butt"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("broken_barh linecap must be round, butt, or square")
+  end
+  local linealpha
+  if opts.linealpha ~= nil then
+    linealpha = util.check_alpha(opts.linealpha,
+      "broken_barh linealpha")
+  end
+  local linealphas = per_range(opts.linealphas, "broken_barh linealphas",
+    util.check_alpha)
   local corner = 0
   if opts.corner ~= nil then
     corner = util.check_number(opts.corner, "broken_barh corner", 0)
   end
+  local corners = per_range(opts.corners, "broken_barh corners",
+    function(value, name)
+      return util.check_number(value, name, 0)
+    end)
   local alphas = per_range(opts.alphas, "broken_barh alphas", util.check_alpha)
   local edgealphas = per_range(opts.edgealphas, "broken_barh edgealphas",
     util.check_alpha)
@@ -9304,7 +9331,12 @@ function Figure:broken_barh(xranges, yrange, opts)
   style.edgealpha = edgealpha
   style.linestyle = linestyle
   style.linejoin = linejoin
+  style.linejoins = linejoins
+  style.linecap = linecap
+  style.linealpha = linealpha
+  style.linealphas = linealphas
   style.corner = corner
+  style.corners = corners
   style.hatches = hatches
   style.linestyles = linestyles
   style.alphas = alphas

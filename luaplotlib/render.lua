@@ -2649,8 +2649,11 @@ local function render_broken_barh(series, map_x, map_y, buf)
       style.edgecolor or "#ffffff"
     local edge_alpha = style.edgealphas and style.edgealphas[index] or
       style.edgealpha or range_alpha
-    local stroke_opacity = edge_alpha < 1 and
-      string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+    local line_alpha = style.linealphas and style.linealphas[index] or
+      style.linealpha
+    local stroke_alpha = line_alpha ~= nil and line_alpha or edge_alpha
+    local stroke_opacity = stroke_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(stroke_alpha)) or ""
     local range_style = style.linestyles and style.linestyles[index] or
       style.linestyle
     local dash = ""
@@ -2659,16 +2662,21 @@ local function render_broken_barh(series, map_x, map_y, buf)
     elseif range_style == "dotted" then
       dash = ' stroke-dasharray="2 3"'
     end
-    local join = style.linejoin ~= nil and style.linejoin ~= "miter" and
-      string.format(' stroke-linejoin="%s"', style.linejoin) or ""
-    local radius_attr = (style.corner or 0) > 0 and
-      string.format(' rx="%s"', util.fmt(style.corner)) or ""
+    local join_style = style.linejoins and style.linejoins[index] or
+      style.linejoin
+    local join = join_style ~= nil and join_style ~= "miter" and
+      string.format(' stroke-linejoin="%s"', join_style) or ""
+    local cap = style.linecap ~= nil and style.linecap ~= "butt" and
+      string.format(' stroke-linecap="%s"', style.linecap) or ""
+    local corner = style.corners and style.corners[index] or style.corner
+    local radius_attr = (corner or 0) > 0 and
+      string.format(' rx="%s"', util.fmt(corner)) or ""
     buf[#buf + 1] = string.format(
-      '   <rect class="broken-barh" data-index="%d" data-start="%s" data-width="%s" x="%s" y="%s" width="%s" height="%s"%s fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
+      '   <rect class="broken-barh" data-index="%d" data-start="%s" data-width="%s" x="%s" y="%s" width="%s" height="%s"%s fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
       index, util.fmt(range[1]), util.fmt(range[2]), util.fmt(left),
       util.fmt(top), util.fmt(right - left), util.fmt(bottom - top),
       radius_attr, fill, edge, util.fmt(style.linewidth or 1), fill_opacity,
-      stroke_opacity, join, dash)
+      stroke_opacity, join, dash, cap)
   end
   buf[#buf + 1] = '  </g>'
 end

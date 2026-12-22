@@ -1381,7 +1381,10 @@ fig:broken_barh(ranges, { y, height }, {
   edgecolors = per_range_edge_colors,
   edgealpha = 0.85, edgealphas = per_range_edge_alphas,
   linestyle = "dotted", linestyles = { "solid", "dashed", "dotted" },
-  linejoin = "round", corner = 3,
+  linejoin = "round", linejoins = { "round", "bevel", "round" },
+  linecap = "round",
+  linealpha = 0.5, linealphas = { 0.85, 0.65, 0.45 },
+  corner = 3, corners = { 3, 1, 5 },
   hatches = { "/", false, "." },
   alphas = per_range_alphas,
 })

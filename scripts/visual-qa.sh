@@ -2394,6 +2394,10 @@ grep -q 'class="legend"' "$BROKEN_BARH" ||
   fail "$BROKEN_BARH has no legend"
 grep -q 'class="broken-barh"[^>]*rx="3"[^>]*stroke="#1e3a8a"[^>]*stroke-opacity="0.85" stroke-linejoin="round"' "$BROKEN_BARH" ||
   fail "$BROKEN_BARH should style its rounded range outlines"
+grep -q 'class="broken-barh"[^>]*stroke-linejoin="bevel" stroke-dasharray="6 4" stroke-linecap="round"' "$BROKEN_BARH" ||
+  fail "$BROKEN_BARH should vary line joins and caps"
+grep -q 'class="broken-barh"[^>]*rx="5"' "$BROKEN_BARH" ||
+  fail "$BROKEN_BARH should vary corner radii"
 grep -q 'class="broken-barh"[^>]*stroke-opacity="0.8" stroke-dasharray="2 3"' "$BROKEN_BARH" ||
   fail "$BROKEN_BARH should use scalar dotted outline fallbacks"
 broken_colors=$(grep -o 'class="broken-barh"[^>]*fill="[^"]*"' "$BROKEN_BARH" |

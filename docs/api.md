@@ -1330,11 +1330,17 @@ Draw horizontal broken bars at one y interval. `xranges` is a non-empty list of
 | `linestyle` | style | `"solid"` |
 | `linestyles` | style or one per range | `linestyle` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `linejoins` | one line join per range | `linejoin` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `linealpha` | number in [0, 1] | `edgealpha` |
+| `linealphas` | one line opacity per range | `linealpha` |
 | `corner` | number ≥ 0 | `0` |
+| `corners` | one corner radius per range | `corner` |
 
-`colors`, `edgecolors`, `hatches`, `linestyles`, `alphas`, and `edgealphas`
-require one entry per range; scalar `edgealpha`, `linestyle`, and `linejoin`
-act as fallbacks. All ranges and the y interval participate in automatic ranging. The series
+`colors`, `edgecolors`, `hatches`, `linestyles`, `linejoins`, `linealphas`,
+`corners`, `alphas`, and `edgealphas` require one entry per range; scalar
+`edgealpha`, `linealpha`, `linestyle`, `linejoin`, `linecap`, and `corner` act
+as fallbacks. All ranges and the y interval participate in automatic ranging. The series
 group carries `data-y` and `data-height`, each rectangle carries
 `data-index`/`data-start`/`data-width`, and labelled calls join the normal
 legend with a rectangle swatch. `to_scene()` exports `ranges`, `y`, `height`,

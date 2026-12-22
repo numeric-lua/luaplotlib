@@ -230,6 +230,8 @@
   `filllinejoin`/`filllinecap`.
 - `fig:stackplot` accepts `linejoin`/`linejoins`, `linecap`/`linecaps`, and
   `linealpha`/`linealphas`.
+- `fig:broken_barh` accepts `linejoins`, `linecap`, `linealpha`/`linealphas`,
+  and `corners`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 
