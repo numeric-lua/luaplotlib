@@ -29,10 +29,10 @@ fig:step(x, y, {
   fill = true,
   fillalpha = 0.28,
   fillcolor = "#14b8a6", fillhatch = "/",
-  filledgecolor = "#0f766e", filledgewidth = 2,
-  filllinestyle = "dashed",
+  filledgecolor = "#0f766e", filledgewidth = 2, filledgealpha = 0.6,
+  filllinestyle = "dashed", filllinejoin = "round", filllinecap = "square",
   color = "#0f766e",
-  linewidth = 2.4,
+  linewidth = 2.4, linejoin = "bevel", linecap = "square",
   label = "throughput",
 })
 fig:title("Filled step series")

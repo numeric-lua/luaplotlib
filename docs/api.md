@@ -1196,12 +1196,17 @@ Step plot with `opts.where = "pre" | "post" | "mid"` (default `pre`). Add
 
 | Option | Type | Default |
 | --- | --- | --- |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"round"` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `fillalpha` | number in [0, 1] | `0.2` |
 | `fillcolor` | color string | step line color |
 | `fillhatch` | shared hatch pattern string | no hatch |
 | `filledgecolor` | color string | no outline |
 | `filledgewidth` | number ≥ 0 | `0` |
+| `filledgealpha` | number in [0, 1] | `1` |
 | `filllinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `filllinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `filllinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 
 The fill style is independent from the step line. Hatching reuses the shared
 pattern definitions. Scenes export the resolved fill fields.

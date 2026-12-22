@@ -226,6 +226,8 @@
   `meanmarkeredgejoin`/`meanmarkeredgejoins`.
 - `fig:stem` accepts `markeredgejoin`/`markeredgejoins`,
   `markeredgelinestyle`/`markeredgelinestyles`, and `capstyle`.
+- `fig:step` accepts `linejoin`/`linecap` and fill `filledgealpha`/
+  `filllinejoin`/`filllinecap`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

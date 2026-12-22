@@ -468,7 +468,9 @@ fig:errorbar(x, y, yerr, {
 fig:step(x, y, {
   fill = true, fillalpha = 0.28, fillcolor = "#14b8a6",
   fillhatch = "/", filledgecolor = "#0f766e", filledgewidth = 2,
-  filllinestyle = "dashed",
+  filledgealpha = 0.6, filllinestyle = "dashed",
+  filllinejoin = "round", filllinecap = "square",
+  linejoin = "bevel", linecap = "square",
 })
 fig:hist(values, { bins = { 0, 1, 2.5, 4, 6 } })
 ```
@@ -476,8 +478,8 @@ fig:hist(values, { bins = { 0, 1, 2.5, 4, 6 } })
 `edgecolor` on scatter may be a per-point array. Errorbar `lolims`/`uplims`
 replace the corresponding caps with arrowheads. Filled steps draw an area to
 the zero baseline; `fillcolor`, `fillhatch`, `filledgecolor`,
-`filledgewidth`, and `filllinestyle` style that area independently from the
-step line. Histogram `bins` may be a count or an explicit increasing
+`filledgewidth`, `filledgealpha`, `filllinestyle`, `filllinejoin`, and
+`filllinecap` style that area independently from the step line. Histogram `bins` may be a count or an explicit increasing
 edge list; density accounts for each bin's actual width.
 
 Scatter alpha, horizontal stems, quiver projection, tick styling, and histogram

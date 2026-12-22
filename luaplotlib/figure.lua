@@ -501,6 +501,8 @@ local STEP_OPTIONS = {
   label = true,
   linewidth = true,
   linestyle = true,
+  linejoin = true,
+  linecap = true,
   where = true,
   alpha = true,
   fill = true,
@@ -509,7 +511,10 @@ local STEP_OPTIONS = {
   fillhatch = true,
   filledgecolor = true,
   filledgewidth = true,
+  filledgealpha = true,
   filllinestyle = true,
+  filllinejoin = true,
+  filllinecap = true,
 }
 
 local ECDF_OPTIONS = {
@@ -7258,6 +7263,14 @@ function Figure:step(x, y, opts)
   linewidth = util.check_number(linewidth, "step linewidth", 0)
   local linestyle = opts.linestyle or "solid"
   if not LINESTYLES[linestyle] then fail("invalid step linestyle") end
+  local linejoin = opts.linejoin or "round"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail("step linejoin must be miter, round, or bevel")
+  end
+  local linecap = opts.linecap or "round"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("step linecap must be round, butt, or square")
+  end
   local fill = opts.fill == true
   if opts.fill ~= nil then util.check_boolean(opts.fill, "step fill") end
   local fillalpha = 0.2
@@ -7293,15 +7306,34 @@ function Figure:step(x, y, opts)
       fail("step filllinestyle must be solid, dashed, or dotted")
     end
   end
+  local filledgealpha = 1
+  if opts.filledgealpha ~= nil then
+    filledgealpha = util.check_alpha(opts.filledgealpha,
+      "step filledgealpha")
+  end
+  local filllinejoin = opts.filllinejoin or "miter"
+  if filllinejoin ~= "miter" and filllinejoin ~= "round" and
+      filllinejoin ~= "bevel" then
+    fail("step filllinejoin must be miter, round, or bevel")
+  end
+  local filllinecap = opts.filllinecap or "butt"
+  if filllinecap ~= "round" and filllinecap ~= "butt" and
+      filllinecap ~= "square" then
+    fail("step filllinecap must be round, butt, or square")
+  end
   local style = checked_style(self, opts, "step")
   style.linewidth = linewidth
   style.linestyle = linestyle
+  style.linejoin = linejoin
+  style.linecap = linecap
   self._series[#self._series + 1] = {
     kind = "step", x = xv, y = yv, where = where,
     fill = fill, fillalpha = fillalpha, style = style,
     fillcolor = fillcolor or style.color, fillhatch = fillhatch,
     filledgecolor = filledgecolor, filledgewidth = filledgewidth,
+    filledgealpha = filledgealpha,
     filllinestyle = filllinestyle,
+    filllinejoin = filllinejoin, filllinecap = filllinecap,
   }
   return self
 end

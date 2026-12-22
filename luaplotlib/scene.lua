@@ -1276,7 +1276,10 @@ function M.from_figure(figure)
       copy.fillhatch = series.fillhatch
       copy.filledgecolor = series.filledgecolor
       copy.filledgewidth = series.filledgewidth or 0
+      copy.filledgealpha = series.filledgealpha or 1
       copy.filllinestyle = series.filllinestyle or "solid"
+      copy.filllinejoin = series.filllinejoin or "miter"
+      copy.filllinecap = series.filllinecap or "butt"
       if series.ecdf then
         copy.ecdf = true
         copy.complementary = series.complementary and true or false

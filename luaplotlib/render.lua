@@ -1295,9 +1295,12 @@ local function render_line(series, map_x, map_y, buf)
     elseif style.linestyle == "dotted" then
       dash = ' stroke-dasharray="1.5 3"'
     end
+    local linecap = style.linecap or "round"
+    local linejoin = style.linejoin or "round"
     buf[#buf + 1] = string.format(
-      '   <polyline class="line" points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"%s%s/>',
-      table.concat(points, " "), color, util.fmt(style.linewidth), dash, opacity)
+      '   <polyline class="line" points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="%s" stroke-linejoin="%s"%s%s/>',
+      table.concat(points, " "), color, util.fmt(style.linewidth), linecap,
+      linejoin, dash, opacity)
   end
 
   if draw_marker then
@@ -2869,8 +2872,18 @@ local function render_step(series, map_x, map_y, buf)
       elseif series.filllinestyle == "dotted" then
         dash = ' stroke-dasharray="2 3"'
       end
-      stroke = string.format(' stroke="%s" stroke-width="%s"%s',
-        series.filledgecolor, util.fmt(series.filledgewidth), dash)
+      local edge_alpha = series.filledgealpha or 1
+      local edge_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+      local fill_join = series.filllinejoin ~= nil and
+        series.filllinejoin ~= "miter" and
+        string.format(' stroke-linejoin="%s"', series.filllinejoin) or ""
+      local fill_cap = series.filllinecap ~= nil and
+        series.filllinecap ~= "butt" and
+        string.format(' stroke-linecap="%s"', series.filllinecap) or ""
+      stroke = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
+        series.filledgecolor, util.fmt(series.filledgewidth), dash,
+        edge_opacity, fill_join, fill_cap)
     end
     buf[#buf + 1] = string.format(
       '   <polygon class="step-fill" points="%s" fill="%s" fill-opacity="%s"%s/>',

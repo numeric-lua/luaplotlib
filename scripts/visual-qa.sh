@@ -1113,6 +1113,10 @@ grep -q 'class="step-fill"[^>]*fill="url(#hatch-' "$STEP_FILL" ||
   fail "$STEP_FILL should hatch its filled area"
 grep -q 'class="step-fill"[^>]*stroke="#0f766e" stroke-width="2" stroke-dasharray="6 4"' "$STEP_FILL" ||
   fail "$STEP_FILL should outline its filled area"
+grep -q 'class="step-fill"[^>]*stroke-opacity="0.6" stroke-linejoin="round" stroke-linecap="square"' "$STEP_FILL" ||
+  fail "$STEP_FILL should style fill outline alpha/caps/joins"
+grep -q 'class="line"[^>]*stroke-linecap="square" stroke-linejoin="bevel"' "$STEP_FILL" ||
+  fail "$STEP_FILL should style step line caps and joins"
 
 HIST_EDGES=examples/output/hist-edges.svg
 hist_edge_bins=$(grep -o 'class="hist-bin"' "$HIST_EDGES" | wc -l |
