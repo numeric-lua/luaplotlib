@@ -1530,6 +1530,11 @@ each sample's extrema and normalized to the widest body.
 | `quartilelinestyles` | one style per sample | `quartilelinestyle` |
 | `centerlinestyles` | one style per sample | `centerlinestyle` |
 | `meanlinestyles` | one style per sample | `meanlinestyle` |
+| `meanlinewidth` | number ≥ 0 | `1.5` |
+| `meanlinewidths` | one mean-line width per sample | `meanlinewidth` |
+| `meanlinealpha` | number in [0, 1] | `1` |
+| `meanlinealphas` | one mean-line opacity per sample | `meanlinealpha` |
+| `meanlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `bodyalphas` | one opacity per sample | `bodyalpha` |
 | `mediancolor` | color string or one per sample | outline color |
 | `meanlinecolor` | color string or one per sample | outline color |

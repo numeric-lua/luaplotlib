@@ -3301,15 +3301,23 @@ local function render_violin(series, map_x, map_y, buf)
     end
   end
   if series.showmeans then
+    local mean_line_width = style.meanlinewidth or 1.5
+    local mean_line_alpha = style.meanlinealpha or 1
+    local mean_line_opacity = mean_line_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(mean_line_alpha)) or ""
+    local mean_line_cap = style.meanlinecap ~= nil and
+      style.meanlinecap ~= "butt" and
+      string.format(' stroke-linecap="%s"', style.meanlinecap) or ""
     if horizontal then
       if series.meanline then
         local low = position_map(series.position - series.width * 0.5)
         local high = position_map(series.position + series.width * 0.5)
         buf[#buf + 1] = string.format(
-          '   <line class="violin-mean-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.5"%s/>',
+          '   <line class="violin-mean-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
           util.fmt(value_map(series.mean)), util.fmt(low),
           util.fmt(value_map(series.mean)), util.fmt(high),
-          mean_color, mean_dash)
+          mean_color, util.fmt(mean_line_width), mean_dash,
+          mean_line_opacity, mean_line_cap)
       else
         buf[#buf + 1] = markers.svg(meanmarker, "violin-mean-marker",
           value_map(series.mean), center, meansize, mean_marker_color, "",
@@ -3319,10 +3327,11 @@ local function render_violin(series, map_x, map_y, buf)
       local half = (map_x(series.position + series.width * 0.5) -
         map_x(series.position - series.width * 0.5)) / 2
       buf[#buf + 1] = string.format(
-        '   <line class="violin-mean-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="1.5"%s/>',
+        '   <line class="violin-mean-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
         util.fmt(center - half), util.fmt(map_y(series.mean)),
         util.fmt(center + half), util.fmt(map_y(series.mean)),
-        mean_color, mean_dash)
+        mean_color, util.fmt(mean_line_width), mean_dash,
+        mean_line_opacity, mean_line_cap)
     else
       buf[#buf + 1] = markers.svg(meanmarker, "violin-mean-marker",
         center, map_y(series.mean), meansize, mean_marker_color, "",

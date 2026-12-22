@@ -238,6 +238,8 @@
   `fig:ecdf` accepts `linecap` and `linejoin`.
 - `fig:boxplot` accepts `meanlinestyle`/`meanlinestyles`,
   `meanlinewidth`/`meanlinewidths`, and `meanlinealpha`/`meanlinealphas`.
+- `fig:violinplot` accepts `meanlinewidth`/`meanlinewidths`,
+  `meanlinealpha`/`meanlinealphas`, and `meanlinecap`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

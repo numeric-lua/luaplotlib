@@ -2065,6 +2065,9 @@ violin_mean_colors=$(grep -o 'class="violin-mean-line"[^>]*stroke="[^"]*"' "$VIO
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_mean_colors" -eq 3 ] ||
   fail "$VIOLIN should vary mean-line colors"
+
+grep -q 'class="violin-mean-line"[^>]*stroke-width="2.5"[^>]*stroke-opacity="0.6" stroke-linecap="round"' "$VIOLIN" ||
+  fail "$VIOLIN should style violin mean-line width, alpha, and cap"
 violin_quartile_colors=$(grep -o 'class="violin-quartile"[^>]*stroke="[^"]*"' "$VIOLIN" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_quartile_colors" -eq 3 ] ||

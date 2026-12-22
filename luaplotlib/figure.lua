@@ -667,6 +667,11 @@ local VIOLIN_OPTIONS = {
   quartilelinestyles = true,
   centerlinestyles = true,
   meanlinestyles = true,
+  meanlinewidth = true,
+  meanlinewidths = true,
+  meanlinealpha = true,
+  meanlinealphas = true,
+  meanlinecap = true,
   bodyalphas = true,
 }
 
@@ -10834,6 +10839,23 @@ function Figure:violinplot(values, opts)
     "violinplot centerlinestyles", nil, violin_style_checker)
   local meanlinestyles = optional_per_sample(opts.meanlinestyles,
     "violinplot meanlinestyles", nil, violin_style_checker)
+  local meanlinewidths, meanlinewidth = optional_per_sample(
+    opts.meanlinewidths, "violinplot meanlinewidths", 1.5, width_checker)
+  if opts.meanlinewidth ~= nil then
+    meanlinewidth = width_checker(opts.meanlinewidth,
+      "violinplot meanlinewidth")
+  end
+  local meanlinealphas, meanlinealpha = optional_per_sample(
+    opts.meanlinealphas, "violinplot meanlinealphas", 1, util.check_alpha)
+  if opts.meanlinealpha ~= nil then
+    meanlinealpha = util.check_alpha(opts.meanlinealpha,
+      "violinplot meanlinealpha")
+  end
+  local meanlinecap = opts.meanlinecap or "butt"
+  if meanlinecap ~= "round" and meanlinecap ~= "butt" and
+      meanlinecap ~= "square" then
+    fail("violinplot meanlinecap must be round, butt, or square")
+  end
   local bodyalphas = optional_per_sample(opts.bodyalphas,
     "violinplot bodyalphas", nil, util.check_alpha)
   local medianwidths, medianwidth = optional_per_sample(opts.medianwidth,
@@ -11043,6 +11065,11 @@ function Figure:violinplot(values, opts)
       centerlinestyles[index] or centerlinestyle
     style.meanlinestyle = meanlinestyles and
       meanlinestyles[index] or meanlinestyle
+    style.meanlinewidth = meanlinewidths and meanlinewidths[index] or
+      meanlinewidth
+    style.meanlinealpha = meanlinealphas and meanlinealphas[index] or
+      meanlinealpha
+    style.meanlinecap = meanlinecap
     style.bodyalpha = bodyalphas and bodyalphas[index] or bodyalpha
     style.edgecolor = edgecolor
 
