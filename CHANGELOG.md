@@ -228,6 +228,8 @@
   `markeredgelinestyle`/`markeredgelinestyles`, and `capstyle`.
 - `fig:step` accepts `linejoin`/`linecap` and fill `filledgealpha`/
   `filllinejoin`/`filllinecap`.
+- `fig:stackplot` accepts `linejoin`/`linejoins`, `linecap`/`linecaps`, and
+  `linealpha`/`linealphas`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

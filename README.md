@@ -790,6 +790,9 @@ fig:stackplot(x, series, {
   alphas = { 0.55, 0.68, 0.82 },
   edgecolors = { "#1e3a8a", "#7c2d12", "#14532d" },
   edgealpha = 0.85, edgealphas = { 0.55, 0.7, 0.9 },
+  linejoin = "miter", linejoins = { "round", "bevel", "round" },
+  linecap = "butt", linecaps = { "round", "butt", "square" },
+  linealpha = 0.5, linealphas = { 0.55, 0.7, 0.9 },
   linewidth = 2, linewidths = { 1, 2, 3 },
   linestyle = "solid", linestyles = { "solid", "dashed", "dotted" },
   hatch = "/", hatches = { "/", false, "." },
@@ -797,8 +800,9 @@ fig:stackplot(x, series, {
 ```
 
 `alphas` (or an `alpha` array), `edgecolors`, `edgealphas`, `linewidths`,
-`linestyles`, and `hatches` accept one value per stacked series; hatch entries
-may be `false` or `"none"`. Scalar `edgealpha`, `linewidth`, `linestyle`, and
+`linestyles`, `linejoins`, `linecaps`, `linealphas`, and `hatches` accept one
+value per stacked series; hatch entries may be `false` or `"none"`. Scalar
+`edgealpha`, `linejoin`, `linecap`, `linealpha`, `linewidth`, `linestyle`, and
 `hatch` provide per-series fallbacks.
 
 Polar error/vector arrays, bold titles/labels, and legend layout controls are

@@ -1283,11 +1283,18 @@ Stacked filled areas. `opts.labels` and `opts.colors` match the series list.
 | `linewidths` | number ≥ 0 or one per series | `linewidth` |
 | `linestyle` | style | `"solid"` |
 | `linestyles` | style or one per series | `linestyle` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `linejoins` | one line join per series | `linejoin` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `linecaps` | one cap style per series | `linecap` |
+| `linealpha` | number in [0, 1] | `1` |
+| `linealphas` | one line opacity per series | `linealpha` |
 | `hatch` | pattern | no hatch |
 | `hatches` | pattern, `"none"`, or `false` per series | `hatch` |
 
 `alphas`/`alpha` arrays, `edgecolors`, `edgealphas`, `linewidths`,
-`linestyles`, and `hatches` provide one value per layer; scalar `edgealpha`,
+`linestyles`, `linejoins`, `linecaps`, `linealphas`, and `hatches` provide
+one value per layer; scalar `edgealpha`, `linejoin`, `linecap`, `linealpha`,
 `linewidth`, `linestyle`, and `hatch` act as fallbacks. `zero` starts every stack at y=0. `sym` shifts each complete stack so it is
 centered on zero. `wiggle` shifts each stack by the average of its cumulative
 layer boundaries, which centers the visual mass while preserving every layer's

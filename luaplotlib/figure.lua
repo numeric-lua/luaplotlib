@@ -590,6 +590,12 @@ local STACK_OPTIONS = {
   linewidths = true,
   linestyle = true,
   linestyles = true,
+  linejoin = true,
+  linejoins = true,
+  linecap = true,
+  linecaps = true,
+  linealpha = true,
+  linealphas = true,
   hatch = true,
   hatches = true,
   baseline = true,
@@ -7716,6 +7722,51 @@ function Figure:stackplot(x, series, opts)
     end
     edgealphas = checked
   end
+  local linejoin = opts.linejoin or "miter"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail("stackplot linejoin must be miter, round, or bevel")
+  end
+  local linejoins = per_series_list(opts.linejoins, "stackplot linejoins")
+  if linejoins ~= nil then
+    local checked = {}
+    for index = 1, #linejoins do
+      local value = linejoins[index]
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail("stackplot linejoins must be miter, round, or bevel")
+      end
+      checked[index] = value
+    end
+    linejoins = checked
+  end
+  local linecap = opts.linecap or "butt"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("stackplot linecap must be round, butt, or square")
+  end
+  local linecaps = per_series_list(opts.linecaps, "stackplot linecaps")
+  if linecaps ~= nil then
+    local checked = {}
+    for index = 1, #linecaps do
+      local value = linecaps[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail("stackplot linecaps must be round, butt, or square")
+      end
+      checked[index] = value
+    end
+    linecaps = checked
+  end
+  local linealpha = 1
+  if opts.linealpha ~= nil then
+    linealpha = util.check_alpha(opts.linealpha, "stackplot linealpha")
+  end
+  local linealphas = per_series_list(opts.linealphas, "stackplot linealphas")
+  if linealphas ~= nil then
+    local checked = {}
+    for index = 1, #linealphas do
+      checked[index] = util.check_alpha(linealphas[index],
+        "stackplot linealphas[" .. index .. "]")
+    end
+    linealphas = checked
+  end
   local linewidth = nil
   if opts.linewidth ~= nil then
     linewidth = util.check_number(opts.linewidth, "stackplot linewidth", 0)
@@ -7802,6 +7853,7 @@ function Figure:stackplot(x, series, opts)
       stack_baseline = baseline,
       stack_index = index,
       stack_shift = shifts,
+      linealpha = linealphas and linealphas[index] or linealpha,
       style = { color = color, label = labels and labels[index],
         alpha = alphas and alphas[index] or alpha,
         edgecolor = edgecolors and edgecolors[index] or
@@ -7809,6 +7861,8 @@ function Figure:stackplot(x, series, opts)
             "stackplot edgecolor") or nil),
         linewidth = linewidths and linewidths[index] or linewidth,
         linestyle = linestyles and linestyles[index] or linestyle,
+        linejoin = linejoins and linejoins[index] or linejoin,
+        linecap = linecaps and linecaps[index] or linecap,
         hatch = layer_hatch,
         edgealpha = edgealphas and edgealphas[index] or edgealpha,
       },
