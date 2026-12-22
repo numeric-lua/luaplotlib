@@ -49,7 +49,7 @@ fig:ecdf(values, {
   complementary = true,
   label = "P(X > x)",
   color = "#d62728",
-  linewidth = 2.5,
+  linewidth = 2.5, linecap = "square", linejoin = "bevel",
   markers = ecdf_markers, markersizes = ecdf_sizes,
   markerfacecolor = "#ffffff", markeredgecolors = ecdf_edges,
   markeredgewidths = ecdf_widths, markerangles = ecdf_angles,

@@ -959,8 +959,12 @@ Draw a histogram as adjacent filled rectangles.
 | `colors` | one fill color per bin | `color` |
 | `linestyle` | scalar outline/step style fallback | `"solid"` |
 | `linestyles` | one edge style per bin | `linestyle` |
-| `linejoin` | `"miter"`, `"round"`, or `"bevel"` for bar bins | `"miter"` |
-| `linecap` | `"round"`, `"butt"`, or `"square"` for step strokes | `"butt"` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `linejoins` | one outline join per bin | `linejoin` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `linecaps` | one outline cap per bin | `linecap` |
+| `linealpha` | number in [0, 1] | `edgealpha` |
+| `linealphas` | one outline opacity per bin | `linealpha` |
 | `label` | string | no legend entry |
 | `alpha` | number or one value per bin in [0, 1] | `1` |
 | `edgealpha` | number in [0, 1] | fill opacity |
@@ -1148,6 +1152,8 @@ scenes export `ecdf` and `complementary` on the step series.
 | `markerfacecolor` | color string | curve color |
 | `markeredgecolor` | color string | no outline |
 | `markeredgewidth` | number ≥ 0 | `1` when an outline is present |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"round"` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"round"` |
 
 Markers are placed at the step vertices and use the shared marker geometry;
 the plural arrays apply one value per point. Marker fill and outline opacity are

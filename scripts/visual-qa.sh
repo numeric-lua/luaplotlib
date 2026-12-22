@@ -1146,6 +1146,12 @@ grep -q 'class="hist-step-filled"[^>]*fill="url(#hatch-' "$HIST_STYLES" ||
 HIST_BIN=examples/output/hist-bin-styles.svg
 grep -q 'class="hist-bin"[^>]*stroke-linejoin="round"' "$HIST_BIN" ||
   fail "$HIST_BIN should round histogram bin joins"
+grep -q 'class="hist-bin"[^>]*stroke-linejoin="bevel"' "$HIST_BIN" ||
+  fail "$HIST_BIN should vary histogram bin joins"
+grep -q 'class="hist-bin"[^>]*stroke-linecap="square"' "$HIST_BIN" ||
+  fail "$HIST_BIN should vary histogram bin caps"
+grep -q 'class="hist-bin"[^>]*stroke-opacity="0.25"' "$HIST_BIN" ||
+  fail "$HIST_BIN should vary histogram line alpha"
 hist_bin_count=$(grep -o 'class="hist-bin"' "$HIST_BIN" | wc -l | tr -d ' ')
 [ "$hist_bin_count" -eq 5 ] ||
   fail "$HIST_BIN should draw five styled bins"
@@ -1498,7 +1504,8 @@ grep -q 'class="legend"' "$ECDF" ||
 ecdf_markers=$(grep -o 'class="marker"' "$ECDF" | wc -l | tr -d ' ')
 [ "$ecdf_markers" -ge 4 ] ||
   fail "$ECDF should mark its samples"
-grep -q 'class="marker"[^>]*fill="#ffffff"' "$ECDF" ||
+grep -q 'class="line"[^>]*stroke-linecap="square" stroke-linejoin="bevel"' "$ECDF" ||
+  fail "$ECDF should style line caps and joins"grep -q 'class="marker"[^>]*fill="#ffffff"' "$ECDF" ||
   fail "$ECDF markers should use a white face"
 grep -q 'class="marker"[^>]*stroke="#991b1b" stroke-width="2"' "$ECDF" ||
   fail "$ECDF markers should use a styled outline"

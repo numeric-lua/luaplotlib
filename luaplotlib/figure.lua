@@ -358,7 +358,11 @@ local HIST_OPTIONS = {
   linestyle = true,
   linestyles = true,
   linejoin = true,
+  linejoins = true,
   linecap = true,
+  linecaps = true,
+  linealpha = true,
+  linealphas = true,
   edgealpha = true,
   edgealphas = true,
   show_values = true,
@@ -529,6 +533,8 @@ local ECDF_OPTIONS = {
   label = true,
   linewidth = true,
   linestyle = true,
+  linecap = true,
+  linejoin = true,
   where = true,
   alpha = true,
   complementary = true,
@@ -4881,6 +4887,20 @@ function Figure:ecdf(values, opts)
   end
   local style = checked_style(self, opts, "ecdf")
   style.linewidth = opts.linewidth or 2
+  if opts.linecap ~= nil then
+    if opts.linecap ~= "round" and opts.linecap ~= "butt" and
+        opts.linecap ~= "square" then
+      fail("ecdf linecap must be round, butt, or square")
+    end
+    style.linecap = opts.linecap
+  end
+  if opts.linejoin ~= nil then
+    if opts.linejoin ~= "miter" and opts.linejoin ~= "round" and
+        opts.linejoin ~= "bevel" then
+      fail("ecdf linejoin must be miter, round, or bevel")
+    end
+    style.linejoin = opts.linejoin
+  end
   style.marker = checked_marker(opts.marker, "ecdf")
   style.markersize = 4
   if opts.markersize ~= nil then
@@ -5193,6 +5213,41 @@ function Figure:hist(values, opts)
       linecap ~= "square" then
     fail("hist linecap must be round, butt, or square")
   end
+  local function hist_per_bin(value, name, checker)
+    if value == nil then return nil end
+    if histtype ~= "bar" then
+      fail("hist " .. name .. " arrays require histtype bar")
+    end
+    if type(value) ~= "table" or #value ~= bins then
+      fail("hist " .. name .. " must have one entry per bin")
+    end
+    local out = {}
+    for index = 1, bins do
+      out[index] = checker(value[index],
+        "hist " .. name .. "[" .. index .. "]")
+    end
+    return out
+  end
+  local linejoins = hist_per_bin(opts.linejoins, "linejoins",
+    function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
+  local linecaps = hist_per_bin(opts.linecaps, "linecaps",
+    function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
+  local linealpha
+  if opts.linealpha ~= nil then
+    linealpha = util.check_alpha(opts.linealpha, "hist linealpha")
+  end
+  local linealphas = hist_per_bin(opts.linealphas, "linealphas",
+    util.check_alpha)
   local style_opts = opts
   local alphas
   if type(opts.alpha) == "table" then
@@ -5394,7 +5449,11 @@ function Figure:hist(values, opts)
   style.linestyles = linestyles
   style.linestyle = linestyle
   style.linejoin = linejoin
+  style.linejoins = linejoins
   style.linecap = linecap
+  style.linecaps = linecaps
+  style.linealpha = linealpha
+  style.linealphas = linealphas
   style.alphas = alphas
   style.edgealphas = edgealphas
   style.edgealpha = edgealpha
