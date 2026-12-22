@@ -2528,11 +2528,18 @@ local function render_barh(series, map_x, map_y, baseline, buf)
     elseif point_style == "dotted" then
       point_dash = ' stroke-dasharray="2 3"'
     end
+    local join_style = style.linejoins and style.linejoins[i] or
+      style.linejoin
+    local join = join_style ~= nil and join_style ~= "miter" and
+      string.format(' stroke-linejoin="%s"', join_style) or ""
+    local cap_style = style.linecaps and style.linecaps[i] or style.linecap
+    local cap = cap_style ~= nil and cap_style ~= "butt" and
+      string.format(' stroke-linecap="%s"', cap_style) or ""
     buf[#buf + 1] = string.format(
-      '   <rect class="barh" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+      '   <rect class="barh" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
       util.fmt(left), util.fmt(top), util.fmt(width), util.fmt(height), fill,
       point_edge, util.fmt(point_width), point_fill_opacity,
-      point_stroke_opacity, point_dash)
+      point_stroke_opacity, point_dash, join, cap)
     if series.xerr_lower ~= nil and
         (i - 1) % (series.errorevery or 1) == 0 then
       local endpoint = start + value
@@ -3681,11 +3688,18 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
     elseif point_style == "dotted" then
       point_dash = ' stroke-dasharray="2 3"'
     end
+    local join_style = style.linejoins and style.linejoins[i] or
+      style.linejoin
+    local join = join_style ~= nil and join_style ~= "miter" and
+      string.format(' stroke-linejoin="%s"', join_style) or ""
+    local cap_style = style.linecaps and style.linecaps[i] or style.linecap
+    local cap = cap_style ~= nil and cap_style ~= "butt" and
+      string.format(' stroke-linecap="%s"', cap_style) or ""
     buf[#buf + 1] = string.format(
-      '   <rect class="bar" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+      '   <rect class="bar" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
       util.fmt(x1), util.fmt(top), util.fmt(x2 - x1), util.fmt(height),
       fill, point_edge, util.fmt(point_width), point_fill_opacity,
-      point_stroke_opacity, point_dash)
+      point_stroke_opacity, point_dash, join, cap)
     if series.yerr_lower ~= nil and
         (i - 1) % (series.errorevery or 1) == 0 then
       local reference = value

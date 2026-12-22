@@ -363,8 +363,8 @@ accept outlines through `valuebackgroundedgecolor`,
 `valuebackgroundedgecolors`/`valuebackgroundedgewidths`/`valuebackgroundedgealphas`;
 value-box dashes use `valuebackgroundlinestyle`/`valuebackgroundlinestyles`
 and joins use `valuebackgroundlinejoin`/`valuebackgroundlinejoins`.
-`linestyle`/`linestyles`, `linejoin`, `edgealpha`, and `edgealphas` vary
-outlines per bar. Scenes export the
+`linestyle`/`linestyles`, `linejoin`/`linejoins`,
+`linecap`/`linecaps`, `edgealpha`, and `edgealphas` vary outlines per bar. Scenes export the
 resolved style and label options. `degrees`/`theta_unit` are accepted as in `fig:polar`.
 
 ### `fig:polar_heatmap(values, opts)` / `fig:polar_pcolormesh(values, opts)`
@@ -742,9 +742,10 @@ the main error stroke, and `errorcapstyle` styles the caps. With `align = "edge"
 anchored at its y coordinate instead of its center. The series exposes `data-align`, `data-left`, and `data-xerr`; scenes export
 `lefts`, `align`, `xerr_lower`, `xerr_upper`, `ecolors`, `elinewidths`,
 `capsizes`, `erroralphas`, `errorevery`, `elinestyle`, and `errorcapstyle`.
-Per-bar `hatches`, `linestyle`/`linestyles`, `alphas`, `edgealpha`,
-`edgealphas`, `elinestyles`, `errorcapstyles`, and `valuecolors` mirror the
-`bar` options and are exported through the series style.
+Per-bar `hatches`, `linestyle`/`linestyles`, `linejoin`/`linejoins`,
+`linecap`/`linecaps`, `alphas`, `edgealpha`, `edgealphas`, `elinestyles`,
+`errorcapstyles`, and `valuecolors` mirror the `bar` options and are exported
+through the series style.
 
 ### `fig:errorbar(x, y, yerr[, xerr][, opts])`
 
@@ -1663,6 +1664,10 @@ fig:bar({ "Q1", "Q2" }, {
 | `hatches` | per-bar patterns, `"none"`, or `false` | `hatch` |
 | `linestyle` | scalar outline style fallback | `"solid"` |
 | `linestyles` | per-bar outline styles | `linestyle` |
+| `linejoin` | scalar outline join fallback | `"miter"` |
+| `linejoins` | per-bar outline joins | `linejoin` |
+| `linecap` | scalar outline cap fallback | `"butt"` |
+| `linecaps` | per-bar outline caps | `linecap` |
 | `alphas` | per-bar fill opacity in [0, 1] | `alpha` |
 | `edgealpha` | number in [0, 1] | fill opacity |
 | `edgealphas` | per-bar outline opacity in [0, 1] | `edgealpha` or fill opacity |

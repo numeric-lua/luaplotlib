@@ -92,6 +92,9 @@ local POLAR_BAR_OPTIONS = {
   linestyle = true,
   linestyles = true,
   linejoin = true,
+  linejoins = true,
+  linecap = true,
+  linecaps = true,
   edgealpha = true,
   edgealphas = true,
   show_values = true,
@@ -463,6 +466,10 @@ local BAR_OPTIONS = {
   hatches = true,
   linestyle = true,
   linestyles = true,
+  linejoin = true,
+  linejoins = true,
+  linecap = true,
+  linecaps = true,
   alphas = true,
   edgealpha = true,
   edgealphas = true,
@@ -782,6 +789,10 @@ local BARH_OPTIONS = {
   hatches = true,
   linestyle = true,
   linestyles = true,
+  linejoin = true,
+  linejoins = true,
+  linecap = true,
+  linecaps = true,
   alphas = true,
   edgealpha = true,
   edgealphas = true,
@@ -2821,6 +2832,40 @@ function Figure:polar_bar(theta, r, opts)
       linejoin ~= "bevel" then
     fail("polar bar linejoin must be miter, round, or bevel")
   end
+  local linejoins
+  if opts.linejoins ~= nil then
+    if type(opts.linejoins) ~= "table" or #opts.linejoins ~= #tv then
+      fail("polar bar linejoins must have one entry per bar")
+    end
+    linejoins = {}
+    for index = 1, #opts.linejoins do
+      local value = opts.linejoins[index]
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail("polar bar linejoins[" .. index ..
+          "] must be miter, round, or bevel")
+      end
+      linejoins[index] = value
+    end
+  end
+  local linecap = opts.linecap or "butt"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("polar bar linecap must be round, butt, or square")
+  end
+  local linecaps
+  if opts.linecaps ~= nil then
+    if type(opts.linecaps) ~= "table" or #opts.linecaps ~= #tv then
+      fail("polar bar linecaps must have one entry per bar")
+    end
+    linecaps = {}
+    for index = 1, #opts.linecaps do
+      local value = opts.linecaps[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail("polar bar linecaps[" .. index ..
+          "] must be round, butt, or square")
+      end
+      linecaps[index] = value
+    end
+  end
   local edgealphas
   if opts.edgealphas ~= nil then
     if type(opts.edgealphas) ~= "table" or #opts.edgealphas ~= #tv then
@@ -2863,6 +2908,9 @@ function Figure:polar_bar(theta, r, opts)
   style.linestyles = linestyles
   style.linestyle = linestyle
   style.linejoin = linejoin
+  style.linejoins = linejoins
+  style.linecap = linecap
+  style.linecaps = linecaps
   style.edgealphas = edgealphas
   style.edgealpha = edgealpha
 
@@ -6226,6 +6274,30 @@ function Figure:bar(labels_or_x, values, opts, ...)
       fail("bar linestyle must be solid, dashed, or dotted")
     end
   end
+  local bar_linejoin = opts.linejoin or "miter"
+  if bar_linejoin ~= "miter" and bar_linejoin ~= "round" and
+      bar_linejoin ~= "bevel" then
+    fail("bar linejoin must be miter, round, or bevel")
+  end
+  local bar_linejoins_series = parse_per_bar(opts.linejoins,
+    "bar linejoins", function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
+  local bar_linecap = opts.linecap or "butt"
+  if bar_linecap ~= "round" and bar_linecap ~= "butt" and
+      bar_linecap ~= "square" then
+    fail("bar linecap must be round, butt, or square")
+  end
+  local bar_linecaps_series = parse_per_bar(opts.linecaps,
+    "bar linecaps", function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
   local bar_alphas_series = parse_per_bar(opts.alphas, "bar alphas",
     util.check_alpha)
   local bar_edgealphas_series = parse_per_bar(opts.edgealphas,
@@ -6671,6 +6743,14 @@ function Figure:bar(labels_or_x, values, opts, ...)
     end
     if bar_edgealpha ~= nil then
       style.edgealpha = bar_edgealpha
+    end
+    style.linejoin = bar_linejoin
+    if bar_linejoins_series ~= nil then
+      style.linejoins = bar_linejoins_series[i]
+    end
+    style.linecap = bar_linecap
+    if bar_linecaps_series ~= nil then
+      style.linecaps = bar_linecaps_series[i]
     end
     if bar_valuecolors_series ~= nil then
       style.valuecolors = bar_valuecolors_series[i]
@@ -9113,6 +9193,30 @@ function Figure:barh(labels_or_y, values, opts)
       fail("barh linestyle must be solid, dashed, or dotted")
     end
   end
+  local barh_linejoin = opts.linejoin or "miter"
+  if barh_linejoin ~= "miter" and barh_linejoin ~= "round" and
+      barh_linejoin ~= "bevel" then
+    fail("barh linejoin must be miter, round, or bevel")
+  end
+  local barh_linejoins = per_bar(opts.linejoins, "barh linejoins",
+    function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
+  local barh_linecap = opts.linecap or "butt"
+  if barh_linecap ~= "round" and barh_linecap ~= "butt" and
+      barh_linecap ~= "square" then
+    fail("barh linecap must be round, butt, or square")
+  end
+  local barh_linecaps = per_bar(opts.linecaps, "barh linecaps",
+    function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
   local barh_alphas = per_bar(opts.alphas, "barh alphas", util.check_alpha)
   local barh_edgealphas = per_bar(opts.edgealphas, "barh edgealphas",
     util.check_alpha)
@@ -9194,6 +9298,8 @@ function Figure:barh(labels_or_y, values, opts)
       linewidth = linewidth, linewidths = linewidths, hatch = hatch,
       hatches = barh_hatches, linestyle = barh_linestyle,
       linestyles = barh_linestyles, alphas = barh_alphas,
+      linejoin = barh_linejoin, linejoins = barh_linejoins,
+      linecap = barh_linecap, linecaps = barh_linecaps,
       edgealpha = barh_edgealpha,
       edgealphas = barh_edgealphas,
       valuecolors = barh_valuecolors,

@@ -232,6 +232,8 @@
   `linealpha`/`linealphas`.
 - `fig:broken_barh` accepts `linejoins`, `linecap`, `linealpha`/`linealphas`,
   and `corners`.
+- `fig:bar`/`fig:barh` accept `linejoin`/`linejoins` and `linecap`/`linecaps`;
+  `fig:polar_bar` accepts `linejoins` and `linecap`/`linecaps`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

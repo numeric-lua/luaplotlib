@@ -33,6 +33,10 @@ fig:bar({ "Q1", "Q2", "Q3", "Q4" }, {
     { 2, 3, 4, 5 },
   },
   grouped = true,
+  linejoin = "miter",
+  linejoins = { "round", "bevel", "round", "bevel" },
+  linecap = "round",
+  linecaps = { "round", "butt", "square", "round" },
 })
 fig:title("Bars with per-bar outlines")
 fig:ylabel("score")

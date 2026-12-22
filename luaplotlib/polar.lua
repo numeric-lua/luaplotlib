@@ -689,26 +689,32 @@ local function render_bar(series, figure, cfg, geom, buf)
       elseif bar_style == "dotted" then
         dash = ' stroke-dasharray="2 3"'
       end
-      local join = style.linejoin ~= nil and style.linejoin ~= "miter" and
-        string.format(' stroke-linejoin="%s"', style.linejoin) or ""
+      local join_style = style.linejoins and style.linejoins[index] or
+        style.linejoin
+      local join = join_style ~= nil and join_style ~= "miter" and
+        string.format(' stroke-linejoin="%s"', join_style) or ""
+      local cap_style = style.linecaps and style.linecaps[index] or
+        style.linecap
+      local cap = cap_style ~= nil and cap_style ~= "butt" and
+        string.format(' stroke-linecap="%s"', cap_style) or ""
       local radius = geom.radius * value / cfg.rmax
       if width >= 2 * math.pi - 1e-9 then
         buf[#buf + 1] = string.format(
-          '   <circle class="polar-bar" cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
+          '   <circle class="polar-bar" cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
           util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(radius), color,
           bar_edge, util.fmt(bar_width), fill_opacity, stroke_opacity, dash,
-          join)
+          join, cap)
       else
         local x1, y1 = M.point(figure, cfg, geom, series.theta[index], value)
         local x2, y2 = M.point(figure, cfg, geom,
           series.theta[index] + width, value)
         local large = width > math.pi and 1 or 0
         buf[#buf + 1] = string.format(
-          '   <path class="polar-bar" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
+          '   <path class="polar-bar" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
           util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(x1), util.fmt(y1),
           util.fmt(radius), util.fmt(radius), large, sweep, util.fmt(x2),
           util.fmt(y2), color, bar_edge, util.fmt(bar_width), fill_opacity,
-          stroke_opacity, dash, join)
+          stroke_opacity, dash, join, cap)
       end
       if series.show_values then
         local text_x, text_y
