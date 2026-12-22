@@ -59,6 +59,17 @@ fig:stem(x, y, {
   markeredgealphas = { 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.8, 0.7, 0.6, 0.5 },
   markerfillalphas = { 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.7, 0.6, 0.5, 0.4 },
   markerangles = { 0, 10, 20, 30, 40, 50, 60, 70, 80, 90 },
+  markeredgejoin = "miter",
+  markeredgejoins = {
+    "round", "bevel", "round", "bevel", "round",
+    "bevel", "round", "bevel", "round", "bevel",
+  },
+  markeredgelinestyle = "dashed",
+  markeredgelinestyles = {
+    "dashed", "dotted", "dashed", "dotted", "dashed",
+    "dotted", "dashed", "dotted", "dashed", "dotted",
+  },
+  capstyle = "round",
   linewidth = { 1, 1.4, 1.8, 2.2, 2.6, 2.2, 1.8, 1.4, 1, 0.8 },
   linestyles = {
     "solid", "dashed", "dotted", "solid", "dashed",

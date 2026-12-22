@@ -367,7 +367,11 @@ fig:annotate("slope", 1.2, 2.4, { rotation = -12 })
 fig:errorbar(x, y, yerr, {
   markerfacecolor = "#ffffff", markeredgecolor = "#1f77b4",
 })
-fig:stem(x, y, { markerfacecolor = "#ffffff", markeredgecolor = "#8c564b" })
+fig:stem(x, y, {
+  markerfacecolor = "#ffffff", markeredgecolor = "#8c564b",
+  capstyle = "round", markeredgejoin = "round",
+  markeredgelinestyle = "dashed",
+})
 fig:eventplot(rows, { linestyle = "dashed" })
 fig:barh(phases, effort, { hatch = "/" })
 ```

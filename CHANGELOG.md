@@ -224,6 +224,8 @@
 - `fig:violinplot` accepts `extremaedgejoin`/`extremaedgejoins`,
   `extremaedgelinestyle`/`extremaedgelinestyles`, and
   `meanmarkeredgejoin`/`meanmarkeredgejoins`.
+- `fig:stem` accepts `markeredgejoin`/`markeredgejoins`,
+  `markeredgelinestyle`/`markeredgelinestyles`, and `capstyle`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

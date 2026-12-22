@@ -763,6 +763,10 @@ upper sides.
 | `markerfacecolor` | color string | series color |
 | `markeredgecolor` | color string | no outline |
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
+| `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `markeredgejoins` | per-point outline joins | `markeredgejoin` |
+| `markeredgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `markeredgelinestyles` | per-point outline styles | `markeredgelinestyle` |
 | `markeredgealpha` | number in [0, 1] | `alpha` |
 | `markeredgealphas` | per-point outline opacity | `markeredgealpha` |
 | `markerfillalpha` | number in [0, 1] | `alpha` |
@@ -1217,6 +1221,10 @@ Stem plot with vertical lines and markers at each point.
 | `markeredgecolor` | color string | no outline |
 | `markeredgecolors` | per-point outline colors | `markeredgecolor` |
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
+| `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `markeredgejoins` | per-point outline joins | `markeredgejoin` |
+| `markeredgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `markeredgelinestyles` | per-point outline styles | `markeredgelinestyle` |
 | `markeredgealpha` | number in [0, 1] | `alpha` |
 | `markeredgealphas` | per-point outline opacity | `markeredgealpha` |
 | `markerfillalpha` | number in [0, 1] | `alpha` |
@@ -1225,6 +1233,7 @@ Stem plot with vertical lines and markers at each point.
 | `markerangles` | per-point marker rotations | `markerangle` |
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `linestyles` | per-point line styles | `linestyle` |
+| `capstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
 | `linewidth` | number ≥ 0 or one value per point | `1.5` |
 | `color` | color string | next palette color |
 | `colors` | per-point colors | `color` |

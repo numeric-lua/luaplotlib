@@ -1642,6 +1642,12 @@ stem_widths=$(grep -o 'class="stem-line"[^>]*stroke-width="[^"]*"' "$STEM" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$stem_widths" -ge 3 ] ||
   fail "$STEM should vary stem line widths"
+grep -q 'class="stem-line"[^>]*stroke-linecap="round"' "$STEM" ||
+  fail "$STEM should round stem line caps"
+grep -q 'class="stem-marker"[^>]*stroke-linejoin="bevel"' "$STEM" ||
+  fail "$STEM should vary stem marker edge joins"
+grep -q 'class="stem-marker"[^>]*stroke-dasharray="2 3"' "$STEM" ||
+  fail "$STEM should vary stem marker outline dashes"
 stem_sizes=$(grep -o 'class="stem-marker" points="[^"]*"' "$STEM" | sort -u | wc -l | tr -d ' ')
 [ "$stem_sizes" -ge 3 ] ||
   fail "$STEM should vary stem marker sizes"

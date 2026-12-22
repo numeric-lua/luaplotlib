@@ -542,12 +542,17 @@ local STEM_OPTIONS = {
   label = true,
   linewidth = true,
   linestyle = true,
+  capstyle = true,
   marker = true,
   markersize = true,
   markerfacecolor = true,
   markeredgecolor = true,
   markeredgecolors = true,
   markeredgewidth = true,
+  markeredgejoin = true,
+  markeredgejoins = true,
+  markeredgelinestyle = true,
+  markeredgelinestyles = true,
   markeredgealpha = true,
   markeredgealphas = true,
   markerfillalpha = true,
@@ -7465,6 +7470,40 @@ function Figure:stem(x, y, opts)
         "stem markeredgealphas[" .. index .. "]")
     end
   end
+  local markeredgejoins
+  if opts.markeredgejoins ~= nil then
+    if type(opts.markeredgejoins) ~= "table" or
+        #opts.markeredgejoins ~= #xv then
+      fail("stem markeredgejoins must match the number of points")
+    end
+    markeredgejoins = {}
+    for index = 1, #xv do
+      markeredgejoins[index] = checked_marker_join(
+        opts.markeredgejoins[index], "stem",
+        "markeredgejoins[" .. index .. "]")
+    end
+  end
+  local markeredgelinestyles
+  if opts.markeredgelinestyles ~= nil then
+    if type(opts.markeredgelinestyles) ~= "table" or
+        #opts.markeredgelinestyles ~= #xv then
+      fail("stem markeredgelinestyles must match the number of points")
+    end
+    markeredgelinestyles = {}
+    for index = 1, #xv do
+      markeredgelinestyles[index] = checked_marker_linestyle(
+        opts.markeredgelinestyles[index], "stem",
+        "markeredgelinestyles[" .. index .. "]")
+    end
+  end
+  local capstyle
+  if opts.capstyle ~= nil then
+    if opts.capstyle ~= "round" and opts.capstyle ~= "butt" and
+        opts.capstyle ~= "square" then
+      fail("stem capstyle must be round, butt, or square")
+    end
+    capstyle = opts.capstyle
+  end
   local markerfillalpha
   if opts.markerfillalpha ~= nil then
     markerfillalpha = util.check_alpha(opts.markerfillalpha,
@@ -7538,6 +7577,9 @@ function Figure:stem(x, y, opts)
   style.markeredgecolors = markeredgecolors
   style.markeredgealpha = markeredgealpha
   style.markeredgealphas = markeredgealphas
+  style.markeredgejoins = markeredgejoins
+  style.markeredgelinestyles = markeredgelinestyles
+  style.capstyle = capstyle
   style.markerfillalpha = markerfillalpha
   style.markerfillalphas = markerfillalphas
   style.markerangle = markerangle
