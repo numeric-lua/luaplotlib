@@ -1442,6 +1442,9 @@ fig:polar_contour(values, {
   levels = { -0.6, 0.2, 0.6 },
   linewidth = { 1, 1.8, 2.6 },
   linestyle = { "solid", "dashed", "dotted" },
+  labels = true, label_backgroundcolor = "#ffffff",
+  label_backgroundalpha = 0.75, label_backgroundpad = 3,
+  label_backgroundedgecolor = "#111111", label_backgroundedgewidth = 1.5,
 })
 fig:boxplot(samples, {
   flier_marker = { "circle", "square", "diamond" },

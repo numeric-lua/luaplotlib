@@ -1830,6 +1830,27 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
       occupied[#occupied + 1] = plan.box
       plans[#plans + 1] = plan
       local baseline = plan.y + 3
+      local fontsize = contour.label_fontsize or 10
+      if contour.label_backgroundcolor ~= nil then
+        local pad = contour.label_backgroundpad or 2
+        local width = #plan.text * fontsize * 0.62
+        local height = fontsize
+        local border = ""
+        if (contour.label_backgroundedgewidth or 0) > 0 and
+            contour.label_backgroundedgecolor ~= nil then
+          border = string.format(' stroke="%s" stroke-width="%s"',
+            contour.label_backgroundedgecolor,
+            util.fmt(contour.label_backgroundedgewidth))
+        end
+        buf[#buf + 1] = string.format(
+          '    <rect class="polar-contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="2" fill="%s" fill-opacity="%s"%s transform="rotate(%s %s %s)"/>',
+          util.fmt(plan.x - width / 2 - pad),
+          util.fmt(baseline - height + 2 - pad),
+          util.fmt(width + 2 * pad), util.fmt(height + 2 * pad),
+          contour.label_backgroundcolor,
+          util.fmt(contour.label_backgroundalpha or 1), border,
+          util.fmt(plan.angle), util.fmt(plan.x), util.fmt(baseline))
+      end
       local weight = (contour.label_weight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', contour.label_weight) or ""
       local label_alpha = contour.labelalphas and
@@ -1853,7 +1874,7 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
       buf[#buf + 1] = string.format(
         '    <text class="polar-contour-label" data-level="%s" data-angle="%s" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" paint-order="stroke" stroke="%s" stroke-width="%s" stroke-linejoin="round"%s%s transform="rotate(%s %s %s)"%s>%s</text>',
         util.fmt(plan.level), util.fmt(plan.angle), util.fmt(plan.x),
-        util.fmt(baseline), util.fmt(contour.label_fontsize or 10),
+        util.fmt(baseline), util.fmt(fontsize),
         label_color, halo_color, util.fmt(halo_width), fill_alpha,
         halo_opacity, util.fmt(plan.angle), util.fmt(plan.x),
         util.fmt(baseline), weight, util.escape_xml(plan.text))
@@ -4547,6 +4568,11 @@ function M.to_scene(figure)
         labelalpha = contour.labelalpha or 1,
         label_halo_width = contour.label_halo_width or 2.5,
         label_halo_alpha = contour.label_halo_alpha or 1,
+        label_backgroundcolor = contour.label_backgroundcolor,
+        label_backgroundalpha = contour.label_backgroundalpha or 1,
+        label_backgroundpad = contour.label_backgroundpad or 2,
+        label_backgroundedgecolor = contour.label_backgroundedgecolor,
+        label_backgroundedgewidth = contour.label_backgroundedgewidth or 0,
         label_colors = contour.label_colors and
           copy_array(contour.label_colors) or nil,
         labelalphas = contour.labelalphas and

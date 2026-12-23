@@ -304,6 +304,11 @@ local POLAR_CONTOUR_OPTIONS = {
   labelalpha = true,
   label_halo_width = true,
   label_halo_alpha = true,
+  label_backgroundcolor = true,
+  label_backgroundalpha = true,
+  label_backgroundpad = true,
+  label_backgroundedgecolor = true,
+  label_backgroundedgewidth = true,
   label_colors = true,
   labelalphas = true,
   label_halo_colors = true,
@@ -4319,6 +4324,33 @@ function Figure:polar_contour(values, opts)
     label_halo_color = util.check_color(opts.label_halo_color,
       "polar contour label_halo_color")
   end
+  local label_backgroundcolor
+  if opts.label_backgroundcolor ~= nil then
+    label_backgroundcolor = util.check_color(opts.label_backgroundcolor,
+      "polar contour label_backgroundcolor")
+  end
+  local label_backgroundalpha = 1
+  if opts.label_backgroundalpha ~= nil then
+    label_backgroundalpha = util.check_alpha(opts.label_backgroundalpha,
+      "polar contour label_backgroundalpha")
+  end
+  local label_backgroundpad = 2
+  if opts.label_backgroundpad ~= nil then
+    label_backgroundpad = util.check_number(opts.label_backgroundpad,
+      "polar contour label_backgroundpad", 0)
+  end
+  local label_backgroundedgecolor
+  if opts.label_backgroundedgecolor ~= nil then
+    label_backgroundedgecolor = util.check_color(
+      opts.label_backgroundedgecolor,
+      "polar contour label_backgroundedgecolor")
+  end
+  local label_backgroundedgewidth = 0
+  if opts.label_backgroundedgewidth ~= nil then
+    label_backgroundedgewidth = util.check_number(
+      opts.label_backgroundedgewidth,
+      "polar contour label_backgroundedgewidth", 0)
+  end
   local labelalpha = 1
   if opts.labelalpha ~= nil then
     labelalpha = util.check_alpha(opts.labelalpha,
@@ -4379,6 +4411,11 @@ function Figure:polar_contour(values, opts)
     labelalpha = labelalpha,
     label_halo_width = label_halo_width,
     label_halo_alpha = label_halo_alpha,
+    label_backgroundcolor = label_backgroundcolor,
+    label_backgroundalpha = label_backgroundalpha,
+    label_backgroundpad = label_backgroundpad,
+    label_backgroundedgecolor = label_backgroundedgecolor,
+    label_backgroundedgewidth = label_backgroundedgewidth,
     label_colors = label_colors,
     labelalphas = label_alphas,
     label_halo_colors = label_halo_colors,
