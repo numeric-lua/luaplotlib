@@ -459,11 +459,17 @@ line/scatter/bar/error-bar series.
 | `label_backgroundpad` | number ≥ 0 | `2` |
 | `label_backgroundedgecolor` | color string | no outline |
 | `label_backgroundedgewidth` | number ≥ 0 | `0` |
+| `label_backgroundedgealpha` | number in [0, 1] | `1` |
+| `label_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `label_backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `label_backgroundcolors` | one background color per level | `label_backgroundcolor` |
 | `label_backgroundalphas` | one opacity per level | `label_backgroundalpha` |
 | `label_backgroundpads` | one padding per level | `label_backgroundpad` |
 | `label_backgroundedgecolors` | one outline color per level | `label_backgroundedgecolor` |
 | `label_backgroundedgewidths` | one outline width per level | `label_backgroundedgewidth` |
+| `label_backgroundedgealphas` | one outline opacity per level | `label_backgroundedgealpha` |
+| `label_backgroundlinestyles` | one outline style per level | `label_backgroundlinestyle` |
+| `label_backgroundlinejoins` | one outline join per level | `label_backgroundlinejoin` |
 | `label` | string | no legend entry |
 | `vmin` / `vmax` | finite number | matrix minimum / maximum |
 | `rmin` / `rmax` | number ≥ 0 / number > `rmin` | `0` / configured `rmax`, else `rows` |
@@ -478,8 +484,9 @@ style and format them; their plural array forms apply one value per level.
 `label_backgroundedgecolor`, and `label_backgroundedgewidth` add rotated
 backing boxes behind polar contour labels; their plural forms
 `label_backgroundcolors`, `label_backgroundalphas`, `label_backgroundpads`,
-`label_backgroundedgecolors`, and `label_backgroundedgewidths` apply one value
-per level. `colors`/`alphas` apply one value per contour level. Each
+`label_backgroundedgecolors`, `label_backgroundedgewidths`,
+`label_backgroundedgealphas`, `label_backgroundlinestyles`, and
+`label_backgroundlinejoins` apply one value per level. `colors`/`alphas` apply one value per contour level. Each
 label is rotated to the local tangent (kept upright), pulled inside the circular
 clip, and placed on the farthest segment that does not collide with earlier
 labels, radial tick labels, or annotations. If every candidate would overlap,

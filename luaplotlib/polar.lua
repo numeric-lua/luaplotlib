@@ -1851,8 +1851,29 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
         local height = fontsize
         local border = ""
         if background_edge_width > 0 and background_edge ~= nil then
-          border = string.format(' stroke="%s" stroke-width="%s"',
-            background_edge, util.fmt(background_edge_width))
+          local edge_alpha = contour.label_backgroundedgealphas and
+            contour.label_backgroundedgealphas[level_index] or
+            contour.label_backgroundedgealpha or 1
+          local edge_opacity = edge_alpha < 1 and
+            string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+          local bg_style = contour.label_backgroundlinestyles and
+            contour.label_backgroundlinestyles[level_index] or
+            contour.label_backgroundlinestyle or "solid"
+          local bg_dash = ""
+          if bg_style == "dashed" then
+            bg_dash = ' stroke-dasharray="6 4"'
+          elseif bg_style == "dotted" then
+            bg_dash = ' stroke-dasharray="2 3"'
+          end
+          local bg_join_style = contour.label_backgroundlinejoins and
+            contour.label_backgroundlinejoins[level_index] or
+            contour.label_backgroundlinejoin
+          local bg_join = bg_join_style ~= nil and
+            bg_join_style ~= "miter" and
+            string.format(' stroke-linejoin="%s"', bg_join_style) or ""
+          border = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+            background_edge, util.fmt(background_edge_width), edge_opacity,
+            bg_dash, bg_join)
         end
         buf[#buf + 1] = string.format(
           '    <rect class="polar-contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="2" fill="%s" fill-opacity="%s"%s transform="rotate(%s %s %s)"/>',
@@ -4594,6 +4615,17 @@ function M.to_scene(figure)
           copy_array(contour.label_backgroundedgecolors) or nil,
         label_backgroundedgewidths = contour.label_backgroundedgewidths and
           copy_array(contour.label_backgroundedgewidths) or nil,
+        label_backgroundedgealpha = contour.label_backgroundedgealpha or 1,
+        label_backgroundlinestyle =
+          contour.label_backgroundlinestyle or "solid",
+        label_backgroundlinejoin =
+          contour.label_backgroundlinejoin or "miter",
+        label_backgroundedgealphas = contour.label_backgroundedgealphas and
+          copy_array(contour.label_backgroundedgealphas) or nil,
+        label_backgroundlinestyles = contour.label_backgroundlinestyles and
+          copy_array(contour.label_backgroundlinestyles) or nil,
+        label_backgroundlinejoins = contour.label_backgroundlinejoins and
+          copy_array(contour.label_backgroundlinejoins) or nil,
         label_colors = contour.label_colors and
           copy_array(contour.label_colors) or nil,
         labelalphas = contour.labelalphas and

@@ -255,6 +255,9 @@
 - `fig:polar_contour` accepts per-level `label_backgroundcolors`,
   `label_backgroundalphas`, `label_backgroundpads`,
   `label_backgroundedgecolors`, and `label_backgroundedgewidths`.
+- `fig:polar_contour` accepts `label_backgroundlinestyle`/`linestyles`,
+  `label_backgroundlinejoin`/`linejoins`, and
+  `label_backgroundedgealpha`/`edgealphas`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

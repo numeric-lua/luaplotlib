@@ -309,11 +309,17 @@ local POLAR_CONTOUR_OPTIONS = {
   label_backgroundpad = true,
   label_backgroundedgecolor = true,
   label_backgroundedgewidth = true,
+  label_backgroundedgealpha = true,
+  label_backgroundlinestyle = true,
+  label_backgroundlinejoin = true,
   label_backgroundcolors = true,
   label_backgroundalphas = true,
   label_backgroundpads = true,
   label_backgroundedgecolors = true,
   label_backgroundedgewidths = true,
+  label_backgroundedgealphas = true,
+  label_backgroundlinestyles = true,
+  label_backgroundlinejoins = true,
   label_colors = true,
   labelalphas = true,
   label_halo_colors = true,
@@ -4356,6 +4362,24 @@ function Figure:polar_contour(values, opts)
       opts.label_backgroundedgewidth,
       "polar contour label_backgroundedgewidth", 0)
   end
+  local label_backgroundedgealpha = 1
+  if opts.label_backgroundedgealpha ~= nil then
+    label_backgroundedgealpha = util.check_alpha(
+      opts.label_backgroundedgealpha,
+      "polar contour label_backgroundedgealpha")
+  end
+  local label_backgroundlinestyle = opts.label_backgroundlinestyle or "solid"
+  if label_backgroundlinestyle ~= "solid" and
+      label_backgroundlinestyle ~= "dashed" and
+      label_backgroundlinestyle ~= "dotted" then
+    fail("polar contour label_backgroundlinestyle must be solid, dashed, or dotted")
+  end
+  local label_backgroundlinejoin = opts.label_backgroundlinejoin or "miter"
+  if label_backgroundlinejoin ~= "miter" and
+      label_backgroundlinejoin ~= "round" and
+      label_backgroundlinejoin ~= "bevel" then
+    fail("polar contour label_backgroundlinejoin must be miter, round, or bevel")
+  end
   local labelalpha = 1
   if opts.labelalpha ~= nil then
     labelalpha = util.check_alpha(opts.labelalpha,
@@ -4409,6 +4433,25 @@ function Figure:polar_contour(values, opts)
   local label_backgroundedgewidths = label_array(
     opts.label_backgroundedgewidths, "label_backgroundedgewidths",
     function(value, name) return util.check_number(value, name, 0) end)
+  local label_backgroundedgealphas = label_array(
+    opts.label_backgroundedgealphas, "label_backgroundedgealphas",
+    util.check_alpha)
+  local label_backgroundlinestyles = label_array(
+    opts.label_backgroundlinestyles, "label_backgroundlinestyles",
+    function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
+      end
+      return value
+    end)
+  local label_backgroundlinejoins = label_array(
+    opts.label_backgroundlinejoins, "label_backgroundlinejoins",
+    function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
   local state = ensure_polar_state(self)
   state.contours[#state.contours + 1] = {
     kind = "contour",
@@ -4440,6 +4483,12 @@ function Figure:polar_contour(values, opts)
     label_backgroundpads = label_backgroundpads,
     label_backgroundedgecolors = label_backgroundedgecolors,
     label_backgroundedgewidths = label_backgroundedgewidths,
+    label_backgroundedgealpha = label_backgroundedgealpha,
+    label_backgroundlinestyle = label_backgroundlinestyle,
+    label_backgroundlinejoin = label_backgroundlinejoin,
+    label_backgroundedgealphas = label_backgroundedgealphas,
+    label_backgroundlinestyles = label_backgroundlinestyles,
+    label_backgroundlinejoins = label_backgroundlinejoins,
     label_colors = label_colors,
     labelalphas = label_alphas,
     label_halo_colors = label_halo_colors,

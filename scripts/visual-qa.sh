@@ -106,10 +106,12 @@ grep -q 'class="polar-contour-line"[^>]*stroke-dasharray="1.5 3"' "$CONTOUR" ||
   fail "$CONTOUR should draw dotted contour levels"
 grep -q 'class="polar-contour-line"[^>]*stroke-linecap="butt" stroke-linejoin="bevel"' "$CONTOUR" ||
   fail "$CONTOUR should style contour caps and joins"
-grep -q 'class="polar-contour-label-background"[^>]*fill="#ffffff" fill-opacity="0.75" stroke="#111111" stroke-width="1.5" transform="rotate(' "$CONTOUR" ||
+grep -q 'class="polar-contour-label-background"[^>]*fill="#ffffff" fill-opacity="0.75" stroke="#111111" stroke-width="1.5"' "$CONTOUR" ||
   fail "$CONTOUR should back polar contour labels"
 grep -q 'class="polar-contour-label-background"[^>]*fill="#fef3c7" fill-opacity="0.6" stroke="#b45309" stroke-width="1"' "$CONTOUR" ||
   fail "$CONTOUR should vary polar contour label backgrounds per level"
+grep -q 'class="polar-contour-label-background"[^>]*stroke-opacity="0.6" stroke-dasharray="2 3" stroke-linejoin="bevel"' "$CONTOUR" ||
+  fail "$CONTOUR should vary polar contour label outline styles"
 grep -q 'class="polar-contour-line"[^>]*stroke-linecap="square" stroke-linejoin="bevel"' "$CONTOUR" ||
   fail "$CONTOUR should vary contour caps and joins per level"[ "$rotated_count" -eq "$label_count" ] ||
   fail "$CONTOUR has $label_count contour labels but only $rotated_count are rotated"
