@@ -96,6 +96,7 @@ Draw a connected line series.
 | `markeredgealphas` | one outline opacity per point | `markeredgealpha` |
 | `markerfillalpha` | number in [0, 1] | `alpha` |
 | `markerfillalphas` | one fill opacity per point | `markerfillalpha` |
+| `linealpha` | number in [0, 1] | `alpha` |
 | `alpha` | number in [0, 1] | `1` |
 
 `markevery` decimates markers without dropping line vertices. An integer draws
@@ -296,8 +297,8 @@ the same length. Options are `color`, `label`, `linewidth`, `linestyle`,
 `marker`, `markers`, `markersize`, `markerangle`, `markerangles`,
 `markeredgecolor`, `markeredgecolors`, `markeredgewidth`,
 `markeredgewidths`, `markeredgejoin`, `markeredgejoins`,
-`markeredgelinestyle`, `markeredgelinestyles`, and `alpha`, with the same
-validation as `plot`.
+`markeredgelinestyle`, `markeredgelinestyles`, `linealpha`, and `alpha`, with
+the same validation as `plot`.
 `degrees = true` (or `theta_unit = "degrees"`) interprets the theta values as
 degrees and converts them to radians immediately; the two options cannot be
 combined. Per-point `markers`, `markersize`, `markeredgecolors`,
@@ -536,6 +537,7 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `markerfillalpha` | number in [0, 1] | `alpha` |
 | `markerfillalphas` | per-point fill opacity | `markerfillalpha` |
 | `markerangles` | per-point marker rotations, degrees | `0` |
+| `linealpha` | number in [0, 1] | `alpha` |
 | `alpha` | number in [0, 1] | `1` |
 | `capsize` | number ≥ 0 or per-point array | `4` |
 | `elinewidth` | number ≥ 0 or per-point array | `1` |
@@ -801,6 +803,7 @@ upper sides.
 | `markerfillalpha` | number in [0, 1] | `alpha` |
 | `markerfillalphas` | per-point fill opacity | `markerfillalpha` |
 | `markerangles` | per-point marker rotations, degrees | `0` |
+| `linealpha` | number in [0, 1] | `alpha` |
 | `alpha` | number in [0, 1] | `1` |
 | `capsize` | number ≥ 0 or per-point array, in SVG user units | `4` |
 | `elinewidth` | number ≥ 0 or per-point array | `1` |
@@ -1282,6 +1285,7 @@ Stem plot with vertical lines and markers at each point.
 | `linewidth` | number ≥ 0 or one value per point | `1.5` |
 | `color` | color string | next palette color |
 | `colors` | per-point colors | `color` |
+| `linealpha` | number in [0, 1] | `alpha` |
 | `alpha` | number or per-point array in [0, 1] | `1` |
 | `showbaseline` | boolean | `false` |
 | `baselinecolor` | color string | `#555555` |

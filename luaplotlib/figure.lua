@@ -35,6 +35,7 @@ local PLOT_OPTIONS = {
   markerfillalphas = true,
   markeredgealpha = true,
   markeredgealphas = true,
+  linealpha = true,
   alpha = true,
 }
 
@@ -56,6 +57,7 @@ local POLAR_LINE_OPTIONS = {
   markeredgejoins = true,
   markeredgelinestyle = true,
   markeredgelinestyles = true,
+  linealpha = true,
   alpha = true,
   degrees = true,
   theta_unit = true,
@@ -183,6 +185,7 @@ local POLAR_ERRORBAR_OPTIONS = {
   markerfillalpha = true,
   markerfillalphas = true,
   markerangles = true,
+  linealpha = true,
   alpha = true,
   capsize = true,
   elinewidth = true,
@@ -609,6 +612,7 @@ local STEM_OPTIONS = {
   markers = true,
   base = true,
   orientation = true,
+  linealpha = true,
   alpha = true,
   showbaseline = true,
   baselinecolor = true,
@@ -1119,6 +1123,7 @@ local ERRORBAR_OPTIONS = {
   markerfillalpha = true,
   markerfillalphas = true,
   markerangles = true,
+  linealpha = true,
   alpha = true,
   capsize = true,
   elinewidth = true,
@@ -2047,6 +2052,9 @@ function Figure:plot(x, y, opts)
   local markeredgelinestyles = checked_marker_linestyles(
     opts.markeredgelinestyles, #xv, "plot", "markeredgelinestyles")
   local style = checked_style(self, opts, "plot")
+  if opts.linealpha ~= nil then
+    style.linealpha = util.check_alpha(opts.linealpha, "plot linealpha")
+  end
   style.linewidth = linewidth
   style.linestyle = linestyle
   style.marker = marker
@@ -2593,6 +2601,9 @@ function Figure:polar(theta, r, opts)
   local markeredgelinestyles = checked_marker_linestyles(
     opts.markeredgelinestyles, #tv, "polar", "markeredgelinestyles")
   local style = checked_style(self, opts, "polar")
+  if opts.linealpha ~= nil then
+    style.linealpha = util.check_alpha(opts.linealpha, "polar linealpha")
+  end
   style.linewidth = linewidth
   style.linestyle = linestyle
   style.marker = marker
@@ -3458,6 +3469,10 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
       "polar errorbar caplinewidth", 0)
   end
   local style = checked_style(self, style_opts, "polar errorbar")
+  if opts.linealpha ~= nil then
+    style.linealpha = util.check_alpha(opts.linealpha,
+      "polar errorbar linealpha")
+  end
   style.linewidth = linewidth
   style.linestyle = linestyle
   style.marker = marker
@@ -7946,6 +7961,9 @@ function Figure:stem(x, y, opts)
       "stem baselinealpha")
   end
   local style = checked_style(self, style_opts, "stem")
+  if opts.linealpha ~= nil then
+    style.linealpha = util.check_alpha(opts.linealpha, "stem linealpha")
+  end
   style.linewidth = linewidth
   style.linewidths = linewidths
   style.linestyle = linestyle
@@ -11652,6 +11670,9 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
     style_opts.markeredgecolor = markeredgecolors[1]
   end
   local style = checked_style(self, style_opts, "errorbar")
+  if opts.linealpha ~= nil then
+    style.linealpha = util.check_alpha(opts.linealpha, "errorbar linealpha")
+  end
   style.linewidth = linewidth
   style.linestyle = linestyle
   style.marker = marker

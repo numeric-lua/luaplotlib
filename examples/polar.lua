@@ -40,7 +40,9 @@ for i = 1, 181 do
 end
 
 local fig = plt.figure({ width = 620, height = 620, dpi = 100 })
-fig:polar(theta, radius, { label = "3 + sin(4*theta)", linewidth = 2.5 })
+fig:polar(theta, radius, {
+  label = "3 + sin(4*theta)", linewidth = 2.5, linealpha = 0.55,
+})
 
 local mark_theta, mark_radius = {}, {}
 for i = 1, 8 do

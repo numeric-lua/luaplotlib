@@ -40,6 +40,8 @@ done
 POLAR_BASIC=examples/output/polar.svg
 grep -q 'class="marker"[^>]*stroke="#7c2d12" stroke-width="1"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should style marker outlines"
+grep -q 'class="polar-line"[^>]*stroke-opacity="0.55"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should fade its line independently"
 grep -q '<polygon class="marker"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should vary marker shapes"
 grep -q 'rotate(30 ' "$POLAR_BASIC" ||
@@ -870,6 +872,8 @@ grep -q 'class="marker"[^>]*fill-opacity="0.55"' "$LINE" ||
   fail "$LINE should fade marker fills"
 grep -q 'class="marker"[^>]*stroke-opacity="0.65"' "$LINE" ||
   fail "$LINE should fade marker outlines"
+grep -q 'class="line"[^>]*stroke-opacity="0.55"' "$LINE" ||
+  fail "$LINE should fade its line independently"
 grep -q 'class="marker"[^>]*stroke-linejoin="round"' "$LINE" ||
   fail "$LINE should join plot markers"
 grep -q 'class="marker"[^>]*stroke-dasharray="6 4"' "$LINE" ||
@@ -1452,6 +1456,8 @@ printf '%s\n' "$errorbar_marker" | grep -q 'stroke="#1f77b4"' ||
   fail "$ERRORBAR markers should have a blue edge"
 grep -q 'class="marker"[^>]*stroke-opacity="0.4"' "$ERRORBAR" ||
   fail "$ERRORBAR should fade marker outlines"
+grep -q 'class="line"[^>]*stroke-opacity="0.45"' "$ERRORBAR" ||
+  fail "$ERRORBAR should fade its line independently"
 grep -q 'class="marker"[^>]*fill-opacity="0.3"' "$ERRORBAR" ||
   fail "$ERRORBAR should fade marker fills"
 errorbar_sizes=$(grep -o 'class="marker"[^>]*r="[^"]*"' "$ERRORBAR" |
@@ -1720,7 +1726,7 @@ stem_colors=$(grep -o 'class="stem-line"[^>]*stroke="#[0-9a-f]*"' "$STEM" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$stem_colors" -ge 8 ] ||
   fail "$STEM should vary stem line colors"
-grep -q 'class="stem-line"[^>]*stroke-opacity="0.4"' "$STEM" ||
+grep -q 'class="stem-line"[^>]*stroke-opacity="0.35"' "$STEM" ||
   fail "$STEM should fade its first stem"
 stem_marker_shapes=$(grep -o '<\(circle\|rect\|polygon\) class="stem-marker"' "$STEM" |
   sort -u | wc -l | tr -d ' ')

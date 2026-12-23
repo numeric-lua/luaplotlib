@@ -38,7 +38,7 @@ end
 
 local fig = plt.figure({ width = 800, height = 500 })
 fig:stem(x, y, {
-  base = 0.5,
+  base = 0.5, linealpha = 0.35,
   showbaseline = true, baselinecolor = "#0f766e",
   baselinelinewidth = 2, baselinelinestyle = "dotted",
   baselinealpha = 0.7,

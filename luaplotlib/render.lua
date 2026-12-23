@@ -2955,9 +2955,11 @@ local function render_stem(series, map_x, map_y, geom, buf)
   local dash = ""
   if style.linestyle == "dashed" then dash = ' stroke-dasharray="6 4"'
   elseif style.linestyle == "dotted" then dash = ' stroke-dasharray="1.5 3"' end
+  local line_alpha = style.linealpha or style.alpha
   local line_opacity = ""
-  if style.alpha < 1 then
-    line_opacity = string.format(' stroke-opacity="%s"', util.fmt(style.alpha))
+  if line_alpha < 1 then
+    line_opacity = string.format(' stroke-opacity="%s"',
+      util.fmt(line_alpha))
   end
   local marker_opacity = ""
   local marker_outline = ""
@@ -3006,8 +3008,9 @@ local function render_stem(series, map_x, map_y, geom, buf)
     local point_dash = ""
     if linestyle == "dashed" then point_dash = ' stroke-dasharray="6 4"'
     elseif linestyle == "dotted" then point_dash = ' stroke-dasharray="1.5 3"' end
-    local line_opacity = alpha < 1 and
-      string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
+    local point_line_alpha = style.linealpha or alpha
+    local line_opacity = point_line_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(point_line_alpha)) or ""
     local value = horizontal and map_x(series.y[i]) or map_y(series.y[i])
     local position = horizontal and map_y(series.x[i]) or map_x(series.x[i])
     if linestyle ~= "none" then

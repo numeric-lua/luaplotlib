@@ -262,6 +262,8 @@
   `fig:polar_contour` accepts `label_backgroundcorner`/`corners`.
 - `fig:ecdf` accepts `linealpha`, `markeredgejoin`/`markeredgejoins`, and
   `markeredgelinestyle`/`markeredgelinestyles`.
+- `fig:plot`/`fig:polar`/`fig:errorbar`/`fig:polar_errorbar`/`fig:stem`
+  accept `linealpha` independent from marker opacity.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

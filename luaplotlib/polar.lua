@@ -505,9 +505,10 @@ end
 
 local function render_line(series, figure, cfg, geom, buf)
   local style = series.style
+  local line_alpha = style.linealpha or style.alpha
   local opacity = ""
-  if style.alpha < 1 then
-    opacity = string.format(' stroke-opacity="%s"', util.fmt(style.alpha))
+  if line_alpha < 1 then
+    opacity = string.format(' stroke-opacity="%s"', util.fmt(line_alpha))
   end
   local dash = ""
   if style.linestyle == "dashed" then
@@ -1926,9 +1927,10 @@ local function render_errorbar(series, figure, cfg, geom, buf)
   local base_cap = style.capsize or 4
   local base_width = style.elinewidth or 1
   local base_color = style.ecolor or style.color
+  local line_alpha = style.linealpha or style.alpha
   local opacity = ""
-  if style.alpha < 1 then
-    opacity = string.format(' stroke-opacity="%s"', util.fmt(style.alpha))
+  if line_alpha < 1 then
+    opacity = string.format(' stroke-opacity="%s"', util.fmt(line_alpha))
   end
   local error_dash = ""
   if style.elinestyle == "dashed" then
