@@ -139,6 +139,8 @@ grep -q 'class="polar-bar"[^>]*stroke-linejoin="round"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should round polar bar line joins"
 grep -q 'class="polar-bar"[^>]*stroke-linecap="round"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should round polar bar line caps"
+grep -q 'class="polar-bar"[^>]*stroke-opacity="0.55"' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should apply polar bar line alpha"
 polar_bar_edges=$(grep -o 'class="polar-bar"[^>]*stroke="[^"]*"' "$POLAR_BARS" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_bar_edges" -ge 3 ] ||
@@ -648,7 +650,10 @@ do
 grep -q 'class="bar"[^>]*stroke-linejoin="bevel"' examples/output/bar-linewidth.svg ||
   fail "bar-linewidth should vary bar line joins"
 grep -q 'class="bar"[^>]*stroke-linecap="square"' examples/output/bar-linewidth.svg ||
-  fail "bar-linewidth should vary bar line caps"  grep -q 'class="background"' "$svg" || fail "$svg has no figure background"
+  fail "bar-linewidth should vary bar line caps"
+grep -q 'class="bar"[^>]*stroke-opacity="0.2"' examples/output/bar-linewidth.svg ||
+  fail "bar-linewidth should vary bar line alpha"
+  grep -q 'class="background"' "$svg" || fail "$svg has no figure background"
   if grep -q 'data-polar="true"' "$svg"; then
     fail "$svg unexpectedly contains polar output"
   fi
@@ -2187,6 +2192,8 @@ stack_hatches=$(grep -o 'class="fill-between"[^>]*fill="url(#hatch-' "$STACK_BAS
 BARH_HATCH=examples/output/barh-hatch.svg
 grep -q 'class="barh"[^>]*stroke-opacity="0.65"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should apply scalar barh edge alpha"
+grep -q 'class="barh"[^>]*stroke-opacity="0.75"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should vary barh line alpha"
 grep -q 'class="barh"[^>]*stroke-linejoin="bevel"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should vary barh line joins"
 grep -q 'class="barh"[^>]*stroke-linecap="square"' "$BARH_HATCH" ||

@@ -364,7 +364,8 @@ accept outlines through `valuebackgroundedgecolor`,
 value-box dashes use `valuebackgroundlinestyle`/`valuebackgroundlinestyles`
 and joins use `valuebackgroundlinejoin`/`valuebackgroundlinejoins`.
 `linestyle`/`linestyles`, `linejoin`/`linejoins`,
-`linecap`/`linecaps`, `edgealpha`, and `edgealphas` vary outlines per bar. Scenes export the
+`linecap`/`linecaps`, `linealpha`/`linealphas`, `edgealpha`, and `edgealphas`
+vary outlines per bar. Scenes export the
 resolved style and label options. `degrees`/`theta_unit` are accepted as in `fig:polar`.
 
 ### `fig:polar_heatmap(values, opts)` / `fig:polar_pcolormesh(values, opts)`
@@ -743,7 +744,8 @@ anchored at its y coordinate instead of its center. The series exposes `data-ali
 `lefts`, `align`, `xerr_lower`, `xerr_upper`, `ecolors`, `elinewidths`,
 `capsizes`, `erroralphas`, `errorevery`, `elinestyle`, and `errorcapstyle`.
 Per-bar `hatches`, `linestyle`/`linestyles`, `linejoin`/`linejoins`,
-`linecap`/`linecaps`, `alphas`, `edgealpha`, `edgealphas`, `elinestyles`,
+`linecap`/`linecaps`, `linealpha`/`linealphas`, `alphas`, `edgealpha`,
+`edgealphas`, `elinestyles`,
 `errorcapstyles`, and `valuecolors` mirror the `bar` options and are exported
 through the series style.
 
@@ -1694,6 +1696,8 @@ fig:bar({ "Q1", "Q2" }, {
 | `alphas` | per-bar fill opacity in [0, 1] | `alpha` |
 | `edgealpha` | number in [0, 1] | fill opacity |
 | `edgealphas` | per-bar outline opacity in [0, 1] | `edgealpha` or fill opacity |
+| `linealpha` | number in [0, 1] | `edgealpha` |
+| `linealphas` | per-bar outline opacity in [0, 1] | `linealpha` |
 | `yerr` | error specification (see below) | no error bars |
 | `ecolor` | color string or one per bar | series fill color |
 | `elinewidth` | number ≥ 0 or one per bar | `1` |

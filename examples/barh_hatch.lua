@@ -31,6 +31,7 @@ fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   linestyle = "dashed",
   alphas = { 0.5, 0.65, 0.8, 0.95 },
   edgealpha = 0.65,
+  linealpha = 0.4, linealphas = { 0.55, 0.65, 0.75, 0.85 },
   linejoin = "miter",
   linejoins = { "round", "bevel", "round", "bevel" },
   linecap = "round",

@@ -679,8 +679,11 @@ local function render_bar(series, figure, cfg, geom, buf)
         string.format(' fill-opacity="%s"', util.fmt(bar_alpha)) or ""
       local edge_alpha = style.edgealphas and style.edgealphas[index] or
         style.edgealpha or bar_alpha
-      local stroke_opacity = edge_alpha < 1 and
-        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+      local line_alpha = style.linealphas and style.linealphas[index] or
+        style.linealpha
+      local stroke_alpha = line_alpha ~= nil and line_alpha or edge_alpha
+      local stroke_opacity = stroke_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(stroke_alpha)) or ""
       local bar_style = style.linestyles and style.linestyles[index] or
         style.linestyle
       local dash = ""
@@ -3817,6 +3820,8 @@ local function copy_style(style)
     linecap = style.linecap,
     linejoins = style.linejoins and copy_array(style.linejoins) or nil,
     linecaps = style.linecaps and copy_array(style.linecaps) or nil,
+    linealpha = style.linealpha,
+    linealphas = style.linealphas and copy_array(style.linealphas) or nil,
     edgealphas = style.edgealphas and copy_array(style.edgealphas) or nil,
     edgealpha = style.edgealpha,
     edgejoin = style.edgejoin,

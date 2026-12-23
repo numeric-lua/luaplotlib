@@ -35,6 +35,7 @@ fig:bar({ "Q1", "Q2", "Q3", "Q4" }, {
   grouped = true,
   linejoin = "miter",
   linejoins = { "round", "bevel", "round", "bevel" },
+  linealpha = 0.4, linealphas = { 0.2, 0.5, 0.8, 0.6 },
   linecap = "round",
   linecaps = { "round", "butt", "square", "round" },
 })

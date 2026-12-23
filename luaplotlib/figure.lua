@@ -97,6 +97,8 @@ local POLAR_BAR_OPTIONS = {
   linecaps = true,
   edgealpha = true,
   edgealphas = true,
+  linealpha = true,
+  linealphas = true,
   show_values = true,
   valuecolor = true,
   valuecolors = true,
@@ -477,6 +479,8 @@ local BAR_OPTIONS = {
   alphas = true,
   edgealpha = true,
   edgealphas = true,
+  linealpha = true,
+  linealphas = true,
   yerr = true,
   ecolor = true,
   elinewidth = true,
@@ -807,6 +811,8 @@ local BARH_OPTIONS = {
   alphas = true,
   edgealpha = true,
   edgealphas = true,
+  linealpha = true,
+  linealphas = true,
   alpha = true,
   edgecolor = true,
   edgecolors = true,
@@ -2873,6 +2879,21 @@ function Figure:polar_bar(theta, r, opts)
   if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
     fail("polar bar linecap must be round, butt, or square")
   end
+  local linealpha
+  if opts.linealpha ~= nil then
+    linealpha = util.check_alpha(opts.linealpha, "polar bar linealpha")
+  end
+  local linealphas
+  if opts.linealphas ~= nil then
+    if type(opts.linealphas) ~= "table" or #opts.linealphas ~= #tv then
+      fail("polar bar linealphas must have one entry per bar")
+    end
+    linealphas = {}
+    for index = 1, #opts.linealphas do
+      linealphas[index] = util.check_alpha(opts.linealphas[index],
+        "polar bar linealphas[" .. index .. "]")
+    end
+  end
   local linecaps
   if opts.linecaps ~= nil then
     if type(opts.linecaps) ~= "table" or #opts.linecaps ~= #tv then
@@ -2933,6 +2954,8 @@ function Figure:polar_bar(theta, r, opts)
   style.linejoins = linejoins
   style.linecap = linecap
   style.linecaps = linecaps
+  style.linealpha = linealpha
+  style.linealphas = linealphas
   style.edgealphas = edgealphas
   style.edgealpha = edgealpha
 
@@ -6381,6 +6404,12 @@ function Figure:bar(labels_or_x, values, opts, ...)
   if opts.edgealpha ~= nil then
     bar_edgealpha = util.check_alpha(opts.edgealpha, "bar edgealpha")
   end
+  local bar_linealpha
+  if opts.linealpha ~= nil then
+    bar_linealpha = util.check_alpha(opts.linealpha, "bar linealpha")
+  end
+  local bar_linealphas_series = parse_per_bar(opts.linealphas,
+    "bar linealphas", util.check_alpha)
   local bar_valuecolors_series = parse_per_bar(opts.valuecolors,
     "bar valuecolors", util.check_color)
   local bar_valuehalocolors_series = parse_per_bar(opts.valuehalocolors,
@@ -6818,6 +6847,12 @@ function Figure:bar(labels_or_x, values, opts, ...)
     end
     if bar_edgealpha ~= nil then
       style.edgealpha = bar_edgealpha
+    end
+    if bar_linealpha ~= nil then
+      style.linealpha = bar_linealpha
+    end
+    if bar_linealphas_series ~= nil then
+      style.linealphas = bar_linealphas_series[i]
     end
     style.linejoin = bar_linejoin
     if bar_linejoins_series ~= nil then
@@ -9299,6 +9334,12 @@ function Figure:barh(labels_or_y, values, opts)
   if opts.edgealpha ~= nil then
     barh_edgealpha = util.check_alpha(opts.edgealpha, "barh edgealpha")
   end
+  local barh_linealpha
+  if opts.linealpha ~= nil then
+    barh_linealpha = util.check_alpha(opts.linealpha, "barh linealpha")
+  end
+  local barh_linealphas = per_bar(opts.linealphas, "barh linealphas",
+    util.check_alpha)
   local barh_valuecolors = per_bar(opts.valuecolors, "barh valuecolors",
     util.check_color)
   local barh_valuehalocolors = per_bar(opts.valuehalocolors,
@@ -9377,6 +9418,8 @@ function Figure:barh(labels_or_y, values, opts)
       linecap = barh_linecap, linecaps = barh_linecaps,
       edgealpha = barh_edgealpha,
       edgealphas = barh_edgealphas,
+      linealpha = barh_linealpha,
+      linealphas = barh_linealphas,
       valuecolors = barh_valuecolors,
       valuehalocolor = valuehalocolor,
       valuehalowidth = valuehalowidth,

@@ -374,6 +374,7 @@ local test_files = {
   "test_boxplot_meanline_styles.lua",
   "test_violin_meanline_styles.lua",
   "test_boxplot_component_joins_caps.lua",
+  "test_bar_linealpha.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

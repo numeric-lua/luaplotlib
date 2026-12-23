@@ -36,7 +36,7 @@ end
 local sectors = 12
 local theta, radius, colors = {}, {}, {}
 local edge_colors, line_widths, alphas = {}, {}, {}
-local line_styles, edge_alphas, value_colors = {}, {}, {}
+local line_styles, edge_alphas, line_alphas, value_colors = {}, {}, {}, {}
 local value_rotations, value_bg_colors, value_bg_alphas = {}, {}, {}
 local value_bg_pads, value_bg_corners = {}, {}
 local value_bg_edges, value_bg_edge_widths, value_bg_edge_alphas = {}, {}, {}
@@ -53,6 +53,7 @@ for i = 1, sectors do
   alphas[i] = 0.65 + 0.35 * ((i - 1) % 4) / 3
   line_styles[i] = ({ "solid", "dashed", "dotted" })[(i - 1) % 3 + 1]
   edge_alphas[i] = 0.55 + 0.45 * ((i - 1) % 3) / 2
+  line_alphas[i] = edge_alphas[i]
   value_colors[i] = "#1f2937"
   value_rotations[i] = ((i - 1) % 5 - 2) * 5
   value_bg_colors[i] = bg_palette[(i - 1) % #bg_palette + 1]
@@ -75,7 +76,8 @@ fig:polar_bar(theta, radius, {
   edgecolors = edge_colors,
   linewidth = line_widths,
   linestyle = "dashed", linestyles = line_styles,
-  linejoin = "round", linecap = "round",
+  linejoin = "round", linecap = "round", linealpha = 0.55,
+  linealphas = line_alphas,
   edgealpha = 0.9, edgealphas = edge_alphas,
   alpha = alphas,
   show_values = true,
