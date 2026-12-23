@@ -108,6 +108,8 @@ grep -q 'class="polar-contour-line"[^>]*stroke-linecap="butt" stroke-linejoin="b
   fail "$CONTOUR should style contour caps and joins"
 grep -q 'class="polar-contour-label-background"[^>]*fill="#ffffff" fill-opacity="0.75" stroke="#111111" stroke-width="1.5" transform="rotate(' "$CONTOUR" ||
   fail "$CONTOUR should back polar contour labels"
+grep -q 'class="polar-contour-label-background"[^>]*fill="#fef3c7" fill-opacity="0.6" stroke="#b45309" stroke-width="1"' "$CONTOUR" ||
+  fail "$CONTOUR should vary polar contour label backgrounds per level"
 grep -q 'class="polar-contour-line"[^>]*stroke-linecap="square" stroke-linejoin="bevel"' "$CONTOUR" ||
   fail "$CONTOUR should vary contour caps and joins per level"[ "$rotated_count" -eq "$label_count" ] ||
   fail "$CONTOUR has $label_count contour labels but only $rotated_count are rotated"

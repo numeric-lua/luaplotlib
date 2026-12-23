@@ -1831,24 +1831,35 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
       plans[#plans + 1] = plan
       local baseline = plan.y + 3
       local fontsize = contour.label_fontsize or 10
-      if contour.label_backgroundcolor ~= nil then
-        local pad = contour.label_backgroundpad or 2
+      local background_color = contour.label_backgroundcolors and
+        contour.label_backgroundcolors[level_index] or
+        contour.label_backgroundcolor
+      if background_color ~= nil then
+        local pad = contour.label_backgroundpads and
+          contour.label_backgroundpads[level_index] or
+          contour.label_backgroundpad or 2
+        local background_alpha = contour.label_backgroundalphas and
+          contour.label_backgroundalphas[level_index] or
+          contour.label_backgroundalpha or 1
+        local background_edge = contour.label_backgroundedgecolors and
+          contour.label_backgroundedgecolors[level_index] or
+          contour.label_backgroundedgecolor
+        local background_edge_width = contour.label_backgroundedgewidths and
+          contour.label_backgroundedgewidths[level_index] or
+          contour.label_backgroundedgewidth or 0
         local width = #plan.text * fontsize * 0.62
         local height = fontsize
         local border = ""
-        if (contour.label_backgroundedgewidth or 0) > 0 and
-            contour.label_backgroundedgecolor ~= nil then
+        if background_edge_width > 0 and background_edge ~= nil then
           border = string.format(' stroke="%s" stroke-width="%s"',
-            contour.label_backgroundedgecolor,
-            util.fmt(contour.label_backgroundedgewidth))
+            background_edge, util.fmt(background_edge_width))
         end
         buf[#buf + 1] = string.format(
           '    <rect class="polar-contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="2" fill="%s" fill-opacity="%s"%s transform="rotate(%s %s %s)"/>',
           util.fmt(plan.x - width / 2 - pad),
           util.fmt(baseline - height + 2 - pad),
           util.fmt(width + 2 * pad), util.fmt(height + 2 * pad),
-          contour.label_backgroundcolor,
-          util.fmt(contour.label_backgroundalpha or 1), border,
+          background_color, util.fmt(background_alpha), border,
           util.fmt(plan.angle), util.fmt(plan.x), util.fmt(baseline))
       end
       local weight = (contour.label_weight or "normal") ~= "normal" and
@@ -4573,6 +4584,16 @@ function M.to_scene(figure)
         label_backgroundpad = contour.label_backgroundpad or 2,
         label_backgroundedgecolor = contour.label_backgroundedgecolor,
         label_backgroundedgewidth = contour.label_backgroundedgewidth or 0,
+        label_backgroundcolors = contour.label_backgroundcolors and
+          copy_array(contour.label_backgroundcolors) or nil,
+        label_backgroundalphas = contour.label_backgroundalphas and
+          copy_array(contour.label_backgroundalphas) or nil,
+        label_backgroundpads = contour.label_backgroundpads and
+          copy_array(contour.label_backgroundpads) or nil,
+        label_backgroundedgecolors = contour.label_backgroundedgecolors and
+          copy_array(contour.label_backgroundedgecolors) or nil,
+        label_backgroundedgewidths = contour.label_backgroundedgewidths and
+          copy_array(contour.label_backgroundedgewidths) or nil,
         label_colors = contour.label_colors and
           copy_array(contour.label_colors) or nil,
         labelalphas = contour.labelalphas and

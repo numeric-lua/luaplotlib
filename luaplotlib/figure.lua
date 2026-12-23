@@ -309,6 +309,11 @@ local POLAR_CONTOUR_OPTIONS = {
   label_backgroundpad = true,
   label_backgroundedgecolor = true,
   label_backgroundedgewidth = true,
+  label_backgroundcolors = true,
+  label_backgroundalphas = true,
+  label_backgroundpads = true,
+  label_backgroundedgecolors = true,
+  label_backgroundedgewidths = true,
   label_colors = true,
   labelalphas = true,
   label_halo_colors = true,
@@ -4390,6 +4395,20 @@ function Figure:polar_contour(values, opts)
     end)
   local label_halo_alphas = label_array(opts.label_halo_alphas,
     "label_halo_alphas", util.check_alpha)
+  local label_backgroundcolors = label_array(opts.label_backgroundcolors,
+    "label_backgroundcolors", util.check_color)
+  local label_backgroundalphas = label_array(opts.label_backgroundalphas,
+    "label_backgroundalphas", util.check_alpha)
+  local label_backgroundpads = label_array(opts.label_backgroundpads,
+    "label_backgroundpads", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
+  local label_backgroundedgecolors = label_array(
+    opts.label_backgroundedgecolors, "label_backgroundedgecolors",
+    util.check_color)
+  local label_backgroundedgewidths = label_array(
+    opts.label_backgroundedgewidths, "label_backgroundedgewidths",
+    function(value, name) return util.check_number(value, name, 0) end)
   local state = ensure_polar_state(self)
   state.contours[#state.contours + 1] = {
     kind = "contour",
@@ -4416,6 +4435,11 @@ function Figure:polar_contour(values, opts)
     label_backgroundpad = label_backgroundpad,
     label_backgroundedgecolor = label_backgroundedgecolor,
     label_backgroundedgewidth = label_backgroundedgewidth,
+    label_backgroundcolors = label_backgroundcolors,
+    label_backgroundalphas = label_backgroundalphas,
+    label_backgroundpads = label_backgroundpads,
+    label_backgroundedgecolors = label_backgroundedgecolors,
+    label_backgroundedgewidths = label_backgroundedgewidths,
     label_colors = label_colors,
     labelalphas = label_alphas,
     label_halo_colors = label_halo_colors,

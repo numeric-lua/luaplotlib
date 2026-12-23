@@ -459,6 +459,11 @@ line/scatter/bar/error-bar series.
 | `label_backgroundpad` | number ≥ 0 | `2` |
 | `label_backgroundedgecolor` | color string | no outline |
 | `label_backgroundedgewidth` | number ≥ 0 | `0` |
+| `label_backgroundcolors` | one background color per level | `label_backgroundcolor` |
+| `label_backgroundalphas` | one opacity per level | `label_backgroundalpha` |
+| `label_backgroundpads` | one padding per level | `label_backgroundpad` |
+| `label_backgroundedgecolors` | one outline color per level | `label_backgroundedgecolor` |
+| `label_backgroundedgewidths` | one outline width per level | `label_backgroundedgewidth` |
 | `label` | string | no legend entry |
 | `vmin` / `vmax` | finite number | matrix minimum / maximum |
 | `rmin` / `rmax` | number ≥ 0 / number > `rmin` | `0` / configured `rmax`, else `rows` |
@@ -471,7 +476,10 @@ line/scatter/bar/error-bar series.
 style and format them; their plural array forms apply one value per level.
 `label_backgroundcolor`, `label_backgroundalpha`, `label_backgroundpad`,
 `label_backgroundedgecolor`, and `label_backgroundedgewidth` add rotated
-backing boxes behind polar contour labels. `colors`/`alphas` apply one value per contour level. Each
+backing boxes behind polar contour labels; their plural forms
+`label_backgroundcolors`, `label_backgroundalphas`, `label_backgroundpads`,
+`label_backgroundedgecolors`, and `label_backgroundedgewidths` apply one value
+per level. `colors`/`alphas` apply one value per contour level. Each
 label is rotated to the local tangent (kept upright), pulled inside the circular
 clip, and placed on the farthest segment that does not collide with earlier
 labels, radial tick labels, or annotations. If every candidate would overlap,
