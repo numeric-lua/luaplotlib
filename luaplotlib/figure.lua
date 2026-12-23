@@ -557,6 +557,7 @@ local ECDF_OPTIONS = {
   linestyle = true,
   linecap = true,
   linejoin = true,
+  linealpha = true,
   where = true,
   alpha = true,
   complementary = true,
@@ -571,6 +572,10 @@ local ECDF_OPTIONS = {
   markeredgewidths = true,
   markerangle = true,
   markerangles = true,
+  markeredgejoin = true,
+  markeredgejoins = true,
+  markeredgelinestyle = true,
+  markeredgelinestyles = true,
   markeredgealpha = true,
   markeredgealphas = true,
   markerfillalpha = true,
@@ -5074,6 +5079,9 @@ function Figure:ecdf(values, opts)
     end
     style.linejoin = opts.linejoin
   end
+  if opts.linealpha ~= nil then
+    style.linealpha = util.check_alpha(opts.linealpha, "ecdf linealpha")
+  end
   style.marker = checked_marker(opts.marker, "ecdf")
   style.markersize = 4
   if opts.markersize ~= nil then
@@ -5164,7 +5172,13 @@ function Figure:ecdf(values, opts)
         "ecdf markerfillalphas[" .. index .. "]")
     end
   end
+  local markeredgejoins = checked_marker_joins(opts.markeredgejoins, count,
+    "ecdf", "markeredgejoins")
+  local markeredgelinestyles = checked_marker_linestyles(
+    opts.markeredgelinestyles, count, "ecdf", "markeredgelinestyles")
   checked_marker_style(opts, "ecdf", style)
+  style.markeredgejoins = markeredgejoins
+  style.markeredgelinestyles = markeredgelinestyles
   self._series[#self._series + 1] = {
     kind = "step", x = xs, y = ys, where = "post",
     ecdf = true, complementary = complementary, style = style,

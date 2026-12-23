@@ -1526,7 +1526,13 @@ ecdf_markers=$(grep -o 'class="marker"' "$ECDF" | wc -l | tr -d ' ')
 [ "$ecdf_markers" -ge 4 ] ||
   fail "$ECDF should mark its samples"
 grep -q 'class="line"[^>]*stroke-linecap="square" stroke-linejoin="bevel"' "$ECDF" ||
-  fail "$ECDF should style line caps and joins"grep -q 'class="marker"[^>]*fill="#ffffff"' "$ECDF" ||
+  fail "$ECDF should style line caps and joins"
+grep -q 'class="line"[^>]*stroke-opacity="0.5"' "$ECDF" ||
+  fail "$ECDF should fade its line independently"
+grep -q 'class="marker"[^>]*stroke-linejoin="round"' "$ECDF" ||
+  fail "$ECDF should round marker outlines"
+grep -q 'class="marker"[^>]*stroke-dasharray="6 4"' "$ECDF" ||
+  fail "$ECDF should dash marker outlines"grep -q 'class="marker"[^>]*fill="#ffffff"' "$ECDF" ||
   fail "$ECDF markers should use a white face"
 grep -q 'class="marker"[^>]*stroke="#991b1b" stroke-width="2"' "$ECDF" ||
   fail "$ECDF markers should use a styled outline"

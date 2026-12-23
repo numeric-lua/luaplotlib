@@ -306,6 +306,10 @@ fig:ecdf(values, {
   markeredgecolors = { "#991b1b", "#7c2d12" },
   markeredgewidths = { 1, 2 }, markerangles = { 0, 15 },
   markeredgealpha = 0.8, markeredgealphas = { 0.5, 0.9 },
+  markeredgejoin = "round", markeredgejoins = { "round", "bevel" },
+  markeredgelinestyle = "dashed",
+  markeredgelinestyles = { "dashed", "dotted" },
+  alpha = 0.8, linealpha = 0.5,
   markerfillalpha = 0.85, markerfillalphas = { 0.6, 0.9 },
 })
 ```

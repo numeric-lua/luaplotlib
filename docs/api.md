@@ -1180,6 +1180,11 @@ scenes export `ecdf` and `complementary` on the step series.
 | `markerfacecolor` | color string | curve color |
 | `markeredgecolor` | color string | no outline |
 | `markeredgewidth` | number ≥ 0 | `1` when an outline is present |
+| `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `markeredgejoins` | per-point outline joins | `markeredgejoin` |
+| `markeredgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `markeredgelinestyles` | per-point outline styles | `markeredgelinestyle` |
+| `linealpha` | number in [0, 1] | `alpha` |
 | `linecap` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"round"` |
 

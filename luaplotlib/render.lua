@@ -1261,9 +1261,10 @@ end
 local function render_line(series, map_x, map_y, buf)
   local style = series.style
   local color = style.color
+  local line_alpha = style.linealpha or style.alpha
   local opacity = ""
-  if style.alpha < 1 then
-    opacity = string.format(' stroke-opacity="%s"', util.fmt(style.alpha))
+  if line_alpha < 1 then
+    opacity = string.format(' stroke-opacity="%s"', util.fmt(line_alpha))
   end
 
   local label = ""
