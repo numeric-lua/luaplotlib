@@ -1,9 +1,9 @@
 package = "luaplotlib"
-version = "4.32.0-1"
+version = "4.33.0-1"
 
 source = {
   url = "git+https://github.com/numeric-lua/luaplotlib.git",
-  tag = "v4.32.0",
+  tag = "v4.33.0",
 }
 
 description = {

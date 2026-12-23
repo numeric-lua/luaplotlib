@@ -1,4 +1,4 @@
-## Unreleased
+## [4.33.0] — 2026-12-23
 
 - `fig:colorbar_style` accepts `tickbackgroundcolor`, `tickbackgroundalpha`,
   `tickbackgroundpad`, `tickbackgroundcorner`, `tickbackgroundedgecolor`, and

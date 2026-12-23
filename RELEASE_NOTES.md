@@ -1,3 +1,44 @@
+# luaplotlib 4.33.0
+
+This is an additive stroke-and-outline release: text halos and background boxes
+now carry the same edge colour, width, opacity and line-style controls as lines,
+and line join/cap/alpha options spread across the Cartesian, polar and 3-D
+artists. Existing calls keep their behaviour and there are no new runtime
+dependencies.
+
+- **Text halos.** `fig:title`, `fig:xlabel`/`fig:ylabel`, `fig:annotate`,
+  `fig:tick_label_style`, `fig:legend`, `fig:colorbar_style`, `fig:pie`,
+  `fig:contour`/`fig:polar_contour`, `fig:bar`/`fig:barh`/`fig:hist`/
+  `fig:polar_bar` value labels and the `figure3d` title/label/tick styles
+  accept halo colour, width and alpha, including per-entry, per-slice and
+  per-level arrays.
+- **Background boxes.** Tick, legend, colorbar, title, axis-label, pie label,
+  annotation and contour-label boxes accept colour, alpha, padding, corner,
+  edge colour/width/alpha and line style/join, with the same per-element arrays;
+  `fig:axis_label_style` gains the shared box styling.
+- **Line join, cap and style.** `fig:bar`/`fig:barh`/`fig:hist`/
+  `fig:polar_bar`, `fig:quiver`/`fig:polar_quiver`, `fig:plot`/
+  `fig:errorbar`, `fig:scatter`, `fig:boxplot`, `fig:violinplot`, `fig:stem`,
+  `fig:step`, `fig:stackplot`, `fig:broken_barh`, `fig:ecdf`, `fig:contour`/
+  `fig:polar_contour`, `fig:axhspan`/`fig:axvspan`, `fig:fill_between`/
+  `fig:fill_betweenx`, `fig:legend` handles, `fig:colorbar_style` ticks and
+  `figure3d` plot/scatter/surface/mesh accept join, cap, line style and line
+  alpha options.
+- **Independent line opacity.** `fig:plot`, `fig:polar`, `fig:errorbar`,
+  `fig:polar_errorbar` and `fig:stem` accept `linealpha` separate from marker
+  opacity; arrows gain independent shaft, head fill and head edge alphas.
+- **Arrow and quiver styling.** `fig:quiver`, `fig:polar_quiver`,
+  `fig:polar_streamplot` and annotation arrows accept head edge colours/widths,
+  head colour, alpha and line style/join.
+- **Scalar fallbacks.** `figure3d` plot/scatter/surface/mesh, quiver, stack,
+  bar, pie and eventplot options accept scalar fallbacks for the per-element
+  tables.
+- **Axes, frame and grid styling.** `fig:axes_style` accepts spine/tick alpha and
+  cap styles; `fig:grid` accepts per-direction colours, alphas and cap styles;
+  `fig:polar_axes_style` accepts per-axis tick colours, alphas, fonts, grid
+  colours/widths/styles, frame alpha and tick background overrides.
+- 1181 tests passing.
+
 # luaplotlib 4.32.0
 
 This is an additive styling-parity release: per-element marker, opacity and
