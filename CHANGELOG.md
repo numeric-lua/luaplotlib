@@ -244,6 +244,8 @@
   `whiskerlinecap`/`whiskerlinecaps`.
 - `fig:bar`/`fig:barh` accept `linealpha`/`linealphas`; `fig:polar_bar`
   accepts `linealpha`/`linealphas`.
+- `fig:violinplot` accepts `bodylinejoin`/`bodylinejoins`,
+  `medianlinecap`, `quartilelinecap`, and `centerlinecap`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

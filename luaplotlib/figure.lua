@@ -638,6 +638,11 @@ local VIOLIN_OPTIONS = {
   edgecolors = true,
   linewidth = true,
   linestyle = true,
+  bodylinejoin = true,
+  bodylinejoins = true,
+  medianlinecap = true,
+  quartilelinecap = true,
+  centerlinecap = true,
   mediancolor = true,
   meanlinecolor = true,
   quartilecolor = true,
@@ -10934,6 +10939,31 @@ function Figure:violinplot(values, opts)
       meanlinecap ~= "square" then
     fail("violinplot meanlinecap must be round, butt, or square")
   end
+  local function body_join_checker(value, name)
+    if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+      fail(name .. " must be miter, round, or bevel")
+    end
+    return value
+  end
+  local function body_cap_checker(value, name)
+    if value ~= "round" and value ~= "butt" and value ~= "square" then
+      fail(name .. " must be round, butt, or square")
+    end
+    return value
+  end
+  local bodylinejoins, bodylinejoin = optional_per_sample(opts.bodylinejoins,
+    "violinplot bodylinejoins", "miter", body_join_checker)
+  if opts.bodylinejoin ~= nil then
+    bodylinejoin = body_join_checker(opts.bodylinejoin,
+      "violinplot bodylinejoin")
+  end
+  local medianlinecap = opts.medianlinecap or "butt"
+  medianlinecap = body_cap_checker(medianlinecap, "violinplot medianlinecap")
+  local quartilelinecap = opts.quartilelinecap or "butt"
+  quartilelinecap = body_cap_checker(quartilelinecap,
+    "violinplot quartilelinecap")
+  local centerlinecap = opts.centerlinecap or "butt"
+  centerlinecap = body_cap_checker(centerlinecap, "violinplot centerlinecap")
   local bodyalphas = optional_per_sample(opts.bodyalphas,
     "violinplot bodyalphas", nil, util.check_alpha)
   local medianwidths, medianwidth = optional_per_sample(opts.medianwidth,
@@ -11149,6 +11179,11 @@ function Figure:violinplot(values, opts)
       meanlinealpha
     style.meanlinecap = meanlinecap
     style.bodyalpha = bodyalphas and bodyalphas[index] or bodyalpha
+    style.bodylinejoin = bodylinejoins and bodylinejoins[index] or
+      bodylinejoin
+    style.medianlinecap = medianlinecap
+    style.quartilelinecap = quartilelinecap
+    style.centerlinecap = centerlinecap
     style.edgecolor = edgecolor
 
     self._series[#self._series + 1] = {

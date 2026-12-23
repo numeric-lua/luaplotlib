@@ -1542,6 +1542,11 @@ each sample's extrema and normalized to the widest body.
 | `meanlinealpha` | number in [0, 1] | `1` |
 | `meanlinealphas` | one mean-line opacity per sample | `meanlinealpha` |
 | `meanlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `bodylinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `bodylinejoins` | one body join per sample | `bodylinejoin` |
+| `medianlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `quartilelinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `centerlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `bodyalphas` | one opacity per sample | `bodyalpha` |
 | `mediancolor` | color string or one per sample | outline color |
 | `meanlinecolor` | color string or one per sample | outline color |

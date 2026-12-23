@@ -681,6 +681,10 @@ fig:violinplot(samples, {
   centerlinestyles = { "dashed", "dotted", "solid" },
   meanlinestyles = { "dotted", "solid", "dashed" },
   bodyalphas = { 0.45, 0.55, 0.65 },
+  bodylinejoin = "miter",
+  bodylinejoins = { "round", "bevel", "round" },
+  medianlinecap = "square", quartilelinecap = "round",
+  centerlinecap = "square",
 })
 ```
 

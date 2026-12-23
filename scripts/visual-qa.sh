@@ -2064,7 +2064,7 @@ grep -q 'class="violin-center"[^>]*stroke-dasharray="6 4"' "$VIOLIN" ||
   fail "$VIOLIN should dash its centers"
 grep -q 'class="violin-mean-line"[^>]*stroke-dasharray="2 3"' "$VIOLIN" ||
   fail "$VIOLIN should dot its mean lines"
-grep -q 'class="violin-quartile"[^>]*stroke-width="[^"]*"/>' "$VIOLIN" ||
+grep -q 'class="violin-quartile"[^>]*stroke-width="[^"]*" stroke-linecap="round"/>' "$VIOLIN" ||
   fail "$VIOLIN should keep some solid quartiles"
 grep -q 'class="violin-quartile"[^>]*stroke-dasharray="3 2"' "$VIOLIN" ||
   fail "$VIOLIN should dash some quartiles"
@@ -2117,6 +2117,14 @@ grep -q 'class="violin-extrema"[^>]*stroke-linejoin="bevel"' "$VIOLIN" ||
   fail "$VIOLIN should vary violin extrema edge joins"
 grep -q 'class="violin-extrema"[^>]*stroke-dasharray="2 3"' "$VIOLIN" ||
   fail "$VIOLIN should vary violin extrema outline dashes"
+grep -q 'class="violin-body"[^>]*stroke-linejoin="bevel"' "$VIOLIN" ||
+  fail "$VIOLIN should vary violin body joins"
+grep -q 'class="violin-median"[^>]*stroke-linecap="square"' "$VIOLIN" ||
+  fail "$VIOLIN should style violin median caps"
+grep -q 'class="violin-quartile"[^>]*stroke-linecap="round"' "$VIOLIN" ||
+  fail "$VIOLIN should style violin quartile caps"
+grep -q 'class="violin-center"[^>]*stroke-linecap="square"' "$VIOLIN" ||
+  fail "$VIOLIN should style violin center caps"
 VIOLIN_H=examples/output/violin-horizontal.svg
 grep -q 'class="series series-violin"[^>]*data-orientation="horizontal"' \
   "$VIOLIN_H" || fail "$VIOLIN_H is not a horizontal violin plot"
