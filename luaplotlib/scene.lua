@@ -1560,6 +1560,11 @@ function M.from_figure(figure)
       copy.label_backgroundpad = series.label_backgroundpad or 2
       copy.label_backgroundedgecolor = series.label_backgroundedgecolor
       copy.label_backgroundedgewidth = series.label_backgroundedgewidth or 0
+      copy.label_backgroundedgealpha = series.label_backgroundedgealpha or 1
+      copy.label_backgroundlinestyle =
+        series.label_backgroundlinestyle or "solid"
+      copy.label_backgroundlinejoin =
+        series.label_backgroundlinejoin or "miter"
       copy.labelalpha = series.labelalpha or 1
       copy.label_halo_color = series.label_halo_color or "#ffffff"
       copy.label_halo_width = series.label_halo_width or 0

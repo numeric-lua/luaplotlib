@@ -246,6 +246,9 @@
   accepts `linealpha`/`linealphas`.
 - `fig:violinplot` accepts `bodylinejoin`/`bodylinejoins`,
   `medianlinecap`, `quartilelinecap`, and `centerlinecap`.
+- `fig:contour` accepts `label_backgroundlinestyle`/`label_backgroundlinestyles`,
+  `label_backgroundlinejoin`/`label_backgroundlinejoins`, and
+  `label_backgroundedgealpha`/`label_backgroundedgealphas`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

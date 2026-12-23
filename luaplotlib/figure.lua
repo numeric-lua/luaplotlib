@@ -921,11 +921,17 @@ local CONTOUR_OPTIONS = {
   label_backgroundpad = true,
   label_backgroundedgecolor = true,
   label_backgroundedgewidth = true,
+  label_backgroundedgealpha = true,
+  label_backgroundlinestyle = true,
+  label_backgroundlinejoin = true,
   label_backgroundcolors = true,
   label_backgroundalphas = true,
   label_backgroundpads = true,
   label_backgroundedgecolors = true,
   label_backgroundedgewidths = true,
+  label_backgroundedgealphas = true,
+  label_backgroundlinestyles = true,
+  label_backgroundlinejoins = true,
   labelalpha = true,
   label_halo_color = true,
   label_halo_width = true,
@@ -9798,6 +9804,23 @@ function Figure:contour(values, opts)
       opts.label_backgroundedgewidth,
       "contour label_backgroundedgewidth", 0)
   end
+  local label_backgroundedgealpha = 1
+  if opts.label_backgroundedgealpha ~= nil then
+    label_backgroundedgealpha = util.check_alpha(
+      opts.label_backgroundedgealpha, "contour label_backgroundedgealpha")
+  end
+  local label_backgroundlinestyle = opts.label_backgroundlinestyle or "solid"
+  if label_backgroundlinestyle ~= "solid" and
+      label_backgroundlinestyle ~= "dashed" and
+      label_backgroundlinestyle ~= "dotted" then
+    fail("contour label_backgroundlinestyle must be solid, dashed, or dotted")
+  end
+  local label_backgroundlinejoin = opts.label_backgroundlinejoin or "miter"
+  if label_backgroundlinejoin ~= "miter" and
+      label_backgroundlinejoin ~= "round" and
+      label_backgroundlinejoin ~= "bevel" then
+    fail("contour label_backgroundlinejoin must be miter, round, or bevel")
+  end
   local labelalpha = 1
   if opts.labelalpha ~= nil then
     labelalpha = util.check_alpha(opts.labelalpha, "contour labelalpha")
@@ -9855,6 +9878,25 @@ function Figure:contour(values, opts)
   local label_backgroundedgewidths = level_label_array(
     opts.label_backgroundedgewidths, "label_backgroundedgewidths",
     function(value, name) return util.check_number(value, name, 0) end)
+  local label_backgroundedgealphas = level_label_array(
+    opts.label_backgroundedgealphas, "label_backgroundedgealphas",
+    util.check_alpha)
+  local label_backgroundlinestyles = level_label_array(
+    opts.label_backgroundlinestyles, "label_backgroundlinestyles",
+    function(value, name)
+      if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+        fail(name .. " must be solid, dashed, or dotted")
+      end
+      return value
+    end)
+  local label_backgroundlinejoins = level_label_array(
+    opts.label_backgroundlinejoins, "label_backgroundlinejoins",
+    function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
   local label_format = opts.label_format
   if label_format ~= nil then
     util.check_string(label_format, "contour label_format", false)
@@ -9942,6 +9984,12 @@ function Figure:contour(values, opts)
         label_backgroundedgecolors[level_index] or label_backgroundedgecolor,
       label_backgroundedgewidth = label_backgroundedgewidths and
         label_backgroundedgewidths[level_index] or label_backgroundedgewidth,
+      label_backgroundedgealpha = label_backgroundedgealphas and
+        label_backgroundedgealphas[level_index] or label_backgroundedgealpha,
+      label_backgroundlinestyle = label_backgroundlinestyles and
+        label_backgroundlinestyles[level_index] or label_backgroundlinestyle,
+      label_backgroundlinejoin = label_backgroundlinejoins and
+        label_backgroundlinejoins[level_index] or label_backgroundlinejoin,
       x_coords = explicit_coords and x_coords or nil,
       y_coords = explicit_coords and y_coords or nil,
       label_color = label_colors and label_colors[level_index] or label_color,

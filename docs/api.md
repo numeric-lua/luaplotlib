@@ -1612,9 +1612,12 @@ box. `labelalpha`, `label_halo_color`, `label_halo_width`, and
 `label_colors`, `labelalphas`, `label_halo_colors`, `label_halo_widths`, and
 `label_halo_alphas` apply one value per level, as do
 `label_backgroundcolors`, `label_backgroundalphas`, `label_backgroundpads`,
-`label_backgroundedgecolors`, and `label_backgroundedgewidths`.
-`label_backgroundedgecolor`/`label_backgroundedgewidth` provide scalar border
-fallbacks. `colors` and `alphas` also accept one value per level;
+`label_backgroundedgecolors`, `label_backgroundedgewidths`,
+`label_backgroundedgealphas`, `label_backgroundlinestyles`, and
+`label_backgroundlinejoins`. `label_backgroundedgecolor`,
+`label_backgroundedgewidth`, `label_backgroundedgealpha`,
+`label_backgroundlinestyle`, and `label_backgroundlinejoin` provide scalar
+border fallbacks. `colors` and `alphas` also accept one value per level;
 `linewidth` and `linestyle` also accept one value per level, and
 `opts.linestyle` uses the shared line styles. `linecap` and `linejoin` style
 contour strokes (Cartesian defaults butt/miter); `linecaps`/`linejoins` accept

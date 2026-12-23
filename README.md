@@ -1011,6 +1011,12 @@ fig:contour(values, {
   label_backgroundpads = per_level_bg_pads,
   label_backgroundedgecolors = per_level_bg_edges,
   label_backgroundedgewidths = per_level_bg_widths,
+  label_backgroundedgealpha = 0.5,
+  label_backgroundedgealphas = { 0.2, 0.5, 0.8, 0.9 },
+  label_backgroundlinestyle = "dotted",
+  label_backgroundlinestyles = { "dashed", "dotted", "solid", "dashed" },
+  label_backgroundlinejoin = "bevel",
+  label_backgroundlinejoins = { "round", "bevel", "round", "bevel" },
   colors = per_level_colors, alphas = per_level_alphas,
 })
 fig:scatter(x, y, { marker = "square", markerangle = per_point_angles })
@@ -1071,9 +1077,11 @@ forms (`label_colors`, `labelalphas`, `label_halo_colors`,
 `label_halo_widths`, `label_halo_alphas`) apply one value per level; so do
 `colors`/`alphas`. Label backgrounds similarly accept
 `label_backgroundcolors`, `label_backgroundalphas`, `label_backgroundpads`,
-`label_backgroundedgecolors`, and `label_backgroundedgewidths`
-(`label_backgroundedgecolor`/`label_backgroundedgewidth` are scalar
-fallbacks). Scatter `markerangle` accepts one angle or one per point
+`label_backgroundedgecolors`, `label_backgroundedgewidths`,
+`label_backgroundedgealphas`, `label_backgroundlinestyles`, and
+`label_backgroundlinejoins` (`label_backgroundedgecolor`/
+`label_backgroundedgewidth`/`label_backgroundedgealpha`/
+`label_backgroundlinestyle`/`label_backgroundlinejoin` are scalar fallbacks). Scatter `markerangle` accepts one angle or one per point
 for non-circular markers. Boxplot `showmedians = false` hides median lines.
 Legend `title_fontweight` styles only the title; `title_fontstyle`,
 `framelinestyle`, and `framecorner` style the title and frame.

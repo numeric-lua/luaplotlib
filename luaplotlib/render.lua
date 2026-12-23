@@ -3107,9 +3107,24 @@ local function render_contour(series, map_x, map_y, buf)
       local border = ""
       if (series.label_backgroundedgewidth or 0) > 0 and
           series.label_backgroundedgecolor ~= nil then
-        border = string.format(' stroke="%s" stroke-width="%s"',
+        local edge_alpha = series.label_backgroundedgealpha or 1
+        local edge_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+        local bg_style = series.label_backgroundlinestyle or "solid"
+        local bg_dash = ""
+        if bg_style == "dashed" then
+          bg_dash = ' stroke-dasharray="6 4"'
+        elseif bg_style == "dotted" then
+          bg_dash = ' stroke-dasharray="2 3"'
+        end
+        local bg_join_style = series.label_backgroundlinejoin
+        local bg_join = bg_join_style ~= nil and
+          bg_join_style ~= "miter" and
+          string.format(' stroke-linejoin="%s"', bg_join_style) or ""
+        border = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
           series.label_backgroundedgecolor,
-          util.fmt(series.label_backgroundedgewidth))
+          util.fmt(series.label_backgroundedgewidth), edge_opacity, bg_dash,
+          bg_join)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="2" fill="%s" fill-opacity="%s"%s%s/>',
