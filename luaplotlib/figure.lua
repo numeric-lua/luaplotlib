@@ -307,6 +307,7 @@ local POLAR_CONTOUR_OPTIONS = {
   label_backgroundcolor = true,
   label_backgroundalpha = true,
   label_backgroundpad = true,
+  label_backgroundcorner = true,
   label_backgroundedgecolor = true,
   label_backgroundedgewidth = true,
   label_backgroundedgealpha = true,
@@ -315,6 +316,7 @@ local POLAR_CONTOUR_OPTIONS = {
   label_backgroundcolors = true,
   label_backgroundalphas = true,
   label_backgroundpads = true,
+  label_backgroundcorners = true,
   label_backgroundedgecolors = true,
   label_backgroundedgewidths = true,
   label_backgroundedgealphas = true,
@@ -4350,6 +4352,11 @@ function Figure:polar_contour(values, opts)
     label_backgroundpad = util.check_number(opts.label_backgroundpad,
       "polar contour label_backgroundpad", 0)
   end
+  local label_backgroundcorner = 2
+  if opts.label_backgroundcorner ~= nil then
+    label_backgroundcorner = util.check_number(opts.label_backgroundcorner,
+      "polar contour label_backgroundcorner", 0)
+  end
   local label_backgroundedgecolor
   if opts.label_backgroundedgecolor ~= nil then
     label_backgroundedgecolor = util.check_color(
@@ -4427,6 +4434,10 @@ function Figure:polar_contour(values, opts)
     "label_backgroundpads", function(value, name)
       return util.check_number(value, name, 0)
     end)
+  local label_backgroundcorners = label_array(opts.label_backgroundcorners,
+    "label_backgroundcorners", function(value, name)
+      return util.check_number(value, name, 0)
+    end)
   local label_backgroundedgecolors = label_array(
     opts.label_backgroundedgecolors, "label_backgroundedgecolors",
     util.check_color)
@@ -4476,11 +4487,13 @@ function Figure:polar_contour(values, opts)
     label_backgroundcolor = label_backgroundcolor,
     label_backgroundalpha = label_backgroundalpha,
     label_backgroundpad = label_backgroundpad,
+    label_backgroundcorner = label_backgroundcorner,
     label_backgroundedgecolor = label_backgroundedgecolor,
     label_backgroundedgewidth = label_backgroundedgewidth,
     label_backgroundcolors = label_backgroundcolors,
     label_backgroundalphas = label_backgroundalphas,
     label_backgroundpads = label_backgroundpads,
+    label_backgroundcorners = label_backgroundcorners,
     label_backgroundedgecolors = label_backgroundedgecolors,
     label_backgroundedgewidths = label_backgroundedgewidths,
     label_backgroundedgealpha = label_backgroundedgealpha,
@@ -13334,7 +13347,8 @@ end
 local SPAN_OPTIONS = {
   color = true, alpha = true, label = true, hatch = true,
   edgecolor = true, edgewidth = true, edgealpha = true,
-  linestyle = true, linejoin = true,
+  linealpha = true, linestyle = true, linejoin = true, linecap = true,
+  corner = true,
 }
 
 function Figure:axhspan(y1, y2, opts)
@@ -13367,6 +13381,19 @@ function Figure:axhspan(y1, y2, opts)
   if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
     fail("axhspan linejoin must be miter, round, or bevel")
   end
+  local linealpha
+  if opts.linealpha ~= nil then
+    linealpha = util.check_alpha(opts.linealpha,
+      "axhspan linealpha")
+  end
+  local linecap = opts.linecap or "butt"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("axhspan linecap must be round, butt, or square")
+  end
+  local corner = 0
+  if opts.corner ~= nil then
+    corner = util.check_number(opts.corner, "axhspan corner", 0)
+  end
   self._series[#self._series + 1] = {
     kind = "axhspan", y1 = y1, y2 = y2,
     style = {
@@ -13375,7 +13402,9 @@ function Figure:axhspan(y1, y2, opts)
       label = opts.label,
       hatch = opts.hatch,
       edgecolor = edgecolor, edgewidth = edgewidth,
-      edgealpha = edgealpha, linestyle = linestyle, linejoin = linejoin,
+      edgealpha = edgealpha, linealpha = linealpha,
+      linestyle = linestyle, linejoin = linejoin, linecap = linecap,
+      corner = corner,
     },
   }
   return self
@@ -13411,6 +13440,19 @@ function Figure:axvspan(x1, x2, opts)
   if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
     fail("axvspan linejoin must be miter, round, or bevel")
   end
+  local linealpha
+  if opts.linealpha ~= nil then
+    linealpha = util.check_alpha(opts.linealpha,
+      "axvspan linealpha")
+  end
+  local linecap = opts.linecap or "butt"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("axvspan linecap must be round, butt, or square")
+  end
+  local corner = 0
+  if opts.corner ~= nil then
+    corner = util.check_number(opts.corner, "axvspan corner", 0)
+  end
   self._series[#self._series + 1] = {
     kind = "axvspan", x1 = x1, x2 = x2,
     style = {
@@ -13419,7 +13461,9 @@ function Figure:axvspan(x1, x2, opts)
       label = opts.label,
       hatch = opts.hatch,
       edgecolor = edgecolor, edgewidth = edgewidth,
-      edgealpha = edgealpha, linestyle = linestyle, linejoin = linejoin,
+      edgealpha = edgealpha, linealpha = linealpha,
+      linestyle = linestyle, linejoin = linejoin, linecap = linecap,
+      corner = corner,
     },
   }
   return self

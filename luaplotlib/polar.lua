@@ -1841,6 +1841,9 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
         local background_alpha = contour.label_backgroundalphas and
           contour.label_backgroundalphas[level_index] or
           contour.label_backgroundalpha or 1
+        local background_corner = contour.label_backgroundcorners and
+          contour.label_backgroundcorners[level_index] or
+          contour.label_backgroundcorner or 2
         local background_edge = contour.label_backgroundedgecolors and
           contour.label_backgroundedgecolors[level_index] or
           contour.label_backgroundedgecolor
@@ -1876,11 +1879,12 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
             bg_dash, bg_join)
         end
         buf[#buf + 1] = string.format(
-          '    <rect class="polar-contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="2" fill="%s" fill-opacity="%s"%s transform="rotate(%s %s %s)"/>',
+          '    <rect class="polar-contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s transform="rotate(%s %s %s)"/>',
           util.fmt(plan.x - width / 2 - pad),
           util.fmt(baseline - height + 2 - pad),
           util.fmt(width + 2 * pad), util.fmt(height + 2 * pad),
-          background_color, util.fmt(background_alpha), border,
+          util.fmt(background_corner), background_color,
+          util.fmt(background_alpha), border,
           util.fmt(plan.angle), util.fmt(plan.x), util.fmt(baseline))
       end
       local weight = (contour.label_weight or "normal") ~= "normal" and
@@ -4611,6 +4615,9 @@ function M.to_scene(figure)
           copy_array(contour.label_backgroundalphas) or nil,
         label_backgroundpads = contour.label_backgroundpads and
           copy_array(contour.label_backgroundpads) or nil,
+        label_backgroundcorner = contour.label_backgroundcorner or 2,
+        label_backgroundcorners = contour.label_backgroundcorners and
+          copy_array(contour.label_backgroundcorners) or nil,
         label_backgroundedgecolors = contour.label_backgroundedgecolors and
           copy_array(contour.label_backgroundedgecolors) or nil,
         label_backgroundedgewidths = contour.label_backgroundedgewidths and

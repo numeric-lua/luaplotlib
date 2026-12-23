@@ -1125,19 +1125,26 @@ local function render_span(series, map_x, map_y, geom, buf)
     elseif style.linestyle == "dotted" then
       dash = ' stroke-dasharray="2 3"'
     end
-    local edge_opacity = (style.edgealpha or 1) < 1 and
+    local stroke_alpha = style.linealpha ~= nil and style.linealpha or
+      (style.edgealpha or 1)
+    local edge_opacity = stroke_alpha < 1 and
       string.format(' stroke-opacity="%s"',
-        util.fmt(style.edgealpha)) or ""
+        util.fmt(stroke_alpha)) or ""
     local join = style.linejoin ~= nil and style.linejoin ~= "miter" and
       string.format(' stroke-linejoin="%s"', style.linejoin) or ""
-    edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+    local cap = style.linecap ~= nil and style.linecap ~= "butt" and
+      string.format(' stroke-linecap="%s"', style.linecap) or ""
+    edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
       style.edgecolor, util.fmt(style.edgewidth or 1), edge_opacity,
-      join, dash)
+      join, dash, cap)
   end
+  local corner = style.corner or 0
+  local radius_attr = corner > 0 and
+    string.format(' rx="%s"', util.fmt(corner)) or ""
   buf[#buf + 1] = string.format(
-    '  <rect class="span %s" x="%s" y="%s" width="%s" height="%s" fill="%s" fill-opacity="%s"%s/>',
+    '  <rect class="span %s" x="%s" y="%s" width="%s" height="%s"%s fill="%s" fill-opacity="%s"%s/>',
     series.kind, util.fmt(left), util.fmt(top), util.fmt(right - left),
-    util.fmt(bottom - top), fill, util.fmt(style.alpha), edge)
+    util.fmt(bottom - top), radius_attr, fill, util.fmt(style.alpha), edge)
 end
 
 local function render_reference(series, map_x, map_y, geom, buf)

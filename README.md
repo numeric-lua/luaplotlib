@@ -1017,6 +1017,8 @@ fig:contour(values, {
   label_backgroundlinestyles = { "dashed", "dotted", "solid", "dashed" },
   label_backgroundlinejoin = "bevel",
   label_backgroundlinejoins = { "round", "bevel", "round", "bevel" },
+  label_backgroundcorner = 4,
+  label_backgroundcorners = { 2, 4, 6, 3 },
   label_backgroundedgealpha = 0.5,
   label_backgroundedgealphas = { 0.2, 0.5, 0.8, 0.9 },
   label_backgroundlinestyle = "dotted",

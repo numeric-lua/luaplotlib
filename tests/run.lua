@@ -380,6 +380,7 @@ local test_files = {
   "test_polar_contour_label_backgrounds.lua",
   "test_polar_contour_label_background_arrays.lua",
   "test_polar_contour_label_background_styles.lua",
+  "test_span_and_polar_label_corners.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

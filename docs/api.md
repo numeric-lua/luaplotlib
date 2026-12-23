@@ -465,6 +465,8 @@ line/scatter/bar/error-bar series.
 | `label_backgroundcolors` | one background color per level | `label_backgroundcolor` |
 | `label_backgroundalphas` | one opacity per level | `label_backgroundalpha` |
 | `label_backgroundpads` | one padding per level | `label_backgroundpad` |
+| `label_backgroundcorner` | number ≥ 0 | `2` |
+| `label_backgroundcorners` | one corner radius per level | `label_backgroundcorner` |
 | `label_backgroundedgecolors` | one outline color per level | `label_backgroundedgecolor` |
 | `label_backgroundedgewidths` | one outline width per level | `label_backgroundedgewidth` |
 | `label_backgroundedgealphas` | one outline opacity per level | `label_backgroundedgealpha` |
@@ -485,8 +487,9 @@ style and format them; their plural array forms apply one value per level.
 backing boxes behind polar contour labels; their plural forms
 `label_backgroundcolors`, `label_backgroundalphas`, `label_backgroundpads`,
 `label_backgroundedgecolors`, `label_backgroundedgewidths`,
-`label_backgroundedgealphas`, `label_backgroundlinestyles`, and
-`label_backgroundlinejoins` apply one value per level. `colors`/`alphas` apply one value per contour level. Each
+`label_backgroundedgealphas`, `label_backgroundlinestyles`,
+`label_backgroundlinejoins`, and `label_backgroundcorners` apply one value per
+level. `colors`/`alphas` apply one value per contour level. Each
 label is rotated to the local tangent (kept upright), pulled inside the circular
 clip, and placed on the farthest segment that does not collide with earlier
 labels, radial tick labels, or annotations. If every candidate would overlap,
@@ -1801,9 +1804,10 @@ Formats x tick labels as calendar dates from Unix timestamps. `format` uses
 ### `fig:axhspan(y1, y2[, opts])` / `fig:axvspan(x1, x2[, opts])`
 
 Shade a horizontal or vertical data-coordinate band. Options: `color`,
-`alpha`, `label`, `hatch`, `edgecolor`, `edgewidth`, `edgealpha`, `linestyle`
-(`solid`, `dashed`, or `dotted`), and `linejoin` (`miter`, `round`, or
-`bevel`). The span extends the reduced axis range and the resolved fill/hatch
+`alpha`, `label`, `hatch`, `edgecolor`, `edgewidth`, `edgealpha`, `linealpha`,
+`linestyle` (`solid`, `dashed`, or `dotted`), `linejoin` (`miter`, `round`, or
+`bevel`), `linecap` (`round`, `butt`, or `square`), and `corner` (corner
+radius). The span extends the reduced axis range and the resolved fill/hatch
 and outline style are exported through the series style.
 
 ### `fig:loglog(x, y[, opts])` / `semilogx` / `semilogy`

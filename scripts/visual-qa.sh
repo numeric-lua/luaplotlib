@@ -112,6 +112,8 @@ grep -q 'class="polar-contour-label-background"[^>]*fill="#fef3c7" fill-opacity=
   fail "$CONTOUR should vary polar contour label backgrounds per level"
 grep -q 'class="polar-contour-label-background"[^>]*stroke-opacity="0.6" stroke-dasharray="2 3" stroke-linejoin="bevel"' "$CONTOUR" ||
   fail "$CONTOUR should vary polar contour label outline styles"
+grep -q 'class="polar-contour-label-background"[^>]*rx="6"' "$CONTOUR" ||
+  fail "$CONTOUR should vary polar contour label corners"
 grep -q 'class="polar-contour-line"[^>]*stroke-linecap="square" stroke-linejoin="bevel"' "$CONTOUR" ||
   fail "$CONTOUR should vary contour caps and joins per level"[ "$rotated_count" -eq "$label_count" ] ||
   fail "$CONTOUR has $label_count contour labels but only $rotated_count are rotated"
@@ -1619,10 +1621,12 @@ span_hatched=$(grep -o 'class="span ax[hv]span"[^>]*fill="url(#hatch-' \
   "$CONTROLS" | wc -l | tr -d ' ')
 [ "$span_hatched" -eq 2 ] ||
   fail "$CONTROLS should hatch both shaded spans"
-grep -q 'class="span axhspan"[^>]*stroke="#b45309" stroke-width="2" stroke-opacity="0.7" stroke-linejoin="round" stroke-dasharray="6 4"' "$CONTROLS" ||
+grep -q 'class="span axhspan"[^>]*stroke="#b45309" stroke-width="2" stroke-opacity="0.4" stroke-linejoin="round" stroke-dasharray="6 4" stroke-linecap="square"' "$CONTROLS" ||
   fail "$CONTROLS should outline its horizontal span"
-grep -q 'class="span axvspan"[^>]*stroke="#047857" stroke-width="2.5" stroke-opacity="0.6" stroke-linejoin="bevel" stroke-dasharray="2 3"' "$CONTROLS" ||
+grep -q 'class="span axvspan"[^>]*stroke="#047857" stroke-width="2.5" stroke-opacity="0.5" stroke-linejoin="bevel" stroke-dasharray="2 3" stroke-linecap="round"' "$CONTROLS" ||
   fail "$CONTROLS should outline its vertical span"
+grep -q 'class="span axhspan"[^>]*rx="6"' "$CONTROLS" ||
+  fail "$CONTROLS should round horizontal span corners"
 grep -q 'class="reference"[^>]*stroke-linecap="round"' "$CONTROLS" ||
   fail "$CONTROLS should cap reference lines"
 grep -q 'class="reference"[^>]*stroke-linecap="square"' "$CONTROLS" ||

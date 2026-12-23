@@ -258,6 +258,8 @@
 - `fig:polar_contour` accepts `label_backgroundlinestyle`/`linestyles`,
   `label_backgroundlinejoin`/`linejoins`, and
   `label_backgroundedgealpha`/`edgealphas`.
+- `fig:axhspan`/`fig:axvspan` accept `linealpha`, `linecap`, and `corner`;
+  `fig:polar_contour` accepts `label_backgroundcorner`/`corners`.
 - `fig:tick_label_style` accepts `halocolor`, `halowidth`, and `haloalpha`;
   `fig:polar_axes_style` accepts the `tick_halo*` equivalents.
 

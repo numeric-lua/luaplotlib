@@ -76,6 +76,8 @@ fig:polar_contour(values, {
   label_backgroundpads = { 3, 2, 4, 5 },
   label_backgroundedgecolors = { "#111111", "#b45309", "#1d4ed8", "#6d28d9" },
   label_backgroundedgewidths = { 1.5, 1, 2, 2.5 },
+  label_backgroundcorner = 4,
+  label_backgroundcorners = { 2, 4, 6, 3 },
   label_backgroundedgealpha = 0.5,
   label_backgroundedgealphas = { 0.75, 0.6, 0.85, 0.7 },
   label_backgroundlinestyle = "dotted",
