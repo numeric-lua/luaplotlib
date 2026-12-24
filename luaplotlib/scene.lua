@@ -499,6 +499,7 @@ function M.from_figure(figure)
     title_backgroundedgealpha = figure._title_backgroundedgealpha or 1,
     title_backgroundlinestyle = figure._title_backgroundlinestyle or "solid",
     title_backgroundlinejoin = figure._title_backgroundlinejoin or "miter",
+    title_backgroundlinecap = figure._title_backgroundlinecap or "butt",
     title_halocolor = figure._title_halocolor,
     title_halowidth = figure._title_halowidth or 2.5,
     title_haloalpha = figure._title_haloalpha or 1,
@@ -1564,9 +1565,11 @@ function M.from_figure(figure)
       copy.label_format = series.label_format
       copy.label_rotation = series.label_rotation or 0
       copy.label_weight = series.label_weight or "normal"
+      copy.label_fontstyle = series.label_fontstyle or "normal"
       copy.label_backgroundcolor = series.label_backgroundcolor
       copy.label_backgroundalpha = series.label_backgroundalpha or 1
       copy.label_backgroundpad = series.label_backgroundpad or 2
+      copy.label_backgroundcorner = series.label_backgroundcorner or 2
       copy.label_backgroundedgecolor = series.label_backgroundedgecolor
       copy.label_backgroundedgewidth = series.label_backgroundedgewidth or 0
       copy.label_backgroundedgealpha = series.label_backgroundedgealpha or 1

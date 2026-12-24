@@ -79,7 +79,7 @@ fig:title("luaplotlib: line plot", {
   halocolor = "#ffffff", halowidth = 2.5, haloalpha = 0.9,
   backgroundcolor = "#f8fafc", backgroundedgecolor = "#94a3b8",
   backgroundedgewidth = 1, backgroundlinestyle = "dashed",
-  backgroundlinejoin = "round",
+  backgroundlinejoin = "round", backgroundlinecap = "square",
 })
 fig:xlabel("x (radians)", {
   labelpad = 10, halocolor = "#ffffff", halowidth = 2,

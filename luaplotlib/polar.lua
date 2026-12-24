@@ -1890,6 +1890,8 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
       end
       local weight = (contour.label_weight or "normal") ~= "normal" and
         string.format(' font-weight="%s"', contour.label_weight) or ""
+      local fontstyle = (contour.label_fontstyle or "normal") ~= "normal" and
+        string.format(' font-style="%s"', contour.label_fontstyle) or ""
       local label_alpha = contour.labelalphas and
         contour.labelalphas[level_index] or contour.labelalpha or 1
       local fill_alpha = label_alpha < 1 and
@@ -1909,12 +1911,12 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
         contour.label_halo_widths[level_index] or
         contour.label_halo_width or 2.5
       buf[#buf + 1] = string.format(
-        '    <text class="polar-contour-label" data-level="%s" data-angle="%s" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" paint-order="stroke" stroke="%s" stroke-width="%s" stroke-linejoin="round"%s%s transform="rotate(%s %s %s)"%s>%s</text>',
+        '    <text class="polar-contour-label" data-level="%s" data-angle="%s" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle" paint-order="stroke" stroke="%s" stroke-width="%s" stroke-linejoin="round"%s%s transform="rotate(%s %s %s)"%s%s>%s</text>',
         util.fmt(plan.level), util.fmt(plan.angle), util.fmt(plan.x),
         util.fmt(baseline), util.fmt(fontsize),
         label_color, halo_color, util.fmt(halo_width), fill_alpha,
         halo_opacity, util.fmt(plan.angle), util.fmt(plan.x),
-        util.fmt(baseline), weight, util.escape_xml(plan.text))
+        util.fmt(baseline), weight, fontstyle, util.escape_xml(plan.text))
     end
     buf[#buf + 1] = '   </g>'
   end
@@ -2914,10 +2916,14 @@ local function render_title(figure, geom, buf)
         figure._title_backgroundlinejoin ~= "miter" and
         string.format(' stroke-linejoin="%s"',
           figure._title_backgroundlinejoin) or ""
-      edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+      local title_cap = figure._title_backgroundlinecap ~= nil and
+        figure._title_backgroundlinecap ~= "butt" and
+        string.format(' stroke-linecap="%s"',
+          figure._title_backgroundlinecap) or ""
+      edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
         figure._title_backgroundedgecolor,
         util.fmt(figure._title_backgroundedgewidth or 1), edge_opacity,
-        bg_dash, title_join)
+        bg_dash, title_join, title_cap)
     end
     buf[#buf + 1] = string.format(
       '  <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -4359,6 +4365,7 @@ function M.to_scene(figure)
     title_backgroundedgealpha = figure._title_backgroundedgealpha or 1,
     title_backgroundlinestyle = figure._title_backgroundlinestyle or "solid",
     title_backgroundlinejoin = figure._title_backgroundlinejoin or "miter",
+    title_backgroundlinecap = figure._title_backgroundlinecap or "butt",
     title_halocolor = figure._title_halocolor,
     title_halowidth = figure._title_halowidth or 2.5,
     title_haloalpha = figure._title_haloalpha or 1,
@@ -4625,6 +4632,7 @@ function M.to_scene(figure)
         label_color = contour.label_color,
         label_format = contour.label_format,
         label_weight = contour.label_weight or "normal",
+        label_fontstyle = contour.label_fontstyle or "normal",
         label_halo_color = contour.label_halo_color or "#ffffff",
         labelalpha = contour.labelalpha or 1,
         label_halo_width = contour.label_halo_width or 2.5,

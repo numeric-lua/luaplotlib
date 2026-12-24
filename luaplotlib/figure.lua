@@ -309,6 +309,7 @@ local POLAR_CONTOUR_OPTIONS = {
   label_color = true,
   label_format = true,
   label_weight = true,
+  label_fontstyle = true,
   label_halo_color = true,
   labelalpha = true,
   label_halo_width = true,
@@ -949,11 +950,13 @@ local CONTOUR_OPTIONS = {
   label_format = true,
   label_rotation = true,
   label_weight = true,
+  label_fontstyle = true,
   label_backgroundcolor = true,
   label_backgroundalpha = true,
   label_backgroundpad = true,
   label_backgroundedgecolor = true,
   label_backgroundedgewidth = true,
+  label_backgroundcorner = true,
   label_backgroundedgealpha = true,
   label_backgroundlinestyle = true,
   label_backgroundlinejoin = true,
@@ -962,6 +965,7 @@ local CONTOUR_OPTIONS = {
   label_backgroundpads = true,
   label_backgroundedgecolors = true,
   label_backgroundedgewidths = true,
+  label_backgroundcorners = true,
   label_backgroundedgealphas = true,
   label_backgroundlinestyles = true,
   label_backgroundlinejoins = true,
@@ -4407,6 +4411,10 @@ function Figure:polar_contour(values, opts)
   if label_weight ~= "normal" and label_weight ~= "bold" then
     fail("polar contour label_weight must be 'normal' or 'bold'")
   end
+  local label_fontstyle = opts.label_fontstyle or "normal"
+  if label_fontstyle ~= "normal" and label_fontstyle ~= "italic" then
+    fail("polar contour label_fontstyle must be 'normal' or 'italic'")
+  end
   local label_halo_color = "#ffffff"
   if opts.label_halo_color ~= nil then
     label_halo_color = util.check_color(opts.label_halo_color,
@@ -4555,6 +4563,7 @@ function Figure:polar_contour(values, opts)
     label_color = label_color,
     label_format = label_format,
     label_weight = label_weight,
+    label_fontstyle = label_fontstyle,
     label_halo_color = label_halo_color,
     labelalpha = labelalpha,
     label_halo_width = label_halo_width,
@@ -9988,6 +9997,10 @@ function Figure:contour(values, opts)
   if label_weight ~= "normal" and label_weight ~= "bold" then
     fail("contour label_weight must be 'normal' or 'bold'")
   end
+  local label_fontstyle = opts.label_fontstyle or "normal"
+  if label_fontstyle ~= "normal" and label_fontstyle ~= "italic" then
+    fail("contour label_fontstyle must be 'normal' or 'italic'")
+  end
   local label_backgroundcolor
   if opts.label_backgroundcolor ~= nil then
     label_backgroundcolor = util.check_color(opts.label_backgroundcolor,
@@ -10013,6 +10026,11 @@ function Figure:contour(values, opts)
     label_backgroundedgewidth = util.check_number(
       opts.label_backgroundedgewidth,
       "contour label_backgroundedgewidth", 0)
+  end
+  local label_backgroundcorner = 2
+  if opts.label_backgroundcorner ~= nil then
+    label_backgroundcorner = util.check_number(opts.label_backgroundcorner,
+      "contour label_backgroundcorner", 0)
   end
   local label_backgroundedgealpha = 1
   if opts.label_backgroundedgealpha ~= nil then
@@ -10087,6 +10105,9 @@ function Figure:contour(values, opts)
     util.check_color)
   local label_backgroundedgewidths = level_label_array(
     opts.label_backgroundedgewidths, "label_backgroundedgewidths",
+    function(value, name) return util.check_number(value, name, 0) end)
+  local label_backgroundcorners = level_label_array(
+    opts.label_backgroundcorners, "label_backgroundcorners",
     function(value, name) return util.check_number(value, name, 0) end)
   local label_backgroundedgealphas = level_label_array(
     opts.label_backgroundedgealphas, "label_backgroundedgealphas",
@@ -10184,6 +10205,7 @@ function Figure:contour(values, opts)
       label_format = label_format,
       label_rotation = label_rotation,
       label_weight = label_weight,
+      label_fontstyle = label_fontstyle,
       label_backgroundcolor = label_backgroundcolors and
         label_backgroundcolors[level_index] or label_backgroundcolor,
       label_backgroundalpha = label_backgroundalphas and
@@ -10194,6 +10216,8 @@ function Figure:contour(values, opts)
         label_backgroundedgecolors[level_index] or label_backgroundedgecolor,
       label_backgroundedgewidth = label_backgroundedgewidths and
         label_backgroundedgewidths[level_index] or label_backgroundedgewidth,
+      label_backgroundcorner = label_backgroundcorners and
+        label_backgroundcorners[level_index] or label_backgroundcorner,
       label_backgroundedgealpha = label_backgroundedgealphas and
         label_backgroundedgealphas[level_index] or label_backgroundedgealpha,
       label_backgroundlinestyle = label_backgroundlinestyles and
@@ -12876,7 +12900,7 @@ function Figure:title(text, opts)
         backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
         backgroundedgecolor = true, backgroundedgewidth = true,
         backgroundedgealpha = true, backgroundlinestyle = true,
-        backgroundlinejoin = true,
+        backgroundlinejoin = true, backgroundlinecap = true,
         halocolor = true, halowidth = true, haloalpha = true },
       "title")
     if opts.loc ~= nil then
@@ -12958,6 +12982,14 @@ function Figure:title(text, opts)
       fail("title backgroundlinejoin must be miter, round, or bevel")
     end
   end
+  local backgroundlinecap = self._title_backgroundlinecap or "butt"
+  if opts ~= nil and opts.backgroundlinecap ~= nil then
+    backgroundlinecap = opts.backgroundlinecap
+    if backgroundlinecap ~= "round" and backgroundlinecap ~= "butt" and
+        backgroundlinecap ~= "square" then
+      fail("title backgroundlinecap must be round, butt, or square")
+    end
+  end
   local halocolor = self._title_halocolor
   if opts ~= nil and opts.halocolor ~= nil then
     halocolor = util.check_color(opts.halocolor, "title halocolor")
@@ -12986,6 +13018,7 @@ function Figure:title(text, opts)
   self._title_backgroundedgealpha = backgroundedgealpha
   self._title_backgroundlinestyle = backgroundlinestyle
   self._title_backgroundlinejoin = backgroundlinejoin
+  self._title_backgroundlinecap = backgroundlinecap
   self._title_halocolor = halocolor
   self._title_halowidth = halowidth
   self._title_haloalpha = haloalpha

@@ -110,6 +110,8 @@ grep -q 'class="polar-contour-line"[^>]*stroke-linecap="butt" stroke-linejoin="b
   fail "$CONTOUR should style contour caps and joins"
 grep -q 'class="polar-contour-label-background"[^>]*fill="#ffffff" fill-opacity="0.75" stroke="#111111" stroke-width="1.5"' "$CONTOUR" ||
   fail "$CONTOUR should back polar contour labels"
+grep -q 'class="polar-contour-label"[^>]*font-style="italic"' "$CONTOUR" ||
+  fail "$CONTOUR should italicize polar contour labels"
 grep -q 'class="polar-contour-label-background"[^>]*fill="#fef3c7" fill-opacity="0.6" stroke="#b45309" stroke-width="1"' "$CONTOUR" ||
   fail "$CONTOUR should vary polar contour label backgrounds per level"
 grep -q 'class="polar-contour-label-background"[^>]*stroke-opacity="0.6" stroke-dasharray="2 3" stroke-linejoin="bevel"' "$CONTOUR" ||
@@ -921,6 +923,8 @@ grep -q 'class="tick-label-background"[^>]*stroke-dasharray="2 3"' "$LINE" ||
   fail "$LINE should dot its tick label boxes"
 grep -q 'class="title-background"[^>]*stroke-linejoin="round"' "$LINE" ||
   fail "$LINE should join its title box"
+grep -q 'class="title-background"[^>]*stroke-linecap="square"' "$LINE" ||
+  fail "$LINE should cap its title box"
 grep -q 'class="tick-label-background"[^>]*stroke-linejoin="bevel"' "$LINE" ||
   fail "$LINE should join its tick label boxes"
 grep -q 'class="legend-label-background"[^>]*rx="2" fill="#fff7ed" fill-opacity="0.7" stroke="#b45309"' "$LINE" ||
@@ -1905,6 +1909,10 @@ grep -q 'class="contour-label"[^>]*font-weight="bold"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS should bold contour labels"
 grep -q 'class="contour-label"[^>]*transform="rotate([^)]*)"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS should rotate contour labels"
+grep -q 'class="contour-label"[^>]*font-style="italic"' "$CONTOUR_COORDS" ||
+  fail "$CONTOUR_COORDS should italicize contour labels"
+grep -q 'class="contour-label-background"[^>]*rx="6"' "$CONTOUR_COORDS" ||
+  fail "$CONTOUR_COORDS should vary contour label box corners"
 grep -q 'class="contour-label-background"[^>]*fill="#eff6ff" fill-opacity="0.8" stroke="#1d4ed8" stroke-width="1"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS should style per-level label backgrounds"
 grep -q 'class="contour-label-background"[^>]*stroke-opacity="0.5" stroke-dasharray="2 3" stroke-linejoin="bevel"' "$CONTOUR_COORDS" ||

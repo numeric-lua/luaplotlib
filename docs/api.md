@@ -446,6 +446,7 @@ line/scatter/bar/error-bar series.
 | `label_color` | color string | contour color |
 | `label_format` | `string.format` pattern | tick formatting |
 | `label_weight` | `"normal"` or `"bold"` | `"normal"` |
+| `label_fontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `label_halo_color` | color string | `#ffffff` |
 | `labelalpha` | number in [0, 1] | `1` |
 | `label_halo_width` | number ≥ 0 | `2.5` |
@@ -481,7 +482,8 @@ line/scatter/bar/error-bar series.
 
 `labels = true` draws haloed level labels along the contour lines;
 `label_fontsize`, `label_color`, `label_format`, `label_weight`,
-`label_halo_color`, `labelalpha`, `label_halo_width`, and `label_halo_alpha`
+`label_fontstyle`, `label_halo_color`, `labelalpha`, `label_halo_width`, and
+`label_halo_alpha`
 style and format them; their plural array forms apply one value per level.
 `label_backgroundcolor`, `label_backgroundalpha`, `label_backgroundpad`,
 `label_backgroundedgecolor`, and `label_backgroundedgewidth` add rotated
@@ -1657,8 +1659,7 @@ entries respectively. When either is supplied, contour geometry and automatic
 ranging use the coordinate values instead of the default index grid, and
 `to_scene()` exports the coordinate arrays. `opts.labels = true` places one
 level label per contour level; `label_fontsize`, `label_color`, and
-`label_format` style and format those labels. `label_rotation` and
-`label_weight` rotate/bold them; `label_backgroundcolor`,
+`label_format` style and format those labels. `label_rotation`, `label_weight`, and `label_fontstyle` rotate/emphasize them; `label_backgroundcolor`,
 `label_backgroundalpha`, and `label_backgroundpad` add an axis-aligned backing
 box. `labelalpha`, `label_halo_color`, `label_halo_width`, and
 `label_halo_alpha` add label opacity and a paint-order halo. Their plural forms
@@ -1666,8 +1667,9 @@ box. `labelalpha`, `label_halo_color`, `label_halo_width`, and
 `label_halo_alphas` apply one value per level, as do
 `label_backgroundcolors`, `label_backgroundalphas`, `label_backgroundpads`,
 `label_backgroundedgecolors`, `label_backgroundedgewidths`,
-`label_backgroundedgealphas`, `label_backgroundlinestyles`, and
-`label_backgroundlinejoins`. `label_backgroundedgecolor`,
+`label_backgroundedgealphas`, `label_backgroundlinestyles`,
+`label_backgroundlinejoins`, and `label_backgroundcorners` (with scalar
+`label_backgroundcorner`, default `2`). `label_backgroundedgecolor`,
 `label_backgroundedgewidth`, `label_backgroundedgealpha`,
 `label_backgroundlinestyle`, and `label_backgroundlinejoin` provide scalar
 border fallbacks. `colors` and `alphas` also accept one value per level;
@@ -1925,7 +1927,8 @@ accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
 `halocolor`, `halowidth`, and `haloalpha` text halos. Titles can also carry a
 background box through `backgroundcolor`, `backgroundalpha`,
 `backgroundpad`, `backgroundcorner`, `backgroundedgecolor`,
-`backgroundedgewidth`, and `backgroundedgealpha`. Calling
+`backgroundedgewidth`, `backgroundedgealpha`, `backgroundlinestyle`,
+`backgroundlinejoin`, and `backgroundlinecap`. Calling
 `title(text)` without options keeps the last alignment. Scenes export the
 resolved `title_align`. `fontsize` (number > 0), `color`,
 `fontweight = "normal" | "bold"`, `fontstyle = "normal" | "italic"`, and

@@ -857,7 +857,8 @@ fig:legend({ markerfirst = false, fontstyle = "italic" })
 Polar errorbars accept per-point `ecolor`, `markersize`, and `elinewidth`
 arrays; polar quiver accepts per-vector `color` and `linewidth` arrays. Figure
 titles also accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
-`backgroundcorner`, `backgroundedgecolor`, and `backgroundedgewidth`. Figure
+`backgroundcorner`, `backgroundedgecolor`, `backgroundedgewidth`,
+`backgroundlinestyle`, `backgroundlinejoin`, and `backgroundlinecap`. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

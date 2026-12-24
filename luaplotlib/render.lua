@@ -3152,14 +3152,17 @@ local function render_contour(series, map_x, map_y, buf)
           bg_join)
       end
       buf[#buf + 1] = string.format(
-        '   <rect class="contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="2" fill="%s" fill-opacity="%s"%s%s/>',
+        '   <rect class="contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
         util.fmt(x - width / 2 - pad), util.fmt(y - height + 2 - pad),
         util.fmt(width + 2 * pad), util.fmt(height + 2 * pad),
+        util.fmt(series.label_backgroundcorner or 2),
         series.label_backgroundcolor,
         util.fmt(series.label_backgroundalpha or 1), border, transform)
     end
     local weight = (series.label_weight or "normal") ~= "normal" and
       string.format(' font-weight="%s"', series.label_weight) or ""
+    local fontstyle = (series.label_fontstyle or "normal") ~= "normal" and
+      string.format(' font-style="%s"', series.label_fontstyle) or ""
     local alpha_attr = (series.labelalpha or 1) < 1 and
       string.format(' fill-opacity="%s"', util.fmt(series.labelalpha)) or ""
     local halo_attr = ""
@@ -3173,10 +3176,10 @@ local function render_contour(series, map_x, map_y, buf)
         util.fmt(series.label_halo_width), halo_opacity)
     end
     buf[#buf + 1] = string.format(
-      '   <text class="contour-label" x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s>%s</text>',
+      '   <text class="contour-label" x="%s" y="%s" font-size="%s" fill="%s"%s%s%s%s%s>%s</text>',
       util.fmt(x), util.fmt(y), util.fmt(fontsize),
-      series.label_color or series.style.color, weight, alpha_attr, halo_attr,
-      transform, util.escape_xml(label_text))
+      series.label_color or series.style.color, weight, fontstyle,
+      alpha_attr, halo_attr, transform, util.escape_xml(label_text))
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -4182,10 +4185,14 @@ function M.to_pie_svg(fig)
           fig._title_backgroundlinejoin ~= "miter" and
           string.format(' stroke-linejoin="%s"',
             fig._title_backgroundlinejoin) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local bg_cap = fig._title_backgroundlinecap ~= nil and
+          fig._title_backgroundlinecap ~= "butt" and
+          string.format(' stroke-linecap="%s"',
+            fig._title_backgroundlinecap) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           fig._title_backgroundedgecolor,
           util.fmt(fig._title_backgroundedgewidth or 1), edge_opacity,
-          bg_dash, bg_join)
+          bg_dash, bg_join, bg_cap)
       end
       add(string.format(' <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(box_left), util.fmt(28 - title_size + 2 - pad),
@@ -5520,10 +5527,14 @@ function M.to_svg(fig)
           fig._title_backgroundlinejoin ~= "miter" and
           string.format(' stroke-linejoin="%s"',
             fig._title_backgroundlinejoin) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local bg_cap = fig._title_backgroundlinecap ~= nil and
+          fig._title_backgroundlinecap ~= "butt" and
+          string.format(' stroke-linecap="%s"',
+            fig._title_backgroundlinecap) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           fig._title_backgroundedgecolor,
           util.fmt(fig._title_backgroundedgewidth or 1), edge_opacity,
-          bg_dash, bg_join)
+          bg_dash, bg_join, bg_cap)
       end
       printf('   <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(box_left), util.fmt(title_baseline - title_size + 2 - pad),

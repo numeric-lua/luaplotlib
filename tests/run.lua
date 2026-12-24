@@ -384,6 +384,7 @@ local test_files = {
   "test_ecdf_marker_and_linealpha.lua",
   "test_linealpha_line_series.lua",
   "test_errorbar_capline_styles.lua",
+  "test_contour_and_title_styles.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

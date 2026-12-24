@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:contour`/`fig:polar_contour` accept `label_fontstyle`;
+  `fig:contour` accepts `label_backgroundcorner`/`label_backgroundcorners`;
+  `fig:title` accepts `backgroundlinecap`.
 - `fig:errorbar`/`fig:polar_errorbar` accept `caplinealpha`/`caplinealphas`,
   `caplinecapstyle`/`caplinecapstyles`, and `caplinelestyle`/`caplinelestyles`.
 
