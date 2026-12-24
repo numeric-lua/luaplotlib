@@ -862,10 +862,14 @@ local function render_legend(fig, geom, buf)
           opts.title_backgroundlinejoin ~= "miter" and
           string.format(' stroke-linejoin="%s"',
             opts.title_backgroundlinejoin) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local title_cap = opts.title_backgroundlinecap ~= nil and
+          opts.title_backgroundlinecap ~= "butt" and
+          string.format(' stroke-linecap="%s"',
+            opts.title_backgroundlinecap) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           opts.title_backgroundedgecolor,
           util.fmt(opts.title_backgroundedgewidth or 1), edge_opacity,
-          title_dash, title_join)
+          title_dash, title_join, title_cap)
       end
       buf[#buf + 1] = string.format(
         '  <rect class="legend-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -928,9 +932,15 @@ local function render_legend(fig, geom, buf)
         local label_join = label_join_style ~= nil and
           label_join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', label_join_style) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local label_cap_style = opts.labelbackgroundlinecaps and
+          opts.labelbackgroundlinecaps[entry_index] or
+          opts.labelbackgroundlinecap
+        local label_cap = label_cap_style ~= nil and
+          label_cap_style ~= "butt" and
+          string.format(' stroke-linecap="%s"', label_cap_style) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           edge_color, util.fmt(edge_width), edge_opacity, label_dash,
-          label_join)
+          label_join, label_cap)
       end
       local alpha = opts.labelbackgroundalphas and
         opts.labelbackgroundalphas[entry_index] or opts.labelbackgroundalpha or 0.9
@@ -4378,10 +4388,16 @@ function M.to_pie_svg(fig)
             local pct_bg_join = pct_bg_join_style ~= nil and
               pct_bg_join_style ~= "miter" and
               string.format(' stroke-linejoin="%s"', pct_bg_join_style) or ""
+            local pct_bg_cap_style = pie.pctbackgroundlinecaps and
+              pie.pctbackgroundlinecaps[index] or
+              pie.pctbackgroundlinecap
+            local pct_bg_cap = pct_bg_cap_style ~= nil and
+              pct_bg_cap_style ~= "butt" and
+              string.format(' stroke-linecap="%s"', pct_bg_cap_style) or ""
             bg_edge = string.format(
-              ' stroke="%s" stroke-width="%s"%s%s%s',
+              ' stroke="%s" stroke-width="%s"%s%s%s%s',
               bg_edge_color, util.fmt(edge_width), edge_opacity,
-              pct_bg_dash, pct_bg_join)
+              pct_bg_dash, pct_bg_join, pct_bg_cap)
           end
           local bg_alpha = pie.pctbackgroundalphas and
             pie.pctbackgroundalphas[index] or pie.pctbackgroundalpha or 0.9
@@ -4514,10 +4530,16 @@ function M.to_pie_svg(fig)
           local label_bg_join = label_bg_join_style ~= nil and
             label_bg_join_style ~= "miter" and
             string.format(' stroke-linejoin="%s"', label_bg_join_style) or ""
+          local label_bg_cap_style = pie.labelbackgroundlinecaps and
+            pie.labelbackgroundlinecaps[index] or
+            pie.labelbackgroundlinecap
+          local label_bg_cap = label_bg_cap_style ~= nil and
+            label_bg_cap_style ~= "butt" and
+            string.format(' stroke-linecap="%s"', label_bg_cap_style) or ""
           bg_edge = string.format(
-            ' stroke="%s" stroke-width="%s"%s%s%s',
+            ' stroke="%s" stroke-width="%s"%s%s%s%s',
             bg_edge_color, util.fmt(edge_width), edge_opacity,
-            label_bg_dash, label_bg_join)
+            label_bg_dash, label_bg_join, label_bg_cap)
         end
         local bg_alpha = pie.labelbackgroundalphas and
           pie.labelbackgroundalphas[index] or pie.labelbackgroundalpha or 0.9

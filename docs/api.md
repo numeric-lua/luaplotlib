@@ -181,12 +181,16 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelbackgroundlinestyles` | one outline style per entry | `labelbackgroundlinestyle` |
 | `labelbackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `labelbackgroundlinejoins` | one outline join per entry | `labelbackgroundlinejoin` |
+| `labelbackgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `labelbackgroundlinecaps` | one outline cap per entry | `labelbackgroundlinecap` |
 | `labelbackgroundedgealpha` | number in [0, 1] | `1` |
 | `labelbackgroundedgealphas` | one outline opacity per slice | `labelbackgroundedgealpha` |
 | `labelbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `labelbackgroundlinestyles` | one outline style per slice | `labelbackgroundlinestyle` |
 | `labelbackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `labelbackgroundlinejoins` | one outline join per slice | `labelbackgroundlinejoin` |
+| `labelbackgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `labelbackgroundlinecaps` | one outline cap per slice | `labelbackgroundlinecap` |
 | `labelbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `labelbackgroundlinestyles` | one outline style per label | `labelbackgroundlinestyle` |
 | `labelhalocolor` | color string | no halo |
@@ -234,6 +238,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `pctbackgroundlinestyles` | one outline style per slice | `pctbackgroundlinestyle` |
 | `pctbackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `pctbackgroundlinejoins` | one outline join per slice | `pctbackgroundlinejoin` |
+| `pctbackgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `pctbackgroundlinecaps` | one outline cap per slice | `pctbackgroundlinecap` |
 | `labelhalocolor` | color string | no halo |
 | `labelhalowidth` | number ≥ 0 | `2.5` |
 | `pcthalocolor` | color string | no halo |
@@ -362,8 +368,9 @@ per-bar `valuehalocolors`/`valuehalowidths`/`valuehaloalphas`. Value boxes
 accept outlines through `valuebackgroundedgecolor`,
 `valuebackgroundedgewidth`, `valuebackgroundedgealpha`, and per-bar
 `valuebackgroundedgecolors`/`valuebackgroundedgewidths`/`valuebackgroundedgealphas`;
-value-box dashes use `valuebackgroundlinestyle`/`valuebackgroundlinestyles`
-and joins use `valuebackgroundlinejoin`/`valuebackgroundlinejoins`.
+value-box dashes use `valuebackgroundlinestyle`/`valuebackgroundlinestyles`,
+joins use `valuebackgroundlinejoin`/`valuebackgroundlinejoins`, and caps use
+`valuebackgroundlinecap`/`valuebackgroundlinecaps`.
 `linestyle`/`linestyles`, `linejoin`/`linejoins`,
 `linecap`/`linecaps`, `linealpha`/`linealphas`, `edgealpha`, and `edgealphas`
 vary outlines per bar. Scenes export the
@@ -1742,6 +1749,8 @@ fig:bar({ "Q1", "Q2" }, {
 | `valuebackgroundlinestyles` | per-bar outline styles | `valuebackgroundlinestyle` |
 | `valuebackgroundlinejoin` | scalar outline join | `"miter"` |
 | `valuebackgroundlinejoins` | per-bar outline joins | `valuebackgroundlinejoin` |
+| `valuebackgroundlinecap` | scalar outline cap | `"butt"` |
+| `valuebackgroundlinecaps` | per-bar outline caps | `valuebackgroundlinecap` |
 | `valuehalocolor` | color string | no halo |
 | `valuehalowidth` | number ≥ 0 | `2.5` |
 | `valuehaloalpha` | number in [0, 1] | `1` |
@@ -2233,6 +2242,7 @@ No options are required.
 | `title_backgroundedgewidth` | number ≥ 0 | `1` |
 | `title_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `title_backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `title_backgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `title_fontsize` | number > 0 | `fontsize` |
 | `titlecolor` | color string | `#222222` |
 | `titlealpha` | number in [0, 1] | `1` |

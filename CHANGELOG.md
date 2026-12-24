@@ -1,5 +1,10 @@
 ## Unreleased
 
+- `fig:legend` accepts `labelbackgroundlinecap`/`labelbackgroundlinecaps` and
+  `title_backgroundlinecap`; `fig:pie` accepts
+  `labelbackgroundlinecap`/`labelbackgroundlinecaps` and
+  `pctbackgroundlinecap`/`pctbackgroundlinecaps`; `fig:polar_bar` accepts
+  `valuebackgroundlinecap`/`valuebackgroundlinecaps`.
 - `fig:tick_label_style` accepts `backgroundlinecap`;
   `fig:axis_label_style`/`xlabel`/`ylabel` accept `backgroundlinecap`;
   `fig:polar_axes_style` accepts tick box line caps;

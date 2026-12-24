@@ -788,9 +788,15 @@ local function render_bar(series, figure, cfg, geom, buf)
             local edge_join = edge_join_style ~= nil and
               edge_join_style ~= "miter" and
               string.format(' stroke-linejoin="%s"', edge_join_style) or ""
-            bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+            local edge_cap_style = series.valuebackgroundlinecaps and
+              series.valuebackgroundlinecaps[index] or
+              series.valuebackgroundlinecap
+            local edge_cap = edge_cap_style ~= nil and
+              edge_cap_style ~= "butt" and
+              string.format(' stroke-linecap="%s"', edge_cap_style) or ""
+            bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
               edge_color, util.fmt(edge_width), edge_opacity, edge_dash,
-              edge_join)
+              edge_join, edge_cap)
           end
           buf[#buf + 1] = string.format(
             '   <rect class="polar-bar-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -3633,10 +3639,14 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
           opts.title_backgroundlinejoin ~= "miter" and
           string.format(' stroke-linejoin="%s"',
             opts.title_backgroundlinejoin) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local title_cap = opts.title_backgroundlinecap ~= nil and
+          opts.title_backgroundlinecap ~= "butt" and
+          string.format(' stroke-linecap="%s"',
+            opts.title_backgroundlinecap) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           opts.title_backgroundedgecolor,
           util.fmt(opts.title_backgroundedgewidth or 1), edge_opacity,
-          title_dash, title_join)
+          title_dash, title_join, title_cap)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="legend-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -3705,9 +3715,15 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
         local label_join = label_join_style ~= nil and
           label_join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', label_join_style) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local label_cap_style = opts.labelbackgroundlinecaps and
+          opts.labelbackgroundlinecaps[entry_index] or
+          opts.labelbackgroundlinecap
+        local label_cap = label_cap_style ~= nil and
+          label_cap_style ~= "butt" and
+          string.format(' stroke-linecap="%s"', label_cap_style) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           edge_color, util.fmt(edge_width), edge_opacity, label_dash,
-          label_join)
+          label_join, label_cap)
       end
       local alpha = opts.labelbackgroundalphas and
         opts.labelbackgroundalphas[entry_index] or opts.labelbackgroundalpha or 0.9
@@ -4474,6 +4490,8 @@ function M.to_scene(figure)
         opts.title_backgroundlinestyle or "solid",
       title_backgroundlinejoin =
         opts.title_backgroundlinejoin or "miter",
+      title_backgroundlinecap =
+        opts.title_backgroundlinecap or "butt",
       labelcolor = opts.labelcolor or "#222222",
       labelcolors = opts.labelcolors and copy_array(opts.labelcolors) or nil,
       labelalpha = opts.labelalpha or 1,
@@ -4540,6 +4558,9 @@ function M.to_scene(figure)
       labelbackgroundlinejoin = opts.labelbackgroundlinejoin or "miter",
       labelbackgroundlinejoins = opts.labelbackgroundlinejoins and
         copy_array(opts.labelbackgroundlinejoins) or nil,
+      labelbackgroundlinecap = opts.labelbackgroundlinecap or "butt",
+      labelbackgroundlinecaps = opts.labelbackgroundlinecaps and
+        copy_array(opts.labelbackgroundlinecaps) or nil,
       labelhalocolor = opts.labelhalocolor,
       labelhalowidth = opts.labelhalowidth or 2.5,
       labelhalocolors = opts.labelhalocolors and
@@ -4765,6 +4786,9 @@ function M.to_scene(figure)
       copy.valuebackgroundlinejoin = series.valuebackgroundlinejoin
       copy.valuebackgroundlinejoins = series.valuebackgroundlinejoins and
         copy_array(series.valuebackgroundlinejoins) or nil
+      copy.valuebackgroundlinecap = series.valuebackgroundlinecap or "butt"
+      copy.valuebackgroundlinecaps = series.valuebackgroundlinecaps and
+        copy_array(series.valuebackgroundlinecaps) or nil
       copy.valuehalocolor = series.valuehalocolor
       copy.valuehalowidth = series.valuehalowidth or 2.5
       copy.valuehaloalpha = series.valuehaloalpha or 1

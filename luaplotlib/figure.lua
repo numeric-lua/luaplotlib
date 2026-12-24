@@ -129,6 +129,8 @@ local POLAR_BAR_OPTIONS = {
   valuebackgroundlinestyles = true,
   valuebackgroundlinejoin = true,
   valuebackgroundlinejoins = true,
+  valuebackgroundlinecap = true,
+  valuebackgroundlinecaps = true,
   valuehalocolor = true,
   valuehalowidth = true,
   valuehaloalpha = true,
@@ -774,6 +776,8 @@ local PIE_OPTIONS = {
   labelbackgroundlinestyles = true,
   labelbackgroundlinejoin = true,
   labelbackgroundlinejoins = true,
+  labelbackgroundlinecap = true,
+  labelbackgroundlinecaps = true,
   labelbackgroundcolors = true,
   labelbackgroundalphas = true,
   labelbackgroundpads = true,
@@ -799,6 +803,8 @@ local PIE_OPTIONS = {
   pctbackgroundlinestyles = true,
   pctbackgroundlinejoin = true,
   pctbackgroundlinejoins = true,
+  pctbackgroundlinecap = true,
+  pctbackgroundlinecaps = true,
   labelhalocolor = true,
   labelhalowidth = true,
   pcthalocolor = true,
@@ -3100,6 +3106,11 @@ function Figure:polar_bar(theta, r, opts)
       valuebackgroundlinejoin ~= "bevel" then
     fail("polar bar valuebackgroundlinejoin must be miter, round, or bevel")
   end
+  local valuebackgroundlinecap = opts.valuebackgroundlinecap or "butt"
+  if valuebackgroundlinecap ~= "round" and valuebackgroundlinecap ~= "butt" and
+      valuebackgroundlinecap ~= "square" then
+    fail("polar bar valuebackgroundlinecap must be round, butt, or square")
+  end
   local valuebackgroundedgealpha = 1
   if opts.valuebackgroundedgealpha ~= nil then
     valuebackgroundedgealpha = util.check_alpha(
@@ -3179,6 +3190,14 @@ function Figure:polar_bar(theta, r, opts)
       end
       return value
     end)
+  local valuebackgroundlinecaps = per_bar_array(
+    opts.valuebackgroundlinecaps, "valuebackgroundlinecaps",
+    function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {
@@ -3215,6 +3234,8 @@ function Figure:polar_bar(theta, r, opts)
     valuebackgroundlinestyles = valuebackgroundlinestyles,
     valuebackgroundlinejoin = valuebackgroundlinejoin,
     valuebackgroundlinejoins = valuebackgroundlinejoins,
+    valuebackgroundlinecap = valuebackgroundlinecap,
+    valuebackgroundlinecaps = valuebackgroundlinecaps,
     valuehalocolor = valuehalocolor,
     valuehalowidth = valuehalowidth,
     valuehaloalpha = valuehaloalpha,
@@ -8609,6 +8630,11 @@ function Figure:pie(values, opts)
       pctbackgroundlinejoin ~= "bevel" then
     fail("pie pctbackgroundlinejoin must be miter, round, or bevel")
   end
+  local pctbackgroundlinecap = opts.pctbackgroundlinecap or "butt"
+  if pctbackgroundlinecap ~= "round" and pctbackgroundlinecap ~= "butt" and
+      pctbackgroundlinecap ~= "square" then
+    fail("pie pctbackgroundlinecap must be round, butt, or square")
+  end
   local labelbackgroundedgealpha = 1
   if opts.labelbackgroundedgealpha ~= nil then
     labelbackgroundedgealpha = util.check_alpha(
@@ -8625,6 +8651,11 @@ function Figure:pie(values, opts)
       labelbackgroundlinejoin ~= "round" and
       labelbackgroundlinejoin ~= "bevel" then
     fail("pie labelbackgroundlinejoin must be miter, round, or bevel")
+  end
+  local labelbackgroundlinecap = opts.labelbackgroundlinecap or "butt"
+  if labelbackgroundlinecap ~= "round" and labelbackgroundlinecap ~= "butt" and
+      labelbackgroundlinecap ~= "square" then
+    fail("pie labelbackgroundlinecap must be round, butt, or square")
   end
   local labelhalocolor
   if opts.labelhalocolor ~= nil then
@@ -8746,6 +8777,16 @@ function Figure:pie(values, opts)
   local pctbackgroundlinejoins = pie_halo_array(
     opts.pctbackgroundlinejoins, "pctbackgroundlinejoins",
     pie_line_join)
+  local function pie_line_cap(value, name)
+    if value ~= "round" and value ~= "butt" and value ~= "square" then
+      fail(name .. " must be round, butt, or square")
+    end
+    return value
+  end
+  local labelbackgroundlinecaps = pie_halo_array(
+    opts.labelbackgroundlinecaps, "labelbackgroundlinecaps", pie_line_cap)
+  local pctbackgroundlinecaps = pie_halo_array(
+    opts.pctbackgroundlinecaps, "pctbackgroundlinecaps", pie_line_cap)
   local labelweights
   local labelweight = "normal"
   if type(opts.labelweight) == "table" then
@@ -9127,6 +9168,8 @@ function Figure:pie(values, opts)
     labelbackgroundlinestyles = labelbackgroundlinestyles,
     labelbackgroundlinejoin = labelbackgroundlinejoin,
     labelbackgroundlinejoins = labelbackgroundlinejoins,
+    labelbackgroundlinecap = labelbackgroundlinecap,
+    labelbackgroundlinecaps = labelbackgroundlinecaps,
     pctbackgroundcolor = pctbackgroundcolor,
     pctbackgroundalpha = pctbackgroundalpha,
     pctbackgroundpad = pctbackgroundpad,
@@ -9139,6 +9182,8 @@ function Figure:pie(values, opts)
     pctbackgroundlinestyles = pctbackgroundlinestyles,
     pctbackgroundlinejoin = pctbackgroundlinejoin,
     pctbackgroundlinejoins = pctbackgroundlinejoins,
+    pctbackgroundlinecap = pctbackgroundlinecap,
+    pctbackgroundlinecaps = pctbackgroundlinecaps,
     pctbackgroundcolors = pctbackgroundcolors,
     pctbackgroundalphas = pctbackgroundalphas,
     pctbackgroundpads = pctbackgroundpads,
@@ -13993,6 +14038,8 @@ function Figure:legend(opts)
       labelbackgroundlinestyles = true,
       labelbackgroundlinejoin = true,
       labelbackgroundlinejoins = true,
+      labelbackgroundlinecap = true,
+      labelbackgroundlinecaps = true,
       labelbackgroundcolors = true,
       labelbackgroundalphas = true,
       labelbackgroundpads = true,
@@ -14024,6 +14071,7 @@ function Figure:legend(opts)
       title_backgroundedgealpha = true,
       title_backgroundlinestyle = true,
       title_backgroundlinejoin = true,
+      title_backgroundlinecap = true,
       titlecolor = true,
       titlealpha = true,
       title_align = true,
@@ -14223,6 +14271,16 @@ function Figure:legend(opts)
         fail("legend labelbackgroundlinejoin must be miter, round, or bevel")
       end
     end
+    local labelbackgroundlinecap =
+      self._legend_opts.labelbackgroundlinecap or "butt"
+    if opts.labelbackgroundlinecap ~= nil then
+      labelbackgroundlinecap = opts.labelbackgroundlinecap
+      if labelbackgroundlinecap ~= "round" and
+          labelbackgroundlinecap ~= "butt" and
+          labelbackgroundlinecap ~= "square" then
+        fail("legend labelbackgroundlinecap must be round, butt, or square")
+      end
+    end
     local legend_entries = 0
     local function count_legend_entries(series_list)
       if series_list == nil then return end
@@ -14280,6 +14338,14 @@ function Figure:legend(opts)
       function(value, name)
         if value ~= "miter" and value ~= "round" and value ~= "bevel" then
           fail("legend " .. name .. " must be miter, round, or bevel")
+        end
+        return value
+      end)
+    local labelbackgroundlinecaps = legend_label_array(
+      opts.labelbackgroundlinecaps, "labelbackgroundlinecaps",
+      function(value, name)
+        if value ~= "round" and value ~= "butt" and value ~= "square" then
+          fail("legend " .. name .. " must be round, butt, or square")
         end
         return value
       end)
@@ -14519,6 +14585,16 @@ function Figure:legend(opts)
         fail("legend title_backgroundlinejoin must be miter, round, or bevel")
       end
     end
+    local title_backgroundlinecap =
+      self._legend_opts.title_backgroundlinecap or "butt"
+    if opts.title_backgroundlinecap ~= nil then
+      title_backgroundlinecap = opts.title_backgroundlinecap
+      if title_backgroundlinecap ~= "round" and
+          title_backgroundlinecap ~= "butt" and
+          title_backgroundlinecap ~= "square" then
+        fail("legend title_backgroundlinecap must be round, butt, or square")
+      end
+    end
     local title_align = self._legend_opts.title_align or "left"
     if opts.title_align ~= nil then
       if opts.title_align ~= "left" and opts.title_align ~= "center" and
@@ -14596,6 +14672,8 @@ function Figure:legend(opts)
       labelbackgroundlinestyles = labelbackgroundlinestyles,
       labelbackgroundlinejoin = labelbackgroundlinejoin,
       labelbackgroundlinejoins = labelbackgroundlinejoins,
+      labelbackgroundlinecap = labelbackgroundlinecap,
+      labelbackgroundlinecaps = labelbackgroundlinecaps,
       labelhalocolor = labelhalocolor,
       labelhalocolors = labelhalocolors,
       labelhalowidth = labelhalowidth,
@@ -14623,6 +14701,7 @@ function Figure:legend(opts)
       title_backgroundedgealpha = title_backgroundedgealpha,
       title_backgroundlinestyle = title_backgroundlinestyle,
       title_backgroundlinejoin = title_backgroundlinejoin,
+      title_backgroundlinecap = title_backgroundlinecap,
       fontweight = fontweight,
       fontstyle = fontstyle,
       title_align = title_align,

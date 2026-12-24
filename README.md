@@ -859,8 +859,9 @@ arrays; polar quiver accepts per-vector `color` and `linewidth` arrays. Figure
 titles also accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
 `backgroundcorner`, `backgroundedgecolor`, `backgroundedgewidth`,
 `backgroundlinestyle`, `backgroundlinejoin`, and `backgroundlinecap`.
-Cartesian tick and axis label boxes, polar tick boxes, and colorbar tick/title
-boxes also accept their `backgroundlinecap` equivalents. Figure
+Cartesian tick and axis label boxes, polar tick boxes, colorbar tick/title
+boxes, legend labels/titles, pie label/percent boxes, and polar bar value boxes
+also accept their `backgroundlinecap` equivalents. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

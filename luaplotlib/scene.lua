@@ -663,6 +663,8 @@ function M.from_figure(figure)
         opts.title_backgroundlinestyle or "solid",
       title_backgroundlinejoin =
         opts.title_backgroundlinejoin or "miter",
+      title_backgroundlinecap =
+        opts.title_backgroundlinecap or "butt",
       labelcolor = opts.labelcolor or "#222222",
       labelcolors = opts.labelcolors and copy_array(opts.labelcolors) or nil,
       labelalpha = opts.labelalpha or 1,
@@ -729,6 +731,9 @@ function M.from_figure(figure)
       labelbackgroundlinejoin = opts.labelbackgroundlinejoin or "miter",
       labelbackgroundlinejoins = opts.labelbackgroundlinejoins and
         copy_array(opts.labelbackgroundlinejoins) or nil,
+      labelbackgroundlinecap = opts.labelbackgroundlinecap or "butt",
+      labelbackgroundlinecaps = opts.labelbackgroundlinecaps and
+        copy_array(opts.labelbackgroundlinecaps) or nil,
       labelbackgroundlinejoin = opts.labelbackgroundlinejoin or "miter",
       labelbackgroundlinejoins = opts.labelbackgroundlinejoins and
         copy_array(opts.labelbackgroundlinejoins) or nil,
@@ -854,6 +859,9 @@ function M.from_figure(figure)
       labelbackgroundlinejoin = figure._pie.labelbackgroundlinejoin or "miter",
       labelbackgroundlinejoins = figure._pie.labelbackgroundlinejoins and
         copy_array(figure._pie.labelbackgroundlinejoins) or nil,
+      labelbackgroundlinecap = figure._pie.labelbackgroundlinecap or "butt",
+      labelbackgroundlinecaps = figure._pie.labelbackgroundlinecaps and
+        copy_array(figure._pie.labelbackgroundlinecaps) or nil,
       labelfontstyles = figure._pie.labelfontstyles and
         copy_array(figure._pie.labelfontstyles) or nil,
       pctsize = figure._pie.pctsize or 12,
@@ -894,6 +902,9 @@ function M.from_figure(figure)
       pctbackgroundlinejoin = figure._pie.pctbackgroundlinejoin or "miter",
       pctbackgroundlinejoins = figure._pie.pctbackgroundlinejoins and
         copy_array(figure._pie.pctbackgroundlinejoins) or nil,
+      pctbackgroundlinecap = figure._pie.pctbackgroundlinecap or "butt",
+      pctbackgroundlinecaps = figure._pie.pctbackgroundlinecaps and
+        copy_array(figure._pie.pctbackgroundlinecaps) or nil,
       labelhalocolor = figure._pie.labelhalocolor,
       labelhalowidth = figure._pie.labelhalowidth or 2.5,
       pcthalocolor = figure._pie.pcthalocolor,

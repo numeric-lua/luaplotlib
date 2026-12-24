@@ -193,6 +193,8 @@ grep -q 'class="polar-bar-value-background"[^>]*stroke-dasharray="2 3"' "$POLAR_
   fail "$POLAR_BARS should dot its value backgrounds"
 grep -q 'class="polar-bar-value-background"[^>]*stroke-linejoin="round"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should join its value box outlines"
+grep -q 'class="polar-bar-value-background"[^>]*stroke-linecap="round"' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should cap value box outlines"
 grep -q 'class="polar-bar-value"[^>]*stroke-opacity="0.5"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should vary value-label halo opacity"
 grep -q 'class="polar-bar"[^>]*stroke-dasharray="6 4"' "$POLAR_BARS" ||
@@ -929,6 +931,10 @@ grep -q 'class="tick-label-background"[^>]*stroke-linecap="square"' "$LINE" ||
   fail "$LINE should cap its tick label boxes"
 grep -q 'class="xlabel-background"[^>]*stroke-linecap="round"' "$LINE" ||
   fail "$LINE should cap its axis label boxes"
+grep -q 'class="legend-label-background"[^>]*stroke-linecap="square"' "$LINE" ||
+  fail "$LINE should cap legend label boxes"
+grep -q 'class="legend-title-background"[^>]*stroke-linecap="round"' "$LINE" ||
+  fail "$LINE should cap legend title box"
 grep -q 'class="title-background"[^>]*stroke-linejoin="round"' "$LINE" ||
   fail "$LINE should join its title box"
 grep -q 'class="title-background"[^>]*stroke-linecap="square"' "$LINE" ||
@@ -2523,6 +2529,10 @@ grep -q 'class="pie-label-background"[^>]*stroke="#6d28d9" stroke-width="4"' "$P
   fail "$PIE_EXPLODE should vary label background edge widths"
 grep -q 'class="pie-percent-background"[^>]*stroke="#334155" stroke-width="4"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should vary percentage background edge widths"
+grep -q 'class="pie-label-background"[^>]*stroke-linecap="square"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should cap label boxes"
+grep -q 'class="pie-percent-background"[^>]*stroke-linecap="round"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should cap percentage boxes"
 pie_label_bg_colors=$(grep -o 'class="pie-label-background"[^>]*fill="[^"]*"' "$PIE_EXPLODE" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$pie_label_bg_colors" -ge 3 ] ||
