@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `figure3d:plot` accepts per-point `linecaps`/`linejoins`;
+  `fig:polar_streamplot` accepts `linealpha`, `headedgealpha`, and
+  `headlinestyle`.
 - `fig:broken_barh` accepts `linecaps`; `fig:legend`/`fig:colorbar_style`
   accept `framelinecap`; `fig:polar_axes_style` accepts `frame_capstyle` and
   `theta_grid_capstyle`/`r_grid_capstyle`.

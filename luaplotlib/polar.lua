@@ -892,12 +892,9 @@ local function render_quiver(series, figure, cfg, geom, buf)
   local drawn = quiver_drawn(series, indices)
   local direction = figure._polar.theta_direction or 1
   local pivot = QUIVER_PIVOTS[series.pivot] or 0
-  local stroke_opacity, fill_opacity = "", ""
-  if style.alpha < 1 then
-    local alpha = util.fmt(style.alpha)
-    stroke_opacity = string.format(' stroke-opacity="%s"', alpha)
-    fill_opacity = string.format(' fill-opacity="%s"', alpha)
-  end
+  local line_alpha = style.linealpha or style.alpha
+  local stroke_opacity = line_alpha < 1 and
+    string.format(' stroke-opacity="%s"', util.fmt(line_alpha)) or ""
   local label = ""
   if style.label ~= nil then
     label = string.format(' data-label="%s"', util.escape_xml(style.label))
@@ -1430,12 +1427,9 @@ end
 local function render_streamplot(series, figure, cfg, geom, buf)
   local built = build_streamplot(series, figure, cfg)
   local style = series.style
-  local stroke_opacity, fill_opacity = "", ""
-  if style.alpha < 1 then
-    local alpha = util.fmt(style.alpha)
-    stroke_opacity = string.format(' stroke-opacity="%s"', alpha)
-    fill_opacity = string.format(' fill-opacity="%s"', alpha)
-  end
+  local line_alpha = style.linealpha or style.alpha
+  local stroke_opacity = line_alpha < 1 and
+    string.format(' stroke-opacity="%s"', util.fmt(line_alpha)) or ""
   local label = ""
   if style.label ~= nil then
     label = string.format(' data-label="%s"', util.escape_xml(style.label))
@@ -1509,14 +1503,21 @@ local function render_streamplot(series, figure, cfg, geom, buf)
       string.format(' fill-opacity="%s"', util.fmt(arrow_alpha)) or ""
     local arrow_outline = ""
     if style.headedgecolor ~= nil and (style.headedgewidth or 1) > 0 then
-      local edge_opacity = arrow_alpha < 1 and
-        string.format(' stroke-opacity="%s"', util.fmt(arrow_alpha)) or ""
+      local edge_alpha = style.headedgealpha or arrow_alpha
+      local edge_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
       local head_join = style.headlinejoin ~= nil and
         style.headlinejoin ~= "miter" and
         string.format(' stroke-linejoin="%s"', style.headlinejoin) or ""
-      arrow_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
+      local head_dash = ""
+      if style.headlinestyle == "dashed" then
+        head_dash = ' stroke-dasharray="6 4"'
+      elseif style.headlinestyle == "dotted" then
+        head_dash = ' stroke-dasharray="2 3"'
+      end
+      arrow_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
         style.headedgecolor, util.fmt(style.headedgewidth or 1), edge_opacity,
-        head_join)
+        head_join, head_dash)
     end
     for arrow_index, arrow in ipairs(arrows) do
       local geometry = geometries[arrow_index]

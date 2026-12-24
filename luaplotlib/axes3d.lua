@@ -85,6 +85,30 @@ function Axes3D:plot(x, y, z, opts)
       linejoin ~= "bevel" then
     error("plot3 linejoin must be miter, round, or bevel")
   end
+  local linecaps = opts.linecaps
+  if linecaps ~= nil then
+    if #linecaps ~= #xv then
+      error("plot3 linecaps must have one entry per point")
+    end
+    for index = 1, #linecaps do
+      if linecaps[index] ~= "round" and linecaps[index] ~= "butt" and
+          linecaps[index] ~= "square" then
+        error("plot3 linecaps must be round, butt, or square")
+      end
+    end
+  end
+  local linejoins = opts.linejoins
+  if linejoins ~= nil then
+    if #linejoins ~= #xv then
+      error("plot3 linejoins must have one entry per point")
+    end
+    for index = 1, #linejoins do
+      if linejoins[index] ~= "miter" and linejoins[index] ~= "round" and
+          linejoins[index] ~= "bevel" then
+        error("plot3 linejoins must be miter, round, or bevel")
+      end
+    end
+  end
   local colors = opts.colors
   if colors ~= nil then
     if #colors ~= #xv then
@@ -305,7 +329,7 @@ function Axes3D:plot(x, y, z, opts)
   self._series[#self._series + 1] = { kind = "line", x = xv, y = yv, z = zv,
     color = opts.color or "#1f77b4", label = opts.label,
     linewidth = linewidth, linestyle = linestyle, linecap = linecap,
-    linejoin = linejoin, colors = colors, linewidths = linewidths, linestyles = linestyles,
+    linejoin = linejoin, linecaps = linecaps, linejoins = linejoins, colors = colors, linewidths = linewidths, linestyles = linestyles,
     alpha = alpha,
     alphas = alphas, marker = marker, markers = markers,
     markerfacecolor = markerfacecolor, markerfillalpha = markerfillalpha,
@@ -1437,10 +1461,12 @@ function Axes3D:to_svg()
           local dash = ""
           if linestyle == "dashed" then dash = ' stroke-dasharray="6 4"'
           elseif linestyle == "dotted" then dash = ' stroke-dasharray="1.5 3"' end
-          local cap = s.linecap ~= nil and s.linecap ~= "butt" and
-            string.format(' stroke-linecap="%s"', s.linecap) or ""
-          local join = s.linejoin ~= nil and s.linejoin ~= "miter" and
-            string.format(' stroke-linejoin="%s"', s.linejoin) or ""
+          local cap_style = s.linecaps and s.linecaps[i] or s.linecap
+          local cap = cap_style ~= nil and cap_style ~= "butt" and
+            string.format(' stroke-linecap="%s"', cap_style) or ""
+          local join_style = s.linejoins and s.linejoins[i] or s.linejoin
+          local join = join_style ~= nil and join_style ~= "miter" and
+            string.format(' stroke-linejoin="%s"', join_style) or ""
           add(string.format('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',qx,qy,px,py,color,util.fmt(width),dash,opacity,cap,join))
         end
         if s.markers ~= nil or s.marker ~= nil then
@@ -1695,6 +1721,8 @@ function Axes3D:to_scene()
       style = item.style, linewidth = item.linewidth, markersize = item.markersize,
       markersizes = item.markersizes, linestyle = item.linestyle,
       linecap = item.linecap, linejoin = item.linejoin,
+      linecaps = item.linecaps and copy1d(item.linecaps) or nil,
+      linejoins = item.linejoins and copy1d(item.linejoins) or nil,
       marker = item.marker, markerfacecolor = item.markerfacecolor,
       markerfillalpha = item.markerfillalpha or 1,
       markeralpha = item.markeralpha or 1,

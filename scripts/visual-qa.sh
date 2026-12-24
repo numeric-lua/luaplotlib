@@ -406,12 +406,16 @@ grep -q 'rotate(30 ' "$POLAR_ANNOT" ||
 STREAM=examples/output/polar-streamplot.svg
 STREAM_STYLES=examples/output/polar-streamplot-styles.svg
 STREAM_CLIP=examples/output/polar-streamplot-clip.svg
-grep -q 'class="polar-stream-arrow"[^>]*fill="#7c2d12" fill-opacity="0.8" stroke="#0f172a" stroke-width="1.5" stroke-opacity="0.8"' "$STREAM_STYLES" ||
+grep -q 'class="polar-stream-arrow"[^>]*fill="#7c2d12" fill-opacity="0.8" stroke="#0f172a" stroke-width="1.5" stroke-opacity="0.6"' "$STREAM_STYLES" ||
   fail "$STREAM_STYLES should style arrows independently"
 grep -q 'class="polar-streamline-path"[^>]*stroke-linecap="butt" stroke-linejoin="bevel"' "$STREAM_STYLES" ||
   fail "$STREAM_STYLES should style streamline caps and joins"
 grep -q 'class="polar-stream-arrow"[^>]*stroke-linejoin="round"' "$STREAM_STYLES" ||
   fail "$STREAM_STYLES should join arrowheads"
+grep -q 'class="polar-streamline-path"[^>]*stroke-opacity="0.55"' "$STREAM_STYLES" ||
+  fail "$STREAM_STYLES should fade streamline lines"
+grep -q 'class="polar-stream-arrow"[^>]*stroke-dasharray="2 3"' "$STREAM_STYLES" ||
+  fail "$STREAM_STYLES should dot arrowhead outlines"
 # Every streamline and arrow vertex must lie inside the frame circle.  The
 # renderer projects clipped arrow triangles back onto the circle, so exported
 # coordinates stay inside even when the glyph would have crossed the frame.
@@ -747,6 +751,8 @@ grep -q '<line[^>]*stroke-linecap="square"' "$AXES3D" ||
   fail "$AXES3D should square surface column caps"
 grep -q '<line[^>]*stroke-linejoin="bevel"' "$AXES3D" ||
   fail "$AXES3D should bevel 3-D line joins"
+grep -q '<line[^>]*stroke-linecap="square"[^>]*stroke-linejoin="bevel"' "$AXES3D" ||
+  fail "$AXES3D should vary 3-D line cap and join arrays"
 grep -q '<line[^>]*stroke-linejoin="round"' "$AXES3D" ||
   fail "$AXES3D should round surface column joins"
 grep -q 'class="scatter3d-marker"[^>]*stroke-linejoin="bevel"' "$AXES3D" ||

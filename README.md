@@ -862,7 +862,9 @@ titles also accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
 Cartesian tick and axis label boxes, polar tick boxes, colorbar tick/title
 boxes, legend labels/titles, pie label/percent boxes, polar bar value boxes,
 bar/hist/barh value boxes, 3-D title/label/tick boxes, legend/colorbar frames,
-and polar frame/grid lines also accept their line-cap equivalents. Figure
+and polar frame/grid lines also accept their line-cap equivalents. 3-D curves
+accept per-point `linecaps`/`linejoins`; polar streamplots accept `linealpha`,
+`headedgealpha`, and `headlinestyle`. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

@@ -687,15 +687,20 @@ would retrace earlier coverage.
 | `headedgecolor` | color string | no outline |
 | `headedgewidth` | number ≥ 0 | `1` |
 | `headlinejoin` | `"miter"`, `"round"`, or `"bevel"` for arrowheads | `"miter"` |
+| `headedgealpha` | number in [0, 1] | `arrowalpha` |
+| `headlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `color` | color string | next palette color |
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 | `1.5` |
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
+| `linealpha` | number in [0, 1] | `alpha` |
 | `alpha` | number in [0, 1] | `1` |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 
 Arrow color, opacity, width, and outline are independently styled with
-`arrowcolor`, `arrowalpha`, `headwidth`, `headedgecolor`, and `headedgewidth`.
+`arrowcolor`, `arrowalpha`, `headwidth`, `headedgecolor`, `headedgewidth`,
+`headedgealpha`, and `headlinestyle`; `linealpha` fades streamline paths
+independently from arrow fill/outline.
 Each line carries one directional arrow, anchored at `arrow_fraction` of the
 line's integrated arc length rather than at a point index, so uneven spacing
 and trimmed tails cannot pull it away from the requested position. Arrows are
@@ -2829,7 +2834,7 @@ limits; larger values zoom out. `opts.box_aspect` is a three-element table of
 positive x/y/z scale factors. `opts.nticks` (2–10, default `5`) controls the
 tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `plot` accepts `linewidth`/`linestyle`/`linecap`/`linejoin` plus per-point `colors`, `linewidths`,
-`linestyles`, `alpha`, `marker`, `markers`, `markersize`, `sizes`,
+`linestyles`, `linecaps`, `linejoins`, `alpha`, `marker`, `markers`, `markersize`, `sizes`,
 `markerfacecolor`, `markerfacecolors`, `markerfillalpha`, `markerfillalphas`,
 `markeralpha`, `markeralphas`, `markeredgecolor`, `markeredgecolors`,
 `markeredgewidths`, `markeredgealpha`, `markeredgealphas`,

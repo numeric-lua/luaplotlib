@@ -255,6 +255,9 @@ local POLAR_STREAMPLOT_OPTIONS = {
   linestyle = true,
   linecap = true,
   linejoin = true,
+  linealpha = true,
+  headedgealpha = true,
+  headlinestyle = true,
   alpha = true,
   density = true,
   step = true,
@@ -4051,6 +4054,21 @@ function Figure:polar_streamplot(theta, r, u, v, opts)
     headedgewidth = util.check_number(opts.headedgewidth,
       "polar streamplot headedgewidth", 0)
   end
+  local linealpha
+  if opts.linealpha ~= nil then
+    linealpha = util.check_alpha(opts.linealpha,
+      "polar streamplot linealpha")
+  end
+  local headedgealpha
+  if opts.headedgealpha ~= nil then
+    headedgealpha = util.check_alpha(opts.headedgealpha,
+      "polar streamplot headedgealpha")
+  end
+  local headlinestyle = opts.headlinestyle or "solid"
+  if headlinestyle ~= "solid" and headlinestyle ~= "dashed" and
+      headlinestyle ~= "dotted" then
+    fail("polar streamplot headlinestyle must be solid, dashed, or dotted")
+  end
   local linestyle = opts.linestyle or "solid"
   if type(linestyle) ~= "string" or not LINESTYLES[linestyle] then
     fail("polar streamplot linestyle must be one of solid, dashed, dotted, " ..
@@ -4075,7 +4093,10 @@ function Figure:polar_streamplot(theta, r, u, v, opts)
   style.linestyle = linestyle
   style.linecap = linecap
   style.linejoin = linejoin
+  style.linealpha = linealpha
   style.headlinejoin = headlinejoin
+  style.headedgealpha = headedgealpha
+  style.headlinestyle = headlinestyle
   style.head = head
   style.arrowcolor = arrowcolor
   style.arrowalpha = arrowalpha
