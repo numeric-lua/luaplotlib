@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:contour`/`fig:polar_contour` accept
+  `label_backgroundlinecap`/`label_backgroundlinecaps`; `figure3d:box_style`
+  accepts `linejoin`.
 - `figure3d:plot` accepts per-point `linecaps`/`linejoins`;
   `fig:polar_streamplot` accepts `linealpha`, `headedgealpha`, and
   `headlinestyle`.

@@ -1601,6 +1601,8 @@ function M.from_figure(figure)
         series.label_backgroundlinestyle or "solid"
       copy.label_backgroundlinejoin =
         series.label_backgroundlinejoin or "miter"
+      copy.label_backgroundlinecap =
+        series.label_backgroundlinecap or "butt"
       copy.labelalpha = series.labelalpha or 1
       copy.label_halo_color = series.label_halo_color or "#ffffff"
       copy.label_halo_width = series.label_halo_width or 0

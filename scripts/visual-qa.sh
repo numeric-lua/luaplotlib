@@ -112,6 +112,8 @@ grep -q 'class="polar-contour-label-background"[^>]*fill="#ffffff" fill-opacity=
   fail "$CONTOUR should back polar contour labels"
 grep -q 'class="polar-contour-label"[^>]*font-style="italic"' "$CONTOUR" ||
   fail "$CONTOUR should italicize polar contour labels"
+grep -q 'class="polar-contour-label-background"[^>]*stroke-linecap="square"' "$CONTOUR" ||
+  fail "$CONTOUR should cap polar contour label boxes"
 grep -q 'class="polar-contour-label-background"[^>]*fill="#fef3c7" fill-opacity="0.6" stroke="#b45309" stroke-width="1"' "$CONTOUR" ||
   fail "$CONTOUR should vary polar contour label backgrounds per level"
 grep -q 'class="polar-contour-label-background"[^>]*stroke-opacity="0.6" stroke-dasharray="2 3" stroke-linejoin="bevel"' "$CONTOUR" ||
@@ -796,6 +798,8 @@ grep -q 'class="axes3d-box-line"[^>]*stroke-dasharray="6 4" stroke-opacity="0.7"
   fail "$AXES3D should dash and fade its box"
 grep -q 'class="axes3d-box-line"[^>]*stroke-linecap="round"' "$AXES3D" ||
   fail "$AXES3D should round box line caps"
+grep -q 'class="axes3d-box-line"[^>]*stroke-linejoin="bevel"' "$AXES3D" ||
+  fail "$AXES3D should join 3-D box lines"
 grep -q 'class="title-background"[^>]*stroke-dasharray="6 4"' "$AXES3D" ||
   fail "$AXES3D should dash its title background"
 grep -q 'class="axis-label-background"[^>]*stroke-dasharray="2 3"' "$AXES3D" ||
@@ -1955,6 +1959,8 @@ grep -q 'class="contour-label"[^>]*font-style="italic"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS should italicize contour labels"
 grep -q 'class="contour-label-background"[^>]*rx="6"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS should vary contour label box corners"
+grep -q 'class="contour-label-background"[^>]*stroke-linecap="square"' "$CONTOUR_COORDS" ||
+  fail "$CONTOUR_COORDS should cap contour label boxes"
 grep -q 'class="contour-label-background"[^>]*fill="#eff6ff" fill-opacity="0.8" stroke="#1d4ed8" stroke-width="1"' "$CONTOUR_COORDS" ||
   fail "$CONTOUR_COORDS should style per-level label backgrounds"
 grep -q 'class="contour-label-background"[^>]*stroke-opacity="0.5" stroke-dasharray="2 3" stroke-linejoin="bevel"' "$CONTOUR_COORDS" ||

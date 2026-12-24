@@ -328,6 +328,7 @@ local POLAR_CONTOUR_OPTIONS = {
   label_backgroundedgealpha = true,
   label_backgroundlinestyle = true,
   label_backgroundlinejoin = true,
+  label_backgroundlinecap = true,
   label_backgroundcolors = true,
   label_backgroundalphas = true,
   label_backgroundpads = true,
@@ -337,6 +338,7 @@ local POLAR_CONTOUR_OPTIONS = {
   label_backgroundedgealphas = true,
   label_backgroundlinestyles = true,
   label_backgroundlinejoins = true,
+  label_backgroundlinecaps = true,
   label_colors = true,
   labelalphas = true,
   label_halo_colors = true,
@@ -976,6 +978,7 @@ local CONTOUR_OPTIONS = {
   label_backgroundedgealpha = true,
   label_backgroundlinestyle = true,
   label_backgroundlinejoin = true,
+  label_backgroundlinecap = true,
   label_backgroundcolors = true,
   label_backgroundalphas = true,
   label_backgroundpads = true,
@@ -985,6 +988,7 @@ local CONTOUR_OPTIONS = {
   label_backgroundedgealphas = true,
   label_backgroundlinestyles = true,
   label_backgroundlinejoins = true,
+  label_backgroundlinecaps = true,
   labelalpha = true,
   label_halo_color = true,
   label_halo_width = true,
@@ -4519,6 +4523,12 @@ function Figure:polar_contour(values, opts)
       label_backgroundlinejoin ~= "bevel" then
     fail("polar contour label_backgroundlinejoin must be miter, round, or bevel")
   end
+  local label_backgroundlinecap = opts.label_backgroundlinecap or "butt"
+  if label_backgroundlinecap ~= "round" and
+      label_backgroundlinecap ~= "butt" and
+      label_backgroundlinecap ~= "square" then
+    fail("polar contour label_backgroundlinecap must be round, butt, or square")
+  end
   local labelalpha = 1
   if opts.labelalpha ~= nil then
     labelalpha = util.check_alpha(opts.labelalpha,
@@ -4595,6 +4605,14 @@ function Figure:polar_contour(values, opts)
       end
       return value
     end)
+  local label_backgroundlinecaps = label_array(
+    opts.label_backgroundlinecaps, "label_backgroundlinecaps",
+    function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
   local state = ensure_polar_state(self)
   state.contours[#state.contours + 1] = {
     kind = "contour",
@@ -4632,9 +4650,11 @@ function Figure:polar_contour(values, opts)
     label_backgroundedgealpha = label_backgroundedgealpha,
     label_backgroundlinestyle = label_backgroundlinestyle,
     label_backgroundlinejoin = label_backgroundlinejoin,
+    label_backgroundlinecap = label_backgroundlinecap,
     label_backgroundedgealphas = label_backgroundedgealphas,
     label_backgroundlinestyles = label_backgroundlinestyles,
     label_backgroundlinejoins = label_backgroundlinejoins,
+    label_backgroundlinecaps = label_backgroundlinecaps,
     label_colors = label_colors,
     labelalphas = label_alphas,
     label_halo_colors = label_halo_colors,
@@ -10184,6 +10204,12 @@ function Figure:contour(values, opts)
       label_backgroundlinejoin ~= "bevel" then
     fail("contour label_backgroundlinejoin must be miter, round, or bevel")
   end
+  local label_backgroundlinecap = opts.label_backgroundlinecap or "butt"
+  if label_backgroundlinecap ~= "round" and
+      label_backgroundlinecap ~= "butt" and
+      label_backgroundlinecap ~= "square" then
+    fail("contour label_backgroundlinecap must be round, butt, or square")
+  end
   local labelalpha = 1
   if opts.labelalpha ~= nil then
     labelalpha = util.check_alpha(opts.labelalpha, "contour labelalpha")
@@ -10260,6 +10286,14 @@ function Figure:contour(values, opts)
     function(value, name)
       if value ~= "miter" and value ~= "round" and value ~= "bevel" then
         fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
+  local label_backgroundlinecaps = level_label_array(
+    opts.label_backgroundlinecaps, "label_backgroundlinecaps",
+    function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
       end
       return value
     end)
@@ -10359,6 +10393,8 @@ function Figure:contour(values, opts)
         label_backgroundlinestyles[level_index] or label_backgroundlinestyle,
       label_backgroundlinejoin = label_backgroundlinejoins and
         label_backgroundlinejoins[level_index] or label_backgroundlinejoin,
+      label_backgroundlinecap = label_backgroundlinecaps and
+        label_backgroundlinecaps[level_index] or label_backgroundlinecap,
       x_coords = explicit_coords and x_coords or nil,
       y_coords = explicit_coords and y_coords or nil,
       label_color = label_colors and label_colors[level_index] or label_color,

@@ -471,6 +471,7 @@ line/scatter/bar/error-bar series.
 | `label_backgroundedgealpha` | number in [0, 1] | `1` |
 | `label_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `label_backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `label_backgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `label_backgroundcolors` | one background color per level | `label_backgroundcolor` |
 | `label_backgroundalphas` | one opacity per level | `label_backgroundalpha` |
 | `label_backgroundpads` | one padding per level | `label_backgroundpad` |
@@ -481,6 +482,7 @@ line/scatter/bar/error-bar series.
 | `label_backgroundedgealphas` | one outline opacity per level | `label_backgroundedgealpha` |
 | `label_backgroundlinestyles` | one outline style per level | `label_backgroundlinestyle` |
 | `label_backgroundlinejoins` | one outline join per level | `label_backgroundlinejoin` |
+| `label_backgroundlinecaps` | one outline cap per level | `label_backgroundlinecap` |
 | `label` | string | no legend entry |
 | `vmin` / `vmax` | finite number | matrix minimum / maximum |
 | `rmin` / `rmax` | number ≥ 0 / number > `rmin` | `0` / configured `rmax`, else `rows` |
@@ -498,8 +500,8 @@ backing boxes behind polar contour labels; their plural forms
 `label_backgroundcolors`, `label_backgroundalphas`, `label_backgroundpads`,
 `label_backgroundedgecolors`, `label_backgroundedgewidths`,
 `label_backgroundedgealphas`, `label_backgroundlinestyles`,
-`label_backgroundlinejoins`, and `label_backgroundcorners` apply one value per
-level. `colors`/`alphas` apply one value per contour level. Each
+`label_backgroundlinejoins`, `label_backgroundlinecaps`, and
+`label_backgroundcorners` apply one value per level. `colors`/`alphas` apply one value per contour level. Each
 label is rotated to the local tangent (kept upright), pulled inside the circular
 clip, and placed on the farthest segment that does not collide with earlier
 labels, radial tick labels, or annotations. If every candidate would overlap,
@@ -1683,8 +1685,8 @@ box. `labelalpha`, `label_halo_color`, `label_halo_width`, and
 `label_backgroundcolors`, `label_backgroundalphas`, `label_backgroundpads`,
 `label_backgroundedgecolors`, `label_backgroundedgewidths`,
 `label_backgroundedgealphas`, `label_backgroundlinestyles`,
-`label_backgroundlinejoins`, and `label_backgroundcorners` (with scalar
-`label_backgroundcorner`, default `2`). `label_backgroundedgecolor`,
+`label_backgroundlinejoins`, `label_backgroundlinecaps`, and
+`label_backgroundcorners` (with scalar `label_backgroundcorner`, default `2`). `label_backgroundedgecolor`,
 `label_backgroundedgewidth`, `label_backgroundedgealpha`,
 `label_backgroundlinestyle`, and `label_backgroundlinejoin` provide scalar
 border fallbacks. `colors` and `alphas` also accept one value per level;
@@ -2901,8 +2903,8 @@ and the resolved arrays.
   backgroundlinestyle, backgroundlinejoin, backgroundlinecap,
   halocolor, halowidth, haloalpha })` styles all axis
   labels, background boxes, and halos.
-- `box_style({ color, linewidth, linestyle, alpha, capstyle })` styles the 3-D
-  box.
+- `box_style({ color, linewidth, linestyle, alpha, capstyle, linejoin })`
+  styles the 3-D box.
 - `tick_style({ fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
   backgroundedgecolor, backgroundedgewidth, backgroundedgealpha,

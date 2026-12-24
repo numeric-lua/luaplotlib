@@ -1035,7 +1035,7 @@ end
 
 function Axes3D:box_style(opts)
   opts = util.check_options(opts, { color = true, linewidth = true,
-      linestyle = true, alpha = true, capstyle = true },
+      linestyle = true, alpha = true, capstyle = true, linejoin = true },
       "figure3d box style")
   if opts.color ~= nil then
     self._box_color = util.check_color(opts.color, "figure3d box color")
@@ -1060,6 +1060,13 @@ function Axes3D:box_style(opts)
       error("figure3d box capstyle must be round, butt, or square")
     end
     self._box_capstyle = opts.capstyle
+  end
+  if opts.linejoin ~= nil then
+    if opts.linejoin ~= "miter" and opts.linejoin ~= "round" and
+        opts.linejoin ~= "bevel" then
+      error("figure3d box linejoin must be miter, round, or bevel")
+    end
+    self._box_linejoin = opts.linejoin
   end
   return self
 end
@@ -1307,10 +1314,12 @@ function Axes3D:to_svg()
       string.format(' stroke-opacity="%s"', util.fmt(self._box_alpha)) or ""
     local cap = self._box_capstyle ~= nil and
       string.format(' stroke-linecap="%s"', self._box_capstyle) or ""
+    local join = self._box_linejoin ~= nil and self._box_linejoin ~= "miter" and
+      string.format(' stroke-linejoin="%s"', self._box_linejoin) or ""
     for _, p in ipairs(pairs) do
       local a, c = corners[p[1]], corners[p[2]]
       local x1,y1 = project(a[1],a[2],a[3]); local x2,y2=project(c[1],c[2],c[3])
-      add(string.format('<line class="axes3d-box-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke-width="%s"%s%s%s/>',x1,y1,x2,y2,util.fmt(self._box_linewidth or 1),dash,opacity,cap))
+      add(string.format('<line class="axes3d-box-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke-width="%s"%s%s%s%s/>',x1,y1,x2,y2,util.fmt(self._box_linewidth or 1),dash,opacity,cap,join))
     end
   end
   add('</g>')
@@ -1860,6 +1869,7 @@ function Axes3D:to_scene()
     box_linestyle = self._box_linestyle or "solid",
     box_alpha = self._box_alpha or 1,
     box_capstyle = self._box_capstyle,
+    box_linejoin = self._box_linejoin or "miter",
     tick_fontsize = self._tick_fontsize or 10,
     tick_fontstyle = self._tick_fontstyle or "normal",
     tick_fontweight = self._tick_fontweight or "normal",

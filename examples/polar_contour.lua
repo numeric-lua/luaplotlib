@@ -84,6 +84,8 @@ fig:polar_contour(values, {
   label_backgroundlinestyles = { "dashed", "dotted", "solid", "dashed" },
   label_backgroundlinejoin = "bevel",
   label_backgroundlinejoins = { "round", "bevel", "round", "bevel" },
+  label_backgroundlinecap = "butt",
+  label_backgroundlinecaps = { "square", "round", "square", "round" },
   label_fontsize = 11, label_color = "#7c2d12",
   label_format = "%.2f", label_weight = "bold", label_fontstyle = "italic",
   label_halo_color = "#f8fafc", labelalpha = 0.85,

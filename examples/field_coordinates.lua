@@ -103,6 +103,8 @@ contour:contour(values, {
   label_backgroundlinestyles = { "dashed", "dotted", "solid", "dashed" },
   label_backgroundlinejoin = "bevel",
   label_backgroundlinejoins = { "round", "bevel", "round", "bevel" },
+  label_backgroundlinecap = "butt",
+  label_backgroundlinecaps = { "round", "square", "round", "square" },
   labelalpha = 0.85, label_halo_color = "#f8fafc", label_halo_width = 1.5,
   label_colors = { "#1e3a8a", "#0f766e", "#92400e", "#4c1d95" },
   labelalphas = { 0.7, 0.8, 0.9, 1 },

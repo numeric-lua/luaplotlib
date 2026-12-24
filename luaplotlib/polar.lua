@@ -1882,9 +1882,14 @@ local function render_contour(contour, figure, cfg, geom, buf, occupied)
           local bg_join = bg_join_style ~= nil and
             bg_join_style ~= "miter" and
             string.format(' stroke-linejoin="%s"', bg_join_style) or ""
-          border = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+          local bg_cap_style = contour.label_backgroundlinecaps and
+            contour.label_backgroundlinecaps[level_index] or
+            contour.label_backgroundlinecap
+          local bg_cap = bg_cap_style ~= nil and bg_cap_style ~= "butt" and
+            string.format(' stroke-linecap="%s"', bg_cap_style) or ""
+          border = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
             background_edge, util.fmt(background_edge_width), edge_opacity,
-            bg_dash, bg_join)
+            bg_dash, bg_join, bg_cap)
         end
         buf[#buf + 1] = string.format(
           '    <rect class="polar-contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s transform="rotate(%s %s %s)"/>',
@@ -4730,6 +4735,10 @@ function M.to_scene(figure)
           contour.label_backgroundlinestyle or "solid",
         label_backgroundlinejoin =
           contour.label_backgroundlinejoin or "miter",
+        label_backgroundlinecap =
+          contour.label_backgroundlinecap or "butt",
+        label_backgroundlinecaps = contour.label_backgroundlinecaps and
+          copy_array(contour.label_backgroundlinecaps) or nil,
         label_backgroundedgealphas = contour.label_backgroundedgealphas and
           copy_array(contour.label_backgroundedgealphas) or nil,
         label_backgroundlinestyles = contour.label_backgroundlinestyles and

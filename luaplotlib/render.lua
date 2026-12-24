@@ -3185,10 +3185,13 @@ local function render_contour(series, map_x, map_y, buf)
         local bg_join = bg_join_style ~= nil and
           bg_join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', bg_join_style) or ""
-        border = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local bg_cap_style = series.label_backgroundlinecap
+        local bg_cap = bg_cap_style ~= nil and bg_cap_style ~= "butt" and
+          string.format(' stroke-linecap="%s"', bg_cap_style) or ""
+        border = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           series.label_backgroundedgecolor,
           util.fmt(series.label_backgroundedgewidth), edge_opacity, bg_dash,
-          bg_join)
+          bg_join, bg_cap)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="contour-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
