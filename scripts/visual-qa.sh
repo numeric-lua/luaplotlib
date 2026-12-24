@@ -2595,16 +2595,22 @@ grep -q 'class="pie-percent-background"[^>]*stroke-linejoin="bevel"' "$PIE_EXPLO
   fail "$PIE_EXPLODE should join percent boxes"
 grep -q 'class="pie-slice"[^>]*stroke-linejoin="bevel"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should join slice outlines"
+grep -q 'class="pie-slice"[^>]*stroke-linecap="square"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should cap slice outlines"
 grep -q 'class="pie-shadow"[^>]*stroke-linejoin="round"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should join shadow outlines"
 grep -q 'class="pie-shadow"[^>]*stroke-linejoin="bevel"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should vary shadow line joins"
+grep -q 'class="pie-shadow"[^>]*stroke-linecap="square"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should cap shadow outlines"
 grep -q 'class="pie-slice"[^>]*stroke-dasharray="6 4"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should dash slice outlines"
 grep -q 'class="pie-shadow"[^>]*stroke-dasharray="6 4"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should dash shadow outlines"
 grep -q 'class="pie-label-line"[^>]*stroke-linecap="square"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should vary leader caps"
+grep -q 'class="pie-label-line"[^>]*stroke-linejoin="bevel"' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should join leader lines"
 pie_halo_widths=$(grep -o 'class="pie-label"[^>]*stroke-width="[^"]*"' "$PIE_EXPLODE" |
   sed -E 's/.*stroke-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$pie_halo_widths" -ge 3 ] ||

@@ -752,6 +752,8 @@ local PIE_OPTIONS = {
   shadow_edgewidth = true,
   shadow_linejoin = true,
   shadow_linejoins = true,
+  shadow_linecap = true,
+  shadow_linecaps = true,
   shadow_linestyle = true,
   shadow_linestyles = true,
   shadow_edgealpha = true,
@@ -762,6 +764,8 @@ local PIE_OPTIONS = {
   edgecolors = true,
   linejoin = true,
   linejoins = true,
+  linecap = true,
+  linecaps = true,
   linestyle = true,
   linestyles = true,
   linewidth = true,
@@ -840,6 +844,8 @@ local PIE_OPTIONS = {
   leader_width = true,
   leader_linestyle = true,
   leader_capstyle = true,
+  leader_linejoin = true,
+  leader_linejoins = true,
   leader_alpha = true,
   leader_visible = true,
   rotatelabels = true,
@@ -8963,6 +8969,17 @@ function Figure:pie(values, opts)
       end
       return value
     end)
+  local linecap = opts.linecap or "butt"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("pie linecap must be round, butt, or square")
+  end
+  local linecaps = pie_halo_array(opts.linecaps, "linecaps",
+    function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
   local function pie_line_style(value, name)
     if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
       fail(name .. " must be solid, dashed, or dotted")
@@ -8982,6 +8999,18 @@ function Figure:pie(values, opts)
     "shadow_linejoins", function(value, name)
       if value ~= "miter" and value ~= "round" and value ~= "bevel" then
         fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
+  local shadow_linecap = opts.shadow_linecap or "butt"
+  if shadow_linecap ~= "round" and shadow_linecap ~= "butt" and
+      shadow_linecap ~= "square" then
+    fail("pie shadow_linecap must be round, butt, or square")
+  end
+  local shadow_linecaps = pie_halo_array(opts.shadow_linecaps,
+    "shadow_linecaps", function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
       end
       return value
     end)
@@ -9138,6 +9167,18 @@ function Figure:pie(values, opts)
       fail("pie leader_capstyle must be round, butt, or square")
     end
   end
+  local leader_linejoin = opts.leader_linejoin or "miter"
+  if leader_linejoin ~= "miter" and leader_linejoin ~= "round" and
+      leader_linejoin ~= "bevel" then
+    fail("pie leader_linejoin must be miter, round, or bevel")
+  end
+  local leader_linejoins = pie_halo_array(opts.leader_linejoins,
+    "leader_linejoins", function(value, name)
+      if value ~= "miter" and value ~= "round" and value ~= "bevel" then
+        fail(name .. " must be miter, round, or bevel")
+      end
+      return value
+    end)
   local leader_alphas
   local leader_alpha = 1
   if type(opts.leader_alpha) == "table" then
@@ -9220,6 +9261,8 @@ function Figure:pie(values, opts)
     shadow_edgealpha = shadow_edgealpha,
     shadow_linejoin = shadow_linejoin,
     shadow_linejoins = shadow_linejoins,
+    shadow_linecap = shadow_linecap,
+    shadow_linecaps = shadow_linecaps,
     shadow_linestyle = shadow_linestyle,
     shadow_linestyles = shadow_linestyles,
     shadow_edgecolors = shadow_edgecolors,
@@ -9290,6 +9333,7 @@ function Figure:pie(values, opts)
     pctalphas = pctalphas, pctfontstyles = pctfontstyles,
     edgealpha = edgealpha, edgealphas = edgealphas,
     linejoin = linejoin, linejoins = linejoins,
+    linecap = linecap, linecaps = linecaps,
     linestyle = linestyle, linestyles = linestyles,
     labeldistance = labeldistance, labeldistances = labeldistances,
     pctdistance = pctdistance, pctdistances = pctdistances,
@@ -9297,6 +9341,7 @@ function Figure:pie(values, opts)
     leader_width = leader_width, leader_widths = leader_widths,
     leader_linestyle = leader_linestyle, leader_styles = leader_styles,
     leader_capstyle = leader_capstyle, leader_capstyles = leader_capstyles,
+    leader_linejoin = leader_linejoin, leader_linejoins = leader_linejoins,
     leader_alpha = leader_alpha, leader_alphas = leader_alphas,
     leader_visible = leader_visible, leader_visibles = leader_visibles,
     rotatelabels = rotatelabels, counterclock = counterclock,

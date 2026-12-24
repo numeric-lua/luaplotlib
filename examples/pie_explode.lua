@@ -36,6 +36,8 @@ fig:pie({ 34, 26, 22, 18 }, {
   shadow_edgecolor = "#020617", shadow_edgewidth = 1,
   shadow_edgealpha = 0.6, shadow_linejoin = "round",
   shadow_linejoins = { "round", "bevel", "round", "bevel" },
+  shadow_linecap = "round",
+  shadow_linecaps = { "round", "square", "round", "square" },
   shadow_linestyle = "dotted",
   shadow_linestyles = { "dashed", "dotted", "solid", "dashed" },
   shadow_edgecolors = { "#020617", "#1e293b", "#334155", "#0f172a" },
@@ -56,6 +58,8 @@ fig:pie({ 34, 26, 22, 18 }, {
   labelbackgroundedgealpha = 0.9,
   labelbackgroundedgealphas = { 1, 0.9, 0.8, 0.7 },
   linejoin = "round",
+  linecap = "butt",
+  linecaps = { "round", "square", "round", "square" },
   linejoins = { "round", "bevel", "round", "bevel" },
   linestyle = "dashed",
   linestyles = { "solid", "dashed", "dotted", "solid" },
@@ -90,6 +94,8 @@ fig:pie({ 34, 26, 22, 18 }, {
   leader_width = { 1, 2, 1.5, 2.5 },
   leader_linestyle = { "solid", "dashed", "dotted", "solid" },
   leader_capstyle = { "round", "butt", "square", "round" },
+  leader_linejoin = "miter",
+  leader_linejoins = { "round", "bevel", "round", "bevel" },
   leader_alpha = { 0.5, 0.75, 0.6, 1 },
 })
 fig:title("Effort by phase")

@@ -4309,10 +4309,15 @@ function M.to_pie_svg(fig)
           elseif shadow_style == "dotted" then
             shadow_dash = ' stroke-dasharray="2 3"'
           end
+          local shadow_cap_style = pie.shadow_linecaps and
+            pie.shadow_linecaps[index] or pie.shadow_linecap
+          local shadow_cap = shadow_cap_style ~= nil and
+            shadow_cap_style ~= "butt" and
+            string.format(' stroke-linecap="%s"', shadow_cap_style) or ""
           shadow_stroke = string.format(
-            ' stroke="%s" stroke-width="%s"%s%s%s', shadow_edge,
+            ' stroke="%s" stroke-width="%s"%s%s%s%s', shadow_edge,
             util.fmt(shadow_width), shadow_edge_opacity, shadow_join,
-            shadow_dash)
+            shadow_dash, shadow_cap)
         end
         add(string.format('  <path class="pie-shadow" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" fill-opacity="%s"%s/>',
           util.fmt(slice_cx + dx), util.fmt(slice_cy + dy),
@@ -4338,12 +4343,17 @@ function M.to_pie_svg(fig)
       elseif slice_style == "dotted" then
         slice_dash = ' stroke-dasharray="2 3"'
       end
-      add(string.format('  <path class="pie-slice" data-explode="%s" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
+      local slice_cap_style = pie.linecaps and pie.linecaps[index] or
+        pie.linecap
+      local slice_cap = slice_cap_style ~= nil and
+        slice_cap_style ~= "butt" and
+        string.format(' stroke-linecap="%s"', slice_cap_style) or ""
+      add(string.format('  <path class="pie-slice" data-explode="%s" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
         util.fmt(slice.explode or 0), util.fmt(slice_cx), util.fmt(slice_cy),
         util.fmt(x1), util.fmt(y1), util.fmt(radius), util.fmt(radius),
         large, arc_sweep, util.fmt(x2), util.fmt(y2), slice_fill,
         slice_edge, util.fmt(slice_width), opacity, edge_opacity, slice_join,
-        slice_dash))
+        slice_dash, slice_cap))
       if pie.autopct then
         local pct_distance = pie.pctdistances and pie.pctdistances[index] or
           pie.pctdistance or 0.64
@@ -4470,10 +4480,15 @@ function M.to_pie_svg(fig)
           pie.leader_capstyles[index] or pie.leader_capstyle
         local leader_cap = leader_capstyle ~= nil and
           string.format(' stroke-linecap="%s"', leader_capstyle) or ""
-        add(string.format('  <line class="pie-label-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+        local leader_join_style = pie.leader_linejoins and
+          pie.leader_linejoins[index] or pie.leader_linejoin
+        local leader_join = leader_join_style ~= nil and
+          leader_join_style ~= "miter" and
+          string.format(' stroke-linejoin="%s"', leader_join_style) or ""
+        add(string.format('  <line class="pie-label-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
           util.fmt(edge_x), util.fmt(edge_y), util.fmt(lx), util.fmt(ly),
           leader_color, util.fmt(leader_width), leader_dash, leader_opacity,
-          leader_cap))
+          leader_cap, leader_join))
       end
       local anchor = math.cos(math.rad(middle)) >= 0 and "start" or "end"
       local rotation = 0

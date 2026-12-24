@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:pie` accepts `linecap`/`linecaps`,
+  `shadow_linecap`/`shadow_linecaps`, and
+  `leader_linejoin`/`leader_linejoins`.
 - `fig:contour`/`fig:polar_contour` accept
   `label_backgroundlinecap`/`label_backgroundlinecaps`; `figure3d:box_style`
   accepts `linejoin`.

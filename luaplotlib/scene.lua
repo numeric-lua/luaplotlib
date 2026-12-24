@@ -807,6 +807,9 @@ function M.from_figure(figure)
       shadow_linejoin = figure._pie.shadow_linejoin or "miter",
       shadow_linejoins = figure._pie.shadow_linejoins and
         copy_array(figure._pie.shadow_linejoins) or nil,
+      shadow_linecap = figure._pie.shadow_linecap or "butt",
+      shadow_linecaps = figure._pie.shadow_linecaps and
+        copy_array(figure._pie.shadow_linecaps) or nil,
       shadow_linestyle = figure._pie.shadow_linestyle or "solid",
       shadow_linestyles = figure._pie.shadow_linestyles and
         copy_array(figure._pie.shadow_linestyles) or nil,
@@ -937,6 +940,9 @@ function M.from_figure(figure)
       linejoin = figure._pie.linejoin or "miter",
       linejoins = figure._pie.linejoins and
         copy_array(figure._pie.linejoins) or nil,
+      linecap = figure._pie.linecap or "butt",
+      linecaps = figure._pie.linecaps and
+        copy_array(figure._pie.linecaps) or nil,
       linestyle = figure._pie.linestyle or "solid",
       linestyles = figure._pie.linestyles and
         copy_array(figure._pie.linestyles) or nil,
@@ -958,6 +964,9 @@ function M.from_figure(figure)
       leader_capstyle = figure._pie.leader_capstyle,
       leader_capstyles = figure._pie.leader_capstyles and
         copy_array(figure._pie.leader_capstyles) or nil,
+      leader_linejoin = figure._pie.leader_linejoin or "miter",
+      leader_linejoins = figure._pie.leader_linejoins and
+        copy_array(figure._pie.leader_linejoins) or nil,
       leader_styles = figure._pie.leader_styles and
         copy_array(figure._pie.leader_styles) or nil,
       leader_alpha = figure._pie.leader_alpha or 1,

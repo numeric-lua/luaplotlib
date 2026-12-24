@@ -140,6 +140,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `shadow_edgealpha` | number in [0, 1] | `1` |
 | `shadow_linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `shadow_linejoins` | one line join per slice | `shadow_linejoin` |
+| `shadow_linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `shadow_linecaps` | one line cap per slice | `shadow_linecap` |
 | `shadow_linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `shadow_linestyles` | one line style per slice | `shadow_linestyle` |
 | `shadow_edgecolors` | one outline color per slice | `shadow_edgecolor` |
@@ -152,6 +154,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `edgealphas` | one opacity per slice | `edgealpha` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `linejoins` | per-slice wedge line joins | `linejoin` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `linecaps` | per-slice wedge line caps | `linecap` |
 | `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `linestyles` | per-slice wedge line styles | `linestyle` |
 | `hatch` | hatch string or one per slice | none |
@@ -251,6 +255,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `leader_width` | number ≥ 0 or one per slice | `1` |
 | `leader_linestyle` | style or one per slice | `"solid"` |
 | `leader_capstyle` | `"round"`, `"butt"`, or `"square"` or one per slice | SVG default |
+| `leader_linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `leader_linejoins` | one leader line join per slice | `leader_linejoin` |
 | `leader_alpha` | number or one per slice in [0, 1] | `1` |
 | `leader_visible` | boolean or one per slice | `true` |
 | `rotatelabels` | boolean | `false` |
