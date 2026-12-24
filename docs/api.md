@@ -1405,6 +1405,7 @@ Draw horizontal broken bars at one y interval. `xranges` is a non-empty list of
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `linejoins` | one line join per range | `linejoin` |
 | `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `linecaps` | one line cap per range | `linecap` |
 | `linealpha` | number in [0, 1] | `edgealpha` |
 | `linealphas` | one line opacity per range | `linealpha` |
 | `corner` | number ≥ 0 | `0` |
@@ -2234,7 +2235,9 @@ No options are required.
 | `framelinewidth` | number ≥ 0 | `1` |
 | `framelinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `framelinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `framelinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `framelinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `framelinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `framecorner` | number ≥ 0, frame corner radius | `3` |
 | `title_fontweight` | `"normal"` or `"bold"` | `"bold"` |
 | `title_fontstyle` | `"normal"` or `"italic"` | `"normal"` |
@@ -2589,6 +2592,8 @@ the figure for chaining.
 | `framecolor` | color string | `#333333` |
 | `framelinewidth` | number ≥ 0 | `1` |
 | `framelinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `framelinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `framelinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `framealpha` | number in [0, 1] | `1` |
 | `ticklength` | number ≥ 0 | `4` |
 | `labelpad` | number ≥ 0 | `4` |
@@ -2722,6 +2727,7 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `frame_width` | number ≥ 0 | `1` |
 | `frame_linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `frame_alpha` | number in [0, 1] | `1` |
+| `frame_capstyle` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `grid_color` | color string | `#d9d9d9` |
 | `grid_width` | number ≥ 0 | `1` |
 | `grid_linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
@@ -2731,6 +2737,8 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `theta_grid_alpha` | number in [0, 1] | `grid_alpha` |
 | `r_grid_alpha` | number in [0, 1] | `grid_alpha` |
 | `grid_capstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
+| `theta_grid_capstyle` | `"round"`, `"butt"`, or `"square"` | `grid_capstyle` |
+| `r_grid_capstyle` | `"round"`, `"butt"`, or `"square"` | `grid_capstyle` |
 | `theta_grid_width` | number ≥ 0 | `grid_width` |
 | `r_grid_width` | number ≥ 0 | `grid_width` |
 | `theta_grid_linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `grid_linestyle` |
@@ -2794,7 +2802,7 @@ circles; angular and radial labels share `tick_color`. `frame_linestyle` and
 `theta_grid_color`/`r_grid_color`, `theta_grid_alpha`/`r_grid_alpha`,
 `theta_grid_width`/`r_grid_width`, and `theta_grid_linestyle`/
 `r_grid_linestyle` override spokes and rings while `grid_capstyle` sets their
-line cap;
+line cap and `theta_grid_capstyle`/`r_grid_capstyle` override each axis;
 `tick_fontsize`/`tick_weight` style both label sets while
 `theta_tick_fontsize`/`r_tick_fontsize` and
 `theta_tick_weight`/`r_tick_weight` override each axis; `tick_fontstyle`

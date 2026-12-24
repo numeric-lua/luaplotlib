@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:broken_barh` accepts `linecaps`; `fig:legend`/`fig:colorbar_style`
+  accept `framelinecap`; `fig:polar_axes_style` accepts `frame_capstyle` and
+  `theta_grid_capstyle`/`r_grid_capstyle`.
 - `fig:bar`/`fig:barh`/`fig:hist` accept
   `valuebackgroundlinecap`/`valuebackgroundlinecaps`;
   `figure3d` title, axis label, and tick styles accept `backgroundlinecap`.

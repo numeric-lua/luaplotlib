@@ -861,8 +861,8 @@ titles also accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
 `backgroundlinestyle`, `backgroundlinejoin`, and `backgroundlinecap`.
 Cartesian tick and axis label boxes, polar tick boxes, colorbar tick/title
 boxes, legend labels/titles, pie label/percent boxes, polar bar value boxes,
-bar/hist/barh value boxes, and 3-D title/label/tick boxes also accept their
-`backgroundlinecap` equivalents. Figure
+bar/hist/barh value boxes, 3-D title/label/tick boxes, legend/colorbar frames,
+and polar frame/grid lines also accept their line-cap equivalents. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

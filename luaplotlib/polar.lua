@@ -2144,7 +2144,8 @@ local function render_grid(figure, cfg, geom, buf)
   end
   local grid_cap = axes_style.grid_capstyle ~= nil and
     string.format(' stroke-linecap="%s"', axes_style.grid_capstyle) or ""
-  local function grid_override(color_key, alpha_key, width_key, style_key)
+  local function grid_override(color_key, alpha_key, width_key, style_key,
+      cap_key)
     local attrs = ""
     if axes_style[color_key] ~= nil then
       attrs = attrs .. string.format(' stroke="%s"', axes_style[color_key])
@@ -2163,12 +2164,16 @@ local function render_grid(figure, cfg, geom, buf)
     elseif style == "dotted" then
       attrs = attrs .. ' stroke-dasharray="2 3"'
     end
+    local cap = axes_style[cap_key]
+    if cap ~= nil and cap ~= "butt" then
+      attrs = attrs .. string.format(' stroke-linecap="%s"', cap)
+    end
     return attrs
   end
   local theta_override = grid_override("theta_grid_color", "theta_grid_alpha",
-    "theta_grid_width", "theta_grid_linestyle")
+    "theta_grid_width", "theta_grid_linestyle", "theta_grid_capstyle")
   local r_override = grid_override("r_grid_color", "r_grid_alpha",
-    "r_grid_width", "r_grid_linestyle")
+    "r_grid_width", "r_grid_linestyle", "r_grid_capstyle")
   buf[#buf + 1] = string.format(
     '  <g class="polar-grid" stroke="%s" stroke-width="%s"%s%s%s>',
     axes_style.grid_color or GRID_COLOR,
@@ -2445,14 +2450,17 @@ local function render_colorbar(figure, geom, buf)
   local frame_join = cb.framelinejoin ~= nil and
     cb.framelinejoin ~= "miter" and
     string.format(' stroke-linejoin="%s"', cb.framelinejoin) or ""
+  local frame_cap = cb.framelinecap ~= nil and
+    cb.framelinecap ~= "butt" and
+    string.format(' stroke-linecap="%s"', cb.framelinecap) or ""
   buf[#buf + 1] = string.format(
-    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"%s%s%s/>',
+    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"%s%s%s%s/>',
     util.fmt(x - 0.5), util.fmt(y - 0.5), util.fmt(width + 1),
     util.fmt(height + 1), cb.framecolor or AXIS_COLOR,
     util.fmt(cb.framelinewidth or 1),
     (cb.framealpha or 1) < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(cb.framealpha)) or "",
-    frame_dash, frame_join)
+    frame_dash, frame_join, frame_cap)
 
   local max_label = 0
   for _, spec in ipairs({
@@ -3597,12 +3605,15 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
     local frame_join = opts.framelinejoin ~= nil and
       opts.framelinejoin ~= "miter" and
       string.format(' stroke-linejoin="%s"', opts.framelinejoin) or ""
+    local frame_cap = opts.framelinecap ~= nil and
+      opts.framelinecap ~= "butt" and
+      string.format(' stroke-linecap="%s"', opts.framelinecap) or ""
     buf[#buf + 1] = string.format(
-      '   <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+      '   <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
       util.fmt(x), util.fmt(y), util.fmt(plan.width), util.fmt(plan.height),
       util.fmt(opts.framecorner or 3), facecolor, util.fmt(framealpha),
       edgecolor, util.fmt(opts.framelinewidth or 1), frame_dash,
-      frame_edge_opacity, frame_join)
+      frame_edge_opacity, frame_join, frame_cap)
   end
   if opts.title then
     local border = plan.borderpad or 8
@@ -3851,12 +3862,16 @@ function M.to_svg(figure)
   local frame_opacity = (polar_axes_style.frame_alpha or 1) < 1 and
     string.format(' stroke-opacity="%s"',
       util.fmt(polar_axes_style.frame_alpha)) or ""
+  local frame_cap = polar_axes_style.frame_capstyle ~= nil and
+    polar_axes_style.frame_capstyle ~= "butt" and
+    string.format(' stroke-linecap="%s"',
+      polar_axes_style.frame_capstyle) or ""
   add(string.format(
-    '  <circle class="polar-frame" cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="%s"%s%s/>',
+    '  <circle class="polar-frame" cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="%s"%s%s%s/>',
     util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(geom.radius),
     polar_axes_style.frame_color or AXIS_COLOR,
     util.fmt(polar_axes_style.frame_width or 1), frame_dash,
-    frame_opacity))
+    frame_opacity, frame_cap))
   render_theta_labels(figure, cfg, geom, buf)
   add('  <g class="series-layer" clip-path="url(#' .. clip_id .. ')">')
   for _, heatmap in ipairs(state.heatmaps or {}) do
@@ -4181,6 +4196,7 @@ function M.to_scene(figure)
       frame_linestyle = (figure._polar_axes_style or {}).frame_linestyle or
         "solid",
       frame_alpha = (figure._polar_axes_style or {}).frame_alpha or 1,
+      frame_capstyle = (figure._polar_axes_style or {}).frame_capstyle or "butt",
       grid_color = (figure._polar_axes_style or {}).grid_color or "#d9d9d9",
       grid_width = (figure._polar_axes_style or {}).grid_width or 1,
       grid_linestyle = (figure._polar_axes_style or {}).grid_linestyle or
@@ -4191,6 +4207,9 @@ function M.to_scene(figure)
       theta_grid_alpha = (figure._polar_axes_style or {}).theta_grid_alpha,
       r_grid_alpha = (figure._polar_axes_style or {}).r_grid_alpha,
       grid_capstyle = (figure._polar_axes_style or {}).grid_capstyle,
+      theta_grid_capstyle =
+        (figure._polar_axes_style or {}).theta_grid_capstyle,
+      r_grid_capstyle = (figure._polar_axes_style or {}).r_grid_capstyle,
       theta_grid_width = (figure._polar_axes_style or {}).theta_grid_width,
       r_grid_width = (figure._polar_axes_style or {}).r_grid_width,
       theta_grid_linestyle =
@@ -4283,6 +4302,7 @@ function M.to_scene(figure)
       framelinewidth = (figure._colorbar_style or {}).framelinewidth or 1,
       framelinestyle = (figure._colorbar_style or {}).framelinestyle or "solid",
       framelinejoin = (figure._colorbar_style or {}).framelinejoin or "miter",
+      framelinecap = (figure._colorbar_style or {}).framelinecap or "butt",
       tickfontstyle = (figure._colorbar_style or {}).tickfontstyle or "normal",
       tickalpha = (figure._colorbar_style or {}).tickalpha or 1,
       titlefontstyle = (figure._colorbar_style or {}).titlefontstyle or "normal",
@@ -4477,6 +4497,7 @@ function M.to_scene(figure)
       handleedgewidth = opts.handleedgewidth or 1,
       framelinestyle = opts.framelinestyle or "solid",
       framelinejoin = opts.framelinejoin or "miter",
+      framelinecap = opts.framelinecap or "butt",
       framecorner = opts.framecorner or 3,
       title_fontstyle = opts.title_fontstyle or "normal",
       title_backgroundcolor = opts.title_backgroundcolor,

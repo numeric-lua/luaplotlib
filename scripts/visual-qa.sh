@@ -328,6 +328,8 @@ grep -q 'class="r-tick"[^>]*paint-order="stroke" stroke="#fef3c7" stroke-width="
   fail "$POLAR_ANNOT should halo its polar radial ticks"
 grep -q 'class="polar-frame"[^>]*stroke-opacity="0.8"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade its polar frame"
+grep -q 'class="polar-frame"[^>]*stroke-linecap="round"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should cap its polar frame"
 grep -q 'class="theta-tick-background"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dash its theta tick boxes"
 grep -q 'class="r-tick-background"[^>]*stroke-dasharray="2 3"' "$POLAR_ANNOT" ||
@@ -340,6 +342,10 @@ grep -q 'class="r-tick-background"[^>]*stroke-linejoin="round"' "$POLAR_ANNOT" |
   fail "$POLAR_ANNOT should join r tick boxes"
 grep -q 'class="theta-tick-background"[^>]*stroke-linecap="round"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should cap theta tick boxes"
+grep -q 'class="polar-spoke"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should cap theta grid lines"
+grep -q 'class="polar-circle"[^>]*stroke-linecap="round"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should cap radial grid lines"
 grep -q 'class="r-tick-background"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should cap r tick boxes"
 grep -q 'class="theta-tick-background"[^>]*stroke-opacity="0.5"' "$POLAR_ANNOT" ||
@@ -941,6 +947,8 @@ grep -q 'class="legend-label-background"[^>]*stroke-linecap="square"' "$LINE" ||
   fail "$LINE should cap legend label boxes"
 grep -q 'class="legend-title-background"[^>]*stroke-linecap="round"' "$LINE" ||
   fail "$LINE should cap legend title box"
+grep -q 'class="legend-frame"[^>]*stroke-linecap="round"' "$LINE" ||
+  fail "$LINE should cap its legend frame"
 grep -q 'class="title-background"[^>]*stroke-linejoin="round"' "$LINE" ||
   fail "$LINE should join its title box"
 grep -q 'class="title-background"[^>]*stroke-linecap="square"' "$LINE" ||
@@ -1468,6 +1476,8 @@ grep -q 'class="colorbar-frame"[^>]*stroke-dasharray="6 4"' "$IMSHOW" ||
   fail "$IMSHOW should dash its colorbar frame"
 grep -q 'class="colorbar-frame"[^>]*stroke-linejoin="round"' "$IMSHOW" ||
   fail "$IMSHOW should join its colorbar frame"
+grep -q 'class="colorbar-frame"[^>]*stroke-linecap="square"' "$IMSHOW" ||
+  fail "$IMSHOW should cap its colorbar frame"
 
 # Asymmetric error bars must expose both modes.
 ERRORBAR=examples/output/errorbar.svg
@@ -2504,6 +2514,8 @@ grep -q 'class="broken-barh"[^>]*rx="3"[^>]*stroke="#1e3a8a"[^>]*stroke-opacity=
   fail "$BROKEN_BARH should style its rounded range outlines"
 grep -q 'class="broken-barh"[^>]*stroke-linejoin="bevel" stroke-dasharray="6 4" stroke-linecap="round"' "$BROKEN_BARH" ||
   fail "$BROKEN_BARH should vary line joins and caps"
+grep -q 'class="broken-barh"[^>]*stroke-linecap="square"' "$BROKEN_BARH" ||
+  fail "$BROKEN_BARH should vary range cap arrays"
 grep -q 'class="broken-barh"[^>]*rx="5"' "$BROKEN_BARH" ||
   fail "$BROKEN_BARH should vary corner radii"
 grep -q 'class="broken-barh"[^>]*stroke-opacity="0.8" stroke-dasharray="2 3"' "$BROKEN_BARH" ||

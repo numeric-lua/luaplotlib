@@ -84,10 +84,11 @@ fig:polar_annotate("maximum", math.pi / 2, 4.2, {
 
 fig:polar_axes_style({
   frame_color = "#0f766e", frame_width = 2, frame_linestyle = "dashed",
-  frame_alpha = 0.8,
+  frame_alpha = 0.8, frame_capstyle = "round",
   grid_color = "#94a3b8", grid_width = 1.2, grid_linestyle = "dotted",
   grid_alpha = 0.7, theta_grid_color = "#cbd5e1", r_grid_color = "#94a3b8",
   theta_grid_alpha = 0.5, r_grid_alpha = 0.7, grid_capstyle = "round",
+  theta_grid_capstyle = "square", r_grid_capstyle = "round",
   theta_grid_width = 2, r_grid_width = 1,
   theta_grid_linestyle = "dashed", r_grid_linestyle = "dotted",
   tick_color = "#334155", tick_fontsize = 12, tick_weight = "bold",

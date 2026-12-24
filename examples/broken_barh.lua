@@ -28,6 +28,7 @@ fig:broken_barh({ { 0, 3 }, { 5, 2 }, { 8, 1.5 } }, { 3, 0.65 }, {
   edgealpha = 0.85, linejoin = "round", corner = 3,
   linecap = "round",
   linejoins = { "round", "bevel", "round" },
+  linecaps = { "square", "round", "square" },
   linealpha = 0.5, linealphas = { 0.85, 0.65, 0.45 },
   corners = { 3, 1, 5 },
   hatches = { "/", false, "." },

@@ -167,7 +167,7 @@ fig:legend({
   labelhaloalphas = { 0.6, 0.9 },
   titlehalocolor = "#ffffff", titlehalowidth = 2, titlehaloalpha = 0.85,
   haloalpha = 0.9,
-  framelinewidth = 2, framelinejoin = "round",
+  framelinewidth = 2, framelinejoin = "round", framelinecap = "round",
   handlelinewidth = 4,
   handlealpha = 0.8,
   handlealphas = { 0.7, 0.9 },

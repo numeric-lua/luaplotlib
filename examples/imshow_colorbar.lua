@@ -67,6 +67,7 @@ fig:colorbar_style({
   tickfontstyle = "italic", tickalpha = 0.85,
   titleweight = "bold", titlefontstyle = "italic", titlealpha = 0.9,
   framelinestyle = "dashed", framelinejoin = "round",
+  framelinecap = "square",
   tickrotation = -20,
   titlebackgroundcolor = "#f8fafc", titlebackgroundalpha = 0.9,
   titlebackgroundpad = 3, titlebackgroundcorner = 5,

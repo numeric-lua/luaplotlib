@@ -821,12 +821,15 @@ local function render_legend(fig, geom, buf)
     local frame_join = opts.framelinejoin ~= nil and
       opts.framelinejoin ~= "miter" and
       string.format(' stroke-linejoin="%s"', opts.framelinejoin) or ""
+    local frame_cap = opts.framelinecap ~= nil and
+      opts.framelinecap ~= "butt" and
+      string.format(' stroke-linecap="%s"', opts.framelinecap) or ""
     buf[#buf + 1] = string.format(
-      '  <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+      '  <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
       util.fmt(x), util.fmt(y), util.fmt(box_width), util.fmt(box_height),
       util.fmt(opts.framecorner or 3), facecolor, util.fmt(framealpha),
       edgecolor, util.fmt(opts.framelinewidth or 1), frame_dash,
-      frame_edge_opacity, frame_join)
+      frame_edge_opacity, frame_join, frame_cap)
   end
   if opts.title then
     local title_x, title_anchor = x + border, "start"
@@ -1142,8 +1145,10 @@ local function render_span(series, map_x, map_y, geom, buf)
         util.fmt(stroke_alpha)) or ""
     local join = style.linejoin ~= nil and style.linejoin ~= "miter" and
       string.format(' stroke-linejoin="%s"', style.linejoin) or ""
-    local cap = style.linecap ~= nil and style.linecap ~= "butt" and
-      string.format(' stroke-linecap="%s"', style.linecap) or ""
+    local cap_style = style.linecaps and style.linecaps[index] or
+      style.linecap
+    local cap = cap_style ~= nil and cap_style ~= "butt" and
+      string.format(' stroke-linecap="%s"', cap_style) or ""
     edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
       style.edgecolor, util.fmt(style.edgewidth or 1), edge_opacity,
       join, dash, cap)
@@ -1703,14 +1708,17 @@ local function render_value_colorbar(series, geom, buf, class_name,
   local frame_join = cb.framelinejoin ~= nil and
     cb.framelinejoin ~= "miter" and
     string.format(' stroke-linejoin="%s"', cb.framelinejoin) or ""
+  local frame_cap = cb.framelinecap ~= nil and
+    cb.framelinecap ~= "butt" and
+    string.format(' stroke-linecap="%s"', cb.framelinecap) or ""
   buf[#buf + 1] = string.format(
-    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"%s%s%s/>',
+    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"%s%s%s%s/>',
     util.fmt(x - 0.5), util.fmt(y - 0.5), util.fmt(width + 1),
     util.fmt(height + 1), cb.framecolor or AXIS_COLOR,
     util.fmt(cb.framelinewidth or 1),
     (cb.framealpha or 1) < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(cb.framealpha)) or "",
-    frame_dash, frame_join)
+    frame_dash, frame_join, frame_cap)
   local maximum_label = 0
   for _, spec in ipairs({
     { "tickbackgroundcolors", cb.tickbackgroundcolors },
@@ -2753,8 +2761,10 @@ local function render_broken_barh(series, map_x, map_y, buf)
       style.linejoin
     local join = join_style ~= nil and join_style ~= "miter" and
       string.format(' stroke-linejoin="%s"', join_style) or ""
-    local cap = style.linecap ~= nil and style.linecap ~= "butt" and
-      string.format(' stroke-linecap="%s"', style.linecap) or ""
+    local cap_style = style.linecaps and style.linecaps[index] or
+      style.linecap
+    local cap = cap_style ~= nil and cap_style ~= "butt" and
+      string.format(' stroke-linecap="%s"', cap_style) or ""
     local corner = style.corners and style.corners[index] or style.corner
     local radius_attr = (corner or 0) > 0 and
       string.format(' rx="%s"', util.fmt(corner)) or ""

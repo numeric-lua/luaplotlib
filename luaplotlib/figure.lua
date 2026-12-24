@@ -928,6 +928,7 @@ local BROKEN_BARH_OPTIONS = {
   linejoin = true,
   linejoins = true,
   linecap = true,
+  linecaps = true,
   linealpha = true,
   linealphas = true,
   corner = true,
@@ -9865,6 +9866,13 @@ function Figure:broken_barh(xranges, yrange, opts)
   if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
     fail("broken_barh linecap must be round, butt, or square")
   end
+  local linecaps = per_range(opts.linecaps, "broken_barh linecaps",
+    function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
   local linealpha
   if opts.linealpha ~= nil then
     linealpha = util.check_alpha(opts.linealpha,
@@ -9892,6 +9900,7 @@ function Figure:broken_barh(xranges, yrange, opts)
   style.linejoin = linejoin
   style.linejoins = linejoins
   style.linecap = linecap
+  style.linecaps = linecaps
   style.linealpha = linealpha
   style.linealphas = linealphas
   style.corner = corner
@@ -12045,10 +12054,11 @@ end
 function Figure:polar_axes_style(opts)
   opts = util.check_options(opts, {
     frame_color = true, frame_width = true, frame_linestyle = true,
-    frame_alpha = true,
+    frame_alpha = true, frame_capstyle = true,
     grid_color = true, grid_width = true, grid_linestyle = true,
     grid_alpha = true, theta_grid_color = true, r_grid_color = true,
     theta_grid_alpha = true, r_grid_alpha = true, grid_capstyle = true,
+    theta_grid_capstyle = true, r_grid_capstyle = true,
     theta_grid_width = true, r_grid_width = true,
     theta_grid_linestyle = true, r_grid_linestyle = true,
     tick_color = true, tick_fontsize = true,
@@ -12118,6 +12128,13 @@ function Figure:polar_axes_style(opts)
     self._polar_axes_style.frame_alpha = util.check_alpha(opts.frame_alpha,
       "polar frame_alpha")
   end
+  if opts.frame_capstyle ~= nil then
+    if opts.frame_capstyle ~= "round" and opts.frame_capstyle ~= "butt" and
+        opts.frame_capstyle ~= "square" then
+      fail("polar frame_capstyle must be round, butt, or square")
+    end
+    self._polar_axes_style.frame_capstyle = opts.frame_capstyle
+  end
   if opts.grid_linestyle ~= nil then
     if opts.grid_linestyle ~= "solid" and
         opts.grid_linestyle ~= "dashed" and
@@ -12152,6 +12169,20 @@ function Figure:polar_axes_style(opts)
       fail("polar grid_capstyle must be round, butt, or square")
     end
     self._polar_axes_style.grid_capstyle = opts.grid_capstyle
+  end
+  local function check_grid_cap(value, name)
+    if value ~= "round" and value ~= "butt" and value ~= "square" then
+      fail("polar " .. name .. " must be round, butt, or square")
+    end
+    return value
+  end
+  if opts.theta_grid_capstyle ~= nil then
+    self._polar_axes_style.theta_grid_capstyle =
+      check_grid_cap(opts.theta_grid_capstyle, "theta_grid_capstyle")
+  end
+  if opts.r_grid_capstyle ~= nil then
+    self._polar_axes_style.r_grid_capstyle =
+      check_grid_cap(opts.r_grid_capstyle, "r_grid_capstyle")
   end
   if opts.theta_grid_width ~= nil then
     self._polar_axes_style.theta_grid_width = util.check_number(
@@ -12541,7 +12572,7 @@ function Figure:colorbar_style(opts)
     tickformat = true, tickweight = true, titleweight = true,
     tickfontstyle = true, tickalpha = true,
     titlefontstyle = true, titlealpha = true, framelinestyle = true,
-    framelinejoin = true,
+    framelinejoin = true, framelinecap = true,
     titlebackgroundcolor = true, titlebackgroundalpha = true,
     titlebackgroundpad = true, titlebackgroundcorner = true,
     titlebackgroundedgecolor = true, titlebackgroundedgewidth = true,
@@ -13030,6 +13061,13 @@ function Figure:colorbar_style(opts)
       fail("colorbar framelinejoin must be miter, round, or bevel")
     end
     self._colorbar_style.framelinejoin = opts.framelinejoin
+  end
+  if opts.framelinecap ~= nil then
+    if opts.framelinecap ~= "round" and opts.framelinecap ~= "butt" and
+        opts.framelinecap ~= "square" then
+      fail("colorbar framelinecap must be round, butt, or square")
+    end
+    self._colorbar_style.framelinecap = opts.framelinecap
   end
   if opts.tickrotation ~= nil then
     self._colorbar_style.tickrotation = util.check_number(opts.tickrotation,
@@ -14109,7 +14147,7 @@ function Figure:legend(opts)
       haloalpha = true,
       framelinewidth = true,
       framelinestyle = true,
-      framelinejoin = true,
+      framelinejoin = true, framelinecap = true,
       framecorner = true,
       title_fontsize = true,
       title_fontweight = true,
@@ -14532,6 +14570,14 @@ function Figure:legend(opts)
         fail("legend framelinejoin must be miter, round, or bevel")
       end
     end
+    local framelinecap = self._legend_opts.framelinecap or "butt"
+    if opts.framelinecap ~= nil then
+      framelinecap = opts.framelinecap
+      if framelinecap ~= "round" and framelinecap ~= "butt" and
+          framelinecap ~= "square" then
+        fail("legend framelinecap must be round, butt, or square")
+      end
+    end
     local framecorner = self._legend_opts.framecorner or 3
     if opts.framecorner ~= nil then
       framecorner = util.check_number(opts.framecorner,
@@ -14738,6 +14784,7 @@ function Figure:legend(opts)
       framelinewidth = framelinewidth,
       framelinestyle = framelinestyle,
       framelinejoin = framelinejoin,
+      framelinecap = framelinecap,
       framecorner = framecorner,
       titlecolor = titlecolor,
       titlealpha = titlealpha,
