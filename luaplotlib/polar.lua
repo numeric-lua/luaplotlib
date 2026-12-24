@@ -1975,8 +1975,22 @@ local function render_errorbar(series, figure, cfg, geom, buf)
       string.format(' stroke-opacity="%s"', util.fmt(err_alpha)) or ""
     local main_attrs = err_opacity .. err_dash ..
       string.format(' stroke-linecap="%s"', err_capstyle)
-    local cap_attrs = err_opacity ..
-      string.format(' stroke-linecap="%s"', err_capstyle)
+    local cap_alpha = style.caplinealphas and style.caplinealphas[index] or
+      style.caplinealpha or err_alpha
+    local cap_opacity = cap_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(cap_alpha)) or ""
+    local cap_capstyle = style.caplinecapstyles and
+      style.caplinecapstyles[index] or style.caplinecapstyle or err_capstyle
+    local cap_linestyle = style.caplinelestyles and
+      style.caplinelestyles[index] or style.caplinelestyle or "solid"
+    local cap_dash = ""
+    if cap_linestyle == "dashed" then
+      cap_dash = ' stroke-dasharray="6 4"'
+    elseif cap_linestyle == "dotted" then
+      cap_dash = ' stroke-dasharray="2 3"'
+    end
+    local cap_attrs = cap_opacity ..
+      string.format(' stroke-linecap="%s"', cap_capstyle) .. cap_dash
     local cap_color = style.caplinecolors and style.caplinecolors[index] or
       style.caplinecolor or color
     local cap_width = style.caplinewidths and style.caplinewidths[index] or
@@ -3954,6 +3968,15 @@ local function copy_style(style)
     caplinewidth = style.caplinewidth,
     caplinewidths = style.caplinewidths and
       copy_array(style.caplinewidths) or nil,
+    caplinealpha = style.caplinealpha,
+    caplinealphas = style.caplinealphas and
+      copy_array(style.caplinealphas) or nil,
+    caplinecapstyle = style.caplinecapstyle,
+    caplinecapstyles = style.caplinecapstyles and
+      copy_array(style.caplinecapstyles) or nil,
+    caplinelestyle = style.caplinelestyle,
+    caplinelestyles = style.caplinelestyles and
+      copy_array(style.caplinelestyles) or nil,
     capsize = style.capsize,
     capsizes = style.capsizes and copy_array(style.capsizes) or nil,
     elinewidths = style.elinewidths and copy_array(style.elinewidths) or nil,

@@ -354,6 +354,8 @@ grep -q 'class="polar-errorbar polar-errorbar-r"[^>]*stroke-opacity="0.8"' "$POL
   fail "$POLAR_ANNOT should fade polar error strokes"
 grep -q 'class="polar-errorbar-cap"[^>]*stroke="#b45309" stroke-width="1" stroke-opacity="0.45" stroke-linecap="round"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style polar caps independently"
+grep -q 'class="polar-errorbar-cap"[^>]*stroke-dasharray="2 3"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should dash polar error caps"
 polar_marker_faces=$(grep -o 'class="marker"[^>]*fill="[^"]*"' "$POLAR_ANNOT" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_marker_faces" -ge 3 ] ||
@@ -1472,6 +1474,8 @@ grep -q 'class="errorbar-cap"[^>]*stroke="#991b1b" stroke-width="1" stroke-opaci
   fail "$ERRORBAR should style caps independently per point"
 grep -q 'class="errorbar-cap"[^>]*stroke="#5b21b6" stroke-width="2" stroke-opacity="0.6" stroke-linecap="butt"' "$ERRORBAR" ||
   fail "$ERRORBAR should vary cap colors and widths"
+grep -q 'class="errorbar-cap"[^>]*stroke-dasharray="6 4"' "$ERRORBAR" ||
+  fail "$ERRORBAR should dash error caps and vary per-point styles"
 grep -q 'class="errorbar"[^>]*stroke-opacity="0.8"' "$ERRORBAR" ||
   fail "$ERRORBAR should fade its error strokes"
 errorbar_faces=$(grep -o 'class="marker"[^>]*fill="[^"]*"' "$ERRORBAR" |

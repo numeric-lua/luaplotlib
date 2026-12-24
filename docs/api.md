@@ -547,6 +547,11 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `erroralphas` | one opacity per point | `erroralpha` |
 | `caplinecolor` | color string or per-point array | error color |
 | `caplinewidth` | number ≥ 0 or per-point array | error width |
+| `caplinealpha` | number in [0, 1] or per-point array | error alpha |
+| `caplinecapstyle` | `"round"`, `"butt"`, or `"square"` | error cap style |
+| `caplinecapstyles` | per-point cap styles | `caplinecapstyle` |
+| `caplinelestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `caplinelestyles` | per-point cap line styles | `caplinelestyle` |
 | `elinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `elinestyles` | per-bar error line styles | `elinestyle` |
 | `errorcapstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
@@ -556,7 +561,10 @@ The connecting line is drawn unless `linestyle = "none"`. `elinestyle`,
 `errorcapstyle`, and `erroralpha` style only the error strokes/caps. Marker
 outline/fill opacity and rotation are independently configurable per point. Per-point
 `elinestyles`, `errorcapstyles`, and `erroralphas` override them;
-`caplinecolor`/`caplinewidth` style caps independently from the error strokes.
+`caplinecolor`/`caplinewidth` style caps independently from the error strokes;
+`caplinealpha`/`caplinealphas`, `caplinecapstyle`/`caplinecapstyles`, and
+`caplinelestyle`/`caplinelestyles` independently control cap opacity, linecap,
+and dash.
 `markerfacecolor`, `markeredgecolor`, and `markeredgewidth` accept one value
 per point when given arrays. Automatic radial
 limits include `abs(r) + rerr`, so error bars are never clipped by the default
@@ -808,6 +816,13 @@ upper sides.
 | `capsize` | number ≥ 0 or per-point array, in SVG user units | `4` |
 | `elinewidth` | number ≥ 0 or per-point array | `1` |
 | `ecolor` | color string or per-point array | same as `color` |
+| `caplinecolor` | color string or per-point array | error color |
+| `caplinewidth` | number ≥ 0 or per-point array | error width |
+| `caplinealpha` | number in [0, 1] or per-point array | error alpha |
+| `caplinecapstyle` | `"round"`, `"butt"`, or `"square"` | error cap style |
+| `caplinecapstyles` | per-point cap styles | `caplinecapstyle` |
+| `caplinelestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `caplinelestyles` | per-point cap line styles | `caplinelestyle` |
 
 `yerr` is required; `xerr` is optional. Each accepts one of three forms:
 
@@ -843,7 +858,10 @@ the first point and every nth point after it. The group exposes
 per point. `elinestyle`/`errorcapstyle` style error strokes and caps, and
 `erroralpha` fades them independently from marker `alpha`. Per-point arrays
 `elinestyles`, `errorcapstyles`, and `erroralphas` override those scalars;
-`caplinecolor`/`caplinewidth` style caps independently from the error strokes. `lolims`/`uplims`
+`caplinecolor`/`caplinewidth` style caps independently from the error strokes;
+`caplinealpha`/`caplinealphas`, `caplinecapstyle`/`caplinecapstyles`, and
+`caplinelestyle`/`caplinelestyles` independently control cap opacity, linecap,
+and dash. `lolims`/`uplims`
 replace vertical caps with down/up arrowheads; `xlolims`/`xuplims` replace horizontal caps with
 left/right arrowheads. Automatic limits cover the drawn error extents plus
 every point position.

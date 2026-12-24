@@ -2047,8 +2047,22 @@ local function render_errorbar(series, map_x, map_y, buf)
         string.format(' stroke-opacity="%s"', util.fmt(err_alpha)) or ""
       local main_attrs = err_opacity .. err_dash ..
         string.format(' stroke-linecap="%s"', err_capstyle)
-      local cap_attrs = err_opacity ..
-        string.format(' stroke-linecap="%s"', err_capstyle)
+      local cap_alpha = style.caplinealphas and style.caplinealphas[i] or
+        style.caplinealpha or err_alpha
+      local cap_opacity = cap_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(cap_alpha)) or ""
+      local cap_capstyle = style.caplinecapstyles and
+        style.caplinecapstyles[i] or style.caplinecapstyle or err_capstyle
+      local cap_linestyle = style.caplinelestyles and
+        style.caplinelestyles[i] or style.caplinelestyle or "solid"
+      local cap_dash = ""
+      if cap_linestyle == "dashed" then
+        cap_dash = ' stroke-dasharray="6 4"'
+      elseif cap_linestyle == "dotted" then
+        cap_dash = ' stroke-dasharray="2 3"'
+      end
+      local cap_attrs = cap_opacity ..
+        string.format(' stroke-linecap="%s"', cap_capstyle) .. cap_dash
       local fill_opacity = err_alpha < 1 and
         string.format(' fill-opacity="%s"', util.fmt(err_alpha)) or ""
       local cap_color = style.caplinecolors and style.caplinecolors[i] or

@@ -1,3 +1,8 @@
+## Unreleased
+
+- `fig:errorbar`/`fig:polar_errorbar` accept `caplinealpha`/`caplinealphas`,
+  `caplinecapstyle`/`caplinecapstyles`, and `caplinelestyle`/`caplinelestyles`.
+
 ## [4.33.0] — 2026-12-23
 
 - `fig:colorbar_style` accepts `tickbackgroundcolor`, `tickbackgroundalpha`,

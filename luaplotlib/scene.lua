@@ -51,6 +51,15 @@ local function copy_style(style)
     caplinewidth = style.caplinewidth,
     caplinewidths = style.caplinewidths and
       copy_array(style.caplinewidths) or nil,
+    caplinealpha = style.caplinealpha,
+    caplinealphas = style.caplinealphas and
+      copy_array(style.caplinealphas) or nil,
+    caplinecapstyle = style.caplinecapstyle,
+    caplinecapstyles = style.caplinecapstyles and
+      copy_array(style.caplinecapstyles) or nil,
+    caplinelestyle = style.caplinelestyle,
+    caplinelestyles = style.caplinelestyles and
+      copy_array(style.caplinelestyles) or nil,
     medianlinestyle = style.medianlinestyle,
     quartilelinestyle = style.quartilelinestyle,
     centerlinestyle = style.centerlinestyle,

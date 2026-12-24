@@ -587,6 +587,9 @@ fig:errorbar(x, y, yerr, {
   errorcapstyles = { "round", "square", "butt" },
   erroralphas = { 0.4, 0.6, 0.8 },
   caplinecolor = per_cap_colors, caplinewidth = per_cap_widths,
+  caplinealpha = 0.5, caplinealphas = per_cap_alphas,
+  caplinecapstyle = "round", caplinecapstyles = per_cap_capstyles,
+  caplinelestyle = "dashed", caplinelestyles = per_cap_styles,
   markerfacecolor = { "#ffffff", "#fef3c7" },
   markeredgecolor = { "#1f77b4", "#b45309" },
 })
