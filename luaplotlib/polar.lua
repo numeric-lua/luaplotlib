@@ -2264,11 +2264,16 @@ local function render_theta_labels(figure, cfg, geom, buf)
         local bg_join = theta_bg_join ~= nil and
           theta_bg_join ~= "miter" and
           string.format(' stroke-linejoin="%s"', theta_bg_join) or ""
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local theta_bg_cap = axes_style.theta_tick_backgroundlinecap or
+          axes_style.tick_backgroundlinecap
+        local bg_cap = theta_bg_cap ~= nil and
+          theta_bg_cap ~= "butt" and
+          string.format(' stroke-linecap="%s"', theta_bg_cap) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           theta_bg_edge_color,
           util.fmt(axes_style.theta_tick_backgroundedgewidth or
             axes_style.tick_backgroundedgewidth or 1), edge_opacity,
-          bg_dash, bg_join)
+          bg_dash, bg_join, bg_cap)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="theta-tick-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -2363,11 +2368,16 @@ local function render_radius_labels(figure, cfg, geom, buf)
         local bg_join = r_bg_join ~= nil and
           r_bg_join ~= "miter" and
           string.format(' stroke-linejoin="%s"', r_bg_join) or ""
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local r_bg_cap = axes_style.r_tick_backgroundlinecap or
+          axes_style.tick_backgroundlinecap
+        local bg_cap = r_bg_cap ~= nil and
+          r_bg_cap ~= "butt" and
+          string.format(' stroke-linecap="%s"', r_bg_cap) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           r_bg_edge_color,
           util.fmt(axes_style.r_tick_backgroundedgewidth or
             axes_style.tick_backgroundedgewidth or 1), edge_opacity,
-          bg_dash, bg_join)
+          bg_dash, bg_join, bg_cap)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="r-tick-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
@@ -2583,9 +2593,12 @@ local function render_colorbar(figure, geom, buf)
         local tick_join = tick_join_style ~= nil and
           tick_join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', tick_join_style) or ""
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local tick_cap = cb.tickbackgroundlinecap ~= nil and
+          cb.tickbackgroundlinecap ~= "butt" and
+          string.format(' stroke-linecap="%s"', cb.tickbackgroundlinecap) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           edge_color, util.fmt(edge_width), edge_opacity, tick_dash,
-          tick_join)
+          tick_join, tick_cap)
       end
       local bg_alpha = cb.tickbackgroundalphas and
         cb.tickbackgroundalphas[tick_index] or cb.tickbackgroundalpha or 0.9
@@ -2628,10 +2641,14 @@ local function render_colorbar(figure, geom, buf)
           cb.titlebackgroundlinejoin ~= "miter" and
           string.format(' stroke-linejoin="%s"',
             cb.titlebackgroundlinejoin) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local cb_title_cap = cb.titlebackgroundlinecap ~= nil and
+          cb.titlebackgroundlinecap ~= "butt" and
+          string.format(' stroke-linecap="%s"',
+            cb.titlebackgroundlinecap) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           cb.titlebackgroundedgecolor,
           util.fmt(cb.titlebackgroundedgewidth or 1), edge_opacity,
-          title_dash, cb_title_join)
+          title_dash, cb_title_join, cb_title_cap)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="colorbar-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',
@@ -4186,6 +4203,8 @@ function M.to_scene(figure)
         (figure._polar_axes_style or {}).tick_backgroundlinestyle or "solid",
       tick_backgroundlinejoin =
         (figure._polar_axes_style or {}).tick_backgroundlinejoin or "miter",
+      tick_backgroundlinecap =
+        (figure._polar_axes_style or {}).tick_backgroundlinecap or "butt",
       theta_tick_backgroundedgealpha =
         (figure._polar_axes_style or {}).theta_tick_backgroundedgealpha,
       r_tick_backgroundedgealpha =
@@ -4204,8 +4223,12 @@ function M.to_scene(figure)
         (figure._polar_axes_style or {}).r_tick_backgroundlinestyle,
       theta_tick_backgroundlinejoin =
         (figure._polar_axes_style or {}).theta_tick_backgroundlinejoin,
+      theta_tick_backgroundlinecap =
+        (figure._polar_axes_style or {}).theta_tick_backgroundlinecap,
       r_tick_backgroundlinejoin =
         (figure._polar_axes_style or {}).r_tick_backgroundlinejoin,
+      r_tick_backgroundlinecap =
+        (figure._polar_axes_style or {}).r_tick_backgroundlinecap,
       theta_tick_backgroundpad =
         (figure._polar_axes_style or {}).theta_tick_backgroundpad,
       r_tick_backgroundpad =
@@ -4259,6 +4282,8 @@ function M.to_scene(figure)
         (figure._colorbar_style or {}).titlebackgroundlinestyle or "solid",
       titlebackgroundlinejoin =
         (figure._colorbar_style or {}).titlebackgroundlinejoin or "miter",
+      titlebackgroundlinecap =
+        (figure._colorbar_style or {}).titlebackgroundlinecap or "butt",
       tickbackgroundcolor = (figure._colorbar_style or {}).tickbackgroundcolor,
       tickbackgroundalpha = (figure._colorbar_style or {}).tickbackgroundalpha or 0.9,
       tickbackgroundpad = (figure._colorbar_style or {}).tickbackgroundpad or 2,
@@ -4286,6 +4311,8 @@ function M.to_scene(figure)
         copy_array((figure._colorbar_style or {}).tickbackgroundlinestyles) or nil,
       tickbackgroundlinejoin =
         (figure._colorbar_style or {}).tickbackgroundlinejoin or "miter",
+      tickbackgroundlinecap =
+        (figure._colorbar_style or {}).tickbackgroundlinecap or "butt",
       tickbackgroundlinejoins =
         (figure._colorbar_style or {}).tickbackgroundlinejoins and
         copy_array((figure._colorbar_style or {}).tickbackgroundlinejoins) or nil,

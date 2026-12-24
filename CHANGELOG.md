@@ -1,5 +1,10 @@
 ## Unreleased
 
+- `fig:tick_label_style` accepts `backgroundlinecap`;
+  `fig:axis_label_style`/`xlabel`/`ylabel` accept `backgroundlinecap`;
+  `fig:polar_axes_style` accepts tick box line caps;
+  `fig:colorbar_style` accepts `tickbackgroundlinecap` and
+  `titlebackgroundlinecap`.
 - `fig:contour`/`fig:polar_contour` accept `label_fontstyle`;
   `fig:contour` accepts `label_backgroundcorner`/`label_backgroundcorners`;
   `fig:title` accepts `backgroundlinecap`.

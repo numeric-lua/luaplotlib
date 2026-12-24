@@ -399,6 +399,8 @@ function M.from_figure(figure)
         (figure._colorbar_style or {}).titlebackgroundlinestyle or "solid",
       titlebackgroundlinejoin =
         (figure._colorbar_style or {}).titlebackgroundlinejoin or "miter",
+      titlebackgroundlinecap =
+        (figure._colorbar_style or {}).titlebackgroundlinecap or "butt",
       tickbackgroundcolor = (figure._colorbar_style or {}).tickbackgroundcolor,
       tickbackgroundalpha = (figure._colorbar_style or {}).tickbackgroundalpha or 0.9,
       tickbackgroundpad = (figure._colorbar_style or {}).tickbackgroundpad or 2,
@@ -426,6 +428,8 @@ function M.from_figure(figure)
         copy_array((figure._colorbar_style or {}).tickbackgroundlinestyles) or nil,
       tickbackgroundlinejoin =
         (figure._colorbar_style or {}).tickbackgroundlinejoin or "miter",
+      tickbackgroundlinecap =
+        (figure._colorbar_style or {}).tickbackgroundlinecap or "butt",
       tickbackgroundlinejoins =
         (figure._colorbar_style or {}).tickbackgroundlinejoins and
         copy_array((figure._colorbar_style or {}).tickbackgroundlinejoins) or nil,
@@ -526,6 +530,7 @@ function M.from_figure(figure)
     xlabel_backgroundedgealpha = figure._xlabel_backgroundedgealpha or 1,
     xlabel_backgroundlinestyle = figure._xlabel_backgroundlinestyle or "solid",
     xlabel_backgroundlinejoin = figure._xlabel_backgroundlinejoin or "miter",
+    xlabel_backgroundlinecap = figure._xlabel_backgroundlinecap or "butt",
     xlabel_halocolor = figure._xlabel_halocolor,
     xlabel_halowidth = figure._xlabel_halowidth or 2.5,
     xlabel_haloalpha = figure._xlabel_haloalpha or 1,
@@ -538,6 +543,7 @@ function M.from_figure(figure)
     ylabel_backgroundedgealpha = figure._ylabel_backgroundedgealpha or 1,
     ylabel_backgroundlinestyle = figure._ylabel_backgroundlinestyle or "solid",
     ylabel_backgroundlinejoin = figure._ylabel_backgroundlinejoin or "miter",
+    ylabel_backgroundlinecap = figure._ylabel_backgroundlinecap or "butt",
     ylabel_halocolor = figure._ylabel_halocolor,
     ylabel_halowidth = figure._ylabel_halowidth or 2.5,
     ylabel_haloalpha = figure._ylabel_haloalpha or 1,
@@ -561,6 +567,8 @@ function M.from_figure(figure)
       figure._ticklabel_backgroundlinestyle or "solid",
     ticklabel_backgroundlinejoin =
       figure._ticklabel_backgroundlinejoin or "miter",
+    ticklabel_backgroundlinecap =
+      figure._ticklabel_backgroundlinecap or "butt",
     ticklabel_halocolor = figure._ticklabel_halocolor,
     ticklabel_halowidth = figure._ticklabel_halowidth or 2.5,
     ticklabel_haloalpha = figure._ticklabel_haloalpha or 1,

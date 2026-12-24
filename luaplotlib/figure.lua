@@ -7382,7 +7382,7 @@ function Figure:tick_label_style(opts)
     backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
     backgroundedgecolor = true, backgroundedgewidth = true,
     backgroundedgealpha = true, backgroundlinestyle = true,
-    backgroundlinejoin = true,
+    backgroundlinejoin = true, backgroundlinecap = true,
     halocolor = true, halowidth = true, haloalpha = true,
   }, "tick_label_style")
   local fontsize = self._ticklabelsize or 11
@@ -7460,6 +7460,14 @@ function Figure:tick_label_style(opts)
       fail("tick_label_style backgroundlinejoin must be miter, round, or bevel")
     end
     self._ticklabel_backgroundlinejoin = opts.backgroundlinejoin
+  end
+  if opts.backgroundlinecap ~= nil then
+    if opts.backgroundlinecap ~= "round" and
+        opts.backgroundlinecap ~= "butt" and
+        opts.backgroundlinecap ~= "square" then
+      fail("tick_label_style backgroundlinecap must be round, butt, or square")
+    end
+    self._ticklabel_backgroundlinecap = opts.backgroundlinecap
   end
   if opts.halocolor ~= nil then
     self._ticklabel_halocolor = util.check_color(opts.halocolor,
@@ -11952,6 +11960,7 @@ function Figure:polar_axes_style(opts)
     tick_backgroundcorner = true, tick_backgroundedgecolor = true,
     tick_backgroundedgewidth = true, tick_backgroundedgealpha = true,
     tick_backgroundlinestyle = true, tick_backgroundlinejoin = true,
+    tick_backgroundlinecap = true,
     theta_tick_backgroundedgealpha = true,
     r_tick_backgroundedgealpha = true,
     theta_tick_backgroundcolor = true,
@@ -11962,6 +11971,8 @@ function Figure:polar_axes_style(opts)
     r_tick_backgroundlinestyle = true,
     theta_tick_backgroundlinejoin = true,
     r_tick_backgroundlinejoin = true,
+    theta_tick_backgroundlinecap = true,
+    r_tick_backgroundlinecap = true,
     theta_tick_backgroundpad = true, r_tick_backgroundpad = true,
     theta_tick_backgroundcorner = true, r_tick_backgroundcorner = true,
     theta_tick_backgroundedgewidth = true,
@@ -12170,6 +12181,15 @@ function Figure:polar_axes_style(opts)
     self._polar_axes_style.tick_backgroundlinejoin =
       opts.tick_backgroundlinejoin
   end
+  if opts.tick_backgroundlinecap ~= nil then
+    if opts.tick_backgroundlinecap ~= "round" and
+        opts.tick_backgroundlinecap ~= "butt" and
+        opts.tick_backgroundlinecap ~= "square" then
+      fail("polar tick_backgroundlinecap must be round, butt, or square")
+    end
+    self._polar_axes_style.tick_backgroundlinecap =
+      opts.tick_backgroundlinecap
+  end
   if opts.theta_tick_backgroundedgealpha ~= nil then
     self._polar_axes_style.theta_tick_backgroundedgealpha = util.check_alpha(
       opts.theta_tick_backgroundedgealpha,
@@ -12227,6 +12247,22 @@ function Figure:polar_axes_style(opts)
     self._polar_axes_style.r_tick_backgroundlinejoin =
       check_tick_bg_join(opts.r_tick_backgroundlinejoin,
         "r_tick_backgroundlinejoin")
+  end
+  local function check_tick_bg_cap(value, name)
+    if value ~= "round" and value ~= "butt" and value ~= "square" then
+      fail("polar " .. name .. " must be round, butt, or square")
+    end
+    return value
+  end
+  if opts.theta_tick_backgroundlinecap ~= nil then
+    self._polar_axes_style.theta_tick_backgroundlinecap =
+      check_tick_bg_cap(opts.theta_tick_backgroundlinecap,
+        "theta_tick_backgroundlinecap")
+  end
+  if opts.r_tick_backgroundlinecap ~= nil then
+    self._polar_axes_style.r_tick_backgroundlinecap =
+      check_tick_bg_cap(opts.r_tick_backgroundlinecap,
+        "r_tick_backgroundlinecap")
   end
   if opts.theta_tick_backgroundpad ~= nil then
     self._polar_axes_style.theta_tick_backgroundpad = util.check_number(
@@ -12414,6 +12450,7 @@ function Figure:colorbar_style(opts)
     titlebackgroundedgecolor = true, titlebackgroundedgewidth = true,
     titlebackgroundedgealpha = true, titlebackgroundlinestyle = true,
     titlebackgroundlinejoin = true,
+    titlebackgroundlinecap = true,
     tickbackgroundcolor = true, tickbackgroundalpha = true,
     tickbackgroundpad = true, tickbackgroundcorner = true,
     tickbackgroundedgecolor = true, tickbackgroundedgewidth = true,
@@ -12423,6 +12460,7 @@ function Figure:colorbar_style(opts)
     tickbackgroundedgealphas = true, tickbackgroundedgealpha = true,
     tickbackgroundlinestyle = true, tickbackgroundlinestyles = true,
     tickbackgroundlinejoin = true, tickbackgroundlinejoins = true,
+    tickbackgroundlinecap = true,
     titlehalocolor = true, titlehalowidth = true, titlehaloalpha = true,
     tickhalocolor = true, tickhalowidth = true, tickhaloalpha = true,
     haloalpha = true,
@@ -12593,6 +12631,15 @@ function Figure:colorbar_style(opts)
     self._colorbar_style.titlebackgroundlinejoin =
       opts.titlebackgroundlinejoin
   end
+  if opts.titlebackgroundlinecap ~= nil then
+    if opts.titlebackgroundlinecap ~= "round" and
+        opts.titlebackgroundlinecap ~= "butt" and
+        opts.titlebackgroundlinecap ~= "square" then
+      fail("colorbar titlebackgroundlinecap must be round, butt, or square")
+    end
+    self._colorbar_style.titlebackgroundlinecap =
+      opts.titlebackgroundlinecap
+  end
   if opts.tickbackgroundcolor ~= nil then
     self._colorbar_style.tickbackgroundcolor = util.check_color(
       opts.tickbackgroundcolor, "colorbar tickbackgroundcolor")
@@ -12703,6 +12750,15 @@ function Figure:colorbar_style(opts)
     end
     self._colorbar_style.tickbackgroundlinejoin =
       opts.tickbackgroundlinejoin
+  end
+  if opts.tickbackgroundlinecap ~= nil then
+    if opts.tickbackgroundlinecap ~= "round" and
+        opts.tickbackgroundlinecap ~= "butt" and
+        opts.tickbackgroundlinecap ~= "square" then
+      fail("colorbar tickbackgroundlinecap must be round, butt, or square")
+    end
+    self._colorbar_style.tickbackgroundlinecap =
+      opts.tickbackgroundlinecap
   end
   if opts.tickbackgroundlinejoins ~= nil then
     self._colorbar_style.tickbackgroundlinejoins = colorbar_tick_array(
@@ -13041,6 +13097,7 @@ function Figure:xlabel(text, opts)
         backgroundcorner = true, backgroundedgecolor = true,
         backgroundedgewidth = true, backgroundedgealpha = true,
         backgroundlinestyle = true, backgroundlinejoin = true,
+        backgroundlinecap = true,
         halocolor = true, halowidth = true,
         haloalpha = true }, "xlabel")
     if opts.labelpad ~= nil then
@@ -13119,6 +13176,14 @@ function Figure:xlabel(text, opts)
       fail("xlabel backgroundlinejoin must be miter, round, or bevel")
     end
   end
+  local backgroundlinecap = self._xlabel_backgroundlinecap or "butt"
+  if opts ~= nil and opts.backgroundlinecap ~= nil then
+    backgroundlinecap = opts.backgroundlinecap
+    if backgroundlinecap ~= "round" and backgroundlinecap ~= "butt" and
+        backgroundlinecap ~= "square" then
+      fail("xlabel backgroundlinecap must be round, butt, or square")
+    end
+  end
   local halocolor = self._xlabel_halocolor
   if opts ~= nil and opts.halocolor ~= nil then
     halocolor = util.check_color(opts.halocolor, "xlabel halocolor")
@@ -13147,6 +13212,7 @@ function Figure:xlabel(text, opts)
   self._xlabel_backgroundedgealpha = backgroundedgealpha
   self._xlabel_backgroundlinestyle = backgroundlinestyle
   self._xlabel_backgroundlinejoin = backgroundlinejoin
+  self._xlabel_backgroundlinecap = backgroundlinecap
   self._xlabel_halocolor = halocolor
   self._xlabel_halowidth = halowidth
   self._xlabel_haloalpha = haloalpha
@@ -13169,6 +13235,7 @@ function Figure:ylabel(text, opts)
         backgroundcorner = true, backgroundedgecolor = true,
         backgroundedgewidth = true, backgroundedgealpha = true,
         backgroundlinestyle = true, backgroundlinejoin = true,
+        backgroundlinecap = true,
         halocolor = true, halowidth = true,
         haloalpha = true }, "ylabel")
     if opts.labelpad ~= nil then
@@ -13247,6 +13314,14 @@ function Figure:ylabel(text, opts)
       fail("ylabel backgroundlinejoin must be miter, round, or bevel")
     end
   end
+  local backgroundlinecap = self._ylabel_backgroundlinecap or "butt"
+  if opts ~= nil and opts.backgroundlinecap ~= nil then
+    backgroundlinecap = opts.backgroundlinecap
+    if backgroundlinecap ~= "round" and backgroundlinecap ~= "butt" and
+        backgroundlinecap ~= "square" then
+      fail("ylabel backgroundlinecap must be round, butt, or square")
+    end
+  end
   local halocolor = self._ylabel_halocolor
   if opts ~= nil and opts.halocolor ~= nil then
     halocolor = util.check_color(opts.halocolor, "ylabel halocolor")
@@ -13275,6 +13350,7 @@ function Figure:ylabel(text, opts)
   self._ylabel_backgroundedgealpha = backgroundedgealpha
   self._ylabel_backgroundlinestyle = backgroundlinestyle
   self._ylabel_backgroundlinejoin = backgroundlinejoin
+  self._ylabel_backgroundlinecap = backgroundlinecap
   self._ylabel_halocolor = halocolor
   self._ylabel_halowidth = halowidth
   self._ylabel_haloalpha = haloalpha
@@ -13289,7 +13365,7 @@ function Figure:axis_label_style(opts)
     backgroundpad = true, backgroundcorner = true,
     backgroundedgecolor = true, backgroundedgewidth = true,
     backgroundedgealpha = true, backgroundlinestyle = true,
-    backgroundlinejoin = true,
+    backgroundlinejoin = true, backgroundlinecap = true,
   }, "axis_label_style")
   local fontsize = self._xlabel_fontsize or 13
   if opts.fontsize ~= nil then
@@ -13387,6 +13463,15 @@ function Figure:axis_label_style(opts)
     end
     self._xlabel_backgroundlinejoin = opts.backgroundlinejoin
     self._ylabel_backgroundlinejoin = opts.backgroundlinejoin
+  end
+  if opts.backgroundlinecap ~= nil then
+    if opts.backgroundlinecap ~= "round" and
+        opts.backgroundlinecap ~= "butt" and
+        opts.backgroundlinecap ~= "square" then
+      fail("axis_label_style backgroundlinecap must be round, butt, or square")
+    end
+    self._xlabel_backgroundlinecap = opts.backgroundlinecap
+    self._ylabel_backgroundlinecap = opts.backgroundlinecap
   end
   return self
 end

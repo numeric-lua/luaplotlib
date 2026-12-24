@@ -1846,9 +1846,12 @@ local function render_value_colorbar(series, geom, buf, class_name,
         local tick_join = tick_join_style ~= nil and
           tick_join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', tick_join_style) or ""
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local tick_cap = cb.tickbackgroundlinecap ~= nil and
+          cb.tickbackgroundlinecap ~= "butt" and
+          string.format(' stroke-linecap="%s"', cb.tickbackgroundlinecap) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           edge_color, util.fmt(edge_width), edge_opacity, tick_dash,
-          tick_join)
+          tick_join, tick_cap)
       end
       local bg_alpha = cb.tickbackgroundalphas and
         cb.tickbackgroundalphas[tick_index] or cb.tickbackgroundalpha or 0.9
@@ -1891,10 +1894,14 @@ local function render_value_colorbar(series, geom, buf, class_name,
           cb.titlebackgroundlinejoin ~= "miter" and
           string.format(' stroke-linejoin="%s"',
             cb.titlebackgroundlinejoin) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local cb_title_cap = cb.titlebackgroundlinecap ~= nil and
+          cb.titlebackgroundlinecap ~= "butt" and
+          string.format(' stroke-linecap="%s"',
+            cb.titlebackgroundlinecap) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           cb.titlebackgroundedgecolor,
           util.fmt(cb.titlebackgroundedgewidth or 1), edge_opacity,
-          title_dash, cb_title_join)
+          title_dash, cb_title_join, cb_title_cap)
       end
       buf[#buf + 1] = string.format(
         '   <rect class="colorbar-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',
@@ -5272,10 +5279,14 @@ function M.to_svg(fig)
           fig._ticklabel_backgroundlinejoin ~= "miter" and
           string.format(' stroke-linejoin="%s"',
             fig._ticklabel_backgroundlinejoin) or ""
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local tick_bg_cap = fig._ticklabel_backgroundlinecap ~= nil and
+          fig._ticklabel_backgroundlinecap ~= "butt" and
+          string.format(' stroke-linecap="%s"',
+            fig._ticklabel_backgroundlinecap) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           fig._ticklabel_backgroundedgecolor,
           util.fmt(fig._ticklabel_backgroundedgewidth or 1), edge_opacity,
-          tick_bg_dash, tick_bg_join)
+          tick_bg_dash, tick_bg_join, tick_bg_cap)
       end
       printf('    <rect class="tick-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
         util.fmt(box_left),
@@ -5333,10 +5344,14 @@ function M.to_svg(fig)
           fig._ticklabel_backgroundlinejoin ~= "miter" and
           string.format(' stroke-linejoin="%s"',
             fig._ticklabel_backgroundlinejoin) or ""
-        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local tick_bg_cap = fig._ticklabel_backgroundlinecap ~= nil and
+          fig._ticklabel_backgroundlinecap ~= "butt" and
+          string.format(' stroke-linecap="%s"',
+            fig._ticklabel_backgroundlinecap) or ""
+        bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           fig._ticklabel_backgroundedgecolor,
           util.fmt(fig._ticklabel_backgroundedgewidth or 1), edge_opacity,
-          tick_bg_dash, tick_bg_join)
+          tick_bg_dash, tick_bg_join, tick_bg_cap)
       end
       printf('    <rect class="tick-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
         util.fmt(geom.left - tick_length - 4 - label_pad - text_width - bgpad),
@@ -5399,10 +5414,14 @@ function M.to_svg(fig)
           fig._xlabel_backgroundlinejoin ~= "miter" and
           string.format(' stroke-linejoin="%s"',
             fig._xlabel_backgroundlinejoin) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local bg_cap = fig._xlabel_backgroundlinecap ~= nil and
+          fig._xlabel_backgroundlinecap ~= "butt" and
+          string.format(' stroke-linecap="%s"',
+            fig._xlabel_backgroundlinecap) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           fig._xlabel_backgroundedgecolor,
           util.fmt(fig._xlabel_backgroundedgewidth or 1), edge_opacity,
-          bg_dash, bg_join)
+          bg_dash, bg_join, bg_cap)
       end
       printf('   <rect class="xlabel-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(geom.left + geom.plot_width / 2 - text_width / 2 - pad),
@@ -5457,10 +5476,14 @@ function M.to_svg(fig)
           fig._ylabel_backgroundlinejoin ~= "miter" and
           string.format(' stroke-linejoin="%s"',
             fig._ylabel_backgroundlinejoin) or ""
-        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        local bg_cap = fig._ylabel_backgroundlinecap ~= nil and
+          fig._ylabel_backgroundlinecap ~= "butt" and
+          string.format(' stroke-linecap="%s"',
+            fig._ylabel_backgroundlinecap) or ""
+        edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
           fig._ylabel_backgroundedgecolor,
           util.fmt(fig._ylabel_backgroundedgewidth or 1), edge_opacity,
-          bg_dash, bg_join)
+          bg_dash, bg_join, bg_cap)
       end
       printf('   <rect class="ylabel-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',
         util.fmt(x - text_width / 2 - pad),

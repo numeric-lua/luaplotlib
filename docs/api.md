@@ -1923,7 +1923,8 @@ margin and move the axis label away from the plot box; `fontsize` (number >
 axes box (Cartesian), canvas (pie/polar), or outer grid (subplots). Axis labels
 accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
 `backgroundcorner`, `backgroundedgecolor`, `backgroundedgewidth`, and
-`backgroundedgealpha`. Titles and axis labels accept
+`backgroundedgealpha`, `backgroundlinestyle`, `backgroundlinejoin`, and
+`backgroundlinecap`. Titles and axis labels accept
 `halocolor`, `halowidth`, and `haloalpha` text halos. Titles can also carry a
 background box through `backgroundcolor`, `backgroundalpha`,
 `backgroundpad`, `backgroundcorner`, `backgroundedgecolor`,
@@ -1956,6 +1957,7 @@ accept the same `fontstyle` and `alpha` options, exported as
 | `backgroundedgealpha` | number in [0, 1] | `1` |
 | `backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `backgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 
 It updates the same resolved fields consumed by `xlabel`/`ylabel`, including
 shared background boxes and outlines, so later individual `xlabel`/`ylabel`
@@ -1979,6 +1981,7 @@ calls can override either side.
 | `backgroundedgealpha` | number in [0, 1] | `1` |
 | `backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `backgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `halocolor` | color string | no halo |
 | `halowidth` | number ≥ 0 | `2.5` |
 | `haloalpha` | number in [0, 1] | `1` |
@@ -2592,6 +2595,7 @@ the figure for chaining.
 | `titlebackgroundedgealpha` | number in [0, 1] | `1` |
 | `titlebackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `titlebackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `titlebackgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `tickbackgroundcolor` | color string | no background |
 | `tickbackgroundalpha` | number in [0, 1] | `0.9` |
 | `tickbackgroundpad` | number ≥ 0 | `2` |
@@ -2609,6 +2613,7 @@ the figure for chaining.
 | `tickbackgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `tickbackgroundlinestyles` | one outline style per tick | `tickbackgroundlinestyle` |
 | `tickbackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `tickbackgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `tickbackgroundlinejoins` | one outline join per tick | `tickbackgroundlinejoin` |
 | `titlehalocolor` | color string | no halo |
 | `titlehalowidth` | number ≥ 0 | `2.5` |
@@ -2738,6 +2743,7 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `tick_backgroundedgealpha` | number in [0, 1] | `1` |
 | `tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `tick_backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `tick_backgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `theta_tick_backgroundedgealpha` | number in [0, 1] | `tick_backgroundedgealpha` |
 | `r_tick_backgroundedgealpha` | number in [0, 1] | `tick_backgroundedgealpha` |
 | `theta_tick_backgroundcolor` | color string | `tick_backgroundcolor` |
@@ -2748,6 +2754,8 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `r_tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `tick_backgroundlinestyle` |
 | `theta_tick_backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `tick_backgroundlinejoin` |
 | `r_tick_backgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `tick_backgroundlinejoin` |
+| `theta_tick_backgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `tick_backgroundlinecap` |
+| `r_tick_backgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `tick_backgroundlinecap` |
 | `theta_tick_backgroundpad` | number ≥ 0 | `tick_backgroundpad` |
 | `r_tick_backgroundpad` | number ≥ 0 | `tick_backgroundpad` |
 | `theta_tick_backgroundcorner` | number ≥ 0 | `tick_backgroundcorner` |

@@ -72,7 +72,7 @@ fig:colorbar_style({
   titlebackgroundpad = 3, titlebackgroundcorner = 5,
   titlebackgroundedgecolor = "#94a3b8", titlebackgroundedgewidth = 1.5,
   titlebackgroundedgealpha = 0.8, titlebackgroundlinestyle = "dotted",
-  titlebackgroundlinejoin = "round",
+  titlebackgroundlinejoin = "round", titlebackgroundlinecap = "square",
   tickbackgroundcolor = "#f8fafc", tickbackgroundalpha = 0.85,
   tickbackgroundpad = 1, tickbackgroundcorner = 2,
   tickbackgroundcolors = { "#f8fafc", "#fef3c7", "#e0f2fe", "#ede9fe", "#dcfce7" },
@@ -86,6 +86,7 @@ fig:colorbar_style({
   tickbackgroundlinestyles = { "dashed", "dotted", "dashed", "dotted", "dashed" },
   tickbackgroundlinejoin = "bevel",
   tickbackgroundlinejoins = { "round", "bevel", "round", "bevel", "round" },
+  tickbackgroundlinecap = "round",
   tickhalocolor = "#ffffff", tickhalowidth = 1.5,
   tickhalocolors = { "#ffffff", "#fef3c7", "#e0f2fe", "#ede9fe", "#dcfce7" },
   tickhalowidths = { 1.5, 2, 2.5, 3, 3.5 },
@@ -101,7 +102,7 @@ fig:axis_label_style({
   backgroundpad = 3, backgroundcorner = 4,
   backgroundedgecolor = "#94a3b8", backgroundedgewidth = 1,
   backgroundedgealpha = 0.75, backgroundlinestyle = "dashed",
-  backgroundlinejoin = "round",
+  backgroundlinejoin = "round", backgroundlinecap = "round",
 })
 fig:xlabel("column")
 fig:ylabel("row", { backgroundedgealpha = 0.7,

@@ -90,6 +90,8 @@ fig:ylabel("value", {
 fig:axis_label_style({
   fontsize = 15, color = "#334155", fontweight = "bold",
   fontstyle = "italic", alpha = 0.8,
+  backgroundcolor = "#f8fafc", backgroundedgecolor = "#94a3b8",
+  backgroundlinecap = "round",
 })
 fig:xlim(0, 2 * math.pi)
 fig:ylim(-1.25, 1.25)
@@ -100,6 +102,7 @@ fig:tick_label_style({
   backgroundpad = 1, backgroundcorner = 2,
   backgroundedgecolor = "#94a3b8", backgroundedgealpha = 0.7,
   backgroundlinestyle = "dotted", backgroundlinejoin = "bevel",
+  backgroundlinecap = "square",
   halocolor = "#ffffff", halowidth = 1.5, haloalpha = 0.8,
 })
 fig:axes_style({

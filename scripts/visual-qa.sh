@@ -336,6 +336,10 @@ grep -q 'class="theta-tick-background"[^>]*stroke-linejoin="bevel"' "$POLAR_ANNO
   fail "$POLAR_ANNOT should join theta tick boxes"
 grep -q 'class="r-tick-background"[^>]*stroke-linejoin="round"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should join r tick boxes"
+grep -q 'class="theta-tick-background"[^>]*stroke-linecap="round"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should cap theta tick boxes"
+grep -q 'class="r-tick-background"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should cap r tick boxes"
 grep -q 'class="theta-tick-background"[^>]*stroke-opacity="0.5"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade theta tick box outlines"
 grep -q 'class="r-tick-background"[^>]*stroke-opacity="0.9"' "$POLAR_ANNOT" ||
@@ -921,6 +925,10 @@ grep -q 'class="title-background"[^>]*stroke-dasharray="6 4"' "$LINE" ||
   fail "$LINE should dash its title box"
 grep -q 'class="tick-label-background"[^>]*stroke-dasharray="2 3"' "$LINE" ||
   fail "$LINE should dot its tick label boxes"
+grep -q 'class="tick-label-background"[^>]*stroke-linecap="square"' "$LINE" ||
+  fail "$LINE should cap its tick label boxes"
+grep -q 'class="xlabel-background"[^>]*stroke-linecap="round"' "$LINE" ||
+  fail "$LINE should cap its axis label boxes"
 grep -q 'class="title-background"[^>]*stroke-linejoin="round"' "$LINE" ||
   fail "$LINE should join its title box"
 grep -q 'class="title-background"[^>]*stroke-linecap="square"' "$LINE" ||
@@ -1355,6 +1363,10 @@ grep -q 'class="colorbar-title-background"[^>]*stroke="#94a3b8" stroke-width="1.
   fail "$IMSHOW should outline its colorbar title background"
 grep -q 'class="colorbar-title-background"[^>]*stroke-dasharray="2 3"' "$IMSHOW" ||
   fail "$IMSHOW should dot its colorbar title background"
+grep -q 'class="colorbar-title-background"[^>]*stroke-linecap="square"' "$IMSHOW" ||
+  fail "$IMSHOW should cap its colorbar title background"
+grep -q 'class="colorbar-label-background"[^>]*stroke-linecap="round"' "$IMSHOW" ||
+  fail "$IMSHOW should cap its colorbar tick backgrounds"
 grep -q 'class="colorbar-label-background"[^>]*stroke-dasharray="6 4"' "$IMSHOW" ||
   fail "$IMSHOW should dash its colorbar tick backgrounds"
 grep -q 'class="colorbar-title-background"[^>]*stroke-linejoin="round"' "$IMSHOW" ||
