@@ -428,6 +428,8 @@ local HIST_OPTIONS = {
   valuebackgroundlinestyles = true,
   valuebackgroundlinejoin = true,
   valuebackgroundlinejoins = true,
+  valuebackgroundlinecap = true,
+  valuebackgroundlinecaps = true,
 }
 
 local HIST2D_OPTIONS = {
@@ -491,6 +493,8 @@ local BAR_OPTIONS = {
   valuebackgroundlinestyles = true,
   valuebackgroundlinejoin = true,
   valuebackgroundlinejoins = true,
+  valuebackgroundlinecap = true,
+  valuebackgroundlinecaps = true,
   valuehalocolor = true,
   valuehalowidth = true,
   valuehaloalpha = true,
@@ -887,6 +891,8 @@ local BARH_OPTIONS = {
   valuebackgroundlinestyles = true,
   valuebackgroundlinejoin = true,
   valuebackgroundlinejoins = true,
+  valuebackgroundlinecap = true,
+  valuebackgroundlinecaps = true,
   valuehalocolor = true,
   valuehalowidth = true,
   valuehaloalpha = true,
@@ -5647,6 +5653,11 @@ function Figure:hist(values, opts)
       valuebackgroundlinejoin ~= "bevel" then
     fail("hist valuebackgroundlinejoin must be miter, round, or bevel")
   end
+  local valuebackgroundlinecap = opts.valuebackgroundlinecap or "butt"
+  if valuebackgroundlinecap ~= "round" and valuebackgroundlinecap ~= "butt" and
+      valuebackgroundlinecap ~= "square" then
+    fail("hist valuebackgroundlinecap must be round, butt, or square")
+  end
   local valuebackgroundedgealpha = 1
   if opts.valuebackgroundedgealpha ~= nil then
     valuebackgroundedgealpha = util.check_alpha(
@@ -5718,6 +5729,14 @@ function Figure:hist(values, opts)
       end
       return value
     end)
+  local valuebackgroundlinecaps = per_bin_array(
+    opts.valuebackgroundlinecaps, "valuebackgroundlinecaps",
+    function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
   local valuehalocolors = per_bin_array(opts.valuehalocolors,
     "valuehalocolors", util.check_color)
   local valuehalowidths = per_bin_array(opts.valuehalowidths,
@@ -5779,6 +5798,8 @@ function Figure:hist(values, opts)
     valuebackgroundlinestyles = valuebackgroundlinestyles,
     valuebackgroundlinejoin = valuebackgroundlinejoin,
     valuebackgroundlinejoins = valuebackgroundlinejoins,
+    valuebackgroundlinecap = valuebackgroundlinecap,
+    valuebackgroundlinecaps = valuebackgroundlinecaps,
     valuehalocolor = valuehalocolor,
     valuehalowidth = valuehalowidth,
     valuehaloalpha = valuehaloalpha,
@@ -6703,6 +6724,14 @@ function Figure:bar(labels_or_x, values, opts, ...)
       end
       return value
     end)
+  local bar_valuebackgroundlinecaps_series = parse_per_bar(
+    opts.valuebackgroundlinecaps, "bar valuebackgroundlinecaps",
+    function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
 
   local bar_colors_series = nil
   if opts.bar_colors ~= nil then
@@ -6862,6 +6891,11 @@ function Figure:bar(labels_or_x, values, opts, ...)
       valuebackgroundlinejoin ~= "round" and
       valuebackgroundlinejoin ~= "bevel" then
     fail("bar valuebackgroundlinejoin must be miter, round, or bevel")
+  end
+  local valuebackgroundlinecap = opts.valuebackgroundlinecap or "butt"
+  if valuebackgroundlinecap ~= "round" and valuebackgroundlinecap ~= "butt" and
+      valuebackgroundlinecap ~= "square" then
+    fail("bar valuebackgroundlinecap must be round, butt, or square")
   end
   local valuehalocolor
   if opts.valuehalocolor ~= nil then
@@ -7145,6 +7179,9 @@ function Figure:bar(labels_or_x, values, opts, ...)
     style.valuebackgroundlinejoin = valuebackgroundlinejoin
     style.valuebackgroundlinejoins = bar_valuebackgroundlinejoins_series and
       bar_valuebackgroundlinejoins_series[i] or nil
+    style.valuebackgroundlinecap = valuebackgroundlinecap
+    style.valuebackgroundlinecaps = bar_valuebackgroundlinecaps_series and
+      bar_valuebackgroundlinecaps_series[i] or nil
     styles[i] = style
   end
 
@@ -9412,6 +9449,11 @@ function Figure:barh(labels_or_y, values, opts)
       valuebackgroundlinejoin ~= "bevel" then
     fail("barh valuebackgroundlinejoin must be miter, round, or bevel")
   end
+  local valuebackgroundlinecap = opts.valuebackgroundlinecap or "butt"
+  if valuebackgroundlinecap ~= "round" and valuebackgroundlinecap ~= "butt" and
+      valuebackgroundlinecap ~= "square" then
+    fail("barh valuebackgroundlinecap must be round, butt, or square")
+  end
   local valuehalocolor
   if opts.valuehalocolor ~= nil then
     valuehalocolor = util.check_color(opts.valuehalocolor,
@@ -9670,6 +9712,14 @@ function Figure:barh(labels_or_y, values, opts)
       end
       return value
     end)
+  local barh_valuebackgroundlinecaps = per_bar(
+    opts.valuebackgroundlinecaps, "barh valuebackgroundlinecaps",
+    function(value, name)
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail(name .. " must be round, butt, or square")
+      end
+      return value
+    end)
 
   self._series[#self._series + 1] = {
     kind = "barh", x = values_v, y = positions, height = height,
@@ -9723,7 +9773,9 @@ function Figure:barh(labels_or_y, values, opts)
       valuebackgroundlinestyle = valuebackgroundlinestyle,
       valuebackgroundlinestyles = barh_valuebackgroundlinestyles,
       valuebackgroundlinejoin = valuebackgroundlinejoin,
-      valuebackgroundlinejoins = barh_valuebackgroundlinejoins },
+      valuebackgroundlinejoins = barh_valuebackgroundlinejoins,
+      valuebackgroundlinecap = valuebackgroundlinecap,
+      valuebackgroundlinecaps = barh_valuebackgroundlinecaps },
   }
   return self
 end

@@ -62,6 +62,8 @@ fig:hist({ 1.1, 1.3, 1.6, 2.2, 2.4, 3.1, 3.4, 3.8, 4.2, 4.8, 5.2 },
     valuebackgroundlinestyles = { "solid", "dashed", "dotted", "solid", "dashed" },
     valuebackgroundlinejoin = "bevel",
     valuebackgroundlinejoins = { "round", "bevel", "round", "bevel", "round" },
+    valuebackgroundlinecap = "round",
+    valuebackgroundlinecaps = { "round", "square", "round", "square", "round" },
   })
 fig:title("Per-bin histogram styling")
 fig:xlabel("value")

@@ -2242,8 +2242,14 @@ local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
       local edge_join = edge_join_style ~= nil and
         edge_join_style ~= "miter" and
         string.format(' stroke-linejoin="%s"', edge_join_style) or ""
-      bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
-        edge_color, util.fmt(edge_width), edge_opacity, edge_dash, edge_join)
+      local edge_cap_style = series.valuebackgroundlinecaps and
+        series.valuebackgroundlinecaps[bin_index] or
+        series.valuebackgroundlinecap
+      local edge_cap = edge_cap_style ~= nil and edge_cap_style ~= "butt" and
+        string.format(' stroke-linecap="%s"', edge_cap_style) or ""
+      bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
+        edge_color, util.fmt(edge_width), edge_opacity, edge_dash, edge_join,
+        edge_cap)
     end
     buf[#buf + 1] = string.format(
       '   <rect class="hist-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
@@ -2526,8 +2532,14 @@ local function bar_value_background(series, label, x, y, fontsize, anchor,
     local edge_join = edge_join_style ~= nil and
       edge_join_style ~= "miter" and
       string.format(' stroke-linejoin="%s"', edge_join_style) or ""
-    bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
-      edge_color, util.fmt(edge_width), edge_opacity, edge_dash, edge_join)
+    local edge_cap_style = series.style.valuebackgroundlinecaps and
+      series.style.valuebackgroundlinecaps[entry_index] or
+      series.style.valuebackgroundlinecap
+    local edge_cap = edge_cap_style ~= nil and edge_cap_style ~= "butt" and
+      string.format(' stroke-linecap="%s"', edge_cap_style) or ""
+    bg_edge = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
+      edge_color, util.fmt(edge_width), edge_opacity, edge_dash, edge_join,
+      edge_cap)
   end
   buf[#buf + 1] = string.format(
     '   <rect class="%s-value-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',

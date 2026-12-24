@@ -711,6 +711,12 @@ axes3d_label_bg=$(grep -o 'class="axis-label-background"' "$AXES3D" | wc -l | tr
   fail "$AXES3D should back its three axis labels"
 grep -q 'class="axis-label-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.8"' "$AXES3D" ||
   fail "$AXES3D should style axis label backgrounds"
+grep -q 'class="title-background"[^>]*stroke-linecap="round"' "$AXES3D" ||
+  fail "$AXES3D should cap its title background"
+grep -q 'class="axis-label-background"[^>]*stroke-linecap="square"' "$AXES3D" ||
+  fail "$AXES3D should cap its axis label backgrounds"
+grep -q 'class="tick-label-background"[^>]*stroke-linecap="round"' "$AXES3D" ||
+  fail "$AXES3D should cap its tick backgrounds"
 grep -q 'class="title-background"[^>]*stroke-width="1.5" stroke-opacity="0.75"' "$AXES3D" ||
   fail "$AXES3D should fade its title background outline"
 grep -q 'class="tick-label-background"[^>]*stroke="#94a3b8" stroke-width="1" stroke-opacity="0.7"' "$AXES3D" ||
@@ -1230,6 +1236,8 @@ grep -q 'class="hist-value-background"[^>]*stroke-dasharray="6 4"' "$HIST_BIN" |
   fail "$HIST_BIN should dash its value backgrounds"
 grep -q 'class="hist-value-background"[^>]*stroke-linejoin="bevel"' "$HIST_BIN" ||
   fail "$HIST_BIN should join its value box outlines"
+grep -q 'class="hist-value-background"[^>]*stroke-linecap="square"' "$HIST_BIN" ||
+  fail "$HIST_BIN should cap its value box outlines"
 grep -q 'class="hist-value-background"[^>]*rx="2" fill="#fef3c7" fill-opacity="0.8"' "$HIST_BIN" ||
   fail "$HIST_BIN should back bin values"
 hist_value_bg_colors=$(grep -o 'class="hist-value-background"[^>]*fill="[^"]*"' "$HIST_BIN" |
@@ -2282,6 +2290,8 @@ grep -q 'class="barh-value"[^>]*stroke-width="4" stroke-opacity="0.5"' "$BARH_HA
   fail "$BARH_HATCH should vary value-label halo opacity"
 grep -q 'class="barh-value-background"[^>]*stroke="#6d28d9" stroke-width="4" stroke-opacity="0.45"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should outline its value boxes"
+grep -q 'class="barh-value-background"[^>]*stroke-linecap="square"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should cap its value box outlines"
 grep -q 'class="barh-value-background"[^>]*stroke-dasharray="6 4"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should dash its value backgrounds"
 grep -q 'class="barh-value-background"[^>]*stroke-linejoin="bevel"' "$BARH_HATCH" ||
@@ -2428,6 +2438,8 @@ grep -q 'class="bar-value-background"[^>]*stroke-opacity="0.65" stroke-dasharray
   fail "$BAR_VALUES should style value background dashes"
 grep -q 'class="bar-value-background"[^>]*stroke-linejoin="bevel"' "$BAR_VALUES" ||
   fail "$BAR_VALUES should join its value box outlines"
+grep -q 'class="bar-value-background"[^>]*stroke-linecap="square"' "$BAR_VALUES" ||
+  fail "$BAR_VALUES should cap its value box outlines"
 grep -q 'class="bar-value"[^>]*transform="rotate(-12 ' "$BAR_VALUES" ||
   fail "$BAR_VALUES should rotate its value labels"
 grep -q 'class="bar-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.8"' "$BAR_VALUES" ||

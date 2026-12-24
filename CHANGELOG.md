@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:bar`/`fig:barh`/`fig:hist` accept
+  `valuebackgroundlinecap`/`valuebackgroundlinecaps`;
+  `figure3d` title, axis label, and tick styles accept `backgroundlinecap`.
 - `fig:legend` accepts `labelbackgroundlinecap`/`labelbackgroundlinecaps` and
   `title_backgroundlinecap`; `fig:pie` accepts
   `labelbackgroundlinecap`/`labelbackgroundlinecaps` and

@@ -1007,6 +1007,8 @@ Draw a histogram as adjacent filled rectangles.
 | `valuebackgroundlinestyles` | one outline style per bin | `valuebackgroundlinestyle` |
 | `valuebackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `valuebackgroundlinejoins` | one outline join per bin | `valuebackgroundlinejoin` |
+| `valuebackgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `valuebackgroundlinecaps` | one outline cap per bin | `valuebackgroundlinecap` |
 | `valuehalocolor` | color string | no halo |
 | `valuehalowidth` | number ≥ 0 | `2.5` |
 | `valuehaloalpha` | number in [0, 1] | `1` |
@@ -1749,6 +1751,8 @@ fig:bar({ "Q1", "Q2" }, {
 | `valuebackgroundlinestyles` | per-bar outline styles | `valuebackgroundlinestyle` |
 | `valuebackgroundlinejoin` | scalar outline join | `"miter"` |
 | `valuebackgroundlinejoins` | per-bar outline joins | `valuebackgroundlinejoin` |
+| `valuebackgroundlinecap` | scalar outline cap | `"butt"` |
+| `valuebackgroundlinecaps` | per-bar outline caps | `valuebackgroundlinecap` |
 | `valuebackgroundlinecap` | scalar outline cap | `"butt"` |
 | `valuebackgroundlinecaps` | per-bar outline caps | `valuebackgroundlinecap` |
 | `valuehalocolor` | color string | no halo |
@@ -2875,19 +2879,22 @@ and the resolved arrays.
 - `title(text, { fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
   backgroundedgecolor, backgroundedgewidth, backgroundedgealpha,
-  backgroundlinestyle, halocolor, halowidth, haloalpha })` styles the title, its
+  backgroundlinestyle, backgroundlinejoin, backgroundlinecap,
+  halocolor, halowidth, haloalpha })` styles the title, its
   optional background box, and text halo.
 - `axes_label_style({ fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
   backgroundedgecolor, backgroundedgewidth, backgroundedgealpha,
-  backgroundlinestyle, halocolor, halowidth, haloalpha })` styles all axis
+  backgroundlinestyle, backgroundlinejoin, backgroundlinecap,
+  halocolor, halowidth, haloalpha })` styles all axis
   labels, background boxes, and halos.
 - `box_style({ color, linewidth, linestyle, alpha, capstyle })` styles the 3-D
   box.
 - `tick_style({ fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
   backgroundedgecolor, backgroundedgewidth, backgroundedgealpha,
-  backgroundlinestyle, halocolor, halowidth, haloalpha })` styles tick marks,
+  backgroundlinestyle, backgroundlinejoin, backgroundlinecap,
+  halocolor, halowidth, haloalpha })` styles tick marks,
   labels, backgrounds, and halos.
 - `facecolor(color)` sets the SVG canvas background.
 
