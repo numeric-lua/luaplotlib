@@ -309,10 +309,12 @@ Draw a polar line series. `theta` is in radians; negative `r` values are drawn
 on the opposite side of the origin. Both arrays must be non-empty, finite, and
 the same length. Options are `color`, `label`, `linewidth`, `linestyle`,
 `marker`, `markers`, `markersize`, `markerangle`, `markerangles`,
-`markeredgecolor`, `markeredgecolors`, `markeredgewidth`,
-`markeredgewidths`, `markeredgejoin`, `markeredgejoins`, `markeredgecap`,
-`markeredgecaps`, `markeredgelinestyle`, `markeredgelinestyles`, `linealpha`,
-and `alpha`, with the same validation as `plot`.
+`markerfacecolor`, `markerfacecolors`, `markeredgecolor`,
+`markeredgecolors`, `markeredgewidth`, `markeredgewidths`, `markeredgejoin`,
+`markeredgejoins`, `markeredgecap`, `markeredgecaps`, `markeredgelinestyle`,
+`markeredgelinestyles`, `markerfillalpha`, `markerfillalphas`,
+`markeredgealpha`, `markeredgealphas`, `linealpha`, and `alpha`, with the same
+validation as `plot`.
 `degrees = true` (or `theta_unit = "degrees"`) interprets the theta values as
 degrees and converts them to radians immediately; the two options cannot be
 combined. Per-point `markers`, `markersize`, `markeredgecolors`,

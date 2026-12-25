@@ -51,6 +51,8 @@ local POLAR_LINE_OPTIONS = {
   markersize = true,
   markerangle = true,
   markerangles = true,
+  markerfacecolor = true,
+  markerfacecolors = true,
   markeredgecolor = true,
   markeredgecolors = true,
   markeredgewidth = true,
@@ -61,6 +63,10 @@ local POLAR_LINE_OPTIONS = {
   markeredgecaps = true,
   markeredgelinestyle = true,
   markeredgelinestyles = true,
+  markerfillalpha = true,
+  markerfillalphas = true,
+  markeredgealpha = true,
+  markeredgealphas = true,
   linealpha = true,
   alpha = true,
   degrees = true,
@@ -2651,6 +2657,23 @@ function Figure:polar(theta, r, opts)
     markerangles = {}
     for index = 1, #tv do markerangles[index] = value end
   end
+  local markerfacecolor
+  if opts.markerfacecolor ~= nil then
+    markerfacecolor = util.check_color(opts.markerfacecolor,
+      "polar markerfacecolor")
+  end
+  local markerfacecolors
+  if opts.markerfacecolors ~= nil then
+    if type(opts.markerfacecolors) ~= "table" or
+        #opts.markerfacecolors ~= #tv then
+      fail("polar markerfacecolors must match the number of points")
+    end
+    markerfacecolors = {}
+    for index = 1, #tv do
+      markerfacecolors[index] = util.check_color(opts.markerfacecolors[index],
+        "polar markerfacecolors[" .. index .. "]")
+    end
+  end
   local markeredgecolors
   if type(opts.markeredgecolors) == "table" then
     if #opts.markeredgecolors ~= #tv then
@@ -2690,6 +2713,40 @@ function Figure:polar(theta, r, opts)
   end
   local markeredgejoins = checked_marker_joins(opts.markeredgejoins, #tv,
     "polar", "markeredgejoins")
+  local markeredgealpha
+  if opts.markeredgealpha ~= nil then
+    markeredgealpha = util.check_alpha(opts.markeredgealpha,
+      "polar markeredgealpha")
+  end
+  local markeredgealphas
+  if opts.markeredgealphas ~= nil then
+    if type(opts.markeredgealphas) ~= "table" or
+        #opts.markeredgealphas ~= #tv then
+      fail("polar markeredgealphas must match the number of points")
+    end
+    markeredgealphas = {}
+    for index = 1, #tv do
+      markeredgealphas[index] = util.check_alpha(opts.markeredgealphas[index],
+        "polar markeredgealphas[" .. index .. "]")
+    end
+  end
+  local markerfillalpha
+  if opts.markerfillalpha ~= nil then
+    markerfillalpha = util.check_alpha(opts.markerfillalpha,
+      "polar markerfillalpha")
+  end
+  local markerfillalphas
+  if opts.markerfillalphas ~= nil then
+    if type(opts.markerfillalphas) ~= "table" or
+        #opts.markerfillalphas ~= #tv then
+      fail("polar markerfillalphas must match the number of points")
+    end
+    markerfillalphas = {}
+    for index = 1, #tv do
+      markerfillalphas[index] = util.check_alpha(opts.markerfillalphas[index],
+        "polar markerfillalphas[" .. index .. "]")
+    end
+  end
   local markeredgecap
   if opts.markeredgecap ~= nil then
     markeredgecap = checked_marker_cap(opts.markeredgecap, "polar",
@@ -2715,6 +2772,8 @@ function Figure:polar(theta, r, opts)
   style.markersize = markersize
   style.markersizes = markersizes
   style.markerangles = markerangles
+  style.markerfacecolor = markerfacecolor
+  style.markerfacecolors = markerfacecolors
   style.markeredgecolors = markeredgecolors
   style.markeredgewidths = markeredgewidths
   style.markeredgejoin = markeredgejoin
@@ -2723,6 +2782,10 @@ function Figure:polar(theta, r, opts)
   style.markeredgecaps = markeredgecaps
   style.markeredgelinestyle = markeredgelinestyle
   style.markeredgelinestyles = markeredgelinestyles
+  style.markeredgealpha = markeredgealpha
+  style.markeredgealphas = markeredgealphas
+  style.markerfillalpha = markerfillalpha
+  style.markerfillalphas = markerfillalphas
 
   local state = ensure_polar_state(self)
   state.series[#state.series + 1] = {

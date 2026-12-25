@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:polar` accepts marker `markerfacecolor`/`markerfacecolors`,
+  `markerfillalpha`/`markerfillalphas`, and
+  `markeredgealpha`/`markeredgealphas`.
 - `figure3d:plot` accepts `markeredgecap`/`markeredgecaps`;
   `fig:violinplot` accepts `extremaedgecap`/`extremaedgecaps` and
   `extremaedgealpha`/`extremaedgealphas`.

@@ -42,6 +42,10 @@ grep -q 'class="marker"[^>]*stroke="#7c2d12" stroke-width="1"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should style marker outlines"
 grep -q 'class="marker"[^>]*stroke-linecap="round"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should cap marker outlines"
+grep -q 'class="marker"[^>]*fill="#fef3c7" fill-opacity="0.7"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should style per-point marker faces and fill alpha"
+grep -q 'class="marker"[^>]*stroke-opacity="0.6"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should style per-point marker edge alpha"
 grep -q 'class="point"[^>]*stroke-linecap="round"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should cap polar scatter outlines"
 grep -q 'class="polar-line"[^>]*stroke-opacity="0.55"' "$POLAR_BASIC" ||

@@ -536,11 +536,6 @@ local function render_line(series, figure, cfg, geom, buf)
   local draw_marker = style.marker ~= nil or
     (#series.theta == 1 and style.linestyle ~= "none")
   if draw_marker then
-    local marker_opacity = ""
-    if style.alpha < 1 then
-      marker_opacity = string.format(' fill-opacity="%s"',
-        util.fmt(style.alpha))
-    end
     for index = 1, #series.theta do
       local x, y = M.point(figure, cfg, geom, series.theta[index],
         series.r[index])
@@ -548,14 +543,22 @@ local function render_line(series, figure, cfg, geom, buf)
         style.markersize or 4
       local marker_name = style.markers and style.markers[index] or
         style.marker or "circle"
+      local marker_fill = style.markerfacecolors and
+        style.markerfacecolors[index] or style.markerfacecolor or style.color
+      local fill_alpha = style.markerfillalphas and
+        style.markerfillalphas[index] or style.markerfillalpha or style.alpha
+      local marker_opacity = fill_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(fill_alpha)) or ""
       local edge = style.markeredgecolors and style.markeredgecolors[index]
       local outline = ""
       local edge_style = style.markeredgelinestyles and
         style.markeredgelinestyles[index] or style.markeredgelinestyle or
         "solid"
       if edge ~= nil and edge_style ~= "none" then
-        local stroke_opacity = style.alpha < 1 and
-          string.format(' stroke-opacity="%s"', util.fmt(style.alpha)) or ""
+        local edge_alpha = style.markeredgealphas and
+          style.markeredgealphas[index] or style.markeredgealpha or style.alpha
+        local stroke_opacity = edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
         local join_style = style.markeredgejoins and
           style.markeredgejoins[index] or style.markeredgejoin
         local join = join_style ~= nil and join_style ~= "miter" and
@@ -576,7 +579,7 @@ local function render_line(series, figure, cfg, geom, buf)
       end
       local angle = style.markerangles and style.markerangles[index] or 0
       buf[#buf + 1] = markers.svg(marker_name, "marker", x, y,
-        marker_size, style.color, marker_opacity, outline, angle)
+        marker_size, marker_fill, marker_opacity, outline, angle)
     end
   end
   buf[#buf + 1] = '  </g>'
@@ -4010,6 +4013,7 @@ local function copy_style(style)
     capstyle = style.capstyle,
     capstyles = style.capstyles and copy_array(style.capstyles) or nil,
     markersizes = style.markersizes and copy_array(style.markersizes) or nil,
+    markerfacecolor = style.markerfacecolor,
     markerfacecolors = style.markerfacecolors and
       copy_array(style.markerfacecolors) or nil,
     markeredgecolors = style.markeredgecolors and
