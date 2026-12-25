@@ -736,6 +736,10 @@ local VIOLIN_OPTIONS = {
   meanmarkeredgejoins = true,
   meanmarkeredgecap = true,
   meanmarkeredgecaps = true,
+  meanmarkeralpha = true,
+  meanmarkeralphas = true,
+  meanmarkeredgealpha = true,
+  meanmarkeredgealphas = true,
   meanmarkerangles = true,
   meancolor = true,
   medianwidth = true,
@@ -1163,6 +1167,8 @@ local BOX_OPTIONS = {
   meanmarkeredgecaps = true,
   meanmarkeralpha = true,
   meanmarkeralphas = true,
+  meanmarkeredgealpha = true,
+  meanmarkeredgealphas = true,
   meanmarkerangle = true,
   meanmarkerangles = true,
   boxlinestyle = true,
@@ -11167,6 +11173,13 @@ function Figure:boxplot(values, opts)
   local meanmarkeralphas = optional_per_sample(
     opts.meanmarkeralphas, "boxplot meanmarkeralphas", meanmarkeralpha,
     util.check_alpha)
+  local meanmarkeredgealphas, meanmarkeredgealpha = optional_per_sample(
+    opts.meanmarkeredgealphas, "boxplot meanmarkeredgealphas", nil,
+    util.check_alpha)
+  if opts.meanmarkeredgealpha ~= nil then
+    meanmarkeredgealpha = util.check_alpha(opts.meanmarkeredgealpha,
+      "boxplot meanmarkeredgealpha")
+  end
   local meanmarkerangles, meanmarkerangle = optional_per_sample(
     opts.meanmarkerangles, "boxplot meanmarkerangles", 0,
     function(value, name) return util.check_number(value, name) end)
@@ -11427,6 +11440,8 @@ function Figure:boxplot(values, opts)
           meanmarkeredgecaps[index] or meanmarkeredgecap,
         meanmarkeralpha = meanmarkeralphas and meanmarkeralphas[index] or
           meanmarkeralpha,
+        meanmarkeredgealpha = meanmarkeredgealphas and
+          meanmarkeredgealphas[index] or meanmarkeredgealpha,
         meanmarkerangle = meanmarkerangles and
           meanmarkerangles[index] or meanmarkerangle,
         boxlinestyle = boxlinestyles and boxlinestyles[index] or
@@ -11923,6 +11938,19 @@ function Figure:violinplot(values, opts)
     meanmarkeredgecap = checked_marker_cap(opts.meanmarkeredgecap,
       "violinplot", "meanmarkeredgecap")
   end
+  local meanmarkeralphas, meanmarkeralpha = optional_per_sample(
+    opts.meanmarkeralphas, "violinplot meanmarkeralphas", 1, util.check_alpha)
+  if opts.meanmarkeralpha ~= nil then
+    meanmarkeralpha = util.check_alpha(opts.meanmarkeralpha,
+      "violinplot meanmarkeralpha")
+  end
+  local meanmarkeredgealphas, meanmarkeredgealpha = optional_per_sample(
+    opts.meanmarkeredgealphas, "violinplot meanmarkeredgealphas", nil,
+    util.check_alpha)
+  if opts.meanmarkeredgealpha ~= nil then
+    meanmarkeredgealpha = util.check_alpha(opts.meanmarkeredgealpha,
+      "violinplot meanmarkeredgealpha")
+  end
   local meanmarkerangles, meanmarkerangle = optional_per_sample(
     opts.meanmarkerangles, "violinplot meanmarkerangles", 0,
     function(value, name) return util.check_number(value, name) end)
@@ -12071,6 +12099,10 @@ function Figure:violinplot(values, opts)
       meanmarkeredgejoins[index] or meanmarkeredgejoin
     style.meanmarkeredgecap = meanmarkeredgecaps and
       meanmarkeredgecaps[index] or meanmarkeredgecap
+    style.meanmarkeralpha = meanmarkeralphas and
+      meanmarkeralphas[index] or meanmarkeralpha
+    style.meanmarkeredgealpha = meanmarkeredgealphas and
+      meanmarkeredgealphas[index] or meanmarkeredgealpha
     style.extremaedgejoin = extremaedgejoins and
       extremaedgejoins[index] or extremaedgejoin
     style.extremaedgecap = extremaedgecaps and

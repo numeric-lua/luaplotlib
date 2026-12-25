@@ -83,6 +83,8 @@ local function copy_style(style)
     meanmarkeredgewidth = style.meanmarkeredgewidth or 1,
     meanmarkeredgejoin = style.meanmarkeredgejoin,
     meanmarkeredgecap = style.meanmarkeredgecap,
+    meanmarkeralpha = style.meanmarkeralpha,
+    meanmarkeredgealpha = style.meanmarkeredgealpha,
     meanmarkeralpha = style.meanmarkeralpha or 1,
     meanmarkerangle = style.meanmarkerangle or 0,
     quartilecolor = style.quartilecolor,

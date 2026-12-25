@@ -93,6 +93,8 @@ mean_caps:boxplot({ { 1, 2, 3, 4 }, { 2, 3, 4, 5 } }, {
   meanmarkeredgecolors = { "#1d4ed8", "#0f766e" },
   meancolors = { "#fee2e2", "#dbeafe" },
   meanmarkeralpha = 0.6,
+  meanmarkeredgealpha = 0.4,
+  meanmarkeredgealphas = { 0.3, 0.5 },
   meanmarkeredgecap = "butt",
   meanmarkeredgecaps = { "round", "square" },
 })

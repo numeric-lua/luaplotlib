@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:boxplot` accepts `meanmarkeredgealpha`/`meanmarkeredgealphas`;
+  `fig:violinplot` accepts `meanmarkeralpha`/`meanmarkeralphas` and
+  `meanmarkeredgealpha`/`meanmarkeredgealphas`.
 - `figure3d:plot` singular marker color/width options accept per-point tables;
   `fig:boxplot` accepts `meanmarkeralpha`; `fig:violinplot` accepts
   `extremaalpha`.

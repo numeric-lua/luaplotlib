@@ -3289,6 +3289,15 @@ local function render_violin(series, map_x, map_y, buf)
   local extrema_color = style.extremacolor or style.edgecolor or style.color
   local extrema_size = style.extremasize or 2.5
   local mean_marker_color = style.meancolor or style.edgecolor or style.color
+  local mean_marker_alpha = style.meanmarkeralpha or 1
+  local mean_marker_fill_opacity = mean_marker_alpha < 1 and
+    string.format(' fill-opacity="%s"', util.fmt(mean_marker_alpha)) or ""
+  local mean_marker_edge_alpha = style.meanmarkeredgealpha or
+    mean_marker_alpha
+  local mean_marker_edge_opacity = mean_marker_edge_alpha < 1 and
+    string.format(' stroke-opacity="%s"',
+      util.fmt(mean_marker_edge_alpha)) or ""
+  local mean_marker_stroke_opacity = mean_marker_edge_opacity
   local median_width = style.medianwidth or 2
   local quartile_width = style.quartilewidth or 1
   local meanmarker = style.meanmarker or "circle"
@@ -3331,8 +3340,8 @@ local function render_violin(series, map_x, map_y, buf)
     local mean_cap_style = style.meanmarkeredgecap
     local mean_cap = mean_cap_style ~= nil and mean_cap_style ~= "butt" and
       string.format(' stroke-linecap="%s"', mean_cap_style) or ""
-    mean_marker_outline = string.format(' stroke="%s" stroke-width="1"%s%s',
-      mean_edge, mean_join, mean_cap)
+    mean_marker_outline = string.format(' stroke="%s" stroke-width="1"%s%s%s',
+      mean_edge, mean_join, mean_cap, mean_marker_edge_opacity)
   end
   local mean_marker_angle = style.meanmarkerangle or 0
   local label = ""
@@ -3443,8 +3452,8 @@ local function render_violin(series, map_x, map_y, buf)
           mean_line_opacity, mean_line_cap)
       else
         buf[#buf + 1] = markers.svg(meanmarker, "violin-mean-marker",
-          value_map(series.mean), center, meansize, mean_marker_color, "",
-          mean_marker_outline, mean_marker_angle)
+          value_map(series.mean), center, meansize, mean_marker_color,
+          mean_marker_fill_opacity, mean_marker_outline, mean_marker_angle)
       end
     elseif series.meanline then
       local half = (map_x(series.position + series.width * 0.5) -
@@ -3457,8 +3466,8 @@ local function render_violin(series, map_x, map_y, buf)
         mean_line_opacity, mean_line_cap)
     else
       buf[#buf + 1] = markers.svg(meanmarker, "violin-mean-marker",
-        center, map_y(series.mean), meansize, mean_marker_color, "",
-        mean_marker_outline, mean_marker_angle)
+        center, map_y(series.mean), meansize, mean_marker_color,
+        mean_marker_fill_opacity, mean_marker_outline, mean_marker_angle)
     end
   end
   buf[#buf + 1] = '  </g>'
@@ -3503,8 +3512,9 @@ local function render_box(series, map_x, map_y, buf)
   local mean_edge = series.style.meanmarkeredgecolor
   local mean_outline = ""
   if mean_edge ~= nil then
-    local edge_opacity = mean_alpha < 1 and
-      string.format(' stroke-opacity="%s"', util.fmt(mean_alpha)) or ""
+    local edge_alpha = series.style.meanmarkeredgealpha or mean_alpha
+    local edge_opacity = edge_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
     local mean_join_style = series.style.meanmarkeredgejoin
     local mean_join = mean_join_style ~= nil and mean_join_style ~= "miter" and
       string.format(' stroke-linejoin="%s"', mean_join_style) or ""

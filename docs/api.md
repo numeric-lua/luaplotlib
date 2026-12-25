@@ -1565,6 +1565,8 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `meanmarkeredgejoins` | one outline join per sample | `meanmarkeredgejoin` |
 | `meanmarkeralpha` | number in [0, 1] | `1` |
 | `meanmarkeralphas` | one opacity per sample | `meanmarkeralpha` |
+| `meanmarkeredgealpha` | number in [0, 1] | `meanmarkeralpha` |
+| `meanmarkeredgealphas` | one outline opacity per sample | `meanmarkeredgealpha` |
 | `meanmarkerangle` | number, degrees | `0` |
 | `meanmarkerangles` | one angle per sample, degrees | `meanmarkerangle` |
 | `meansize` | number > 0 or one per sample | `3` |
@@ -1646,6 +1648,10 @@ each sample's extrema and normalized to the widest body.
 | `meanlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `meanmarkeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `meanmarkeredgecaps` | one outline cap per sample | `meanmarkeredgecap` |
+| `meanmarkeralpha` | number in [0, 1] | `1` |
+| `meanmarkeralphas` | one fill opacity per sample | `meanmarkeralpha` |
+| `meanmarkeredgealpha` | number in [0, 1] | `meanmarkeralpha` |
+| `meanmarkeredgealphas` | one outline opacity per sample | `meanmarkeredgealpha` |
 | `bodylinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `bodylinejoins` | one body join per sample | `bodylinejoin` |
 | `medianlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |

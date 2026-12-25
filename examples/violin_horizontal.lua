@@ -47,6 +47,10 @@ fig:violinplot(samples, {
   meanmarkeredgejoins = { "round", "bevel", "round" },
   meanmarkeredgecap = "butt",
   meanmarkeredgecaps = { "round", "square", "round" },
+  meanmarkeralpha = 0.5,
+  meanmarkeralphas = { 0.4, 0.6, 0.8 },
+  meanmarkeredgealpha = 0.7,
+  meanmarkeredgealphas = { 0.3, 0.5, 0.7 },
 })
 fig:title("Horizontal violin distributions")
 fig:xlabel("measured value")
