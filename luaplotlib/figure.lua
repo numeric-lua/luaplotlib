@@ -29,6 +29,8 @@ local PLOT_OPTIONS = {
   markeredgewidth = true,
   markeredgejoin = true,
   markeredgejoins = true,
+  markeredgecap = true,
+  markeredgecaps = true,
   markeredgelinestyle = true,
   markeredgelinestyles = true,
   markerfillalpha = true,
@@ -55,6 +57,8 @@ local POLAR_LINE_OPTIONS = {
   markeredgewidths = true,
   markeredgejoin = true,
   markeredgejoins = true,
+  markeredgecap = true,
+  markeredgecaps = true,
   markeredgelinestyle = true,
   markeredgelinestyles = true,
   linealpha = true,
@@ -182,6 +186,8 @@ local POLAR_ERRORBAR_OPTIONS = {
   markeredgewidth = true,
   markeredgejoin = true,
   markeredgejoins = true,
+  markeredgecap = true,
+  markeredgecaps = true,
   markeredgelinestyle = true,
   markeredgelinestyles = true,
   markeredgealpha = true,
@@ -621,6 +627,8 @@ local STEM_OPTIONS = {
   markeredgewidth = true,
   markeredgejoin = true,
   markeredgejoins = true,
+  markeredgecap = true,
+  markeredgecaps = true,
   markeredgelinestyle = true,
   markeredgelinestyles = true,
   markeredgealpha = true,
@@ -1156,6 +1164,8 @@ local ERRORBAR_OPTIONS = {
   markeredgewidth = true,
   markeredgejoin = true,
   markeredgejoins = true,
+  markeredgecap = true,
+  markeredgecaps = true,
   markeredgelinestyle = true,
   markeredgelinestyles = true,
   markeredgealpha = true,
@@ -1414,6 +1424,26 @@ local function checked_marker_joins(value, count, context, name)
   local out = {}
   for index = 1, count do
     out[index] = checked_marker_join(value[index], context,
+      name .. "[" .. index .. "]")
+  end
+  return out
+end
+
+local function checked_marker_cap(value, context, name)
+  if value ~= "round" and value ~= "butt" and value ~= "square" then
+    fail(context .. " " .. name .. " must be round, butt, or square")
+  end
+  return value
+end
+
+local function checked_marker_caps(value, count, context, name)
+  if value == nil then return nil end
+  if type(value) ~= "table" or #value ~= count then
+    fail(context .. " " .. name .. " must match the number of points")
+  end
+  local out = {}
+  for index = 1, count do
+    out[index] = checked_marker_cap(value[index], context,
       name .. "[" .. index .. "]")
   end
   return out
@@ -2095,6 +2125,13 @@ function Figure:plot(x, y, opts)
   end
   local markeredgejoins = checked_marker_joins(opts.markeredgejoins, #xv,
     "plot", "markeredgejoins")
+  local markeredgecap
+  if opts.markeredgecap ~= nil then
+    markeredgecap = checked_marker_cap(opts.markeredgecap, "plot",
+      "markeredgecap")
+  end
+  local markeredgecaps = checked_marker_caps(opts.markeredgecaps, #xv,
+    "plot", "markeredgecaps")
   local markeredgelinestyles = checked_marker_linestyles(
     opts.markeredgelinestyles, #xv, "plot", "markeredgelinestyles")
   local style = checked_style(self, opts, "plot")
@@ -2113,6 +2150,8 @@ function Figure:plot(x, y, opts)
   style.markeredgealpha = markeredgealpha
   style.markeredgealphas = markeredgealphas
   style.markeredgejoins = markeredgejoins
+  style.markeredgecap = markeredgecap
+  style.markeredgecaps = markeredgecaps
   style.markeredgelinestyles = markeredgelinestyles
   style.markevery = checked_markevery(opts.markevery, #xv, "plot")
   checked_marker_style(opts, "plot", style)
@@ -2639,6 +2678,13 @@ function Figure:polar(theta, r, opts)
   end
   local markeredgejoins = checked_marker_joins(opts.markeredgejoins, #tv,
     "polar", "markeredgejoins")
+  local markeredgecap
+  if opts.markeredgecap ~= nil then
+    markeredgecap = checked_marker_cap(opts.markeredgecap, "polar",
+      "markeredgecap")
+  end
+  local markeredgecaps = checked_marker_caps(opts.markeredgecaps, #tv,
+    "polar", "markeredgecaps")
   local markeredgelinestyle
   if opts.markeredgelinestyle ~= nil then
     markeredgelinestyle = checked_marker_linestyle(opts.markeredgelinestyle,
@@ -2661,6 +2707,8 @@ function Figure:polar(theta, r, opts)
   style.markeredgewidths = markeredgewidths
   style.markeredgejoin = markeredgejoin
   style.markeredgejoins = markeredgejoins
+  style.markeredgecap = markeredgecap
+  style.markeredgecaps = markeredgecaps
   style.markeredgelinestyle = markeredgelinestyle
   style.markeredgelinestyles = markeredgelinestyles
 
@@ -3501,6 +3549,15 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
     "markeredgejoins", function(value, name)
       return checked_marker_join(value, "polar errorbar", name)
     end)
+  local markeredgecap
+  if opts.markeredgecap ~= nil then
+    markeredgecap = checked_marker_cap(opts.markeredgecap, "polar errorbar",
+      "markeredgecap")
+  end
+  local markeredgecaps = per_point_array(opts.markeredgecaps,
+    "markeredgecaps", function(value, name)
+      return checked_marker_cap(value, "polar errorbar", name)
+    end)
   local markeredgelinestyles = per_point_array(opts.markeredgelinestyles,
     "markeredgelinestyles", function(value, name)
       return checked_marker_linestyle(value, "polar errorbar", name)
@@ -3608,6 +3665,8 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   style.markeredgealpha = markeredgealpha
   style.markeredgealphas = markeredgealphas
   style.markeredgejoins = markeredgejoins
+  style.markeredgecap = markeredgecap
+  style.markeredgecaps = markeredgecaps
   style.markeredgelinestyles = markeredgelinestyles
   style.markerfillalpha = markerfillalpha
   style.markerfillalphas = markerfillalphas
@@ -8110,6 +8169,24 @@ function Figure:stem(x, y, opts)
         "markeredgejoins[" .. index .. "]")
     end
   end
+  local markeredgecap
+  if opts.markeredgecap ~= nil then
+    markeredgecap = checked_marker_cap(opts.markeredgecap, "stem",
+      "markeredgecap")
+  end
+  local markeredgecaps
+  if opts.markeredgecaps ~= nil then
+    if type(opts.markeredgecaps) ~= "table" or
+        #opts.markeredgecaps ~= #xv then
+      fail("stem markeredgecaps must match the number of points")
+    end
+    markeredgecaps = {}
+    for index = 1, #xv do
+      markeredgecaps[index] = checked_marker_cap(
+        opts.markeredgecaps[index], "stem",
+        "markeredgecaps[" .. index .. "]")
+    end
+  end
   local markeredgelinestyles
   if opts.markeredgelinestyles ~= nil then
     if type(opts.markeredgelinestyles) ~= "table" or
@@ -8208,6 +8285,8 @@ function Figure:stem(x, y, opts)
   style.markeredgealpha = markeredgealpha
   style.markeredgealphas = markeredgealphas
   style.markeredgejoins = markeredgejoins
+  style.markeredgecap = markeredgecap
+  style.markeredgecaps = markeredgecaps
   style.markeredgelinestyles = markeredgelinestyles
   style.capstyle = capstyle
   style.markerfillalpha = markerfillalpha
@@ -11883,6 +11962,15 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
     "markeredgejoins", function(value, name)
       return checked_marker_join(value, "errorbar", name)
     end)
+  local markeredgecap
+  if opts.markeredgecap ~= nil then
+    markeredgecap = checked_marker_cap(opts.markeredgecap, "errorbar",
+      "markeredgecap")
+  end
+  local markeredgecaps = per_point_array(opts.markeredgecaps,
+    "markeredgecaps", function(value, name)
+      return checked_marker_cap(value, "errorbar", name)
+    end)
   local markeredgelinestyles = per_point_array(opts.markeredgelinestyles,
     "markeredgelinestyles", function(value, name)
       return checked_marker_linestyle(value, "errorbar", name)
@@ -12096,6 +12184,8 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
   style.markeredgealpha = markeredgealpha
   style.markeredgealphas = markeredgealphas
   style.markeredgejoins = markeredgejoins
+  style.markeredgecap = markeredgecap
+  style.markeredgecaps = markeredgecaps
   style.markeredgelinestyles = markeredgelinestyles
   style.markerfillalpha = markerfillalpha
   style.markerfillalphas = markerfillalphas

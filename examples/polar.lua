@@ -58,7 +58,7 @@ fig:polar({ 0, math.pi / 3, 2 * math.pi / 3 }, { 1.6, 2.4, 1.8 }, {
   markers = { "square", "diamond", "triangle" },
   markersize = { 5, 7, 9 },
   markeredgecolors = { "#7c2d12", "#065f46", "#1e3a8a" },
-  markeredgewidths = { 1, 2, 3 },
+  markeredgewidths = { 1, 2, 3 }, markeredgecap = "round",
   markerangles = { 0, 15, 30 },
 })
 fig:title("luaplotlib: polar plot")

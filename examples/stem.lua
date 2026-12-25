@@ -59,7 +59,7 @@ fig:stem(x, y, {
   markeredgealphas = { 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.8, 0.7, 0.6, 0.5 },
   markerfillalphas = { 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.7, 0.6, 0.5, 0.4 },
   markerangles = { 0, 10, 20, 30, 40, 50, 60, 70, 80, 90 },
-  markeredgejoin = "miter",
+  markeredgejoin = "miter", markeredgecap = "round",
   markeredgejoins = {
     "round", "bevel", "round", "bevel", "round",
     "bevel", "round", "bevel", "round", "bevel",

@@ -1352,14 +1352,19 @@ local function render_line(series, map_x, map_y, buf)
           style.markeredgejoins[i] or style.markeredgejoin
         local join = join_style ~= nil and join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', join_style) or ""
+        local cap_style = style.markeredgecaps and
+          style.markeredgecaps[i] or style.markeredgecap
+        local cap = cap_style ~= nil and cap_style ~= "butt" and
+          string.format(' stroke-linecap="%s"', cap_style) or ""
         local dash = ""
         if edge_style == "dashed" then
           dash = ' stroke-dasharray="6 4"'
         elseif edge_style == "dotted" then
           dash = ' stroke-dasharray="2 3"'
         end
-        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
-          marker_edge, util.fmt(edge_width), marker_stroke_opacity, join, dash)
+        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
+          marker_edge, util.fmt(edge_width), marker_stroke_opacity, join, cap,
+          dash)
       end
       local marker_name = style.markers and style.markers[i] or
         style.marker or "circle"
@@ -3112,14 +3117,18 @@ local function render_stem(series, map_x, map_y, geom, buf)
           style.markeredgejoins[i] or style.markeredgejoin
         local join = join_style ~= nil and join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', join_style) or ""
+        local cap_style = style.markeredgecaps and
+          style.markeredgecaps[i] or style.markeredgecap
+        local cap = cap_style ~= nil and cap_style ~= "butt" and
+          string.format(' stroke-linecap="%s"', cap_style) or ""
         local dash = ""
         if edge_style == "dashed" then
           dash = ' stroke-dasharray="6 4"'
         elseif edge_style == "dotted" then
           dash = ' stroke-dasharray="2 3"'
         end
-        point_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
-          edge, util.fmt(edge_width), marker_stroke_opacity, join, dash)
+        point_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
+          edge, util.fmt(edge_width), marker_stroke_opacity, join, cap, dash)
       end
       buf[#buf + 1] = markers.svg(marker, "stem-marker", value,
         position, marker_size, point_fill, marker_opacity, point_outline,

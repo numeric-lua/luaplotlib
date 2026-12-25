@@ -62,6 +62,8 @@ fig:errorbar(x, y, yerr, xerr, {
   markeredgewidth = { 0.8, 1, 1.2, 1.4, 1.6, 1.8 },
   markeredgejoin = "round",
   markeredgejoins = { "round", "bevel", "round", "bevel", "round", "bevel" },
+  markeredgecap = "butt",
+  markeredgecaps = { "round", "square", "round", "square", "round", "square" },
   markeredgelinestyle = "dashed",
   markeredgelinestyles = { "dashed", "dotted", "dashed", "dotted", "dashed", "dotted" },
   markeredgealpha = 0.8,

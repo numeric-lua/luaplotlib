@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:plot`, `fig:polar`, `fig:errorbar`, `fig:polar_errorbar`, and
+  `fig:stem` accept `markeredgecap`/`markeredgecaps`.
 - `fig:scatter`, `fig:polar_scatter`, and `figure3d:scatter` accept
   `edgecap`/`edgecaps` for marker outlines.
 - `fig:pie` accepts `linecap`/`linecaps`,

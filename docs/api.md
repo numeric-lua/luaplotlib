@@ -88,6 +88,8 @@ Draw a connected line series.
 | `markeredgewidths` | one width per point | `markeredgewidth` |
 | `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `markeredgejoins` | one outline join per point | `markeredgejoin` |
+| `markeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `markeredgecaps` | one outline cap per point | `markeredgecap` |
 | `markeredgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `markeredgelinestyles` | one outline style per point | `markeredgelinestyle` |
 | `markerangle` | number, degrees | `0` |
@@ -308,9 +310,9 @@ on the opposite side of the origin. Both arrays must be non-empty, finite, and
 the same length. Options are `color`, `label`, `linewidth`, `linestyle`,
 `marker`, `markers`, `markersize`, `markerangle`, `markerangles`,
 `markeredgecolor`, `markeredgecolors`, `markeredgewidth`,
-`markeredgewidths`, `markeredgejoin`, `markeredgejoins`,
-`markeredgelinestyle`, `markeredgelinestyles`, `linealpha`, and `alpha`, with
-the same validation as `plot`.
+`markeredgewidths`, `markeredgejoin`, `markeredgejoins`, `markeredgecap`,
+`markeredgecaps`, `markeredgelinestyle`, `markeredgelinestyles`, `linealpha`,
+and `alpha`, with the same validation as `plot`.
 `degrees = true` (or `theta_unit = "degrees"`) interprets the theta values as
 degrees and converts them to radians immediately; the two options cannot be
 combined. Per-point `markers`, `markersize`, `markeredgecolors`,
@@ -548,6 +550,8 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` |
 | `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `markeredgejoins` | per-point outline joins | `markeredgejoin` |
+| `markeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `markeredgecaps` | per-point outline caps | `markeredgecap` |
 | `markeredgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `markeredgelinestyles` | per-point outline styles | `markeredgelinestyle` |
 | `markeredgealpha` | number in [0, 1] | `alpha` |
@@ -827,6 +831,8 @@ upper sides.
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
 | `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `markeredgejoins` | per-point outline joins | `markeredgejoin` |
+| `markeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `markeredgecaps` | per-point outline caps | `markeredgecap` |
 | `markeredgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `markeredgelinestyles` | per-point outline styles | `markeredgelinestyle` |
 | `markeredgealpha` | number in [0, 1] | `alpha` |
@@ -870,8 +876,9 @@ track the upper side for compatibility, and `yerr_asymmetric`/
 `errorbar(x, y, yerr, opts)` is accepted when the fourth argument is an options
 table; an asymmetric `xerr` table in that position is treated as error data.
 Errorbar markers accept the same `markerfacecolor`, `markeredgecolor`,
-`markeredgewidth`, `markeredgejoin`, `markeredgejoins`,
-`markeredgelinestyle`, and `markeredgelinestyles` options as line markers. Marker outline/fill opacity and
+`markeredgewidth`, `markeredgejoin`, `markeredgejoins`, `markeredgecap`,
+`markeredgecaps`, `markeredgelinestyle`, and `markeredgelinestyles` options as
+line markers. Marker outline/fill opacity and
 rotation are independently configurable per point. `errorevery = n` keeps every line
 vertex and marker but draws error bars only at
 the first point and every nth point after it. The group exposes
@@ -1316,6 +1323,8 @@ Stem plot with vertical lines and markers at each point.
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
 | `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `markeredgejoins` | per-point outline joins | `markeredgejoin` |
+| `markeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `markeredgecaps` | per-point outline caps | `markeredgecap` |
 | `markeredgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `markeredgelinestyles` | per-point outline styles | `markeredgelinestyle` |
 | `markeredgealpha` | number in [0, 1] | `alpha` |

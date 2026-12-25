@@ -40,6 +40,8 @@ done
 POLAR_BASIC=examples/output/polar.svg
 grep -q 'class="marker"[^>]*stroke="#7c2d12" stroke-width="1"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should style marker outlines"
+grep -q 'class="marker"[^>]*stroke-linecap="round"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should cap marker outlines"
 grep -q 'class="point"[^>]*stroke-linecap="round"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should cap polar scatter outlines"
 grep -q 'class="polar-line"[^>]*stroke-opacity="0.55"' "$POLAR_BASIC" ||
@@ -398,6 +400,8 @@ polar_err_sizes=$(grep -o '<polygon class="marker"[^>]*points="[^"]*"' "$POLAR_A
   fail "$POLAR_ANNOT should vary polar marker sizes"
 grep -q 'class="marker"[^>]*stroke-opacity="0.4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade polar marker outlines"
+grep -q 'class="marker"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should cap polar errorbar markers"
 grep -q 'class="marker"[^>]*fill-opacity="0.3"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade polar marker fills"
 grep -q 'rotate(30 ' "$POLAR_ANNOT" ||
@@ -768,7 +772,8 @@ grep -q 'class="line3d-marker"[^>]*stroke-linejoin="round"' "$AXES3D" ||
 grep -q 'class="scatter3d-marker"[^>]*stroke-dasharray="6 4"' "$AXES3D" ||
   fail "$AXES3D should dash scatter3d marker outlines"
 grep -q 'class="line3d-marker"[^>]*stroke-dasharray="2 3"' "$AXES3D" ||
-  fail "$AXES3D should dot plot3 marker outlines"grep -q 'stroke-width="1.1"' "$AXES3D" ||
+  fail "$AXES3D should dot plot3 marker outlines"
+grep -q 'stroke-width="1.1"' "$AXES3D" ||
   fail "$AXES3D should use the configured scalar surface wire width"
 grep -q 'class="series series-surface"[^>]*data-showcols="true"' "$AXES3D" ||
   fail "$AXES3D should show surface column wires"
@@ -908,6 +913,8 @@ grep -q 'class="marker"[^>]*fill-opacity="0.55"' "$LINE" ||
   fail "$LINE should fade marker fills"
 grep -q 'class="marker"[^>]*stroke-opacity="0.65"' "$LINE" ||
   fail "$LINE should fade marker outlines"
+grep -q 'class="marker"[^>]*stroke-linecap="square"' "$LINE" ||
+  fail "$LINE should cap marker outlines"
 grep -q 'class="line"[^>]*stroke-opacity="0.55"' "$LINE" ||
   fail "$LINE should fade its line independently"
 grep -q 'class="marker"[^>]*stroke-linejoin="round"' "$LINE" ||
@@ -1512,6 +1519,8 @@ printf '%s\n' "$errorbar_marker" | grep -q 'stroke="#1f77b4"' ||
   fail "$ERRORBAR markers should have a blue edge"
 grep -q 'class="marker"[^>]*stroke-opacity="0.4"' "$ERRORBAR" ||
   fail "$ERRORBAR should fade marker outlines"
+grep -q 'class="marker"[^>]*stroke-linecap="square"' "$ERRORBAR" ||
+  fail "$ERRORBAR should cap marker outlines"
 grep -q 'class="line"[^>]*stroke-opacity="0.45"' "$ERRORBAR" ||
   fail "$ERRORBAR should fade its line independently"
 grep -q 'class="marker"[^>]*fill-opacity="0.3"' "$ERRORBAR" ||
@@ -1755,6 +1764,8 @@ grep -q 'class="stem-line"[^>]*stroke-linecap="round"' "$STEM" ||
   fail "$STEM should round stem line caps"
 grep -q 'class="stem-marker"[^>]*stroke-linejoin="bevel"' "$STEM" ||
   fail "$STEM should vary stem marker edge joins"
+grep -q 'class="stem-marker"[^>]*stroke-linecap="round"' "$STEM" ||
+  fail "$STEM should cap stem marker outlines"
 grep -q 'class="stem-marker"[^>]*stroke-dasharray="2 3"' "$STEM" ||
   fail "$STEM should vary stem marker outline dashes"
 stem_sizes=$(grep -o 'class="stem-marker" points="[^"]*"' "$STEM" | sort -u | wc -l | tr -d ' ')

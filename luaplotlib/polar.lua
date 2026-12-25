@@ -560,15 +560,19 @@ local function render_line(series, figure, cfg, geom, buf)
           style.markeredgejoins[index] or style.markeredgejoin
         local join = join_style ~= nil and join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', join_style) or ""
+        local cap_style = style.markeredgecaps and
+          style.markeredgecaps[index] or style.markeredgecap
+        local cap = cap_style ~= nil and cap_style ~= "butt" and
+          string.format(' stroke-linecap="%s"', cap_style) or ""
         local dash = ""
         if edge_style == "dashed" then
           dash = ' stroke-dasharray="6 4"'
         elseif edge_style == "dotted" then
           dash = ' stroke-dasharray="2 3"'
         end
-        outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s', edge,
+        outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s', edge,
           util.fmt(style.markeredgewidths and style.markeredgewidths[index] or
-            1), stroke_opacity, join, dash)
+            1), stroke_opacity, join, cap, dash)
       end
       local angle = style.markerangles and style.markerangles[index] or 0
       buf[#buf + 1] = markers.svg(marker_name, "marker", x, y,
@@ -2119,14 +2123,19 @@ local function render_errorbar(series, figure, cfg, geom, buf)
           style.markeredgejoins[index] or style.markeredgejoin
         local join = join_style ~= nil and join_style ~= "miter" and
           string.format(' stroke-linejoin="%s"', join_style) or ""
+        local cap_style = style.markeredgecaps and
+          style.markeredgecaps[index] or style.markeredgecap
+        local cap = cap_style ~= nil and cap_style ~= "butt" and
+          string.format(' stroke-linecap="%s"', cap_style) or ""
         local dash = ""
         if edge_style == "dashed" then
           dash = ' stroke-dasharray="6 4"'
         elseif edge_style == "dotted" then
           dash = ' stroke-dasharray="2 3"'
         end
-        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
-          marker_edge, util.fmt(edge_width), marker_stroke_opacity, join, dash)
+        marker_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
+          marker_edge, util.fmt(edge_width), marker_stroke_opacity, join, cap,
+          dash)
       end
       local marker_angle = style.markerangles and
         style.markerangles[index] or 0
@@ -4010,6 +4019,9 @@ local function copy_style(style)
     markeredgejoin = style.markeredgejoin,
     markeredgejoins = style.markeredgejoins and
       copy_array(style.markeredgejoins) or nil,
+    markeredgecap = style.markeredgecap,
+    markeredgecaps = style.markeredgecaps and
+      copy_array(style.markeredgecaps) or nil,
     markeredgelinestyle = style.markeredgelinestyle,
     markeredgelinestyles = style.markeredgelinestyles and
       copy_array(style.markeredgelinestyles) or nil,

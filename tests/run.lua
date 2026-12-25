@@ -393,6 +393,7 @@ local test_files = {
   "test_contour_box_caps_and_3d_box_join.lua",
   "test_pie_slice_caps_and_leader_joins.lua",
   "test_scatter_edgecaps.lua",
+  "test_marker_edgecaps_line_families.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

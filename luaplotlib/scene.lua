@@ -193,6 +193,9 @@ local function copy_style(style)
     markeredgejoin = style.markeredgejoin,
     markeredgejoins = style.markeredgejoins and
       copy_array(style.markeredgejoins) or nil,
+    markeredgecap = style.markeredgecap,
+    markeredgecaps = style.markeredgecaps and
+      copy_array(style.markeredgecaps) or nil,
     markeredgelinestyle = style.markeredgelinestyle,
     markeredgelinestyles = style.markeredgelinestyles and
       copy_array(style.markeredgelinestyles) or nil,
