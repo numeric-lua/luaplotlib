@@ -398,6 +398,7 @@ local test_files = {
   "test_3d_plot_and_violin_extrema_caps.lua",
   "test_polar_line_marker_alphas_faces.lua",
   "test_plot_marker_color_width_arrays.lua",
+  "test_boxplot_meancolor_and_polar_aliases.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

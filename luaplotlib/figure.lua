@@ -1135,6 +1135,8 @@ local BOX_OPTIONS = {
   linestyle = true,
   mediancolor = true,
   meanlinecolor = true,
+  meancolor = true,
+  meancolors = true,
   meanlinestyle = true,
   meanlinestyles = true,
   meanlinewidth = true,
@@ -2742,7 +2744,7 @@ function Figure:polar(theta, r, opts)
     for index = 1, #tv do markerangles[index] = value end
   end
   local markerfacecolor
-  if opts.markerfacecolor ~= nil then
+  if opts.markerfacecolor ~= nil and type(opts.markerfacecolor) ~= "table" then
     markerfacecolor = util.check_color(opts.markerfacecolor,
       "polar markerfacecolor")
   end
@@ -2757,6 +2759,15 @@ function Figure:polar(theta, r, opts)
       markerfacecolors[index] = util.check_color(opts.markerfacecolors[index],
         "polar markerfacecolors[" .. index .. "]")
     end
+  elseif type(opts.markerfacecolor) == "table" then
+    if #opts.markerfacecolor ~= #tv then
+      fail("polar markerfacecolor array must match the number of points")
+    end
+    markerfacecolors = {}
+    for index = 1, #tv do
+      markerfacecolors[index] = util.check_color(opts.markerfacecolor[index],
+        "polar markerfacecolor[" .. index .. "]")
+    end
   end
   local markeredgecolors
   if type(opts.markeredgecolors) == "table" then
@@ -2767,6 +2778,15 @@ function Figure:polar(theta, r, opts)
     for index = 1, #tv do
       markeredgecolors[index] = util.check_color(opts.markeredgecolors[index],
         "polar markeredgecolors[" .. index .. "]")
+    end
+  elseif type(opts.markeredgecolor) == "table" then
+    if #opts.markeredgecolor ~= #tv then
+      fail("polar markeredgecolor array must match the number of points")
+    end
+    markeredgecolors = {}
+    for index = 1, #tv do
+      markeredgecolors[index] = util.check_color(opts.markeredgecolor[index],
+        "polar markeredgecolor[" .. index .. "]")
     end
   elseif opts.markeredgecolor ~= nil then
     local value = util.check_color(opts.markeredgecolor,
@@ -2783,6 +2803,15 @@ function Figure:polar(theta, r, opts)
     for index = 1, #tv do
       markeredgewidths[index] = util.check_number(opts.markeredgewidths[index],
         "polar markeredgewidths[" .. index .. "]", 0)
+    end
+  elseif type(opts.markeredgewidth) == "table" then
+    if #opts.markeredgewidth ~= #tv then
+      fail("polar markeredgewidth array must match the number of points")
+    end
+    markeredgewidths = {}
+    for index = 1, #tv do
+      markeredgewidths[index] = util.check_number(opts.markeredgewidth[index],
+        "polar markeredgewidth[" .. index .. "]", 0)
     end
   elseif opts.markeredgewidth ~= nil then
     local value = util.check_number(opts.markeredgewidth,
@@ -10944,6 +10973,28 @@ function Figure:boxplot(values, opts)
   elseif opts.meanlinecolor ~= nil then
     util.check_color(opts.meanlinecolor, "boxplot meanlinecolor")
   end
+  local meancolors
+  if opts.meancolors ~= nil then
+    if type(opts.meancolors) ~= "table" or #opts.meancolors ~= #samples then
+      fail("boxplot meancolors must have one entry per sample")
+    end
+    meancolors = {}
+    for index = 1, #samples do
+      meancolors[index] = util.check_color(opts.meancolors[index],
+        "boxplot meancolors[" .. index .. "]")
+    end
+  elseif type(opts.meancolor) == "table" then
+    if #opts.meancolor ~= #samples then
+      fail("boxplot meancolor array must have one entry per sample")
+    end
+    meancolors = {}
+    for index = 1, #samples do
+      meancolors[index] = util.check_color(opts.meancolor[index],
+        "boxplot meancolor[" .. index .. "]")
+    end
+  elseif opts.meancolor ~= nil then
+    util.check_color(opts.meancolor, "boxplot meancolor")
+  end
   local function box_meanline_array(value, name, default, checker)
     local list
     local scalar = default
@@ -11337,6 +11388,7 @@ function Figure:boxplot(values, opts)
           opts.mediancolor,
         meanlinecolor = meanlinecolors and meanlinecolors[index] or
           opts.meanlinecolor,
+        meancolor = meancolors and meancolors[index] or opts.meancolor,
         meanlinestyle = meanline_styles and meanline_styles[index] or
           meanlinestyle,
         meanlinewidth = meanline_widths and meanline_widths[index] or

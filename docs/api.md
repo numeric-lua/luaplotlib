@@ -1553,6 +1553,8 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `whiskerwidth` | number ≥ 0 or one per sample | body width |
 | `capwidth` | number ≥ 0 or one per sample | body width |
 | `meanmarker` | marker name or one per sample | `"circle"` |
+| `meancolor` | color string or per-sample array | box edge |
+| `meancolors` | one mean-marker fill per sample | `meancolor` |
 | `meanmarkeredgecolors` | one outline color per sample | no outline |
 | `meanmarkeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `meanmarkeredgejoins` | one outline join per sample | `meanmarkeredgejoin` |

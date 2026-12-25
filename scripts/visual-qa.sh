@@ -1364,6 +1364,10 @@ grep -q 'class="box-mean-marker"[^>]*stroke-linecap="round"' "$BOX_MEAN_CAPS" ||
   fail "$BOX_MEAN_CAPS should cap first mean marker"
 grep -q 'class="box-mean-marker"[^>]*stroke-linecap="square"' "$BOX_MEAN_CAPS" ||
   fail "$BOX_MEAN_CAPS should cap second mean marker"
+grep -q 'class="box-mean-marker"[^>]*fill="#fee2e2"' "$BOX_MEAN_CAPS" ||
+  fail "$BOX_MEAN_CAPS should fill first mean marker"
+grep -q 'class="box-mean-marker"[^>]*fill="#dbeafe"' "$BOX_MEAN_CAPS" ||
+  fail "$BOX_MEAN_CAPS should fill second mean marker"
 grep -q 'class="box-cap"[^>]*stroke-linecap="square"' "$BOX_H" ||
   fail "$BOX_H should style box caps"
 box_median_widths=$(grep -o 'class="box-median"[^>]*stroke-width="[^"]*"' "$BOX_H" |

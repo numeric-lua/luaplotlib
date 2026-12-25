@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:boxplot` accepts `meancolor`/`meancolors` for mean marker fills;
+  `fig:polar` accepts per-point tables in singular marker color/width options.
 - `fig:plot` accepts per-point `markerfacecolor`/`markerfacecolors`,
   `markeredgecolor`/`markeredgecolors`, and
   `markeredgewidth`/`markeredgewidths` arrays for line markers.
