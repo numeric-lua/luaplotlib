@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `figure3d:plot` singular marker color/width options accept per-point tables;
+  `fig:boxplot` accepts `meanmarkeralpha`; `fig:violinplot` accepts
+  `extremaalpha`.
 - `fig:boxplot` accepts `meancolor`/`meancolors` for mean marker fills;
   `fig:polar` accepts per-point tables in singular marker color/width options.
 - `fig:plot` accepts per-point `markerfacecolor`/`markerfacecolors`,

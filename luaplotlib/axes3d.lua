@@ -160,7 +160,7 @@ function Axes3D:plot(x, y, z, opts)
     error("plot3 marker must be circle, square, triangle, diamond, cross, or x")
   end
   local markerfacecolor = opts.markerfacecolor
-  if markerfacecolor ~= nil then
+  if markerfacecolor ~= nil and type(markerfacecolor) ~= "table" then
     markerfacecolor = util.check_color(markerfacecolor, "plot3 markerfacecolor")
   end
   local markerfillalpha = nil
@@ -181,6 +181,16 @@ function Axes3D:plot(x, y, z, opts)
       markerfacecolors[index] = util.check_color(markerfacecolors[index],
         "plot3 markerfacecolors[" .. index .. "]")
     end
+  elseif type(opts.markerfacecolor) == "table" then
+    if #opts.markerfacecolor ~= #xv then
+      error("plot3 markerfacecolor must have one entry per point")
+    end
+    markerfacecolors = {}
+    for index = 1, #xv do
+      markerfacecolors[index] = util.check_color(opts.markerfacecolor[index],
+        "plot3 markerfacecolor[" .. index .. "]")
+    end
+    markerfacecolor = markerfacecolors[1]
   end
   local markerfillalphas = opts.markerfillalphas
   if markerfillalphas ~= nil then
@@ -245,7 +255,7 @@ function Axes3D:plot(x, y, z, opts)
     markerangle = markerangles[1]
   end
   local markeredgecolor = opts.markeredgecolor
-  if markeredgecolor ~= nil then
+  if markeredgecolor ~= nil and type(markeredgecolor) ~= "table" then
     markeredgecolor = util.check_color(markeredgecolor,
       "plot3 markeredgecolor")
   end
@@ -254,6 +264,16 @@ function Axes3D:plot(x, y, z, opts)
     if #markeredgecolors ~= #xv then
       error("plot3 markeredgecolors must have one entry per point")
     end
+  elseif type(opts.markeredgecolor) == "table" then
+    if #opts.markeredgecolor ~= #xv then
+      error("plot3 markeredgecolor must have one entry per point")
+    end
+    markeredgecolors = {}
+    for index = 1, #xv do
+      markeredgecolors[index] = util.check_color(opts.markeredgecolor[index],
+        "plot3 markeredgecolor[" .. index .. "]")
+    end
+    markeredgecolor = markeredgecolors[1]
   end
   local markeredgewidth = opts.markeredgewidth or 1
   local markeredgewidths = opts.markeredgewidths
@@ -266,6 +286,19 @@ function Axes3D:plot(x, y, z, opts)
           markeredgewidths[index] < 0 then
         error("plot3 markeredgewidths must be non-negative")
       end
+    end
+    markeredgewidth = markeredgewidths[1]
+  elseif type(markeredgewidth) == "table" then
+    markeredgewidths = {}
+    if #markeredgewidth ~= #xv then
+      error("plot3 markeredgewidth must have one entry per point")
+    end
+    for index = 1, #xv do
+      local value = markeredgewidth[index]
+      if type(value) ~= "number" or value < 0 then
+        error("plot3 markeredgewidth must be non-negative")
+      end
+      markeredgewidths[index] = value
     end
     markeredgewidth = markeredgewidths[1]
   elseif type(markeredgewidth) ~= "number" or markeredgewidth < 0 then

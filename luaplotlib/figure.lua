@@ -729,6 +729,7 @@ local VIOLIN_OPTIONS = {
   extremaedgelinestyles = true,
   extremamarker = true,
   extremaedgecolors = true,
+  extremaalpha = true,
   extremaalphas = true,
   meanmarkeredgecolors = true,
   meanmarkeredgejoin = true,
@@ -1160,6 +1161,7 @@ local BOX_OPTIONS = {
   meanmarkeredgejoins = true,
   meanmarkeredgecap = true,
   meanmarkeredgecaps = true,
+  meanmarkeralpha = true,
   meanmarkeralphas = true,
   meanmarkerangle = true,
   meanmarkerangles = true,
@@ -11157,8 +11159,14 @@ function Figure:boxplot(values, opts)
     meanmarkeredgecap = checked_marker_cap(opts.meanmarkeredgecap,
       "boxplot", "meanmarkeredgecap")
   end
-  local meanmarkeralphas, meanmarkeralpha = optional_per_sample(
-    opts.meanmarkeralphas, "boxplot meanmarkeralphas", 1, util.check_alpha)
+  local meanmarkeralpha = 1
+  if opts.meanmarkeralpha ~= nil then
+    meanmarkeralpha = util.check_alpha(opts.meanmarkeralpha,
+      "boxplot meanmarkeralpha")
+  end
+  local meanmarkeralphas = optional_per_sample(
+    opts.meanmarkeralphas, "boxplot meanmarkeralphas", meanmarkeralpha,
+    util.check_alpha)
   local meanmarkerangles, meanmarkerangle = optional_per_sample(
     opts.meanmarkerangles, "boxplot meanmarkerangles", 0,
     function(value, name) return util.check_number(value, name) end)
@@ -11854,8 +11862,13 @@ function Figure:violinplot(values, opts)
     opts.extremamarker, "violinplot extremamarker", "circle", checked_marker)
   local extremaedgecolors = optional_per_sample(opts.extremaedgecolors,
     "violinplot extremaedgecolors", nil, util.check_color)
-  local extremaalphas, extremaalpha = optional_per_sample(opts.extremaalphas,
-    "violinplot extremaalphas", 1, util.check_alpha)
+  local extremaalpha = 1
+  if opts.extremaalpha ~= nil then
+    extremaalpha = util.check_alpha(opts.extremaalpha,
+      "violinplot extremaalpha")
+  end
+  local extremaalphas = optional_per_sample(opts.extremaalphas,
+    "violinplot extremaalphas", extremaalpha, util.check_alpha)
   local meanmarkeredgecolors = optional_per_sample(opts.meanmarkeredgecolors,
     "violinplot meanmarkeredgecolors", nil, util.check_color)
   local extremaedgejoins, extremaedgejoin = optional_per_sample(

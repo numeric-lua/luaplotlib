@@ -1563,7 +1563,8 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `meanmarkeredgewidths` | one outline width per sample | `1` |
 | `meanmarkeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `meanmarkeredgejoins` | one outline join per sample | `meanmarkeredgejoin` |
-| `meanmarkeralphas` | one opacity per sample | `1` |
+| `meanmarkeralpha` | number in [0, 1] | `1` |
+| `meanmarkeralphas` | one opacity per sample | `meanmarkeralpha` |
 | `meanmarkerangle` | number, degrees | `0` |
 | `meanmarkerangles` | one angle per sample, degrees | `meanmarkerangle` |
 | `meansize` | number > 0 or one per sample | `3` |
@@ -1672,7 +1673,8 @@ each sample's extrema and normalized to the widest body.
 | `extremaedgelinestyles` | one outline style per sample | `extremaedgelinestyle` |
 | `extremamarker` | marker name or one per sample | `"circle"` |
 | `extremaedgecolors` | one outline color per sample | `extremacolor` |
-| `extremaalphas` | one opacity per sample | `1` |
+| `extremaalpha` | number in [0, 1] | `1` |
+| `extremaalphas` | one opacity per sample | `extremaalpha` |
 | `meanmarker` | marker name or one per sample | `"circle"` |
 | `meansize` | number > 0 or one per sample | `3` |
 
@@ -2885,7 +2887,8 @@ tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `edgelinestyles`, `fillalpha`,
 `fillalphas`, `markerangle`, and `markerangles`, and
 `surface`/`mesh` accept a wireframe `linewidth` and `alpha`. Line-marker and scatter color, size, marker, alpha, edge-color, width, opacity,
-and angle arrays must match the point count. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
+and angle arrays must match the point count; singular marker color/width
+options also accept per-point tables. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
 per-series style fields.
 
 `surface` and its `mesh` alias accept independent row and column wireframe

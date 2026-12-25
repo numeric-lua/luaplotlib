@@ -86,7 +86,7 @@ fig:violinplot(samples, {
   extremaedgelinestyles = { "dashed", "dotted", "solid" },
   extremamarker = { "circle", "square", "diamond" },
   extremaedgecolors = { "#7f1d1d", "#065f46", "#4c1d95" },
-  extremaalphas = { 0.6, 0.8, 1 },
+  extremaalpha = 0.6,
   medianwidth = { 2, 3, 4 },
   quartilewidth = { 1, 1.5, 2 },
   showextrema = true,
