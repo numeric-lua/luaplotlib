@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:scatter`, `fig:polar_scatter`, and `figure3d:scatter` accept
+  `edgecap`/`edgecaps` for marker outlines.
 - `fig:pie` accepts `linecap`/`linecaps`,
   `shadow_linecap`/`shadow_linecaps`, and
   `leader_linejoin`/`leader_linejoins`.

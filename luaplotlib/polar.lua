@@ -609,14 +609,18 @@ local function render_scatter(series, figure, cfg, geom, buf)
         style.edgejoin
       local join = join_style ~= nil and join_style ~= "miter" and
         string.format(' stroke-linejoin="%s"', join_style) or ""
+      local cap_style = style.edgecaps and style.edgecaps[index] or
+        style.edgecap
+      local cap = cap_style ~= nil and cap_style ~= "butt" and
+        string.format(' stroke-linecap="%s"', cap_style) or ""
       local dash = ""
       if edge_style == "dashed" then
         dash = ' stroke-dasharray="6 4"'
       elseif edge_style == "dotted" then
         dash = ' stroke-dasharray="2 3"'
       end
-      point_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
-        edge, util.fmt(width), join, dash)
+      point_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+        edge, util.fmt(width), join, cap, dash)
     end
     local fade = ""
     if alpha < 1 then
@@ -3959,6 +3963,8 @@ local function copy_style(style)
     edgealpha = style.edgealpha,
     edgejoin = style.edgejoin,
     edgejoins = style.edgejoins and copy_array(style.edgejoins) or nil,
+    edgecap = style.edgecap,
+    edgecaps = style.edgecaps and copy_array(style.edgecaps) or nil,
     edgelinestyle = style.edgelinestyle,
     edgelinestyles = style.edgelinestyles and
       copy_array(style.edgelinestyles) or nil,

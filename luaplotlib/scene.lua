@@ -207,6 +207,8 @@ local function copy_style(style)
     edgealpha = style.edgealpha,
     edgejoin = style.edgejoin,
     edgejoins = style.edgejoins and copy_array(style.edgejoins) or nil,
+    edgecap = style.edgecap,
+    edgecaps = style.edgecaps and copy_array(style.edgecaps) or nil,
     edgelinestyle = style.edgelinestyle,
     edgelinestyles = style.edgelinestyles and
       copy_array(style.edgelinestyles) or nil,

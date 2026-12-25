@@ -331,7 +331,8 @@ finite. `marker` selects circle (the default), square, triangle, diamond, cross,
 or x. `size` (or its `markersize`/`s` aliases) is a marker radius in SVG user
 units and may be a single number or an array with one radius per point. `color`
 may be a single color or an array with one fill color per point; `alpha`,
-`edgecolor`, `edgejoin`, `edgejoins`, `edgelinestyle`, `edgelinestyles`, and
+`edgecolor`, `edgejoin`, `edgejoins`, `edgecap`, `edgecaps`,
+`edgelinestyle`, `edgelinestyles`, and
 `linewidth` behave like Cartesian `scatter`. Sizes and color
 arrays must match the number of points. `degrees`/`theta_unit` are accepted as
 in `fig:polar`.
@@ -906,6 +907,8 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | `edgecolor` | color string or per-point color array | no outline |
 | `edgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `edgejoins` | one outline join per point | `edgejoin` |
+| `edgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `edgecaps` | one outline cap per point | `edgecap` |
 | `edgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `edgelinestyles` | one outline style per point | `edgelinestyle` |
 | `linewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
@@ -2850,7 +2853,8 @@ tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `markeredgelinestyles`, `markerangle`, and `markerangles`;
 `scatter` accepts `markersize`, `marker`, `colors`, `markerfacecolors`, `sizes`, `markers`, `alpha`,
 `edgecolor`, `edgecolors`, `edgewidth`, `edgealpha`, `edgealphas`,
-`edgejoin`, `edgejoins`, `edgelinestyle`, `edgelinestyles`, `fillalpha`,
+`edgejoin`, `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`,
+`edgelinestyles`, `fillalpha`,
 `fillalphas`, `markerangle`, and `markerangles`, and
 `surface`/`mesh` accept a wireframe `linewidth` and `alpha`. Line-marker and scatter color, size, marker, alpha, edge-color, width, opacity,
 and angle arrays must match the point count. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the

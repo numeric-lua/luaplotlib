@@ -157,6 +157,7 @@ fig:scatter({ -0.6, 0, 0.6 }, { -0.6, 0, 0.6 }, { 0.7, 1.1, 1.4 }, {
   edgewidth = { 1, 2, 3 },
   edgealphas = { 0.5, 0.75, 1 },
   edgejoin = "round", edgejoins = { "round", "bevel", "round" },
+  edgecap = "butt", edgecaps = { "round", "square", "round" },
   edgelinestyle = "dotted",
   edgelinestyles = { "dotted", "dashed", "solid" },
   fillalphas = { 0.4, 0.6, 0.9 },

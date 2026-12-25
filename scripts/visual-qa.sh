@@ -40,6 +40,8 @@ done
 POLAR_BASIC=examples/output/polar.svg
 grep -q 'class="marker"[^>]*stroke="#7c2d12" stroke-width="1"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should style marker outlines"
+grep -q 'class="point"[^>]*stroke-linecap="round"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should cap polar scatter outlines"
 grep -q 'class="polar-line"[^>]*stroke-opacity="0.55"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should fade its line independently"
 grep -q '<polygon class="marker"' "$POLAR_BASIC" ||
@@ -745,6 +747,8 @@ grep -q 'class="line3d-marker"[^>]*fill="#fecaca" fill-opacity="0.5"' "$AXES3D" 
   fail "$AXES3D should use per-point marker face colors and alphas"
 grep -q 'class="scatter3d-marker"[^>]*fill="#7c2d12" fill-opacity="0.6"' "$AXES3D" ||
   fail "$AXES3D should use scatter marker face colors"
+grep -q 'class="scatter3d-marker"[^>]*stroke-linecap="square"' "$AXES3D" ||
+  fail "$AXES3D should vary scatter marker edge caps"
 grep -q 'class="series series-surface"' "$AXES3D" ||
   fail "$AXES3D should draw a surface"
 grep -q '<line[^>]*stroke-linecap="round"' "$AXES3D" ||
@@ -2069,6 +2073,8 @@ scatter_shapes=$(grep -oE '<(circle|rect|polygon) class="point"' "$SCATTER_COLOR
   fail "$SCATTER_COLORS should mix circles, squares, and polygon markers"
 grep -q 'class="point"[^>]*stroke-linejoin="round"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should join scatter markers"
+grep -q 'class="point"[^>]*stroke-linecap="round"' "$SCATTER_COLORS" ||
+  fail "$SCATTER_COLORS should cap scatter marker outlines"
 grep -q 'class="point"[^>]*stroke-dasharray="6 4"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should dash scatter marker outlines"
 scatter_alphas=$(grep -o 'class="point"[^>]*fill-opacity="[^"]*"' "$SCATTER_COLORS" |

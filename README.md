@@ -867,7 +867,9 @@ accept per-point `linecaps`/`linejoins`; polar streamplots accept `linealpha`,
 `headedgealpha`, and `headlinestyle`; contour label boxes accept
 `label_backgroundlinecap`/`label_backgroundlinecaps`, pie slices/shadows accept
 `linecap`/`linecaps` and `shadow_linecap`/`shadow_linecaps`, pie leaders accept
-`leader_linejoin`/`leader_linejoins`, and 3-D box lines accept `linejoin`. Figure
+`leader_linejoin`/`leader_linejoins`, scatter markers accept
+`edgecap`/`edgecaps` in Cartesian, polar, and 3-D plots, and 3-D box lines
+accept `linejoin`. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

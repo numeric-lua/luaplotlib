@@ -73,6 +73,8 @@ local POLAR_SCATTER_OPTIONS = {
   edgecolor = true,
   edgejoin = true,
   edgejoins = true,
+  edgecap = true,
+  edgecaps = true,
   edgelinestyle = true,
   edgelinestyles = true,
   linewidth = true,
@@ -362,6 +364,8 @@ local SCATTER_OPTIONS = {
   edgecolor = true,
   edgejoin = true,
   edgejoins = true,
+  edgecap = true,
+  edgecaps = true,
   edgelinestyle = true,
   edgelinestyles = true,
   linewidth = true,
@@ -2789,6 +2793,29 @@ function Figure:polar_scatter(theta, r, opts)
   end
   local edgejoins = checked_marker_joins(opts.edgejoins, #tv,
     "polar scatter", "edgejoins")
+  local edgecap
+  if opts.edgecap ~= nil then
+    if opts.edgecap ~= "round" and opts.edgecap ~= "butt" and
+        opts.edgecap ~= "square" then
+      fail("polar scatter edgecap must be round, butt, or square")
+    end
+    edgecap = opts.edgecap
+  end
+  local edgecaps
+  if opts.edgecaps ~= nil then
+    if type(opts.edgecaps) ~= "table" or #opts.edgecaps ~= #tv then
+      fail("polar scatter edgecaps must match the number of points")
+    end
+    edgecaps = {}
+    for index = 1, #opts.edgecaps do
+      local value = opts.edgecaps[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail("polar scatter edgecaps[" .. index ..
+          "] must be round, butt, or square")
+      end
+      edgecaps[index] = value
+    end
+  end
   local edgelinestyle
   if opts.edgelinestyle ~= nil then
     edgelinestyle = checked_marker_linestyle(opts.edgelinestyle,
@@ -2807,6 +2834,8 @@ function Figure:polar_scatter(theta, r, opts)
   style.edgecolors = point_edgecolors
   style.edgejoin = edgejoin
   style.edgejoins = edgejoins
+  style.edgecap = edgecap
+  style.edgecaps = edgecaps
   style.edgelinestyle = edgelinestyle
   style.edgelinestyles = edgelinestyles
   style.alphas = point_alphas
@@ -4931,6 +4960,28 @@ function Figure:scatter(x, y, opts)
   end
   local edgejoins = checked_marker_joins(opts.edgejoins, #xv, "scatter",
     "edgejoins")
+  local edgecap
+  if opts.edgecap ~= nil then
+    if opts.edgecap ~= "round" and opts.edgecap ~= "butt" and
+        opts.edgecap ~= "square" then
+      fail("scatter edgecap must be round, butt, or square")
+    end
+    edgecap = opts.edgecap
+  end
+  local edgecaps
+  if opts.edgecaps ~= nil then
+    if type(opts.edgecaps) ~= "table" or #opts.edgecaps ~= #xv then
+      fail("scatter edgecaps must match the number of points")
+    end
+    edgecaps = {}
+    for index = 1, #opts.edgecaps do
+      local value = opts.edgecaps[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail("scatter edgecaps[" .. index .. "] must be round, butt, or square")
+      end
+      edgecaps[index] = value
+    end
+  end
   local edgelinestyle
   if opts.edgelinestyle ~= nil then
     edgelinestyle = checked_marker_linestyle(opts.edgelinestyle, "scatter",
@@ -4948,6 +4999,8 @@ function Figure:scatter(x, y, opts)
   style.edgecolors = point_edgecolors
   style.edgejoin = edgejoin
   style.edgejoins = edgejoins
+  style.edgecap = edgecap
+  style.edgecaps = edgecaps
   style.edgelinestyle = edgelinestyle
   style.edgelinestyles = edgelinestyles
   style.alphas = point_alphas

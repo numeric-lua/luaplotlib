@@ -495,6 +495,23 @@ function Axes3D:scatter(x, y, z, opts)
       end
     end
   end
+  local edgecap = opts.edgecap
+  if edgecap ~= nil and edgecap ~= "round" and edgecap ~= "butt" and
+      edgecap ~= "square" then
+    error("scatter3 edgecap must be round, butt, or square")
+  end
+  local edgecaps = opts.edgecaps
+  if edgecaps ~= nil then
+    if #edgecaps ~= #xv then
+      error("scatter3 edgecaps must have one entry per point")
+    end
+    for index = 1, #edgecaps do
+      local value = edgecaps[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        error("scatter3 edgecaps must be round, butt, or square")
+      end
+    end
+  end
   local edgelinestyle = opts.edgelinestyle or "solid"
   if edgelinestyle ~= "solid" and edgelinestyle ~= "dashed" and
       edgelinestyle ~= "dotted" and edgelinestyle ~= "none" then
@@ -544,6 +561,7 @@ function Axes3D:scatter(x, y, z, opts)
     markerangles = markerangles, edgealpha = edgealpha,
     edgealphas = edgealphas, fillalpha = fillalpha, fillalphas = fillalphas,
     edgejoin = edgejoin, edgejoins = edgejoins,
+    edgecap = edgecap, edgecaps = edgecaps,
     edgelinestyle = edgelinestyle, edgelinestyles = edgelinestyles }
   return self
 end
@@ -1443,15 +1461,18 @@ function Axes3D:to_svg()
           local join_style = s.edgejoins and s.edgejoins[i] or s.edgejoin
           local join = join_style ~= nil and join_style ~= "miter" and
             string.format(' stroke-linejoin="%s"', join_style) or ""
+          local cap_style = s.edgecaps and s.edgecaps[i] or s.edgecap
+          local cap = cap_style ~= nil and cap_style ~= "butt" and
+            string.format(' stroke-linecap="%s"', cap_style) or ""
           local dash = ""
           if edge_style == "dashed" then
             dash = ' stroke-dasharray="6 4"'
           elseif edge_style == "dotted" then
             dash = ' stroke-dasharray="2 3"'
           end
-          outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+          outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
             edge, util.fmt(s.edgewidths and s.edgewidths[i] or
-              s.edgewidth or 1), stroke_opacity, join, dash)
+              s.edgewidth or 1), stroke_opacity, join, cap, dash)
         end
         local angle = s.markerangles and s.markerangles[i] or
           s.markerangle or 0
@@ -1758,6 +1779,8 @@ function Axes3D:to_scene()
       edgealphas = item.edgealphas and copy1d(item.edgealphas) or nil,
       edgejoin = item.edgejoin,
       edgejoins = item.edgejoins and copy1d(item.edgejoins) or nil,
+      edgecap = item.edgecap,
+      edgecaps = item.edgecaps and copy1d(item.edgecaps) or nil,
       edgelinestyle = item.edgelinestyle,
       edgelinestyles = item.edgelinestyles and
         copy1d(item.edgelinestyles) or nil,
