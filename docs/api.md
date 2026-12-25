@@ -1237,6 +1237,8 @@ scenes export `ecdf` and `complementary` on the step series.
 | `markeredgewidth` | number ≥ 0 | `1` when an outline is present |
 | `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `markeredgejoins` | per-point outline joins | `markeredgejoin` |
+| `markeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `markeredgecaps` | per-point outline caps | `markeredgecap` |
 | `markeredgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `markeredgelinestyles` | per-point outline styles | `markeredgelinestyle` |
 | `linealpha` | number in [0, 1] | `alpha` |
@@ -1506,6 +1508,8 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `flier_edgewidth` | number ≥ 0 or one per sample | `1.5` |
 | `flier_edgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `flier_edgejoins` | one outline join per sample | `flier_edgejoin` |
+| `flier_edgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `flier_edgecaps` | one outline cap per sample | `flier_edgecap` |
 | `flier_edgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `flier_edgelinestyles` | one outline style per sample | `flier_edgelinestyle` |
 | `flier_alpha` | number in [0, 1] | `1` |
@@ -1549,6 +1553,8 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `meanmarkeredgecolors` | one outline color per sample | no outline |
 | `meanmarkeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `meanmarkeredgejoins` | one outline join per sample | `meanmarkeredgejoin` |
+| `meanmarkeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `meanmarkeredgecaps` | one outline cap per sample | `meanmarkeredgecap` |
 | `meanmarkeredgewidths` | one outline width per sample | `1` |
 | `meanmarkeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `meanmarkeredgejoins` | one outline join per sample | `meanmarkeredgejoin` |
@@ -1632,6 +1638,8 @@ each sample's extrema and normalized to the widest body.
 | `meanlinealpha` | number in [0, 1] | `1` |
 | `meanlinealphas` | one mean-line opacity per sample | `meanlinealpha` |
 | `meanlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `meanmarkeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `meanmarkeredgecaps` | one outline cap per sample | `meanmarkeredgecap` |
 | `bodylinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `bodylinejoins` | one body join per sample | `bodylinejoin` |
 | `medianlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |

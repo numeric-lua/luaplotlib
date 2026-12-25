@@ -3323,8 +3323,11 @@ local function render_violin(series, map_x, map_y, buf)
     local mean_join_style = style.meanmarkeredgejoin
     local mean_join = mean_join_style ~= nil and mean_join_style ~= "miter" and
       string.format(' stroke-linejoin="%s"', mean_join_style) or ""
-    mean_marker_outline = string.format(' stroke="%s" stroke-width="1"%s',
-      mean_edge, mean_join)
+    local mean_cap_style = style.meanmarkeredgecap
+    local mean_cap = mean_cap_style ~= nil and mean_cap_style ~= "butt" and
+      string.format(' stroke-linecap="%s"', mean_cap_style) or ""
+    mean_marker_outline = string.format(' stroke="%s" stroke-width="1"%s%s',
+      mean_edge, mean_join, mean_cap)
   end
   local mean_marker_angle = style.meanmarkerangle or 0
   local label = ""
@@ -3500,9 +3503,12 @@ local function render_box(series, map_x, map_y, buf)
     local mean_join_style = series.style.meanmarkeredgejoin
     local mean_join = mean_join_style ~= nil and mean_join_style ~= "miter" and
       string.format(' stroke-linejoin="%s"', mean_join_style) or ""
-    mean_outline = string.format(' stroke="%s" stroke-width="%s"%s%s',
+    local mean_cap_style = series.style.meanmarkeredgecap
+    local mean_cap = mean_cap_style ~= nil and mean_cap_style ~= "butt" and
+      string.format(' stroke-linecap="%s"', mean_cap_style) or ""
+    mean_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
       mean_edge, util.fmt(series.style.meanmarkeredgewidth or 1),
-      edge_opacity, mean_join)
+      edge_opacity, mean_join, mean_cap)
   end
   local mean_angle = series.style.meanmarkerangle or 0
   local horizontal = series.orientation == "horizontal"
@@ -3700,6 +3706,9 @@ local function render_box(series, map_x, map_y, buf)
     local flier_join = flier_join_style ~= nil and
       flier_join_style ~= "miter" and
       string.format(' stroke-linejoin="%s"', flier_join_style) or ""
+    local flier_cap_style = series.flier_edgecap
+    local flier_cap = flier_cap_style ~= nil and flier_cap_style ~= "butt" and
+      string.format(' stroke-linecap="%s"', flier_cap_style) or ""
     local flier_line_style = series.flier_edgelinestyle or "solid"
     local flier_dash = ""
     if flier_line_style == "dashed" then
@@ -3710,9 +3719,9 @@ local function render_box(series, map_x, map_y, buf)
       flier_join = ""
     end
     local outline = flier_line_style ~= "none" and
-      string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+      string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
         flier_edge, util.fmt(flier_width), outline_opacity, flier_join,
-        flier_dash) or ""
+        flier_cap, flier_dash) or ""
     for _, value in ipairs(series.outliers) do
       local x = horizontal and map_x(value) or center
       local y = horizontal and center or map_y(value)

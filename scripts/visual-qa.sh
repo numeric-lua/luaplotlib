@@ -1305,8 +1305,11 @@ grep -q '<rect class="box-outlier"' "$BOX_H" ||
   fail "$BOX_H should draw square fliers"
 grep -q 'class="box-outlier"[^>]*stroke-linejoin="bevel"' "$BOX_H" ||
   fail "$BOX_H should vary box flier edge joins"
+grep -q 'class="box-outlier"[^>]*stroke-linecap="square"' "$BOX_H" ||
+  fail "$BOX_H should cap box fliers"
 grep -q 'class="box-outlier"[^>]*stroke-dasharray="2 3"' "$BOX_H" ||
-  fail "$BOX_H should vary box flier outline dashes"grep -q 'class="box-outlier"[^>]*stroke="#0f172a" stroke-width="1" stroke-opacity="0.5"' "$BOX_H" ||
+  fail "$BOX_H should vary box flier outline dashes"
+grep -q 'class="box-outlier"[^>]*stroke="#0f172a" stroke-width="1" stroke-opacity="0.5"' "$BOX_H" ||
   fail "$BOX_H should style flier outlines"
 grep -q 'class="box-outlier"[^>]*fill-opacity="0.75"' "$BOX_H" ||
   fail "$BOX_H should fade fliers"
@@ -1346,6 +1349,11 @@ grep -q 'class="box box-notch"[^>]*stroke-linejoin="bevel"' "$BOX_H" ||
   fail "$BOX_H should vary box outline joins"
 grep -q 'class="box-mean-line"[^>]*stroke-linecap="round"' "$BOX_H" ||
   fail "$BOX_H should round box mean-line caps"
+BOX_MEAN_CAPS=examples/output/boxplot-mean-caps.svg
+grep -q 'class="box-mean-marker"[^>]*stroke-linecap="round"' "$BOX_MEAN_CAPS" ||
+  fail "$BOX_MEAN_CAPS should cap first mean marker"
+grep -q 'class="box-mean-marker"[^>]*stroke-linecap="square"' "$BOX_MEAN_CAPS" ||
+  fail "$BOX_MEAN_CAPS should cap second mean marker"
 grep -q 'class="box-cap"[^>]*stroke-linecap="square"' "$BOX_H" ||
   fail "$BOX_H should style box caps"
 box_median_widths=$(grep -o 'class="box-median"[^>]*stroke-width="[^"]*"' "$BOX_H" |
@@ -1604,8 +1612,11 @@ grep -q 'class="line"[^>]*stroke-opacity="0.5"' "$ECDF" ||
   fail "$ECDF should fade its line independently"
 grep -q 'class="marker"[^>]*stroke-linejoin="round"' "$ECDF" ||
   fail "$ECDF should round marker outlines"
+grep -q 'class="marker"[^>]*stroke-linecap="round"' "$ECDF" ||
+  fail "$ECDF should cap marker outlines"
 grep -q 'class="marker"[^>]*stroke-dasharray="6 4"' "$ECDF" ||
-  fail "$ECDF should dash marker outlines"grep -q 'class="marker"[^>]*fill="#ffffff"' "$ECDF" ||
+  fail "$ECDF should dash marker outlines"
+grep -q 'class="marker"[^>]*fill="#ffffff"' "$ECDF" ||
   fail "$ECDF markers should use a white face"
 grep -q 'class="marker"[^>]*stroke="#991b1b" stroke-width="2"' "$ECDF" ||
   fail "$ECDF markers should use a styled outline"
@@ -2238,7 +2249,10 @@ violin_h_means=$(grep -o 'class="violin-mean-marker"' "$VIOLIN_H" | wc -l |
 [ "$violin_h_means" -eq 3 ] ||
   fail "$VIOLIN_H should draw one mean marker per violin"
 grep -q 'class="violin-mean-marker"[^>]*stroke-linejoin="bevel"' "$VIOLIN_H" ||
-  fail "$VIOLIN_H should vary violin mean marker joins"violin_widths=$(grep -o 'class="series series-violin"[^>]*data-width="[^"]*"' "$VIOLIN_H" |
+  fail "$VIOLIN_H should vary violin mean marker joins"
+grep -q 'class="violin-mean-marker"[^>]*stroke-linecap="square"' "$VIOLIN_H" ||
+  fail "$VIOLIN_H should cap violin mean markers"
+violin_widths=$(grep -o 'class="series series-violin"[^>]*data-width="[^"]*"' "$VIOLIN_H" |
   sed -E 's/.*data-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_widths" -eq 3 ] ||
   fail "$VIOLIN_H should use three distinct violin widths"

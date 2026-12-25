@@ -82,6 +82,7 @@ local function copy_style(style)
     meanmarkeredgecolor = style.meanmarkeredgecolor,
     meanmarkeredgewidth = style.meanmarkeredgewidth or 1,
     meanmarkeredgejoin = style.meanmarkeredgejoin,
+    meanmarkeredgecap = style.meanmarkeredgecap,
     meanmarkeralpha = style.meanmarkeralpha or 1,
     meanmarkerangle = style.meanmarkerangle or 0,
     quartilecolor = style.quartilecolor,
@@ -1551,6 +1552,7 @@ function M.from_figure(figure)
       copy.flier_edgecolor = series.flier_edgecolor
       copy.flier_edgewidth = series.flier_edgewidth
       copy.flier_edgejoin = series.flier_edgejoin
+      copy.flier_edgecap = series.flier_edgecap or "butt"
       copy.flier_edgelinestyle = series.flier_edgelinestyle
       copy.flier_alpha = series.flier_alpha or 1
       copy.flier_markerangle = series.flier_markerangle or 0

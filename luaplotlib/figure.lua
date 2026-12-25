@@ -605,6 +605,8 @@ local ECDF_OPTIONS = {
   markerangles = true,
   markeredgejoin = true,
   markeredgejoins = true,
+  markeredgecap = true,
+  markeredgecaps = true,
   markeredgelinestyle = true,
   markeredgelinestyles = true,
   markeredgealpha = true,
@@ -718,6 +720,8 @@ local VIOLIN_OPTIONS = {
   meanmarkeredgecolors = true,
   meanmarkeredgejoin = true,
   meanmarkeredgejoins = true,
+  meanmarkeredgecap = true,
+  meanmarkeredgecaps = true,
   meanmarkerangles = true,
   meancolor = true,
   medianwidth = true,
@@ -1102,6 +1106,8 @@ local BOX_OPTIONS = {
   flier_edgecolors = true,
   flier_edgejoin = true,
   flier_edgejoins = true,
+  flier_edgecap = true,
+  flier_edgecaps = true,
   flier_edgelinestyle = true,
   flier_edgelinestyles = true,
   flier_edgewidth = true,
@@ -1137,6 +1143,8 @@ local BOX_OPTIONS = {
   meanmarkeredgewidths = true,
   meanmarkeredgejoin = true,
   meanmarkeredgejoins = true,
+  meanmarkeredgecap = true,
+  meanmarkeredgecaps = true,
   meanmarkeralphas = true,
   meanmarkerangle = true,
   meanmarkerangles = true,
@@ -5440,10 +5448,19 @@ function Figure:ecdf(values, opts)
   end
   local markeredgejoins = checked_marker_joins(opts.markeredgejoins, count,
     "ecdf", "markeredgejoins")
+  local markeredgecap
+  if opts.markeredgecap ~= nil then
+    markeredgecap = checked_marker_cap(opts.markeredgecap, "ecdf",
+      "markeredgecap")
+  end
+  local markeredgecaps = checked_marker_caps(opts.markeredgecaps, count,
+    "ecdf", "markeredgecaps")
   local markeredgelinestyles = checked_marker_linestyles(
     opts.markeredgelinestyles, count, "ecdf", "markeredgelinestyles")
   checked_marker_style(opts, "ecdf", style)
   style.markeredgejoins = markeredgejoins
+  style.markeredgecap = markeredgecap
+  style.markeredgecaps = markeredgecaps
   style.markeredgelinestyles = markeredgelinestyles
   self._series[#self._series + 1] = {
     kind = "step", x = xs, y = ys, where = "post",
@@ -10929,6 +10946,15 @@ function Figure:boxplot(values, opts)
     meanmarkeredgejoin = checked_marker_join(opts.meanmarkeredgejoin,
       "boxplot", "meanmarkeredgejoin")
   end
+  local meanmarkeredgecaps, meanmarkeredgecap = optional_per_sample(
+    opts.meanmarkeredgecaps, "boxplot meanmarkeredgecaps", nil,
+    function(value, name)
+      return checked_marker_cap(value, "boxplot", name)
+    end)
+  if opts.meanmarkeredgecap ~= nil then
+    meanmarkeredgecap = checked_marker_cap(opts.meanmarkeredgecap,
+      "boxplot", "meanmarkeredgecap")
+  end
   local meanmarkeralphas, meanmarkeralpha = optional_per_sample(
     opts.meanmarkeralphas, "boxplot meanmarkeralphas", 1, util.check_alpha)
   local meanmarkerangles, meanmarkerangle = optional_per_sample(
@@ -11030,6 +11056,15 @@ function Figure:boxplot(values, opts)
     "flier_edgejoins", function(value, name)
       return checked_marker_join(value, "boxplot", name)
     end)
+  local flier_edgecap
+  if opts.flier_edgecap ~= nil then
+    flier_edgecap = checked_marker_cap(opts.flier_edgecap, "boxplot",
+      "flier_edgecap")
+  end
+  local flier_edgecaps = flier_option_array(opts.flier_edgecaps,
+    "flier_edgecaps", function(value, name)
+      return checked_marker_cap(value, "boxplot", name)
+    end)
   local flier_edgelinestyle
   if opts.flier_edgelinestyle ~= nil then
     flier_edgelinestyle = checked_marker_linestyle(
@@ -11125,6 +11160,8 @@ function Figure:boxplot(values, opts)
         flier_edgewidth,
       flier_edgejoin = flier_edgejoins and flier_edgejoins[index] or
         flier_edgejoin,
+      flier_edgecap = flier_edgecaps and flier_edgecaps[index] or
+        flier_edgecap,
       flier_edgelinestyle = flier_edgelinestyles and
         flier_edgelinestyles[index] or flier_edgelinestyle,
       flier_alpha = flier_alphas and flier_alphas[index] or flier_alpha,
@@ -11175,6 +11212,8 @@ function Figure:boxplot(values, opts)
           meanmarkeredgewidths[index] or 1,
         meanmarkeredgejoin = meanmarkeredgejoins and
           meanmarkeredgejoins[index] or meanmarkeredgejoin,
+        meanmarkeredgecap = meanmarkeredgecaps and
+          meanmarkeredgecaps[index] or meanmarkeredgecap,
         meanmarkeralpha = meanmarkeralphas and meanmarkeralphas[index] or
           meanmarkeralpha,
         meanmarkerangle = meanmarkerangles and
@@ -11643,6 +11682,15 @@ function Figure:violinplot(values, opts)
     meanmarkeredgejoin = checked_marker_join(opts.meanmarkeredgejoin,
       "violinplot", "meanmarkeredgejoin")
   end
+  local meanmarkeredgecaps, meanmarkeredgecap = optional_per_sample(
+    opts.meanmarkeredgecaps, "violinplot meanmarkeredgecaps", nil,
+    function(value, name)
+      return checked_marker_cap(value, "violinplot", name)
+    end)
+  if opts.meanmarkeredgecap ~= nil then
+    meanmarkeredgecap = checked_marker_cap(opts.meanmarkeredgecap,
+      "violinplot", "meanmarkeredgecap")
+  end
   local meanmarkerangles, meanmarkerangle = optional_per_sample(
     opts.meanmarkerangles, "violinplot meanmarkerangles", 0,
     function(value, name) return util.check_number(value, name) end)
@@ -11789,6 +11837,8 @@ function Figure:violinplot(values, opts)
       meanmarkeredgecolors[index] or nil
     style.meanmarkeredgejoin = meanmarkeredgejoins and
       meanmarkeredgejoins[index] or meanmarkeredgejoin
+    style.meanmarkeredgecap = meanmarkeredgecaps and
+      meanmarkeredgecaps[index] or meanmarkeredgecap
     style.extremaedgejoin = extremaedgejoins and
       extremaedgejoins[index] or extremaedgejoin
     style.extremaedgelinestyle = extremaedgelinestyles and

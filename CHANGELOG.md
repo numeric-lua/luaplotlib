@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:ecdf` accepts `markeredgecap`/`markeredgecaps`;
+  boxplot/violin mean markers accept `meanmarkeredgecap`/`meanmarkeredgecaps`;
+  boxplot fliers accept `flier_edgecap`/`flier_edgecaps`.
 - `fig:plot`, `fig:polar`, `fig:errorbar`, `fig:polar_errorbar`, and
   `fig:stem` accept `markeredgecap`/`markeredgecaps`.
 - `fig:scatter`, `fig:polar_scatter`, and `figure3d:scatter` accept

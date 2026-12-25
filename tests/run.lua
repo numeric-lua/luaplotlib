@@ -394,6 +394,7 @@ local test_files = {
   "test_pie_slice_caps_and_leader_joins.lua",
   "test_scatter_edgecaps.lua",
   "test_marker_edgecaps_line_families.lua",
+  "test_ecdf_box_violin_marker_caps.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

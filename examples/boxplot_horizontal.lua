@@ -45,6 +45,8 @@ fig:boxplot({
   flier_edgejoins = { "round", "bevel", "round" },
   flier_edgelinestyle = "dashed",
   flier_edgelinestyles = { "dashed", "dotted", "dashed" },
+  flier_edgecap = "butt",
+  flier_edgecaps = { "round", "square", "round" },
   flier_alphas = { 0.5, 0.75, 1 },
   flier_markerangles = { 0, 15, 30 },
   linewidth = { 1.2, 2, 2.8 },
@@ -83,3 +85,15 @@ fig:grid(true, { axis = "x" })
 local path = root .. "/examples/output/boxplot-horizontal.svg"
 fig:savefig(path)
 print("wrote " .. path)
+
+local mean_caps = plt.figure({ width = 480, height = 320 })
+mean_caps:boxplot({ { 1, 2, 3, 4 }, { 2, 3, 4, 5 } }, {
+  showmeans = true, meanline = false,
+  meanmarker = "circle",
+  meanmarkeredgecolors = { "#1d4ed8", "#0f766e" },
+  meanmarkeredgecap = "butt",
+  meanmarkeredgecaps = { "round", "square" },
+})
+local mean_caps_path = root .. "/examples/output/boxplot-mean-caps.svg"
+mean_caps:savefig(mean_caps_path)
+print("wrote " .. mean_caps_path)
