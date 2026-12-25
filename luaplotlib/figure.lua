@@ -712,6 +712,10 @@ local VIOLIN_OPTIONS = {
   extremaedgewidth = true,
   extremaedgejoin = true,
   extremaedgejoins = true,
+  extremaedgecap = true,
+  extremaedgecaps = true,
+  extremaedgealpha = true,
+  extremaedgealphas = true,
   extremaedgelinestyle = true,
   extremaedgelinestyles = true,
   extremamarker = true,
@@ -11664,6 +11668,22 @@ function Figure:violinplot(values, opts)
     extremaedgejoin = checked_marker_join(opts.extremaedgejoin, "violinplot",
       "extremaedgejoin")
   end
+  local extremaedgecaps, extremaedgecap = optional_per_sample(
+    opts.extremaedgecaps, "violinplot extremaedgecaps", nil,
+    function(value, name)
+      return checked_marker_cap(value, "violinplot", name)
+    end)
+  if opts.extremaedgecap ~= nil then
+    extremaedgecap = checked_marker_cap(opts.extremaedgecap, "violinplot",
+      "extremaedgecap")
+  end
+  local extremaedgealphas, extremaedgealpha = optional_per_sample(
+    opts.extremaedgealphas, "violinplot extremaedgealphas", nil,
+    util.check_alpha)
+  if opts.extremaedgealpha ~= nil then
+    extremaedgealpha = util.check_alpha(opts.extremaedgealpha,
+      "violinplot extremaedgealpha")
+  end
   local extremaedgelinestyles, extremaedgelinestyle = optional_per_sample(
     opts.extremaedgelinestyles, "violinplot extremaedgelinestyles", nil,
     function(value, name)
@@ -11841,6 +11861,10 @@ function Figure:violinplot(values, opts)
       meanmarkeredgecaps[index] or meanmarkeredgecap
     style.extremaedgejoin = extremaedgejoins and
       extremaedgejoins[index] or extremaedgejoin
+    style.extremaedgecap = extremaedgecaps and
+      extremaedgecaps[index] or extremaedgecap
+    style.extremaedgealpha = extremaedgealphas and
+      extremaedgealphas[index] or extremaedgealpha
     style.extremaedgelinestyle = extremaedgelinestyles and
       extremaedgelinestyles[index] or extremaedgelinestyle
     style.meanmarkerangle = meanmarkerangles and

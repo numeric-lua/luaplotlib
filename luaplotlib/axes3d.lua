@@ -306,6 +306,23 @@ function Axes3D:plot(x, y, z, opts)
       end
     end
   end
+  local markeredgecap = opts.markeredgecap
+  if markeredgecap ~= nil and markeredgecap ~= "round" and
+      markeredgecap ~= "butt" and markeredgecap ~= "square" then
+    error("plot3 markeredgecap must be round, butt, or square")
+  end
+  local markeredgecaps = opts.markeredgecaps
+  if markeredgecaps ~= nil then
+    if #markeredgecaps ~= #xv then
+      error("plot3 markeredgecaps must have one entry per point")
+    end
+    for index = 1, #markeredgecaps do
+      local value = markeredgecaps[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        error("plot3 markeredgecaps must be round, butt, or square")
+      end
+    end
+  end
   local markeredgelinestyle = opts.markeredgelinestyle or "solid"
   if markeredgelinestyle ~= "solid" and markeredgelinestyle ~= "dashed" and
       markeredgelinestyle ~= "dotted" and markeredgelinestyle ~= "none" then
@@ -343,6 +360,7 @@ function Axes3D:plot(x, y, z, opts)
     markeredgealpha = markeredgealpha,
     markeredgealphas = markeredgealphas,
     markeredgejoin = markeredgejoin, markeredgejoins = markeredgejoins,
+    markeredgecap = markeredgecap, markeredgecaps = markeredgecaps,
     markeredgelinestyle = markeredgelinestyle,
     markeredgelinestyles = markeredgelinestyles }
   return self
@@ -1524,16 +1542,20 @@ function Axes3D:to_svg()
               s.markeredgejoins[i] or s.markeredgejoin
             local join = join_style ~= nil and join_style ~= "miter" and
               string.format(' stroke-linejoin="%s"', join_style) or ""
+            local cap_style = s.markeredgecaps and
+              s.markeredgecaps[i] or s.markeredgecap
+            local cap = cap_style ~= nil and cap_style ~= "butt" and
+              string.format(' stroke-linecap="%s"', cap_style) or ""
             local dash = ""
             if edge_style == "dashed" then
               dash = ' stroke-dasharray="6 4"'
             elseif edge_style == "dotted" then
               dash = ' stroke-dasharray="2 3"'
             end
-            outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
+            outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s%s',
               edge, util.fmt(s.markeredgewidths and
                 s.markeredgewidths[i] or s.markeredgewidth or 1),
-              edge_opacity, join, dash)
+              edge_opacity, join, cap, dash)
           end
           local marker_fill = s.markerfacecolors and
             s.markerfacecolors[i] or s.markerfacecolor or color
@@ -1801,6 +1823,9 @@ function Axes3D:to_scene()
       markeredgejoin = item.markeredgejoin,
       markeredgejoins = item.markeredgejoins and
         copy1d(item.markeredgejoins) or nil,
+      markeredgecap = item.markeredgecap,
+      markeredgecaps = item.markeredgecaps and
+        copy1d(item.markeredgecaps) or nil,
       markeredgelinestyle = item.markeredgelinestyle,
       markeredgelinestyles = item.markeredgelinestyles and
         copy1d(item.markeredgelinestyles) or nil }

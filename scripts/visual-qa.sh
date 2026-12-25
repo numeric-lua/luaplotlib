@@ -769,6 +769,8 @@ grep -q 'class="scatter3d-marker"[^>]*stroke-linejoin="bevel"' "$AXES3D" ||
   fail "$AXES3D should bevel scatter3d marker outlines"
 grep -q 'class="line3d-marker"[^>]*stroke-linejoin="round"' "$AXES3D" ||
   fail "$AXES3D should round plot3 marker outlines"
+grep -q 'class="line3d-marker"[^>]*stroke-linecap="square"' "$AXES3D" ||
+  fail "$AXES3D should cap plot3 marker outlines"
 grep -q 'class="scatter3d-marker"[^>]*stroke-dasharray="6 4"' "$AXES3D" ||
   fail "$AXES3D should dash scatter3d marker outlines"
 grep -q 'class="line3d-marker"[^>]*stroke-dasharray="2 3"' "$AXES3D" ||
@@ -2227,6 +2229,10 @@ violin_extrema_edges=$(grep -o 'class="violin-extrema"[^>]*stroke-width="[^"]*"'
   fail "$VIOLIN should outline extrema points"
 grep -q 'class="violin-extrema"[^>]*stroke-linejoin="bevel"' "$VIOLIN" ||
   fail "$VIOLIN should vary violin extrema edge joins"
+grep -q 'class="violin-extrema"[^>]*stroke-linecap="square"' "$VIOLIN" ||
+  fail "$VIOLIN should cap violin extrema markers"
+grep -q 'class="violin-extrema"[^>]*stroke-opacity="0.6"' "$VIOLIN" ||
+  fail "$VIOLIN should fade violin extrema outlines independently"
 grep -q 'class="violin-extrema"[^>]*stroke-dasharray="2 3"' "$VIOLIN" ||
   fail "$VIOLIN should vary violin extrema outline dashes"
 grep -q 'class="violin-body"[^>]*stroke-linejoin="bevel"' "$VIOLIN" ||

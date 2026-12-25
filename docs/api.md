@@ -1659,6 +1659,10 @@ each sample's extrema and normalized to the widest body.
 | `extremaedgewidth` | number ≥ 0 or one per sample | no outline |
 | `extremaedgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `extremaedgejoins` | one outline join per sample | `extremaedgejoin` |
+| `extremaedgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `extremaedgecaps` | one outline cap per sample | `extremaedgecap` |
+| `extremaedgealpha` | number in [0, 1] | `extremaalpha` |
+| `extremaedgealphas` | one outline opacity per sample | `extremaedgealpha` |
 | `extremaedgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `extremaedgelinestyles` | one outline style per sample | `extremaedgelinestyle` |
 | `extremamarker` | marker name or one per sample | `"circle"` |
@@ -1671,7 +1675,8 @@ each sample's extrema and normalized to the widest body.
 `alpha`/`edgecolors`/`linewidth`/`linestyle`/`mediancolor`/`meanlinecolor`/
 `quartilecolor`/`centercolor`/`centerwidth`/`extremacolor`/`extremasize`/
 `meancolor`/`medianwidth`/`quartilewidth`/`extremaedgewidth`/`meanmarker`/
-`extremaedgejoin`/`extremaedgejoins`/`extremaedgelinestyle`/
+`extremaedgejoin`/`extremaedgejoins`/`extremaedgecap`/`extremaedgecaps`/
+`extremaedgealpha`/`extremaedgealphas`/`extremaedgelinestyle`/
 `extremaedgelinestyles`/`meansize`/`extremamarker`/`extremaedgecolors`/
 `extremaalphas`/
 `meanmarkeredgecolors`/`meanmarkerangles` may be one value or one per sample. Each violin is a separate
@@ -2866,7 +2871,8 @@ tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `markerfacecolor`, `markerfacecolors`, `markerfillalpha`, `markerfillalphas`,
 `markeralpha`, `markeralphas`, `markeredgecolor`, `markeredgecolors`,
 `markeredgewidths`, `markeredgealpha`, `markeredgealphas`,
-`markeredgejoin`, `markeredgejoins`, `markeredgelinestyle`,
+`markeredgejoin`, `markeredgejoins`, `markeredgecap`, `markeredgecaps`,
+`markeredgelinestyle`,
 `markeredgelinestyles`, `markerangle`, and `markerangles`;
 `scatter` accepts `markersize`, `marker`, `colors`, `markerfacecolors`, `sizes`, `markers`, `alpha`,
 `edgecolor`, `edgecolors`, `edgewidth`, `edgealpha`, `edgealphas`,

@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `figure3d:plot` accepts `markeredgecap`/`markeredgecaps`;
+  `fig:violinplot` accepts `extremaedgecap`/`extremaedgecaps` and
+  `extremaedgealpha`/`extremaedgealphas`.
 - `fig:ecdf` accepts `markeredgecap`/`markeredgecaps`;
   boxplot/violin mean markers accept `meanmarkeredgecap`/`meanmarkeredgecaps`;
   boxplot fliers accept `flier_edgecap`/`flier_edgecaps`.
