@@ -25,8 +25,11 @@ local PLOT_OPTIONS = {
   markerangle = true,
   markerangles = true,
   markerfacecolor = true,
+  markerfacecolors = true,
   markeredgecolor = true,
+  markeredgecolors = true,
   markeredgewidth = true,
+  markeredgewidths = true,
   markeredgejoin = true,
   markeredgejoins = true,
   markeredgecap = true,
@@ -2107,6 +2110,69 @@ function Figure:plot(x, y, opts)
     markerangles = {}
     for index = 1, #xv do markerangles[index] = value end
   end
+  local markerfacecolors
+  if opts.markerfacecolors ~= nil then
+    if type(opts.markerfacecolors) ~= "table" or
+        #opts.markerfacecolors ~= #xv then
+      fail("plot markerfacecolors must match the number of points")
+    end
+    markerfacecolors = {}
+    for index = 1, #xv do
+      markerfacecolors[index] = util.check_color(opts.markerfacecolors[index],
+        "plot markerfacecolors[" .. index .. "]")
+    end
+  elseif type(opts.markerfacecolor) == "table" then
+    if #opts.markerfacecolor ~= #xv then
+      fail("plot markerfacecolor array must match the number of points")
+    end
+    markerfacecolors = {}
+    for index = 1, #xv do
+      markerfacecolors[index] = util.check_color(opts.markerfacecolor[index],
+        "plot markerfacecolor[" .. index .. "]")
+    end
+  end
+  local markeredgecolors
+  if opts.markeredgecolors ~= nil then
+    if type(opts.markeredgecolors) ~= "table" or
+        #opts.markeredgecolors ~= #xv then
+      fail("plot markeredgecolors must match the number of points")
+    end
+    markeredgecolors = {}
+    for index = 1, #xv do
+      markeredgecolors[index] = util.check_color(opts.markeredgecolors[index],
+        "plot markeredgecolors[" .. index .. "]")
+    end
+  elseif type(opts.markeredgecolor) == "table" then
+    if #opts.markeredgecolor ~= #xv then
+      fail("plot markeredgecolor array must match the number of points")
+    end
+    markeredgecolors = {}
+    for index = 1, #xv do
+      markeredgecolors[index] = util.check_color(opts.markeredgecolor[index],
+        "plot markeredgecolor[" .. index .. "]")
+    end
+  end
+  local markeredgewidths
+  if opts.markeredgewidths ~= nil then
+    if type(opts.markeredgewidths) ~= "table" or
+        #opts.markeredgewidths ~= #xv then
+      fail("plot markeredgewidths must match the number of points")
+    end
+    markeredgewidths = {}
+    for index = 1, #xv do
+      markeredgewidths[index] = util.check_number(opts.markeredgewidths[index],
+        "plot markeredgewidths[" .. index .. "]", 0)
+    end
+  elseif type(opts.markeredgewidth) == "table" then
+    if #opts.markeredgewidth ~= #xv then
+      fail("plot markeredgewidth array must match the number of points")
+    end
+    markeredgewidths = {}
+    for index = 1, #xv do
+      markeredgewidths[index] = util.check_number(opts.markeredgewidth[index],
+        "plot markeredgewidth[" .. index .. "]", 0)
+    end
+  end
   local markerfillalpha
   if opts.markerfillalpha ~= nil then
     markerfillalpha = util.check_alpha(opts.markerfillalpha,
@@ -2153,6 +2219,21 @@ function Figure:plot(x, y, opts)
   local markeredgelinestyles = checked_marker_linestyles(
     opts.markeredgelinestyles, #xv, "plot", "markeredgelinestyles")
   local style = checked_style(self, opts, "plot")
+  local marker_opts = opts
+  if markerfacecolors ~= nil or markeredgecolors ~= nil or
+      markeredgewidths ~= nil then
+    marker_opts = {}
+    for key, value in pairs(opts) do marker_opts[key] = value end
+    if markerfacecolors ~= nil then
+      marker_opts.markerfacecolor = markerfacecolors[1]
+    end
+    if markeredgecolors ~= nil then
+      marker_opts.markeredgecolor = markeredgecolors[1]
+    end
+    if markeredgewidths ~= nil then
+      marker_opts.markeredgewidth = markeredgewidths[1]
+    end
+  end
   if opts.linealpha ~= nil then
     style.linealpha = util.check_alpha(opts.linealpha, "plot linealpha")
   end
@@ -2171,8 +2252,11 @@ function Figure:plot(x, y, opts)
   style.markeredgecap = markeredgecap
   style.markeredgecaps = markeredgecaps
   style.markeredgelinestyles = markeredgelinestyles
+  style.markerfacecolors = markerfacecolors
+  style.markeredgecolors = markeredgecolors
+  style.markeredgewidths = markeredgewidths
   style.markevery = checked_markevery(opts.markevery, #xv, "plot")
-  checked_marker_style(opts, "plot", style)
+  checked_marker_style(marker_opts, "plot", style)
 
   self._series[#self._series + 1] = {
     kind = "line",

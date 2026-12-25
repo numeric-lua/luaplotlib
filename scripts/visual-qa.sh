@@ -925,6 +925,10 @@ grep -q 'class="line"[^>]*stroke-opacity="0.55"' "$LINE" ||
   fail "$LINE should fade its line independently"
 grep -q 'class="marker"[^>]*stroke-linejoin="round"' "$LINE" ||
   fail "$LINE should join plot markers"
+grep -q 'class="marker"[^>]*fill="#fef3c7"' "$LINE" ||
+  fail "$LINE should vary plot marker face colors"
+grep -q 'class="marker"[^>]*stroke="#b45309" stroke-width="2.2"' "$LINE" ||
+  fail "$LINE should vary plot marker edge colors and widths"
 grep -q 'class="marker"[^>]*stroke-dasharray="6 4"' "$LINE" ||
   fail "$LINE should dash plot marker outlines"
 grep -q 'rotate(30 ' "$LINE" ||

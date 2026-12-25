@@ -42,12 +42,17 @@ end
 
 local marker_shapes, marker_sizes, marker_angles = {}, {}, {}
 local marker_fill_alphas, marker_edge_alphas = {}, {}
+local marker_faces, marker_edges, marker_widths = {}, {}, {}
 for i = 1, #x do
   marker_shapes[i] = ({ "circle", "square", "diamond" })[(i - 1) % 3 + 1]
   marker_sizes[i] = 3 + ((i - 1) % 3)
   marker_angles[i] = (math.floor((i - 1) / 8) % 4) * 10
   marker_fill_alphas[i] = 0.55 + 0.45 * ((i - 1) % 3) / 2
   marker_edge_alphas[i] = 0.65 + 0.35 * ((i - 1) % 3) / 2
+  local band = math.floor((i - 1) / 8) % 2
+  marker_faces[i] = band == 0 and "#ffffff" or "#fef3c7"
+  marker_edges[i] = band == 0 and "#1f77b4" or "#b45309"
+  marker_widths[i] = band == 0 and 1.2 or 2.2
 end
 
 local fig = plt.figure({ width = 800, height = 500, dpi = 100 })
@@ -60,11 +65,11 @@ fig:plot(x, sin_x, {
   markerfillalphas = marker_fill_alphas,
   markeredgealphas = marker_edge_alphas,
   markevery = 8,
-  markerfacecolor = "#ffffff",
-  markeredgecolor = "#1f77b4",
+  markerfacecolors = marker_faces,
+  markeredgecolors = marker_edges,
   markeredgejoin = "round", markeredgecap = "square",
   markeredgelinestyle = "dashed",
-  markeredgewidth = 1.2,
+  markeredgewidths = marker_widths,
 })
 fig:plot(x, cos_x, {
   label = "cos(x)",

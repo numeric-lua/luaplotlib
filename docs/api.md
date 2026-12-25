@@ -80,8 +80,9 @@ Draw a connected line series.
 | `markersize` | number > 0 | `4` |
 | `markevery` | positive integer stride or table of 1-based point indices | draw every marker |
 | `markerfacecolor` | color string or per-point array | series color |
+| `markerfacecolors` | one face color per point | `markerfacecolor` |
 | `markeredgecolor` | color string or per-point array | no outline |
-| `markeredgewidth` | number ≥ 0 | `1` when an outline is present |
+| `markeredgewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
 | `markers` | one marker name per point | `marker` |
 | `markersizes` | one size per point | `markersize` |
 | `markeredgecolors` | one outline color per point | `markeredgecolor` |

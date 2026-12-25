@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:plot` accepts per-point `markerfacecolor`/`markerfacecolors`,
+  `markeredgecolor`/`markeredgecolors`, and
+  `markeredgewidth`/`markeredgewidths` arrays for line markers.
 - `fig:polar` accepts marker `markerfacecolor`/`markerfacecolors`,
   `markerfillalpha`/`markerfillalphas`, and
   `markeredgealpha`/`markeredgealphas`.
