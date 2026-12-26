@@ -336,8 +336,8 @@ finite. `marker` selects circle (the default), square, triangle, diamond, cross,
 or x. `size` (or its `markersize`/`s` aliases) is a marker radius in SVG user
 units and may be a single number or an array with one radius per point. `color`
 may be a single color or an array with one fill color per point; `alpha`,
-`edgecolor`, `edgejoin`, `edgejoins`, `edgecap`, `edgecaps`,
-`edgelinestyle`, `edgelinestyles`, and
+`fillalpha`, `fillalphas`, `edgealpha`, `edgealphas`, `edgecolor`, `edgejoin`,
+`edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`, `edgelinestyles`, and
 `linewidth` behave like Cartesian `scatter`. Sizes and color
 arrays must match the number of points. `degrees`/`theta_unit` are accepted as
 in `fig:polar`.
@@ -914,6 +914,10 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | `markersize` | number > 0 | alias/precedence after `size` |
 | `s` | number > 0 | additional size alias |
 | `alpha` | number or per-point array in [0, 1] | `1` |
+| `fillalpha` | number in [0, 1] | `alpha` |
+| `fillalphas` | one fill opacity per point | `fillalpha` |
+| `edgealpha` | number in [0, 1] | `alpha` |
+| `edgealphas` | one outline opacity per point | `edgealpha` |
 | `edgecolor` | color string or per-point color array | no outline |
 | `edgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `edgejoins` | one outline join per point | `edgejoin` |

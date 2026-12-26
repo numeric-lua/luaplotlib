@@ -44,6 +44,10 @@ grep -q 'class="marker"[^>]*stroke-linecap="round"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should cap marker outlines"
 grep -q 'class="marker"[^>]*fill="#fef3c7" fill-opacity="0.7"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should style per-point marker faces and fill alpha"
+grep -q 'class="point"[^>]*fill-opacity="0.7"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should fade scatter fills independently"
+grep -q 'class="point"[^>]*stroke-opacity="0.5"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should fade scatter outlines independently"
 grep -q 'class="marker"[^>]*stroke-opacity="0.6"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should style per-point marker edge alpha"
 grep -q 'class="point"[^>]*stroke-linecap="round"' "$POLAR_BASIC" ||
@@ -2123,6 +2127,8 @@ scatter_alphas=$(grep -o 'class="point"[^>]*fill-opacity="[^"]*"' "$SCATTER_COLO
   sed -E 's/.*fill-opacity="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$scatter_alphas" -gt 3 ] ||
   fail "$SCATTER_COLORS should vary per-point alpha"
+grep -q 'class="point"[^>]*stroke-opacity="0.4"' "$SCATTER_COLORS" ||
+  fail "$SCATTER_COLORS should vary per-point edge alpha"
 scatter_edges=$(grep -o 'class="point"[^>]*stroke="[^"]*"' "$SCATTER_COLORS" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$scatter_edges" -ge 2 ] ||

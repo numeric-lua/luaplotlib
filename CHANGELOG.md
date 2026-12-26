@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:scatter` and `fig:polar_scatter` accept
+  `edgealpha`/`edgealphas` and `fillalpha`/`fillalphas`.
 - `fig:boxplot` accepts `meanmarkeredgecolor` and `meanmarkeredgewidth`;
   `fig:violinplot` accepts scalar `meanmarkeredgecolor` and
   `meanmarkeredgewidth`/`meanmarkeredgewidths`.

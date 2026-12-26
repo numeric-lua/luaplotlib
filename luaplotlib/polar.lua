@@ -629,14 +629,15 @@ local function render_scatter(series, figure, cfg, geom, buf)
       point_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
         edge, util.fmt(width), join, cap, dash)
     end
-    local fade = ""
-    if alpha < 1 then
-      local opacity = util.fmt(alpha)
-      fade = string.format(' fill-opacity="%s"', opacity)
-      if point_outline ~= "" then
-        point_outline = point_outline ..
-          string.format(' stroke-opacity="%s"', opacity)
-      end
+    local fill_alpha = style.fillalphas and style.fillalphas[index] or
+      style.fillalpha or alpha
+    local edge_alpha = style.edgealphas and style.edgealphas[index] or
+      style.edgealpha or alpha
+    local fade = fill_alpha < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(fill_alpha)) or ""
+    if point_outline ~= "" and edge_alpha < 1 then
+      point_outline = point_outline ..
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha))
     end
     local angle = style.markerangles and style.markerangles[index] or 0
     buf[#buf + 1] = markers.svg(marker, "point", x, y, radius, color,
@@ -3973,6 +3974,9 @@ local function copy_style(style)
     linealphas = style.linealphas and copy_array(style.linealphas) or nil,
     edgealphas = style.edgealphas and copy_array(style.edgealphas) or nil,
     edgealpha = style.edgealpha,
+    edgealphas = style.edgealphas and copy_array(style.edgealphas) or nil,
+    fillalpha = style.fillalpha,
+    fillalphas = style.fillalphas and copy_array(style.fillalphas) or nil,
     edgejoin = style.edgejoin,
     edgejoins = style.edgejoins and copy_array(style.edgejoins) or nil,
     edgecap = style.edgecap,

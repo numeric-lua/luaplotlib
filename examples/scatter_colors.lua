@@ -44,12 +44,15 @@ local edge_names = { "#ffffff", "#0f172a" }
 local marker_angles = {}
 local width_names = { 0.5, 1.2 }
 local markers, alphas, edges, widths = {}, {}, {}, {}
+local fill_alphas, edge_alphas = {}, {}
 for index = 1, #x do
   markers[index] = marker_names[(index - 1) % #marker_names + 1]
   alphas[index] = 0.35 + 0.65 * (((index - 1) % 10) / 9)
   edges[index] = edge_names[(index - 1) % #edge_names + 1]
   widths[index] = width_names[(index - 1) % #width_names + 1]
   marker_angles[index] = ((index - 1) % 8) * 15
+  fill_alphas[index] = ({ 0.35, 0.55, 0.75, 0.95 })[(index - 1) % 4 + 1]
+  edge_alphas[index] = ({ 0.4, 0.6, 0.8 })[(index - 1) % 3 + 1]
 end
 
 local fig = plt.figure({ width = 800, height = 540 })
@@ -60,6 +63,8 @@ fig:scatter(x, y, {
   size = 5.2,
   marker = markers,
   alpha = alphas,
+  fillalpha = 0.9, fillalphas = fill_alphas,
+  edgealpha = 0.5, edgealphas = edge_alphas,
   markerangle = marker_angles,
   label = "phase-colored samples",
   colorbar = true,

@@ -52,6 +52,7 @@ end
 fig:polar_scatter(mark_theta, mark_radius, {
   color = "#d62728", size = 5, label = "samples",
   edgecolor = "#000000", edgecap = "round",
+  fillalpha = 0.7, edgealpha = 0.5,
 })
 fig:polar({ 0, math.pi / 3, 2 * math.pi / 3 }, { 1.6, 2.4, 1.8 }, {
   label = "styled markers", linewidth = 1.5,

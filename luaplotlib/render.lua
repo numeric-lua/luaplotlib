@@ -1424,14 +1424,15 @@ local function render_scatter(series, map_x, map_y, buf)
       point_outline = string.format(' stroke="%s" stroke-width="%s"%s%s%s',
         edge, util.fmt(width), join, cap, dash)
     end
-    local fade = ""
-    if alpha < 1 then
-      local opacity = util.fmt(alpha)
-      fade = string.format(' fill-opacity="%s"', opacity)
-      if point_outline ~= "" then
-        point_outline = point_outline ..
-          string.format(' stroke-opacity="%s"', opacity)
-      end
+    local fill_alpha = style.fillalphas and style.fillalphas[i] or
+      style.fillalpha or alpha
+    local edge_alpha = style.edgealphas and style.edgealphas[i] or
+      style.edgealpha or alpha
+    local fade = fill_alpha < 1 and
+      string.format(' fill-opacity="%s"', util.fmt(fill_alpha)) or ""
+    if point_outline ~= "" and edge_alpha < 1 then
+      point_outline = point_outline ..
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha))
     end
     local angle = style.markerangles and style.markerangles[i] or 0
     buf[#buf + 1] = markers.svg(marker, "point",

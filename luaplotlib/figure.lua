@@ -83,6 +83,10 @@ local POLAR_SCATTER_OPTIONS = {
   s = true,
   markersize = true,
   alpha = true,
+  edgealpha = true,
+  edgealphas = true,
+  fillalpha = true,
+  fillalphas = true,
   edgecolor = true,
   edgejoin = true,
   edgejoins = true,
@@ -376,6 +380,10 @@ local SCATTER_OPTIONS = {
   s = true,
   markersize = true,
   alpha = true,
+  edgealpha = true,
+  edgealphas = true,
+  fillalpha = true,
+  fillalphas = true,
   edgecolor = true,
   edgejoin = true,
   edgejoins = true,
@@ -3036,6 +3044,36 @@ function Figure:polar_scatter(theta, r, opts)
     end
     style_opts.alpha = 1
   end
+  local edgealpha
+  if opts.edgealpha ~= nil then
+    edgealpha = util.check_alpha(opts.edgealpha, "polar scatter edgealpha")
+  end
+  local edgealphas
+  if opts.edgealphas ~= nil then
+    if type(opts.edgealphas) ~= "table" or #opts.edgealphas ~= #tv then
+      fail("polar scatter edgealphas must match the number of points")
+    end
+    edgealphas = {}
+    for index = 1, #tv do
+      edgealphas[index] = util.check_alpha(opts.edgealphas[index],
+        "polar scatter edgealphas[" .. index .. "]")
+    end
+  end
+  local fillalpha
+  if opts.fillalpha ~= nil then
+    fillalpha = util.check_alpha(opts.fillalpha, "polar scatter fillalpha")
+  end
+  local fillalphas
+  if opts.fillalphas ~= nil then
+    if type(opts.fillalphas) ~= "table" or #opts.fillalphas ~= #tv then
+      fail("polar scatter fillalphas must match the number of points")
+    end
+    fillalphas = {}
+    for index = 1, #tv do
+      fillalphas[index] = util.check_alpha(opts.fillalphas[index],
+        "polar scatter fillalphas[" .. index .. "]")
+    end
+  end
   local edgejoin
   if opts.edgejoin ~= nil then
     edgejoin = checked_marker_join(opts.edgejoin, "polar scatter", "edgejoin")
@@ -3088,6 +3126,10 @@ function Figure:polar_scatter(theta, r, opts)
   style.edgelinestyle = edgelinestyle
   style.edgelinestyles = edgelinestyles
   style.alphas = point_alphas
+  style.edgealpha = edgealpha
+  style.edgealphas = edgealphas
+  style.fillalpha = fillalpha
+  style.fillalphas = fillalphas
   style.linewidth = linewidth
   style.linewidths = point_linewidths
   style.markerangles = markerangles
@@ -5214,6 +5256,36 @@ function Figure:scatter(x, y, opts)
     end
     style_opts.alpha = 1
   end
+  local edgealpha
+  if opts.edgealpha ~= nil then
+    edgealpha = util.check_alpha(opts.edgealpha, "scatter edgealpha")
+  end
+  local edgealphas
+  if opts.edgealphas ~= nil then
+    if type(opts.edgealphas) ~= "table" or #opts.edgealphas ~= #xv then
+      fail("scatter edgealphas must match the number of points")
+    end
+    edgealphas = {}
+    for index = 1, #xv do
+      edgealphas[index] = util.check_alpha(opts.edgealphas[index],
+        "scatter edgealphas[" .. index .. "]")
+    end
+  end
+  local fillalpha
+  if opts.fillalpha ~= nil then
+    fillalpha = util.check_alpha(opts.fillalpha, "scatter fillalpha")
+  end
+  local fillalphas
+  if opts.fillalphas ~= nil then
+    if type(opts.fillalphas) ~= "table" or #opts.fillalphas ~= #xv then
+      fail("scatter fillalphas must match the number of points")
+    end
+    fillalphas = {}
+    for index = 1, #xv do
+      fillalphas[index] = util.check_alpha(opts.fillalphas[index],
+        "scatter fillalphas[" .. index .. "]")
+    end
+  end
   local edgejoin
   if opts.edgejoin ~= nil then
     edgejoin = checked_marker_join(opts.edgejoin, "scatter", "edgejoin")
@@ -5264,6 +5336,10 @@ function Figure:scatter(x, y, opts)
   style.edgelinestyle = edgelinestyle
   style.edgelinestyles = edgelinestyles
   style.alphas = point_alphas
+  style.edgealpha = edgealpha
+  style.edgealphas = edgealphas
+  style.fillalpha = fillalpha
+  style.fillalphas = fillalphas
   style.linewidth = linewidth
   style.linewidths = point_linewidths
   style.markerangles = markerangles
