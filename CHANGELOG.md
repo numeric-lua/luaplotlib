@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:bar`, `fig:barh`, and `fig:hist` accept `corner`/`corners` rounded
+  corner radii for bars and bins.
 - `fig:pie` accepts plural `leader_colors`, `leader_widths`,
   `leader_linestyles`, `leader_capstyles`, and `leader_alphas` arrays.
 - `fig:polar_heatmap` accepts `edgecolor`, `linewidth`, `edgealpha`,

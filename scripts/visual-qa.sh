@@ -1240,6 +1240,8 @@ grep -q 'class="hist-bin"[^>]*stroke-linejoin="bevel"' "$HIST_BIN" ||
   fail "$HIST_BIN should vary histogram bin joins"
 grep -q 'class="hist-bin"[^>]*stroke-linecap="square"' "$HIST_BIN" ||
   fail "$HIST_BIN should vary histogram bin caps"
+grep -q 'class="hist-bin"[^>]*rx="5"' "$HIST_BIN" ||
+  fail "$HIST_BIN should round histogram bin corners"
 grep -q 'class="hist-bin"[^>]*stroke-opacity="0.25"' "$HIST_BIN" ||
   fail "$HIST_BIN should vary histogram line alpha"
 hist_bin_count=$(grep -o 'class="hist-bin"' "$HIST_BIN" | wc -l | tr -d ' ')
@@ -2361,6 +2363,10 @@ stack_hatches=$(grep -o 'class="fill-between"[^>]*fill="url(#hatch-' "$STACK_BAS
 [ "$stack_hatches" -eq 2 ] ||
   fail "$STACK_BASELINE should hatch two layers"
 
+BARS=examples/output/bars-grouped.svg
+grep -q 'class="bar"[^>]*rx="4"' "$BARS" ||
+  fail "$BARS should round bar corners"
+
 # Horizontal bars expose hatch patterns in defs and fills.
 BARH_HATCH=examples/output/barh-hatch.svg
 grep -q 'class="barh"[^>]*stroke-opacity="0.65"' "$BARH_HATCH" ||
@@ -2371,6 +2377,8 @@ grep -q 'class="barh"[^>]*stroke-linejoin="bevel"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should vary barh line joins"
 grep -q 'class="barh"[^>]*stroke-linecap="square"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should vary barh line caps"
+grep -q 'class="barh"[^>]*rx="4"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should round barh corners"
 grep -q 'class="barh"[^>]*stroke-dasharray="6 4"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should apply scalar barh linestyle"
 grep -q '<pattern id="hatch-' "$BARH_HATCH" ||

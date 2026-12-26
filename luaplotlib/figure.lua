@@ -430,6 +430,8 @@ local HIST_OPTIONS = {
   linejoins = true,
   linecap = true,
   linecaps = true,
+  corner = true,
+  corners = true,
   linealpha = true,
   linealphas = true,
   edgealpha = true,
@@ -550,6 +552,8 @@ local BAR_OPTIONS = {
   linejoins = true,
   linecap = true,
   linecaps = true,
+  corner = true,
+  corners = true,
   alphas = true,
   edgealpha = true,
   edgealphas = true,
@@ -926,6 +930,8 @@ local BARH_OPTIONS = {
   linejoins = true,
   linecap = true,
   linecaps = true,
+  corner = true,
+  corners = true,
   alphas = true,
   edgealpha = true,
   edgealphas = true,
@@ -5993,6 +5999,10 @@ function Figure:hist(values, opts)
       linestyle ~= "dotted" then
     fail("hist linestyle must be solid, dashed, or dotted")
   end
+  local corner = 0
+  if opts.corner ~= nil then
+    corner = util.check_number(opts.corner, "hist corner", 0)
+  end
   local linejoin = opts.linejoin or "miter"
   if linejoin ~= "miter" and linejoin ~= "round" and
       linejoin ~= "bevel" then
@@ -6018,6 +6028,8 @@ function Figure:hist(values, opts)
     end
     return out
   end
+  local corners = hist_per_bin(opts.corners, "corners",
+    function(value, name) return util.check_number(value, name, 0) end)
   local linejoins = hist_per_bin(opts.linejoins, "linejoins",
     function(value, name)
       if value ~= "miter" and value ~= "round" and value ~= "bevel" then
@@ -6251,6 +6263,8 @@ function Figure:hist(values, opts)
   style.colors = hist_colors
   style.linestyles = linestyles
   style.linestyle = linestyle
+  style.corner = corner
+  style.corners = corners
   style.linejoin = linejoin
   style.linejoins = linejoins
   style.linecap = linecap
@@ -7176,6 +7190,12 @@ function Figure:bar(labels_or_x, values, opts, ...)
       end
       return value
     end)
+  local bar_corner = 0
+  if opts.corner ~= nil then
+    bar_corner = util.check_number(opts.corner, "bar corner", 0)
+  end
+  local bar_corners_series = parse_per_bar(opts.corners, "bar corners",
+    function(value, name) return util.check_number(value, name, 0) end)
   local bar_linecap = opts.linecap or "butt"
   if bar_linecap ~= "round" and bar_linecap ~= "butt" and
       bar_linecap ~= "square" then
@@ -7666,6 +7686,10 @@ function Figure:bar(labels_or_x, values, opts, ...)
     style.linecap = bar_linecap
     if bar_linecaps_series ~= nil then
       style.linecaps = bar_linecaps_series[i]
+    end
+    style.corner = bar_corner
+    if bar_corners_series ~= nil then
+      style.corners = bar_corners_series[i]
     end
     if bar_valuecolors_series ~= nil then
       style.valuecolors = bar_valuecolors_series[i]
@@ -10283,6 +10307,12 @@ function Figure:barh(labels_or_y, values, opts)
       end
       return value
     end)
+  local barh_corner = 0
+  if opts.corner ~= nil then
+    barh_corner = util.check_number(opts.corner, "barh corner", 0)
+  end
+  local barh_corners = per_bar(opts.corners, "barh corners",
+    function(value, name) return util.check_number(value, name, 0) end)
   local barh_linecap = opts.linecap or "butt"
   if barh_linecap ~= "round" and barh_linecap ~= "butt" and
       barh_linecap ~= "square" then
@@ -10392,6 +10422,7 @@ function Figure:barh(labels_or_y, values, opts)
       linestyles = barh_linestyles, alphas = barh_alphas,
       linejoin = barh_linejoin, linejoins = barh_linejoins,
       linecap = barh_linecap, linecaps = barh_linecaps,
+      corner = barh_corner, corners = barh_corners,
       edgealpha = barh_edgealpha,
       edgealphas = barh_edgealphas,
       linealpha = barh_linealpha,

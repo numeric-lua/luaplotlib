@@ -2443,13 +2443,17 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
           local point_cap = point_cap_style ~= nil and
             point_cap_style ~= "butt" and
             string.format(' stroke-linecap="%s"', point_cap_style) or ""
+          local corner = style.corners and style.corners[i] or
+            style.corner or 0
+          local radius_attr = corner > 0 and
+            string.format(' rx="%s"', util.fmt(corner)) or ""
           buf[#buf + 1] = string.format(
-            '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
+            '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s%s/>',
             util.fmt(left), util.fmt(top),
             util.fmt(math.abs(value_x - x_baseline)),
             util.fmt(math.abs(y2 - y1)), fill, point_edge,
             util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
-            point_dash, point_join, point_cap)
+            point_dash, point_join, point_cap, radius_attr)
           if series.show_values then
             hist_value_label(series, buf, hist_value_text(series, count),
               value_x + 4, top + height / 2 + 3, "start",
@@ -2497,12 +2501,16 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
           local point_cap = point_cap_style ~= nil and
             point_cap_style ~= "butt" and
             string.format(' stroke-linecap="%s"', point_cap_style) or ""
+          local corner = style.corners and style.corners[i] or
+            style.corner or 0
+          local radius_attr = corner > 0 and
+            string.format(' rx="%s"', util.fmt(corner)) or ""
           buf[#buf + 1] = string.format(
-            '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
+            '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s%s/>',
             util.fmt(x1), util.fmt(top), util.fmt(x2 - x1),
             util.fmt(y_baseline - top), fill, point_edge,
             util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
-            point_dash, point_join, point_cap)
+            point_dash, point_join, point_cap, radius_attr)
           if series.show_values then
             hist_value_label(series, buf, hist_value_text(series, count),
               (x1 + x2) / 2, top - 4, "middle", series.valuesize or 10, i)
@@ -2671,11 +2679,14 @@ local function render_barh(series, map_x, map_y, baseline, buf)
     local cap_style = style.linecaps and style.linecaps[i] or style.linecap
     local cap = cap_style ~= nil and cap_style ~= "butt" and
       string.format(' stroke-linecap="%s"', cap_style) or ""
+    local corner = style.corners and style.corners[i] or style.corner or 0
+    local radius_attr = corner > 0 and
+      string.format(' rx="%s"', util.fmt(corner)) or ""
     buf[#buf + 1] = string.format(
-      '   <rect class="barh" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
+      '   <rect class="barh" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s%s/>',
       util.fmt(left), util.fmt(top), util.fmt(width), util.fmt(height), fill,
       point_edge, util.fmt(point_width), point_fill_opacity,
-      point_stroke_opacity, point_dash, join, cap)
+      point_stroke_opacity, point_dash, join, cap, radius_attr)
     if series.xerr_lower ~= nil and
         (i - 1) % (series.errorevery or 1) == 0 then
       local endpoint = start + value
@@ -3941,11 +3952,14 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
     local cap_style = style.linecaps and style.linecaps[i] or style.linecap
     local cap = cap_style ~= nil and cap_style ~= "butt" and
       string.format(' stroke-linecap="%s"', cap_style) or ""
+    local corner = style.corners and style.corners[i] or style.corner or 0
+    local radius_attr = corner > 0 and
+      string.format(' rx="%s"', util.fmt(corner)) or ""
     buf[#buf + 1] = string.format(
-      '   <rect class="bar" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
+      '   <rect class="bar" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s%s/>',
       util.fmt(x1), util.fmt(top), util.fmt(x2 - x1), util.fmt(height),
       fill, point_edge, util.fmt(point_width), point_fill_opacity,
-      point_stroke_opacity, point_dash, join, cap)
+      point_stroke_opacity, point_dash, join, cap, radius_attr)
     if series.yerr_lower ~= nil and
         (i - 1) % (series.errorevery or 1) == 0 then
       local reference = value

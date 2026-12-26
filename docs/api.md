@@ -820,7 +820,7 @@ anchored at its y coordinate instead of its center. The series exposes `data-ali
 `lefts`, `align`, `xerr_lower`, `xerr_upper`, `ecolors`, `elinewidths`,
 `capsizes`, `erroralphas`, `errorevery`, `elinestyle`, and `errorcapstyle`.
 Per-bar `hatches`, `linestyle`/`linestyles`, `linejoin`/`linejoins`,
-`linecap`/`linecaps`, `linealpha`/`linealphas`, `alphas`, `edgealpha`,
+`linecap`/`linecaps`, `corner`/`corners`, `linealpha`/`linealphas`, `alphas`, `edgealpha`,
 `edgealphas`, `elinestyles`,
 `errorcapstyles`, and `valuecolors` mirror the `bar` options and are exported
 through the series style.
@@ -1063,6 +1063,8 @@ Draw a histogram as adjacent filled rectangles.
 | `linejoins` | one outline join per bin | `linejoin` |
 | `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `linecaps` | one outline cap per bin | `linecap` |
+| `corner` | number ≥ 0 | `0` |
+| `corners` | one corner radius per bin | `corner` |
 | `linealpha` | number in [0, 1] | `edgealpha` |
 | `linealphas` | one outline opacity per bin | `linealpha` |
 | `label` | string | no legend entry |
@@ -1852,6 +1854,8 @@ fig:bar({ "Q1", "Q2" }, {
 | `linejoins` | per-bar outline joins | `linejoin` |
 | `linecap` | scalar outline cap fallback | `"butt"` |
 | `linecaps` | per-bar outline caps | `linecap` |
+| `corner` | scalar corner radius fallback | `0` |
+| `corners` | per-bar corner radii (flat or one list per series) | `corner` |
 | `alphas` | per-bar fill opacity in [0, 1] | `alpha` |
 | `edgealpha` | number in [0, 1] | fill opacity |
 | `edgealphas` | per-bar outline opacity in [0, 1] | `edgealpha` or fill opacity |

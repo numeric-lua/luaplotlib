@@ -36,6 +36,7 @@ fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   linejoins = { "round", "bevel", "round", "bevel" },
   linecap = "round",
   linecaps = { "round", "butt", "square", "round" },
+  corner = 3, corners = { 1, 2, 3, 4 },
   show_values = true,
   valuecolors = { "#1e3a8a", "#7c2d12", "#14532d", "#581c87" },
   valuerotation = 8,
