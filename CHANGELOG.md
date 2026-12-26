@@ -1,4 +1,4 @@
-## Unreleased
+## [4.34.0] — 2026-12-26
 
 - Legend swatch outlines accept `handleedgecap`/`handleedgecaps`;
   `figure3d:plot` and `figure3d:scatter` accept `markersizes`, and

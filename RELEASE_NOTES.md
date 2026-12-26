@@ -1,3 +1,62 @@
+# luaplotlib 4.34.0
+
+This is an additive marker-and-outline polish release: plural marker option
+arrays and outline caps spread across the error-bar, stem, scatter, box and
+violin families, rounded bar corners, cell outlines for heatmap/image/hexbin
+artists, and background-box line caps across the text and legend styles.
+Existing calls keep their behaviour and there are no new runtime dependencies.
+
+- **Marker arrays.** `fig:errorbar`/`fig:stem`/`fig:polar_errorbar` accept
+  plural `markersizes`, `markerfacecolors`, `markeredgecolors` and
+  `markeredgewidths`; `fig:plot` and `fig:polar` accept per-point marker
+  face/edge colour and width tables; `figure3d:plot` accepts per-point marker
+  colours, widths and `markerfacecolor` aliases.
+- **Marker outline caps.** `fig:plot`, `fig:polar`, `fig:errorbar`,
+  `fig:polar_errorbar`, `fig:stem` and `fig:ecdf` accept
+  `markeredgecap`/`markeredgecaps`; `fig:scatter`, `fig:polar_scatter` and
+  `figure3d:scatter` accept `edgecap`/`edgecaps`; boxplot/violin mean markers
+  accept `meanmarkeredgecap`/`meanmarkeredgecaps`; boxplot fliers accept
+  `flier_edgecap`/`flier_edgecaps`; `figure3d:plot` accepts
+  `markeredgecap`/`markeredgecaps`.
+- **Marker alpha.** `fig:scatter` and `fig:polar_scatter` accept `edgealpha`/
+  `edgealphas` and `fillalpha`/`fillalphas`; `fig:polar` accepts
+  `markerfillalpha`/`markerfillalphas` and `markeredgealpha`/
+  `markeredgealphas`; boxplot/violin mean markers and violin extrema accept
+  `meanmarkeralpha`/`meanmarkeredgealpha`/`extremaalpha` and their arrays.
+- **Mean and extrema styling.** `fig:boxplot` accepts
+  `meanmarkeredgecolor`/`meanmarkeredgewidth`, `meancolor`/`meancolors` and
+  `meanmarkeralpha`; `fig:violinplot` accepts scalar
+  `meanmarkeredgecolor`/`meanmarkeredgewidth` and `extremaedgecap`/
+  `extremaedgealpha` arrays.
+- **Bars and pie.** `fig:bar`, `fig:barh` and `fig:hist` accept
+  `corner`/`corners` rounded corner radii; `fig:pie` accepts plural
+  `leader_colors`, `leader_widths`, `leader_linestyles`, `leader_capstyles`
+  and `leader_alphas` arrays, plus `linecap`/`linecaps`,
+  `shadow_linecap`/`shadow_linecaps` and `leader_linejoin`/
+  `leader_linejoins`.
+- **Cell outlines.** `fig:imshow` and `fig:polar_heatmap` accept `edgecolor`,
+  `linewidth`, `edgealpha`, `linestyle` and `linejoin`; `fig:hist2d` and
+  `fig:hexbin` accept `linecap`, `linealpha` and `linestyle`.
+- **Line caps and joins.** `fig:broken_barh` accepts `linecaps`;
+  `fig:legend`/`fig:colorbar_style` accept `framelinecap`;
+  `fig:polar_axes_style` accepts `frame_capstyle` and
+  `theta_grid_capstyle`/`r_grid_capstyle`; `figure3d:plot` accepts
+  per-point `linecaps`/`linejoins`; `figure3d:box_style` accepts `linejoin`;
+  `fig:polar_streamplot` accepts `linealpha`, `headedgealpha` and
+  `headlinestyle`.
+- **Background-box caps.** Value labels on `fig:bar`/`fig:barh`/`fig:hist`
+  and `fig:polar_bar` accept `valuebackgroundlinecap`/`caps`; tick, axis
+  label, title, legend, pie label, contour label, colorbar tick/title and 3-D
+  background boxes accept `backgroundlinecap`/`backgroundlinecaps` variants.
+- **Contour label text.** `fig:contour`/`fig:polar_contour` accept
+  `label_fontstyle` and `label_backgroundlinecap`/
+  `label_backgroundlinecaps`, and `fig:contour` accepts
+  `label_backgroundcorner`/`label_backgroundcorners`.
+- **Error-bar caplines.** `fig:errorbar`/`fig:polar_errorbar` accept
+  `caplinealpha`/`caplinealphas`, `caplinecapstyle`/`caplinecapstyles` and
+  `caplinelestyle`/`caplinelestyles`.
+- 1232 tests passing.
+
 # luaplotlib 4.33.0
 
 This is an additive stroke-and-outline release: text halos and background boxes
