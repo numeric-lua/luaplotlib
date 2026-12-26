@@ -2377,8 +2377,9 @@ entry; `handlemarkers`, `handlemarkerangles`, `handlelinestyles`,
 `handlemarkerfillalphas`, and `handleedgelinestyles` add per-entry marker
 shape/angle, line dashes, marker fill opacity, and outline dashes.
 `handlelinecap`/`handlelinecaps` style swatch line caps,
-`handlelinejoin`/`handlelinejoins` style swatch line joins, and
-`handleedgejoin` joins swatch outlines (rectangles and markers).
+`handlelinejoin`/`handlelinejoins` style swatch line joins,
+`handleedgejoin` joins swatch outlines (rectangles and markers), and
+`handleedgecap`/`handleedgecaps` cap swatch outlines.
 `borderpad` expands the frame around its contents, `handlelength` sets the
 swatch length, and `fontsize` scales labels and frame geometry on Cartesian and
 polar legends. `fontweight` styles entry labels; `title_fontweight` and
@@ -2924,21 +2925,22 @@ limits; larger values zoom out. `opts.box_aspect` is a three-element table of
 positive x/y/z scale factors. `opts.nticks` (2–10, default `5`) controls the
 tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `plot` accepts `linewidth`/`linestyle`/`linecap`/`linejoin` plus per-point `colors`, `linewidths`,
-`linestyles`, `linecaps`, `linejoins`, `alpha`, `marker`, `markers`, `markersize`, `sizes`,
+`linestyles`, `linecaps`, `linejoins`, `alpha`, `marker`, `markers`, `markersize`, `markersizes`, `sizes`,
 `markerfacecolor`, `markerfacecolors`, `markerfillalpha`, `markerfillalphas`,
 `markeralpha`, `markeralphas`, `markeredgecolor`, `markeredgecolors`,
 `markeredgewidths`, `markeredgealpha`, `markeredgealphas`,
 `markeredgejoin`, `markeredgejoins`, `markeredgecap`, `markeredgecaps`,
 `markeredgelinestyle`,
 `markeredgelinestyles`, `markerangle`, and `markerangles`;
-`scatter` accepts `markersize`, `marker`, `colors`, `markerfacecolors`, `sizes`, `markers`, `alpha`,
+`scatter` accepts `markersize`, `markersizes`, `marker`, `colors`, `markerfacecolor`, `markerfacecolors`, `sizes`, `markers`, `alpha`,
 `edgecolor`, `edgecolors`, `edgewidth`, `edgealpha`, `edgealphas`,
 `edgejoin`, `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`,
 `edgelinestyles`, `fillalpha`,
 `fillalphas`, `markerangle`, and `markerangles`, and
 `surface`/`mesh` accept a wireframe `linewidth` and `alpha`. Line-marker and scatter color, size, marker, alpha, edge-color, width, opacity,
 and angle arrays must match the point count; singular marker color/width
-options also accept per-point tables. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
+options also accept per-point tables, and scatter3 `markerfacecolor` accepts a
+scalar or per-point table. Scenes export `dist`, `box_aspect`, `nticks`, `showbox`, and the
 per-series style fields.
 
 `surface` and its `mesh` alias accept independent row and column wireframe

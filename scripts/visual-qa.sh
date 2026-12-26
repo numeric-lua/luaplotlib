@@ -2171,6 +2171,8 @@ grep -q 'class="legend-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity=
   fail "$SCATTER_COLORS should back its legend labels"
 grep -q '<circle [^>]*stroke="#0f172a" stroke-width="2" stroke-opacity="0.6"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should style legend swatch outlines"
+grep -q '<circle [^>]*stroke="#0f172a" stroke-width="2" stroke-opacity="0.6" stroke-linecap="square"' "$SCATTER_COLORS" ||
+  fail "$SCATTER_COLORS should cap legend swatch outlines"
 scatter_ticks=$(grep -o 'data-ticks="[0-9]*"' "$SCATTER_COLORS" | head -1 |
   tr -dc '0-9')
 scatter_labels=$(grep -o 'class="colorbar-label"' "$SCATTER_COLORS" | wc -l |

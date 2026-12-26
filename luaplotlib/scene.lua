@@ -665,6 +665,9 @@ function M.from_figure(figure)
       fontstyle = opts.fontstyle or "normal",
       handleedgealpha = opts.handleedgealpha or opts.handlealpha or 1,
       handleedgewidth = opts.handleedgewidth or 1,
+      handleedgecap = opts.handleedgecap or "butt",
+      handleedgecaps = opts.handleedgecaps and
+        copy_array(opts.handleedgecaps) or nil,
       framelinestyle = opts.framelinestyle or "solid",
       framelinejoin = opts.framelinejoin or "miter",
       framelinecap = opts.framelinecap or "butt",

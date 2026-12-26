@@ -93,6 +93,7 @@ fig:legend({
   labelbackgroundpad = 1, labelbackgroundcorner = 2,
   framelinestyle = "dashed", framecorner = 8,
   handleedgecolor = "#0f172a", handleedgewidth = 2, handleedgealpha = 0.6,
+  handleedgecap = "round", handleedgecaps = { "square" },
 })
 
 local path = outdir .. "/scatter-colors.svg"

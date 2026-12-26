@@ -15124,6 +15124,7 @@ function Figure:legend(opts)
       handlelinecap = true, handlelinecaps = true,
       handlelinejoin = true, handlelinejoins = true,
       handleedgejoin = true, handleedgejoins = true,
+      handleedgecap = true, handleedgecaps = true,
       handleheights = true,
       handleedgealphas = true,
       handleedgewidths = true,
@@ -15254,6 +15255,14 @@ function Figure:legend(opts)
       if handleedgejoin ~= "miter" and handleedgejoin ~= "round" and
           handleedgejoin ~= "bevel" then
         fail("legend handleedgejoin must be miter, round, or bevel")
+      end
+    end
+    local handleedgecap = self._legend_opts.handleedgecap or "butt"
+    if opts.handleedgecap ~= nil then
+      handleedgecap = opts.handleedgecap
+      if handleedgecap ~= "round" and handleedgecap ~= "butt" and
+          handleedgecap ~= "square" then
+        fail("legend handleedgecap must be round, butt, or square")
       end
     end
     local handlemarkersize = self._legend_opts.handlemarkersize or 4
@@ -15492,6 +15501,13 @@ function Figure:legend(opts)
       "handleedgejoins", function(value, name)
         if value ~= "miter" and value ~= "round" and value ~= "bevel" then
           fail(name .. " must be miter, round, or bevel")
+        end
+        return value
+      end)
+    local handleedgecaps = legend_label_array(opts.handleedgecaps,
+      "handleedgecaps", function(value, name)
+        if value ~= "round" and value ~= "butt" and value ~= "square" then
+          fail(name .. " must be round, butt, or square")
         end
         return value
       end)
@@ -15757,6 +15773,8 @@ function Figure:legend(opts)
       handlelinejoins = handlelinejoins,
       handleedgejoin = handleedgejoin,
       handleedgejoins = handleedgejoins,
+      handleedgecap = handleedgecap,
+      handleedgecaps = handleedgecaps,
       handlemarkerfillalphas = handlemarkerfillalphas,
       handleedgelinestyles = handleedgelinestyles,
       handlelinewidths = handlelinewidths,

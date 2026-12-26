@@ -635,6 +635,10 @@ local function swatch(buf, kind, color, x, y, length, opts, entry_index)
     opts.handleedgejoins[entry_index] or opts.handleedgejoin
   local edge_join = edge_join_style ~= nil and edge_join_style ~= "miter" and
     string.format(' stroke-linejoin="%s"', edge_join_style) or ""
+  local edge_cap_style = opts.handleedgecaps and entry_index and
+    opts.handleedgecaps[entry_index] or opts.handleedgecap
+  local edge_cap = edge_cap_style ~= nil and edge_cap_style ~= "butt" and
+    string.format(' stroke-linecap="%s"', edge_cap_style) or ""
   local line_dash = ""
   local line_style = opts.handlelinestyles and entry_index and
     opts.handlelinestyles[entry_index]
@@ -652,14 +656,14 @@ local function swatch(buf, kind, color, x, y, length, opts, entry_index)
     edge_dash = ' stroke-dasharray="2 3"'
   end
   local rect_edge = edge ~= nil and
-    string.format(' stroke="%s" stroke-width="%s"%s%s%s', edge,
-      util.fmt(edge_width), edge_opacity, edge_dash, edge_join) or ""
+    string.format(' stroke="%s" stroke-width="%s"%s%s%s%s', edge,
+      util.fmt(edge_width), edge_opacity, edge_dash, edge_join, edge_cap) or ""
   if kind == "scatter" then
     local radius = opts.handlemarkersizes and entry_index and
       opts.handlemarkersizes[entry_index] or opts.handlemarkersize or 4
     local outline = edge ~= nil and
-      string.format(' stroke="%s" stroke-width="%s"%s%s%s', edge,
-        util.fmt(edge_width), edge_opacity, edge_dash, edge_join) or ""
+      string.format(' stroke="%s" stroke-width="%s"%s%s%s%s', edge,
+        util.fmt(edge_width), edge_opacity, edge_dash, edge_join, edge_cap) or ""
     local marker_fill_alpha = opts.handlemarkerfillalphas and entry_index and
       opts.handlemarkerfillalphas[entry_index] or alpha
     local marker_fill = marker_fill_alpha < 1 and

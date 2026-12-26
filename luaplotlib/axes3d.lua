@@ -227,14 +227,26 @@ function Axes3D:plot(x, y, z, opts)
   if type(markersize) ~= "number" or markersize <= 0 then
     error("plot3 markersize must be positive")
   end
-  local markersizes = opts.sizes
+  local markersizes = opts.markersizes
   if markersizes ~= nil then
     if #markersizes ~= #xv then
-      error("plot3 sizes must have one entry per point")
+      error("plot3 markersizes must have one entry per point")
     end
     for index = 1, #markersizes do
       if type(markersizes[index]) ~= "number" or markersizes[index] <= 0 then
-        error("plot3 sizes must be positive")
+        error("plot3 markersizes must be positive")
+      end
+    end
+  else
+    markersizes = opts.sizes
+    if markersizes ~= nil then
+      if #markersizes ~= #xv then
+        error("plot3 sizes must have one entry per point")
+      end
+      for index = 1, #markersizes do
+        if type(markersizes[index]) ~= "number" or markersizes[index] <= 0 then
+          error("plot3 sizes must be positive")
+        end
       end
     end
   end
@@ -412,14 +424,26 @@ function Axes3D:scatter(x, y, z, opts)
   if not MARKERS[marker] then
     error("scatter3 marker must be circle, square, triangle, diamond, cross, or x")
   end
-  local markersizes = opts.sizes
+  local markersizes = opts.markersizes
   if markersizes ~= nil then
     if #markersizes ~= #xv then
-      error("scatter3 sizes must have one entry per point")
+      error("scatter3 markersizes must have one entry per point")
     end
     for index = 1, #markersizes do
       if type(markersizes[index]) ~= "number" or markersizes[index] <= 0 then
-        error("scatter3 sizes must be positive")
+        error("scatter3 markersizes must be positive")
+      end
+    end
+  else
+    markersizes = opts.sizes
+    if markersizes ~= nil then
+      if #markersizes ~= #xv then
+        error("scatter3 sizes must have one entry per point")
+      end
+      for index = 1, #markersizes do
+        if type(markersizes[index]) ~= "number" or markersizes[index] <= 0 then
+          error("scatter3 sizes must be positive")
+        end
       end
     end
   end
@@ -440,6 +464,11 @@ function Axes3D:scatter(x, y, z, opts)
       error("scatter3 colors must have one entry per point")
     end
   end
+  local markerfacecolor = opts.markerfacecolor
+  if markerfacecolor ~= nil and type(markerfacecolor) ~= "table" then
+    markerfacecolor = util.check_color(markerfacecolor,
+      "scatter3 markerfacecolor")
+  end
   local markerfacecolors = opts.markerfacecolors
   if markerfacecolors ~= nil then
     if #markerfacecolors ~= #xv then
@@ -449,6 +478,16 @@ function Axes3D:scatter(x, y, z, opts)
       markerfacecolors[index] = util.check_color(markerfacecolors[index],
         "scatter3 markerfacecolors[" .. index .. "]")
     end
+  elseif type(markerfacecolor) == "table" then
+    if #markerfacecolor ~= #xv then
+      error("scatter3 markerfacecolor must have one entry per point")
+    end
+    markerfacecolors = {}
+    for index = 1, #xv do
+      markerfacecolors[index] = util.check_color(markerfacecolor[index],
+        "scatter3 markerfacecolor[" .. index .. "]")
+    end
+    markerfacecolor = markerfacecolors[1]
   end
   local alphas
   local alpha = opts.alpha or 1
@@ -606,6 +645,7 @@ function Axes3D:scatter(x, y, z, opts)
     z = zv, color = opts.color or "#ff7f0e", label = opts.label,
     markersize = markersize, markersizes = markersizes, marker = marker,
     markers = markers, colors = colors,
+    markerfacecolor = markerfacecolor,
     markerfacecolors = markerfacecolors, alpha = alpha, alphas = alphas,
     edgecolor = edgecolor, edgecolors = edgecolors, edgewidth = edgewidth,
     edgewidths = edgewidths, markerangle = markerangle,
@@ -1492,7 +1532,7 @@ function Axes3D:to_svg()
       local px,py=project(s.x[i],s.y[i],s.z[i])
       if s.kind=="scatter" then
         local color = s.markerfacecolors and s.markerfacecolors[i] or
-          s.colors and s.colors[i] or s.color
+          s.markerfacecolor or s.colors and s.colors[i] or s.color
         local size = s.markersizes and s.markersizes[i] or s.markersize or 3
         local marker = s.markers and s.markers[i] or s.marker or "circle"
         local alpha = s.alphas and s.alphas[i] or s.alpha or 1

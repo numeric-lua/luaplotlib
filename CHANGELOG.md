@@ -1,5 +1,8 @@
 ## Unreleased
 
+- Legend swatch outlines accept `handleedgecap`/`handleedgecaps`;
+  `figure3d:plot` and `figure3d:scatter` accept `markersizes`, and
+  `figure3d:scatter` accepts `markerfacecolor` scalar/table aliases.
 - `fig:errorbar` honors plural `markersizes`, `markeredgecolors`, and
   `markeredgewidths`; `fig:stem` accepts plural `markersizes` and
   `markeredgewidths`.
