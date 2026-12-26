@@ -409,6 +409,7 @@ local test_files = {
   "test_pie_leader_plural_arrays.lua",
   "test_bar_corner_radii.lua",
   "test_errorbar_stem_plural_marker_arrays.lua",
+  "test_errorbar_stem_plural_sizes_widths.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

@@ -51,15 +51,15 @@ fig:errorbar(x, y, yerr, xerr, {
     "#d62728", "#d62728", "#7c3aed", "#7c3aed", "#d62728", "#d62728",
   },
   capsize = { 4, 6, 5, 8, 4, 7 },
-  markersize = { 4, 6, 5, 7, 4, 6 },
+  markersizes = { 4, 6, 5, 7, 4, 6 },
   elinewidth = { 1, 1, 2, 2, 3, 3 },
   markerfacecolors = {
     "#ffffff", "#fef3c7", "#fef3c7", "#dbeafe", "#dbeafe", "#dcfce7",
   },
-  markeredgecolor = {
+  markeredgecolors = {
     "#1f77b4", "#b45309", "#b45309", "#1d4ed8", "#1d4ed8", "#15803d",
   },
-  markeredgewidth = { 0.8, 1, 1.2, 1.4, 1.6, 1.8 },
+  markeredgewidths = { 0.8, 1, 1.2, 1.4, 1.6, 1.8 },
   markeredgejoin = "round",
   markeredgejoins = { "round", "bevel", "round", "bevel", "round", "bevel" },
   markeredgecap = "butt",

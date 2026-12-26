@@ -655,11 +655,13 @@ local STEM_OPTIONS = {
   capstyle = true,
   marker = true,
   markersize = true,
+  markersizes = true,
   markerfacecolor = true,
   markerfacecolors = true,
   markeredgecolor = true,
   markeredgecolors = true,
   markeredgewidth = true,
+  markeredgewidths = true,
   markeredgejoin = true,
   markeredgejoins = true,
   markeredgecap = true,
@@ -1234,10 +1236,13 @@ local ERRORBAR_OPTIONS = {
   linestyle = true,
   marker = true,
   markersize = true,
+  markersizes = true,
   markerfacecolor = true,
   markerfacecolors = true,
   markeredgecolor = true,
+  markeredgecolors = true,
   markeredgewidth = true,
+  markeredgewidths = true,
   markeredgejoin = true,
   markeredgejoins = true,
   markeredgecap = true,
@@ -8449,7 +8454,17 @@ function Figure:stem(x, y, opts)
   end
   local markersizes
   local markersize = opts.markersize or 4
-  if type(markersize) == "table" then
+  if opts.markersizes ~= nil then
+    if type(opts.markersizes) ~= "table" or #opts.markersizes ~= #xv then
+      fail("stem markersizes must match the number of points")
+    end
+    markersizes = {}
+    for index = 1, #xv do
+      markersizes[index] = util.check_number(opts.markersizes[index],
+        "stem markersizes[" .. index .. "]", 0.1)
+    end
+    markersize = markersizes[1]
+  elseif type(markersize) == "table" then
     if #markersize ~= #xv then
       fail("stem markersize array must match the number of points")
     end
@@ -8508,8 +8523,21 @@ function Figure:stem(x, y, opts)
     end
     style_opts.markerfacecolor = markerfacecolors[1]
   end
-  local markeredgewidths = checked_marker_widths(opts.markeredgewidth, #xv,
-    "stem")
+  local markeredgewidths
+  if opts.markeredgewidths ~= nil then
+    if type(opts.markeredgewidths) ~= "table" or
+        #opts.markeredgewidths ~= #xv then
+      fail("stem markeredgewidths must match the number of points")
+    end
+    markeredgewidths = {}
+    for index = 1, #xv do
+      markeredgewidths[index] = util.check_number(opts.markeredgewidths[index],
+        "stem markeredgewidths[" .. index .. "]", 0)
+    end
+  else
+    markeredgewidths = checked_marker_widths(opts.markeredgewidth, #xv,
+      "stem")
+  end
   if markeredgewidths ~= nil then
     if style_opts == opts then
       style_opts = {}
@@ -12581,7 +12609,17 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
     "errorbar")
   local markersizes
   local markersize = 4
-  if type(opts.markersize) == "table" then
+  if opts.markersizes ~= nil then
+    if type(opts.markersizes) ~= "table" or #opts.markersizes ~= #xv then
+      fail("errorbar markersizes must match the number of points")
+    end
+    markersizes = {}
+    for index = 1, #xv do
+      markersizes[index] = util.check_number(opts.markersizes[index],
+        "errorbar markersizes[" .. index .. "]", 0.1)
+    end
+    markersize = markersizes[1]
+  elseif type(opts.markersize) == "table" then
     if #opts.markersize ~= #xv then
       fail("errorbar markersize array must match the number of points")
     end
@@ -12786,8 +12824,21 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
     for key, value in pairs(opts) do style_opts[key] = value end
     style_opts.ecolor = point_ecolors[1]
   end
-  local markeredgewidths = checked_marker_widths(opts.markeredgewidth, #xv,
-    "errorbar")
+  local markeredgewidths
+  if opts.markeredgewidths ~= nil then
+    if type(opts.markeredgewidths) ~= "table" or
+        #opts.markeredgewidths ~= #xv then
+      fail("errorbar markeredgewidths must match the number of points")
+    end
+    markeredgewidths = {}
+    for index = 1, #xv do
+      markeredgewidths[index] = util.check_number(opts.markeredgewidths[index],
+        "errorbar markeredgewidths[" .. index .. "]", 0)
+    end
+  else
+    markeredgewidths = checked_marker_widths(opts.markeredgewidth, #xv,
+      "errorbar")
+  end
   if markeredgewidths ~= nil then
     if style_opts == opts then
       style_opts = {}
@@ -12827,7 +12878,22 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
     style_opts.markerfacecolor = markerfacecolors[1]
   end
   local markeredgecolors
-  if type(opts.markeredgecolor) == "table" then
+  if opts.markeredgecolors ~= nil then
+    if type(opts.markeredgecolors) ~= "table" or
+        #opts.markeredgecolors ~= #xv then
+      fail("errorbar markeredgecolors must match the number of points")
+    end
+    markeredgecolors = {}
+    for index = 1, #xv do
+      markeredgecolors[index] = util.check_color(opts.markeredgecolors[index],
+        "errorbar markeredgecolors[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.markeredgecolor = markeredgecolors[1]
+  elseif type(opts.markeredgecolor) == "table" then
     if #opts.markeredgecolor ~= #xv then
       fail("errorbar markeredgecolor array must match the number of points")
     end

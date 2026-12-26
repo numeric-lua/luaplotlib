@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:errorbar` honors plural `markersizes`, `markeredgecolors`, and
+  `markeredgewidths`; `fig:stem` accepts plural `markersizes` and
+  `markeredgewidths`.
 - `fig:errorbar`, `fig:stem`, and `fig:polar_errorbar` accept plural
   `markerfacecolors`; `fig:polar_errorbar` also accepts plural
   `markeredgecolors` and `markeredgewidths`.

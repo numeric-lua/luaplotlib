@@ -842,9 +842,12 @@ upper sides.
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, `"none"` | `"solid"` |
 | `marker` | marker name, `true`, or `false` | `"circle"` |
 | `markersize` | number > 0 or per-point array | `4` |
+| `markersizes` | one marker size per point | `markersize` |
 | `markerfacecolor` | color string | series color |
 | `markeredgecolor` | color string | no outline |
+| `markeredgecolors` | one outline color per point | `markeredgecolor` |
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
+| `markeredgewidths` | one outline width per point | `markeredgewidth` |
 | `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `markeredgejoins` | per-point outline joins | `markeredgejoin` |
 | `markeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
@@ -892,7 +895,8 @@ track the upper side for compatibility, and `yerr_asymmetric`/
 `errorbar(x, y, yerr, opts)` is accepted when the fourth argument is an options
 table; an asymmetric `xerr` table in that position is treated as error data.
 Errorbar markers accept the same `markerfacecolor`/`markerfacecolors`,
-`markeredgecolor`, `markeredgewidth`, `markeredgejoin`, `markeredgejoins`, `markeredgecap`,
+`markeredgecolor`/`markeredgecolors`, `markeredgewidth`/`markeredgewidths`,
+`markeredgejoin`, `markeredgejoins`, `markeredgecap`,
 `markeredgecaps`, `markeredgelinestyle`, and `markeredgelinestyles` options as
 line markers. Marker outline/fill opacity and
 rotation are independently configurable per point. `errorevery = n` keeps every line
@@ -1352,6 +1356,7 @@ Stem plot with vertical lines and markers at each point.
 | `markeredgecolor` | color string | no outline |
 | `markeredgecolors` | per-point outline colors | `markeredgecolor` |
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
+| `markeredgewidths` | one outline width per point | `markeredgewidth` |
 | `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `markeredgejoins` | per-point outline joins | `markeredgejoin` |
 | `markeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
