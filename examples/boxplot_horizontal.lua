@@ -90,7 +90,8 @@ local mean_caps = plt.figure({ width = 480, height = 320 })
 mean_caps:boxplot({ { 1, 2, 3, 4 }, { 2, 3, 4, 5 } }, {
   showmeans = true, meanline = false,
   meanmarker = "circle",
-  meanmarkeredgecolors = { "#1d4ed8", "#0f766e" },
+  meanmarkeredgecolor = "#1d4ed8",
+  meanmarkeredgewidth = 2,
   meancolors = { "#fee2e2", "#dbeafe" },
   meanmarkeralpha = 0.6,
   meanmarkeredgealpha = 0.4,

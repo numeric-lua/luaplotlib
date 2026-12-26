@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:boxplot` accepts `meanmarkeredgecolor` and `meanmarkeredgewidth`;
+  `fig:violinplot` accepts scalar `meanmarkeredgecolor` and
+  `meanmarkeredgewidth`/`meanmarkeredgewidths`.
 - `fig:boxplot` accepts `meanmarkeredgealpha`/`meanmarkeredgealphas`;
   `fig:violinplot` accepts `meanmarkeralpha`/`meanmarkeralphas` and
   `meanmarkeredgealpha`/`meanmarkeredgealphas`.

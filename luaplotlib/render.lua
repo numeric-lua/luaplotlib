@@ -3340,8 +3340,10 @@ local function render_violin(series, map_x, map_y, buf)
     local mean_cap_style = style.meanmarkeredgecap
     local mean_cap = mean_cap_style ~= nil and mean_cap_style ~= "butt" and
       string.format(' stroke-linecap="%s"', mean_cap_style) or ""
-    mean_marker_outline = string.format(' stroke="%s" stroke-width="1"%s%s%s',
-      mean_edge, mean_join, mean_cap, mean_marker_edge_opacity)
+    mean_marker_outline = string.format(
+      ' stroke="%s" stroke-width="%s"%s%s%s',
+      mean_edge, util.fmt(style.meanmarkeredgewidth or 1), mean_join,
+      mean_cap, mean_marker_edge_opacity)
   end
   local mean_marker_angle = style.meanmarkerangle or 0
   local label = ""

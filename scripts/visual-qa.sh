@@ -1372,6 +1372,8 @@ grep -q 'class="box-mean-marker"[^>]*fill-opacity="0.6"' "$BOX_MEAN_CAPS" ||
   fail "$BOX_MEAN_CAPS should fade mean markers"
 grep -q 'class="box-mean-marker"[^>]*stroke-opacity="0.5"' "$BOX_MEAN_CAPS" ||
   fail "$BOX_MEAN_CAPS should fade mean marker outlines independently"
+grep -q 'class="box-mean-marker"[^>]*stroke="#1d4ed8" stroke-width="2"' "$BOX_MEAN_CAPS" ||
+  fail "$BOX_MEAN_CAPS should set scalar mean marker edge color and width"
 grep -q 'class="box-cap"[^>]*stroke-linecap="square"' "$BOX_H" ||
   fail "$BOX_H should style box caps"
 box_median_widths=$(grep -o 'class="box-median"[^>]*stroke-width="[^"]*"' "$BOX_H" |
@@ -2278,6 +2280,8 @@ grep -q 'class="violin-mean-marker"[^>]*fill-opacity="0.6"' "$VIOLIN_H" ||
   fail "$VIOLIN_H should fade violin mean marker fills"
 grep -q 'class="violin-mean-marker"[^>]*stroke-opacity="0.5"' "$VIOLIN_H" ||
   fail "$VIOLIN_H should fade violin mean marker outlines"
+grep -q 'class="violin-mean-marker"[^>]*stroke="#1e3a8a" stroke-width="3"' "$VIOLIN_H" ||
+  fail "$VIOLIN_H should style violin mean marker edge color and widths"
 violin_widths=$(grep -o 'class="series series-violin"[^>]*data-width="[^"]*"' "$VIOLIN_H" |
   sed -E 's/.*data-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_widths" -eq 3 ] ||

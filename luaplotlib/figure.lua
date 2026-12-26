@@ -731,7 +731,10 @@ local VIOLIN_OPTIONS = {
   extremaedgecolors = true,
   extremaalpha = true,
   extremaalphas = true,
+  meanmarkeredgecolor = true,
   meanmarkeredgecolors = true,
+  meanmarkeredgewidth = true,
+  meanmarkeredgewidths = true,
   meanmarkeredgejoin = true,
   meanmarkeredgejoins = true,
   meanmarkeredgecap = true,
@@ -1159,7 +1162,9 @@ local BOX_OPTIONS = {
   capwidth = true,
   meanmarker = true,
   meansize = true,
+  meanmarkeredgecolor = true,
   meanmarkeredgecolors = true,
+  meanmarkeredgewidth = true,
   meanmarkeredgewidths = true,
   meanmarkeredgejoin = true,
   meanmarkeredgejoins = true,
@@ -11141,10 +11146,21 @@ function Figure:boxplot(values, opts)
     "boxplot meansize", 3, function(value, name)
       return util.check_number(value, name, 0.1)
     end)
+  local meanmarkeredgecolor
+  if opts.meanmarkeredgecolor ~= nil then
+    meanmarkeredgecolor = util.check_color(opts.meanmarkeredgecolor,
+      "boxplot meanmarkeredgecolor")
+  end
   local meanmarkeredgecolors = optional_per_sample(opts.meanmarkeredgecolors,
     "boxplot meanmarkeredgecolors", nil, util.check_color)
+  local meanmarkeredgewidth = 1
+  if opts.meanmarkeredgewidth ~= nil then
+    meanmarkeredgewidth = util.check_number(opts.meanmarkeredgewidth,
+      "boxplot meanmarkeredgewidth", 0)
+  end
   local meanmarkeredgewidths = optional_per_sample(opts.meanmarkeredgewidths,
-    "boxplot meanmarkeredgewidths", nil, function(value, name)
+    "boxplot meanmarkeredgewidths", meanmarkeredgewidth,
+    function(value, name)
       return util.check_number(value, name, 0)
     end)
   local meanmarkeredgejoins, meanmarkeredgejoin = optional_per_sample(
@@ -11431,9 +11447,9 @@ function Figure:boxplot(values, opts)
         meanmarker = meanmarkers and meanmarkers[index] or meanmarker,
         meansize = meansizes and meansizes[index] or meansize,
         meanmarkeredgecolor = meanmarkeredgecolors and
-          meanmarkeredgecolors[index] or nil,
+          meanmarkeredgecolors[index] or meanmarkeredgecolor,
         meanmarkeredgewidth = meanmarkeredgewidths and
-          meanmarkeredgewidths[index] or 1,
+          meanmarkeredgewidths[index] or meanmarkeredgewidth,
         meanmarkeredgejoin = meanmarkeredgejoins and
           meanmarkeredgejoins[index] or meanmarkeredgejoin,
         meanmarkeredgecap = meanmarkeredgecaps and
@@ -11884,8 +11900,23 @@ function Figure:violinplot(values, opts)
   end
   local extremaalphas = optional_per_sample(opts.extremaalphas,
     "violinplot extremaalphas", extremaalpha, util.check_alpha)
+  local meanmarkeredgecolor
+  if opts.meanmarkeredgecolor ~= nil then
+    meanmarkeredgecolor = util.check_color(opts.meanmarkeredgecolor,
+      "violinplot meanmarkeredgecolor")
+  end
   local meanmarkeredgecolors = optional_per_sample(opts.meanmarkeredgecolors,
     "violinplot meanmarkeredgecolors", nil, util.check_color)
+  local meanmarkeredgewidth = 1
+  if opts.meanmarkeredgewidth ~= nil then
+    meanmarkeredgewidth = util.check_number(opts.meanmarkeredgewidth,
+      "violinplot meanmarkeredgewidth", 0)
+  end
+  local meanmarkeredgewidths = optional_per_sample(opts.meanmarkeredgewidths,
+    "violinplot meanmarkeredgewidths", meanmarkeredgewidth,
+    function(value, name)
+      return util.check_number(value, name, 0)
+    end)
   local extremaedgejoins, extremaedgejoin = optional_per_sample(
     opts.extremaedgejoins, "violinplot extremaedgejoins", nil,
     function(value, name)
@@ -12094,7 +12125,9 @@ function Figure:violinplot(values, opts)
     style.extremaalpha = extremaalphas and extremaalphas[index] or
       extremaalpha
     style.meanmarkeredgecolor = meanmarkeredgecolors and
-      meanmarkeredgecolors[index] or nil
+      meanmarkeredgecolors[index] or meanmarkeredgecolor
+    style.meanmarkeredgewidth = meanmarkeredgewidths and
+      meanmarkeredgewidths[index] or meanmarkeredgewidth
     style.meanmarkeredgejoin = meanmarkeredgejoins and
       meanmarkeredgejoins[index] or meanmarkeredgejoin
     style.meanmarkeredgecap = meanmarkeredgecaps and

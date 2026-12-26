@@ -1555,12 +1555,14 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `meanmarker` | marker name or one per sample | `"circle"` |
 | `meancolor` | color string or per-sample array | box edge |
 | `meancolors` | one mean-marker fill per sample | `meancolor` |
-| `meanmarkeredgecolors` | one outline color per sample | no outline |
+| `meanmarkeredgecolor` | color string | no outline |
+| `meanmarkeredgecolors` | one outline color per sample | `meanmarkeredgecolor` |
 | `meanmarkeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `meanmarkeredgejoins` | one outline join per sample | `meanmarkeredgejoin` |
 | `meanmarkeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `meanmarkeredgecaps` | one outline cap per sample | `meanmarkeredgecap` |
-| `meanmarkeredgewidths` | one outline width per sample | `1` |
+| `meanmarkeredgewidth` | number ≥ 0 | `1` |
+| `meanmarkeredgewidths` | one outline width per sample | `meanmarkeredgewidth` |
 | `meanmarkeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `meanmarkeredgejoins` | one outline join per sample | `meanmarkeredgejoin` |
 | `meanmarkeralpha` | number in [0, 1] | `1` |
@@ -1650,6 +1652,10 @@ each sample's extrema and normalized to the widest body.
 | `meanmarkeredgecaps` | one outline cap per sample | `meanmarkeredgecap` |
 | `meanmarkeralpha` | number in [0, 1] | `1` |
 | `meanmarkeralphas` | one fill opacity per sample | `meanmarkeralpha` |
+| `meanmarkeredgecolor` | color string | no outline |
+| `meanmarkeredgecolors` | one outline color per sample | `meanmarkeredgecolor` |
+| `meanmarkeredgewidth` | number ≥ 0 | `1` |
+| `meanmarkeredgewidths` | one outline width per sample | `meanmarkeredgewidth` |
 | `meanmarkeredgealpha` | number in [0, 1] | `meanmarkeralpha` |
 | `meanmarkeredgealphas` | one outline opacity per sample | `meanmarkeredgealpha` |
 | `bodylinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
