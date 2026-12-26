@@ -559,8 +559,11 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `marker` | marker name, `true`, or `false` | `"circle"` |
 | `markersize` | number > 0 or per-point array | `4` |
 | `markerfacecolor` | color string or per-point array | series color |
+| `markerfacecolors` | one face color per point | `markerfacecolor` |
 | `markeredgecolor` | color string or per-point array | no outline |
+| `markeredgecolors` | one outline color per point | `markeredgecolor` |
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` |
+| `markeredgewidths` | one outline width per point | `markeredgewidth` |
 | `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `markeredgejoins` | per-point outline joins | `markeredgejoin` |
 | `markeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
@@ -888,8 +891,8 @@ track the upper side for compatibility, and `yerr_asymmetric`/
 `xerr_asymmetric` are set when the input was asymmetric. The four-argument form
 `errorbar(x, y, yerr, opts)` is accepted when the fourth argument is an options
 table; an asymmetric `xerr` table in that position is treated as error data.
-Errorbar markers accept the same `markerfacecolor`, `markeredgecolor`,
-`markeredgewidth`, `markeredgejoin`, `markeredgejoins`, `markeredgecap`,
+Errorbar markers accept the same `markerfacecolor`/`markerfacecolors`,
+`markeredgecolor`, `markeredgewidth`, `markeredgejoin`, `markeredgejoins`, `markeredgecap`,
 `markeredgecaps`, `markeredgelinestyle`, and `markeredgelinestyles` options as
 line markers. Marker outline/fill opacity and
 rotation are independently configurable per point. `errorevery = n` keeps every line
@@ -1345,6 +1348,7 @@ Stem plot with vertical lines and markers at each point.
 | `markers` | per-point marker names | `marker` |
 | `markersize` | number > 0 or per-point array | `4` |
 | `markerfacecolor` | color string or per-point array | series color |
+| `markerfacecolors` | one face color per point | `markerfacecolor` |
 | `markeredgecolor` | color string | no outline |
 | `markeredgecolors` | per-point outline colors | `markeredgecolor` |
 | `markeredgewidth` | number ≥ 0 or per-point array | `1` when an outline is present |

@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:errorbar`, `fig:stem`, and `fig:polar_errorbar` accept plural
+  `markerfacecolors`; `fig:polar_errorbar` also accepts plural
+  `markeredgecolors` and `markeredgewidths`.
 - `fig:bar`, `fig:barh`, and `fig:hist` accept `corner`/`corners` rounded
   corner radii for bars and bins.
 - `fig:pie` accepts plural `leader_colors`, `leader_widths`,

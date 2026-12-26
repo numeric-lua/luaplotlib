@@ -195,8 +195,11 @@ local POLAR_ERRORBAR_OPTIONS = {
   marker = true,
   markersize = true,
   markerfacecolor = true,
+  markerfacecolors = true,
   markeredgecolor = true,
+  markeredgecolors = true,
   markeredgewidth = true,
+  markeredgewidths = true,
   markeredgejoin = true,
   markeredgejoins = true,
   markeredgecap = true,
@@ -653,6 +656,7 @@ local STEM_OPTIONS = {
   marker = true,
   markersize = true,
   markerfacecolor = true,
+  markerfacecolors = true,
   markeredgecolor = true,
   markeredgecolors = true,
   markeredgewidth = true,
@@ -1231,6 +1235,7 @@ local ERRORBAR_OPTIONS = {
   marker = true,
   markersize = true,
   markerfacecolor = true,
+  markerfacecolors = true,
   markeredgecolor = true,
   markeredgewidth = true,
   markeredgejoin = true,
@@ -3740,8 +3745,21 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
     for key, value in pairs(opts) do style_opts[key] = value end
     style_opts.ecolor = ecolors[1]
   end
-  local markeredgewidths = checked_marker_widths(opts.markeredgewidth, #tv,
-    "polar errorbar")
+  local markeredgewidths
+  if opts.markeredgewidths ~= nil then
+    if type(opts.markeredgewidths) ~= "table" or
+        #opts.markeredgewidths ~= #tv then
+      fail("polar errorbar markeredgewidths must match the number of points")
+    end
+    markeredgewidths = {}
+    for index = 1, #tv do
+      markeredgewidths[index] = util.check_number(opts.markeredgewidths[index],
+        "polar errorbar markeredgewidths[" .. index .. "]", 0)
+    end
+  else
+    markeredgewidths = checked_marker_widths(opts.markeredgewidth, #tv,
+      "polar errorbar")
+  end
   if markeredgewidths ~= nil then
     if style_opts == opts then
       style_opts = {}
@@ -3751,7 +3769,22 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   end
 
   local markerfacecolors
-  if type(opts.markerfacecolor) == "table" then
+  if opts.markerfacecolors ~= nil then
+    if type(opts.markerfacecolors) ~= "table" or
+        #opts.markerfacecolors ~= #tv then
+      fail("polar errorbar markerfacecolors must match the number of points")
+    end
+    markerfacecolors = {}
+    for index = 1, #tv do
+      markerfacecolors[index] = util.check_color(opts.markerfacecolors[index],
+        "polar errorbar markerfacecolors[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.markerfacecolor = markerfacecolors[1]
+  elseif type(opts.markerfacecolor) == "table" then
     if #opts.markerfacecolor ~= #tv then
       fail("polar errorbar markerfacecolor array must match the number of points")
     end
@@ -3767,7 +3800,22 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
     style_opts.markerfacecolor = markerfacecolors[1]
   end
   local markeredgecolors
-  if type(opts.markeredgecolor) == "table" then
+  if opts.markeredgecolors ~= nil then
+    if type(opts.markeredgecolors) ~= "table" or
+        #opts.markeredgecolors ~= #tv then
+      fail("polar errorbar markeredgecolors must match the number of points")
+    end
+    markeredgecolors = {}
+    for index = 1, #tv do
+      markeredgecolors[index] = util.check_color(opts.markeredgecolors[index],
+        "polar errorbar markeredgecolors[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.markeredgecolor = markeredgecolors[1]
+  elseif type(opts.markeredgecolor) == "table" then
     if #opts.markeredgecolor ~= #tv then
       fail("polar errorbar markeredgecolor array must match the number of points")
     end
@@ -8430,7 +8478,22 @@ function Figure:stem(x, y, opts)
   end
   local style_opts = opts
   local markerfacecolors
-  if type(opts.markerfacecolor) == "table" then
+  if opts.markerfacecolors ~= nil then
+    if type(opts.markerfacecolors) ~= "table" or
+        #opts.markerfacecolors ~= #xv then
+      fail("stem markerfacecolors must match the number of points")
+    end
+    markerfacecolors = {}
+    for index = 1, #xv do
+      markerfacecolors[index] = util.check_color(opts.markerfacecolors[index],
+        "stem markerfacecolors[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.markerfacecolor = markerfacecolors[1]
+  elseif type(opts.markerfacecolor) == "table" then
     if #opts.markerfacecolor ~= #xv then
       fail("stem markerfacecolor array must match the number of points")
     end
@@ -8439,8 +8502,10 @@ function Figure:stem(x, y, opts)
       markerfacecolors[index] = util.check_color(opts.markerfacecolor[index],
         "stem markerfacecolor[" .. index .. "]")
     end
-    style_opts = {}
-    for key, value in pairs(opts) do style_opts[key] = value end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
     style_opts.markerfacecolor = markerfacecolors[1]
   end
   local markeredgewidths = checked_marker_widths(opts.markeredgewidth, #xv,
@@ -12731,7 +12796,22 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
     style_opts.markeredgewidth = markeredgewidths[1]
   end
   local markerfacecolors
-  if type(opts.markerfacecolor) == "table" then
+  if opts.markerfacecolors ~= nil then
+    if type(opts.markerfacecolors) ~= "table" or
+        #opts.markerfacecolors ~= #xv then
+      fail("errorbar markerfacecolors must match the number of points")
+    end
+    markerfacecolors = {}
+    for index = 1, #xv do
+      markerfacecolors[index] = util.check_color(opts.markerfacecolors[index],
+        "errorbar markerfacecolors[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.markerfacecolor = markerfacecolors[1]
+  elseif type(opts.markerfacecolor) == "table" then
     if #opts.markerfacecolor ~= #xv then
       fail("errorbar markerfacecolor array must match the number of points")
     end

@@ -47,7 +47,7 @@ fig:stem(x, y, {
     "circle", "square", "triangle", "diamond", "circle",
   },
   markersize = { 3.5, 4, 4.5, 5, 5.5, 6, 5.5, 5, 4.5, 4 },
-  markerfacecolor = {
+  markerfacecolors = {
     "#ffffff", "#fde68a", "#ffffff", "#fde68a", "#ffffff",
     "#fde68a", "#ffffff", "#fde68a", "#ffffff", "#fde68a",
   },

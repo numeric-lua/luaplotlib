@@ -53,7 +53,7 @@ fig:errorbar(x, y, yerr, xerr, {
   capsize = { 4, 6, 5, 8, 4, 7 },
   markersize = { 4, 6, 5, 7, 4, 6 },
   elinewidth = { 1, 1, 2, 2, 3, 3 },
-  markerfacecolor = {
+  markerfacecolors = {
     "#ffffff", "#fef3c7", "#fef3c7", "#dbeafe", "#dbeafe", "#dcfce7",
   },
   markeredgecolor = {
