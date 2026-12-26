@@ -1616,10 +1616,20 @@ local function render_hexbin(series, map_x, map_y, buf)
   if style.alpha < 1 then
     opacity = string.format(' fill-opacity="%s"', util.fmt(style.alpha))
   end
-  local edge_opacity = style.edgealpha ~= nil and style.edgealpha < 1 and
-    string.format(' stroke-opacity="%s"', util.fmt(style.edgealpha)) or ""
+  local stroke_alpha = style.linealpha ~= nil and style.linealpha or
+    style.edgealpha
+  local edge_opacity = stroke_alpha ~= nil and stroke_alpha < 1 and
+    string.format(' stroke-opacity="%s"', util.fmt(stroke_alpha)) or ""
   local cell_join = style.linejoin ~= nil and style.linejoin ~= "miter" and
     string.format(' stroke-linejoin="%s"', style.linejoin) or ""
+  local cell_cap = style.linecap ~= nil and style.linecap ~= "butt" and
+    string.format(' stroke-linecap="%s"', style.linecap) or ""
+  local cell_dash = ""
+  if style.linestyle == "dashed" then
+    cell_dash = ' stroke-dasharray="6 4"'
+  elseif style.linestyle == "dotted" then
+    cell_dash = ' stroke-dasharray="2 3"'
+  end
   buf[#buf + 1] = string.format(
     '  <g class="series series-hexbin" data-bins="%d" data-points="%d" data-gridsize="%d" data-mincnt="%d" data-norm="%s" data-vmin="%s" data-vmax="%s"%s>',
     #series.cells, series.point_count, series.gridsize, series.mincnt,
@@ -1641,12 +1651,12 @@ local function render_hexbin(series, map_x, map_y, buf)
       util.fmt(right), util.fmt(lower), util.fmt(center_x), util.fmt(bottom),
       util.fmt(left), util.fmt(lower), util.fmt(left), util.fmt(upper))
     buf[#buf + 1] = string.format(
-      '   <polygon class="hexbin-cell" data-row="%d" data-col="%d" data-count="%d" data-x="%s" data-y="%s" points="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+      '   <polygon class="hexbin-cell" data-row="%d" data-col="%d" data-count="%d" data-x="%s" data-y="%s" points="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
       cell.row, cell.column, cell.count, util.fmt(cell.x), util.fmt(cell.y),
       points, colors.heat(cell.color_value or cell.count,
         series.color_vmin or series.vmin, series.color_vmax or series.vmax),
       series.edgecolor, util.fmt(series.linewidth), opacity, edge_opacity,
-      cell_join)
+      cell_join, cell_cap, cell_dash)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -1980,10 +1990,20 @@ local function render_hist2d(series, map_x, map_y, buf)
   if style.alpha < 1 then
     opacity = string.format(' fill-opacity="%s"', util.fmt(style.alpha))
   end
-  local edge_opacity = style.edgealpha ~= nil and style.edgealpha < 1 and
-    string.format(' stroke-opacity="%s"', util.fmt(style.edgealpha)) or ""
+  local stroke_alpha = style.linealpha ~= nil and style.linealpha or
+    style.edgealpha
+  local edge_opacity = stroke_alpha ~= nil and stroke_alpha < 1 and
+    string.format(' stroke-opacity="%s"', util.fmt(stroke_alpha)) or ""
   local cell_join = style.linejoin ~= nil and style.linejoin ~= "miter" and
     string.format(' stroke-linejoin="%s"', style.linejoin) or ""
+  local cell_cap = style.linecap ~= nil and style.linecap ~= "butt" and
+    string.format(' stroke-linecap="%s"', style.linecap) or ""
+  local cell_dash = ""
+  if style.linestyle == "dashed" then
+    cell_dash = ' stroke-dasharray="6 4"'
+  elseif style.linestyle == "dotted" then
+    cell_dash = ' stroke-dasharray="2 3"'
+  end
   local norm = series.density and "density" or "count"
   buf[#buf + 1] = string.format(
     '  <g class="series series-hist2d" data-points="%d" data-inside="%d" data-bins-x="%d" data-bins-y="%d" data-norm="%s" data-color-norm="%s" data-show-empty="%s" data-vmin="%s" data-vmax="%s" data-explicit-bins="%s"%s>',
@@ -1999,7 +2019,7 @@ local function render_hist2d(series, map_x, map_y, buf)
     local left = math.min(x0, x1)
     local top = math.min(y0, y1)
     buf[#buf + 1] = string.format(
-      '   <rect class="hist2d-cell" data-row="%d" data-col="%d" data-count="%d" data-value="%s" data-x0="%s" data-x1="%s" data-y0="%s" data-y1="%s" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+      '   <rect class="hist2d-cell" data-row="%d" data-col="%d" data-count="%d" data-value="%s" data-x0="%s" data-x1="%s" data-y0="%s" data-y1="%s" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
       cell.row, cell.column, cell.count, util.fmt(cell.value),
       util.fmt(cell.x0), util.fmt(cell.x1), util.fmt(cell.y0),
       util.fmt(cell.y1), util.fmt(left), util.fmt(top),
@@ -2007,7 +2027,7 @@ local function render_hist2d(series, map_x, map_y, buf)
       colors.heat(cell.color_value or cell.value,
         series.color_vmin or series.vmin, series.color_vmax or series.vmax),
       series.edgecolor, util.fmt(series.linewidth), opacity, edge_opacity,
-      cell_join)
+      cell_join, cell_cap, cell_dash)
   end
   buf[#buf + 1] = '  </g>'
 end

@@ -1968,10 +1968,14 @@ hexbin_sum=$(grep -o 'class="hexbin-cell"[^>]*data-count="[0-9]*"' "$HEXBIN" |
   awk '{ total += $1 } END { print total + 0 }')
 [ "$hexbin_sum" -gt 0 ] && [ "$hexbin_sum" -le "$hexbin_points" ] ||
   fail "$HEXBIN cell counts do not fit its input point count"
-grep -q 'class="hexbin-cell"[^>]*stroke-opacity="0.55"' "$HEXBIN" ||
+grep -q 'class="hexbin-cell"[^>]*stroke-opacity="0.45"' "$HEXBIN" ||
   fail "$HEXBIN should fade cell outlines"
 grep -q 'class="hexbin-cell"[^>]*stroke-linejoin="round"' "$HEXBIN" ||
   fail "$HEXBIN should join cell outlines"
+grep -q 'class="hexbin-cell"[^>]*stroke-linecap="round"' "$HEXBIN" ||
+  fail "$HEXBIN should cap cell outlines"
+grep -q 'class="hexbin-cell"[^>]*stroke-dasharray="2 3"' "$HEXBIN" ||
+  fail "$HEXBIN should dot cell outlines"
 grep -q 'class="colorbar hexbin-colorbar"' "$HEXBIN" ||
   fail "$HEXBIN has no count colorbar"
 grep -q 'class="series series-hexbin"[^>]*data-norm="log"' "$HEXBIN" ||
@@ -2086,10 +2090,14 @@ hist2d_sum=$(grep -o 'class="hist2d-cell"[^>]*data-count="[0-9]*"' "$HIST2D" |
   awk '{ total += $1 } END { print total + 0 }')
 [ "$hist2d_sum" -eq "$hist2d_inside" ] ||
   fail "$HIST2D cell counts sum to $hist2d_sum, expected $hist2d_inside"
-grep -q 'class="hist2d-cell"[^>]*stroke-opacity="0.55"' "$HIST2D" ||
+grep -q 'class="hist2d-cell"[^>]*stroke-opacity="0.4"' "$HIST2D" ||
   fail "$HIST2D should fade cell outlines"
 grep -q 'class="hist2d-cell"[^>]*stroke-linejoin="round"' "$HIST2D" ||
   fail "$HIST2D should join cell outlines"
+grep -q 'class="hist2d-cell"[^>]*stroke-linecap="square"' "$HIST2D" ||
+  fail "$HIST2D should cap cell outlines"
+grep -q 'class="hist2d-cell"[^>]*stroke-dasharray="6 4"' "$HIST2D" ||
+  fail "$HIST2D should dash cell outlines"
 grep -q 'class="colorbar hist2d-colorbar"' "$HIST2D" ||
   fail "$HIST2D has no hist2d colorbar"
 hist2d_ticks=$(grep -o 'data-ticks="[0-9]*"' "$HIST2D" | head -1 |

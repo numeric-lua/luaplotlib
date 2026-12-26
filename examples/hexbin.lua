@@ -51,6 +51,7 @@ fig:hexbin(x, y, {
   colorbar_ticks = 5,
   norm = "log",
   edgecolor = "#ffffff", edgealpha = 0.55, linejoin = "round",
+  linealpha = 0.45, linecap = "round", linestyle = "dotted",
   linewidth = 0.6,
   alpha = 0.95,
 })

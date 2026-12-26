@@ -479,6 +479,9 @@ local HIST2D_OPTIONS = {
   edgecolor = true,
   edgealpha = true,
   linejoin = true,
+  linecap = true,
+  linealpha = true,
+  linestyle = true,
   linewidth = true,
   show_empty = true,
   label = true,
@@ -1072,6 +1075,9 @@ local HEXBIN_OPTIONS = {
   edgecolor = true,
   edgealpha = true,
   linejoin = true,
+  linecap = true,
+  linealpha = true,
+  linestyle = true,
   linewidth = true,
   label = true,
 }
@@ -6488,6 +6494,19 @@ function Figure:hist2d(x, y, opts)
       style.linejoin ~= "bevel" then
     fail("hist2d linejoin must be miter, round, or bevel")
   end
+  style.linecap = opts.linecap or "butt"
+  if style.linecap ~= "round" and style.linecap ~= "butt" and
+      style.linecap ~= "square" then
+    fail("hist2d linecap must be round, butt, or square")
+  end
+  if opts.linealpha ~= nil then
+    style.linealpha = util.check_alpha(opts.linealpha, "hist2d linealpha")
+  end
+  style.linestyle = opts.linestyle or "solid"
+  if style.linestyle ~= "solid" and style.linestyle ~= "dashed" and
+      style.linestyle ~= "dotted" then
+    fail("hist2d linestyle must be solid, dashed, or dotted")
+  end
   if colorbar then self._colorbar = true end
 
   self._series[#self._series + 1] = {
@@ -6712,6 +6731,19 @@ function Figure:hexbin(x, y, opts)
   if style.linejoin ~= "miter" and style.linejoin ~= "round" and
       style.linejoin ~= "bevel" then
     fail("hexbin linejoin must be miter, round, or bevel")
+  end
+  style.linecap = opts.linecap or "butt"
+  if style.linecap ~= "round" and style.linecap ~= "butt" and
+      style.linecap ~= "square" then
+    fail("hexbin linecap must be round, butt, or square")
+  end
+  if opts.linealpha ~= nil then
+    style.linealpha = util.check_alpha(opts.linealpha, "hexbin linealpha")
+  end
+  style.linestyle = opts.linestyle or "solid"
+  if style.linestyle ~= "solid" and style.linestyle ~= "dashed" and
+      style.linestyle ~= "dotted" then
+    fail("hexbin linestyle must be solid, dashed, or dotted")
   end
 
   self._colorbar = colorbar

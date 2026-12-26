@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:hist2d` and `fig:hexbin` accept `linecap`, `linealpha`, and
+  `linestyle` for cell outlines.
 - `fig:scatter` and `fig:polar_scatter` accept
   `edgealpha`/`edgealphas` and `fillalpha`/`fillalphas`.
 - `fig:boxplot` accepts `meanmarkeredgecolor` and `meanmarkeredgewidth`;

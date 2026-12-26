@@ -1119,7 +1119,10 @@ the shared heat palette.
 | `colorbar_tick_values` | non-empty numeric table | uniform ticks |
 | `edgecolor` | color string | `#ffffff` |
 | `edgealpha` | number in [0, 1] | `1` |
+| `linealpha` | number in [0, 1] | `edgealpha` |
+| `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `linewidth` | number ≥ 0 | `0.5` |
 | `show_empty` | boolean | `false` |
 | `color`, `label`, `alpha` | normal series style | palette/`1` |
@@ -1165,7 +1168,10 @@ by its point count.
 | `colorbar_tick_values` | non-empty numeric table | uniform ticks |
 | `edgecolor` | color string | `#ffffff` |
 | `edgealpha` | number in [0, 1] | `1` |
+| `linealpha` | number in [0, 1] | `edgealpha` |
+| `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `linewidth` | number ≥ 0 | `0.5` |
 | `color`, `label`, `alpha` | normal series style | palette/`1` |
 
