@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:polar_heatmap` accepts `edgecolor`, `linewidth`, `edgealpha`,
+  `linestyle`, and `linejoin` for cell outlines.
 - `fig:imshow` accepts `edgecolor`, `linewidth`, `edgealpha`, `linestyle`, and
   `linejoin` for cell outlines.
 - `fig:hist2d` and `fig:hexbin` accept `linecap`, `linealpha`, and

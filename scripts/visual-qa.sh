@@ -33,6 +33,10 @@ POLAR_SVGS=(
   examples/output/polar-streamplot-clip.svg
 )
 
+POLAR_HEATMAP=examples/output/polar-heatmap.svg
+grep -q 'class="polar-heatmap-cell"[^>]*stroke="#0f172a" stroke-width="0.8" stroke-opacity="0.6" stroke-dasharray="6 4" stroke-linejoin="round"' "$POLAR_HEATMAP" ||
+  fail "$POLAR_HEATMAP should style its heatmap cell outlines"
+
 for svg in "${POLAR_SVGS[@]}"; do
   [ -s "$svg" ] || fail "missing example output: $svg"
   grep -q 'data-polar="true"' "$svg" || fail "$svg is not a polar SVG"

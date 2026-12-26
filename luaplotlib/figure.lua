@@ -306,6 +306,11 @@ local POLAR_HEATMAP_OPTIONS = {
   theta_min = true,
   theta_max = true,
   alpha = true,
+  edgecolor = true,
+  linewidth = true,
+  edgealpha = true,
+  linestyle = true,
+  linejoin = true,
   label = true,
   colorbar = true,
   colorbar_label = true,
@@ -4555,6 +4560,31 @@ function Figure:polar_heatmap(values, opts)
     end
   end
 
+  local edgecolor
+  if opts.edgecolor ~= nil then
+    edgecolor = util.check_color(opts.edgecolor,
+      "polar heatmap edgecolor")
+  end
+  local linewidth = 0.35
+  if opts.linewidth ~= nil then
+    linewidth = util.check_number(opts.linewidth,
+      "polar heatmap linewidth", 0)
+  end
+  local edgealpha
+  if opts.edgealpha ~= nil then
+    edgealpha = util.check_alpha(opts.edgealpha,
+      "polar heatmap edgealpha")
+  end
+  local linestyle = opts.linestyle or "solid"
+  if linestyle ~= "solid" and linestyle ~= "dashed" and
+      linestyle ~= "dotted" then
+    fail("polar heatmap linestyle must be solid, dashed, or dotted")
+  end
+  local linejoin = opts.linejoin or "miter"
+  if linejoin ~= "miter" and linejoin ~= "round" and
+      linejoin ~= "bevel" then
+    fail("polar heatmap linejoin must be miter, round, or bevel")
+  end
   local state = ensure_polar_state(self)
   state.heatmaps[#state.heatmaps + 1] = {
     kind = "heatmap",
@@ -4568,6 +4598,11 @@ function Figure:polar_heatmap(values, opts)
     theta_min = theta_min,
     theta_max = theta_max,
     alpha = alpha,
+    edgecolor = edgecolor,
+    linewidth = linewidth,
+    edgealpha = edgealpha,
+    linestyle = linestyle,
+    linejoin = linejoin,
     label = opts.label,
     colorbar = colorbar,
     colorbar_label = opts.colorbar_label,

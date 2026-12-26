@@ -1559,10 +1559,16 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
   local sweep = (state.theta_direction or 1) < 0 and 1 or 0
   local opacity = ""
   if heatmap.alpha < 1 then
-    local alpha = util.fmt(heatmap.alpha)
-    opacity = string.format(' fill-opacity="%s" stroke-opacity="%s"',
-      alpha, alpha)
+    opacity = string.format(' fill-opacity="%s"', util.fmt(heatmap.alpha))
   end
+  local dash = ""
+  if heatmap.linestyle == "dashed" then
+    dash = ' stroke-dasharray="6 4"'
+  elseif heatmap.linestyle == "dotted" then
+    dash = ' stroke-dasharray="2 3"'
+  end
+  local join = heatmap.linejoin ~= nil and heatmap.linejoin ~= "miter" and
+    string.format(' stroke-linejoin="%s"', heatmap.linejoin) or ""
   local label = ""
   if heatmap.label ~= nil then
     label = string.format(' data-label="%s"',
@@ -1591,16 +1597,24 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
       local theta1 = heatmap.theta_min + span * col / heatmap.cols
       local color = colors.heat(heatmap.values[row][col], heatmap.vmin,
         heatmap.vmax)
+      local edge_color = heatmap.edgecolor or color
+      local edge_alpha = heatmap.edgealpha ~= nil and heatmap.edgealpha or
+        heatmap.alpha
+      local edge_opacity = edge_alpha < 1 and
+        string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+      local cell_stroke = string.format(
+        ' stroke="%s" stroke-width="%s"%s%s%s', edge_color,
+        util.fmt(heatmap.linewidth or 0.35), edge_opacity, dash, join)
       local shape
       if full_turn then
         if inner_radius <= 0.0005 then
           shape = string.format(
-            '<circle class="polar-heatmap-cell" data-row="%d" data-col="%d" cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="0.35"%s/>',
+            '<circle class="polar-heatmap-cell" data-row="%d" data-col="%d" cx="%s" cy="%s" r="%s" fill="%s"%s%s/>',
             row, col, util.fmt(geom.cx), util.fmt(geom.cy),
-            util.fmt(outer_radius), color, color, opacity)
+            util.fmt(outer_radius), color, opacity, cell_stroke)
         else
           shape = string.format(
-            '<path class="polar-heatmap-cell" data-row="%d" data-col="%d" fill-rule="evenodd" d="M %s %s A %s %s 0 1 1 %s %s A %s %s 0 1 1 %s %s M %s %s A %s %s 0 1 0 %s %s A %s %s 0 1 0 %s %s Z" fill="%s" stroke="%s" stroke-width="0.35"%s/>',
+            '<path class="polar-heatmap-cell" data-row="%d" data-col="%d" fill-rule="evenodd" d="M %s %s A %s %s 0 1 1 %s %s A %s %s 0 1 1 %s %s M %s %s A %s %s 0 1 0 %s %s A %s %s 0 1 0 %s %s Z" fill="%s"%s%s/>',
             row, col,
             util.fmt(geom.cx + outer_radius), util.fmt(geom.cy),
             util.fmt(outer_radius), util.fmt(outer_radius),
@@ -1612,7 +1626,7 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
             util.fmt(geom.cx - inner_radius), util.fmt(geom.cy),
             util.fmt(inner_radius), util.fmt(inner_radius),
             util.fmt(geom.cx + inner_radius), util.fmt(geom.cy),
-            color, color, opacity)
+            color, opacity, cell_stroke)
         end
       else
         local cell_span = theta1 - theta0
@@ -1621,21 +1635,22 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
         local ox1, oy1 = point_at(theta1, outer_radius)
         if inner_radius <= 0.0005 then
           shape = string.format(
-            '<path class="polar-heatmap-cell" data-row="%d" data-col="%d" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="0.35"%s/>',
+            '<path class="polar-heatmap-cell" data-row="%d" data-col="%d" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s"%s%s/>',
             row, col, util.fmt(geom.cx), util.fmt(geom.cy),
             util.fmt(ox0), util.fmt(oy0), util.fmt(outer_radius),
             util.fmt(outer_radius), large, sweep, util.fmt(ox1),
-            util.fmt(oy1), color, color, opacity)
+            util.fmt(oy1), color, opacity, cell_stroke)
         else
           local ix0, iy0 = point_at(theta0, inner_radius)
           local ix1, iy1 = point_at(theta1, inner_radius)
           shape = string.format(
-            '<path class="polar-heatmap-cell" data-row="%d" data-col="%d" d="M %s %s A %s %s 0 %d %d %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="0.35"%s/>',
+            '<path class="polar-heatmap-cell" data-row="%d" data-col="%d" d="M %s %s A %s %s 0 %d %d %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s"%s%s/>',
             row, col, util.fmt(ox0), util.fmt(oy0), util.fmt(outer_radius),
             util.fmt(outer_radius), large, sweep, util.fmt(ox1),
             util.fmt(oy1), util.fmt(ix1), util.fmt(iy1),
             util.fmt(inner_radius), util.fmt(inner_radius), large,
-            1 - sweep, util.fmt(ix0), util.fmt(iy0), color, color, opacity)
+            1 - sweep, util.fmt(ix0), util.fmt(iy0), color, opacity,
+            cell_stroke)
         end
       end
       buf[#buf + 1] = '   ' .. shape
@@ -4684,6 +4699,11 @@ function M.to_scene(figure)
       theta_min = heatmap.theta_min,
       theta_max = heatmap.theta_max,
       alpha = heatmap.alpha,
+      edgecolor = heatmap.edgecolor,
+      linewidth = heatmap.linewidth or 0.35,
+      edgealpha = heatmap.edgealpha or heatmap.alpha,
+      linestyle = heatmap.linestyle or "solid",
+      linejoin = heatmap.linejoin or "miter",
       label = heatmap.label,
       colorbar = heatmap.colorbar and true or false,
       colorbar_ticks = heatmap.colorbar_ticks,

@@ -407,6 +407,11 @@ the grid. Cells use the same viridis-like palette as Cartesian heatmaps.
 | `theta_max` | finite number, span ≤ `2*pi` | `2*pi` (`360` degrees) |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 | `alpha` | number in [0, 1] | `1` |
+| `edgecolor` | color string | per-cell heat color |
+| `linewidth` | number ≥ 0 | `0.35` |
+| `edgealpha` | number in [0, 1] | `alpha` |
+| `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `label` | string | no legend entry |
 | `colorbar` | boolean | `false` |
 | `colorbar_label` | string | no colorbar title |

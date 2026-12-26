@@ -53,6 +53,8 @@ fig:polar_heatmap(values, {
   colorbar = true,
   colorbar_label = "temperature",
   colorbar_tick_values = { -0.5, 0, 0.5, 1.0, 1.5 },
+  edgecolor = "#0f172a", linewidth = 0.8, edgealpha = 0.6,
+  linestyle = "dashed", linejoin = "round",
 })
 
 -- An analytic ridge drawn over the projected field.  Polar series render
