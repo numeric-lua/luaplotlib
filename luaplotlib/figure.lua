@@ -894,12 +894,17 @@ local PIE_OPTIONS = {
   labeldistance = true,
   pctdistance = true,
   leader_color = true,
+  leader_colors = true,
   leader_width = true,
+  leader_widths = true,
   leader_linestyle = true,
+  leader_linestyles = true,
   leader_capstyle = true,
+  leader_capstyles = true,
   leader_linejoin = true,
   leader_linejoins = true,
   leader_alpha = true,
+  leader_alphas = true,
   leader_visible = true,
   rotatelabels = true,
   legend = true,
@@ -9583,7 +9588,18 @@ function Figure:pie(values, opts)
   end
   local leader_colors
   local leader_color = "#777777"
-  if type(opts.leader_color) == "table" then
+  if opts.leader_colors ~= nil then
+    if type(opts.leader_colors) ~= "table" or
+        #opts.leader_colors ~= #values_v then
+      fail("pie leader_colors must have one entry per slice")
+    end
+    leader_colors = {}
+    for index = 1, #values_v do
+      leader_colors[index] = util.check_color(opts.leader_colors[index],
+        "pie leader_colors[" .. index .. "]")
+    end
+    leader_color = leader_colors[1]
+  elseif type(opts.leader_color) == "table" then
     if #opts.leader_color ~= #values_v then
       fail("pie leader_color array must have one entry per slice")
     end
@@ -9599,7 +9615,18 @@ function Figure:pie(values, opts)
   end
   local leader_widths
   local leader_width = 1
-  if type(opts.leader_width) == "table" then
+  if opts.leader_widths ~= nil then
+    if type(opts.leader_widths) ~= "table" or
+        #opts.leader_widths ~= #values_v then
+      fail("pie leader_widths must have one entry per slice")
+    end
+    leader_widths = {}
+    for index = 1, #values_v do
+      leader_widths[index] = util.check_number(opts.leader_widths[index],
+        "pie leader_widths[" .. index .. "]", 0)
+    end
+    leader_width = leader_widths[1]
+  elseif type(opts.leader_width) == "table" then
     if #opts.leader_width ~= #values_v then
       fail("pie leader_width array must have one entry per slice")
     end
@@ -9615,7 +9642,21 @@ function Figure:pie(values, opts)
   end
   local leader_styles
   local leader_linestyle = "solid"
-  if type(opts.leader_linestyle) == "table" then
+  if opts.leader_linestyles ~= nil then
+    if type(opts.leader_linestyles) ~= "table" or
+        #opts.leader_linestyles ~= #values_v then
+      fail("pie leader_linestyles must have one entry per slice")
+    end
+    leader_styles = {}
+    for index = 1, #values_v do
+      local style = opts.leader_linestyles[index]
+      if style ~= "solid" and style ~= "dashed" and style ~= "dotted" then
+        fail("pie leader_linestyles must be solid, dashed, or dotted")
+      end
+      leader_styles[index] = style
+    end
+    leader_linestyle = leader_styles[1]
+  elseif type(opts.leader_linestyle) == "table" then
     if #opts.leader_linestyle ~= #values_v then
       fail("pie leader_linestyle array must have one entry per slice")
     end
@@ -9637,7 +9678,21 @@ function Figure:pie(values, opts)
   end
   local leader_capstyles
   local leader_capstyle = nil
-  if type(opts.leader_capstyle) == "table" then
+  if opts.leader_capstyles ~= nil then
+    if type(opts.leader_capstyles) ~= "table" or
+        #opts.leader_capstyles ~= #values_v then
+      fail("pie leader_capstyles must have one entry per slice")
+    end
+    leader_capstyles = {}
+    for index = 1, #values_v do
+      local style = opts.leader_capstyles[index]
+      if style ~= "round" and style ~= "butt" and style ~= "square" then
+        fail("pie leader_capstyles must be round, butt, or square")
+      end
+      leader_capstyles[index] = style
+    end
+    leader_capstyle = leader_capstyles[1]
+  elseif type(opts.leader_capstyle) == "table" then
     if #opts.leader_capstyle ~= #values_v then
       fail("pie leader_capstyle array must have one entry per slice")
     end
@@ -9671,7 +9726,18 @@ function Figure:pie(values, opts)
     end)
   local leader_alphas
   local leader_alpha = 1
-  if type(opts.leader_alpha) == "table" then
+  if opts.leader_alphas ~= nil then
+    if type(opts.leader_alphas) ~= "table" or
+        #opts.leader_alphas ~= #values_v then
+      fail("pie leader_alphas must have one entry per slice")
+    end
+    leader_alphas = {}
+    for index = 1, #values_v do
+      leader_alphas[index] = util.check_alpha(opts.leader_alphas[index],
+        "pie leader_alphas[" .. index .. "]")
+    end
+    leader_alpha = leader_alphas[1]
+  elseif type(opts.leader_alpha) == "table" then
     if #opts.leader_alpha ~= #values_v then
       fail("pie leader_alpha array must have one entry per slice")
     end

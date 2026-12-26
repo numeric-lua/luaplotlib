@@ -90,13 +90,13 @@ fig:pie({ 34, 26, 22, 18 }, {
   haloalphas = { 0.5, 0.65, 0.8, 0.9 },
   labelhaloalphas = { 0.5, 0.65, 0.75, 0.85 },
   pcthaloalphas = { 0.5, 0.6, 0.7, 0.8 },
-  leader_color = { "#1f2937", "#7c2d12", "#14532d", "#581c87" },
-  leader_width = { 1, 2, 1.5, 2.5 },
-  leader_linestyle = { "solid", "dashed", "dotted", "solid" },
-  leader_capstyle = { "round", "butt", "square", "round" },
+  leader_colors = { "#1f2937", "#7c2d12", "#14532d", "#581c87" },
+  leader_widths = { 1, 2, 1.5, 2.5 },
+  leader_linestyles = { "solid", "dashed", "dotted", "solid" },
+  leader_capstyles = { "round", "butt", "square", "round" },
   leader_linejoin = "miter",
   leader_linejoins = { "round", "bevel", "round", "bevel" },
-  leader_alpha = { 0.5, 0.75, 0.6, 1 },
+  leader_alphas = { 0.5, 0.75, 0.6, 1 },
 })
 fig:title("Effort by phase")
 

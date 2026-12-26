@@ -255,12 +255,17 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labeldistance` | number or one value per slice in [0.01, 2] | `1.08` |
 | `pctdistance` | number or one value per slice in [0.01, 2] | `0.64` |
 | `leader_color` | color string or one per slice | `#777777` |
+| `leader_colors` | one leader color per slice | `leader_color` |
 | `leader_width` | number ≥ 0 or one per slice | `1` |
+| `leader_widths` | one leader width per slice | `leader_width` |
 | `leader_linestyle` | style or one per slice | `"solid"` |
+| `leader_linestyles` | one leader style per slice | `leader_linestyle` |
 | `leader_capstyle` | `"round"`, `"butt"`, or `"square"` or one per slice | SVG default |
+| `leader_capstyles` | one leader cap per slice | `leader_capstyle` |
 | `leader_linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `leader_linejoins` | one leader line join per slice | `leader_linejoin` |
 | `leader_alpha` | number or one per slice in [0, 1] | `1` |
+| `leader_alphas` | one leader opacity per slice | `leader_alpha` |
 | `leader_visible` | boolean or one per slice | `true` |
 | `rotatelabels` | boolean | `false` |
 | `autopct` | `false`, `true`, or a format string | `false` |

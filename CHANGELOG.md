@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:pie` accepts plural `leader_colors`, `leader_widths`,
+  `leader_linestyles`, `leader_capstyles`, and `leader_alphas` arrays.
 - `fig:polar_heatmap` accepts `edgecolor`, `linewidth`, `edgealpha`,
   `linestyle`, and `linejoin` for cell outlines.
 - `fig:imshow` accepts `edgecolor`, `linewidth`, `edgealpha`, `linestyle`, and
