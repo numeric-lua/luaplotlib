@@ -1025,11 +1025,29 @@ local function render_image(series, map_x, map_y, buf)
       series.origin or "upper", util.fmt(ext[1]), util.fmt(ext[2]),
       util.fmt(ext[3]), util.fmt(ext[4]))
   end
-  local alpha = series.style.alpha or 1
+  local style = series.style
+  local alpha = style.alpha or 1
   local opacity = ""
   if alpha < 1 then
     metadata = metadata .. string.format(' data-alpha="%s"', util.fmt(alpha))
     opacity = string.format(' fill-opacity="%s"', util.fmt(alpha))
+  end
+  local cell_edge = ""
+  if style.edgecolor ~= nil then
+    local edge_opacity = (style.edgealpha or 1) < 1 and
+      string.format(' stroke-opacity="%s"',
+        util.fmt(style.edgealpha)) or ""
+    local cell_dash = ""
+    if style.linestyle == "dashed" then
+      cell_dash = ' stroke-dasharray="6 4"'
+    elseif style.linestyle == "dotted" then
+      cell_dash = ' stroke-dasharray="2 3"'
+    end
+    local cell_join = style.linejoin ~= nil and style.linejoin ~= "miter" and
+      string.format(' stroke-linejoin="%s"', style.linejoin) or ""
+    cell_edge = string.format(
+      ' stroke="%s" stroke-width="%s"%s%s%s', style.edgecolor,
+      util.fmt(style.linewidth or 1), edge_opacity, cell_dash, cell_join)
   end
   if extent == nil and lower then
     extent = { 0, series.cols, 0, series.rows }
@@ -1067,9 +1085,10 @@ local function render_image(series, map_x, map_y, buf)
         cell_metadata = string.format(' data-row="%d" data-col="%d"', row, col)
       end
       buf[#buf + 1] = string.format(
-        '   <rect class="heatmap-cell" x="%s" y="%s" width="%s" height="%s" fill="%s"%s%s/>',
+        '   <rect class="heatmap-cell" x="%s" y="%s" width="%s" height="%s" fill="%s"%s%s%s/>',
         util.fmt(left), util.fmt(top), util.fmt(math.abs(x1 - x0)),
-        util.fmt(math.abs(y1 - y0)), color, cell_metadata, opacity)
+        util.fmt(math.abs(y1 - y0)), color, cell_metadata, opacity,
+        cell_edge)
     end
   end
   buf[#buf + 1] = '  </g>'

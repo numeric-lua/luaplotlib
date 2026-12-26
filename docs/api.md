@@ -1475,6 +1475,11 @@ the color range; `colorbar` defaults to true. Values must be finite.
 | `colorbar_ticks` | integer in [2, 10] | `3` when a title/explicit mode uses the extended bar |
 | `colorbar_tick_values` | increasing numeric table within `vmin`/`vmax` | uniform ticks |
 | `alpha` | number in [0, 1] | `1` |
+| `edgecolor` | color string | no outline |
+| `linewidth` | number ≥ 0 | `1` |
+| `edgealpha` | number in [0, 1] | `1` |
+| `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `extent` | `{ left, right, bottom, top }` | `{0, cols, 0, rows}` |
 | `origin` | `"upper"` or `"lower"` | `"upper"` |
 

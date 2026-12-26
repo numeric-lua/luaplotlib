@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:imshow` accepts `edgecolor`, `linewidth`, `edgealpha`, `linestyle`, and
+  `linejoin` for cell outlines.
 - `fig:hist2d` and `fig:hexbin` accept `linecap`, `linealpha`, and
   `linestyle` for cell outlines.
 - `fig:scatter` and `fig:polar_scatter` accept

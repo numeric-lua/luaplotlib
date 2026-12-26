@@ -1007,6 +1007,11 @@ local IMAGE_OPTIONS = {
   label = true,
   extent = true,
   origin = true,
+  edgecolor = true,
+  linewidth = true,
+  edgealpha = true,
+  linestyle = true,
+  linejoin = true,
 }
 
 local CONTOUR_OPTIONS = {
@@ -10495,6 +10500,28 @@ function Figure:imshow(values, opts)
   if opts.alpha ~= nil then
     alpha = util.check_alpha(opts.alpha, "imshow alpha")
   end
+  local edgecolor
+  if opts.edgecolor ~= nil then
+    edgecolor = util.check_color(opts.edgecolor, "imshow edgecolor")
+  end
+  local linewidth = 1
+  if opts.linewidth ~= nil then
+    linewidth = util.check_number(opts.linewidth, "imshow linewidth", 0)
+  end
+  local edgealpha = 1
+  if opts.edgealpha ~= nil then
+    edgealpha = util.check_alpha(opts.edgealpha, "imshow edgealpha")
+  end
+  local linestyle = opts.linestyle or "solid"
+  if linestyle ~= "solid" and linestyle ~= "dashed" and
+      linestyle ~= "dotted" then
+    fail("imshow linestyle must be solid, dashed, or dotted")
+  end
+  local linejoin = opts.linejoin or "miter"
+  if linejoin ~= "miter" and linejoin ~= "round" and
+      linejoin ~= "bevel" then
+    fail("imshow linejoin must be miter, round, or bevel")
+  end
   self._colorbar = colorbar
   self._series[#self._series + 1] = {
     kind = "image", values = matrix, rows = rows, cols = cols,
@@ -10502,7 +10529,9 @@ function Figure:imshow(values, opts)
     colorbar_label = colorbar_label,
     colorbar_ticks = colorbar_ticks,
     colorbar_tick_values = colorbar_tick_values,
-    style = { color = "#000000", label = opts.label, alpha = alpha },
+    style = { color = "#000000", label = opts.label, alpha = alpha,
+      edgecolor = edgecolor, linewidth = linewidth, edgealpha = edgealpha,
+      linestyle = linestyle, linejoin = linejoin },
   }
   return self
 end

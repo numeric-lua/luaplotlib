@@ -1438,6 +1438,8 @@ grep -q 'class="colorbar-title-background"[^>]*stroke="#94a3b8" stroke-width="1.
   fail "$IMSHOW should outline its colorbar title background"
 grep -q 'class="colorbar-title-background"[^>]*stroke-dasharray="2 3"' "$IMSHOW" ||
   fail "$IMSHOW should dot its colorbar title background"
+grep -q 'class="heatmap-cell"[^>]*stroke="#334155" stroke-width="1.2" stroke-opacity="0.5" stroke-dasharray="2 3" stroke-linejoin="round"' "$IMSHOW" ||
+  fail "$IMSHOW should style its heatmap cell outlines"
 grep -q 'class="colorbar-title-background"[^>]*stroke-linecap="square"' "$IMSHOW" ||
   fail "$IMSHOW should cap its colorbar title background"
 grep -q 'class="colorbar-label-background"[^>]*stroke-linecap="round"' "$IMSHOW" ||

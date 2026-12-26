@@ -404,6 +404,7 @@ local test_files = {
   "test_box_violin_mean_edge_widths.lua",
   "test_scatter_fill_edge_alphas.lua",
   "test_hist2d_hexbin_line_styles.lua",
+  "test_imshow_cell_outline_styles.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

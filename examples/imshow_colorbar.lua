@@ -39,6 +39,8 @@ fig:imshow(matrix, {
   colorbar_label = "response",
   colorbar_tick_values = { 0, 0.25, 0.5, 0.75, 1 },
   alpha = 0.8,
+  edgecolor = "#334155", linewidth = 1.2, edgealpha = 0.5,
+  linestyle = "dotted", linejoin = "round",
 })
 fig:colorbar_style({
   width = 22, ticksize = 12, tickcolor = "#7c2d12",
