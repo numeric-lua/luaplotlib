@@ -341,7 +341,8 @@ finite. `marker` selects circle (the default), square, triangle, diamond, cross,
 or x. `size` (or its `markersize`/`s` aliases) is a marker radius in SVG user
 units and may be a single number or an array with one radius per point. `color`
 may be a single color or an array with one fill color per point; `alpha`,
-`fillalpha`, `fillalphas`, `edgealpha`, `edgealphas`, `edgecolor`, `edgejoin`,
+`fillalpha`, `fillalphas`, `edgealpha`, `edgealphas`, `edgecolor`, `edgecolors`,
+`colors`, `linewidths`, `edgejoin`,
 `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`, `edgelinestyles`,
 `markers`, `markerangles`, `markersizes`, and `linewidth` behave like Cartesian
 `scatter`. Sizes and color
@@ -925,6 +926,7 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | Option | Type | Default |
 | --- | --- | --- |
 | `color` | color string | next palette color |
+| `colors` | one fill color per point | `color` |
 | `label` | string | no legend entry |
 | `marker` | marker name, or array of marker names | `"circle"` |
 | `markers` | one marker name per point | `marker` |
@@ -940,6 +942,7 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | `edgealpha` | number in [0, 1] | `alpha` |
 | `edgealphas` | one outline opacity per point | `edgealpha` |
 | `edgecolor` | color string or per-point color array | no outline |
+| `edgecolors` | one outline color per point | `edgecolor` |
 | `edgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `edgejoins` | one outline join per point | `edgejoin` |
 | `edgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
@@ -947,6 +950,7 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | `edgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `edgelinestyles` | one outline style per point | `edgelinestyle` |
 | `linewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
+| `linewidths` | one outline width per point | `linewidth` |
 | `c` | numeric array matching the points | unset |
 | `vmin` / `vmax` | finite numbers with `vmax > vmin` | `c` minimum / maximum |
 | `colorbar` | boolean | `true` when `c` is set |

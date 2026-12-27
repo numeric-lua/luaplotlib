@@ -72,9 +72,9 @@ fig:scatter(x, y, {
   colorbar = true,
   colorbar_label = "phase signal",
   colorbar_ticks = 5,
-  edgecolor = edges, edgejoin = "round", edgecap = "round",
+  edgecolors = edges, edgejoin = "round", edgecap = "round",
   edgelinestyle = "dashed",
-  linewidth = widths,
+  linewidths = widths,
 })
 fig:title("luaplotlib: numeric scatter colors", {
   backgroundcolor = "#f8fafc", backgroundalpha = 0.9,

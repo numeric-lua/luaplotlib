@@ -78,6 +78,7 @@ local POLAR_LINE_OPTIONS = {
 
 local POLAR_SCATTER_OPTIONS = {
   color = true,
+  colors = true,
   label = true,
   size = true,
   s = true,
@@ -89,6 +90,7 @@ local POLAR_SCATTER_OPTIONS = {
   fillalpha = true,
   fillalphas = true,
   edgecolor = true,
+  edgecolors = true,
   edgejoin = true,
   edgejoins = true,
   edgecap = true,
@@ -96,6 +98,7 @@ local POLAR_SCATTER_OPTIONS = {
   edgelinestyle = true,
   edgelinestyles = true,
   linewidth = true,
+  linewidths = true,
   marker = true,
   markerangle = true,
   markerangles = true,
@@ -388,6 +391,7 @@ local POLAR_CONTOUR_OPTIONS = {
 
 local SCATTER_OPTIONS = {
   color = true,
+  colors = true,
   label = true,
   size = true,
   s = true,
@@ -399,6 +403,7 @@ local SCATTER_OPTIONS = {
   fillalpha = true,
   fillalphas = true,
   edgecolor = true,
+  edgecolors = true,
   edgejoin = true,
   edgejoins = true,
   edgecap = true,
@@ -406,6 +411,7 @@ local SCATTER_OPTIONS = {
   edgelinestyle = true,
   edgelinestyles = true,
   linewidth = true,
+  linewidths = true,
   marker = true,
   markerangle = true,
   markerangles = true,
@@ -3055,7 +3061,17 @@ function Figure:polar_scatter(theta, r, opts)
   end
   local point_linewidths
   local linewidth = 1
-  if type(opts.linewidth) == "table" then
+  if opts.linewidths ~= nil then
+    if type(opts.linewidths) ~= "table" or #opts.linewidths ~= #tv then
+      fail("polar scatter linewidths must match the number of points")
+    end
+    point_linewidths = {}
+    for index = 1, #tv do
+      point_linewidths[index] = util.check_number(opts.linewidths[index],
+        "polar scatter linewidths[" .. index .. "]", 0)
+    end
+    linewidth = point_linewidths[1] or 1
+  elseif type(opts.linewidth) == "table" then
     if #opts.linewidth ~= #tv then
       fail("polar scatter linewidth array must match the number of points")
     end
@@ -3071,7 +3087,19 @@ function Figure:polar_scatter(theta, r, opts)
 
   local point_colors
   local style_opts = opts
-  if type(opts.color) == "table" then
+  if opts.colors ~= nil then
+    if type(opts.colors) ~= "table" or #opts.colors ~= #tv then
+      fail("polar scatter colors must match the number of points")
+    end
+    point_colors = {}
+    for index = 1, #tv do
+      point_colors[index] = util.check_color(opts.colors[index],
+        "polar scatter colors[" .. index .. "]")
+    end
+    style_opts = {}
+    for key, value in pairs(opts) do style_opts[key] = value end
+    style_opts.color = point_colors[1]
+  elseif type(opts.color) == "table" then
     if #opts.color ~= #tv then
       fail("polar scatter color array must match the number of points")
     end
@@ -3086,7 +3114,21 @@ function Figure:polar_scatter(theta, r, opts)
   end
 
   local point_edgecolors
-  if type(opts.edgecolor) == "table" then
+  if opts.edgecolors ~= nil then
+    if type(opts.edgecolors) ~= "table" or #opts.edgecolors ~= #tv then
+      fail("polar scatter edgecolors must match the number of points")
+    end
+    point_edgecolors = {}
+    for index = 1, #tv do
+      point_edgecolors[index] = util.check_color(opts.edgecolors[index],
+        "polar scatter edgecolors[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.edgecolor = point_edgecolors[1]
+  elseif type(opts.edgecolor) == "table" then
     if #opts.edgecolor ~= #tv then
       fail("polar scatter edgecolor array must match the number of points")
     end
@@ -5339,7 +5381,17 @@ function Figure:scatter(x, y, opts)
   end
   local point_linewidths
   local linewidth = 1
-  if type(opts.linewidth) == "table" then
+  if opts.linewidths ~= nil then
+    if type(opts.linewidths) ~= "table" or #opts.linewidths ~= #xv then
+      fail("scatter linewidths must match the number of points")
+    end
+    point_linewidths = {}
+    for index = 1, #xv do
+      point_linewidths[index] = util.check_number(opts.linewidths[index],
+        "scatter linewidths[" .. index .. "]", 0)
+    end
+    linewidth = point_linewidths[1] or 1
+  elseif type(opts.linewidth) == "table" then
     if #opts.linewidth ~= #xv then
       fail("scatter linewidth array must match the number of points")
     end
@@ -5361,7 +5413,22 @@ function Figure:scatter(x, y, opts)
     opts.colorbar ~= nil or opts.colorbar_label ~= nil or
     opts.colorbar_ticks ~= nil or opts.colorbar_tick_values ~= nil
 
-  if opts.c ~= nil then
+  if opts.colors ~= nil then
+    if opts.c ~= nil then
+      fail("scatter colors and c cannot both be set")
+    end
+    if type(opts.colors) ~= "table" or #opts.colors ~= #xv then
+      fail("scatter colors must match the number of points")
+    end
+    point_colors = {}
+    for index = 1, #xv do
+      point_colors[index] = util.check_color(opts.colors[index],
+        "scatter colors[" .. index .. "]")
+    end
+    style_opts = {}
+    for key, value in pairs(opts) do style_opts[key] = value end
+    style_opts.color = point_colors[1]
+  elseif opts.c ~= nil then
     if opts.color ~= nil then
       fail("scatter color and c cannot both be set")
     end
@@ -5407,7 +5474,21 @@ function Figure:scatter(x, y, opts)
     style_opts.color = point_colors[1]
   end
   local point_edgecolors
-  if type(opts.edgecolor) == "table" then
+  if opts.edgecolors ~= nil then
+    if type(opts.edgecolors) ~= "table" or #opts.edgecolors ~= #xv then
+      fail("scatter edgecolors must match the number of points")
+    end
+    point_edgecolors = {}
+    for index = 1, #xv do
+      point_edgecolors[index] = util.check_color(opts.edgecolors[index],
+        "scatter edgecolors[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.edgecolor = point_edgecolors[1]
+  elseif type(opts.edgecolor) == "table" then
     if #opts.edgecolor ~= #xv then
       fail("scatter edgecolor array must match the number of points")
     end
