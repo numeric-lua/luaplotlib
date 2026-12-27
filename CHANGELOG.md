@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:boxplot` accepts `medianlinecap`/`medianlinecaps`,
+  `meanlinecaps`, and `medianwidths`/`whiskerwidths`/`capwidths` arrays.
 - `fig:polar` accepts `linecap`/`linejoin`, `markersizes`, and `size`/`s`
   marker-size aliases.
 - `fig:scatter` and `fig:polar_scatter` accept plural `colors`,

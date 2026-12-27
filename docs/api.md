@@ -1594,14 +1594,19 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `meanlinealphas` | one mean-line opacity per sample | `meanlinealpha` |
 | `meanlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `meanlinecaps` | one cap per sample | `meanlinecap` |
+| `medianlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `medianlinecaps` | one cap per sample | `medianlinecap` |
 | `boxlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `boxlinejoins` | one box join per sample | `boxlinejoin` |
 | `whiskerlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `whiskerlinecaps` | one whisker cap per sample | `whiskerlinecap` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"`, or one per sample | `"butt"` |
 | `medianwidth` | number ≥ 0 or one per sample | `2` |
+| `medianwidths` | one median width per sample | `medianwidth` |
 | `whiskerwidth` | number ≥ 0 or one per sample | body width |
+| `whiskerwidths` | one whisker width per sample | `whiskerwidth` |
 | `capwidth` | number ≥ 0 or one per sample | body width |
+| `capwidths` | one cap width per sample | `capwidth` |
 | `meanmarker` | marker name or one per sample | `"circle"` |
 | `meancolor` | color string or per-sample array | box edge |
 | `meancolors` | one mean-marker fill per sample | `meancolor` |

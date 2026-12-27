@@ -1219,14 +1219,20 @@ local BOX_OPTIONS = {
   meanlinealpha = true,
   meanlinealphas = true,
   meanlinecap = true,
+  meanlinecaps = true,
+  medianlinecap = true,
+  medianlinecaps = true,
   boxlinejoin = true,
   boxlinejoins = true,
   whiskerlinecap = true,
   whiskerlinecaps = true,
   capstyle = true,
   medianwidth = true,
+  medianwidths = true,
   whiskerwidth = true,
+  whiskerwidths = true,
   capwidth = true,
+  capwidths = true,
   meanmarker = true,
   meansize = true,
   meanmarkeredgecolor = true,
@@ -11708,8 +11714,17 @@ function Figure:boxplot(values, opts)
     whisker_linecap = box_cap_checker(opts.whiskerlinecap,
       "boxplot whiskerlinecap")
   end
-  local meanlinecap = opts.meanlinecap or "butt"
-  meanlinecap = box_cap_checker(meanlinecap, "boxplot meanlinecap")
+  local meanlinecaps, meanlinecap = box_meanline_array(opts.meanlinecaps,
+    "boxplot meanlinecaps", "butt", box_cap_checker)
+  if opts.meanlinecap ~= nil then
+    meanlinecap = box_cap_checker(opts.meanlinecap, "boxplot meanlinecap")
+  end
+  local medianlinecaps, medianlinecap = box_meanline_array(
+    opts.medianlinecaps, "boxplot medianlinecaps", "butt", box_cap_checker)
+  if opts.medianlinecap ~= nil then
+    medianlinecap = box_cap_checker(opts.medianlinecap,
+      "boxplot medianlinecap")
+  end
   local capstyles
   local capstyle
   if type(opts.capstyle) == "table" then
@@ -11768,12 +11783,30 @@ function Figure:boxplot(values, opts)
     "boxplot caplinestyles", nil, box_style_checker)
   local boxalphas = optional_per_sample(opts.boxalphas,
     "boxplot boxalphas", nil, util.check_alpha)
-  local medianwidths, medianwidth = optional_per_sample(opts.medianwidth,
-    "boxplot medianwidth", 2, width_checker)
-  local whiskerwidths, whiskerwidth = optional_per_sample(opts.whiskerwidth,
-    "boxplot whiskerwidth", nil, width_checker)
-  local capwidths, capwidth = optional_per_sample(opts.capwidth,
-    "boxplot capwidth", nil, width_checker)
+  local medianwidths, medianwidth
+  if opts.medianwidths ~= nil then
+    medianwidths, medianwidth = optional_per_sample(opts.medianwidths,
+      "boxplot medianwidths", 2, width_checker)
+  else
+    medianwidths, medianwidth = optional_per_sample(opts.medianwidth,
+      "boxplot medianwidth", 2, width_checker)
+  end
+  local whiskerwidths, whiskerwidth
+  if opts.whiskerwidths ~= nil then
+    whiskerwidths, whiskerwidth = optional_per_sample(opts.whiskerwidths,
+      "boxplot whiskerwidths", nil, width_checker)
+  else
+    whiskerwidths, whiskerwidth = optional_per_sample(opts.whiskerwidth,
+      "boxplot whiskerwidth", nil, width_checker)
+  end
+  local capwidths, capwidth
+  if opts.capwidths ~= nil then
+    capwidths, capwidth = optional_per_sample(opts.capwidths,
+      "boxplot capwidths", nil, width_checker)
+  else
+    capwidths, capwidth = optional_per_sample(opts.capwidth,
+      "boxplot capwidth", nil, width_checker)
+  end
   local meanmarkers, meanmarker = optional_per_sample(opts.meanmarker,
     "boxplot meanmarker", "circle", checked_marker)
   local meansizes, meansize = optional_per_sample(opts.meansize,
@@ -12066,7 +12099,9 @@ function Figure:boxplot(values, opts)
           meanlinewidth,
         meanlinealpha = meanline_alphas and meanline_alphas[index] or
           meanlinealpha,
-        meanlinecap = meanlinecap,
+        meanlinecap = meanlinecaps and meanlinecaps[index] or meanlinecap,
+        medianlinecap = medianlinecaps and medianlinecaps[index] or
+          medianlinecap,
         boxlinejoin = box_linejoins and box_linejoins[index] or
           box_linejoin,
         whiskerlinecap = whisker_linecaps and whisker_linecaps[index] or

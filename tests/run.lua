@@ -417,6 +417,7 @@ local test_files = {
   "test_scatter_plural_marker_aliases.lua",
   "test_scatter_plural_color_width_aliases.lua",
   "test_polar_line_caps_sizes_aliases.lua",
+  "test_boxplot_caps_width_arrays.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

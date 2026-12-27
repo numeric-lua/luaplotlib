@@ -1381,6 +1381,8 @@ grep -q 'class="box box-notch"[^>]*stroke-linejoin="bevel"' "$BOX_H" ||
   fail "$BOX_H should vary box outline joins"
 grep -q 'class="box-mean-line"[^>]*stroke-linecap="round"' "$BOX_H" ||
   fail "$BOX_H should round box mean-line caps"
+grep -q 'class="box-median"[^>]*stroke-linecap="square"' "$BOX_H" ||
+  fail "$BOX_H should cap box median lines"
 BOX_MEAN_CAPS=examples/output/boxplot-mean-caps.svg
 grep -q 'class="box-mean-marker"[^>]*stroke-linecap="round"' "$BOX_MEAN_CAPS" ||
   fail "$BOX_MEAN_CAPS should cap first mean marker"

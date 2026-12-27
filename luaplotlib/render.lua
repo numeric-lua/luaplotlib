@@ -3548,6 +3548,10 @@ local function render_box(series, map_x, map_y, buf)
   local median_dash = line_dash("medianlinestyle")
   local whisker_dash = line_dash("whiskerlinestyle")
   local cap_dash = line_dash("caplinestyle")
+  local median_cap_style = series.style.medianlinecap
+  local median_cap = median_cap_style ~= nil and
+    median_cap_style ~= "butt" and
+    string.format(' stroke-linecap="%s"', median_cap_style) or ""
   local box_join_style = series.style.boxlinejoin
   local box_join = box_join_style ~= nil and box_join_style ~= "miter" and
     string.format(' stroke-linejoin="%s"', box_join_style) or ""
@@ -3663,10 +3667,10 @@ local function render_box(series, map_x, map_y, buf)
   if horizontal then
     if series.showmedians ~= false then
       buf[#buf + 1] = string.format(
-        '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
+        '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
         util.fmt(median_screen), util.fmt(math.min(position_a, position_b)),
         util.fmt(median_screen), util.fmt(math.max(position_a, position_b)),
-        median_color, util.fmt(median_width), median_dash)
+        median_color, util.fmt(median_width), median_dash, median_cap)
     end
     if series.showwhiskers ~= false then
       buf[#buf + 1] = string.format(
@@ -3693,10 +3697,10 @@ local function render_box(series, map_x, map_y, buf)
   else
     if series.showmedians ~= false then
       buf[#buf + 1] = string.format(
-        '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s/>',
+        '   <line class="box-median" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s/>',
         util.fmt(math.min(position_a, position_b)), util.fmt(median_screen),
         util.fmt(math.max(position_a, position_b)), util.fmt(median_screen),
-        median_color, util.fmt(median_width), median_dash)
+        median_color, util.fmt(median_width), median_dash, median_cap)
     end
     if series.showwhiskers ~= false then
       buf[#buf + 1] = string.format(
