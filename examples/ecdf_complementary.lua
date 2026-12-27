@@ -32,12 +32,14 @@ for index = 1, 140 do
 end
 
 local ecdf_markers, ecdf_sizes, ecdf_edges = {}, {}, {}
+local ecdf_faces = {}
 local ecdf_widths, ecdf_angles = {}, {}
 local ecdf_edge_alphas, ecdf_fill_alphas = {}, {}
 for index = 1, #values do
   ecdf_markers[index] = index % 2 == 0 and "square" or "circle"
   ecdf_sizes[index] = 2 + (index % 2)
   ecdf_edges[index] = index % 2 == 0 and "#7c2d12" or "#991b1b"
+  ecdf_faces[index] = index % 2 == 0 and "#fef3c7" or "#ffffff"
   ecdf_widths[index] = 1 + (index % 2)
   ecdf_angles[index] = (index % 2) * 15
   ecdf_edge_alphas[index] = index % 2 == 0 and 0.9 or 0.5
@@ -53,9 +55,9 @@ fig:ecdf(values, {
   linealpha = 0.5,
   markeredgejoin = "round", markeredgecap = "round",
   markeredgelinestyle = "dashed",
-  markers = ecdf_markers, markersizes = ecdf_sizes,
-  markerfacecolor = "#ffffff", markeredgecolors = ecdf_edges,
-  markeredgewidths = ecdf_widths, markerangles = ecdf_angles,
+  markers = ecdf_markers, markersize = ecdf_sizes,
+  markerfacecolors = ecdf_faces, markeredgecolor = ecdf_edges,
+  markeredgewidth = ecdf_widths, markerangles = ecdf_angles,
   markeredgealpha = 0.8, markeredgealphas = ecdf_edge_alphas,
   markerfillalpha = 0.85, markerfillalphas = ecdf_fill_alphas,
 })

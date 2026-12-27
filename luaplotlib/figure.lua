@@ -629,6 +629,7 @@ local ECDF_OPTIONS = {
   marker = true,
   markersize = true,
   markerfacecolor = true,
+  markerfacecolors = true,
   markeredgecolor = true,
   markeredgewidth = true,
   markers = true,
@@ -5755,7 +5756,17 @@ function Figure:ecdf(values, opts)
   end
   style.marker = checked_marker(opts.marker, "ecdf")
   style.markersize = 4
-  if opts.markersize ~= nil then
+  if type(opts.markersize) == "table" then
+    if #opts.markersize ~= count then
+      fail("ecdf markersize must match the number of points")
+    end
+    style.markersizes = {}
+    for index = 1, count do
+      style.markersizes[index] = util.check_number(opts.markersize[index],
+        "ecdf markersize[" .. index .. "]", 0.1)
+    end
+    style.markersize = style.markersizes[1]
+  elseif opts.markersize ~= nil then
     style.markersize = util.check_number(opts.markersize,
       "ecdf markersize", 0.1)
   end
@@ -5774,6 +5785,67 @@ function Figure:ecdf(values, opts)
       style.markersizes[index] = util.check_number(opts.markersizes[index],
         "ecdf markersizes[" .. index .. "]", 0.1)
     end
+  end
+  if opts.markerfacecolors ~= nil then
+    if type(opts.markerfacecolors) ~= "table" or
+        #opts.markerfacecolors ~= count then
+      fail("ecdf markerfacecolors must match the number of points")
+    end
+    style.markerfacecolors = {}
+    for index = 1, count do
+      style.markerfacecolors[index] = util.check_color(
+        opts.markerfacecolors[index],
+        "ecdf markerfacecolors[" .. index .. "]")
+    end
+  elseif type(opts.markerfacecolor) == "table" then
+    if #opts.markerfacecolor ~= count then
+      fail("ecdf markerfacecolor must match the number of points")
+    end
+    style.markerfacecolors = {}
+    for index = 1, count do
+      style.markerfacecolors[index] = util.check_color(
+        opts.markerfacecolor[index],
+        "ecdf markerfacecolor[" .. index .. "]")
+    end
+    style.markerfacecolor = style.markerfacecolors[1]
+  elseif opts.markerfacecolor ~= nil then
+    style.markerfacecolor = util.check_color(opts.markerfacecolor,
+      "ecdf markerfacecolor")
+  end
+  if type(opts.markeredgecolor) == "table" then
+    if #opts.markeredgecolor ~= count then
+      fail("ecdf markeredgecolor must match the number of points")
+    end
+    style.markeredgecolors = {}
+    for index = 1, count do
+      style.markeredgecolors[index] = util.check_color(
+        opts.markeredgecolor[index],
+        "ecdf markeredgecolor[" .. index .. "]")
+    end
+    style.markeredgecolor = style.markeredgecolors[1]
+  elseif opts.markeredgecolor ~= nil then
+    style.markeredgecolor = util.check_color(opts.markeredgecolor,
+      "ecdf markeredgecolor")
+  end
+  if type(opts.markeredgewidth) == "table" then
+    if #opts.markeredgewidth ~= count then
+      fail("ecdf markeredgewidth must match the number of points")
+    end
+    style.markeredgewidths = {}
+    for index = 1, count do
+      style.markeredgewidths[index] = util.check_number(
+        opts.markeredgewidth[index],
+        "ecdf markeredgewidth[" .. index .. "]", 0)
+    end
+    style.markeredgewidth = style.markeredgewidths[1]
+  elseif opts.markeredgewidth ~= nil then
+    style.markeredgewidth = util.check_number(opts.markeredgewidth,
+      "ecdf markeredgewidth", 0)
+  end
+  local markeredgejoin
+  if opts.markeredgejoin ~= nil then
+    markeredgejoin = checked_marker_join(opts.markeredgejoin, "ecdf",
+      "markeredgejoin")
   end
   if opts.markeredgecolors ~= nil then
     if type(opts.markeredgecolors) ~= "table" or
@@ -5854,7 +5926,24 @@ function Figure:ecdf(values, opts)
     "ecdf", "markeredgecaps")
   local markeredgelinestyles = checked_marker_linestyles(
     opts.markeredgelinestyles, count, "ecdf", "markeredgelinestyles")
-  checked_marker_style(opts, "ecdf", style)
+  local ecdf_marker_opts = opts
+  if type(opts.markerfacecolor) == "table" or
+      type(opts.markeredgecolor) == "table" or
+      type(opts.markeredgewidth) == "table" then
+    ecdf_marker_opts = {}
+    for key, value in pairs(opts) do ecdf_marker_opts[key] = value end
+    if type(opts.markerfacecolor) == "table" then
+      ecdf_marker_opts.markerfacecolor = style.markerfacecolor
+    end
+    if type(opts.markeredgecolor) == "table" then
+      ecdf_marker_opts.markeredgecolor = style.markeredgecolor
+    end
+    if type(opts.markeredgewidth) == "table" then
+      ecdf_marker_opts.markeredgewidth = style.markeredgewidth
+    end
+  end
+  checked_marker_style(ecdf_marker_opts, "ecdf", style)
+  style.markeredgejoin = markeredgejoin
   style.markeredgejoins = markeredgejoins
   style.markeredgecap = markeredgecap
   style.markeredgecaps = markeredgecaps

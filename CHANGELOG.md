@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:ecdf` accepts `markerfacecolors` and per-point tables in
+  `markerfacecolor`, `markeredgecolor`, `markeredgewidth`, and `markersize`.
 - `fig:violinplot` accepts per-sample `medianlinecaps`,
   `quartilelinecaps`, `centerlinecaps`, `meanlinecaps`, `medianwidths`, and
   `quartilewidths`.

@@ -1654,6 +1654,8 @@ grep -q 'class="marker"[^>]*stroke-dasharray="6 4"' "$ECDF" ||
   fail "$ECDF should dash marker outlines"
 grep -q 'class="marker"[^>]*fill="#ffffff"' "$ECDF" ||
   fail "$ECDF markers should use a white face"
+grep -q 'class="marker"[^>]*fill="#fef3c7"' "$ECDF" ||
+  fail "$ECDF markers should vary face colors"
 grep -q 'class="marker"[^>]*stroke="#991b1b" stroke-width="2"' "$ECDF" ||
   fail "$ECDF markers should use a styled outline"
 grep -q 'class="marker"[^>]*stroke-opacity="0.5"' "$ECDF" ||

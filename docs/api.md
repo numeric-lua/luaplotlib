@@ -1263,10 +1263,14 @@ scenes export `ecdf` and `complementary` on the step series.
 | Option | Type | Default |
 | --- | --- | --- |
 | `marker` | marker name, `true`, or `false` | no markers |
-| `markersize` | number > 0 | `4` |
-| `markerfacecolor` | color string | curve color |
-| `markeredgecolor` | color string | no outline |
-| `markeredgewidth` | number ≥ 0 | `1` when an outline is present |
+| `markersize` | number > 0 or per-point array | `4` |
+| `markersizes` | one size per point | `markersize` |
+| `markerfacecolor` | color string or per-point array | curve color |
+| `markerfacecolors` | one face color per point | `markerfacecolor` |
+| `markeredgecolor` | color string or per-point array | no outline |
+| `markeredgecolors` | one outline color per point | `markeredgecolor` |
+| `markeredgewidth` | number ≥ 0 or per-point array | `1` when an outline is present |
+| `markeredgewidths` | one outline width per point | `markeredgewidth` |
 | `markeredgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `markeredgejoins` | per-point outline joins | `markeredgejoin` |
 | `markeredgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
