@@ -342,8 +342,9 @@ or x. `size` (or its `markersize`/`s` aliases) is a marker radius in SVG user
 units and may be a single number or an array with one radius per point. `color`
 may be a single color or an array with one fill color per point; `alpha`,
 `fillalpha`, `fillalphas`, `edgealpha`, `edgealphas`, `edgecolor`, `edgejoin`,
-`edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`, `edgelinestyles`, and
-`linewidth` behave like Cartesian `scatter`. Sizes and color
+`edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`, `edgelinestyles`,
+`markers`, `markerangles`, `markersizes`, and `linewidth` behave like Cartesian
+`scatter`. Sizes and color
 arrays must match the number of points. `degrees`/`theta_unit` are accepted as
 in `fig:polar`.
 
@@ -926,9 +927,12 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | `color` | color string | next palette color |
 | `label` | string | no legend entry |
 | `marker` | marker name, or array of marker names | `"circle"` |
+| `markers` | one marker name per point | `marker` |
 | `markerangle` | number or one angle per point, degrees | `0` |
+| `markerangles` | one angle per point, degrees | `markerangle` |
 | `size` | number > 0 or array of numbers | `4` |
 | `markersize` | number > 0 | alias/precedence after `size` |
+| `markersizes` | one marker radius per point | `markersize` |
 | `s` | number > 0 | additional size alias |
 | `alpha` | number or per-point array in [0, 1] | `1` |
 | `fillalpha` | number in [0, 1] | `alpha` |

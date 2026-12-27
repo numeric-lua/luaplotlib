@@ -56,6 +56,10 @@ grep -q 'class="marker"[^>]*stroke-opacity="0.6"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should style per-point marker edge alpha"
 grep -q 'class="point"[^>]*stroke-linecap="round"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should cap polar scatter outlines"
+grep -q 'rotate(45 ' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should rotate polar scatter markers"
+grep -q 'class="point"[^>]*r="3"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should vary polar scatter marker sizes"
 grep -q 'class="polar-line"[^>]*stroke-opacity="0.55"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should fade its line independently"
 grep -q '<polygon class="marker"' "$POLAR_BASIC" ||
@@ -2163,6 +2167,10 @@ scatter_rotations=$(grep -o 'class="marker-rotation"' "$SCATTER_COLORS" |
   wc -l | tr -d ' ')
 [ "$scatter_rotations" -gt 10 ] ||
   fail "$SCATTER_COLORS should rotate marker shapes"
+scatter_sizes=$(grep -o 'class="point"[^>]*r="[^"]*"' "$SCATTER_COLORS" |
+  sed -E 's/.*r="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
+[ "$scatter_sizes" -ge 2 ] ||
+  fail "$SCATTER_COLORS should vary marker sizes"
 grep -q 'class="colorbar scatter-colorbar"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS has no scatter colorbar"
 grep -q 'class="legend-frame"[^>]*rx="8"' "$SCATTER_COLORS" ||

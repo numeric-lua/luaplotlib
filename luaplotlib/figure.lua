@@ -82,6 +82,7 @@ local POLAR_SCATTER_OPTIONS = {
   size = true,
   s = true,
   markersize = true,
+  markersizes = true,
   alpha = true,
   edgealpha = true,
   edgealphas = true,
@@ -97,6 +98,8 @@ local POLAR_SCATTER_OPTIONS = {
   linewidth = true,
   marker = true,
   markerangle = true,
+  markerangles = true,
+  markers = true,
   degrees = true,
   theta_unit = true,
 }
@@ -389,6 +392,7 @@ local SCATTER_OPTIONS = {
   size = true,
   s = true,
   markersize = true,
+  markersizes = true,
   alpha = true,
   edgealpha = true,
   edgealphas = true,
@@ -404,6 +408,8 @@ local SCATTER_OPTIONS = {
   linewidth = true,
   marker = true,
   markerangle = true,
+  markerangles = true,
+  markers = true,
   c = true,
   vmin = true,
   vmax = true,
@@ -2991,25 +2997,46 @@ function Figure:polar_scatter(theta, r, opts)
 
   local radius = 4
   local radii
-  local radius_arg = opts.size
-  if radius_arg == nil then radius_arg = opts.markersize end
-  if radius_arg == nil then radius_arg = opts.s end
-  if type(radius_arg) == "table" then
-    if #radius_arg ~= #tv then
-      fail("polar scatter size array must match the number of points")
+  if opts.markersizes ~= nil then
+    if type(opts.markersizes) ~= "table" or #opts.markersizes ~= #tv then
+      fail("polar scatter markersizes must match the number of points")
     end
     radii = {}
-    for index = 1, #radius_arg do
-      radii[index] = util.check_number(radius_arg[index],
-        "polar scatter size", 0.1)
+    for index = 1, #tv do
+      radii[index] = util.check_number(opts.markersizes[index],
+        "polar scatter markersizes[" .. index .. "]", 0.1)
     end
-    radius = radii[1] or radius
-  elseif radius_arg ~= nil then
-    radius = util.check_number(radius_arg, "polar scatter size", 0.1)
+    radius = radii[1]
+  else
+    local radius_arg = opts.size
+    if radius_arg == nil then radius_arg = opts.markersize end
+    if radius_arg == nil then radius_arg = opts.s end
+    if type(radius_arg) == "table" then
+      if #radius_arg ~= #tv then
+        fail("polar scatter size array must match the number of points")
+      end
+      radii = {}
+      for index = 1, #radius_arg do
+        radii[index] = util.check_number(radius_arg[index],
+          "polar scatter size", 0.1)
+      end
+      radius = radii[1] or radius
+    elseif radius_arg ~= nil then
+      radius = util.check_number(radius_arg, "polar scatter size", 0.1)
+    end
   end
 
   local markerangles
-  if opts.markerangle ~= nil then
+  if opts.markerangles ~= nil then
+    if type(opts.markerangles) ~= "table" or #opts.markerangles ~= #tv then
+      fail("polar scatter markerangles must match the number of points")
+    end
+    markerangles = {}
+    for index = 1, #tv do
+      markerangles[index] = util.check_number(opts.markerangles[index],
+        "polar scatter markerangles[" .. index .. "]")
+    end
+  elseif opts.markerangle ~= nil then
     if type(opts.markerangle) == "table" then
       if #opts.markerangle ~= #tv then
         fail("polar scatter markerangle array must match the number of points")
@@ -3157,8 +3184,13 @@ function Figure:polar_scatter(theta, r, opts)
   local edgelinestyles = checked_marker_linestyles(opts.edgelinestyles, #tv,
     "polar scatter", "edgelinestyles")
   local style = checked_style(self, style_opts, "polar scatter")
-  local marker_list, marker = checked_markers(opts.marker, #tv,
-    "polar scatter")
+  local marker_list, marker
+  if opts.markers ~= nil then
+    marker_list, marker = checked_markers(opts.markers, #tv, "polar scatter")
+  else
+    marker_list, marker = checked_markers(opts.marker, #tv,
+      "polar scatter")
+  end
   style.marker = marker
   style.markers = marker_list
   style.radius = radius
@@ -5247,28 +5279,49 @@ function Figure:scatter(x, y, opts)
 
   local radius = 4
   local radii
-  local radius_arg = opts.size
-  if radius_arg == nil then
-    radius_arg = opts.markersize
-  end
-  if radius_arg == nil then
-    radius_arg = opts.s
-  end
-  if type(radius_arg) == "table" then
-    if #radius_arg ~= #xv then
-      fail("scatter size array must match the number of points")
+  if opts.markersizes ~= nil then
+    if type(opts.markersizes) ~= "table" or #opts.markersizes ~= #xv then
+      fail("scatter markersizes must match the number of points")
     end
     radii = {}
-    for i = 1, #radius_arg do
-      radii[i] = util.check_number(radius_arg[i], "scatter size", 0.1)
+    for i = 1, #xv do
+      radii[i] = util.check_number(opts.markersizes[i],
+        "scatter markersizes[" .. i .. "]", 0.1)
     end
-    radius = radii[1] or radius
-  elseif radius_arg ~= nil then
-    radius = util.check_number(radius_arg, "scatter size", 0.1)
+    radius = radii[1]
+  else
+    local radius_arg = opts.size
+    if radius_arg == nil then
+      radius_arg = opts.markersize
+    end
+    if radius_arg == nil then
+      radius_arg = opts.s
+    end
+    if type(radius_arg) == "table" then
+      if #radius_arg ~= #xv then
+        fail("scatter size array must match the number of points")
+      end
+      radii = {}
+      for i = 1, #radius_arg do
+        radii[i] = util.check_number(radius_arg[i], "scatter size", 0.1)
+      end
+      radius = radii[1] or radius
+    elseif radius_arg ~= nil then
+      radius = util.check_number(radius_arg, "scatter size", 0.1)
+    end
   end
 
   local markerangles
-  if opts.markerangle ~= nil then
+  if opts.markerangles ~= nil then
+    if type(opts.markerangles) ~= "table" or #opts.markerangles ~= #xv then
+      fail("scatter markerangles must match the number of points")
+    end
+    markerangles = {}
+    for index = 1, #xv do
+      markerangles[index] = util.check_number(opts.markerangles[index],
+        "scatter markerangles[" .. index .. "]")
+    end
+  elseif opts.markerangle ~= nil then
     if type(opts.markerangle) == "table" then
       if #opts.markerangle ~= #xv then
         fail("scatter markerangle array must match the number of points")
@@ -5451,7 +5504,12 @@ function Figure:scatter(x, y, opts)
   local edgelinestyles = checked_marker_linestyles(opts.edgelinestyles, #xv,
     "scatter", "edgelinestyles")
   local style = checked_style(self, style_opts, "scatter")
-  local marker_list, marker = checked_markers(opts.marker, #xv, "scatter")
+  local marker_list, marker
+  if opts.markers ~= nil then
+    marker_list, marker = checked_markers(opts.markers, #xv, "scatter")
+  else
+    marker_list, marker = checked_markers(opts.marker, #xv, "scatter")
+  end
   style.marker = marker
   style.markers = marker_list
   style.radius = radius

@@ -45,12 +45,18 @@ fig:polar(theta, radius, {
 })
 
 local mark_theta, mark_radius = {}, {}
+local mark_markers, mark_sizes, mark_angles = {}, {}, {}
 for i = 1, 8 do
   mark_theta[i] = (i - 1) * 2 * math.pi / 8
   mark_radius[i] = 3 + math.sin(4 * mark_theta[i])
+  mark_markers[i] = ({ "circle", "square", "diamond" })[(i - 1) % 3 + 1]
+  mark_sizes[i] = 3 + ((i - 1) % 3)
+  mark_angles[i] = ((i - 1) % 8) * 45
 end
 fig:polar_scatter(mark_theta, mark_radius, {
   color = "#d62728", size = 5, label = "samples",
+  markers = mark_markers, markersizes = mark_sizes,
+  markerangles = mark_angles,
   edgecolor = "#000000", edgecap = "round",
   fillalpha = 0.7, edgealpha = 0.5,
 })

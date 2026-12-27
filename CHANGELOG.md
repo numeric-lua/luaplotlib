@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:scatter` and `fig:polar_scatter` accept plural `markers`,
+  `markerangles`, and `markersizes` arrays.
 - `fig:ecdf` accepts `markerfacecolors` and per-point tables in
   `markerfacecolor`, `markeredgecolor`, `markeredgewidth`, and `markersize`.
 - `fig:violinplot` accepts per-sample `medianlinecaps`,

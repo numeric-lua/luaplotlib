@@ -414,6 +414,7 @@ local test_files = {
   "test_polar_errorbar_colorbar_scatter3_styles.lua",
   "test_violin_caps_width_arrays.lua",
   "test_ecdf_marker_scalar_and_plural_styles.lua",
+  "test_scatter_plural_marker_aliases.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
