@@ -192,6 +192,8 @@ local POLAR_ERRORBAR_OPTIONS = {
   label = true,
   linewidth = true,
   linestyle = true,
+  linecap = true,
+  linejoin = true,
   marker = true,
   markersize = true,
   markerfacecolor = true,
@@ -3688,6 +3690,14 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   if type(linestyle) ~= "string" or not LINESTYLES[linestyle] then
     fail("polar errorbar linestyle must be one of solid, dashed, dotted, or none")
   end
+  local linecap = opts.linecap or "round"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("polar errorbar linecap must be round, butt, or square")
+  end
+  local linejoin = opts.linejoin or "round"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail("polar errorbar linejoin must be miter, round, or bevel")
+  end
   local marker = checked_marker(opts.marker == nil and "circle" or opts.marker,
     "polar errorbar")
   local markersizes
@@ -4006,6 +4016,8 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   style.caplinewidths = caplinewidths
   style.caplinealpha = caplinealpha
   style.caplinealphas = caplinealphas
+  style.linecap = linecap
+  style.linejoin = linejoin
   style.caplinecapstyle = caplinecapstyle
   style.caplinecapstyles = caplinecapstyles
   style.caplinelestyle = caplinelestyle
@@ -13583,7 +13595,7 @@ function Figure:colorbar_style(opts)
     tickformat = true, tickweight = true, titleweight = true,
     tickfontstyle = true, tickalpha = true,
     titlefontstyle = true, titlealpha = true, framelinestyle = true,
-    framelinejoin = true, framelinecap = true,
+    framelinejoin = true, framelinecap = true, framecorner = true,
     titlebackgroundcolor = true, titlebackgroundalpha = true,
     titlebackgroundpad = true, titlebackgroundcorner = true,
     titlebackgroundedgecolor = true, titlebackgroundedgewidth = true,
@@ -14079,6 +14091,10 @@ function Figure:colorbar_style(opts)
       fail("colorbar framelinecap must be round, butt, or square")
     end
     self._colorbar_style.framelinecap = opts.framelinecap
+  end
+  if opts.framecorner ~= nil then
+    self._colorbar_style.framecorner = util.check_number(opts.framecorner,
+      "colorbar framecorner", 0)
   end
   if opts.tickrotation ~= nil then
     self._colorbar_style.tickrotation = util.check_number(opts.tickrotation,

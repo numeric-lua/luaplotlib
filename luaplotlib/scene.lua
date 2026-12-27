@@ -499,6 +499,7 @@ function M.from_figure(figure)
       framelinestyle = (figure._colorbar_style or {}).framelinestyle or "solid",
       framelinejoin = (figure._colorbar_style or {}).framelinejoin or "miter",
       framelinecap = (figure._colorbar_style or {}).framelinecap or "butt",
+      framecorner = (figure._colorbar_style or {}).framecorner or 0,
       tickrotation = (figure._colorbar_style or {}).tickrotation or 0,
     },
     width = figure.width,

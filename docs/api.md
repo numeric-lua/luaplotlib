@@ -2690,6 +2690,7 @@ the figure for chaining.
 | `framelinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `framelinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `framelinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `framecorner` | number ≥ 0 | `0` |
 | `framealpha` | number in [0, 1] | `1` |
 | `ticklength` | number ≥ 0 | `4` |
 | `labelpad` | number ≥ 0 | `4` |
@@ -2932,7 +2933,7 @@ tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `markeredgejoin`, `markeredgejoins`, `markeredgecap`, `markeredgecaps`,
 `markeredgelinestyle`,
 `markeredgelinestyles`, `markerangle`, and `markerangles`;
-`scatter` accepts `markersize`, `markersizes`, `marker`, `colors`, `markerfacecolor`, `markerfacecolors`, `sizes`, `markers`, `alpha`,
+`scatter` accepts `markersize`, `markersizes`, `marker`, `colors`, `markerfacecolor`, `markerfacecolors`, `sizes`, `markers`, `alpha`, `markerfillalpha`, `markerfillalphas`,
 `edgecolor`, `edgecolors`, `edgewidth`, `edgealpha`, `edgealphas`,
 `edgejoin`, `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`,
 `edgelinestyles`, `fillalpha`,

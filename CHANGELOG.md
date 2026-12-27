@@ -1,3 +1,9 @@
+## Unreleased
+
+- `fig:polar_errorbar` accepts `linecap`/`linejoin`, `colorbar_style`
+  accepts `framecorner`, and `figure3d:scatter` accepts
+  `markerfillalpha`/`markerfillalphas` aliases.
+
 ## [4.34.0] — 2026-12-26
 
 - Legend swatch outlines accept `handleedgecap`/`handleedgecaps`;

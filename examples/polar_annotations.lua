@@ -52,6 +52,7 @@ fig:polar_errorbar(marks, values, { 0.35, 0.4, 0.3 }, {
   markersize = { 3, 5, 7 },
   elinewidth = { 1, 2, 3 },
   capsize = { 3, 5, 8 },
+  linecap = "butt", linejoin = "bevel",
   elinestyle = "dashed", errorcapstyle = "square", erroralpha = 0.75,
   elinestyles = { "solid", "dashed", "dotted" },
   errorcapstyles = { "round", "square", "butt" },

@@ -1986,7 +1986,9 @@ local function render_errorbar(series, figure, cfg, geom, buf)
   end
   local error_cap = string.format(' stroke-linecap="%s"',
     style.errorcapstyle or "round")
-  local main_attrs = error_opacity .. error_dash .. error_cap
+  local line_join = style.linejoin ~= nil and style.linejoin ~= "miter" and
+    string.format(' stroke-linejoin="%s"', style.linejoin) or ""
+  local main_attrs = error_opacity .. error_dash .. error_cap .. line_join
   local cap_attrs = error_opacity .. error_cap
   local label = ""
   if style.label ~= nil then
@@ -2015,7 +2017,7 @@ local function render_errorbar(series, figure, cfg, geom, buf)
     local err_opacity = err_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(err_alpha)) or ""
     local main_attrs = err_opacity .. err_dash ..
-      string.format(' stroke-linecap="%s"', err_capstyle)
+      string.format(' stroke-linecap="%s"', err_capstyle) .. line_join
     local cap_alpha = style.caplinealphas and style.caplinealphas[index] or
       style.caplinealpha or err_alpha
     local cap_opacity = cap_alpha < 1 and
@@ -2108,9 +2110,9 @@ local function render_errorbar(series, figure, cfg, geom, buf)
       points[index] = util.fmt(x) .. "," .. util.fmt(y)
     end
     buf[#buf + 1] = string.format(
-      '   <polyline class="polar-errorbar-line" points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"%s%s/>',
-      table.concat(points, " "), style.color, util.fmt(style.linewidth), dash,
-      opacity)
+      '   <polyline class="polar-errorbar-line" points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="%s" stroke-linejoin="%s"%s%s/>',
+      table.concat(points, " "), style.color, util.fmt(style.linewidth),
+      style.linecap or "round", style.linejoin or "round", dash, opacity)
   end
 
   if style.marker ~= nil then

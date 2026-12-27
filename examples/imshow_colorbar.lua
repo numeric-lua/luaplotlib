@@ -43,7 +43,7 @@ fig:imshow(matrix, {
   linestyle = "dotted", linejoin = "round",
 })
 fig:colorbar_style({
-  width = 22, ticksize = 12, tickcolor = "#7c2d12",
+  width = 22, ticksize = 12, tickcolor = "#7c2d12", framecorner = 6,
   labelsize = 14, labelcolor = "#1f2937",
   framecolor = "#7c2d12", framelinewidth = 2, framealpha = 0.65,
   ticklength = 7, labelpad = 6, titlepad = 20,

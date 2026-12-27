@@ -627,6 +627,10 @@ function Axes3D:scatter(x, y, z, opts)
   if opts.fillalpha ~= nil then
     fillalpha = util.check_alpha(opts.fillalpha, "scatter3 fillalpha")
   end
+  if opts.markerfillalpha ~= nil then
+    fillalpha = util.check_alpha(opts.markerfillalpha,
+      "scatter3 markerfillalpha")
+  end
   if opts.fillalphas ~= nil then
     if #opts.fillalphas ~= #xv then
       error("scatter3 fillalphas must have one entry per point")
@@ -636,6 +640,20 @@ function Axes3D:scatter(x, y, z, opts)
       local value = opts.fillalphas[index]
       if type(value) ~= "number" or value < 0 or value > 1 then
         error("scatter3 fillalphas must be in [0, 1]")
+      end
+      fillalphas[index] = value
+    end
+    fillalpha = fillalphas[1]
+  end
+  if opts.markerfillalphas ~= nil then
+    if #opts.markerfillalphas ~= #xv then
+      error("scatter3 markerfillalphas must have one entry per point")
+    end
+    fillalphas = {}
+    for index = 1, #opts.markerfillalphas do
+      local value = opts.markerfillalphas[index]
+      if type(value) ~= "number" or value < 0 or value > 1 then
+        error("scatter3 markerfillalphas must be in [0, 1]")
       end
       fillalphas[index] = value
     end

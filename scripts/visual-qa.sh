@@ -348,6 +348,8 @@ grep -q 'class="polar-frame"[^>]*stroke-opacity="0.8"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade its polar frame"
 grep -q 'class="polar-frame"[^>]*stroke-linecap="round"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should cap its polar frame"
+grep -q 'class="polar-errorbar-line"[^>]*stroke-linecap="butt" stroke-linejoin="bevel"' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should style polar errorbar line caps and joins"
 grep -q 'class="theta-tick-background"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should dash its theta tick boxes"
 grep -q 'class="r-tick-background"[^>]*stroke-dasharray="2 3"' "$POLAR_ANNOT" ||
@@ -1446,6 +1448,8 @@ grep -q 'class="colorbar-title-background"[^>]*stroke-dasharray="2 3"' "$IMSHOW"
   fail "$IMSHOW should dot its colorbar title background"
 grep -q 'class="heatmap-cell"[^>]*stroke="#334155" stroke-width="1.2" stroke-opacity="0.5" stroke-dasharray="2 3" stroke-linejoin="round"' "$IMSHOW" ||
   fail "$IMSHOW should style its heatmap cell outlines"
+grep -q 'class="colorbar-frame"[^>]*rx="6"' "$IMSHOW" ||
+  fail "$IMSHOW should round its colorbar frame"
 grep -q 'class="colorbar-title-background"[^>]*stroke-linecap="square"' "$IMSHOW" ||
   fail "$IMSHOW should cap its colorbar title background"
 grep -q 'class="colorbar-label-background"[^>]*stroke-linecap="round"' "$IMSHOW" ||

@@ -1753,10 +1753,12 @@ local function render_value_colorbar(series, geom, buf, class_name,
   local frame_cap = cb.framelinecap ~= nil and
     cb.framelinecap ~= "butt" and
     string.format(' stroke-linecap="%s"', cb.framelinecap) or ""
+  local frame_corner = (cb.framecorner or 0) > 0 and
+    string.format(' rx="%s"', util.fmt(cb.framecorner)) or ""
   buf[#buf + 1] = string.format(
-    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="%s"%s%s%s%s/>',
+    '   <rect class="colorbar-frame" x="%s" y="%s" width="%s" height="%s"%s fill="none" stroke="%s" stroke-width="%s"%s%s%s%s/>',
     util.fmt(x - 0.5), util.fmt(y - 0.5), util.fmt(width + 1),
-    util.fmt(height + 1), cb.framecolor or AXIS_COLOR,
+    util.fmt(height + 1), frame_corner, cb.framecolor or AXIS_COLOR,
     util.fmt(cb.framelinewidth or 1),
     (cb.framealpha or 1) < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(cb.framealpha)) or "",

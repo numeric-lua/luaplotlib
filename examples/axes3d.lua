@@ -162,7 +162,7 @@ fig:scatter({ -0.6, 0, 0.6 }, { -0.6, 0, 0.6 }, { 0.7, 1.1, 1.4 }, {
   edgecap = "butt", edgecaps = { "round", "square", "round" },
   edgelinestyle = "dotted",
   edgelinestyles = { "dotted", "dashed", "solid" },
-  fillalphas = { 0.4, 0.6, 0.9 },
+  markerfillalphas = { 0.4, 0.6, 0.9 },
   markerangles = { 0, 15, 30 },
 })
 
