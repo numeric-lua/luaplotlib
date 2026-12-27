@@ -42,6 +42,7 @@ end
 local fig = plt.figure({ width = 620, height = 620, dpi = 100 })
 fig:polar(theta, radius, {
   label = "3 + sin(4*theta)", linewidth = 2.5, linealpha = 0.55,
+  linecap = "square", linejoin = "bevel",
 })
 
 local mark_theta, mark_radius = {}, {}
@@ -68,7 +69,7 @@ fig:polar_scatter(mark_theta, mark_radius, {
 fig:polar({ 0, math.pi / 3, 2 * math.pi / 3 }, { 1.6, 2.4, 1.8 }, {
   label = "styled markers", linewidth = 1.5,
   markers = { "square", "diamond", "triangle" },
-  markersize = { 5, 7, 9 },
+  markersizes = { 5, 7, 9 },
   markeredgecolor = { "#7c2d12", "#065f46", "#1e3a8a" },
   markeredgewidth = { 1, 2, 3 }, markeredgecap = "round",
   markerfacecolor = { "#ffffff", "#fef3c7", "#dbeafe" },

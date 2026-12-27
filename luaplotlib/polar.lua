@@ -529,9 +529,9 @@ local function render_line(series, figure, cfg, geom, buf)
     points[index] = util.fmt(x) .. "," .. util.fmt(y)
   end
   buf[#buf + 1] = string.format(
-    '   <polyline class="polar-line" points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round"%s%s/>',
-    table.concat(points, " "), style.color, util.fmt(style.linewidth), dash,
-    opacity)
+    '   <polyline class="polar-line" points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="%s" stroke-linejoin="%s"%s%s/>',
+    table.concat(points, " "), style.color, util.fmt(style.linewidth),
+    style.linecap or "round", style.linejoin or "round", dash, opacity)
 
   local draw_marker = style.marker ~= nil or
     (#series.theta == 1 and style.linestyle ~= "none")

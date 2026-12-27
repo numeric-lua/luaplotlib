@@ -314,7 +314,8 @@ slice's `explode` value.
 Draw a polar line series. `theta` is in radians; negative `r` values are drawn
 on the opposite side of the origin. Both arrays must be non-empty, finite, and
 the same length. Options are `color`, `label`, `linewidth`, `linestyle`,
-`marker`, `markers`, `markersize`, `markerangle`, `markerangles`,
+`linecap`, `linejoin`, `marker`, `markers`, `markersize`, `markersizes`, `size`,
+`s`, `markerangle`, `markerangles`,
 `markerfacecolor`, `markerfacecolors`, `markeredgecolor`,
 `markeredgecolors`, `markeredgewidth`, `markeredgewidths`, `markeredgejoin`,
 `markeredgejoins`, `markeredgecap`, `markeredgecaps`, `markeredgelinestyle`,

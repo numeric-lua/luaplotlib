@@ -66,6 +66,8 @@ grep -q 'class="point"[^>]*stroke-width="2"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should vary polar scatter outline widths"
 grep -q 'class="polar-line"[^>]*stroke-opacity="0.55"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should fade its line independently"
+grep -q 'class="polar-line"[^>]*stroke-linecap="square" stroke-linejoin="bevel"' "$POLAR_BASIC" ||
+  fail "$POLAR_BASIC should style polar line caps and joins"
 grep -q '<polygon class="marker"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should vary marker shapes"
 grep -q 'rotate(30 ' "$POLAR_BASIC" ||

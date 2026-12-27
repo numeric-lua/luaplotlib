@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:polar` accepts `linecap`/`linejoin`, `markersizes`, and `size`/`s`
+  marker-size aliases.
 - `fig:scatter` and `fig:polar_scatter` accept plural `colors`,
   `edgecolors`, and `linewidths` arrays.
 - `fig:scatter` and `fig:polar_scatter` accept plural `markers`,

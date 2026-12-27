@@ -49,9 +49,14 @@ local POLAR_LINE_OPTIONS = {
   label = true,
   linewidth = true,
   linestyle = true,
+  linecap = true,
+  linejoin = true,
   marker = true,
   markers = true,
   markersize = true,
+  markersizes = true,
+  size = true,
+  s = true,
   markerangle = true,
   markerangles = true,
   markerfacecolor = true,
@@ -2785,27 +2790,46 @@ function Figure:polar(theta, r, opts)
   if type(linestyle) ~= "string" or not LINESTYLES[linestyle] then
     fail("polar linestyle must be one of solid, dashed, dotted, or none")
   end
+  local linecap = opts.linecap or "round"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("polar linecap must be round, butt, or square")
+  end
+  local linejoin = opts.linejoin or "round"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail("polar linejoin must be miter, round, or bevel")
+  end
   local marker = checked_marker(opts.marker, "polar")
   local markersize = 4
-  if opts.markersize ~= nil and type(opts.markersize) ~= "table" then
-    markersize = util.check_number(opts.markersize, "polar markersize", 0.1)
-  end
-
   local markers, marker_value = checked_markers(opts.markers, #tv, "polar")
   if markers ~= nil then marker = marker_value end
   local markersizes
-  if type(opts.markersize) == "table" then
-    if #opts.markersize ~= #tv then
-      fail("polar markersize array must match the number of points")
+  if opts.markersizes ~= nil then
+    if type(opts.markersizes) ~= "table" or #opts.markersizes ~= #tv then
+      fail("polar markersizes must match the number of points")
     end
     markersizes = {}
     for index = 1, #tv do
-      markersizes[index] = util.check_number(opts.markersize[index],
-        "polar markersize[" .. index .. "]", 0.1)
+      markersizes[index] = util.check_number(opts.markersizes[index],
+        "polar markersizes[" .. index .. "]", 0.1)
     end
     markersize = markersizes[1]
-  elseif opts.markersize ~= nil then
-    markersize = util.check_number(opts.markersize, "polar markersize", 0.1)
+  else
+    local size_arg = opts.markersize
+    if size_arg == nil then size_arg = opts.size end
+    if size_arg == nil then size_arg = opts.s end
+    if type(size_arg) == "table" then
+      if #size_arg ~= #tv then
+        fail("polar markersize array must match the number of points")
+      end
+      markersizes = {}
+      for index = 1, #tv do
+        markersizes[index] = util.check_number(size_arg[index],
+          "polar markersize[" .. index .. "]", 0.1)
+      end
+      markersize = markersizes[1]
+    elseif size_arg ~= nil then
+      markersize = util.check_number(size_arg, "polar markersize", 0.1)
+    end
   end
   local markerangles
   if opts.markerangles ~= nil then
@@ -2959,6 +2983,8 @@ function Figure:polar(theta, r, opts)
   end
   style.linewidth = linewidth
   style.linestyle = linestyle
+  style.linecap = linecap
+  style.linejoin = linejoin
   style.marker = marker
   style.markers = markers
   style.markersize = markersize
