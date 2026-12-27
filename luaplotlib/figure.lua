@@ -121,6 +121,7 @@ local POLAR_BAR_OPTIONS = {
   edgecolor = true,
   edgecolors = true,
   linewidth = true,
+  linewidths = true,
   linestyle = true,
   linestyles = true,
   linejoin = true,
@@ -443,6 +444,7 @@ local HIST_OPTIONS = {
   orientation = true,
   histtype = true,
   linewidth = true,
+  linewidths = true,
   hatch = true,
   hatches = true,
   colors = true,
@@ -526,6 +528,7 @@ local BAR_OPTIONS = {
   bottom = true,
   align = true,
   linewidth = true,
+  linewidths = true,
   alpha = true,
   edgecolor = true,
   edgecolors = true,
@@ -954,6 +957,7 @@ local BARH_OPTIONS = {
   left = true,
   align = true,
   linewidth = true,
+  linewidths = true,
   hatch = true,
   hatches = true,
   linestyle = true,
@@ -1030,6 +1034,7 @@ local BROKEN_BARH_OPTIONS = {
   edgealpha = true,
   edgealphas = true,
   linewidth = true,
+  linewidths = true,
   linestyle = true,
   linestyles = true,
   linejoin = true,
@@ -3367,18 +3372,20 @@ function Figure:polar_bar(theta, r, opts)
   end
   local linewidths
   local linewidth = 1
-  if type(opts.linewidth) == "table" then
-    if #opts.linewidth ~= #tv then
+  local linewidth_arg = opts.linewidth
+  if opts.linewidths ~= nil then linewidth_arg = opts.linewidths end
+  if type(linewidth_arg) == "table" then
+    if #linewidth_arg ~= #tv then
       fail("polar bar linewidth array must match the number of bars")
     end
     linewidths = {}
     for index = 1, #tv do
-      linewidths[index] = util.check_number(opts.linewidth[index],
+      linewidths[index] = util.check_number(linewidth_arg[index],
         "polar bar linewidth[" .. index .. "]", 0)
     end
     linewidth = linewidths[1]
-  elseif opts.linewidth ~= nil then
-    linewidth = util.check_number(opts.linewidth, "polar bar linewidth", 0)
+  elseif linewidth_arg ~= nil then
+    linewidth = util.check_number(linewidth_arg, "polar bar linewidth", 0)
   end
   local alphas
   local alpha = 1
@@ -6201,21 +6208,23 @@ function Figure:hist(values, opts)
   end
   local linewidths
   local linewidth = histtype == "step" and 1.5 or 1
-  if type(opts.linewidth) == "table" then
+  local linewidth_arg = opts.linewidth
+  if opts.linewidths ~= nil then linewidth_arg = opts.linewidths end
+  if type(linewidth_arg) == "table" then
     if histtype ~= "bar" then
       fail("hist linewidth arrays require histtype bar")
     end
-    if #opts.linewidth ~= bins then
+    if #linewidth_arg ~= bins then
       fail("hist linewidth must have one value per bin")
     end
     linewidths = {}
-    for index = 1, #opts.linewidth do
-      linewidths[index] = util.check_number(opts.linewidth[index],
+    for index = 1, #linewidth_arg do
+      linewidths[index] = util.check_number(linewidth_arg[index],
         "hist linewidth[" .. index .. "]", 0)
     end
     linewidth = linewidths[1]
-  elseif opts.linewidth ~= nil then
-    linewidth = util.check_number(opts.linewidth, "hist linewidth", 0)
+  elseif linewidth_arg ~= nil then
+    linewidth = util.check_number(linewidth_arg, "hist linewidth", 0)
   end
   local hatch = opts.hatch
   if hatch ~= nil then
@@ -7411,15 +7420,17 @@ function Figure:bar(labels_or_x, values, opts, ...)
   end
   local bar_linewidths_series
   local bar_linewidth = 1
-  if type(opts.linewidth) == "table" then
-    local nested = type(opts.linewidth[1]) == "table"
+  local bar_linewidth_arg = opts.linewidth
+  if opts.linewidths ~= nil then bar_linewidth_arg = opts.linewidths end
+  if type(bar_linewidth_arg) == "table" then
+    local nested = type(bar_linewidth_arg[1]) == "table"
     bar_linewidths_series = {}
     if nested then
-      if #opts.linewidth ~= series_count then
+      if #bar_linewidth_arg ~= series_count then
         fail("bar linewidth must have one list per series")
       end
       for series_index = 1, series_count do
-        local list = opts.linewidth[series_index]
+        local list = bar_linewidth_arg[series_index]
         if type(list) ~= "table" or #list ~= #xv then
           fail("bar linewidth per-series lists must match the number of bars")
         end
@@ -7431,12 +7442,12 @@ function Figure:bar(labels_or_x, values, opts, ...)
         bar_linewidths_series[series_index] = list_values
       end
     else
-      if #opts.linewidth ~= #xv then
+      if #bar_linewidth_arg ~= #xv then
         fail("bar linewidth must have one value per bar")
       end
       local list_values = {}
-      for i = 1, #opts.linewidth do
-        list_values[i] = util.check_number(opts.linewidth[i],
+      for i = 1, #bar_linewidth_arg do
+        list_values[i] = util.check_number(bar_linewidth_arg[i],
           "bar linewidth[" .. i .. "]", 0)
       end
       for series_index = 1, series_count do
@@ -7444,8 +7455,8 @@ function Figure:bar(labels_or_x, values, opts, ...)
       end
     end
     bar_linewidth = bar_linewidths_series[1][1]
-  elseif opts.linewidth ~= nil then
-    bar_linewidth = util.check_number(opts.linewidth, "bar linewidth", 0)
+  elseif bar_linewidth_arg ~= nil then
+    bar_linewidth = util.check_number(bar_linewidth_arg, "bar linewidth", 0)
   end
 
   local function parse_per_bar(value, name, checker)
@@ -10345,18 +10356,20 @@ function Figure:barh(labels_or_y, values, opts)
   end
   local linewidths
   local linewidth = 1
-  if type(opts.linewidth) == "table" then
-    if #opts.linewidth ~= #values_v then
+  local linewidth_arg = opts.linewidth
+  if opts.linewidths ~= nil then linewidth_arg = opts.linewidths end
+  if type(linewidth_arg) == "table" then
+    if #linewidth_arg ~= #values_v then
       fail("barh linewidth must have one value per bar")
     end
     linewidths = {}
-    for i = 1, #opts.linewidth do
-      linewidths[i] = util.check_number(opts.linewidth[i],
+    for i = 1, #linewidth_arg do
+      linewidths[i] = util.check_number(linewidth_arg[i],
         "barh linewidth[" .. i .. "]", 0)
     end
     linewidth = linewidths[1]
-  elseif opts.linewidth ~= nil then
-    linewidth = util.check_number(opts.linewidth, "barh linewidth", 0)
+  elseif linewidth_arg ~= nil then
+    linewidth = util.check_number(linewidth_arg, "barh linewidth", 0)
   end
   local hatch = opts.hatch
   if hatch ~= nil then
@@ -10856,6 +10869,18 @@ function Figure:broken_barh(xranges, yrange, opts)
     linewidth = util.check_number(opts.linewidth,
       "broken_barh linewidth", 0)
   end
+  local linewidths = nil
+  if opts.linewidths ~= nil then
+    if type(opts.linewidths) ~= "table" or #opts.linewidths ~= #ranges then
+      fail("broken_barh linewidths must have one entry per range")
+    end
+    linewidths = {}
+    for index = 1, #ranges do
+      linewidths[index] = util.check_number(opts.linewidths[index],
+        "broken_barh linewidths[" .. index .. "]", 0)
+    end
+    linewidth = linewidths[1]
+  end
   local function per_range(value, name, checker)
     if value == nil then return nil end
     if type(value) ~= "table" or #value ~= #ranges then
@@ -10937,6 +10962,7 @@ function Figure:broken_barh(xranges, yrange, opts)
     util.check_alpha)
   local style = checked_style(self, opts, "broken_barh")
   style.linewidth = linewidth
+  style.linewidths = linewidths
   style.colors = colors_list
   style.edgecolors = edgecolors_list
   style.edgealpha = edgealpha

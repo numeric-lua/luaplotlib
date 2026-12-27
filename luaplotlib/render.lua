@@ -2837,7 +2837,9 @@ local function render_broken_barh(series, map_x, map_y, buf)
       '   <rect class="broken-barh" data-index="%d" data-start="%s" data-width="%s" x="%s" y="%s" width="%s" height="%s"%s fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
       index, util.fmt(range[1]), util.fmt(range[2]), util.fmt(left),
       util.fmt(top), util.fmt(right - left), util.fmt(bottom - top),
-      radius_attr, fill, edge, util.fmt(style.linewidth or 1), fill_opacity,
+      radius_attr, fill, edge,
+      util.fmt(style.linewidths and style.linewidths[index] or
+        style.linewidth or 1), fill_opacity,
       stroke_opacity, join, dash, cap)
   end
   buf[#buf + 1] = '  </g>'

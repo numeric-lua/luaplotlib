@@ -74,7 +74,7 @@ fig:polar_bar(theta, radius, {
   colors = colors,
   label = "radial bars",
   edgecolors = edge_colors,
-  linewidth = line_widths,
+  linewidths = line_widths,
   linestyle = "dashed", linestyles = line_styles,
   linejoin = "round", linecap = "round", linealpha = 0.55,
   linealphas = line_alphas,

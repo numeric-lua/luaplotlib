@@ -372,8 +372,8 @@ be non-negative. `width` is the angular span of each bar in radians and defaults
 to `0.8`; it may be a single number or an array with one width per bar. Widths
 must be greater than zero and at most `2*pi`; a full-turn bar is rendered as a
 disk. `colors` may provide one fill color per bar, while `color` and `label`
-behave like Cartesian bars. `edgecolors`, `linewidth`, `alpha`, `edgealpha`, and `edgealphas` may be one
-value or one per bar; `color` and `colors` cannot be combined.
+behave like Cartesian bars. `edgecolors`, `linewidth`/`linewidths`, `alpha`, `edgealpha`, and `edgealphas`
+may be one value or one per bar; `color` and `colors` cannot be combined.
 `show_values` labels each positive bar at its mid-angle. `valuecolor`,
 `valuesize`, and `valueweight` style those labels; `valueformat` accepts a
 `string.format` pattern or a function. `valuecolors`, `valuealpha`, and
@@ -826,7 +826,8 @@ anchored at its y coordinate instead of its center. The series exposes `data-ali
 `lefts`, `align`, `xerr_lower`, `xerr_upper`, `ecolors`, `elinewidths`,
 `capsizes`, `erroralphas`, `errorevery`, `elinestyle`, and `errorcapstyle`.
 Per-bar `hatches`, `linestyle`/`linestyles`, `linejoin`/`linejoins`,
-`linecap`/`linecaps`, `corner`/`corners`, `linealpha`/`linealphas`, `alphas`, `edgealpha`,
+`linecap`/`linecaps`, `linewidth`/`linewidths`, `corner`/`corners`,
+`linealpha`/`linealphas`, `alphas`, `edgealpha`,
 `edgealphas`, `elinestyles`,
 `errorcapstyles`, and `valuecolors` mirror the `bar` options and are exported
 through the series style.
@@ -1036,6 +1037,7 @@ Draw a histogram as adjacent filled rectangles.
 | `orientation` | `"vertical"` or `"horizontal"` | `"vertical"` |
 | `histtype` | `"bar"`, `"step"`, or `"stepfilled"` | `"bar"` |
 | `linewidth` | number or one value per bin for bar outlines | `1` (`1.5` for step) |
+| `linewidths` | one outline width per bin | `linewidth` |
 | `hatch` | shared hatch pattern string | no hatch |
 | `hatches` | one pattern, `"none"`, or `false` per bin | `hatch` |
 | `show_values` | boolean, label non-empty bar bins | `false` |
@@ -1472,6 +1474,7 @@ Draw horizontal broken bars at one y interval. `xranges` is a non-empty list of
 | `edgealpha` | number in [0, 1] | `1` |
 | `edgealphas` | one outline opacity per range in [0, 1] | `edgealpha` |
 | `linewidth` | number ≥ 0 | `1` |
+| `linewidths` | one outline width per range | `linewidth` |
 | `colors` | one fill color per range | `color` |
 | `hatches` | pattern, `"none"`, or `false` per range | no hatch |
 | `linestyle` | style | `"solid"` |
@@ -1834,6 +1837,7 @@ fig:bar({ "Q1", "Q2" }, {
 | `bottom` | number or per-bar array, data y origin | `0` |
 | `align` | `"center"` or `"edge"` | `"center"` |
 | `linewidth` | number or per-bar/array-of-arrays outline widths | `1` |
+| `linewidths` | per-bar outline widths (flat or one list per series) | `linewidth` |
 | `color` | color string | next palette color |
 | `colors` | table of color strings, one per series | palette colors |
 | `bar_colors` | flat color list (single series) or one list per series | series colors |

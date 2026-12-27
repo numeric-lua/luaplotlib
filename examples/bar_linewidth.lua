@@ -28,7 +28,7 @@ fig:bar({ "Q1", "Q2", "Q3", "Q4" }, {
   labels = { "North", "South" },
   colors = { "#4c78a8", "#f58518" },
   edgecolor = "#1f2937",
-  linewidth = {
+  linewidths = {
     { 1, 2, 3, 4 },
     { 2, 3, 4, 5 },
   },

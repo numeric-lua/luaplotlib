@@ -26,7 +26,7 @@ fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   bar_colors = { "#4c78a8", "#f58518", "#54a24b", "#b279a2" },
   edgecolor = "#1f2937",
   edgecolors = { "#1f2937", "#7c3aed", "#0f766e", "#b45309" },
-  linewidth = { 1, 2, 3, 4 },
+  linewidths = { 1, 2, 3, 4 },
   hatches = { "/", false, ".", "none" },
   linestyle = "dashed",
   alphas = { 0.5, 0.65, 0.8, 0.95 },

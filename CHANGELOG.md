@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:bar`, `fig:barh`, `fig:hist`, `fig:broken_barh`, and `fig:polar_bar`
+  accept plural `linewidths` arrays.
 - `fig:boxplot` accepts `medianlinecap`/`medianlinecaps`,
   `meanlinecaps`, and `medianwidths`/`whiskerwidths`/`capwidths` arrays.
 - `fig:polar` accepts `linecap`/`linejoin`, `markersizes`, and `size`/`s`
