@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:boxplot` accepts `flier_markersizes`/`flier_edgewidths`;
+  `fig:violinplot` accepts `centerwidths`, `extremasizes`, and
+  `extremaedgewidths`.
 - `fig:bar`, `fig:barh`, `fig:hist`, `fig:broken_barh`, and `fig:polar_bar`
   accept plural `linewidths` arrays.
 - `fig:boxplot` accepts `medianlinecap`/`medianlinecaps`,

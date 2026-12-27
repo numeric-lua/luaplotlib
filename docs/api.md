@@ -1557,10 +1557,12 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `showfliers` | boolean | `true` |
 | `flier_marker` | marker name or one per sample | `"circle"` |
 | `flier_markersize` | number > 0 or one per sample | `3` |
+| `flier_markersizes` | one flier size per sample | `flier_markersize` |
 | `flier_color` | color string or one per sample | box edge color |
 | `flier_edgecolor` | color string | box edge color |
 | `flier_edgecolors` | one outline color per sample | `flier_edgecolor` |
 | `flier_edgewidth` | number ≥ 0 or one per sample | `1.5` |
+| `flier_edgewidths` | one flier outline width per sample | `flier_edgewidth` |
 | `flier_edgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `flier_edgejoins` | one outline join per sample | `flier_edgejoin` |
 | `flier_edgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
@@ -1730,14 +1732,17 @@ each sample's extrema and normalized to the widest body.
 | `quartilecolor` | color string or one per sample | outline color |
 | `centercolor` | color string or one per sample | outline color |
 | `centerwidth` | number ≥ 0 or one per sample | `1` |
+| `centerwidths` | one center-line width per sample | `centerwidth` |
 | `extremacolor` | color string or one per sample | outline color |
 | `extremasize` | number ≥ 0 or one per sample | `2.5` |
+| `extremasizes` | one extrema marker size per sample | `extremasize` |
 | `meancolor` | color string or one per sample | outline color |
 | `medianwidth` | number ≥ 0 or one per sample | `2` |
 | `medianwidths` | one median width per sample | `medianwidth` |
 | `quartilewidth` | number ≥ 0 or one per sample | `1` |
 | `quartilewidths` | one quartile width per sample | `quartilewidth` |
 | `extremaedgewidth` | number ≥ 0 or one per sample | no outline |
+| `extremaedgewidths` | one extrema outline width per sample | `extremaedgewidth` |
 | `extremaedgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `extremaedgejoins` | one outline join per sample | `extremaedgejoin` |
 | `extremaedgecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |

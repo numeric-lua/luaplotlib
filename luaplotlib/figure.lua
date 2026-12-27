@@ -768,9 +768,12 @@ local VIOLIN_OPTIONS = {
   quartilecolor = true,
   centercolor = true,
   centerwidth = true,
+  centerwidths = true,
   extremacolor = true,
   extremasize = true,
+  extremasizes = true,
   extremaedgewidth = true,
+  extremaedgewidths = true,
   extremaedgejoin = true,
   extremaedgejoins = true,
   extremaedgecap = true,
@@ -1194,6 +1197,7 @@ local BOX_OPTIONS = {
   showcaps = true,
   flier_marker = true,
   flier_markersize = true,
+  flier_markersizes = true,
   flier_color = true,
   flier_edgecolor = true,
   flier_edgecolors = true,
@@ -1204,6 +1208,7 @@ local BOX_OPTIONS = {
   flier_edgelinestyle = true,
   flier_edgelinestyles = true,
   flier_edgewidth = true,
+  flier_edgewidths = true,
   flier_alpha = true,
   flier_alphas = true,
   flier_markerangle = true,
@@ -11918,18 +11923,22 @@ function Figure:boxplot(values, opts)
     flier_marker = checked_marker(opts.flier_marker, "boxplot flier_marker")
   end
   local flier_size = 3
-  if type(opts.flier_markersize) == "table" then
-    if #opts.flier_markersize ~= #samples then
+  local flier_size_arg = opts.flier_markersize
+  if opts.flier_markersizes ~= nil then
+    flier_size_arg = opts.flier_markersizes
+  end
+  if type(flier_size_arg) == "table" then
+    if #flier_size_arg ~= #samples then
       fail("boxplot flier_markersize array must match the number of samples")
     end
     flier_sizes = {}
     for index = 1, #samples do
-      flier_sizes[index] = util.check_number(opts.flier_markersize[index],
+      flier_sizes[index] = util.check_number(flier_size_arg[index],
         "boxplot flier_markersize[" .. index .. "]", 0.1)
     end
     flier_size = flier_sizes[1]
-  elseif opts.flier_markersize ~= nil then
-    flier_size = util.check_number(opts.flier_markersize,
+  elseif flier_size_arg ~= nil then
+    flier_size = util.check_number(flier_size_arg,
       "boxplot flier_markersize", 0.1)
   end
   if type(opts.flier_color) == "table" then
@@ -11966,7 +11975,12 @@ function Figure:boxplot(values, opts)
       "boxplot flier_edgecolor")
   end
   local flier_edgewidths
-  if type(opts.flier_edgewidth) == "table" then
+  if opts.flier_edgewidths ~= nil then
+    flier_edgewidths = flier_option_array(opts.flier_edgewidths,
+      "flier_edgewidths", function(value, name)
+        return util.check_number(value, name, 0)
+      end)
+  elseif type(opts.flier_edgewidth) == "table" then
     flier_edgewidths = flier_option_array(opts.flier_edgewidth,
       "flier_edgewidth", function(value, name)
         return util.check_number(value, name, 0)
@@ -12437,18 +12451,20 @@ function Figure:violinplot(values, opts)
   end
   local centerwidths
   local centerwidth = 1
-  if type(opts.centerwidth) == "table" then
-    if #opts.centerwidth ~= sample_count then
+  local centerwidth_arg = opts.centerwidth
+  if opts.centerwidths ~= nil then centerwidth_arg = opts.centerwidths end
+  if type(centerwidth_arg) == "table" then
+    if #centerwidth_arg ~= sample_count then
       fail("violinplot centerwidth array must match the number of samples")
     end
     centerwidths = {}
     for index = 1, sample_count do
-      centerwidths[index] = util.check_number(opts.centerwidth[index],
+      centerwidths[index] = util.check_number(centerwidth_arg[index],
         "violinplot centerwidth[" .. index .. "]", 0)
     end
     centerwidth = centerwidths[1]
-  elseif opts.centerwidth ~= nil then
-    centerwidth = util.check_number(opts.centerwidth,
+  elseif centerwidth_arg ~= nil then
+    centerwidth = util.check_number(centerwidth_arg,
       "violinplot centerwidth", 0)
   end
   local extremacolors
@@ -12466,18 +12482,20 @@ function Figure:violinplot(values, opts)
   end
   local extremasizes
   local extremasize = 2.5
-  if type(opts.extremasize) == "table" then
-    if #opts.extremasize ~= sample_count then
+  local extremasize_arg = opts.extremasize
+  if opts.extremasizes ~= nil then extremasize_arg = opts.extremasizes end
+  if type(extremasize_arg) == "table" then
+    if #extremasize_arg ~= sample_count then
       fail("violinplot extremasize array must match the number of samples")
     end
     extremasizes = {}
     for index = 1, sample_count do
-      extremasizes[index] = util.check_number(opts.extremasize[index],
+      extremasizes[index] = util.check_number(extremasize_arg[index],
         "violinplot extremasize[" .. index .. "]", 0)
     end
     extremasize = extremasizes[1]
-  elseif opts.extremasize ~= nil then
-    extremasize = util.check_number(opts.extremasize,
+  elseif extremasize_arg ~= nil then
+    extremasize = util.check_number(extremasize_arg,
       "violinplot extremasize", 0)
   end
   local meancolors
@@ -12603,8 +12621,16 @@ function Figure:violinplot(values, opts)
     quartilewidths, quartilewidth = optional_per_sample(opts.quartilewidth,
       "violinplot quartilewidth", 1, width_checker)
   end
-  local extremaedgewidths, extremaedgewidth = optional_per_sample(
-    opts.extremaedgewidth, "violinplot extremaedgewidth", nil, width_checker)
+  local extremaedgewidths, extremaedgewidth
+  if opts.extremaedgewidths ~= nil then
+    extremaedgewidths, extremaedgewidth = optional_per_sample(
+      opts.extremaedgewidths, "violinplot extremaedgewidths", nil,
+      width_checker)
+  else
+    extremaedgewidths, extremaedgewidth = optional_per_sample(
+      opts.extremaedgewidth, "violinplot extremaedgewidth", nil,
+      width_checker)
+  end
   local meanmarkers, meanmarker = optional_per_sample(opts.meanmarker,
     "violinplot meanmarker", "circle", checked_marker)
   local meansizes, meansize = optional_per_sample(opts.meansize,
