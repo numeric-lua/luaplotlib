@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:violinplot` accepts per-sample `medianlinecaps`,
+  `quartilelinecaps`, `centerlinecaps`, `meanlinecaps`, `medianwidths`, and
+  `quartilewidths`.
 - `fig:polar_errorbar` accepts `linecap`/`linejoin`, `colorbar_style`
   accepts `framecorner`, and `figure3d:scatter` accepts
   `markerfillalpha`/`markerfillalphas` aliases.

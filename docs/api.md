@@ -1580,6 +1580,7 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `meanlinealpha` | number in [0, 1] | `1` |
 | `meanlinealphas` | one mean-line opacity per sample | `meanlinealpha` |
 | `meanlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `meanlinecaps` | one cap per sample | `meanlinecap` |
 | `boxlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `boxlinejoins` | one box join per sample | `boxlinejoin` |
 | `whiskerlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
@@ -1697,8 +1698,11 @@ each sample's extrema and normalized to the widest body.
 | `bodylinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `bodylinejoins` | one body join per sample | `bodylinejoin` |
 | `medianlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `medianlinecaps` | one cap per sample | `medianlinecap` |
 | `quartilelinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `quartilelinecaps` | one cap per sample | `quartilelinecap` |
 | `centerlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `centerlinecaps` | one cap per sample | `centerlinecap` |
 | `bodyalphas` | one opacity per sample | `bodyalpha` |
 | `mediancolor` | color string or one per sample | outline color |
 | `meanlinecolor` | color string or one per sample | outline color |
@@ -1709,7 +1713,9 @@ each sample's extrema and normalized to the widest body.
 | `extremasize` | number ≥ 0 or one per sample | `2.5` |
 | `meancolor` | color string or one per sample | outline color |
 | `medianwidth` | number ≥ 0 or one per sample | `2` |
+| `medianwidths` | one median width per sample | `medianwidth` |
 | `quartilewidth` | number ≥ 0 or one per sample | `1` |
+| `quartilewidths` | one quartile width per sample | `quartilewidth` |
 | `extremaedgewidth` | number ≥ 0 or one per sample | no outline |
 | `extremaedgejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `extremaedgejoins` | one outline join per sample | `extremaedgejoin` |

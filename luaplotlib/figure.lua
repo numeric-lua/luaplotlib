@@ -737,8 +737,11 @@ local VIOLIN_OPTIONS = {
   bodylinejoin = true,
   bodylinejoins = true,
   medianlinecap = true,
+  medianlinecaps = true,
   quartilelinecap = true,
+  quartilelinecaps = true,
   centerlinecap = true,
+  centerlinecaps = true,
   mediancolor = true,
   meanlinecolor = true,
   quartilecolor = true,
@@ -774,7 +777,9 @@ local VIOLIN_OPTIONS = {
   meanmarkerangles = true,
   meancolor = true,
   medianwidth = true,
+  medianwidths = true,
   quartilewidth = true,
+  quartilewidths = true,
   meanmarker = true,
   meansize = true,
   medianlinestyle = true,
@@ -791,6 +796,7 @@ local VIOLIN_OPTIONS = {
   meanlinealpha = true,
   meanlinealphas = true,
   meanlinecap = true,
+  meanlinecaps = true,
   bodyalphas = true,
 }
 
@@ -12219,11 +12225,6 @@ function Figure:violinplot(values, opts)
     meanlinealpha = util.check_alpha(opts.meanlinealpha,
       "violinplot meanlinealpha")
   end
-  local meanlinecap = opts.meanlinecap or "butt"
-  if meanlinecap ~= "round" and meanlinecap ~= "butt" and
-      meanlinecap ~= "square" then
-    fail("violinplot meanlinecap must be round, butt, or square")
-  end
   local function body_join_checker(value, name)
     if value ~= "miter" and value ~= "round" and value ~= "bevel" then
       fail(name .. " must be miter, round, or bevel")
@@ -12236,25 +12237,57 @@ function Figure:violinplot(values, opts)
     end
     return value
   end
+  local meanlinecaps, meanlinecap = optional_per_sample(opts.meanlinecaps,
+    "violinplot meanlinecaps", "butt", body_cap_checker)
+  if opts.meanlinecap ~= nil then
+    meanlinecap = body_cap_checker(opts.meanlinecap,
+      "violinplot meanlinecap")
+  end
   local bodylinejoins, bodylinejoin = optional_per_sample(opts.bodylinejoins,
     "violinplot bodylinejoins", "miter", body_join_checker)
   if opts.bodylinejoin ~= nil then
     bodylinejoin = body_join_checker(opts.bodylinejoin,
       "violinplot bodylinejoin")
   end
-  local medianlinecap = opts.medianlinecap or "butt"
-  medianlinecap = body_cap_checker(medianlinecap, "violinplot medianlinecap")
-  local quartilelinecap = opts.quartilelinecap or "butt"
-  quartilelinecap = body_cap_checker(quartilelinecap,
-    "violinplot quartilelinecap")
-  local centerlinecap = opts.centerlinecap or "butt"
-  centerlinecap = body_cap_checker(centerlinecap, "violinplot centerlinecap")
+  local medianlinecaps, medianlinecap = optional_per_sample(
+    opts.medianlinecaps, "violinplot medianlinecaps", "butt",
+    body_cap_checker)
+  if opts.medianlinecap ~= nil then
+    medianlinecap = body_cap_checker(opts.medianlinecap,
+      "violinplot medianlinecap")
+  end
+  local quartilelinecaps, quartilelinecap = optional_per_sample(
+    opts.quartilelinecaps, "violinplot quartilelinecaps", "butt",
+    body_cap_checker)
+  if opts.quartilelinecap ~= nil then
+    quartilelinecap = body_cap_checker(opts.quartilelinecap,
+      "violinplot quartilelinecap")
+  end
+  local centerlinecaps, centerlinecap = optional_per_sample(
+    opts.centerlinecaps, "violinplot centerlinecaps", "butt",
+    body_cap_checker)
+  if opts.centerlinecap ~= nil then
+    centerlinecap = body_cap_checker(opts.centerlinecap,
+      "violinplot centerlinecap")
+  end
   local bodyalphas = optional_per_sample(opts.bodyalphas,
     "violinplot bodyalphas", nil, util.check_alpha)
-  local medianwidths, medianwidth = optional_per_sample(opts.medianwidth,
-    "violinplot medianwidth", 2, width_checker)
-  local quartilewidths, quartilewidth = optional_per_sample(opts.quartilewidth,
-    "violinplot quartilewidth", 1, width_checker)
+  local medianwidths, medianwidth
+  if opts.medianwidths ~= nil then
+    medianwidths, medianwidth = optional_per_sample(opts.medianwidths,
+      "violinplot medianwidths", 2, width_checker)
+  else
+    medianwidths, medianwidth = optional_per_sample(opts.medianwidth,
+      "violinplot medianwidth", 2, width_checker)
+  end
+  local quartilewidths, quartilewidth
+  if opts.quartilewidths ~= nil then
+    quartilewidths, quartilewidth = optional_per_sample(opts.quartilewidths,
+      "violinplot quartilewidths", 1, width_checker)
+  else
+    quartilewidths, quartilewidth = optional_per_sample(opts.quartilewidth,
+      "violinplot quartilewidth", 1, width_checker)
+  end
   local extremaedgewidths, extremaedgewidth = optional_per_sample(
     opts.extremaedgewidth, "violinplot extremaedgewidth", nil, width_checker)
   local meanmarkers, meanmarker = optional_per_sample(opts.meanmarker,
@@ -12532,13 +12565,16 @@ function Figure:violinplot(values, opts)
       meanlinewidth
     style.meanlinealpha = meanlinealphas and meanlinealphas[index] or
       meanlinealpha
-    style.meanlinecap = meanlinecap
+    style.meanlinecap = meanlinecaps and meanlinecaps[index] or meanlinecap
     style.bodyalpha = bodyalphas and bodyalphas[index] or bodyalpha
     style.bodylinejoin = bodylinejoins and bodylinejoins[index] or
       bodylinejoin
-    style.medianlinecap = medianlinecap
-    style.quartilelinecap = quartilelinecap
-    style.centerlinecap = centerlinecap
+    style.medianlinecap = medianlinecaps and
+      medianlinecaps[index] or medianlinecap
+    style.quartilelinecap = quartilelinecaps and
+      quartilelinecaps[index] or quartilelinecap
+    style.centerlinecap = centerlinecaps and
+      centerlinecaps[index] or centerlinecap
     style.edgecolor = edgecolor
 
     self._series[#self._series + 1] = {
