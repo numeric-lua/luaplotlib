@@ -1728,12 +1728,17 @@ each sample's extrema and normalized to the widest body.
 | `centerlinecaps` | one cap per sample | `centerlinecap` |
 | `bodyalphas` | one opacity per sample | `bodyalpha` |
 | `mediancolor` | color string or one per sample | outline color |
+| `mediancolors` | one per sample | `mediancolor` |
 | `meanlinecolor` | color string or one per sample | outline color |
+| `meanlinecolors` | one per sample | `meanlinecolor` |
 | `quartilecolor` | color string or one per sample | outline color |
+| `quartilecolors` | one per sample | `quartilecolor` |
 | `centercolor` | color string or one per sample | outline color |
+| `centercolors` | one per sample | `centercolor` |
 | `centerwidth` | number ≥ 0 or one per sample | `1` |
 | `centerwidths` | one center-line width per sample | `centerwidth` |
 | `extremacolor` | color string or one per sample | outline color |
+| `extremacolors` | one per sample | `extremacolor` |
 | `extremasize` | number ≥ 0 or one per sample | `2.5` |
 | `extremasizes` | one extrema marker size per sample | `extremasize` |
 | `meancolor` | color string or one per sample | outline color |

@@ -764,12 +764,17 @@ local VIOLIN_OPTIONS = {
   centerlinecap = true,
   centerlinecaps = true,
   mediancolor = true,
+  mediancolors = true,
   meanlinecolor = true,
+  meanlinecolors = true,
   quartilecolor = true,
+  quartilecolors = true,
   centercolor = true,
+  centercolors = true,
   centerwidth = true,
   centerwidths = true,
   extremacolor = true,
+  extremacolors = true,
   extremasize = true,
   extremasizes = true,
   extremaedgewidth = true,
@@ -12397,7 +12402,16 @@ function Figure:violinplot(values, opts)
     end
   end
   local mediancolors
-  if type(opts.mediancolor) == "table" then
+  if opts.mediancolors ~= nil then
+    if type(opts.mediancolors) ~= "table" or #opts.mediancolors ~= sample_count then
+      fail("violinplot mediancolors must match the number of samples")
+    end
+    mediancolors = {}
+    for index = 1, sample_count do
+      mediancolors[index] = util.check_color(opts.mediancolors[index],
+        "violinplot mediancolors[" .. index .. "]")
+    end
+  elseif type(opts.mediancolor) == "table" then
     if #opts.mediancolor ~= sample_count then
       fail("violinplot mediancolor array must match the number of samples")
     end
@@ -12410,7 +12424,16 @@ function Figure:violinplot(values, opts)
     util.check_color(opts.mediancolor, "violinplot mediancolor")
   end
   local meanlinecolors
-  if type(opts.meanlinecolor) == "table" then
+  if opts.meanlinecolors ~= nil then
+    if type(opts.meanlinecolors) ~= "table" or #opts.meanlinecolors ~= sample_count then
+      fail("violinplot meanlinecolors must match the number of samples")
+    end
+    meanlinecolors = {}
+    for index = 1, sample_count do
+      meanlinecolors[index] = util.check_color(opts.meanlinecolors[index],
+        "violinplot meanlinecolors[" .. index .. "]")
+    end
+  elseif type(opts.meanlinecolor) == "table" then
     if #opts.meanlinecolor ~= sample_count then
       fail("violinplot meanlinecolor array must match the number of samples")
     end
@@ -12423,7 +12446,16 @@ function Figure:violinplot(values, opts)
     util.check_color(opts.meanlinecolor, "violinplot meanlinecolor")
   end
   local quartilecolors
-  if type(opts.quartilecolor) == "table" then
+  if opts.quartilecolors ~= nil then
+    if type(opts.quartilecolors) ~= "table" or #opts.quartilecolors ~= sample_count then
+      fail("violinplot quartilecolors must match the number of samples")
+    end
+    quartilecolors = {}
+    for index = 1, sample_count do
+      quartilecolors[index] = util.check_color(opts.quartilecolors[index],
+        "violinplot quartilecolors[" .. index .. "]")
+    end
+  elseif type(opts.quartilecolor) == "table" then
     if #opts.quartilecolor ~= sample_count then
       fail("violinplot quartilecolor array must match the number of samples")
     end
@@ -12437,7 +12469,16 @@ function Figure:violinplot(values, opts)
   end
 
   local centercolors
-  if type(opts.centercolor) == "table" then
+  if opts.centercolors ~= nil then
+    if type(opts.centercolors) ~= "table" or #opts.centercolors ~= sample_count then
+      fail("violinplot centercolors must match the number of samples")
+    end
+    centercolors = {}
+    for index = 1, sample_count do
+      centercolors[index] = util.check_color(opts.centercolors[index],
+        "violinplot centercolors[" .. index .. "]")
+    end
+  elseif type(opts.centercolor) == "table" then
     if #opts.centercolor ~= sample_count then
       fail("violinplot centercolor array must match the number of samples")
     end
@@ -12468,7 +12509,16 @@ function Figure:violinplot(values, opts)
       "violinplot centerwidth", 0)
   end
   local extremacolors
-  if type(opts.extremacolor) == "table" then
+  if opts.extremacolors ~= nil then
+    if type(opts.extremacolors) ~= "table" or #opts.extremacolors ~= sample_count then
+      fail("violinplot extremacolors must match the number of samples")
+    end
+    extremacolors = {}
+    for index = 1, sample_count do
+      extremacolors[index] = util.check_color(opts.extremacolors[index],
+        "violinplot extremacolors[" .. index .. "]")
+    end
+  elseif type(opts.extremacolor) == "table" then
     if #opts.extremacolor ~= sample_count then
       fail("violinplot extremacolor array must match the number of samples")
     end
