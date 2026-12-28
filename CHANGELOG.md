@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:errorbar` and `fig:polar_errorbar` accept plural
+  `ecolors`/`capsizes`/`elinewidths`.
 - `fig:errorbar` accepts `linecap`/`linejoin`; `fig:polar_errorbar` accepts
   `markersizes`; `fig:quiver` and `fig:polar_quiver` accept
   `headedgewidths`.

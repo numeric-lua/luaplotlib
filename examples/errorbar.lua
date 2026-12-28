@@ -48,13 +48,13 @@ fig:errorbar(x, y, yerr, xerr, {
   label = "measurement",
   color = "#1f77b4", linealpha = 0.45,
   linecap = "butt", linejoin = "bevel",
-  ecolor = {
+  ecolors = {
     "#d62728", "#d62728", "#7c3aed", "#7c3aed", "#d62728", "#d62728",
   },
-  capsize = { 4, 6, 5, 8, 4, 7 },
+  capsizes = { 4, 6, 5, 8, 4, 7 },
   markers = { "circle", "square", "diamond", "circle", "square", "diamond" },
   markersizes = { 4, 6, 5, 7, 4, 6 },
-  elinewidth = { 1, 1, 2, 2, 3, 3 },
+  elinewidths = { 1, 1, 2, 2, 3, 3 },
   markerfacecolors = {
     "#ffffff", "#fef3c7", "#fef3c7", "#dbeafe", "#dbeafe", "#dcfce7",
   },

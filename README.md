@@ -875,7 +875,8 @@ markers, and boxplot fliers), and 3-D box lines accept `linejoin`.
 fliers accept plural `flier_markers`/`flier_colors`; quiver/polar quiver accept
 plural `headwidths`/`linewidths`, errorbars accept per-point `markers`,
 quiver accepts plural `heads`/`headalphas`/`headedgewidths`, errorbar accepts
-`linecap`/`linejoin`, and violin extrema markers accept `extremaedgecolor`. Figure
+`linecap`/`linejoin` and plural `ecolors`/`capsizes`/`elinewidths`, and violin
+extrema markers accept `extremaedgecolor`. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

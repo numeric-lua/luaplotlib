@@ -584,8 +584,11 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `linealpha` | number in [0, 1] | `alpha` |
 | `alpha` | number in [0, 1] | `1` |
 | `capsize` | number ≥ 0 or per-point array | `4` |
+| `capsizes` | per-point cap sizes | `capsize` |
 | `elinewidth` | number ≥ 0 or per-point array | `1` |
+| `elinewidths` | per-point error stroke widths | `elinewidth` |
 | `ecolor` | color string or per-point array | same as `color` |
+| `ecolors` | per-point error stroke colors | `ecolor` |
 | `elinestyles` | one stroke style per point | `elinestyle` |
 | `errorcapstyles` | one cap style per point | `errorcapstyle` |
 | `erroralphas` | one opacity per point | `erroralpha` |
@@ -878,8 +881,11 @@ upper sides.
 | `linealpha` | number in [0, 1] | `alpha` |
 | `alpha` | number in [0, 1] | `1` |
 | `capsize` | number ≥ 0 or per-point array, in SVG user units | `4` |
+| `capsizes` | per-point cap sizes | `capsize` |
 | `elinewidth` | number ≥ 0 or per-point array | `1` |
+| `elinewidths` | per-point error stroke widths | `elinewidth` |
 | `ecolor` | color string or per-point array | same as `color` |
+| `ecolors` | per-point error stroke colors | `ecolor` |
 | `caplinecolor` | color string or per-point array | error color |
 | `caplinewidth` | number ≥ 0 or per-point array | error width |
 | `caplinealpha` | number in [0, 1] or per-point array | error alpha |

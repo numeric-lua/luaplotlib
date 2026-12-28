@@ -48,10 +48,10 @@ local marks = { 0, math.pi / 4, math.pi / 2 }
 local values = { 3.5, 3.8, 4.2 }
 fig:polar_errorbar(marks, values, { 0.35, 0.4, 0.3 }, {
   thetaerr = { 0.12, 0.1, 0.15 },
-  ecolor = { "#555555", "#7c3aed", "#0f766e" },
+  ecolors = { "#555555", "#7c3aed", "#0f766e" },
   markersizes = { 3, 5, 7 },
-  elinewidth = { 1, 2, 3 },
-  capsize = { 3, 5, 8 },
+  elinewidths = { 1, 2, 3 },
+  capsizes = { 3, 5, 8 },
   linecap = "butt", linejoin = "bevel",
   elinestyle = "dashed", errorcapstyle = "square", erroralpha = 0.75,
   elinestyles = { "solid", "dashed", "dotted" },

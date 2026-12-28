@@ -231,8 +231,11 @@ local POLAR_ERRORBAR_OPTIONS = {
   linealpha = true,
   alpha = true,
   capsize = true,
+  capsizes = true,
   elinewidth = true,
+  elinewidths = true,
   ecolor = true,
+  ecolors = true,
   elinestyle = true,
   errorcapstyle = true,
   erroralpha = true,
@@ -1330,8 +1333,11 @@ local ERRORBAR_OPTIONS = {
   linealpha = true,
   alpha = true,
   capsize = true,
+  capsizes = true,
   elinewidth = true,
+  elinewidths = true,
   ecolor = true,
+  ecolors = true,
   errorevery = true,
   elinestyle = true,
   errorcapstyle = true,
@@ -3898,37 +3904,53 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   end
   local capsizes
   local capsize = 4
-  if type(opts.capsize) == "table" then
-    if #opts.capsize ~= #tv then
+  local capsize_arg = opts.capsize
+  if opts.capsizes ~= nil then capsize_arg = opts.capsizes end
+  if type(capsize_arg) == "table" then
+    if #capsize_arg ~= #tv then
       fail("polar errorbar capsize array must match the number of points")
     end
     capsizes = {}
-    for index = 1, #opts.capsize do
-      capsizes[index] = util.check_number(opts.capsize[index],
+    for index = 1, #tv do
+      capsizes[index] = util.check_number(capsize_arg[index],
         "polar errorbar capsize[" .. index .. "]", 0)
     end
     capsize = capsizes[1]
-  elseif opts.capsize ~= nil then
-    capsize = util.check_number(opts.capsize, "polar errorbar capsize", 0)
+  elseif capsize_arg ~= nil then
+    capsize = util.check_number(capsize_arg, "polar errorbar capsize", 0)
   end
   local elinewidths
   local elinewidth = 1
-  if type(opts.elinewidth) == "table" then
-    if #opts.elinewidth ~= #tv then
+  local elinewidth_arg = opts.elinewidth
+  if opts.elinewidths ~= nil then elinewidth_arg = opts.elinewidths end
+  if type(elinewidth_arg) == "table" then
+    if #elinewidth_arg ~= #tv then
       fail("polar errorbar elinewidth array must match the number of points")
     end
     elinewidths = {}
-    for index = 1, #opts.elinewidth do
-      elinewidths[index] = util.check_number(opts.elinewidth[index],
+    for index = 1, #tv do
+      elinewidths[index] = util.check_number(elinewidth_arg[index],
         "polar errorbar elinewidth[" .. index .. "]", 0)
     end
     elinewidth = elinewidths[1]
-  elseif opts.elinewidth ~= nil then
-    elinewidth = util.check_number(opts.elinewidth, "polar errorbar elinewidth", 0)
+  elseif elinewidth_arg ~= nil then
+    elinewidth = util.check_number(elinewidth_arg, "polar errorbar elinewidth", 0)
   end
   local style_opts = opts
   local ecolors
-  if type(opts.ecolor) == "table" then
+  if opts.ecolors ~= nil then
+    if type(opts.ecolors) ~= "table" or #opts.ecolors ~= #tv then
+      fail("polar errorbar ecolors must match the number of points")
+    end
+    ecolors = {}
+    for index = 1, #tv do
+      ecolors[index] = util.check_color(opts.ecolors[index],
+        "polar errorbar ecolors[" .. index .. "]")
+    end
+    style_opts = {}
+    for key, value in pairs(opts) do style_opts[key] = value end
+    style_opts.ecolor = ecolors[1]
+  elseif type(opts.ecolor) == "table" then
     if #opts.ecolor ~= #tv then
       fail("polar errorbar ecolor array must match the number of points")
     end
@@ -13219,33 +13241,37 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
   end
   local capsizes
   local capsize = 4
-  if type(opts.capsize) == "table" then
-    if #opts.capsize ~= #xv then
+  local capsize_arg = opts.capsize
+  if opts.capsizes ~= nil then capsize_arg = opts.capsizes end
+  if type(capsize_arg) == "table" then
+    if #capsize_arg ~= #xv then
       fail("errorbar capsize array must match the number of points")
     end
     capsizes = {}
-    for index = 1, #opts.capsize do
-      capsizes[index] = util.check_number(opts.capsize[index],
+    for index = 1, #xv do
+      capsizes[index] = util.check_number(capsize_arg[index],
         "errorbar capsize[" .. index .. "]", 0)
     end
     capsize = capsizes[1]
-  elseif opts.capsize ~= nil then
-    capsize = util.check_number(opts.capsize, "errorbar capsize", 0)
+  elseif capsize_arg ~= nil then
+    capsize = util.check_number(capsize_arg, "errorbar capsize", 0)
   end
   local elinewidths
   local elinewidth = 1
-  if type(opts.elinewidth) == "table" then
-    if #opts.elinewidth ~= #xv then
+  local elinewidth_arg = opts.elinewidth
+  if opts.elinewidths ~= nil then elinewidth_arg = opts.elinewidths end
+  if type(elinewidth_arg) == "table" then
+    if #elinewidth_arg ~= #xv then
       fail("errorbar elinewidth array must match the number of points")
     end
     elinewidths = {}
-    for index = 1, #opts.elinewidth do
-      elinewidths[index] = util.check_number(opts.elinewidth[index],
+    for index = 1, #xv do
+      elinewidths[index] = util.check_number(elinewidth_arg[index],
         "errorbar elinewidth[" .. index .. "]", 0)
     end
     elinewidth = elinewidths[1]
-  elseif opts.elinewidth ~= nil then
-    elinewidth = util.check_number(opts.elinewidth, "errorbar elinewidth", 0)
+  elseif elinewidth_arg ~= nil then
+    elinewidth = util.check_number(elinewidth_arg, "errorbar elinewidth", 0)
   end
   local function per_point_array(value, name, checker)
     if value == nil then return nil end
@@ -13396,7 +13422,19 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
 
   local style_opts = opts
   local point_ecolors
-  if type(opts.ecolor) == "table" then
+  if opts.ecolors ~= nil then
+    if type(opts.ecolors) ~= "table" or #opts.ecolors ~= #xv then
+      fail("errorbar ecolors must match the number of points")
+    end
+    point_ecolors = {}
+    for index = 1, #xv do
+      point_ecolors[index] = util.check_color(opts.ecolors[index],
+        "errorbar ecolors[" .. index .. "]")
+    end
+    style_opts = {}
+    for key, value in pairs(opts) do style_opts[key] = value end
+    style_opts.ecolor = point_ecolors[1]
+  elseif type(opts.ecolor) == "table" then
     if #opts.ecolor ~= #xv then
       fail("errorbar ecolor array must match the number of points")
     end
