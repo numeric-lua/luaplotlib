@@ -92,7 +92,8 @@ print("wrote " .. path)
 local mean_caps = plt.figure({ width = 480, height = 320 })
 mean_caps:boxplot({ { 1, 2, 3, 4 }, { 2, 3, 4, 5 } }, {
   showmeans = true, meanline = false,
-  meanmarker = "circle",
+  meanmarkers = { "circle", "square" },
+  meansizes = { 3, 5 },
   meanmarkeredgecolor = "#1d4ed8",
   meanmarkeredgewidth = 2,
   meancolors = { "#fee2e2", "#dbeafe" },

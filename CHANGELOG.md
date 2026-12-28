@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:eventplot` accepts plural `alphas`/`linestyles`/`capstyles`;
+  `fig:boxplot` accepts `meanmarkers`/`meansizes`.
 - `fig:quiver` and `fig:polar_quiver` accept plural `colors`/`alphas`;
   `fig:eventplot` accepts `linewidths`.
 - `fig:errorbar` and `fig:polar_errorbar` accept plural

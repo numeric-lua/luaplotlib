@@ -1267,11 +1267,14 @@ becomes one lane, and rows are offset at `1, 2, 3, ...` by default.
 | `eventalphas` | one opacity per event in [0, 1] | row opacity |
 | `eventcapstyles` | one cap style per event | row/scalar capstyle |
 | `capstyle` | `"round"`, `"butt"`, or `"square"` or one per row | `"butt"` |
+| `capstyles` | one row cap style per row | `capstyle` |
 | `labels` | array with one axis label per row | no labels |
 | `linestyle` | style string or one per row | `"solid"` |
+| `linestyles` | one row line style per row | `linestyle` |
 | `linewidth` | number ≥ 0 or one value per row | `2` |
 | `linewidths` | one row line width per row | `linewidth` |
 | `alpha` | number or one value per row in [0, 1] | `1` |
+| `alphas` | one row opacity per row | `alpha` |
 | `color`, `label` | normal series style | palette |
 
 In the default vertical orientation each value is an x coordinate and the mark
@@ -1646,6 +1649,7 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `capwidth` | number ≥ 0 or one per sample | body width |
 | `capwidths` | one cap width per sample | `capwidth` |
 | `meanmarker` | marker name or one per sample | `"circle"` |
+| `meanmarkers` | one mean marker per sample | `meanmarker` |
 | `meancolor` | color string or per-sample array | box edge |
 | `meancolors` | one mean-marker fill per sample | `meancolor` |
 | `meanmarkeredgecolor` | color string | no outline |
@@ -1665,6 +1669,7 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `meanmarkerangle` | number, degrees | `0` |
 | `meanmarkerangles` | one angle per sample, degrees | `meanmarkerangle` |
 | `meansize` | number > 0 or one per sample | `3` |
+| `meansizes` | one mean-marker size per sample | `meansize` |
 | `color`, `label` | series style | palette / no legend entry |
 
 `width`, `colors`, `edgecolors`, `alpha`, `linewidth`, `linestyle`,

@@ -876,8 +876,10 @@ fliers accept plural `flier_markers`/`flier_colors`; quiver/polar quiver accept
 plural `headwidths`/`linewidths`, errorbars accept per-point `markers`,
 quiver accepts plural `heads`/`headalphas`/`headedgewidths`, errorbar accepts
 `linecap`/`linejoin` and plural `ecolors`/`capsizes`/`elinewidths`, quiver
-accepts plural `colors`/`alphas`, eventplot accepts `linewidths`, and violin
-extrema markers accept `extremaedgecolor`. Figure
+accepts plural `colors`/`alphas`, eventplot accepts plural
+`linewidths`/`alphas`/`linestyles`/`capstyles`, boxplot mean markers accept
+`meanmarkers`/`meansizes`, and violin extrema markers accept
+`extremaedgecolor`. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

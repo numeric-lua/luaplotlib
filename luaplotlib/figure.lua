@@ -1279,7 +1279,9 @@ local BOX_OPTIONS = {
   capwidth = true,
   capwidths = true,
   meanmarker = true,
+  meanmarkers = true,
   meansize = true,
+  meansizes = true,
   meanmarkeredgecolor = true,
   meanmarkeredgecolors = true,
   meanmarkeredgewidth = true,
@@ -5831,10 +5833,12 @@ local EVENT_OPTIONS = {
   color = true, colors = true, eventcolors = true,
   label = true, labels = true,
   linewidth = true,
-  linewidths = true, linestyle = true, alpha = true,
+  linewidths = true, linestyle = true, linestyles = true,
+  alpha = true, alphas = true,
   orientation = true, lineoffsets = true, linelengths = true,
   eventlengths = true, eventoffsets = true, eventlinewidths = true,
   eventlinestyles = true, eventalphas = true, capstyle = true,
+  capstyles = true,
   eventcapstyles = true,
 }
 
@@ -5956,18 +5960,20 @@ function Figure:eventplot(positions, opts)
   local row_linewidths
   local row_alphas
   local alpha_value = 1
-  if type(opts.alpha) == "table" then
-    if #opts.alpha ~= #rows then
+  local alpha_arg = opts.alpha
+  if opts.alphas ~= nil then alpha_arg = opts.alphas end
+  if type(alpha_arg) == "table" then
+    if #alpha_arg ~= #rows then
       fail("eventplot alpha array must have one entry per row")
     end
     row_alphas = {}
-    for index = 1, #opts.alpha do
-      row_alphas[index] = util.check_alpha(opts.alpha[index],
+    for index = 1, #rows do
+      row_alphas[index] = util.check_alpha(alpha_arg[index],
         "eventplot alpha[" .. index .. "]")
     end
     alpha_value = row_alphas[1]
-  elseif opts.alpha ~= nil then
-    alpha_value = util.check_alpha(opts.alpha, "eventplot alpha")
+  elseif alpha_arg ~= nil then
+    alpha_value = util.check_alpha(alpha_arg, "eventplot alpha")
   end
   local linewidth = opts.linewidth
   if opts.linewidths ~= nil then linewidth = opts.linewidths end
@@ -5988,12 +5994,13 @@ function Figure:eventplot(positions, opts)
   end
   local row_linestyles
   local linestyle = opts.linestyle or "solid"
+  if opts.linestyles ~= nil then linestyle = opts.linestyles end
   if type(linestyle) == "table" then
     if #linestyle ~= #rows then
       fail("eventplot linestyle array must have one entry per row")
     end
     row_linestyles = {}
-    for index = 1, #linestyle do
+    for index = 1, #rows do
       local value = linestyle[index]
       if type(value) ~= "string" or not LINESTYLES[value] then
         fail("eventplot linestyle must be one of solid, dashed, dotted, or none")
@@ -6005,14 +6012,16 @@ function Figure:eventplot(positions, opts)
     fail("eventplot linestyle must be one of solid, dashed, dotted, or none")
   end
   local style_opts = opts
-  if type(opts.alpha) == "table" or type(opts.linestyle) == "table" then
+  if type(alpha_arg) == "table" or type(linestyle) == "table" or
+      opts.linestyles ~= nil then
     style_opts = {}
     for key, value in pairs(opts) do style_opts[key] = value end
-    if type(opts.alpha) == "table" then style_opts.alpha = alpha_value end
-    if type(opts.linestyle) == "table" then style_opts.linestyle = linestyle end
+    if type(alpha_arg) == "table" then style_opts.alpha = alpha_value end
+    if opts.linestyles ~= nil then style_opts.linestyle = linestyle end
   end
   local row_capstyles
   local capstyle = opts.capstyle or "butt"
+  if opts.capstyles ~= nil then capstyle = opts.capstyles end
   if type(capstyle) == "table" then
     if #capstyle ~= #rows then
       fail("eventplot capstyle array must have one entry per row")
@@ -12016,12 +12025,26 @@ function Figure:boxplot(values, opts)
     capwidths, capwidth = optional_per_sample(opts.capwidth,
       "boxplot capwidth", nil, width_checker)
   end
-  local meanmarkers, meanmarker = optional_per_sample(opts.meanmarker,
-    "boxplot meanmarker", "circle", checked_marker)
-  local meansizes, meansize = optional_per_sample(opts.meansize,
-    "boxplot meansize", 3, function(value, name)
-      return util.check_number(value, name, 0.1)
-    end)
+  local meanmarkers, meanmarker
+  if opts.meanmarkers ~= nil then
+    meanmarkers, meanmarker = optional_per_sample(opts.meanmarkers,
+      "boxplot meanmarkers", "circle", checked_marker)
+  else
+    meanmarkers, meanmarker = optional_per_sample(opts.meanmarker,
+      "boxplot meanmarker", "circle", checked_marker)
+  end
+  local meansizes, meansize
+  if opts.meansizes ~= nil then
+    meansizes, meansize = optional_per_sample(opts.meansizes,
+      "boxplot meansizes", 3, function(value, name)
+        return util.check_number(value, name, 0.1)
+      end)
+  else
+    meansizes, meansize = optional_per_sample(opts.meansize,
+      "boxplot meansize", 3, function(value, name)
+        return util.check_number(value, name, 0.1)
+      end)
+  end
   local meanmarkeredgecolor
   if opts.meanmarkeredgecolor ~= nil then
     meanmarkeredgecolor = util.check_color(opts.meanmarkeredgecolor,

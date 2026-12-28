@@ -428,6 +428,7 @@ local test_files = {
   "test_errorbar_linecaps_and_quiver_headedgewidths.lua",
   "test_errorbar_plural_error_arrays.lua",
   "test_quiver_plural_color_alpha_and_event_widths.lua",
+  "test_eventplot_and_boxplot_plural_aliases.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

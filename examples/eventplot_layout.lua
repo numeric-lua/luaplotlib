@@ -46,10 +46,10 @@ fig:eventplot({
   eventcapstyles = { "round", "square", "round", "square",
     "round", "square", "round", "square", "round", "square", "round", "square" },
   linewidths = { 2, 3, 4 },
-  alpha = { 0.5, 0.75, 1 },
-  linestyle = { "dashed", "dotted", "solid" },
+  alphas = { 0.5, 0.75, 1 },
+  linestyles = { "dashed", "dotted", "solid" },
   label = "events",
-  capstyle = { "round", "square", "round" },
+  capstyles = { "round", "square", "round" },
 })
 fig:title("Horizontal event lanes")
 fig:xlabel("lane offset")
