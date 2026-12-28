@@ -42,6 +42,8 @@ fig:violinplot(samples, {
   showmedians = true,
   showquartiles = true,
   showmeans = true,
+  meancolors = { "#fee2e2", "#dbeafe", "#dcfce7" },
+  meanmarkers = { "circle", "square", "diamond" },
   meanmarkeredgecolor = "#1e3a8a",
   meanmarkeredgewidth = 3,
   meanmarkeredgewidths = { 2, 3, 4 },

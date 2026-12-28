@@ -1590,7 +1590,9 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `caplinestyles` | one style per sample | `caplinestyle` |
 | `boxalphas` | one opacity per sample | `boxalpha` |
 | `mediancolor` | color string or one per sample | box edge |
+| `mediancolors` | one median color per sample | `mediancolor` |
 | `meanlinecolor` | color string or one per sample | box edge |
+| `meanlinecolors` | one mean-line color per sample | `meanlinecolor` |
 | `meanlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"dashed"` |
 | `meanlinestyles` | one mean-line style per sample | `meanlinestyle` |
 | `meanlinewidth` | number ≥ 0 | `1.5` |
@@ -1742,6 +1744,7 @@ each sample's extrema and normalized to the widest body.
 | `extremasize` | number ≥ 0 or one per sample | `2.5` |
 | `extremasizes` | one extrema marker size per sample | `extremasize` |
 | `meancolor` | color string or one per sample | outline color |
+| `meancolors` | one mean-marker color per sample | `meancolor` |
 | `medianwidth` | number ≥ 0 or one per sample | `2` |
 | `medianwidths` | one median width per sample | `medianwidth` |
 | `quartilewidth` | number ≥ 0 or one per sample | `1` |
@@ -1757,10 +1760,12 @@ each sample's extrema and normalized to the widest body.
 | `extremaedgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `extremaedgelinestyles` | one outline style per sample | `extremaedgelinestyle` |
 | `extremamarker` | marker name or one per sample | `"circle"` |
+| `extremamarkers` | one extrema marker per sample | `extremamarker` |
 | `extremaedgecolors` | one outline color per sample | `extremacolor` |
 | `extremaalpha` | number in [0, 1] | `1` |
 | `extremaalphas` | one opacity per sample | `extremaalpha` |
 | `meanmarker` | marker name or one per sample | `"circle"` |
+| `meanmarkers` | one mean marker per sample | `meanmarker` |
 | `meansize` | number > 0 or one per sample | `3` |
 
 `width` may be one scalar or one fraction per sample, and

@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:boxplot` accepts plural `mediancolors`/`meanlinecolors`;
+  `fig:violinplot` accepts `meancolors`, `meanmarkers`, and
+  `extremamarkers`.
 - `fig:violinplot` accepts plural `mediancolors`, `meanlinecolors`,
   `quartilecolors`, `centercolors`, and `extremacolors` arrays.
 - `fig:boxplot` accepts `flier_markersizes`/`flier_edgewidths`;

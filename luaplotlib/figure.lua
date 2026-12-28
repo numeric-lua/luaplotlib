@@ -788,6 +788,7 @@ local VIOLIN_OPTIONS = {
   extremaedgelinestyle = true,
   extremaedgelinestyles = true,
   extremamarker = true,
+  extremamarkers = true,
   extremaedgecolors = true,
   extremaalpha = true,
   extremaalphas = true,
@@ -805,11 +806,13 @@ local VIOLIN_OPTIONS = {
   meanmarkeredgealphas = true,
   meanmarkerangles = true,
   meancolor = true,
+  meancolors = true,
   medianwidth = true,
   medianwidths = true,
   quartilewidth = true,
   quartilewidths = true,
   meanmarker = true,
+  meanmarkers = true,
   meansize = true,
   medianlinestyle = true,
   quartilelinestyle = true,
@@ -1224,7 +1227,9 @@ local BOX_OPTIONS = {
   linewidth = true,
   linestyle = true,
   mediancolor = true,
+  mediancolors = true,
   meanlinecolor = true,
+  meanlinecolors = true,
   meancolor = true,
   meancolors = true,
   meanlinestyle = true,
@@ -11637,7 +11642,16 @@ function Figure:boxplot(values, opts)
     boxalpha = util.check_alpha(opts.boxalpha, "boxplot boxalpha")
   end
   local mediancolors
-  if type(opts.mediancolor) == "table" then
+  if opts.mediancolors ~= nil then
+    if type(opts.mediancolors) ~= "table" or #opts.mediancolors ~= #samples then
+      fail("boxplot mediancolors must have one entry per sample")
+    end
+    mediancolors = {}
+    for index = 1, #samples do
+      mediancolors[index] = util.check_color(opts.mediancolors[index],
+        "boxplot mediancolors[" .. index .. "]")
+    end
+  elseif type(opts.mediancolor) == "table" then
     if #opts.mediancolor ~= #samples then
       fail("boxplot mediancolor array must have one entry per sample")
     end
@@ -11650,7 +11664,16 @@ function Figure:boxplot(values, opts)
     util.check_color(opts.mediancolor, "boxplot mediancolor")
   end
   local meanlinecolors
-  if type(opts.meanlinecolor) == "table" then
+  if opts.meanlinecolors ~= nil then
+    if type(opts.meanlinecolors) ~= "table" or #opts.meanlinecolors ~= #samples then
+      fail("boxplot meanlinecolors must have one entry per sample")
+    end
+    meanlinecolors = {}
+    for index = 1, #samples do
+      meanlinecolors[index] = util.check_color(opts.meanlinecolors[index],
+        "boxplot meanlinecolors[" .. index .. "]")
+    end
+  elseif type(opts.meanlinecolor) == "table" then
     if #opts.meanlinecolor ~= #samples then
       fail("boxplot meanlinecolor array must have one entry per sample")
     end
@@ -12549,7 +12572,16 @@ function Figure:violinplot(values, opts)
       "violinplot extremasize", 0)
   end
   local meancolors
-  if type(opts.meancolor) == "table" then
+  if opts.meancolors ~= nil then
+    if type(opts.meancolors) ~= "table" or #opts.meancolors ~= sample_count then
+      fail("violinplot meancolors must have one entry per sample")
+    end
+    meancolors = {}
+    for index = 1, sample_count do
+      meancolors[index] = util.check_color(opts.meancolors[index],
+        "violinplot meancolors[" .. index .. "]")
+    end
+  elseif type(opts.meancolor) == "table" then
     if #opts.meancolor ~= sample_count then
       fail("violinplot meancolor array must match the number of samples")
     end
@@ -12681,14 +12713,28 @@ function Figure:violinplot(values, opts)
       opts.extremaedgewidth, "violinplot extremaedgewidth", nil,
       width_checker)
   end
-  local meanmarkers, meanmarker = optional_per_sample(opts.meanmarker,
-    "violinplot meanmarker", "circle", checked_marker)
+  local meanmarkers, meanmarker
+  if opts.meanmarkers ~= nil then
+    meanmarkers, meanmarker = optional_per_sample(opts.meanmarkers,
+      "violinplot meanmarkers", "circle", checked_marker)
+  else
+    meanmarkers, meanmarker = optional_per_sample(opts.meanmarker,
+      "violinplot meanmarker", "circle", checked_marker)
+  end
   local meansizes, meansize = optional_per_sample(opts.meansize,
     "violinplot meansize", 3, function(value, name)
       return util.check_number(value, name, 0.1)
     end)
-  local extremamarkers, extremamarker = optional_per_sample(
-    opts.extremamarker, "violinplot extremamarker", "circle", checked_marker)
+  local extremamarkers, extremamarker
+  if opts.extremamarkers ~= nil then
+    extremamarkers, extremamarker = optional_per_sample(
+      opts.extremamarkers, "violinplot extremamarkers", "circle",
+      checked_marker)
+  else
+    extremamarkers, extremamarker = optional_per_sample(
+      opts.extremamarker, "violinplot extremamarker", "circle",
+      checked_marker)
+  end
   local extremaedgecolors = optional_per_sample(opts.extremaedgecolors,
     "violinplot extremaedgecolors", nil, util.check_color)
   local extremaalpha = 1

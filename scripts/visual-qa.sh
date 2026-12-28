@@ -2328,6 +2328,8 @@ grep -q 'class="violin-mean-marker"[^>]*stroke-opacity="0.5"' "$VIOLIN_H" ||
   fail "$VIOLIN_H should fade violin mean marker outlines"
 grep -q 'class="violin-mean-marker"[^>]*stroke="#1e3a8a" stroke-width="3"' "$VIOLIN_H" ||
   fail "$VIOLIN_H should style violin mean marker edge color and widths"
+grep -q 'class="violin-mean-marker"[^>]*fill="#dcfce7"' "$VIOLIN_H" ||
+  fail "$VIOLIN_H should vary violin mean marker fill colors"
 violin_widths=$(grep -o 'class="series series-violin"[^>]*data-width="[^"]*"' "$VIOLIN_H" |
   sed -E 's/.*data-width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$violin_widths" -eq 3 ] ||
