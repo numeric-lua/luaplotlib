@@ -163,6 +163,21 @@ function Axes3D:plot(x, y, z, opts)
   if markerfacecolor ~= nil and type(markerfacecolor) ~= "table" then
     markerfacecolor = util.check_color(markerfacecolor, "plot3 markerfacecolor")
   end
+  local linealpha = nil
+  if opts.linealpha ~= nil then
+    linealpha = util.check_alpha(opts.linealpha, "plot3 linealpha")
+  end
+  local linealphas = opts.linealphas
+  if linealphas ~= nil then
+    if #linealphas ~= #xv then
+      error("plot3 linealphas must have one entry per point")
+    end
+    for index = 1, #linealphas do
+      linealphas[index] = util.check_alpha(linealphas[index],
+        "plot3 linealphas[" .. index .. "]")
+    end
+    linealpha = linealphas[1]
+  end
   local markerfillalpha = nil
   if opts.markerfillalpha ~= nil then
     markerfillalpha = util.check_alpha(opts.markerfillalpha,
@@ -392,7 +407,7 @@ function Axes3D:plot(x, y, z, opts)
     color = opts.color or "#1f77b4", label = opts.label,
     linewidth = linewidth, linestyle = linestyle, linecap = linecap,
     linejoin = linejoin, linecaps = linecaps, linejoins = linejoins, colors = colors, linewidths = linewidths, linestyles = linestyles,
-    alpha = alpha,
+    alpha = alpha, linealpha = linealpha, linealphas = linealphas,
     alphas = alphas, marker = marker, markers = markers,
     markerfacecolor = markerfacecolor, markerfillalpha = markerfillalpha,
     markeralpha = markeralpha, markerfacecolors = markerfacecolors,
@@ -1592,7 +1607,8 @@ function Axes3D:to_svg()
         local width = s.linewidths and s.linewidths[i] or s.linewidth or 2
         local linestyle = s.linestyles and s.linestyles[i] or
           s.linestyle or "solid"
-        local alpha = s.alphas and s.alphas[i] or s.alpha or 1
+        local alpha = s.linealphas and s.linealphas[i] or
+          s.linealpha or s.alphas and s.alphas[i] or s.alpha or 1
         local opacity = alpha < 1 and
           string.format(' stroke-opacity="%s"', util.fmt(alpha)) or ""
         if i > 1 then
@@ -1883,7 +1899,9 @@ function Axes3D:to_scene()
         copy1d(item.markeralphas) or nil,
       markers = item.markers, colors = item.colors,
       linewidths = item.linewidths, linestyles = item.linestyles,
-      alpha = item.alpha, alphas = item.alphas, edgecolor = item.edgecolor,
+      alpha = item.alpha, linealpha = item.linealpha,
+      linealphas = item.linealphas and copy1d(item.linealphas) or nil,
+      alphas = item.alphas, edgecolor = item.edgecolor,
       edgecolors = item.edgecolors, edgewidth = item.edgewidth,
       edgewidths = item.edgewidths and copy1d(item.edgewidths) or nil,
       markerangle = item.markerangle or 0,

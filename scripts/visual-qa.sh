@@ -1462,6 +1462,8 @@ grep -q 'class="heatmap-cell"[^>]*stroke="#334155" stroke-width="1.2" stroke-opa
   fail "$IMSHOW should style its heatmap cell outlines"
 grep -q 'class="colorbar-frame"[^>]*rx="6"' "$IMSHOW" ||
   fail "$IMSHOW should round its colorbar frame"
+grep -q 'class="heatmap-cell"[^>]*fill-opacity="0.5"' "$IMSHOW" ||
+  fail "$IMSHOW should vary per-cell alpha"
 grep -q 'class="colorbar-title-background"[^>]*stroke-linecap="square"' "$IMSHOW" ||
   fail "$IMSHOW should cap its colorbar title background"
 grep -q 'class="colorbar-label-background"[^>]*stroke-linecap="round"' "$IMSHOW" ||

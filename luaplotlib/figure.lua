@@ -829,6 +829,7 @@ local VIOLIN_OPTIONS = {
   meanmarker = true,
   meanmarkers = true,
   meansize = true,
+  meansizes = true,
   medianlinestyle = true,
   quartilelinestyle = true,
   centerlinestyle = true,
@@ -978,6 +979,7 @@ local PIE_OPTIONS = {
 
 local BARH_OPTIONS = {
   color = true,
+  colors = true,
   label = true,
   labels = true,
   height = true,
@@ -1084,6 +1086,7 @@ local IMAGE_OPTIONS = {
   colorbar_ticks = true,
   colorbar_tick_values = true,
   alpha = true,
+  alphas = true,
   label = true,
   extent = true,
   origin = true,
@@ -10574,13 +10577,15 @@ function Figure:barh(labels_or_y, values, opts)
     for i = 1, #labels_or_positions do positions[i] = labels_or_positions[i] end
   end
   local bar_colors = nil
-  if opts.bar_colors ~= nil then
-    if type(opts.bar_colors) ~= "table" or #opts.bar_colors ~= #values_v then
+  local barh_color_arg = opts.bar_colors
+  if opts.colors ~= nil then barh_color_arg = opts.colors end
+  if barh_color_arg ~= nil then
+    if type(barh_color_arg) ~= "table" or #barh_color_arg ~= #values_v then
       fail("barh bar_colors must have one color per bar")
     end
     bar_colors = {}
-    for i = 1, #opts.bar_colors do
-      bar_colors[i] = util.check_color(opts.bar_colors[i],
+    for i = 1, #values_v do
+      bar_colors[i] = util.check_color(barh_color_arg[i],
         "barh bar_colors[" .. i .. "]")
     end
   end
@@ -11203,6 +11208,22 @@ function Figure:imshow(values, opts)
   if opts.alpha ~= nil then
     alpha = util.check_alpha(opts.alpha, "imshow alpha")
   end
+  local alphas
+  if opts.alphas ~= nil then
+    local alpha_rows, alpha_cols, alpha_matrix = data.matrix(opts.alphas,
+      "imshow alphas")
+    if alpha_rows ~= rows or alpha_cols ~= cols then
+      fail("imshow alphas must match the value matrix shape")
+    end
+    alphas = {}
+    for r = 1, rows do
+      alphas[r] = {}
+      for c = 1, cols do
+        alphas[r][c] = util.check_alpha(alpha_matrix[r][c],
+          string.format("imshow alphas[%d][%d]", r, c))
+      end
+    end
+  end
   local edgecolor
   if opts.edgecolor ~= nil then
     edgecolor = util.check_color(opts.edgecolor, "imshow edgecolor")
@@ -11227,7 +11248,7 @@ function Figure:imshow(values, opts)
   end
   self._colorbar = colorbar
   self._series[#self._series + 1] = {
-    kind = "image", values = matrix, rows = rows, cols = cols,
+    kind = "image", values = matrix, rows = rows, cols = cols, alphas = alphas,
     vmin = minimum, vmax = maximum, extent = extent, origin = origin,
     colorbar_label = colorbar_label,
     colorbar_ticks = colorbar_ticks,
@@ -12898,10 +12919,18 @@ function Figure:violinplot(values, opts)
     meanmarkers, meanmarker = optional_per_sample(opts.meanmarker,
       "violinplot meanmarker", "circle", checked_marker)
   end
-  local meansizes, meansize = optional_per_sample(opts.meansize,
-    "violinplot meansize", 3, function(value, name)
-      return util.check_number(value, name, 0.1)
-    end)
+  local meansizes, meansize
+  if opts.meansizes ~= nil then
+    meansizes, meansize = optional_per_sample(opts.meansizes,
+      "violinplot meansizes", 3, function(value, name)
+        return util.check_number(value, name, 0.1)
+      end)
+  else
+    meansizes, meansize = optional_per_sample(opts.meansize,
+      "violinplot meansize", 3, function(value, name)
+        return util.check_number(value, name, 0.1)
+      end)
+  end
   local extremamarkers, extremamarker
   if opts.extremamarkers ~= nil then
     extremamarkers, extremamarker = optional_per_sample(

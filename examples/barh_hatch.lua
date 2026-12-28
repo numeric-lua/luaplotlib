@@ -23,7 +23,7 @@ local plt = require("luaplotlib")
 local fig = plt.figure({ width = 820, height = 460 })
 fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   color = "#4c78a8",
-  bar_colors = { "#4c78a8", "#f58518", "#54a24b", "#b279a2" },
+  colors = { "#4c78a8", "#f58518", "#54a24b", "#b279a2" },
   edgecolor = "#1f2937",
   edgecolors = { "#1f2937", "#7c3aed", "#0f766e", "#b45309" },
   linewidths = { 1, 2, 3, 4 },

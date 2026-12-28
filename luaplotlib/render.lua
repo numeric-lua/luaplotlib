@@ -1088,10 +1088,16 @@ local function render_image(series, map_x, map_y, buf)
       if metadata ~= "" then
         cell_metadata = string.format(' data-row="%d" data-col="%d"', row, col)
       end
+      local cell_opacity = opacity
+      if series.alphas ~= nil then
+        local cell_alpha = series.alphas[row][col]
+        cell_opacity = cell_alpha < 1 and
+          string.format(' fill-opacity="%s"', util.fmt(cell_alpha)) or ""
+      end
       buf[#buf + 1] = string.format(
         '   <rect class="heatmap-cell" x="%s" y="%s" width="%s" height="%s" fill="%s"%s%s%s/>',
         util.fmt(left), util.fmt(top), util.fmt(math.abs(x1 - x0)),
-        util.fmt(math.abs(y1 - y0)), color, cell_metadata, opacity,
+        util.fmt(math.abs(y1 - y0)), color, cell_metadata, cell_opacity,
         cell_edge)
     end
   end

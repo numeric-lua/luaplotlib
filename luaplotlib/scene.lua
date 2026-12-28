@@ -1395,6 +1395,12 @@ function M.from_figure(figure)
       copy.cols = series.cols
       copy.values = {}
       for row = 1, series.rows do copy.values[row] = copy_array(series.values[row]) end
+      if series.alphas ~= nil then
+        copy.alphas = {}
+        for row = 1, series.rows do
+          copy.alphas[row] = copy_array(series.alphas[row])
+        end
+      end
       copy.vmin = series.vmin
       copy.vmax = series.vmax
       copy.origin = series.origin or "upper"

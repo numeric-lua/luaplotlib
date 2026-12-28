@@ -829,7 +829,8 @@ figure that already has Cartesian series or annotations.
 ### `fig:barh(labels_or_y, values, opts)`
 
 Horizontal bars for a single numeric series. Category labels are placed on the
-y axis; `bar_colors`, `edgecolors` (one outline color per bar), `show_values`,
+y axis; `bar_colors` (or its `colors` alias), `edgecolors` (one outline color
+per bar), `show_values`,
 `linewidth` and `height` (one value per bar), `left` (one origin per bar), and
 `align = "center" | "edge"` behave like `bar`. `xerr` adds horizontal error
 bars using the same symmetric/asymmetric forms as `errorbar`; `ecolor`,
@@ -1544,6 +1545,7 @@ the color range; `colorbar` defaults to true. Values must be finite.
 | `colorbar_ticks` | integer in [2, 10] | `3` when a title/explicit mode uses the extended bar |
 | `colorbar_tick_values` | increasing numeric table within `vmin`/`vmax` | uniform ticks |
 | `alpha` | number in [0, 1] | `1` |
+| `alphas` | matrix matching `values` shape, values in [0, 1] | `alpha` |
 | `edgecolor` | color string | no outline |
 | `linewidth` | number ≥ 0 | `1` |
 | `edgealpha` | number in [0, 1] | `1` |
@@ -1804,6 +1806,7 @@ each sample's extrema and normalized to the widest body.
 | `meanmarker` | marker name or one per sample | `"circle"` |
 | `meanmarkers` | one mean marker per sample | `meanmarker` |
 | `meansize` | number > 0 or one per sample | `3` |
+| `meansizes` | one mean-marker size per sample | `meansize` |
 
 `width` may be one scalar or one fraction per sample, and
 `alpha`/`edgecolors`/`linewidth`/`linestyle`/`mediancolor`/`meanlinecolor`/
@@ -3006,7 +3009,7 @@ limits; larger values zoom out. `opts.box_aspect` is a three-element table of
 positive x/y/z scale factors. `opts.nticks` (2–10, default `5`) controls the
 tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `plot` accepts `linewidth`/`linestyle`/`linecap`/`linejoin` plus per-point `colors`, `linewidths`,
-`linestyles`, `linecaps`, `linejoins`, `alpha`, `marker`, `markers`, `markersize`, `markersizes`, `sizes`,
+`linestyles`, `linecaps`, `linejoins`, `linealpha`, `linealphas`, `alpha`, `marker`, `markers`, `markersize`, `markersizes`, `sizes`,
 `markerfacecolor`, `markerfacecolors`, `markerfillalpha`, `markerfillalphas`,
 `markeralpha`, `markeralphas`, `markeredgecolor`, `markeredgecolors`,
 `markeredgewidths`, `markeredgealpha`, `markeredgealphas`,

@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:violinplot` accepts `meansizes`; `fig:barh` accepts `colors`;
+  `figure3d:plot` accepts `linealpha`/`linealphas`; `fig:imshow` accepts a
+  per-cell `alphas` matrix.
 - `fig:eventplot` accepts plural `alphas`/`linestyles`/`capstyles`;
   `fig:boxplot` accepts `meanmarkers`/`meansizes`.
 - `fig:quiver` and `fig:polar_quiver` accept plural `colors`/`alphas`;
