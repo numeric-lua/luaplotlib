@@ -254,6 +254,7 @@ local POLAR_QUIVER_OPTIONS = {
   color = true,
   label = true,
   linewidth = true,
+  linewidths = true,
   alpha = true,
   shaftcolor = true,
   headcolor = true,
@@ -279,6 +280,7 @@ local POLAR_QUIVER_OPTIONS = {
   linestyles = true,
   head = true,
   headwidth = true,
+  headwidths = true,
   scale = true,
   pivot = true,
   max_arrows = true,
@@ -791,6 +793,7 @@ local VIOLIN_OPTIONS = {
   extremaedgelinestyles = true,
   extremamarker = true,
   extremamarkers = true,
+  extremaedgecolor = true,
   extremaedgecolors = true,
   extremaalpha = true,
   extremaalphas = true,
@@ -1158,6 +1161,7 @@ local QUIVER_OPTIONS = {
   color = true,
   label = true,
   linewidth = true,
+  linewidths = true,
   alpha = true,
   shaftcolor = true,
   headcolor = true,
@@ -1183,6 +1187,7 @@ local QUIVER_OPTIONS = {
   linestyles = true,
   head = true,
   headwidth = true,
+  headwidths = true,
   scale = true,
   pivot = true,
   max_arrows = true,
@@ -2424,18 +2429,20 @@ function Figure:quiver(x, y, u, v, opts)
   end
   local point_linewidths
   local linewidth = 1.2
-  if type(opts.linewidth) == "table" then
-    if #opts.linewidth ~= count then
+  local linewidth_arg = opts.linewidth
+  if opts.linewidths ~= nil then linewidth_arg = opts.linewidths end
+  if type(linewidth_arg) == "table" then
+    if #linewidth_arg ~= count then
       fail("quiver linewidth array must match the number of vectors")
     end
     point_linewidths = {}
     for index = 1, count do
-      point_linewidths[index] = util.check_number(opts.linewidth[index],
+      point_linewidths[index] = util.check_number(linewidth_arg[index],
         "quiver linewidth[" .. index .. "]", 0)
     end
     linewidth = point_linewidths[1]
-  elseif opts.linewidth ~= nil then
-    linewidth = util.check_number(opts.linewidth, "quiver linewidth", 0)
+  elseif linewidth_arg ~= nil then
+    linewidth = util.check_number(linewidth_arg, "quiver linewidth", 0)
   end
   local heads
   local head = 6
@@ -2454,18 +2461,20 @@ function Figure:quiver(x, y, u, v, opts)
   end
   local headwidths
   local headwidth = 0.9
-  if type(opts.headwidth) == "table" then
-    if #opts.headwidth ~= count then
+  local headwidth_arg = opts.headwidth
+  if opts.headwidths ~= nil then headwidth_arg = opts.headwidths end
+  if type(headwidth_arg) == "table" then
+    if #headwidth_arg ~= count then
       fail("quiver headwidth array must match the number of vectors")
     end
     headwidths = {}
     for index = 1, count do
-      headwidths[index] = util.check_number(opts.headwidth[index],
+      headwidths[index] = util.check_number(headwidth_arg[index],
         "quiver headwidth[" .. index .. "]", 0)
     end
     headwidth = headwidths[1]
-  elseif opts.headwidth ~= nil then
-    headwidth = util.check_number(opts.headwidth, "quiver headwidth", 0)
+  elseif headwidth_arg ~= nil then
+    headwidth = util.check_number(headwidth_arg, "quiver headwidth", 0)
   end
   local scale = nil
   if opts.scale ~= nil then
@@ -4233,18 +4242,20 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   end
   local linewidths
   local linewidth = 1.2
-  if type(opts.linewidth) == "table" then
-    if #opts.linewidth ~= count then
+  local linewidth_arg = opts.linewidth
+  if opts.linewidths ~= nil then linewidth_arg = opts.linewidths end
+  if type(linewidth_arg) == "table" then
+    if #linewidth_arg ~= count then
       fail("polar quiver linewidth array must match the number of vectors")
     end
     linewidths = {}
     for index = 1, count do
-      linewidths[index] = util.check_number(opts.linewidth[index],
+      linewidths[index] = util.check_number(linewidth_arg[index],
         "polar quiver linewidth[" .. index .. "]", 0)
     end
     linewidth = linewidths[1]
-  elseif opts.linewidth ~= nil then
-    linewidth = util.check_number(opts.linewidth,
+  elseif linewidth_arg ~= nil then
+    linewidth = util.check_number(linewidth_arg,
       "polar quiver linewidth", 0)
   end
   local heads
@@ -4264,18 +4275,20 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   end
   local headwidths
   local headwidth = 0.9
-  if type(opts.headwidth) == "table" then
-    if #opts.headwidth ~= count then
+  local headwidth_arg = opts.headwidth
+  if opts.headwidths ~= nil then headwidth_arg = opts.headwidths end
+  if type(headwidth_arg) == "table" then
+    if #headwidth_arg ~= count then
       fail("polar quiver headwidth array must match the number of vectors")
     end
     headwidths = {}
     for index = 1, count do
-      headwidths[index] = util.check_number(opts.headwidth[index],
+      headwidths[index] = util.check_number(headwidth_arg[index],
         "polar quiver headwidth[" .. index .. "]", 0)
     end
     headwidth = headwidths[1]
-  elseif opts.headwidth ~= nil then
-    headwidth = util.check_number(opts.headwidth,
+  elseif headwidth_arg ~= nil then
+    headwidth = util.check_number(headwidth_arg,
       "polar quiver headwidth", 0)
   end
   local scale = nil
@@ -12760,8 +12773,22 @@ function Figure:violinplot(values, opts)
       opts.extremamarker, "violinplot extremamarker", "circle",
       checked_marker)
   end
-  local extremaedgecolors = optional_per_sample(opts.extremaedgecolors,
-    "violinplot extremaedgecolors", nil, util.check_color)
+  local extremaedgecolor
+  if opts.extremaedgecolor ~= nil and
+      type(opts.extremaedgecolor) ~= "table" then
+    extremaedgecolor = util.check_color(opts.extremaedgecolor,
+      "violinplot extremaedgecolor")
+  end
+  local extremaedgecolors
+  if opts.extremaedgecolors ~= nil then
+    extremaedgecolors = optional_per_sample(opts.extremaedgecolors,
+      "violinplot extremaedgecolors", nil, util.check_color)
+  elseif type(opts.extremaedgecolor) == "table" then
+    extremaedgecolors = optional_per_sample(opts.extremaedgecolor,
+      "violinplot extremaedgecolor", nil, util.check_color)
+    extremaedgecolor = extremaedgecolors and extremaedgecolors[1] or
+      extremaedgecolor
+  end
   local extremaalpha = 1
   if opts.extremaalpha ~= nil then
     extremaalpha = util.check_alpha(opts.extremaalpha,
@@ -12990,7 +13017,7 @@ function Figure:violinplot(values, opts)
     style.extremamarker = extremamarkers and extremamarkers[index] or
       extremamarker
     style.extremaedgecolor = extremaedgecolors and
-      extremaedgecolors[index] or nil
+      extremaedgecolors[index] or extremaedgecolor
     style.extremaalpha = extremaalphas and extremaalphas[index] or
       extremaalpha
     style.meanmarkeredgecolor = meanmarkeredgecolors and

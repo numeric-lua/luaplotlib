@@ -641,8 +641,10 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `color` | color string or per-vector array | next palette color |
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 or per-vector array | `1.2` |
+| `linewidths` | per-vector line widths | `linewidth` |
 | `head` | number ≥ 0 or per-vector array, SVG user units | `5` |
 | `headwidth` | number ≥ 0 or per-vector array, relative to `head` | `0.9` |
+| `headwidths` | per-vector head widths | `headwidth` |
 | `alpha` | number or per-vector array in [0, 1] | `1` |
 | `shaftcolor` | scalar shaft color | `color` |
 | `headcolor` | scalar head fill | `color` |
@@ -991,8 +993,10 @@ the arrows stay legible on linear and log axes.
 | `color` | color string or per-vector array | next palette color |
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 or per-vector array | `1.2` |
+| `linewidths` | per-vector line widths | `linewidth` |
 | `head` | number ≥ 0 or per-vector array (SVG user units) | `6` |
 | `headwidth` | number ≥ 0 or per-vector array, relative to `head` | `0.9` |
+| `headwidths` | per-vector head widths | `headwidth` |
 | `scale` | positive number | automatic |
 | `pivot` | `"tail"`, `"middle"`, or `"tip"` | `"tail"` |
 | `max_arrows` | integer in [1, 4096] | `512` |
@@ -1765,7 +1769,8 @@ each sample's extrema and normalized to the widest body.
 | `extremaedgelinestyles` | one outline style per sample | `extremaedgelinestyle` |
 | `extremamarker` | marker name or one per sample | `"circle"` |
 | `extremamarkers` | one extrema marker per sample | `extremamarker` |
-| `extremaedgecolors` | one outline color per sample | `extremacolor` |
+| `extremaedgecolor` | color string or one per sample | `extremacolor` |
+| `extremaedgecolors` | one outline color per sample | `extremaedgecolor` |
 | `extremaalpha` | number in [0, 1] | `1` |
 | `extremaalphas` | one opacity per sample | `extremaalpha` |
 | `meanmarker` | marker name or one per sample | `"circle"` |

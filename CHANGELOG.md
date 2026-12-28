@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:quiver` and `fig:polar_quiver` accept plural `headwidths`/`linewidths`;
+  `fig:violinplot` accepts `extremaedgecolor` scalar/table.
 - `fig:pie` accepts plural `leader_visibles` arrays.
 - `fig:scatter` and `fig:polar_scatter` accept `sizes`; `fig:boxplot` accepts
   plural `flier_markers`/`flier_colors`.

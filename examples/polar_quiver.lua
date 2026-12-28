@@ -77,9 +77,9 @@ fig:polar_config({ rmax = 6 })
 fig:polar_quiver(theta, r, u, v, {
   label = "swirling vector field",
   color = arrow_colors,
-  linewidth = arrow_widths,
+  linewidths = arrow_widths,
   head = arrow_heads,
-  headwidth = arrow_headwidths,
+  headwidths = arrow_headwidths,
   alpha = arrow_alphas,
   shaftcolors = shaft_colors,
   headcolors = head_colors,
