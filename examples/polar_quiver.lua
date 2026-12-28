@@ -76,11 +76,11 @@ local fig = plt.figure({ width = 640, height = 640, dpi = 100 })
 fig:polar_config({ rmax = 6 })
 fig:polar_quiver(theta, r, u, v, {
   label = "swirling vector field",
-  color = arrow_colors,
+  colors = arrow_colors,
   linewidths = arrow_widths,
   heads = arrow_heads,
   headwidths = arrow_headwidths,
-  alpha = arrow_alphas,
+  alphas = arrow_alphas,
   shaftcolors = shaft_colors,
   headcolors = head_colors,
   headedgecolors = head_edges,

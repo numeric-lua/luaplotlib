@@ -257,10 +257,12 @@ local POLAR_ERRORBAR_OPTIONS = {
 
 local POLAR_QUIVER_OPTIONS = {
   color = true,
+  colors = true,
   label = true,
   linewidth = true,
   linewidths = true,
   alpha = true,
+  alphas = true,
   shaftcolor = true,
   headcolor = true,
   headedgecolor = true,
@@ -1167,10 +1169,12 @@ local HEXBIN_OPTIONS = {
 
 local QUIVER_OPTIONS = {
   color = true,
+  colors = true,
   label = true,
   linewidth = true,
   linewidths = true,
   alpha = true,
+  alphas = true,
   shaftcolor = true,
   headcolor = true,
   headedgecolor = true,
@@ -2522,7 +2526,19 @@ function Figure:quiver(x, y, u, v, opts)
 
   local style_opts = opts
   local point_colors
-  if type(opts.color) == "table" then
+  if opts.colors ~= nil then
+    if type(opts.colors) ~= "table" or #opts.colors ~= count then
+      fail("quiver colors must match the number of vectors")
+    end
+    point_colors = {}
+    for index = 1, count do
+      point_colors[index] = util.check_color(opts.colors[index],
+        "quiver colors[" .. index .. "]")
+    end
+    style_opts = {}
+    for key, value in pairs(opts) do style_opts[key] = value end
+    style_opts.color = point_colors[1]
+  elseif type(opts.color) == "table" then
     if #opts.color ~= count then
       fail("quiver color array must match the number of vectors")
     end
@@ -2536,7 +2552,21 @@ function Figure:quiver(x, y, u, v, opts)
     style_opts.color = point_colors[1]
   end
   local alphas
-  if type(opts.alpha) == "table" then
+  if opts.alphas ~= nil then
+    if type(opts.alphas) ~= "table" or #opts.alphas ~= count then
+      fail("quiver alphas must match the number of vectors")
+    end
+    alphas = {}
+    for index = 1, count do
+      alphas[index] = util.check_alpha(opts.alphas[index],
+        "quiver alphas[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.alpha = alphas[1]
+  elseif type(opts.alpha) == "table" then
     if #opts.alpha ~= count then
       fail("quiver alpha array must match the number of vectors")
     end
@@ -4366,7 +4396,19 @@ function Figure:polar_quiver(theta, r, u, v, opts)
 
   local style_opts = opts
   local point_colors
-  if type(opts.color) == "table" then
+  if opts.colors ~= nil then
+    if type(opts.colors) ~= "table" or #opts.colors ~= count then
+      fail("polar quiver colors must match the number of vectors")
+    end
+    point_colors = {}
+    for index = 1, count do
+      point_colors[index] = util.check_color(opts.colors[index],
+        "polar quiver colors[" .. index .. "]")
+    end
+    style_opts = {}
+    for key, value in pairs(opts) do style_opts[key] = value end
+    style_opts.color = point_colors[1]
+  elseif type(opts.color) == "table" then
     if #opts.color ~= count then
       fail("polar quiver color array must match the number of vectors")
     end
@@ -4380,7 +4422,21 @@ function Figure:polar_quiver(theta, r, u, v, opts)
     style_opts.color = point_colors[1]
   end
   local alphas
-  if type(opts.alpha) == "table" then
+  if opts.alphas ~= nil then
+    if type(opts.alphas) ~= "table" or #opts.alphas ~= count then
+      fail("polar quiver alphas must match the number of vectors")
+    end
+    alphas = {}
+    for index = 1, count do
+      alphas[index] = util.check_alpha(opts.alphas[index],
+        "polar quiver alphas[" .. index .. "]")
+    end
+    if style_opts == opts then
+      style_opts = {}
+      for key, value in pairs(opts) do style_opts[key] = value end
+    end
+    style_opts.alpha = alphas[1]
+  elseif type(opts.alpha) == "table" then
     if #opts.alpha ~= count then
       fail("polar quiver alpha array must match the number of vectors")
     end
@@ -5774,7 +5830,8 @@ end
 local EVENT_OPTIONS = {
   color = true, colors = true, eventcolors = true,
   label = true, labels = true,
-  linewidth = true, linestyle = true, alpha = true,
+  linewidth = true,
+  linewidths = true, linestyle = true, alpha = true,
   orientation = true, lineoffsets = true, linelengths = true,
   eventlengths = true, eventoffsets = true, eventlinewidths = true,
   eventlinestyles = true, eventalphas = true, capstyle = true,
@@ -5913,6 +5970,7 @@ function Figure:eventplot(positions, opts)
     alpha_value = util.check_alpha(opts.alpha, "eventplot alpha")
   end
   local linewidth = opts.linewidth
+  if opts.linewidths ~= nil then linewidth = opts.linewidths end
   if type(linewidth) == "table" then
     if #linewidth ~= #rows then
       fail("eventplot linewidth array must have one entry per row")

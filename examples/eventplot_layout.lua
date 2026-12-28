@@ -45,7 +45,7 @@ fig:eventplot({
   eventalphas = { 0.45, 0.55, 0.65, 0.75, 0.5, 0.6, 0.7, 0.8, 0.55, 0.65, 0.75, 0.85 },
   eventcapstyles = { "round", "square", "round", "square",
     "round", "square", "round", "square", "round", "square", "round", "square" },
-  linewidth = { 2, 3, 4 },
+  linewidths = { 2, 3, 4 },
   alpha = { 0.5, 0.75, 1 },
   linestyle = { "dashed", "dotted", "solid" },
   label = "events",

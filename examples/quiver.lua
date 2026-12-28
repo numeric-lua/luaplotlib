@@ -73,12 +73,12 @@ end
 local fig = plt.figure({ width = 820, height = 560 })
 fig:quiver(x, y, u, v, {
   label = "rotation field",
-  color = arrow_colors,
+  colors = arrow_colors,
   pivot = "middle",
   heads = arrow_heads,
   headwidths = arrow_headwidths,
   linewidths = arrow_widths,
-  alpha = arrow_alphas,
+  alphas = arrow_alphas,
   shaftcolors = shaft_colors,
   headcolors = head_colors,
   headedgecolors = head_edges,

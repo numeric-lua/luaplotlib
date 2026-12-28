@@ -644,6 +644,7 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `pivot` | `"tail"`, `"middle"`, or `"tip"` | `"tail"` |
 | `max_arrows` | integer in [1, 4096] | `512` |
 | `color` | color string or per-vector array | next palette color |
+| `colors` | per-vector base colors | `color` |
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 or per-vector array | `1.2` |
 | `linewidths` | per-vector line widths | `linewidth` |
@@ -652,6 +653,7 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `headwidth` | number ≥ 0 or per-vector array, relative to `head` | `0.9` |
 | `headwidths` | per-vector head widths | `headwidth` |
 | `alpha` | number or per-vector array in [0, 1] | `1` |
+| `alphas` | per-vector opacity in [0, 1] | `alpha` |
 | `shaftcolor` | scalar shaft color | `color` |
 | `headcolor` | scalar head fill | `color` |
 | `headedgecolor` | scalar head outline | no outline |
@@ -1006,6 +1008,7 @@ the arrows stay legible on linear and log axes.
 | Option | Type | Default |
 | --- | --- | --- |
 | `color` | color string or per-vector array | next palette color |
+| `colors` | per-vector base colors | `color` |
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 or per-vector array | `1.2` |
 | `linewidths` | per-vector line widths | `linewidth` |
@@ -1019,6 +1022,7 @@ the arrows stay legible on linear and log axes.
 | `normalize` | boolean | `false` |
 | `angles` | `"xy"` or `"uv"` | `"xy"` |
 | `alpha` | number or per-vector array in [0, 1] | `1` |
+| `alphas` | per-vector opacity in [0, 1] | `alpha` |
 | `headalpha` | scalar head fill/outline opacity | `alpha` |
 | `headalphas` | per-vector head opacity | `headalpha` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
@@ -1266,6 +1270,7 @@ becomes one lane, and rows are offset at `1, 2, 3, ...` by default.
 | `labels` | array with one axis label per row | no labels |
 | `linestyle` | style string or one per row | `"solid"` |
 | `linewidth` | number ≥ 0 or one value per row | `2` |
+| `linewidths` | one row line width per row | `linewidth` |
 | `alpha` | number or one value per row in [0, 1] | `1` |
 | `color`, `label` | normal series style | palette |
 
