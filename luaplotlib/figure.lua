@@ -86,6 +86,7 @@ local POLAR_SCATTER_OPTIONS = {
   colors = true,
   label = true,
   size = true,
+  sizes = true,
   s = true,
   markersize = true,
   markersizes = true,
@@ -400,6 +401,7 @@ local SCATTER_OPTIONS = {
   colors = true,
   label = true,
   size = true,
+  sizes = true,
   s = true,
   markersize = true,
   markersizes = true,
@@ -1204,9 +1206,11 @@ local BOX_OPTIONS = {
   showwhiskers = true,
   showcaps = true,
   flier_marker = true,
+  flier_markers = true,
   flier_markersize = true,
   flier_markersizes = true,
   flier_color = true,
+  flier_colors = true,
   flier_edgecolor = true,
   flier_edgecolors = true,
   flier_edgejoin = true,
@@ -3055,14 +3059,20 @@ function Figure:polar_scatter(theta, r, opts)
 
   local radius = 4
   local radii
-  if opts.markersizes ~= nil then
-    if type(opts.markersizes) ~= "table" or #opts.markersizes ~= #tv then
-      fail("polar scatter markersizes must match the number of points")
+  if opts.markersizes ~= nil or opts.sizes ~= nil then
+    local size_list = opts.markersizes
+    local size_name = "polar scatter markersizes"
+    if size_list == nil then
+      size_list = opts.sizes
+      size_name = "polar scatter sizes"
+    end
+    if type(size_list) ~= "table" or #size_list ~= #tv then
+      fail(size_name .. " must match the number of points")
     end
     radii = {}
     for index = 1, #tv do
-      radii[index] = util.check_number(opts.markersizes[index],
-        "polar scatter markersizes[" .. index .. "]", 0.1)
+      radii[index] = util.check_number(size_list[index],
+        size_name .. "[" .. index .. "]", 0.1)
     end
     radius = radii[1]
   else
@@ -5375,14 +5385,20 @@ function Figure:scatter(x, y, opts)
 
   local radius = 4
   local radii
-  if opts.markersizes ~= nil then
-    if type(opts.markersizes) ~= "table" or #opts.markersizes ~= #xv then
-      fail("scatter markersizes must match the number of points")
+  if opts.markersizes ~= nil or opts.sizes ~= nil then
+    local size_list = opts.markersizes
+    local size_name = "scatter markersizes"
+    if size_list == nil then
+      size_list = opts.sizes
+      size_name = "scatter sizes"
+    end
+    if type(size_list) ~= "table" or #size_list ~= #xv then
+      fail(size_name .. " must match the number of points")
     end
     radii = {}
     for i = 1, #xv do
-      radii[i] = util.check_number(opts.markersizes[i],
-        "scatter markersizes[" .. i .. "]", 0.1)
+      radii[i] = util.check_number(size_list[i],
+        size_name .. "[" .. i .. "]", 0.1)
     end
     radius = radii[1]
   else
@@ -11937,18 +11953,20 @@ function Figure:boxplot(values, opts)
   end
   local flier_markers, flier_sizes, flier_colors
   local flier_marker = "circle"
-  if type(opts.flier_marker) == "table" then
-    if #opts.flier_marker ~= #samples then
+  local flier_marker_arg = opts.flier_marker
+  if opts.flier_markers ~= nil then flier_marker_arg = opts.flier_markers end
+  if type(flier_marker_arg) == "table" then
+    if #flier_marker_arg ~= #samples then
       fail("boxplot flier_marker array must match the number of samples")
     end
     flier_markers = {}
     for index = 1, #samples do
-      flier_markers[index] = checked_marker(opts.flier_marker[index],
+      flier_markers[index] = checked_marker(flier_marker_arg[index],
         "boxplot flier_marker")
     end
     flier_marker = flier_markers[1]
-  elseif opts.flier_marker ~= nil then
-    flier_marker = checked_marker(opts.flier_marker, "boxplot flier_marker")
+  elseif flier_marker_arg ~= nil then
+    flier_marker = checked_marker(flier_marker_arg, "boxplot flier_marker")
   end
   local flier_size = 3
   local flier_size_arg = opts.flier_markersize
@@ -11969,17 +11987,19 @@ function Figure:boxplot(values, opts)
     flier_size = util.check_number(flier_size_arg,
       "boxplot flier_markersize", 0.1)
   end
-  if type(opts.flier_color) == "table" then
-    if #opts.flier_color ~= #samples then
+  local flier_color_arg = opts.flier_color
+  if opts.flier_colors ~= nil then flier_color_arg = opts.flier_colors end
+  if type(flier_color_arg) == "table" then
+    if #flier_color_arg ~= #samples then
       fail("boxplot flier_color array must match the number of samples")
     end
     flier_colors = {}
     for index = 1, #samples do
-      flier_colors[index] = util.check_color(opts.flier_color[index],
+      flier_colors[index] = util.check_color(flier_color_arg[index],
         "boxplot flier_color[" .. index .. "]")
     end
-  elseif opts.flier_color ~= nil then
-    local color = util.check_color(opts.flier_color, "boxplot flier_color")
+  elseif flier_color_arg ~= nil then
+    local color = util.check_color(flier_color_arg, "boxplot flier_color")
     flier_colors = {}
     for index = 1, #samples do flier_colors[index] = color end
   end

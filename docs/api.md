@@ -345,8 +345,8 @@ may be a single color or an array with one fill color per point; `alpha`,
 `fillalpha`, `fillalphas`, `edgealpha`, `edgealphas`, `edgecolor`, `edgecolors`,
 `colors`, `linewidths`, `edgejoin`,
 `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`, `edgelinestyles`,
-`markers`, `markerangles`, `markersizes`, and `linewidth` behave like Cartesian
-`scatter`. Sizes and color
+`markers`, `markerangles`, `markersizes`, `sizes`, and `linewidth` behave like
+Cartesian `scatter`. Sizes and color
 arrays must match the number of points. `degrees`/`theta_unit` are accepted as
 in `fig:polar`.
 
@@ -935,6 +935,7 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | `markerangle` | number or one angle per point, degrees | `0` |
 | `markerangles` | one angle per point, degrees | `markerangle` |
 | `size` | number > 0 or array of numbers | `4` |
+| `sizes` | one marker radius per point | `size` |
 | `markersize` | number > 0 | alias/precedence after `size` |
 | `markersizes` | one marker radius per point | `markersize` |
 | `s` | number > 0 | additional size alias |
@@ -1556,9 +1557,11 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `whis` | number ≥ 0, IQR fence multiplier | `1.5` |
 | `showfliers` | boolean | `true` |
 | `flier_marker` | marker name or one per sample | `"circle"` |
+| `flier_markers` | one flier marker per sample | `flier_marker` |
 | `flier_markersize` | number > 0 or one per sample | `3` |
 | `flier_markersizes` | one flier size per sample | `flier_markersize` |
 | `flier_color` | color string or one per sample | box edge color |
+| `flier_colors` | one flier fill color per sample | `flier_color` |
 | `flier_edgecolor` | color string | box edge color |
 | `flier_edgecolors` | one outline color per sample | `flier_edgecolor` |
 | `flier_edgewidth` | number ≥ 0 or one per sample | `1.5` |

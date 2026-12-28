@@ -870,7 +870,9 @@ accept per-point `linecaps`/`linejoins`; polar streamplots accept `linealpha`,
 `leader_linejoin`/`leader_linejoins`, scatter markers accept
 `edgecap`/`edgecaps` in Cartesian, polar, and 3-D plots, line-family markers
 accept `markeredgecap`/`markeredgecaps` (including ECDF, boxplot/violin mean
-markers, and boxplot fliers), and 3-D box lines accept `linejoin`. Figure
+markers, and boxplot fliers), and 3-D box lines accept `linejoin`.
+`fig:scatter` and `fig:polar_scatter` also accept plural `sizes`; boxplot
+fliers accept plural `flier_markers`/`flier_colors`. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

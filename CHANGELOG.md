@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:scatter` and `fig:polar_scatter` accept `sizes`; `fig:boxplot` accepts
+  plural `flier_markers`/`flier_colors`.
 - `fig:boxplot` accepts plural `mediancolors`/`meanlinecolors`;
   `fig:violinplot` accepts `meancolors`, `meanmarkers`, and
   `extremamarkers`.

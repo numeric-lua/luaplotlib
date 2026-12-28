@@ -63,7 +63,7 @@ fig:scatter(x, y, {
   vmax = 1.6,
   size = 5.2,
   markers = markers,
-  markersizes = marker_sizes,
+  sizes = marker_sizes,
   alpha = alphas,
   fillalpha = 0.9, fillalphas = fill_alphas,
   edgealpha = 0.5, edgealphas = edge_alphas,

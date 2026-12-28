@@ -62,7 +62,7 @@ fig:polar_scatter(mark_theta, mark_radius, {
   size = 5, label = "samples",
   colors = mark_colors, edgecolors = mark_edges,
   linewidths = mark_widths,
-  markers = mark_markers, markersizes = mark_sizes,
+  markers = mark_markers, sizes = mark_sizes,
   markerangles = mark_angles,
   edgecap = "round", fillalpha = 0.7, edgealpha = 0.5,
 })
