@@ -958,6 +958,7 @@ local PIE_OPTIONS = {
   leader_alpha = true,
   leader_alphas = true,
   leader_visible = true,
+  leader_visibles = true,
   rotatelabels = true,
   legend = true,
 }
@@ -10189,20 +10190,24 @@ function Figure:pie(values, opts)
   end
   local leader_visibles
   local leader_visible = true
-  if type(opts.leader_visible) == "table" then
-    if #opts.leader_visible ~= #values_v then
+  local leader_visible_arg = opts.leader_visible
+  if opts.leader_visibles ~= nil then
+    leader_visible_arg = opts.leader_visibles
+  end
+  if type(leader_visible_arg) == "table" then
+    if #leader_visible_arg ~= #values_v then
       fail("pie leader_visible array must have one entry per slice")
     end
     leader_visibles = {}
-    for index = 1, #opts.leader_visible do
-      util.check_boolean(opts.leader_visible[index],
+    for index = 1, #values_v do
+      util.check_boolean(leader_visible_arg[index],
         "pie leader_visible[" .. index .. "]")
-      leader_visibles[index] = opts.leader_visible[index]
+      leader_visibles[index] = leader_visible_arg[index]
     end
     leader_visible = leader_visibles[1]
-  elseif opts.leader_visible ~= nil then
-    util.check_boolean(opts.leader_visible, "pie leader_visible")
-    leader_visible = opts.leader_visible
+  elseif leader_visible_arg ~= nil then
+    util.check_boolean(leader_visible_arg, "pie leader_visible")
+    leader_visible = leader_visible_arg
   end
   local rotatelabels = opts.rotatelabels == true
   if opts.rotatelabels ~= nil then

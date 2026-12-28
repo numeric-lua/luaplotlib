@@ -38,3 +38,16 @@ test("scatter, polar_scatter, and boxplot accept plural alias arrays", function(
     plt.figure():boxplot({ {1,2}, {1,2} }, { flier_colors = { "#fff" } })
   end)
 end)
+
+test("pie accepts plural leader visibility arrays", function()
+  local fig = plt.figure()
+  fig:pie({ 1, 2, 3 }, {
+    labels = { "a", "b", "c" },
+    leader_visibles = { true, false, true },
+  })
+  local pie = fig:to_scene().pie
+  assert_equal(pie.leader_visibles[2], false)
+  assert_error("must have one entry per slice", function()
+    plt.figure():pie({ 1, 2 }, { leader_visibles = { true } })
+  end)
+end)

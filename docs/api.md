@@ -267,6 +267,7 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `leader_alpha` | number or one per slice in [0, 1] | `1` |
 | `leader_alphas` | one leader opacity per slice | `leader_alpha` |
 | `leader_visible` | boolean or one per slice | `true` |
+| `leader_visibles` | one visibility flag per slice | `leader_visible` |
 | `rotatelabels` | boolean | `false` |
 | `autopct` | `false`, `true`, or a format string | `false` |
 | `legend` | boolean | `true` |

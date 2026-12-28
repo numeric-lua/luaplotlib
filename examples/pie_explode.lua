@@ -97,6 +97,7 @@ fig:pie({ 34, 26, 22, 18 }, {
   leader_linejoin = "miter",
   leader_linejoins = { "round", "bevel", "round", "bevel" },
   leader_alphas = { 0.5, 0.75, 0.6, 1 },
+  leader_visibles = { true, true, true, true },
 })
 fig:title("Effort by phase")
 
