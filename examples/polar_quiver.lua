@@ -84,7 +84,7 @@ fig:polar_quiver(theta, r, u, v, {
   shaftcolors = shaft_colors,
   headcolors = head_colors,
   headedgecolors = head_edges,
-  headedgewidth = head_edge_widths,
+  headedgewidths = head_edge_widths,
   shaftalphas = shaft_alphas,
   headalphas = head_fill_alphas,
   headedgealphas = head_edge_alphas,

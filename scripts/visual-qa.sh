@@ -1560,6 +1560,8 @@ grep -q 'class="colorbar-frame"[^>]*stroke-linecap="square"' "$IMSHOW" ||
 ERRORBAR=examples/output/errorbar.svg
 grep -q 'data-yerr-mode="asymmetric"' "$ERRORBAR" ||
   fail "$ERRORBAR should use asymmetric y errors"
+grep -q 'class="line"[^>]*stroke-linecap="butt" stroke-linejoin="bevel"' "$ERRORBAR" ||
+  fail "$ERRORBAR should style line caps and joins"
 grep -q 'data-xerr-mode="asymmetric"' "$ERRORBAR" ||
   fail "$ERRORBAR should use asymmetric x errors"
 grep -q 'data-errorevery="2" data-error-points="3"' "$ERRORBAR" ||

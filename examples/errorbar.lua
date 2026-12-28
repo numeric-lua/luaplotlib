@@ -47,6 +47,7 @@ local fig = plt.figure({ width = 800, height = 500 })
 fig:errorbar(x, y, yerr, xerr, {
   label = "measurement",
   color = "#1f77b4", linealpha = 0.45,
+  linecap = "butt", linejoin = "bevel",
   ecolor = {
     "#d62728", "#d62728", "#7c3aed", "#7c3aed", "#d62728", "#d62728",
   },

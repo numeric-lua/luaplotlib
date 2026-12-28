@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:errorbar` accepts `linecap`/`linejoin`; `fig:polar_errorbar` accepts
+  `markersizes`; `fig:quiver` and `fig:polar_quiver` accept
+  `headedgewidths`.
 - `fig:errorbar` and `fig:polar_errorbar` accept per-point `markers`;
   `fig:quiver` and `fig:polar_quiver` accept plural `heads`/`headalphas`.
 - `fig:quiver` and `fig:polar_quiver` accept plural `headwidths`/`linewidths`;

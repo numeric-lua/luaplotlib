@@ -563,6 +563,7 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `marker` | marker name, `true`, or `false` | `"circle"` |
 | `markers` | one marker name per point | `marker` |
 | `markersize` | number > 0 or per-point array | `4` |
+| `markersizes` | one marker size per point | `markersize` |
 | `markerfacecolor` | color string or per-point array | series color |
 | `markerfacecolors` | one face color per point | `markerfacecolor` |
 | `markeredgecolor` | color string or per-point array | no outline |
@@ -658,6 +659,7 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `headcolors` | per-vector head fills | `color` |
 | `headedgecolors` | per-vector head outlines | no outline |
 | `headedgewidth` | number ≥ 0 or per-vector array | `1` |
+| `headedgewidths` | per-vector head outline widths | `headedgewidth` |
 | `shaftalphas` | per-vector shaft opacity | `alpha` |
 | `headfillalpha` | number in [0, 1] | `alpha` |
 | `headfillalphas` | per-vector head fill opacity | `headfillalpha` |
@@ -724,6 +726,7 @@ would retrace earlier coverage.
 | `headwidth` | number ≥ 0, relative to `head` | `0.45` |
 | `headedgecolor` | color string | no outline |
 | `headedgewidth` | number ≥ 0 | `1` |
+| `headedgewidths` | per-vector head outline widths | `headedgewidth` |
 | `headlinejoin` | `"miter"`, `"round"`, or `"bevel"` for arrowheads | `"miter"` |
 | `headedgealpha` | number in [0, 1] | `arrowalpha` |
 | `headlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
@@ -850,6 +853,8 @@ upper sides.
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 | `1.5` |
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, `"none"` | `"solid"` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"round"` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"round"` |
 | `marker` | marker name, `true`, or `false` | `"circle"` |
 | `markers` | one marker name per point | `marker` |
 | `markersize` | number > 0 or per-point array | `4` |
