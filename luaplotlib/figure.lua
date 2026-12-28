@@ -208,6 +208,7 @@ local POLAR_ERRORBAR_OPTIONS = {
   linecap = true,
   linejoin = true,
   marker = true,
+  markers = true,
   markersize = true,
   markerfacecolor = true,
   markerfacecolors = true,
@@ -269,6 +270,7 @@ local POLAR_QUIVER_OPTIONS = {
   headlinestyles = true,
   shaftalpha = true,
   headalpha = true,
+  headalphas = true,
   headfillalpha = true,
   headfillalphas = true,
   headedgealpha = true,
@@ -279,6 +281,7 @@ local POLAR_QUIVER_OPTIONS = {
   linestyle = true,
   linestyles = true,
   head = true,
+  heads = true,
   headwidth = true,
   headwidths = true,
   scale = true,
@@ -1176,6 +1179,7 @@ local QUIVER_OPTIONS = {
   headlinestyles = true,
   shaftalpha = true,
   headalpha = true,
+  headalphas = true,
   headfillalpha = true,
   headfillalphas = true,
   headedgealpha = true,
@@ -1186,6 +1190,7 @@ local QUIVER_OPTIONS = {
   linestyle = true,
   linestyles = true,
   head = true,
+  heads = true,
   headwidth = true,
   headwidths = true,
   scale = true,
@@ -1297,6 +1302,7 @@ local ERRORBAR_OPTIONS = {
   linewidth = true,
   linestyle = true,
   marker = true,
+  markers = true,
   markersize = true,
   markersizes = true,
   markerfacecolor = true,
@@ -2446,18 +2452,20 @@ function Figure:quiver(x, y, u, v, opts)
   end
   local heads
   local head = 6
-  if type(opts.head) == "table" then
-    if #opts.head ~= count then
+  local head_arg = opts.head
+  if opts.heads ~= nil then head_arg = opts.heads end
+  if type(head_arg) == "table" then
+    if #head_arg ~= count then
       fail("quiver head array must match the number of vectors")
     end
     heads = {}
     for index = 1, count do
-      heads[index] = util.check_number(opts.head[index],
+      heads[index] = util.check_number(head_arg[index],
         "quiver head[" .. index .. "]", 0)
     end
     head = heads[1]
-  elseif opts.head ~= nil then
-    head = util.check_number(opts.head, "quiver head", 0)
+  elseif head_arg ~= nil then
+    head = util.check_number(head_arg, "quiver head", 0)
   end
   local headwidths
   local headwidth = 0.9
@@ -2591,6 +2599,7 @@ function Figure:quiver(x, y, u, v, opts)
   local headedgealphas = alpha_array(opts.headedgealphas,
     "quiver headedgealphas")
   local shaftalphas = alpha_array(opts.shaftalphas, "quiver shaftalphas")
+  local headalphas = alpha_array(opts.headalphas, "quiver headalphas")
   local capstyle = opts.capstyle or "round"
   if capstyle ~= "round" and capstyle ~= "butt" and capstyle ~= "square" then
     fail("quiver capstyle must be round, butt, or square")
@@ -2690,6 +2699,7 @@ function Figure:quiver(x, y, u, v, opts)
   style.headedgecolor = headedgecolor
   style.shaftalpha = shaftalpha
   style.headalpha = headalpha
+  style.headalphas = headalphas
   style.shaftcolors = shaftcolors
   style.headcolors = headcolors
   style.headedgecolors = headedgecolors
@@ -3855,6 +3865,10 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   end
   local marker = checked_marker(opts.marker == nil and "circle" or opts.marker,
     "polar errorbar")
+  local markers
+  if opts.markers ~= nil then
+    markers, marker = checked_markers(opts.markers, #tv, "polar errorbar")
+  end
   local markersizes
   local markersize = 4
   if type(opts.markersize) == "table" then
@@ -4144,6 +4158,7 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
   style.linewidth = linewidth
   style.linestyle = linestyle
   style.marker = marker
+  style.markers = markers
   style.markersize = markersize
   style.markersizes = markersizes
   checked_marker_style(style_opts, "errorbar", style)
@@ -4260,18 +4275,20 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   end
   local heads
   local head = 5
-  if type(opts.head) == "table" then
-    if #opts.head ~= count then
+  local head_arg = opts.head
+  if opts.heads ~= nil then head_arg = opts.heads end
+  if type(head_arg) == "table" then
+    if #head_arg ~= count then
       fail("polar quiver head array must match the number of vectors")
     end
     heads = {}
     for index = 1, count do
-      heads[index] = util.check_number(opts.head[index],
+      heads[index] = util.check_number(head_arg[index],
         "polar quiver head[" .. index .. "]", 0)
     end
     head = heads[1]
-  elseif opts.head ~= nil then
-    head = util.check_number(opts.head, "polar quiver head", 0)
+  elseif head_arg ~= nil then
+    head = util.check_number(head_arg, "polar quiver head", 0)
   end
   local headwidths
   local headwidth = 0.9
@@ -4405,6 +4422,8 @@ function Figure:polar_quiver(theta, r, u, v, opts)
     "polar quiver headedgealphas")
   local shaftalphas = alpha_array(opts.shaftalphas,
     "polar quiver shaftalphas")
+  local headalphas = alpha_array(opts.headalphas,
+    "polar quiver headalphas")
   local capstyle = opts.capstyle or "round"
   if capstyle ~= "round" and capstyle ~= "butt" and capstyle ~= "square" then
     fail("polar quiver capstyle must be round, butt, or square")
@@ -4504,6 +4523,7 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   style.headedgecolor = headedgecolor
   style.shaftalpha = shaftalpha
   style.headalpha = headalpha
+  style.headalphas = headalphas
   style.shaftcolors = shaftcolors
   style.headcolors = headcolors
   style.headedgecolors = headedgecolors
@@ -13144,6 +13164,10 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
   end
   local marker = checked_marker(opts.marker == nil and "circle" or opts.marker,
     "errorbar")
+  local markers
+  if opts.markers ~= nil then
+    markers, marker = checked_markers(opts.markers, #xv, "errorbar")
+  end
   local markersizes
   local markersize = 4
   if opts.markersizes ~= nil then
@@ -13452,6 +13476,7 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
   style.linewidth = linewidth
   style.linestyle = linestyle
   style.marker = marker
+  style.markers = markers
   style.markersize = markersize
   style.markersizes = markersizes
   checked_marker_style(style_opts, "errorbar", style)

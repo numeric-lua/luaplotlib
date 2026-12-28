@@ -166,6 +166,7 @@ local function copy_style(style)
     headedgecolor = style.headedgecolor,
     shaftalpha = style.shaftalpha,
     headalpha = style.headalpha,
+    headalphas = style.headalphas and copy_array(style.headalphas) or nil,
     shaftcolors = style.shaftcolors and copy_array(style.shaftcolors) or nil,
     headcolors = style.headcolors and copy_array(style.headcolors) or nil,
     headedgecolors = style.headedgecolors and

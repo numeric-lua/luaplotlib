@@ -938,12 +938,14 @@ local function render_quiver(series, figure, cfg, geom, buf)
       style.shaftalphas[index] or style.shaftalpha or entry_alpha
     local shaft_stroke = shaft_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(shaft_alpha)) or ""
+    local head_alpha = style.headalphas and
+      style.headalphas[index] or style.headalpha
     local head_fill_alpha = style.headfillalphas and
       style.headfillalphas[index] or style.headfillalpha or
-      style.headalpha or entry_alpha
+      head_alpha or entry_alpha
     local head_edge_alpha = style.headedgealphas and
       style.headedgealphas[index] or style.headedgealpha or
-      style.headalpha or entry_alpha
+      head_alpha or entry_alpha
     local head_fill = head_fill_alpha < 1 and
       string.format(' fill-opacity="%s"', util.fmt(head_fill_alpha)) or ""
     local head_edge_opacity = head_edge_alpha < 1 and
@@ -2160,7 +2162,9 @@ local function render_errorbar(series, figure, cfg, geom, buf)
       end
       local marker_angle = style.markerangles and
         style.markerangles[index] or 0
-      buf[#buf + 1] = markers.svg(style.marker, "marker", x, y,
+      local marker_name = style.markers and style.markers[index] or
+        style.marker
+      buf[#buf + 1] = markers.svg(marker_name, "marker", x, y,
         marker_size, marker_fill, marker_opacity, marker_outline,
         marker_angle)
     end
@@ -4010,6 +4014,7 @@ local function copy_style(style)
     headedgecolor = style.headedgecolor,
     shaftalpha = style.shaftalpha,
     headalpha = style.headalpha,
+    headalphas = style.headalphas and copy_array(style.headalphas) or nil,
     shaftcolors = style.shaftcolors and copy_array(style.shaftcolors) or nil,
     headcolors = style.headcolors and copy_array(style.headcolors) or nil,
     headedgecolors = style.headedgecolors and

@@ -424,6 +424,7 @@ local test_files = {
   "test_box_violin_plural_color_marker_aliases.lua",
   "test_scatter_sizes_and_box_flier_aliases.lua",
   "test_quiver_width_aliases_and_violin_extrema_edgecolor.lua",
+  "test_errorbar_markers_and_quiver_heads.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

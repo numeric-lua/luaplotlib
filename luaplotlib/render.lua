@@ -1544,12 +1544,14 @@ local function render_quiver(series, map_x, map_y, buf)
       style.shaftalphas[entry.index] or style.shaftalpha or entry_alpha
     local shaft_stroke = shaft_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(shaft_alpha)) or ""
+    local head_alpha = style.headalphas and
+      style.headalphas[entry.index] or style.headalpha
     local head_fill_alpha = style.headfillalphas and
       style.headfillalphas[entry.index] or style.headfillalpha or
-      style.headalpha or entry_alpha
+      head_alpha or entry_alpha
     local head_edge_alpha = style.headedgealphas and
       style.headedgealphas[entry.index] or style.headedgealpha or
-      style.headalpha or entry_alpha
+      head_alpha or entry_alpha
     local head_fill = head_fill_alpha < 1 and
       string.format(' fill-opacity="%s"', util.fmt(head_fill_alpha)) or ""
     local head_edge_opacity = head_edge_alpha < 1 and

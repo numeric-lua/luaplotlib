@@ -561,6 +561,7 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `linecap` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"round"` |
 | `marker` | marker name, `true`, or `false` | `"circle"` |
+| `markers` | one marker name per point | `marker` |
 | `markersize` | number > 0 or per-point array | `4` |
 | `markerfacecolor` | color string or per-point array | series color |
 | `markerfacecolors` | one face color per point | `markerfacecolor` |
@@ -643,6 +644,7 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `linewidth` | number ≥ 0 or per-vector array | `1.2` |
 | `linewidths` | per-vector line widths | `linewidth` |
 | `head` | number ≥ 0 or per-vector array, SVG user units | `5` |
+| `heads` | per-vector head lengths | `head` |
 | `headwidth` | number ≥ 0 or per-vector array, relative to `head` | `0.9` |
 | `headwidths` | per-vector head widths | `headwidth` |
 | `alpha` | number or per-vector array in [0, 1] | `1` |
@@ -651,6 +653,7 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `headedgecolor` | scalar head outline | no outline |
 | `shaftalpha` | scalar shaft opacity | `alpha` |
 | `headalpha` | scalar head fill/outline opacity | `alpha` |
+| `headalphas` | per-vector head opacity | `headalpha` |
 | `shaftcolors` | per-vector shaft colors | `color` |
 | `headcolors` | per-vector head fills | `color` |
 | `headedgecolors` | per-vector head outlines | no outline |
@@ -848,6 +851,7 @@ upper sides.
 | `linewidth` | number ≥ 0 | `1.5` |
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, `"none"` | `"solid"` |
 | `marker` | marker name, `true`, or `false` | `"circle"` |
+| `markers` | one marker name per point | `marker` |
 | `markersize` | number > 0 or per-point array | `4` |
 | `markersizes` | one marker size per point | `markersize` |
 | `markerfacecolor` | color string | series color |
@@ -995,6 +999,7 @@ the arrows stay legible on linear and log axes.
 | `linewidth` | number ≥ 0 or per-vector array | `1.2` |
 | `linewidths` | per-vector line widths | `linewidth` |
 | `head` | number ≥ 0 or per-vector array (SVG user units) | `6` |
+| `heads` | per-vector head lengths | `head` |
 | `headwidth` | number ≥ 0 or per-vector array, relative to `head` | `0.9` |
 | `headwidths` | per-vector head widths | `headwidth` |
 | `scale` | positive number | automatic |
@@ -1003,6 +1008,8 @@ the arrows stay legible on linear and log axes.
 | `normalize` | boolean | `false` |
 | `angles` | `"xy"` or `"uv"` | `"xy"` |
 | `alpha` | number or per-vector array in [0, 1] | `1` |
+| `headalpha` | scalar head fill/outline opacity | `alpha` |
+| `headalphas` | per-vector head opacity | `headalpha` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `capstyles` | per-vector shaft cap styles | `capstyle` |
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
