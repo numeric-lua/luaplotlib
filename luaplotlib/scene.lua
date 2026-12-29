@@ -1107,7 +1107,7 @@ function M.from_figure(figure)
       if state.xmax == nil or right > state.xmax then state.xmax = right end
       if state.ymin == nil or bottom < state.ymin then state.ymin = bottom end
       if state.ymax == nil or top > state.ymax then state.ymax = top end
-    
+
       if series.alphas ~= nil then
         copy.alphas = {}
         for row = 1, #series.alphas do
