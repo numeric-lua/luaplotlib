@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:bar` accepts `bottoms`; `fig:barh` accepts `lefts`;
+  `fig:violinplot` accepts `bandwidths`; `fig:pie` accepts
+  `labeldistances`/`pctdistances`.
 - `fig:bar`, `fig:polar_bar`, `fig:boxplot`, and `fig:violinplot` accept
   `widths`; `fig:barh` accepts `heights`.
 - `fig:violinplot` and `fig:boxplot` accept plural

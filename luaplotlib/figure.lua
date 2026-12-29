@@ -548,6 +548,7 @@ local BAR_OPTIONS = {
   width = true,
   widths = true,
   bottom = true,
+  bottoms = true,
   align = true,
   linewidth = true,
   linewidths = true,
@@ -764,6 +765,7 @@ local VIOLIN_OPTIONS = {
   widths = true,
   points = true,
   bandwidth = true,
+  bandwidths = true,
   showextrema = true,
   showmedians = true,
   showquartiles = true,
@@ -970,7 +972,9 @@ local PIE_OPTIONS = {
   pctfontstyles = true,
   edgealphas = true,
   labeldistance = true,
+  labeldistances = true,
   pctdistance = true,
+  pctdistances = true,
   leader_color = true,
   leader_colors = true,
   leader_width = true,
@@ -997,6 +1001,7 @@ local BARH_OPTIONS = {
   height = true,
   heights = true,
   left = true,
+  lefts = true,
   align = true,
   linewidth = true,
   linewidths = true,
@@ -7636,19 +7641,21 @@ function Figure:bar(labels_or_x, values, opts, ...)
     fail("bar align must be 'center' or 'edge'")
   end
   local bottoms
-  if opts.bottom ~= nil then
+  local bottom_arg = opts.bottom
+  if opts.bottoms ~= nil then bottom_arg = opts.bottoms end
+  if bottom_arg ~= nil then
     if opts.stacked then fail("bar stacked and bottom cannot both be set") end
-    if type(opts.bottom) == "table" then
-      if #opts.bottom ~= #xv then
+    if type(bottom_arg) == "table" then
+      if #bottom_arg ~= #xv then
         fail("bar bottom array must match the number of bars")
       end
       bottoms = {}
-      for index = 1, #opts.bottom do
-        bottoms[index] = util.check_number(opts.bottom[index],
+      for index = 1, #xv do
+        bottoms[index] = util.check_number(bottom_arg[index],
           "bar bottom[" .. index .. "]")
       end
     else
-      local bottom = util.check_number(opts.bottom, "bar bottom")
+      local bottom = util.check_number(bottom_arg, "bar bottom")
       bottoms = {}
       for index = 1, #xv do bottoms[index] = bottom end
     end
@@ -10198,34 +10205,38 @@ function Figure:pie(values, opts)
   local pctfontstyles = style_array(opts.pctfontstyles, "pctfontstyles")
   local labeldistances
   local labeldistance = 1.08
-  if type(opts.labeldistance) == "table" then
-    if #opts.labeldistance ~= #values_v then
+  local labeldistance_arg = opts.labeldistance
+  if opts.labeldistances ~= nil then labeldistance_arg = opts.labeldistances end
+  if type(labeldistance_arg) == "table" then
+    if #labeldistance_arg ~= #values_v then
       fail("pie labeldistance array must have one entry per slice")
     end
     labeldistances = {}
-    for index = 1, #opts.labeldistance do
-      labeldistances[index] = util.check_number(opts.labeldistance[index],
+    for index = 1, #values_v do
+      labeldistances[index] = util.check_number(labeldistance_arg[index],
         "pie labeldistance[" .. index .. "]", 0.01, 2)
     end
     labeldistance = labeldistances[1]
-  elseif opts.labeldistance ~= nil then
-    labeldistance = util.check_number(opts.labeldistance,
+  elseif labeldistance_arg ~= nil then
+    labeldistance = util.check_number(labeldistance_arg,
       "pie labeldistance", 0.01, 2)
   end
   local pctdistances
   local pctdistance = 0.64
-  if type(opts.pctdistance) == "table" then
-    if #opts.pctdistance ~= #values_v then
+  local pctdistance_arg = opts.pctdistance
+  if opts.pctdistances ~= nil then pctdistance_arg = opts.pctdistances end
+  if type(pctdistance_arg) == "table" then
+    if #pctdistance_arg ~= #values_v then
       fail("pie pctdistance array must have one entry per slice")
     end
     pctdistances = {}
-    for index = 1, #opts.pctdistance do
-      pctdistances[index] = util.check_number(opts.pctdistance[index],
+    for index = 1, #values_v do
+      pctdistances[index] = util.check_number(pctdistance_arg[index],
         "pie pctdistance[" .. index .. "]", 0.01, 2)
     end
     pctdistance = pctdistances[1]
-  elseif opts.pctdistance ~= nil then
-    pctdistance = util.check_number(opts.pctdistance,
+  elseif pctdistance_arg ~= nil then
+    pctdistance = util.check_number(pctdistance_arg,
       "pie pctdistance", 0.01, 2)
   end
   local leader_colors
@@ -10855,17 +10866,19 @@ function Figure:barh(labels_or_y, values, opts)
     fail("barh error style options require xerr")
   end
   local lefts
-  if opts.left ~= nil then
-    if type(opts.left) == "table" then
-      if #opts.left ~= #values_v then
+  local left_arg = opts.left
+  if opts.lefts ~= nil then left_arg = opts.lefts end
+  if left_arg ~= nil then
+    if type(left_arg) == "table" then
+      if #left_arg ~= #values_v then
         fail("barh left array must match the number of bars")
       end
       lefts = {}
-      for i = 1, #opts.left do
-        lefts[i] = util.check_number(opts.left[i], "barh left[" .. i .. "]")
+      for i = 1, #values_v do
+        lefts[i] = util.check_number(left_arg[i], "barh left[" .. i .. "]")
       end
     else
-      local left = util.check_number(opts.left, "barh left")
+      local left = util.check_number(left_arg, "barh left")
       lefts = {}
       for i = 1, #values_v do lefts[i] = left end
     end
@@ -12526,18 +12539,20 @@ function Figure:violinplot(values, opts)
   end
   local bandwidths
   local explicit_bandwidth
-  if type(opts.bandwidth) == "table" then
-    if #opts.bandwidth ~= sample_count then
+  local bandwidth_arg = opts.bandwidth
+  if opts.bandwidths ~= nil then bandwidth_arg = opts.bandwidths end
+  if type(bandwidth_arg) == "table" then
+    if #bandwidth_arg ~= sample_count then
       fail("violinplot bandwidth array must match the number of samples")
     end
     bandwidths = {}
     for index = 1, sample_count do
-      bandwidths[index] = util.check_number(opts.bandwidth[index],
+      bandwidths[index] = util.check_number(bandwidth_arg[index],
         "violinplot bandwidth[" .. index .. "]", 0.000001)
     end
     explicit_bandwidth = bandwidths[1]
-  elseif opts.bandwidth ~= nil then
-    explicit_bandwidth = util.check_number(opts.bandwidth,
+  elseif bandwidth_arg ~= nil then
+    explicit_bandwidth = util.check_number(bandwidth_arg,
       "violinplot bandwidth", 0.000001)
   end
   local showextrema = opts.showextrema

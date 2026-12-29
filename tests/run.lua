@@ -433,6 +433,7 @@ local test_files = {
   "test_plural_alpha_aliases_and_matrix_alphas.lua",
   "test_violin_box_stem_plural_width_styles.lua",
   "test_width_height_plural_aliases.lua",
+  "test_bottom_left_bandwidth_distance_aliases.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

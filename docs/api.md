@@ -253,7 +253,9 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `pcthalowidth` | number ≥ 0 | `2.5` |
 | `haloalpha` | number in [0, 1] | `1` |
 | `labeldistance` | number or one value per slice in [0.01, 2] | `1.08` |
+| `labeldistances` | one label distance per slice | `labeldistance` |
 | `pctdistance` | number or one value per slice in [0.01, 2] | `0.64` |
+| `pctdistances` | one percentage distance per slice | `pctdistance` |
 | `leader_color` | color string or one per slice | `#777777` |
 | `leader_colors` | one leader color per slice | `leader_color` |
 | `leader_width` | number ≥ 0 or one per slice | `1` |
@@ -832,8 +834,8 @@ figure that already has Cartesian series or annotations.
 Horizontal bars for a single numeric series. Category labels are placed on the
 y axis; `bar_colors` (or its `colors` alias), `edgecolors` (one outline color
 per bar), `show_values`,
-`linewidth` and `height`/`heights` (one value per bar), `left` (one origin per
-bar), and
+`linewidth` and `height`/`heights` (one value per bar), `left`/`lefts` (one
+origin per bar), and
 `align = "center" | "edge"` behave like `bar`. `xerr` adds horizontal error
 bars using the same symmetric/asymmetric forms as `errorbar`; `ecolor`,
 `elinewidth`, and `capsize` accept one value per bar, and `errorevery` decimates
@@ -1728,6 +1730,7 @@ each sample's extrema and normalized to the widest body.
 | `widths` | one violin width per sample | `width` |
 | `points` | integer in [10, 500], KDE samples per body | `50` |
 | `bandwidth` | positive number or per-sample array | Silverman's rule |
+| `bandwidths` | one KDE bandwidth per sample | `bandwidth` |
 | `showextrema` | boolean | `true` |
 | `showmedians` | boolean | `true` |
 | `showquartiles` | boolean | `true` |
@@ -1902,6 +1905,7 @@ fig:bar({ "Q1", "Q2" }, {
 | `width` | number or per-bar array in [0.01, 1] | `0.8` |
 | `widths` | per-bar widths in [0.01, 1] | `width` |
 | `bottom` | number or per-bar array, data y origin | `0` |
+| `bottoms` | per-bar data y origins | `bottom` |
 | `align` | `"center"` or `"edge"` | `"center"` |
 | `linewidth` | number or per-bar/array-of-arrays outline widths | `1` |
 | `linewidths` | per-bar outline widths (flat or one list per series) | `linewidth` |
