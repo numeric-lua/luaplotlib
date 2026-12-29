@@ -484,9 +484,14 @@ local HIST_OPTIONS = {
   edgealphas = true,
   show_values = true,
   valuecolor = true,
+  valuecolors = true,
   valuesize = true,
+  valuesizes = true,
   valueweight = true,
+  valueweights = true,
   valueformat = true,
+  valueoffset = true,
+  valueoffsets = true,
   valuerotation = true,
   valuebackgroundcolor = true,
   valuebackgroundalpha = true,
@@ -6706,6 +6711,58 @@ function Figure:hist(values, opts)
     end
     valueweight = opts.valueweight
   end
+  local valuecolors
+  if opts.valuecolors ~= nil then
+    if type(opts.valuecolors) ~= "table" or #opts.valuecolors ~= bins then
+      fail("hist valuecolors must have one entry per bin")
+    end
+    valuecolors = {}
+    for index = 1, bins do
+      valuecolors[index] = util.check_color(opts.valuecolors[index],
+        "hist valuecolors[" .. index .. "]")
+    end
+  end
+  local valuesizes
+  if opts.valuesizes ~= nil then
+    if type(opts.valuesizes) ~= "table" or #opts.valuesizes ~= bins then
+      fail("hist valuesizes must have one entry per bin")
+    end
+    valuesizes = {}
+    for index = 1, bins do
+      valuesizes[index] = util.check_number(opts.valuesizes[index],
+        "hist valuesizes[" .. index .. "]", 0.1)
+    end
+  end
+  local valueweights
+  if opts.valueweights ~= nil then
+    if type(opts.valueweights) ~= "table" or #opts.valueweights ~= bins then
+      fail("hist valueweights must have one entry per bin")
+    end
+    valueweights = {}
+    for index = 1, bins do
+      local weight = opts.valueweights[index]
+      if weight ~= "normal" and weight ~= "bold" then
+        fail("hist valueweights must be 'normal' or 'bold'")
+      end
+      valueweights[index] = weight
+    end
+  end
+  local valueoffset = 4
+  if opts.valueoffset ~= nil then
+    valueoffset = util.check_number(opts.valueoffset, "hist valueoffset", 0)
+  end
+  local valueoffsets
+  if opts.valueoffsets ~= nil then
+    if type(opts.valueoffsets) ~= "table" or #opts.valueoffsets ~= bins then
+      fail("hist valueoffsets must have one entry per bin")
+    end
+    valueoffsets = {}
+    for index = 1, bins do
+      valueoffsets[index] = util.check_number(opts.valueoffsets[index],
+        "hist valueoffsets[" .. index .. "]", 0)
+    end
+    valueoffset = valueoffsets[1]
+  end
   local valueformat = opts.valueformat
   if valueformat ~= nil then
     if type(valueformat) ~= "string" and type(valueformat) ~= "function" then
@@ -6885,6 +6942,11 @@ function Figure:hist(values, opts)
     valuecolor = valuecolor,
     valuesize = valuesize,
     valueweight = valueweight,
+    valuecolors = valuecolors,
+    valuesizes = valuesizes,
+    valueweights = valueweights,
+    valueoffset = valueoffset,
+    valueoffsets = valueoffsets,
     valueformat = valueformat,
     valuerotation = valuerotation,
     valuebackgroundcolor = valuebackgroundcolor,

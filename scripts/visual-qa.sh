@@ -1285,6 +1285,8 @@ hist_bin_values=$(grep -o 'class="hist-value"' "$HIST_BIN" | wc -l | tr -d ' ')
   fail "$HIST_BIN should label five bins"
 grep -q 'class="hist-value"[^>]*font-size="11"[^>]*fill="#1f2937" font-weight="bold"' "$HIST_BIN" ||
   fail "$HIST_BIN should style and format bin values"
+grep -q 'class="hist-value"[^>]*font-size="12"[^>]*fill="#047857"[^>]*font-weight="bold"' "$HIST_BIN" ||
+  fail "$HIST_BIN should vary value label styles per bin"
 grep -q 'class="hist-value"[^>]*transform="rotate(-20 ' "$HIST_BIN" ||
   fail "$HIST_BIN should rotate bin values"
 grep -q 'class="hist-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.8"' "$HIST_BIN" ||

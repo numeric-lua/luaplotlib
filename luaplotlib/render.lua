@@ -2287,6 +2287,9 @@ end
 
 local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
     bin_index)
+  if series.valuesizes and series.valuesizes[bin_index] then
+    fontsize = series.valuesizes[bin_index]
+  end
   local rotation = series.valuerotations and
     series.valuerotations[bin_index] or series.valuerotation or 0
   local transform = rotation ~= 0 and
@@ -2348,8 +2351,10 @@ local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
         series.valuebackgroundalphas[bin_index] or
         series.valuebackgroundalpha or 0.85), bg_edge, transform)
   end
-  local weight = (series.valueweight or "normal") ~= "normal" and
-    string.format(' font-weight="%s"', series.valueweight) or ""
+  local label_weight = series.valueweights and
+    series.valueweights[bin_index] or series.valueweight or "normal"
+  local weight = label_weight ~= "normal" and
+    string.format(' font-weight="%s"', label_weight) or ""
   local halo_color = series.valuehalocolors and
     series.valuehalocolors[bin_index] or series.valuehalocolor
   local halo_width = series.valuehalowidths and
@@ -2367,7 +2372,8 @@ local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
   buf[#buf + 1] = string.format(
     '   <text class="hist-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s%s%s>%s</text>',
     util.fmt(x), util.fmt(y), util.fmt(fontsize), anchor,
-    series.valuecolor or TEXT_COLOR, weight, transform, halo_attr,
+    series.valuecolors and series.valuecolors[bin_index] or
+      series.valuecolor or TEXT_COLOR, weight, transform, halo_attr,
     util.escape_xml(text))
 end
 
@@ -2484,8 +2490,10 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
             util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
             point_dash, point_join, point_cap, radius_attr)
           if series.show_values then
+            local label_offset = series.valueoffsets and
+              series.valueoffsets[i] or series.valueoffset or 4
             hist_value_label(series, buf, hist_value_text(series, count),
-              value_x + 4, top + height / 2 + 3, "start",
+              value_x + label_offset, top + height / 2 + 3, "start",
               series.valuesize or 10, i)
           end
         else
@@ -2541,8 +2549,11 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
             util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
             point_dash, point_join, point_cap, radius_attr)
           if series.show_values then
+            local label_offset = series.valueoffsets and
+              series.valueoffsets[i] or series.valueoffset or 4
             hist_value_label(series, buf, hist_value_text(series, count),
-              (x1 + x2) / 2, top - 4, "middle", series.valuesize or 10, i)
+              (x1 + x2) / 2, top - label_offset, "middle",
+              series.valuesize or 10, i)
           end
         end
       end

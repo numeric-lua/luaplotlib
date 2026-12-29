@@ -1077,8 +1077,13 @@ Draw a histogram as adjacent filled rectangles.
 | `hatches` | one pattern, `"none"`, or `false` per bin | `hatch` |
 | `show_values` | boolean, label non-empty bar bins | `false` |
 | `valuecolor` | color string | `#222222` |
+| `valuecolors` | one label color per bin | `valuecolor` |
 | `valuesize` | number > 0 | `10` |
+| `valuesizes` | one label size per bin | `valuesize` |
 | `valueweight` | `"normal"` or `"bold"` | `"normal"` |
+| `valueweights` | one label weight per bin | `valueweight` |
+| `valueoffset` | number ≥ 0, SVG user units | `4` |
+| `valueoffsets` | one label offset per bin | `valueoffset` |
 | `valueformat` | `string.format` pattern or function | tick formatting |
 | `valuerotation` | number, degrees | `0` |
 | `valuebackgroundcolor` | color string | no background |

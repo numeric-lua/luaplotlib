@@ -1807,6 +1807,15 @@ elseif series.kind == "hexbin" then
       copy.valuecolor = series.valuecolor or "#222222"
       copy.valuesize = series.valuesize or 10
       copy.valueweight = series.valueweight or "normal"
+      copy.valuecolors = series.valuecolors and
+        copy_array(series.valuecolors) or nil
+      copy.valuesizes = series.valuesizes and
+        copy_array(series.valuesizes) or nil
+      copy.valueweights = series.valueweights and
+        copy_array(series.valueweights) or nil
+      copy.valueoffset = series.valueoffset or 4
+      copy.valueoffsets = series.valueoffsets and
+        copy_array(series.valueoffsets) or nil
       copy.valueformat = series.valueformat
       copy.valuerotation = series.valuerotation or 0
       copy.valuebackgroundcolor = series.valuebackgroundcolor
