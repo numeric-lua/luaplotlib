@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:violinplot` and `fig:boxplot` accept plural
+  `linewidths`/`linestyles`; `fig:stem` accepts `linewidths`.
 - `fig:hist`, `fig:polar_bar`, `fig:scatter`, and `fig:polar_scatter` accept
   plural `alphas`; `fig:hist2d` and `fig:polar_heatmap` accept per-cell
   `alphas` matrices.

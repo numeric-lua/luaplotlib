@@ -1424,6 +1424,7 @@ Stem plot with vertical lines and markers at each point.
 | `linestyles` | per-point line styles | `linestyle` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
 | `linewidth` | number ≥ 0 or one value per point | `1.5` |
+| `linewidths` | one line width per point | `linewidth` |
 | `color` | color string | next palette color |
 | `colors` | per-point colors | `color` |
 | `linealpha` | number in [0, 1] | `alpha` |
@@ -1617,7 +1618,9 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `edgecolors` | one outline color per sample | sample color |
 | `alpha` | number or one value per sample in [0, 1] | `1` |
 | `linewidth` | number ≥ 0 or one per sample | `1.5` bodies/whiskers, `2` caps |
+| `linewidths` | one body outline width per sample | `linewidth` |
 | `linestyle` | style or one per sample | `"solid"` |
+| `linestyles` | one body outline style per sample | `linestyle` |
 | `boxlinestyle` | style, overrides `linestyle` on box bodies | `linestyle` |
 | `medianlinestyle` | style, overrides `linestyle` on medians | `linestyle` |
 | `whiskerlinestyle` | style, overrides `linestyle` on whiskers | `linestyle` |
@@ -1736,7 +1739,9 @@ each sample's extrema and normalized to the widest body.
 | `edgecolor` | color string | sample color |
 | `edgecolors` | one outline color per sample | sample color |
 | `linewidth` | number ≥ 0 or one per sample | `1` |
+| `linewidths` | one body outline width per sample | `linewidth` |
 | `linestyle` | style or one per sample | `"solid"` |
+| `linestyles` | one body outline style per sample | `linestyle` |
 | `medianlinestyle` | style, overrides `linestyle` on medians | `"solid"` |
 | `quartilelinestyle` | style, overrides `linestyle` on quartiles | `"dashed"` |
 | `centerlinestyle` | style, overrides `linestyle` on center lines | `"solid"` |

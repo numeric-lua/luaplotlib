@@ -694,6 +694,7 @@ local STEM_OPTIONS = {
   color = true,
   label = true,
   linewidth = true,
+  linewidths = true,
   linestyle = true,
   capstyle = true,
   marker = true,
@@ -774,7 +775,9 @@ local VIOLIN_OPTIONS = {
   edgecolor = true,
   edgecolors = true,
   linewidth = true,
+  linewidths = true,
   linestyle = true,
+  linestyles = true,
   bodylinejoin = true,
   bodylinejoins = true,
   medianlinecap = true,
@@ -1259,7 +1262,9 @@ local BOX_OPTIONS = {
   edgecolors = true,
   alpha = true,
   linewidth = true,
+  linewidths = true,
   linestyle = true,
+  linestyles = true,
   mediancolor = true,
   mediancolors = true,
   meanlinecolor = true,
@@ -8949,12 +8954,13 @@ function Figure:stem(x, y, opts)
   if #xv ~= #yv then fail("stem x and y must have the same length") end
   local linewidths
   local linewidth = opts.linewidth or 1.5
+  if opts.linewidths ~= nil then linewidth = opts.linewidths end
   if type(linewidth) == "table" then
     if #linewidth ~= #xv then
       fail("stem linewidth array must match the number of points")
     end
     linewidths = {}
-    for index = 1, #linewidth do
+    for index = 1, #xv do
       linewidths[index] = util.check_number(linewidth[index],
         "stem linewidth[" .. index .. "]", 0)
     end
@@ -11815,36 +11821,40 @@ function Figure:boxplot(values, opts)
   end
   local linewidths
   local linewidth = 1.5
-  if type(opts.linewidth) == "table" then
-    if #opts.linewidth ~= #samples then
+  local linewidth_arg = opts.linewidth
+  if opts.linewidths ~= nil then linewidth_arg = opts.linewidths end
+  if type(linewidth_arg) == "table" then
+    if #linewidth_arg ~= #samples then
       fail("boxplot linewidth array must have one entry per sample")
     end
     linewidths = {}
-    for index = 1, #opts.linewidth do
-      linewidths[index] = util.check_number(opts.linewidth[index],
+    for index = 1, #samples do
+      linewidths[index] = util.check_number(linewidth_arg[index],
         "boxplot linewidth[" .. index .. "]", 0)
     end
     linewidth = linewidths[1]
-  elseif opts.linewidth ~= nil then
-    linewidth = util.check_number(opts.linewidth, "boxplot linewidth", 0)
+  elseif linewidth_arg ~= nil then
+    linewidth = util.check_number(linewidth_arg, "boxplot linewidth", 0)
   end
   local linestyles
   local linestyle = "solid"
-  if type(opts.linestyle) == "table" then
-    if #opts.linestyle ~= #samples then
+  local linestyle_arg = opts.linestyle
+  if opts.linestyles ~= nil then linestyle_arg = opts.linestyles end
+  if type(linestyle_arg) == "table" then
+    if #linestyle_arg ~= #samples then
       fail("boxplot linestyle array must have one entry per sample")
     end
     linestyles = {}
-    for index = 1, #opts.linestyle do
-      local value = opts.linestyle[index]
+    for index = 1, #samples do
+      local value = linestyle_arg[index]
       if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
         fail("boxplot linestyle must be solid, dashed, or dotted")
       end
       linestyles[index] = value
     end
     linestyle = linestyles[1]
-  elseif opts.linestyle ~= nil then
-    linestyle = opts.linestyle
+  elseif linestyle_arg ~= nil then
+    linestyle = linestyle_arg
     if linestyle ~= "solid" and linestyle ~= "dashed" and
         linestyle ~= "dotted" then
       fail("boxplot linestyle must be solid, dashed, or dotted")
@@ -12634,37 +12644,41 @@ function Figure:violinplot(values, opts)
   end
   local linewidths
   local linewidth = 1
-  if type(opts.linewidth) == "table" then
-    if #opts.linewidth ~= sample_count then
+  local linewidth_arg = opts.linewidth
+  if opts.linewidths ~= nil then linewidth_arg = opts.linewidths end
+  if type(linewidth_arg) == "table" then
+    if #linewidth_arg ~= sample_count then
       fail("violinplot linewidth array must match the number of samples")
     end
     linewidths = {}
     for index = 1, sample_count do
-      linewidths[index] = util.check_number(opts.linewidth[index],
+      linewidths[index] = util.check_number(linewidth_arg[index],
         "violinplot linewidth[" .. index .. "]", 0)
     end
     linewidth = linewidths[1]
-  elseif opts.linewidth ~= nil then
-    linewidth = util.check_number(opts.linewidth,
+  elseif linewidth_arg ~= nil then
+    linewidth = util.check_number(linewidth_arg,
       "violinplot linewidth", 0)
   end
   local linestyles
   local linestyle = "solid"
-  if type(opts.linestyle) == "table" then
-    if #opts.linestyle ~= sample_count then
+  local linestyle_arg = opts.linestyle
+  if opts.linestyles ~= nil then linestyle_arg = opts.linestyles end
+  if type(linestyle_arg) == "table" then
+    if #linestyle_arg ~= sample_count then
       fail("violinplot linestyle array must match the number of samples")
     end
     linestyles = {}
     for index = 1, sample_count do
-      local value = opts.linestyle[index]
+      local value = linestyle_arg[index]
       if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
         fail("violinplot linestyle must be solid, dashed, or dotted")
       end
       linestyles[index] = value
     end
     linestyle = linestyles[1]
-  elseif opts.linestyle ~= nil then
-    linestyle = opts.linestyle
+  elseif linestyle_arg ~= nil then
+    linestyle = linestyle_arg
     if linestyle ~= "solid" and linestyle ~= "dashed" and
         linestyle ~= "dotted" then
       fail("violinplot linestyle must be solid, dashed, or dotted")

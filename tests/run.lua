@@ -431,6 +431,7 @@ local test_files = {
   "test_eventplot_and_boxplot_plural_aliases.lua",
   "test_violin_meansizes_barh_colors_plot3_imshow_alphas.lua",
   "test_plural_alpha_aliases_and_matrix_alphas.lua",
+  "test_violin_box_stem_plural_width_styles.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
