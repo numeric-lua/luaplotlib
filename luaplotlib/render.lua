@@ -2051,6 +2051,12 @@ local function render_hist2d(series, map_x, map_y, buf)
     local y1 = map_y(cell.y1)
     local left = math.min(x0, x1)
     local top = math.min(y0, y1)
+    local cell_opacity = opacity
+    if series.alphas ~= nil then
+      local cell_alpha = series.alphas[cell.row][cell.column]
+      cell_opacity = cell_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(cell_alpha)) or ""
+    end
     buf[#buf + 1] = string.format(
       '   <rect class="hist2d-cell" data-row="%d" data-col="%d" data-count="%d" data-value="%s" data-x0="%s" data-x1="%s" data-y0="%s" data-y1="%s" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
       cell.row, cell.column, cell.count, util.fmt(cell.value),
@@ -2059,7 +2065,7 @@ local function render_hist2d(series, map_x, map_y, buf)
       util.fmt(math.abs(x1 - x0)), util.fmt(math.abs(y1 - y0)),
       colors.heat(cell.color_value or cell.value,
         series.color_vmin or series.vmin, series.color_vmax or series.vmax),
-      series.edgecolor, util.fmt(series.linewidth), opacity, edge_opacity,
+      series.edgecolor, util.fmt(series.linewidth), cell_opacity, edge_opacity,
       cell_join, cell_cap, cell_dash)
   end
   buf[#buf + 1] = '  </g>'

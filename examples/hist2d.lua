@@ -45,6 +45,14 @@ local x_edges, y_edges = {}, {}
 for index = 0, 26 do x_edges[index + 1] = -3.5 + 7 * index / 26 end
 for index = 0, 18 do y_edges[index + 1] = -2.5 + 5 * index / 18 end
 
+local alpha_grid = {}
+for row = 1, 18 do
+  alpha_grid[row] = {}
+  for col = 1, 26 do
+    alpha_grid[row][col] = 0.45 + 0.03 * ((row + col) % 10)
+  end
+end
+
 local fig = plt.figure({ width = 840, height = 540 })
 fig:hist2d(x, y, {
   bins = { x_edges, y_edges },
@@ -57,7 +65,7 @@ fig:hist2d(x, y, {
   edgecolor = "#f8fafc", edgealpha = 0.55, linejoin = "round",
   linealpha = 0.4, linecap = "square", linestyle = "dashed",
   linewidth = 0.45,
-  alpha = 0.96,
+  alpha = 0.96, alphas = alpha_grid,
 })
 fig:title("luaplotlib: rectangular 2-D histogram")
 fig:xlabel("x")

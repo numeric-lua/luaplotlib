@@ -79,7 +79,7 @@ fig:polar_bar(theta, radius, {
   linejoin = "round", linecap = "round", linealpha = 0.55,
   linealphas = line_alphas,
   edgealpha = 0.9, edgealphas = edge_alphas,
-  alpha = alphas,
+  alphas = alphas,
   show_values = true,
   valuecolors = value_colors,
   valuealpha = 0.9,

@@ -1107,7 +1107,14 @@ function M.from_figure(figure)
       if state.xmax == nil or right > state.xmax then state.xmax = right end
       if state.ymin == nil or bottom < state.ymin then state.ymin = bottom end
       if state.ymax == nil or top > state.ymax then state.ymax = top end
-    elseif series.kind == "hexbin" then
+    
+      if series.alphas ~= nil then
+        copy.alphas = {}
+        for row = 1, #series.alphas do
+          copy.alphas[row] = copy_array(series.alphas[row])
+        end
+      end
+elseif series.kind == "hexbin" then
       copy.x = copy_array(series.x)
       copy.y = copy_array(series.y)
       copy.cells = {}

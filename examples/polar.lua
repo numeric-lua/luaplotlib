@@ -48,6 +48,7 @@ fig:polar(theta, radius, {
 local mark_theta, mark_radius = {}, {}
 local mark_markers, mark_sizes, mark_angles = {}, {}, {}
 local mark_colors, mark_edges, mark_widths = {}, {}, {}
+local mark_alphas = {}
 for i = 1, 8 do
   mark_theta[i] = (i - 1) * 2 * math.pi / 8
   mark_radius[i] = 3 + math.sin(4 * mark_theta[i])
@@ -57,13 +58,14 @@ for i = 1, 8 do
   mark_colors[i] = ({ "#d62728", "#1d4ed8", "#047857" })[(i - 1) % 3 + 1]
   mark_edges[i] = ({ "#000000", "#334155" })[(i - 1) % 2 + 1]
   mark_widths[i] = ({ 1, 2 })[(i - 1) % 2 + 1]
+  mark_alphas[i] = 0.45 + 0.05 * (i - 1)
 end
 fig:polar_scatter(mark_theta, mark_radius, {
   size = 5, label = "samples",
   colors = mark_colors, edgecolors = mark_edges,
   linewidths = mark_widths,
   markers = mark_markers, sizes = mark_sizes,
-  markerangles = mark_angles,
+  markerangles = mark_angles, alphas = mark_alphas,
   edgecap = "round", fillalpha = 0.7, edgealpha = 0.5,
 })
 fig:polar({ 0, math.pi / 3, 2 * math.pi / 3 }, { 1.6, 2.4, 1.8 }, {

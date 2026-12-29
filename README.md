@@ -880,7 +880,8 @@ accepts plural `colors`/`alphas`, eventplot accepts plural
 `linewidths`/`alphas`/`linestyles`/`capstyles`, boxplot mean markers accept
 `meanmarkers`/`meansizes`, violin mean markers accept `meansizes`, barh
 accepts `colors`, plot3 accepts `linealpha`/`linealphas`, imshow accepts
-per-cell `alphas`, and violin extrema markers accept `extremaedgecolor`. Figure
+per-cell `alphas`, hist/polar bars and scatter accept `alphas` aliases, and
+hist2d/polar heatmap accept `alphas` matrices. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

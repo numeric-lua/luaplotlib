@@ -373,8 +373,8 @@ be non-negative. `width` is the angular span of each bar in radians and defaults
 to `0.8`; it may be a single number or an array with one width per bar. Widths
 must be greater than zero and at most `2*pi`; a full-turn bar is rendered as a
 disk. `colors` may provide one fill color per bar, while `color` and `label`
-behave like Cartesian bars. `edgecolors`, `linewidth`/`linewidths`, `alpha`, `edgealpha`, and `edgealphas`
-may be one value or one per bar; `color` and `colors` cannot be combined.
+behave like Cartesian bars. `edgecolors`, `linewidth`/`linewidths`, `alpha`/`alphas`, `edgealpha`, and
+`edgealphas` may be one value or one per bar; `color` and `colors` cannot be combined.
 `show_values` labels each positive bar at its mid-angle. `valuecolor`,
 `valuesize`, and `valueweight` style those labels; `valueformat` accepts a
 `string.format` pattern or a function. `valuecolors`, `valuealpha`, and
@@ -416,6 +416,7 @@ the grid. Cells use the same viridis-like palette as Cartesian heatmaps.
 | `theta_max` | finite number, span ≤ `2*pi` | `2*pi` (`360` degrees) |
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 | `alpha` | number in [0, 1] | `1` |
+| `alphas` | matrix matching `values` shape in [0, 1] | `alpha` |
 | `edgecolor` | color string | per-cell heat color |
 | `linewidth` | number ≥ 0 | `0.35` |
 | `edgealpha` | number in [0, 1] | `alpha` |
@@ -961,6 +962,7 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | `markersizes` | one marker radius per point | `markersize` |
 | `s` | number > 0 | additional size alias |
 | `alpha` | number or per-point array in [0, 1] | `1` |
+| `alphas` | one opacity per point in [0, 1] | `alpha` |
 | `fillalpha` | number in [0, 1] | `alpha` |
 | `fillalphas` | one fill opacity per point | `fillalpha` |
 | `edgealpha` | number in [0, 1] | `alpha` |
@@ -1116,6 +1118,7 @@ Draw a histogram as adjacent filled rectangles.
 | `linealphas` | one outline opacity per bin | `linealpha` |
 | `label` | string | no legend entry |
 | `alpha` | number or one value per bin in [0, 1] | `1` |
+| `alphas` | one fill opacity per bin | `alpha` |
 | `edgealpha` | number in [0, 1] | fill opacity |
 | `edgealphas` | one outline opacity per bin in [0, 1] | `edgealpha` or fill opacity |
 | `edgecolor` | color string | `#ffffff` |

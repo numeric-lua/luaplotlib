@@ -91,6 +91,7 @@ local POLAR_SCATTER_OPTIONS = {
   markersize = true,
   markersizes = true,
   alpha = true,
+  alphas = true,
   edgealpha = true,
   edgealphas = true,
   fillalpha = true,
@@ -119,6 +120,7 @@ local POLAR_BAR_OPTIONS = {
   label = true,
   width = true,
   alpha = true,
+  alphas = true,
   edgecolor = true,
   edgecolors = true,
   linewidth = true,
@@ -336,6 +338,7 @@ local POLAR_HEATMAP_OPTIONS = {
   theta_min = true,
   theta_max = true,
   alpha = true,
+  alphas = true,
   edgecolor = true,
   linewidth = true,
   edgealpha = true,
@@ -418,6 +421,7 @@ local SCATTER_OPTIONS = {
   markersize = true,
   markersizes = true,
   alpha = true,
+  alphas = true,
   edgealpha = true,
   edgealphas = true,
   fillalpha = true,
@@ -450,6 +454,7 @@ local HIST_OPTIONS = {
   color = true,
   label = true,
   alpha = true,
+  alphas = true,
   edgecolor = true,
   edgecolors = true,
   range = true,
@@ -521,6 +526,7 @@ local HIST2D_OPTIONS = {
   colorbar_ticks = true,
   colorbar_tick_values = true,
   alpha = true,
+  alphas = true,
   edgecolor = true,
   edgealpha = true,
   linejoin = true,
@@ -3276,13 +3282,15 @@ function Figure:polar_scatter(theta, r, opts)
     style_opts.edgecolor = point_edgecolors[1]
   end
   local point_alphas
-  if type(opts.alpha) == "table" then
-    if #opts.alpha ~= #tv then
+  local alpha_arg = opts.alpha
+  if opts.alphas ~= nil then alpha_arg = opts.alphas end
+  if type(alpha_arg) == "table" then
+    if #alpha_arg ~= #tv then
       fail("polar scatter alpha array must match the number of points")
     end
     point_alphas = {}
-    for index = 1, #opts.alpha do
-      point_alphas[index] = util.check_alpha(opts.alpha[index],
+    for index = 1, #tv do
+      point_alphas[index] = util.check_alpha(alpha_arg[index],
         "polar scatter alpha[" .. index .. "]")
     end
     if style_opts == opts then
@@ -3484,18 +3492,20 @@ function Figure:polar_bar(theta, r, opts)
   end
   local alphas
   local alpha = 1
-  if type(opts.alpha) == "table" then
-    if #opts.alpha ~= #tv then
+  local alpha_arg = opts.alpha
+  if opts.alphas ~= nil then alpha_arg = opts.alphas end
+  if type(alpha_arg) == "table" then
+    if #alpha_arg ~= #tv then
       fail("polar bar alpha array must match the number of bars")
     end
     alphas = {}
     for index = 1, #tv do
-      alphas[index] = util.check_alpha(opts.alpha[index],
+      alphas[index] = util.check_alpha(alpha_arg[index],
         "polar bar alpha[" .. index .. "]")
     end
     alpha = alphas[1]
-  elseif opts.alpha ~= nil then
-    alpha = util.check_alpha(opts.alpha, "polar bar alpha")
+  elseif alpha_arg ~= nil then
+    alpha = util.check_alpha(alpha_arg, "polar bar alpha")
   end
   local linestyles
   if opts.linestyles ~= nil then
@@ -4865,6 +4875,22 @@ function Figure:polar_heatmap(values, opts)
   if opts.alpha ~= nil then
     alpha = util.check_alpha(opts.alpha, "polar heatmap alpha")
   end
+  local alphas
+  if opts.alphas ~= nil then
+    local alpha_rows, alpha_cols, alpha_matrix = data.matrix(opts.alphas,
+      "polar heatmap alphas")
+    if alpha_rows ~= rows or alpha_cols ~= cols then
+      fail("polar heatmap alphas must match the value matrix shape")
+    end
+    alphas = {}
+    for row = 1, rows do
+      alphas[row] = {}
+      for col = 1, cols do
+        alphas[row][col] = util.check_alpha(alpha_matrix[row][col],
+          string.format("polar heatmap alphas[%d][%d]", row, col))
+      end
+    end
+  end
   if opts.label ~= nil then
     util.check_string(opts.label, "polar heatmap label", true)
   end
@@ -4952,6 +4978,7 @@ function Figure:polar_heatmap(values, opts)
     theta_min = theta_min,
     theta_max = theta_max,
     alpha = alpha,
+    alphas = alphas,
     edgecolor = edgecolor,
     linewidth = linewidth,
     edgealpha = edgealpha,
@@ -5707,13 +5734,15 @@ function Figure:scatter(x, y, opts)
     style_opts.edgecolor = point_edgecolors[1]
   end
   local point_alphas
-  if type(opts.alpha) == "table" then
-    if #opts.alpha ~= #xv then
+  local alpha_arg = opts.alpha
+  if opts.alphas ~= nil then alpha_arg = opts.alphas end
+  if type(alpha_arg) == "table" then
+    if #alpha_arg ~= #xv then
       fail("scatter alpha array must match the number of points")
     end
     point_alphas = {}
-    for index = 1, #opts.alpha do
-      point_alphas[index] = util.check_alpha(opts.alpha[index],
+    for index = 1, #xv do
+      point_alphas[index] = util.check_alpha(alpha_arg[index],
         "scatter alpha[" .. index .. "]")
     end
     if style_opts == opts then
@@ -6565,16 +6594,18 @@ function Figure:hist(values, opts)
     util.check_alpha)
   local style_opts = opts
   local alphas
-  if type(opts.alpha) == "table" then
+  local alpha_arg = opts.alpha
+  if opts.alphas ~= nil then alpha_arg = opts.alphas end
+  if type(alpha_arg) == "table" then
     if histtype ~= "bar" then
       fail("hist alpha arrays require histtype bar")
     end
-    if #opts.alpha ~= bins then
+    if #alpha_arg ~= bins then
       fail("hist alpha must have one value per bin")
     end
     alphas = {}
-    for index = 1, #opts.alpha do
-      alphas[index] = util.check_alpha(opts.alpha[index],
+    for index = 1, bins do
+      alphas[index] = util.check_alpha(alpha_arg[index],
         "hist alpha[" .. index .. "]")
     end
     style_opts = {}
@@ -7047,6 +7078,22 @@ function Figure:hist2d(x, y, opts)
     end
   end
 
+  local alphas
+  if opts.alphas ~= nil then
+    local alpha_rows, alpha_cols, alpha_matrix = data.matrix(opts.alphas,
+      "hist2d alphas")
+    if alpha_rows ~= bins_y or alpha_cols ~= bins_x then
+      fail("hist2d alphas must match the bins_y x bins_x grid")
+    end
+    alphas = {}
+    for row = 1, bins_y do
+      alphas[row] = {}
+      for col = 1, bins_x do
+        alphas[row][col] = util.check_alpha(alpha_matrix[row][col],
+          string.format("hist2d alphas[%d][%d]", row, col))
+      end
+    end
+  end
   local style = checked_style(self, opts, "hist2d")
   local edgecolor = opts.edgecolor
   if edgecolor ~= nil then
@@ -7084,6 +7131,7 @@ function Figure:hist2d(x, y, opts)
   self._series[#self._series + 1] = {
     kind = "hist2d",
     x = xv,
+    alphas = alphas,
     y = yv,
     cells = cells,
     edges_x = edges_x,

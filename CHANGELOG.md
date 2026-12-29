@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:hist`, `fig:polar_bar`, `fig:scatter`, and `fig:polar_scatter` accept
+  plural `alphas`; `fig:hist2d` and `fig:polar_heatmap` accept per-cell
+  `alphas` matrices.
 - `fig:violinplot` accepts `meansizes`; `fig:barh` accepts `colors`;
   `figure3d:plot` accepts `linealpha`/`linealphas`; `fig:imshow` accepts a
   per-cell `alphas` matrix.

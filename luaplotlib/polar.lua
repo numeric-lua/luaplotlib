@@ -1602,6 +1602,10 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
       local edge_color = heatmap.edgecolor or color
       local edge_alpha = heatmap.edgealpha ~= nil and heatmap.edgealpha or
         heatmap.alpha
+      local cell_alpha = heatmap.alphas and heatmap.alphas[row][col] or
+        heatmap.alpha
+      local cell_opacity = cell_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(cell_alpha)) or ""
       local edge_opacity = edge_alpha < 1 and
         string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
       local cell_stroke = string.format(
@@ -1613,7 +1617,7 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
           shape = string.format(
             '<circle class="polar-heatmap-cell" data-row="%d" data-col="%d" cx="%s" cy="%s" r="%s" fill="%s"%s%s/>',
             row, col, util.fmt(geom.cx), util.fmt(geom.cy),
-            util.fmt(outer_radius), color, opacity, cell_stroke)
+            util.fmt(outer_radius), color, cell_opacity, cell_stroke)
         else
           shape = string.format(
             '<path class="polar-heatmap-cell" data-row="%d" data-col="%d" fill-rule="evenodd" d="M %s %s A %s %s 0 1 1 %s %s A %s %s 0 1 1 %s %s M %s %s A %s %s 0 1 0 %s %s A %s %s 0 1 0 %s %s Z" fill="%s"%s%s/>',
@@ -1628,7 +1632,7 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
             util.fmt(geom.cx - inner_radius), util.fmt(geom.cy),
             util.fmt(inner_radius), util.fmt(inner_radius),
             util.fmt(geom.cx + inner_radius), util.fmt(geom.cy),
-            color, opacity, cell_stroke)
+            color, cell_opacity, cell_stroke)
         end
       else
         local cell_span = theta1 - theta0
@@ -1641,7 +1645,7 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
             row, col, util.fmt(geom.cx), util.fmt(geom.cy),
             util.fmt(ox0), util.fmt(oy0), util.fmt(outer_radius),
             util.fmt(outer_radius), large, sweep, util.fmt(ox1),
-            util.fmt(oy1), color, opacity, cell_stroke)
+            util.fmt(oy1), color, cell_opacity, cell_stroke)
         else
           local ix0, iy0 = point_at(theta0, inner_radius)
           local ix1, iy1 = point_at(theta1, inner_radius)
@@ -1651,7 +1655,7 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
             util.fmt(outer_radius), large, sweep, util.fmt(ox1),
             util.fmt(oy1), util.fmt(ix1), util.fmt(iy1),
             util.fmt(inner_radius), util.fmt(inner_radius), large,
-            1 - sweep, util.fmt(ix0), util.fmt(iy0), color, opacity,
+            1 - sweep, util.fmt(ix0), util.fmt(iy0), color, cell_opacity,
             cell_stroke)
         end
       end
@@ -4706,6 +4710,7 @@ function M.to_scene(figure)
       theta_min = heatmap.theta_min,
       theta_max = heatmap.theta_max,
       alpha = heatmap.alpha,
+      alphas = heatmap.alphas and copy_matrix(heatmap.alphas) or nil,
       edgecolor = heatmap.edgecolor,
       linewidth = heatmap.linewidth or 0.35,
       edgealpha = heatmap.edgealpha or heatmap.alpha,

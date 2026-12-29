@@ -35,14 +35,16 @@ end
 
 -- A smooth radial/angular field: 12 radial bands and 36 angular sectors.
 local radial_bands, angular_sectors = 12, 36
-local values = {}
+local values, alpha_grid = {}, {}
 for row = 1, radial_bands do
   values[row] = {}
+  alpha_grid[row] = {}
   local radius = 6 * row / radial_bands
   for col = 1, angular_sectors do
     local theta = (col - 0.5) * 2 * math.pi / angular_sectors
     values[row][col] = 0.9 * math.sin(3 * theta) * radius / 6 +
       0.45 * math.cos(2 * theta) + 0.08 * radius
+    alpha_grid[row][col] = 0.45 + 0.03 * ((row + col) % 10)
   end
 end
 
@@ -53,6 +55,7 @@ fig:polar_heatmap(values, {
   colorbar = true,
   colorbar_label = "temperature",
   colorbar_tick_values = { -0.5, 0, 0.5, 1.0, 1.5 },
+  alphas = alpha_grid,
   edgecolor = "#0f172a", linewidth = 0.8, edgealpha = 0.6,
   linestyle = "dashed", linejoin = "round",
 })
