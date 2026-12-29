@@ -369,7 +369,7 @@ figures `"best"` currently resolves to the upper-right corner.
 ### `fig:polar_bar(theta, r, opts)`
 
 Draw radial bar wedges. `theta` and `r` must be the same length; `r` values must
-be non-negative. `width` is the angular span of each bar in radians and defaults
+be non-negative. `width`/`widths` is the angular span of each bar in radians and defaults
 to `0.8`; it may be a single number or an array with one width per bar. Widths
 must be greater than zero and at most `2*pi`; a full-turn bar is rendered as a
 disk. `colors` may provide one fill color per bar, while `color` and `label`
@@ -832,7 +832,8 @@ figure that already has Cartesian series or annotations.
 Horizontal bars for a single numeric series. Category labels are placed on the
 y axis; `bar_colors` (or its `colors` alias), `edgecolors` (one outline color
 per bar), `show_values`,
-`linewidth` and `height` (one value per bar), `left` (one origin per bar), and
+`linewidth` and `height`/`heights` (one value per bar), `left` (one origin per
+bar), and
 `align = "center" | "edge"` behave like `bar`. `xerr` adds horizontal error
 bars using the same symmetric/asymmetric forms as `errorbar`; `ecolor`,
 `elinewidth`, and `capsize` accept one value per bar, and `errorevery` decimates
@@ -1587,6 +1588,7 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `orientation` | `"vertical"` or `"horizontal"` | `"vertical"` |
 | `labels` | one label per sample | `sample N` |
 | `width` | number in [0.01, 1] or per-sample array | `0.6` |
+| `widths` | one box width per sample | `width` |
 | `showmeans` | boolean, draw the sample mean | `false` |
 | `meanline` | boolean, draw a dashed mean line instead of a marker | `false` |
 | `showmedians` | boolean | `true` |
@@ -1723,6 +1725,7 @@ each sample's extrema and normalized to the widest body.
 | --- | --- | --- |
 | `positions` | numeric array matching the samples | `1, 2, ...` |
 | `width` | number or per-sample array in [0.01, 1], fraction of the minimum position spacing | `0.5` |
+| `widths` | one violin width per sample | `width` |
 | `points` | integer in [10, 500], KDE samples per body | `50` |
 | `bandwidth` | positive number or per-sample array | Silverman's rule |
 | `showextrema` | boolean | `true` |
@@ -1897,6 +1900,7 @@ fig:bar({ "Q1", "Q2" }, {
 | Option | Type | Default |
 | --- | --- | --- |
 | `width` | number or per-bar array in [0.01, 1] | `0.8` |
+| `widths` | per-bar widths in [0.01, 1] | `width` |
 | `bottom` | number or per-bar array, data y origin | `0` |
 | `align` | `"center"` or `"edge"` | `"center"` |
 | `linewidth` | number or per-bar/array-of-arrays outline widths | `1` |

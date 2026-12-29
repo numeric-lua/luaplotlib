@@ -119,6 +119,7 @@ local POLAR_BAR_OPTIONS = {
   colors = true,
   label = true,
   width = true,
+  widths = true,
   alpha = true,
   alphas = true,
   edgecolor = true,
@@ -545,6 +546,7 @@ local BAR_OPTIONS = {
   series_labels = true,
   colors = true,
   width = true,
+  widths = true,
   bottom = true,
   align = true,
   linewidth = true,
@@ -759,6 +761,7 @@ local STACK_OPTIONS = {
 local VIOLIN_OPTIONS = {
   positions = true,
   width = true,
+  widths = true,
   points = true,
   bandwidth = true,
   showextrema = true,
@@ -992,6 +995,7 @@ local BARH_OPTIONS = {
   label = true,
   labels = true,
   height = true,
+  heights = true,
   left = true,
   align = true,
   linewidth = true,
@@ -1228,6 +1232,7 @@ local BOX_OPTIONS = {
   label = true,
   labels = true,
   width = true,
+  widths = true,
   orientation = true,
   showmeans = true,
   meanline = true,
@@ -3438,17 +3443,19 @@ function Figure:polar_bar(theta, r, opts)
   end
 
   local widths = {}
-  if opts.width == nil then
+  local width_arg = opts.width
+  if opts.widths ~= nil then width_arg = opts.widths end
+  if width_arg == nil then
     for index = 1, #tv do widths[index] = 0.8 end
-  elseif type(opts.width) == "table" then
-    if #opts.width ~= #tv then
+  elseif type(width_arg) == "table" then
+    if #width_arg ~= #tv then
       fail("polar bar width array must match the number of bars")
     end
     for index = 1, #tv do
-      widths[index] = checked_width(opts.width[index])
+      widths[index] = checked_width(width_arg[index])
     end
   else
-    local width = checked_width(opts.width)
+    local width = checked_width(width_arg)
     for index = 1, #tv do widths[index] = width end
   end
 
@@ -7609,18 +7616,20 @@ function Figure:bar(labels_or_x, values, opts, ...)
 
   local width_fractions
   local width_fraction = 0.8
-  if type(opts.width) == "table" then
-    if #opts.width ~= #xv then
+  local width_arg = opts.width
+  if opts.widths ~= nil then width_arg = opts.widths end
+  if type(width_arg) == "table" then
+    if #width_arg ~= #xv then
       fail("bar width array must match the number of bars")
     end
     width_fractions = {}
-    for index = 1, #opts.width do
-      width_fractions[index] = util.check_number(opts.width[index],
+    for index = 1, #xv do
+      width_fractions[index] = util.check_number(width_arg[index],
         "bar width[" .. index .. "]", 0.01, 1)
     end
     width_fraction = width_fractions[1]
-  elseif opts.width ~= nil then
-    width_fraction = util.check_number(opts.width, "bar width", 0.01, 1)
+  elseif width_arg ~= nil then
+    width_fraction = util.check_number(width_arg, "bar width", 0.01, 1)
   end
   local align = opts.align or "center"
   if align ~= "center" and align ~= "edge" then
@@ -10572,18 +10581,20 @@ function Figure:barh(labels_or_y, values, opts)
   end
   local heights
   local height = 0.7
-  if type(opts.height) == "table" then
-    if #opts.height ~= #values_v then
+  local height_arg = opts.height
+  if opts.heights ~= nil then height_arg = opts.heights end
+  if type(height_arg) == "table" then
+    if #height_arg ~= #values_v then
       fail("barh height array must have one entry per bar")
     end
     heights = {}
-    for i = 1, #opts.height do
-      heights[i] = util.check_number(opts.height[i],
+    for i = 1, #values_v do
+      heights[i] = util.check_number(height_arg[i],
         "barh height[" .. i .. "]", 0.01, 1)
     end
     height = heights[1]
-  elseif opts.height ~= nil then
-    height = util.check_number(opts.height, "barh height", 0.01, 1)
+  elseif height_arg ~= nil then
+    height = util.check_number(height_arg, "barh height", 0.01, 1)
   end
   local linewidths
   local linewidth = 1
@@ -11728,18 +11739,20 @@ function Figure:boxplot(values, opts)
   if type(values[1]) == "number" then samples = { values } end
   local widths
   local width = 0.6
-  if type(opts.width) == "table" then
-    if #opts.width ~= #samples then
+  local width_arg = opts.width
+  if opts.widths ~= nil then width_arg = opts.widths end
+  if type(width_arg) == "table" then
+    if #width_arg ~= #samples then
       fail("boxplot width array must match the number of samples")
     end
     widths = {}
-    for index = 1, #opts.width do
-      widths[index] = util.check_number(opts.width[index],
+    for index = 1, #samples do
+      widths[index] = util.check_number(width_arg[index],
         "boxplot width[" .. index .. "]", 0.01, 1)
     end
     width = widths[1]
-  elseif opts.width ~= nil then
-    width = util.check_number(opts.width, "boxplot width", 0.01, 1)
+  elseif width_arg ~= nil then
+    width = util.check_number(width_arg, "boxplot width", 0.01, 1)
   end
   local orientation = opts.orientation or "vertical"
   if orientation ~= "vertical" and orientation ~= "horizontal" then
@@ -12491,18 +12504,20 @@ function Figure:violinplot(values, opts)
 
   local width_fractions
   local width_fraction = 0.5
-  if type(opts.width) == "table" then
-    if #opts.width ~= sample_count then
+  local width_arg = opts.width
+  if opts.widths ~= nil then width_arg = opts.widths end
+  if type(width_arg) == "table" then
+    if #width_arg ~= sample_count then
       fail("violinplot width array must match the number of samples")
     end
     width_fractions = {}
-    for index = 1, #opts.width do
-      width_fractions[index] = util.check_number(opts.width[index],
+    for index = 1, sample_count do
+      width_fractions[index] = util.check_number(width_arg[index],
         "violinplot width[" .. index .. "]", 0.01, 1)
     end
     width_fraction = width_fractions[1]
-  elseif opts.width ~= nil then
-    width_fraction = util.check_number(opts.width,
+  elseif width_arg ~= nil then
+    width_fraction = util.check_number(width_arg,
       "violinplot width", 0.01, 1)
   end
   local points = 50

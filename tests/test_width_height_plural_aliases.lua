@@ -1,0 +1,40 @@
+local plt = require("luaplotlib")
+
+test("bar, barh, polar_bar, boxplot, and violinplot accept width/height aliases", function()
+  local bar = plt.figure()
+  bar:bar({ "a", "b" }, { 1, 2 }, { widths = { 0.3, 0.6 } })
+  assert_equal(bar:to_scene().series[1].widths[2], 0.6)
+  assert_error("must match the number of bars", function()
+    plt.figure():bar({ "a", "b" }, { 1, 2 }, { widths = { 0.3 } })
+  end)
+
+  local barh = plt.figure()
+  barh:barh({ "a", "b" }, { 1, 2 }, { heights = { 0.3, 0.6 } })
+  assert_equal(barh:to_scene().series[1].heights[2], 0.6)
+  assert_error("must have one entry per bar", function()
+    plt.figure():barh({ "a", "b" }, { 1, 2 }, { heights = { 0.3 } })
+  end)
+
+  local polar = plt.figure({ width = 480, height = 480 })
+  polar:polar_bar({ 0, 1 }, { 1, 2 }, { widths = { 0.3, 0.6 } })
+  assert_equal(polar:to_scene().polar.series[1].widths[2], 0.6)
+  assert_error("must match the number of bars", function()
+    plt.figure():polar_bar({ 0, 1 }, { 1, 2 }, { widths = { 0.3 } })
+  end)
+
+  local box = plt.figure()
+  box:boxplot({ { 1, 2, 3 }, { 2, 3, 4 } }, { widths = { 0.3, 0.6 } })
+  assert_equal(box:to_scene().series[2].width, 0.6)
+  assert_error("must match the number of samples", function()
+    plt.figure():boxplot({ {1,2}, {1,2} }, { widths = { 0.3 } })
+  end)
+
+  local violin = plt.figure()
+  violin:violinplot({ { 1, 2, 3 }, { 2, 3, 4 } }, {
+    widths = { 0.3, 0.6 },
+  })
+  assert_equal(violin:to_scene().series[2].width, 0.6)
+  assert_error("must match the number of samples", function()
+    plt.figure():violinplot({ {1,2}, {1,2} }, { widths = { 0.3 } })
+  end)
+end)

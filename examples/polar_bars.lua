@@ -70,7 +70,7 @@ end
 
 local fig = plt.figure({ width = 620, height = 620, dpi = 100 })
 fig:polar_bar(theta, radius, {
-  width = 2 * math.pi / sectors * 0.9,
+  widths = 2 * math.pi / sectors * 0.9,
   colors = colors,
   label = "radial bars",
   edgecolors = edge_colors,

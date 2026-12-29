@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:bar`, `fig:polar_bar`, `fig:boxplot`, and `fig:violinplot` accept
+  `widths`; `fig:barh` accepts `heights`.
 - `fig:violinplot` and `fig:boxplot` accept plural
   `linewidths`/`linestyles`; `fig:stem` accepts `linewidths`.
 - `fig:hist`, `fig:polar_bar`, `fig:scatter`, and `fig:polar_scatter` accept

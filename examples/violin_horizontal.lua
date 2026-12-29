@@ -34,7 +34,7 @@ fig:violinplot(samples, {
   orientation = "horizontal",
   labels = { "control", "shifted", "wide" },
   colors = { "#4c78a8", "#f58518", "#54a24b" },
-  width = { 0.55, 0.68, 0.60 },
+  widths = { 0.55, 0.68, 0.60 },
   points = 70,
   alpha = { 0.45, 0.6, 0.75 },
   edgecolors = { "#1e3a8a", "#7c2d12", "#14532d" },
