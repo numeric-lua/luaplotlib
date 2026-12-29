@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:imshow`, `fig:hist2d`, and `fig:polar_heatmap` accept `linewidths`
+  matrices; `fig:bar`, `fig:barh`, and `fig:polar_bar` accept `valueoffsets`.
 - `fig:bar` accepts `bottoms`; `fig:barh` accepts `lefts`;
   `fig:violinplot` accepts `bandwidths`; `fig:pie` accepts
   `labeldistances`/`pctdistances`.

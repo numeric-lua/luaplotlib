@@ -884,8 +884,9 @@ per-cell `alphas`, hist/polar bars and scatter accept `alphas` aliases, and
 hist2d/polar heatmap accept `alphas` matrices, violin/boxplot accept plural
 `linewidths`/`linestyles`, stem accepts `linewidths`, and bar/barh/polar_bar/
 boxplot/violin accept `widths`/`heights` aliases; bar/barh accept
-`bottoms`/`lefts`, violin accepts `bandwidths`, and pie accepts
-`labeldistances`/`pctdistances`. Figure
+`bottoms`/`lefts`, violin accepts `bandwidths`, pie accepts
+`labeldistances`/`pctdistances`, imshow/hist2d/polar heatmap accept
+`linewidths` matrices, and bar/barh/polar_bar accept `valueoffsets`. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

@@ -144,6 +144,7 @@ local POLAR_BAR_OPTIONS = {
   valueformat = true,
   valuealpha = true,
   valueoffset = true,
+  valueoffsets = true,
   valuerotation = true,
   valuebackgroundcolor = true,
   valuebackgroundalpha = true,
@@ -342,6 +343,7 @@ local POLAR_HEATMAP_OPTIONS = {
   alphas = true,
   edgecolor = true,
   linewidth = true,
+  linewidths = true,
   edgealpha = true,
   linestyle = true,
   linejoin = true,
@@ -535,6 +537,7 @@ local HIST2D_OPTIONS = {
   linealpha = true,
   linestyle = true,
   linewidth = true,
+  linewidths = true,
   show_empty = true,
   label = true,
 }
@@ -563,6 +566,7 @@ local BAR_OPTIONS = {
   valuesize = true,
   valueweight = true,
   valueoffset = true,
+  valueoffsets = true,
   valueformat = true,
   valuerotation = true,
   valuebackgroundcolor = true,
@@ -1029,6 +1033,7 @@ local BARH_OPTIONS = {
   valuesize = true,
   valueweight = true,
   valueoffset = true,
+  valueoffsets = true,
   valueformat = true,
   valuerotation = true,
   valuebackgroundcolor = true,
@@ -1110,6 +1115,7 @@ local IMAGE_OPTIONS = {
   origin = true,
   edgecolor = true,
   linewidth = true,
+  linewidths = true,
   edgealpha = true,
   linestyle = true,
   linejoin = true,
@@ -3680,6 +3686,18 @@ function Figure:polar_bar(theta, r, opts)
     valueoffset = util.check_number(opts.valueoffset,
       "polar bar valueoffset", 0)
   end
+  local valueoffsets
+  if opts.valueoffsets ~= nil then
+    if type(opts.valueoffsets) ~= "table" or #opts.valueoffsets ~= #tv then
+      fail("polar bar valueoffsets must match the number of bars")
+    end
+    valueoffsets = {}
+    for i = 1, #tv do
+      valueoffsets[i] = util.check_number(opts.valueoffsets[i],
+        "polar bar valueoffsets[" .. i .. "]", 0)
+    end
+    valueoffset = valueoffsets[1]
+  end
   local valuerotation = 0
   if opts.valuerotation ~= nil then
     valuerotation = util.check_number(opts.valuerotation,
@@ -3835,6 +3853,7 @@ function Figure:polar_bar(theta, r, opts)
     valuecolors = valuecolors,
     valuealpha = valuealpha,
     valueoffset = valueoffset,
+      valueoffsets = valueoffsets,
     valuerotation = valuerotation,
     valuebackgroundcolor = valuebackgroundcolor,
     valuebackgroundalpha = valuebackgroundalpha,
@@ -4911,6 +4930,22 @@ function Figure:polar_heatmap(values, opts)
   if opts.label ~= nil then
     util.check_string(opts.label, "polar heatmap label", true)
   end
+  local linewidths_grid
+  if opts.linewidths ~= nil then
+    local width_rows, width_cols, width_matrix = data.matrix(opts.linewidths,
+      "polar heatmap linewidths")
+    if width_rows ~= rows or width_cols ~= cols then
+      fail("polar heatmap linewidths must match the value matrix shape")
+    end
+    linewidths_grid = {}
+    for row = 1, rows do
+      linewidths_grid[row] = {}
+      for col = 1, cols do
+        linewidths_grid[row][col] = util.check_number(width_matrix[row][col],
+          string.format("polar heatmap linewidths[%d][%d]", row, col), 0)
+      end
+    end
+  end
 
   local colorbar = false
   if opts.colorbar ~= nil then
@@ -4996,6 +5031,7 @@ function Figure:polar_heatmap(values, opts)
     theta_max = theta_max,
     alpha = alpha,
     alphas = alphas,
+    linewidths = linewidths_grid,
     edgecolor = edgecolor,
     linewidth = linewidth,
     edgealpha = edgealpha,
@@ -7095,6 +7131,22 @@ function Figure:hist2d(x, y, opts)
     end
   end
 
+  local linewidths_grid
+  if opts.linewidths ~= nil then
+    local width_rows, width_cols, width_matrix = data.matrix(opts.linewidths,
+      "hist2d linewidths")
+    if width_rows ~= bins_y or width_cols ~= bins_x then
+      fail("hist2d linewidths must match the bins_y x bins_x grid")
+    end
+    linewidths_grid = {}
+    for row = 1, bins_y do
+      linewidths_grid[row] = {}
+      for col = 1, bins_x do
+        linewidths_grid[row][col] = util.check_number(width_matrix[row][col],
+          string.format("hist2d linewidths[%d][%d]", row, col), 0)
+      end
+    end
+  end
   local alphas
   if opts.alphas ~= nil then
     local alpha_rows, alpha_cols, alpha_matrix = data.matrix(opts.alphas,
@@ -7149,6 +7201,7 @@ function Figure:hist2d(x, y, opts)
     kind = "hist2d",
     x = xv,
     alphas = alphas,
+    linewidths = linewidths_grid,
     y = yv,
     cells = cells,
     edges_x = edges_x,
@@ -7961,6 +8014,18 @@ function Figure:bar(labels_or_x, values, opts, ...)
   if opts.valueoffset ~= nil then
     valueoffset = util.check_number(opts.valueoffset, "bar valueoffset", 0)
   end
+  local valueoffsets
+  if opts.valueoffsets ~= nil then
+    if type(opts.valueoffsets) ~= "table" or #opts.valueoffsets ~= #xv then
+      fail("bar valueoffsets must match the number of bars")
+    end
+    valueoffsets = {}
+    for i = 1, #xv do
+      valueoffsets[i] = util.check_number(opts.valueoffsets[i],
+        "bar valueoffsets[" .. i .. "]", 0)
+    end
+    valueoffset = valueoffsets[1]
+  end
   local valueformat = opts.valueformat
   if valueformat ~= nil then
     if type(valueformat) ~= "string" and type(valueformat) ~= "function" then
@@ -8368,6 +8433,7 @@ function Figure:bar(labels_or_x, values, opts, ...)
       show_values = opts.show_values == true,
       valuecolor = valuecolor, valuesize = valuesize,
       valueweight = valueweight, valueoffset = valueoffset,
+      valueoffsets = valueoffsets,
       valueformat = valueformat,
       valuerotation = valuerotation,
       valuebackgroundcolor = valuebackgroundcolor,
@@ -10697,6 +10763,18 @@ function Figure:barh(labels_or_y, values, opts)
   if opts.valueoffset ~= nil then
     valueoffset = util.check_number(opts.valueoffset, "barh valueoffset", 0)
   end
+  local valueoffsets
+  if opts.valueoffsets ~= nil then
+    if type(opts.valueoffsets) ~= "table" or #opts.valueoffsets ~= #values_v then
+      fail("barh valueoffsets must match the number of bars")
+    end
+    valueoffsets = {}
+    for i = 1, #values_v do
+      valueoffsets[i] = util.check_number(opts.valueoffsets[i],
+        "barh valueoffsets[" .. i .. "]", 0)
+    end
+    valueoffset = valueoffsets[1]
+  end
   local valueformat = opts.valueformat
   if valueformat ~= nil then
     if type(valueformat) ~= "string" and type(valueformat) ~= "function" then
@@ -11050,6 +11128,7 @@ function Figure:barh(labels_or_y, values, opts)
     bar_colors = bar_colors, show_values = opts.show_values == true,
     valuecolor = valuecolor, valuesize = valuesize,
     valueweight = valueweight, valueoffset = valueoffset,
+      valueoffsets = valueoffsets,
     valueformat = valueformat,
     valuerotation = valuerotation,
     valuebackgroundcolor = valuebackgroundcolor,
@@ -11310,6 +11389,22 @@ function Figure:imshow(values, opts)
   if opts.linewidth ~= nil then
     linewidth = util.check_number(opts.linewidth, "imshow linewidth", 0)
   end
+  local linewidths_grid
+  if opts.linewidths ~= nil then
+    local width_rows, width_cols, width_matrix = data.matrix(opts.linewidths,
+      "imshow linewidths")
+    if width_rows ~= rows or width_cols ~= cols then
+      fail("imshow linewidths must match the value matrix shape")
+    end
+    linewidths_grid = {}
+    for r = 1, rows do
+      linewidths_grid[r] = {}
+      for c = 1, cols do
+        linewidths_grid[r][c] = util.check_number(width_matrix[r][c],
+          string.format("imshow linewidths[%d][%d]", r, c), 0)
+      end
+    end
+  end
   local edgealpha = 1
   if opts.edgealpha ~= nil then
     edgealpha = util.check_alpha(opts.edgealpha, "imshow edgealpha")
@@ -11327,6 +11422,7 @@ function Figure:imshow(values, opts)
   self._colorbar = colorbar
   self._series[#self._series + 1] = {
     kind = "image", values = matrix, rows = rows, cols = cols, alphas = alphas,
+    linewidths = linewidths_grid,
     vmin = minimum, vmax = maximum, extent = extent, origin = origin,
     colorbar_label = colorbar_label,
     colorbar_ticks = colorbar_ticks,

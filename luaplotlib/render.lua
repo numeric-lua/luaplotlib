@@ -1037,17 +1037,17 @@ local function render_image(series, map_x, map_y, buf)
     opacity = string.format(' fill-opacity="%s"', util.fmt(alpha))
   end
   local cell_edge = ""
+  local edge_opacity, cell_dash, cell_join = "", "", ""
   if style.edgecolor ~= nil then
-    local edge_opacity = (style.edgealpha or 1) < 1 and
+    edge_opacity = (style.edgealpha or 1) < 1 and
       string.format(' stroke-opacity="%s"',
         util.fmt(style.edgealpha)) or ""
-    local cell_dash = ""
     if style.linestyle == "dashed" then
       cell_dash = ' stroke-dasharray="6 4"'
     elseif style.linestyle == "dotted" then
       cell_dash = ' stroke-dasharray="2 3"'
     end
-    local cell_join = style.linejoin ~= nil and style.linejoin ~= "miter" and
+    cell_join = style.linejoin ~= nil and style.linejoin ~= "miter" and
       string.format(' stroke-linejoin="%s"', style.linejoin) or ""
     cell_edge = string.format(
       ' stroke="%s" stroke-width="%s"%s%s%s', style.edgecolor,
@@ -1088,6 +1088,13 @@ local function render_image(series, map_x, map_y, buf)
       if metadata ~= "" then
         cell_metadata = string.format(' data-row="%d" data-col="%d"', row, col)
       end
+      local cell_edge_attr = cell_edge
+      if series.linewidths ~= nil and style.edgecolor ~= nil then
+        cell_edge_attr = string.format(
+          ' stroke="%s" stroke-width="%s"%s%s%s', style.edgecolor,
+          util.fmt(series.linewidths[row][col]), edge_opacity, cell_dash,
+          cell_join)
+      end
       local cell_opacity = opacity
       if series.alphas ~= nil then
         local cell_alpha = series.alphas[row][col]
@@ -1098,7 +1105,7 @@ local function render_image(series, map_x, map_y, buf)
         '   <rect class="heatmap-cell" x="%s" y="%s" width="%s" height="%s" fill="%s"%s%s%s/>',
         util.fmt(left), util.fmt(top), util.fmt(math.abs(x1 - x0)),
         util.fmt(math.abs(y1 - y0)), color, cell_metadata, cell_opacity,
-        cell_edge)
+        cell_edge_attr)
     end
   end
   buf[#buf + 1] = '  </g>'
@@ -2065,8 +2072,10 @@ local function render_hist2d(series, map_x, map_y, buf)
       util.fmt(math.abs(x1 - x0)), util.fmt(math.abs(y1 - y0)),
       colors.heat(cell.color_value or cell.value,
         series.color_vmin or series.vmin, series.color_vmax or series.vmax),
-      series.edgecolor, util.fmt(series.linewidth), cell_opacity, edge_opacity,
-      cell_join, cell_cap, cell_dash)
+      series.edgecolor,
+      util.fmt(series.linewidths and
+        series.linewidths[cell.row][cell.column] or series.linewidth),
+      cell_opacity, edge_opacity, cell_join, cell_cap, cell_dash)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -2554,11 +2563,13 @@ local function bar_value_text(series, value)
   return util.fmt_tick(value)
 end
 
-local function bar_value_attrs(series)
+local function bar_value_attrs(series, entry_index)
   local weight = (series.valueweight or "normal") ~= "normal" and
     string.format(' font-weight="%s"', series.valueweight) or ""
+  local offset = series.valueoffsets and series.valueoffsets[entry_index] or
+    series.valueoffset or 4
   return series.valuecolor or TEXT_COLOR, series.valuesize or 10,
-    series.valueoffset or 4, weight
+    offset, weight
 end
 
 local function bar_value_transform(series, x, y)
@@ -2755,7 +2766,7 @@ local function render_barh(series, map_x, map_y, baseline, buf)
     if series.show_values then
       local endpoint = start + value
       local value_color, value_size, value_offset, value_weight =
-        bar_value_attrs(series)
+        bar_value_attrs(series, i)
       if series.style.valuecolors ~= nil then
         value_color = series.style.valuecolors[i]
       end
@@ -4037,7 +4048,7 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
       local center_x = (x1 + x2) / 2
       local value_y = value_y or top
       local value_color, value_size, value_offset, value_weight =
-        bar_value_attrs(series)
+        bar_value_attrs(series, i)
       if series.style.valuecolors ~= nil then
         value_color = series.style.valuecolors[i]
       end

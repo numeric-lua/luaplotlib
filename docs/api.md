@@ -380,7 +380,7 @@ behave like Cartesian bars. `edgecolors`, `linewidth`/`linewidths`, `alpha`/`alp
 `show_values` labels each positive bar at its mid-angle. `valuecolor`,
 `valuesize`, and `valueweight` style those labels; `valueformat` accepts a
 `string.format` pattern or a function. `valuecolors`, `valuealpha`, and
-`valueoffset` vary label color/opacity per bar and move labels radially in SVG
+`valueoffset`/`valueoffsets` vary label color/opacity per bar and move labels radially in SVG
 units. `valuerotation`, `valuebackgroundcolor`, `valuebackgroundalpha`,
 `valuebackgroundpad`, and `valuebackgroundcorner` rotate labels and add
 axis-aligned background boxes. Their plural forms `valuerotations`,
@@ -419,6 +419,7 @@ the grid. Cells use the same viridis-like palette as Cartesian heatmaps.
 | `degrees` / `theta_unit` | boolean / `"radians"` or `"degrees"` | radians |
 | `alpha` | number in [0, 1] | `1` |
 | `alphas` | matrix matching `values` shape in [0, 1] | `alpha` |
+| `linewidths` | matrix matching `values` shape, widths ≥ 0 | `linewidth` |
 | `edgecolor` | color string | per-cell heat color |
 | `linewidth` | number ≥ 0 | `0.35` |
 | `edgealpha` | number in [0, 1] | `alpha` |
@@ -833,7 +834,7 @@ figure that already has Cartesian series or annotations.
 
 Horizontal bars for a single numeric series. Category labels are placed on the
 y axis; `bar_colors` (or its `colors` alias), `edgecolors` (one outline color
-per bar), `show_values`,
+per bar), `show_values`, `valueoffset`/`valueoffsets`,
 `linewidth` and `height`/`heights` (one value per bar), `left`/`lefts` (one
 origin per bar), and
 `align = "center" | "edge"` behave like `bar`. `xerr` adds horizontal error
@@ -1189,6 +1190,7 @@ the shared heat palette.
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `linewidth` | number ≥ 0 | `0.5` |
+| `linewidths` | `bins_y x bins_x` matrix, widths ≥ 0 | `linewidth` |
 | `show_empty` | boolean | `false` |
 | `color`, `label`, `alpha` | normal series style | palette/`1` |
 
@@ -1553,6 +1555,7 @@ the color range; `colorbar` defaults to true. Values must be finite.
 | `colorbar_tick_values` | increasing numeric table within `vmin`/`vmax` | uniform ticks |
 | `alpha` | number in [0, 1] | `1` |
 | `alphas` | matrix matching `values` shape, values in [0, 1] | `alpha` |
+| `linewidths` | matrix matching `values` shape, widths ≥ 0 | `linewidth` |
 | `edgecolor` | color string | no outline |
 | `linewidth` | number ≥ 0 | `1` |
 | `edgealpha` | number in [0, 1] | `1` |
@@ -1924,6 +1927,7 @@ fig:bar({ "Q1", "Q2" }, {
 | `valuesize` | number > 0 | `10` |
 | `valueweight` | `"normal"` or `"bold"` | `"normal"` |
 | `valueoffset` | number ≥ 0, SVG user units | `4` |
+| `valueoffsets` | one label offset per bar | `valueoffset` |
 | `valueformat` | `string.format` pattern or function | tick formatting |
 | `valuerotation` | number, degrees | `0` |
 | `valuebackgroundcolor` | color string | no background |

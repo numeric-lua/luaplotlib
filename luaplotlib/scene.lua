@@ -1114,6 +1114,12 @@ function M.from_figure(figure)
           copy.alphas[row] = copy_array(series.alphas[row])
         end
       end
+      if series.linewidths ~= nil then
+        copy.linewidths = {}
+        for row = 1, #series.linewidths do
+          copy.linewidths[row] = copy_array(series.linewidths[row])
+        end
+      end
 elseif series.kind == "hexbin" then
       copy.x = copy_array(series.x)
       copy.y = copy_array(series.y)
@@ -1408,6 +1414,12 @@ elseif series.kind == "hexbin" then
           copy.alphas[row] = copy_array(series.alphas[row])
         end
       end
+      if series.linewidths ~= nil then
+        copy.linewidths = {}
+        for row = 1, series.rows do
+          copy.linewidths[row] = copy_array(series.linewidths[row])
+        end
+      end
       copy.vmin = series.vmin
       copy.vmax = series.vmax
       copy.origin = series.origin or "upper"
@@ -1463,6 +1475,8 @@ elseif series.kind == "hexbin" then
       copy.valuesize = series.valuesize or 10
       copy.valueweight = series.valueweight or "normal"
       copy.valueoffset = series.valueoffset or 4
+      copy.valueoffsets = series.valueoffsets and
+        copy_array(series.valueoffsets) or nil
       copy.valueformat = series.valueformat
       copy.valuerotation = series.valuerotation or 0
       copy.valuebackgroundcolor = series.valuebackgroundcolor
@@ -1690,6 +1704,8 @@ elseif series.kind == "hexbin" then
       copy.valuesize = series.valuesize or 10
       copy.valueweight = series.valueweight or "normal"
       copy.valueoffset = series.valueoffset or 4
+      copy.valueoffsets = series.valueoffsets and
+        copy_array(series.valueoffsets) or nil
       copy.valueformat = series.valueformat
       copy.valuerotation = series.valuerotation or 0
       copy.valuebackgroundcolor = series.valuebackgroundcolor

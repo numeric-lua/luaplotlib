@@ -38,6 +38,8 @@ grep -q 'class="polar-heatmap-cell"[^>]*stroke="#0f172a" stroke-width="0.8" stro
   fail "$POLAR_HEATMAP should style its heatmap cell outlines"
 grep -q 'class="polar-heatmap-cell"[^>]*fill-opacity="0.72"' "$POLAR_HEATMAP" ||
   fail "$POLAR_HEATMAP should vary per-cell alpha"
+grep -q 'class="polar-heatmap-cell"[^>]*stroke-width="0.4"' "$POLAR_HEATMAP" ||
+  fail "$POLAR_HEATMAP should vary per-cell outline width"
 
 for svg in "${POLAR_SVGS[@]}"; do
   [ -s "$svg" ] || fail "missing example output: $svg"
@@ -1466,6 +1468,8 @@ grep -q 'class="colorbar-frame"[^>]*rx="6"' "$IMSHOW" ||
   fail "$IMSHOW should round its colorbar frame"
 grep -q 'class="heatmap-cell"[^>]*fill-opacity="0.5"' "$IMSHOW" ||
   fail "$IMSHOW should vary per-cell alpha"
+grep -q 'class="heatmap-cell"[^>]*stroke-width="0.6"' "$IMSHOW" ||
+  fail "$IMSHOW should vary per-cell outline width"
 grep -q 'class="colorbar-title-background"[^>]*stroke-linecap="square"' "$IMSHOW" ||
   fail "$IMSHOW should cap its colorbar title background"
 grep -q 'class="colorbar-label-background"[^>]*stroke-linecap="round"' "$IMSHOW" ||
@@ -2132,6 +2136,8 @@ grep -q 'class="hist2d-cell"[^>]*stroke-dasharray="6 4"' "$HIST2D" ||
   fail "$HIST2D should dash cell outlines"
 grep -q 'class="hist2d-cell"[^>]*fill-opacity="0.72"' "$HIST2D" ||
   fail "$HIST2D should vary per-cell alpha"
+grep -q 'class="hist2d-cell"[^>]*stroke-width="1.25"' "$HIST2D" ||
+  fail "$HIST2D should vary per-cell outline width"
 grep -q 'class="colorbar hist2d-colorbar"' "$HIST2D" ||
   fail "$HIST2D has no hist2d colorbar"
 hist2d_ticks=$(grep -o 'data-ticks="[0-9]*"' "$HIST2D" | head -1 |

@@ -741,7 +741,8 @@ local function render_bar(series, figure, cfg, geom, buf)
             series.theta[index] + width / 2, value)
           text_y = text_y + 4
         end
-        local offset = series.valueoffset or 0
+        local offset = series.valueoffsets and series.valueoffsets[index] or
+          series.valueoffset or 0
         if offset > 0 and width < 2 * math.pi - 1e-9 then
           local dx, dy = text_x - geom.cx, text_y - geom.cy
           local length = math.sqrt(dx * dx + dy * dy)
@@ -1608,9 +1609,11 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
         string.format(' fill-opacity="%s"', util.fmt(cell_alpha)) or ""
       local edge_opacity = edge_alpha < 1 and
         string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
+      local cell_width = heatmap.linewidths and
+        heatmap.linewidths[row][col] or heatmap.linewidth or 0.35
       local cell_stroke = string.format(
         ' stroke="%s" stroke-width="%s"%s%s%s', edge_color,
-        util.fmt(heatmap.linewidth or 0.35), edge_opacity, dash, join)
+        util.fmt(cell_width), edge_opacity, dash, join)
       local shape
       if full_turn then
         if inner_radius <= 0.0005 then
@@ -4711,6 +4714,7 @@ function M.to_scene(figure)
       theta_max = heatmap.theta_max,
       alpha = heatmap.alpha,
       alphas = heatmap.alphas and copy_matrix(heatmap.alphas) or nil,
+      linewidths = heatmap.linewidths and copy_matrix(heatmap.linewidths) or nil,
       edgecolor = heatmap.edgecolor,
       linewidth = heatmap.linewidth or 0.35,
       edgealpha = heatmap.edgealpha or heatmap.alpha,
@@ -4845,6 +4849,8 @@ function M.to_scene(figure)
         copy_array(series.valuecolors) or nil
       copy.valuealpha = series.valuealpha or 1
       copy.valueoffset = series.valueoffset or 0
+      copy.valueoffsets = series.valueoffsets and
+        copy_array(series.valueoffsets) or nil
       copy.valuerotation = series.valuerotation or 0
       copy.valuebackgroundcolor = series.valuebackgroundcolor
       copy.valuebackgroundalpha = series.valuebackgroundalpha or 0.85
