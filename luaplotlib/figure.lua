@@ -344,9 +344,11 @@ local POLAR_HEATMAP_OPTIONS = {
   alpha = true,
   alphas = true,
   edgecolor = true,
+  edgecolors = true,
   linewidth = true,
   linewidths = true,
   edgealpha = true,
+  edgealphas = true,
   linestyle = true,
   linejoin = true,
   label = true,
@@ -538,7 +540,9 @@ local HIST2D_OPTIONS = {
   alpha = true,
   alphas = true,
   edgecolor = true,
+  edgecolors = true,
   edgealpha = true,
+  edgealphas = true,
   linejoin = true,
   linecap = true,
   linealpha = true,
@@ -1121,9 +1125,11 @@ local IMAGE_OPTIONS = {
   extent = true,
   origin = true,
   edgecolor = true,
+  edgecolors = true,
   linewidth = true,
   linewidths = true,
   edgealpha = true,
+  edgealphas = true,
   linestyle = true,
   linejoin = true,
 }
@@ -4964,6 +4970,40 @@ function Figure:polar_heatmap(values, opts)
     end
   end
 
+  local edgecolors_grid
+  if opts.edgecolors ~= nil then
+    if type(opts.edgecolors) ~= "table" or #opts.edgecolors ~= rows then
+      fail("polar heatmap edgecolors must match the value matrix shape")
+    end
+    edgecolors_grid = {}
+    for row = 1, rows do
+      local color_row = opts.edgecolors[row]
+      if type(color_row) ~= "table" or #color_row ~= cols then
+        fail("polar heatmap edgecolors must match the value matrix shape")
+      end
+      edgecolors_grid[row] = {}
+      for col = 1, cols do
+        edgecolors_grid[row][col] = util.check_color(color_row[col],
+          string.format("polar heatmap edgecolors[%d][%d]", row, col))
+      end
+    end
+  end
+  local edgealphas_grid
+  if opts.edgealphas ~= nil then
+    local ea_rows, ea_cols, ea_matrix = data.matrix(opts.edgealphas,
+      "polar heatmap edgealphas")
+    if ea_rows ~= rows or ea_cols ~= cols then
+      fail("polar heatmap edgealphas must match the value matrix shape")
+    end
+    edgealphas_grid = {}
+    for row = 1, rows do
+      edgealphas_grid[row] = {}
+      for col = 1, cols do
+        edgealphas_grid[row][col] = util.check_alpha(ea_matrix[row][col],
+          string.format("polar heatmap edgealphas[%d][%d]", row, col))
+      end
+    end
+  end
   local colorbar = false
   if opts.colorbar ~= nil then
     util.check_boolean(opts.colorbar, "polar heatmap colorbar")
@@ -5049,6 +5089,8 @@ function Figure:polar_heatmap(values, opts)
     alpha = alpha,
     alphas = alphas,
     linewidths = linewidths_grid,
+    edgecolors = edgecolors_grid,
+    edgealphas = edgealphas_grid,
     edgecolor = edgecolor,
     linewidth = linewidth,
     edgealpha = edgealpha,
@@ -7221,6 +7263,40 @@ function Figure:hist2d(x, y, opts)
       end
     end
   end
+  local edgecolors_grid
+  if opts.edgecolors ~= nil then
+    if type(opts.edgecolors) ~= "table" or #opts.edgecolors ~= bins_y then
+      fail("hist2d edgecolors must match the bins_y x bins_x grid")
+    end
+    edgecolors_grid = {}
+    for row = 1, bins_y do
+      local color_row = opts.edgecolors[row]
+      if type(color_row) ~= "table" or #color_row ~= bins_x then
+        fail("hist2d edgecolors must match the bins_y x bins_x grid")
+      end
+      edgecolors_grid[row] = {}
+      for col = 1, bins_x do
+        edgecolors_grid[row][col] = util.check_color(color_row[col],
+          string.format("hist2d edgecolors[%d][%d]", row, col))
+      end
+    end
+  end
+  local edgealphas_grid
+  if opts.edgealphas ~= nil then
+    local ea_rows, ea_cols, ea_matrix = data.matrix(opts.edgealphas,
+      "hist2d edgealphas")
+    if ea_rows ~= bins_y or ea_cols ~= bins_x then
+      fail("hist2d edgealphas must match the bins_y x bins_x grid")
+    end
+    edgealphas_grid = {}
+    for row = 1, bins_y do
+      edgealphas_grid[row] = {}
+      for col = 1, bins_x do
+        edgealphas_grid[row][col] = util.check_alpha(ea_matrix[row][col],
+          string.format("hist2d edgealphas[%d][%d]", row, col))
+      end
+    end
+  end
   local alphas
   if opts.alphas ~= nil then
     local alpha_rows, alpha_cols, alpha_matrix = data.matrix(opts.alphas,
@@ -7276,6 +7352,8 @@ function Figure:hist2d(x, y, opts)
     x = xv,
     alphas = alphas,
     linewidths = linewidths_grid,
+    edgecolors = edgecolors_grid,
+    edgealphas = edgealphas_grid,
     y = yv,
     cells = cells,
     edges_x = edges_x,
@@ -11479,6 +11557,40 @@ function Figure:imshow(values, opts)
       end
     end
   end
+  local edgecolors_grid
+  if opts.edgecolors ~= nil then
+    if type(opts.edgecolors) ~= "table" or #opts.edgecolors ~= rows then
+      fail("imshow edgecolors must match the value matrix shape")
+    end
+    edgecolors_grid = {}
+    for r = 1, rows do
+      local row = opts.edgecolors[r]
+      if type(row) ~= "table" or #row ~= cols then
+        fail("imshow edgecolors must match the value matrix shape")
+      end
+      edgecolors_grid[r] = {}
+      for c = 1, cols do
+        edgecolors_grid[r][c] = util.check_color(row[c],
+          string.format("imshow edgecolors[%d][%d]", r, c))
+      end
+    end
+  end
+  local edgealphas_grid
+  if opts.edgealphas ~= nil then
+    local ea_rows, ea_cols, ea_matrix = data.matrix(opts.edgealphas,
+      "imshow edgealphas")
+    if ea_rows ~= rows or ea_cols ~= cols then
+      fail("imshow edgealphas must match the value matrix shape")
+    end
+    edgealphas_grid = {}
+    for r = 1, rows do
+      edgealphas_grid[r] = {}
+      for c = 1, cols do
+        edgealphas_grid[r][c] = util.check_alpha(ea_matrix[r][c],
+          string.format("imshow edgealphas[%d][%d]", r, c))
+      end
+    end
+  end
   local edgealpha = 1
   if opts.edgealpha ~= nil then
     edgealpha = util.check_alpha(opts.edgealpha, "imshow edgealpha")
@@ -11497,12 +11609,14 @@ function Figure:imshow(values, opts)
   self._series[#self._series + 1] = {
     kind = "image", values = matrix, rows = rows, cols = cols, alphas = alphas,
     linewidths = linewidths_grid,
+    edgecolors = edgecolors_grid, edgealphas = edgealphas_grid,
     vmin = minimum, vmax = maximum, extent = extent, origin = origin,
     colorbar_label = colorbar_label,
     colorbar_ticks = colorbar_ticks,
     colorbar_tick_values = colorbar_tick_values,
     style = { color = "#000000", label = opts.label, alpha = alpha,
-      edgecolor = edgecolor, linewidth = linewidth, edgealpha = edgealpha,
+      edgecolor = edgecolor,
+      linewidth = linewidth, edgealpha = edgealpha,
       linestyle = linestyle, linejoin = linejoin },
   }
   return self

@@ -22,17 +22,19 @@ package.path = root .. "/?.lua;" .. root .. "/?/init.lua;" .. package.path
 local plt = require("luaplotlib")
 
 local rows, cols = 18, 26
-local matrix, alpha_matrix, width_grid = {}, {}, {}
+local matrix, alpha_matrix, width_grid, edge_color_grid = {}, {}, {}, {}
 for row = 1, rows do
   matrix[row] = {}
   alpha_matrix[row] = {}
   width_grid[row] = {}
+  edge_color_grid[row] = {}
   for col = 1, cols do
     local x = (col - 1) / (cols - 1)
     local y = (row - 1) / (rows - 1)
     matrix[row][col] = 0.5 + 0.5 * math.sin(6 * x) * math.cos(4 * y)
     alpha_matrix[row][col] = ((row + col) % 2 == 0) and 0.5 or 0.8
     width_grid[row][col] = ((row + col) % 3 == 0) and 0.6 or 1.2
+    edge_color_grid[row][col] = ((row + col) % 2 == 0) and "#334155" or "#0f172a"
   end
 end
 
@@ -43,6 +45,7 @@ fig:imshow(matrix, {
   colorbar_label = "response",
   colorbar_tick_values = { 0, 0.25, 0.5, 0.75, 1 },
   alpha = 0.8, alphas = alpha_matrix, linewidths = width_grid,
+  edgecolors = edge_color_grid, edgealphas = alpha_matrix,
   edgecolor = "#334155", linewidth = 1.2, edgealpha = 0.5,
   linestyle = "dotted", linejoin = "round",
 })

@@ -45,13 +45,17 @@ local x_edges, y_edges = {}, {}
 for index = 0, 26 do x_edges[index + 1] = -3.5 + 7 * index / 26 end
 for index = 0, 18 do y_edges[index + 1] = -2.5 + 5 * index / 18 end
 
-local alpha_grid, width_grid = {}, {}
+local alpha_grid, width_grid, edge_color_grid, edge_alpha_grid = {}, {}, {}, {}
 for row = 1, 18 do
   alpha_grid[row] = {}
   width_grid[row] = {}
+  edge_color_grid[row] = {}
+  edge_alpha_grid[row] = {}
   for col = 1, 26 do
     alpha_grid[row][col] = 0.45 + 0.03 * ((row + col) % 10)
     width_grid[row][col] = ((row + col) % 3 == 0) and 1.25 or 0.45
+    edge_color_grid[row][col] = ((row + col) % 2 == 0) and "#f8fafc" or "#2563eb"
+    edge_alpha_grid[row][col] = ((row + col) % 2 == 0) and 0.4 or 0.9
   end
 end
 
@@ -68,6 +72,7 @@ fig:hist2d(x, y, {
   linealpha = 0.4, linecap = "square", linestyle = "dashed",
   linewidth = 0.45,
   alpha = 0.96, alphas = alpha_grid, linewidths = width_grid,
+  edgecolors = edge_color_grid, edgealphas = edge_alpha_grid,
 })
 fig:title("luaplotlib: rectangular 2-D histogram")
 fig:xlabel("x")

@@ -422,6 +422,8 @@ the grid. Cells use the same viridis-like palette as Cartesian heatmaps.
 | `alpha` | number in [0, 1] | `1` |
 | `alphas` | matrix matching `values` shape in [0, 1] | `alpha` |
 | `linewidths` | matrix matching `values` shape, widths ≥ 0 | `linewidth` |
+| `edgecolors` | matrix matching `values` shape of colors | `edgecolor` |
+| `edgealphas` | matrix matching `values` shape in [0, 1] | `edgealpha` |
 | `edgecolor` | color string | per-cell heat color |
 | `linewidth` | number ≥ 0 | `0.35` |
 | `edgealpha` | number in [0, 1] | `alpha` |
@@ -1198,6 +1200,8 @@ the shared heat palette.
 | `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `linewidth` | number ≥ 0 | `0.5` |
 | `linewidths` | `bins_y x bins_x` matrix, widths ≥ 0 | `linewidth` |
+| `edgecolors` | `bins_y x bins_x` matrix of colors | `edgecolor` |
+| `edgealphas` | `bins_y x bins_x` matrix in [0, 1] | `edgealpha` |
 | `show_empty` | boolean | `false` |
 | `color`, `label`, `alpha` | normal series style | palette/`1` |
 
@@ -1563,6 +1567,8 @@ the color range; `colorbar` defaults to true. Values must be finite.
 | `alpha` | number in [0, 1] | `1` |
 | `alphas` | matrix matching `values` shape, values in [0, 1] | `alpha` |
 | `linewidths` | matrix matching `values` shape, widths ≥ 0 | `linewidth` |
+| `edgecolors` | matrix matching `values` shape of colors | `edgecolor` |
+| `edgealphas` | matrix matching `values` shape in [0, 1] | `edgealpha` |
 | `edgecolor` | color string | no outline |
 | `linewidth` | number ≥ 0 | `1` |
 | `edgealpha` | number in [0, 1] | `1` |

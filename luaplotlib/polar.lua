@@ -1600,9 +1600,11 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
       local theta1 = heatmap.theta_min + span * col / heatmap.cols
       local color = colors.heat(heatmap.values[row][col], heatmap.vmin,
         heatmap.vmax)
-      local edge_color = heatmap.edgecolor or color
-      local edge_alpha = heatmap.edgealpha ~= nil and heatmap.edgealpha or
-        heatmap.alpha
+      local edge_color = heatmap.edgecolors and
+        heatmap.edgecolors[row][col] or heatmap.edgecolor or color
+      local edge_alpha = heatmap.edgealphas and
+        heatmap.edgealphas[row][col] or
+        (heatmap.edgealpha ~= nil and heatmap.edgealpha or heatmap.alpha)
       local cell_alpha = heatmap.alphas and heatmap.alphas[row][col] or
         heatmap.alpha
       local cell_opacity = cell_alpha < 1 and
@@ -4715,6 +4717,10 @@ function M.to_scene(figure)
       alpha = heatmap.alpha,
       alphas = heatmap.alphas and copy_matrix(heatmap.alphas) or nil,
       linewidths = heatmap.linewidths and copy_matrix(heatmap.linewidths) or nil,
+      edgecolors = heatmap.edgecolors and
+        copy_matrix(heatmap.edgecolors) or nil,
+      edgealphas = heatmap.edgealphas and
+        copy_matrix(heatmap.edgealphas) or nil,
       edgecolor = heatmap.edgecolor,
       linewidth = heatmap.linewidth or 0.35,
       edgealpha = heatmap.edgealpha or heatmap.alpha,

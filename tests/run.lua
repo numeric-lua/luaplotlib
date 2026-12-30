@@ -437,6 +437,7 @@ local test_files = {
   "test_matrix_linewidths_and_valueoffsets.lua",
   "test_hist_value_label_arrays.lua",
   "test_plot_reference_span_line_styles.lua",
+  "test_heatmap_edge_matrices.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

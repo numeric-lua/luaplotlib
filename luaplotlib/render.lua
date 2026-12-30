@@ -1036,23 +1036,14 @@ local function render_image(series, map_x, map_y, buf)
     metadata = metadata .. string.format(' data-alpha="%s"', util.fmt(alpha))
     opacity = string.format(' fill-opacity="%s"', util.fmt(alpha))
   end
-  local cell_edge = ""
-  local edge_opacity, cell_dash, cell_join = "", "", ""
-  if style.edgecolor ~= nil then
-    edge_opacity = (style.edgealpha or 1) < 1 and
-      string.format(' stroke-opacity="%s"',
-        util.fmt(style.edgealpha)) or ""
-    if style.linestyle == "dashed" then
-      cell_dash = ' stroke-dasharray="6 4"'
-    elseif style.linestyle == "dotted" then
-      cell_dash = ' stroke-dasharray="2 3"'
-    end
-    cell_join = style.linejoin ~= nil and style.linejoin ~= "miter" and
-      string.format(' stroke-linejoin="%s"', style.linejoin) or ""
-    cell_edge = string.format(
-      ' stroke="%s" stroke-width="%s"%s%s%s', style.edgecolor,
-      util.fmt(style.linewidth or 1), edge_opacity, cell_dash, cell_join)
+  local cell_dash, cell_join = "", ""
+  if style.linestyle == "dashed" then
+    cell_dash = ' stroke-dasharray="6 4"'
+  elseif style.linestyle == "dotted" then
+    cell_dash = ' stroke-dasharray="2 3"'
   end
+  cell_join = style.linejoin ~= nil and style.linejoin ~= "miter" and
+    string.format(' stroke-linejoin="%s"', style.linejoin) or ""
   if extent == nil and lower then
     extent = { 0, series.cols, 0, series.rows }
   end
@@ -1088,12 +1079,19 @@ local function render_image(series, map_x, map_y, buf)
       if metadata ~= "" then
         cell_metadata = string.format(' data-row="%d" data-col="%d"', row, col)
       end
-      local cell_edge_attr = cell_edge
-      if series.linewidths ~= nil and style.edgecolor ~= nil then
+      local edge_color = series.edgecolors and
+        series.edgecolors[row][col] or style.edgecolor
+      local cell_edge_attr = ""
+      if edge_color ~= nil then
+        local cell_edge_alpha = series.edgealphas and
+          series.edgealphas[row][col] or style.edgealpha or 1
+        local edge_opacity = cell_edge_alpha < 1 and
+          string.format(' stroke-opacity="%s"', util.fmt(cell_edge_alpha)) or ""
+        local cell_edge_width = series.linewidths and
+          series.linewidths[row][col] or style.linewidth or 1
         cell_edge_attr = string.format(
-          ' stroke="%s" stroke-width="%s"%s%s%s', style.edgecolor,
-          util.fmt(series.linewidths[row][col]), edge_opacity, cell_dash,
-          cell_join)
+          ' stroke="%s" stroke-width="%s"%s%s%s', edge_color,
+          util.fmt(cell_edge_width), edge_opacity, cell_dash, cell_join)
       end
       local cell_opacity = opacity
       if series.alphas ~= nil then
@@ -2062,6 +2060,16 @@ local function render_hist2d(series, map_x, map_y, buf)
     local y1 = map_y(cell.y1)
     local left = math.min(x0, x1)
     local top = math.min(y0, y1)
+    local edge_color = series.edgecolors and
+      series.edgecolors[cell.row][cell.column] or series.edgecolor
+    local cell_edge_alpha = series.edgealphas and
+      series.edgealphas[cell.row][cell.column] or
+      style.linealpha or style.edgealpha
+    local cell_edge_opacity = cell_edge_alpha ~= nil and
+      cell_edge_alpha < 1 and
+      string.format(' stroke-opacity="%s"', util.fmt(cell_edge_alpha)) or ""
+    local cell_edge_width = series.linewidths and
+      series.linewidths[cell.row][cell.column] or series.linewidth
     local cell_opacity = opacity
     if series.alphas ~= nil then
       local cell_alpha = series.alphas[cell.row][cell.column]
@@ -2076,10 +2084,8 @@ local function render_hist2d(series, map_x, map_y, buf)
       util.fmt(math.abs(x1 - x0)), util.fmt(math.abs(y1 - y0)),
       colors.heat(cell.color_value or cell.value,
         series.color_vmin or series.vmin, series.color_vmax or series.vmax),
-      series.edgecolor,
-      util.fmt(series.linewidths and
-        series.linewidths[cell.row][cell.column] or series.linewidth),
-      cell_opacity, edge_opacity, cell_join, cell_cap, cell_dash)
+      edge_color, util.fmt(cell_edge_width),
+      cell_opacity, cell_edge_opacity, cell_join, cell_cap, cell_dash)
   end
   buf[#buf + 1] = '  </g>'
 end

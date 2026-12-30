@@ -1120,6 +1120,18 @@ function M.from_figure(figure)
           copy.linewidths[row] = copy_array(series.linewidths[row])
         end
       end
+      if series.edgecolors ~= nil then
+        copy.edgecolors = {}
+        for row = 1, #series.edgecolors do
+          copy.edgecolors[row] = copy_array(series.edgecolors[row])
+        end
+      end
+      if series.edgealphas ~= nil then
+        copy.edgealphas = {}
+        for row = 1, #series.edgealphas do
+          copy.edgealphas[row] = copy_array(series.edgealphas[row])
+        end
+      end
 elseif series.kind == "hexbin" then
       copy.x = copy_array(series.x)
       copy.y = copy_array(series.y)
@@ -1418,6 +1430,18 @@ elseif series.kind == "hexbin" then
         copy.linewidths = {}
         for row = 1, series.rows do
           copy.linewidths[row] = copy_array(series.linewidths[row])
+        end
+      end
+      if series.edgecolors ~= nil then
+        copy.edgecolors = {}
+        for row = 1, series.rows do
+          copy.edgecolors[row] = copy_array(series.edgecolors[row])
+        end
+      end
+      if series.edgealphas ~= nil then
+        copy.edgealphas = {}
+        for row = 1, series.rows do
+          copy.edgealphas[row] = copy_array(series.edgealphas[row])
         end
       end
       copy.vmin = series.vmin

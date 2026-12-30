@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:imshow`, `fig:hist2d`, and `fig:polar_heatmap` accept per-cell
+  `edgecolors` and `edgealphas` matrices.
 - `fig:plot` accepts `linecap`/`linejoin`; reference lines accept
   `linecap`/`linejoin` (with `linecap` as a `capstyle` alias); spans accept
   `linewidth` as an `edgewidth` alias.
