@@ -429,6 +429,8 @@ the grid. Cells use the same viridis-like palette as Cartesian heatmaps.
 | `edgealpha` | number in [0, 1] | `alpha` |
 | `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `linestyles` | matrix matching `values` shape of line styles | `linestyle` |
+| `hatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `hatches` | matrix matching `values` shape of hatch patterns | `hatch` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `label` | string | no legend entry |
 | `colorbar` | boolean | `false` |
@@ -650,6 +652,7 @@ per vector):
 | --- | --- | --- |
 | `u`, `v` | non-empty finite arrays matching `theta` | — (required) |
 | `scale` | number > 0, SVG user units per magnitude | automatic (longest arrow 18 units) |
+| `scales` | per-vector scale multipliers > 0 | `1` |
 | `normalize` | boolean | `false` |
 | `pivot` | `"tail"`, `"middle"`, or `"tip"` | `"tail"` |
 | `pivots` | per-vector `"tail"`, `"middle"`, or `"tip"` | `pivot` |
@@ -1032,6 +1035,7 @@ the arrows stay legible on linear and log axes. `pivots` may provide one
 | `headwidth` | number ≥ 0 or per-vector array, relative to `head` | `0.9` |
 | `headwidths` | per-vector head widths | `headwidth` |
 | `scale` | positive number | automatic |
+| `scales` | per-vector scale multipliers > 0 | `1` |
 | `pivot` | `"tail"`, `"middle"`, or `"tip"` | `"tail"` |
 | `pivots` | per-vector `"tail"`, `"middle"`, or `"tip"` | `pivot` |
 | `max_arrows` | integer in [1, 4096] | `512` |
@@ -1261,6 +1265,7 @@ by its point count.
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `linewidth` | number ≥ 0 | `0.5` |
+| `hatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
 | `color`, `label`, `alpha` | normal series style | palette/`1` |
 
 `gridsize` is the number of hexagons across the x span; the row count is

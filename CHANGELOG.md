@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:quiver` and `fig:polar_quiver` accept per-vector `scales`;
+  `fig:polar_heatmap` accepts `hatch`/`hatches`; `fig:hexbin` accepts `hatch`.
 - `fig:imshow` and `fig:hist2d` accept `hatch`/`hatches`;
   `fig:quiver` and `fig:polar_quiver` accept per-vector `pivots`.
 - `figure3d:plot` and `figure3d:scatter` accept `alphas`;

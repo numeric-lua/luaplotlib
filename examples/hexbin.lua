@@ -53,7 +53,7 @@ fig:hexbin(x, y, {
   edgecolor = "#ffffff", edgealpha = 0.55, linejoin = "round",
   linealpha = 0.45, linecap = "round", linestyle = "dotted",
   linewidth = 0.6,
-  alpha = 0.95,
+  alpha = 0.95, hatch = ".",
 })
 fig:title("luaplotlib: hexagonal binning")
 fig:xlabel("x")

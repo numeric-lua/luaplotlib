@@ -44,6 +44,7 @@ local head_edges, head_edge_widths = {}, {}
 local shaft_alphas, head_fill_alphas, head_edge_alphas = {}, {}, {}
 local arrow_capstyles = {}
 local arrow_pivots = {}
+local arrow_scales = {}
 local index = 0
 for row = 0, 6 do
   for column = 0, 8 do
@@ -69,6 +70,7 @@ for row = 0, 6 do
     head_edge_alphas[index] = 0.7 + 0.1 * ((row + column) % 3)
     arrow_capstyles[index] = (row + column) % 2 == 0 and "round" or "square"
     arrow_pivots[index] = ({ "middle", "tail", "tip" })[(index - 1) % 3 + 1]
+    arrow_scales[index] = 0.75 + 0.15 * ((row + column) % 4)
   end
 end
 
@@ -77,6 +79,7 @@ fig:quiver(x, y, u, v, {
   label = "rotation field",
   colors = arrow_colors,
   pivots = arrow_pivots,
+  scales = arrow_scales,
   heads = arrow_heads,
   headwidths = arrow_headwidths,
   linewidths = arrow_widths,

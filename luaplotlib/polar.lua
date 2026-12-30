@@ -28,6 +28,24 @@ local GRID_COLOR = "#d9d9d9"
 local AXIS_COLOR = "#333333"
 local TEXT_COLOR = "#222222"
 
+local HATCH_PATTERNS = {
+  ["/"] = { transform = "rotate(45)", body = '<line x1="0" y1="0" x2="0" y2="6" stroke="#333" stroke-width="1"/>' },
+  ["\\"] = { transform = "rotate(-45)", body = '<line x1="0" y1="0" x2="0" y2="6" stroke="#333" stroke-width="1"/>' },
+  ["|"] = { body = '<line x1="0" y1="0" x2="0" y2="6" stroke="#333" stroke-width="1"/>' },
+  ["-"] = { body = '<line x1="0" y1="3" x2="6" y2="3" stroke="#333" stroke-width="1"/>' },
+  ["+"] = { body = '<line x1="0" y1="3" x2="6" y2="3" stroke="#333" stroke-width="1"/><line x1="3" y1="0" x2="3" y2="6" stroke="#333" stroke-width="1"/>' },
+  x = { body = '<path d="M0,0 L6,6 M6,0 L0,6" stroke="#333" stroke-width="1"/>' },
+  ["."] = { body = '<circle cx="3" cy="3" r="1" fill="#333"/>' },
+  o = { body = '<circle cx="3" cy="3" r="2" fill="none" stroke="#333" stroke-width="1"/>' },
+}
+
+local function hatch_id(hatch, color)
+  local token = hatch:gsub(".", function(character)
+    return string.format("%02x", string.byte(character))
+  end)
+  return "polar-hatch-" .. token .. "-" .. color:gsub("[^%w]", "")
+end
+
 local FONT_FAMILY = "Helvetica, Arial, sans-serif"
 
 local DEFAULT_THETA_DEGREES = { 0, 45, 90, 135, 180, 225, 270, 315 }
@@ -963,7 +981,8 @@ local function render_quiver(series, figure, cfg, geom, buf)
       local dx = v * cosine - direction * u * sine
       local dy = -v * sine - direction * u * cosine
       local ux, uy = dx / raw, dy / raw
-      local length = magnitude * scale
+      local entry_scale = series.scales and series.scales[index] or 1
+      local length = magnitude * scale * entry_scale
       local x, y = M.point(figure, cfg, geom, theta, r)
       local entry_pivot = QUIVER_PIVOTS[
         series.pivots and series.pivots[index] or series.pivot] or 0
@@ -1602,6 +1621,12 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
       local theta1 = heatmap.theta_min + span * col / heatmap.cols
       local color = colors.heat(heatmap.values[row][col], heatmap.vmin,
         heatmap.vmax)
+      local cell_hatch = heatmap.hatches and heatmap.hatches[row][col] or
+        heatmap.hatch
+      local cell_fill = color
+      if cell_hatch then
+        cell_fill = "url(#" .. hatch_id(cell_hatch, color) .. ")"
+      end
       local edge_color = heatmap.edgecolors and
         heatmap.edgecolors[row][col] or heatmap.edgecolor or color
       local edge_alpha = heatmap.edgealphas and
@@ -1635,7 +1660,7 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
           shape = string.format(
             '<circle class="polar-heatmap-cell" data-row="%d" data-col="%d" cx="%s" cy="%s" r="%s" fill="%s"%s%s/>',
             row, col, util.fmt(geom.cx), util.fmt(geom.cy),
-            util.fmt(outer_radius), color, cell_opacity, cell_stroke)
+            util.fmt(outer_radius), cell_fill, cell_opacity, cell_stroke)
         else
           shape = string.format(
             '<path class="polar-heatmap-cell" data-row="%d" data-col="%d" fill-rule="evenodd" d="M %s %s A %s %s 0 1 1 %s %s A %s %s 0 1 1 %s %s M %s %s A %s %s 0 1 0 %s %s A %s %s 0 1 0 %s %s Z" fill="%s"%s%s/>',
@@ -1650,7 +1675,7 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
             util.fmt(geom.cx - inner_radius), util.fmt(geom.cy),
             util.fmt(inner_radius), util.fmt(inner_radius),
             util.fmt(geom.cx + inner_radius), util.fmt(geom.cy),
-            color, cell_opacity, cell_stroke)
+            cell_fill, cell_opacity, cell_stroke)
         end
       else
         local cell_span = theta1 - theta0
@@ -1663,7 +1688,7 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
             row, col, util.fmt(geom.cx), util.fmt(geom.cy),
             util.fmt(ox0), util.fmt(oy0), util.fmt(outer_radius),
             util.fmt(outer_radius), large, sweep, util.fmt(ox1),
-            util.fmt(oy1), color, cell_opacity, cell_stroke)
+            util.fmt(oy1), cell_fill, cell_opacity, cell_stroke)
         else
           local ix0, iy0 = point_at(theta0, inner_radius)
           local ix1, iy1 = point_at(theta1, inner_radius)
@@ -1673,7 +1698,7 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
             util.fmt(outer_radius), large, sweep, util.fmt(ox1),
             util.fmt(oy1), util.fmt(ix1), util.fmt(iy1),
             util.fmt(inner_radius), util.fmt(inner_radius), large,
-            1 - sweep, util.fmt(ix0), util.fmt(iy0), color, cell_opacity,
+            1 - sweep, util.fmt(ix0), util.fmt(iy0), cell_fill, cell_opacity,
             cell_stroke)
         end
       end
@@ -3909,6 +3934,37 @@ function M.to_svg(figure)
   add(string.format(
     '  <clipPath id="%s"><circle cx="%s" cy="%s" r="%s"/></clipPath>',
     clip_id, util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(geom.radius)))
+  local hatch_seen = {}
+  for _, heatmap in ipairs(state.heatmaps or {}) do
+    if heatmap.hatch or heatmap.hatches then
+      for row = 1, heatmap.rows do
+        for col = 1, heatmap.cols do
+          local hatch = heatmap.hatches and heatmap.hatches[row][col] or
+            heatmap.hatch
+          if hatch then
+            local fill = colors.heat(heatmap.values[row][col],
+              heatmap.vmin, heatmap.vmax)
+            local key = hatch .. fill
+            if not hatch_seen[key] then
+              hatch_seen[key] = true
+              local spec = HATCH_PATTERNS[hatch]
+              if spec then
+                add(string.format(
+                  '  <pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
+                  hatch_id(hatch, fill),
+                  spec.transform and
+                    (' patternTransform="' .. spec.transform .. '"') or ""))
+                add('   <rect width="6" height="6" fill="' .. fill ..
+                  '" fill-opacity="0.15"/>')
+                add('   ' .. spec.body)
+                add('  </pattern>')
+              end
+            end
+          end
+        end
+      end
+    end
+  end
   add(' </defs>')
   add(' <g class="figure" font-family="' .. FONT_FAMILY ..
     '" font-size="12" fill="' .. TEXT_COLOR .. '">')
@@ -4736,6 +4792,8 @@ function M.to_scene(figure)
         copy_matrix(heatmap.edgealphas) or nil,
       linestyles = heatmap.linestyles and
         copy_matrix(heatmap.linestyles) or nil,
+      hatch = heatmap.hatch,
+      hatches = heatmap.hatches and copy_matrix(heatmap.hatches) or nil,
       edgecolor = heatmap.edgecolor,
       linewidth = heatmap.linewidth or 0.35,
       edgealpha = heatmap.edgealpha or heatmap.alpha,
@@ -4931,6 +4989,7 @@ function M.to_scene(figure)
       copy.scale_unit = "svg_user_units_per_magnitude"
       copy.pivot = series.pivot
       copy.pivots = series.pivots and copy_array(series.pivots) or nil
+      copy.scales = series.scales and copy_array(series.scales) or nil
       copy.max_arrows = series.max_arrows
       copy.normalize = series.normalize
       copy.stride = stride

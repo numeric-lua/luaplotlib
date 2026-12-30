@@ -1047,6 +1047,7 @@ function M.from_figure(figure)
       copy.auto_length = 18
       copy.pivot = series.pivot
       copy.pivots = series.pivots and copy_array(series.pivots) or nil
+      copy.scales = series.scales and copy_array(series.scales) or nil
       copy.max_arrows = series.max_arrows
       copy.normalize = series.normalize
       copy.angles = series.angles or "xy"
@@ -1178,6 +1179,7 @@ elseif series.kind == "hexbin" then
         if state.ymax == nil or top > state.ymax then state.ymax = top end
       end
       copy.gridsize = series.gridsize
+      copy.hatch = series.hatch
       copy.mincnt = series.mincnt
       copy.width = series.width
       copy.radius = series.radius

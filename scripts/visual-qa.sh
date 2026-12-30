@@ -44,6 +44,8 @@ grep -q 'class="polar-heatmap-cell"[^>]*stroke="#1e293b" stroke-width="0.4" stro
   fail "$POLAR_HEATMAP should vary per-cell outline color and alpha"
 grep -q 'class="polar-heatmap-cell"[^>]*stroke-dasharray="2 3"' "$POLAR_HEATMAP" ||
   fail "$POLAR_HEATMAP should vary per-cell line styles"
+grep -q 'class="polar-heatmap-cell"[^>]*fill="url(#polar-hatch' "$POLAR_HEATMAP" ||
+  fail "$POLAR_HEATMAP should hatch heatmap cells"
 
 for svg in "${POLAR_SVGS[@]}"; do
   [ -s "$svg" ] || fail "missing example output: $svg"
@@ -2024,6 +2026,8 @@ hexbin_sum=$(grep -o 'class="hexbin-cell"[^>]*data-count="[0-9]*"' "$HEXBIN" |
   fail "$HEXBIN cell counts do not fit its input point count"
 grep -q 'class="hexbin-cell"[^>]*stroke-opacity="0.45"' "$HEXBIN" ||
   fail "$HEXBIN should fade cell outlines"
+grep -q 'class="hexbin-cell"[^>]*fill="url(#hatch' "$HEXBIN" ||
+  fail "$HEXBIN should hatch hexbin cells"
 grep -q 'class="hexbin-cell"[^>]*stroke-linejoin="round"' "$HEXBIN" ||
   fail "$HEXBIN should join cell outlines"
 grep -q 'class="hexbin-cell"[^>]*stroke-linecap="round"' "$HEXBIN" ||

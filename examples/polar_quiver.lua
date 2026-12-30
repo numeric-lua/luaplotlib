@@ -48,6 +48,7 @@ local head_edges, head_edge_widths = {}, {}
 local shaft_alphas, head_fill_alphas, head_edge_alphas = {}, {}, {}
 local arrow_capstyles = {}
 local arrow_pivots = {}
+local arrow_scales = {}
 for ring = 1, rings do
   local radius = 1.5 + (5.2 - 1.5) * (ring - 1) / (rings - 1)
   for sector = 1, sectors do
@@ -71,6 +72,7 @@ for ring = 1, rings do
     head_edge_alphas[index] = 0.7 + 0.1 * (ring % 3)
     arrow_capstyles[index] = sector % 2 == 0 and "round" or "square"
     arrow_pivots[index] = ({ "middle", "tail", "tip" })[(index - 1) % 3 + 1]
+    arrow_scales[index] = 0.75 + 0.15 * ((ring + sector) % 4)
   end
 end
 
@@ -81,6 +83,7 @@ fig:polar_quiver(theta, r, u, v, {
   colors = arrow_colors,
   linewidths = arrow_widths,
   pivots = arrow_pivots,
+  scales = arrow_scales,
   heads = arrow_heads,
   headwidths = arrow_headwidths,
   alphas = arrow_alphas,

@@ -1592,7 +1592,8 @@ local function render_quiver(series, map_x, map_y, buf)
       string.format(' fill-opacity="%s"', util.fmt(head_fill_alpha)) or ""
     local head_edge_opacity = head_edge_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(head_edge_alpha)) or ""
-    local length = entry.length * scale
+    local entry_scale = series.scales and series.scales[entry.index] or 1
+    local length = entry.length * scale * entry_scale
     local base_length = entry.length
     local ux, uy = entry.dx / base_length, entry.dy / base_length
     local entry_pivot = QUIVER_PIVOT_FRACTIONS[
@@ -1713,11 +1714,15 @@ local function render_hexbin(series, map_x, map_y, buf)
       util.fmt(center_x), util.fmt(top), util.fmt(right), util.fmt(upper),
       util.fmt(right), util.fmt(lower), util.fmt(center_x), util.fmt(bottom),
       util.fmt(left), util.fmt(lower), util.fmt(left), util.fmt(upper))
+    local cell_fill = colors.heat(cell.color_value or cell.count,
+      series.color_vmin or series.vmin, series.color_vmax or series.vmax)
+    if series.hatch then
+      cell_fill = "url(#" .. hatch_id(series.hatch, cell_fill) .. ")"
+    end
     buf[#buf + 1] = string.format(
       '   <polygon class="hexbin-cell" data-row="%d" data-col="%d" data-count="%d" data-x="%s" data-y="%s" points="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
       cell.row, cell.column, cell.count, util.fmt(cell.x), util.fmt(cell.y),
-      points, colors.heat(cell.color_value or cell.count,
-        series.color_vmin or series.vmin, series.color_vmax or series.vmax),
+      points, cell_fill,
       series.edgecolor, util.fmt(series.linewidth), opacity, edge_opacity,
       cell_join, cell_cap, cell_dash)
   end
@@ -3960,6 +3965,14 @@ local function hatch_defs(fig)
               series.color_vmax or series.vmax))
           end
         end
+      end
+    end
+    if series.hatch and series.kind == "hexbin" then
+      local colors = require("luaplotlib.colors")
+      for _, cell in ipairs(series.cells) do
+        add(series.hatch, colors.heat(cell.color_value or cell.count,
+          series.color_vmin or series.vmin,
+          series.color_vmax or series.vmax))
       end
     end
     if style and style.hatch then

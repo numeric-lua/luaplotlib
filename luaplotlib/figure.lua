@@ -298,6 +298,7 @@ local POLAR_QUIVER_OPTIONS = {
   headwidth = true,
   headwidths = true,
   scale = true,
+  scales = true,
   pivot = true,
   pivots = true,
   max_arrows = true,
@@ -352,6 +353,8 @@ local POLAR_HEATMAP_OPTIONS = {
   edgealphas = true,
   linestyle = true,
   linestyles = true,
+  hatch = true,
+  hatches = true,
   linejoin = true,
   label = true,
   colorbar = true,
@@ -1215,6 +1218,7 @@ local HEXBIN_OPTIONS = {
   linecap = true,
   linealpha = true,
   linestyle = true,
+  hatch = true,
   linewidth = true,
   label = true,
 }
@@ -1256,6 +1260,7 @@ local QUIVER_OPTIONS = {
   headwidth = true,
   headwidths = true,
   scale = true,
+  scales = true,
   pivot = true,
   pivots = true,
   max_arrows = true,
@@ -2574,6 +2579,19 @@ function Figure:quiver(x, y, u, v, opts)
       fail("quiver scale must be positive")
     end
   end
+  local scales
+  if opts.scales ~= nil then
+    if type(opts.scales) ~= "table" or #opts.scales ~= count then
+      fail("quiver scales must match the number of vectors")
+    end
+    scales = {}
+    for index = 1, count do
+      local value = util.check_number(opts.scales[index],
+        "quiver scales[" .. index .. "]", 0)
+      if value <= 0 then fail("quiver scales must be positive") end
+      scales[index] = value
+    end
+  end
   local pivot = opts.pivot or "tail"
   if type(pivot) ~= "string" or not QUIVER_PIVOTS[pivot] then
     fail("quiver pivot must be 'tail', 'middle', or 'tip'")
@@ -2849,6 +2867,7 @@ function Figure:quiver(x, y, u, v, opts)
     scale = scale,
     pivot = pivot,
     pivots = pivots,
+    scales = scales,
     max_arrows = max_arrows,
     normalize = normalize,
     angles = angles,
@@ -4482,6 +4501,19 @@ function Figure:polar_quiver(theta, r, u, v, opts)
       fail("polar quiver scale must be positive")
     end
   end
+  local scales
+  if opts.scales ~= nil then
+    if type(opts.scales) ~= "table" or #opts.scales ~= count then
+      fail("polar quiver scales must match the number of vectors")
+    end
+    scales = {}
+    for index = 1, count do
+      local value = util.check_number(opts.scales[index],
+        "polar quiver scales[" .. index .. "]", 0)
+      if value <= 0 then fail("polar quiver scales must be positive") end
+      scales[index] = value
+    end
+  end
   local pivot = opts.pivot or "tail"
   if type(pivot) ~= "string" or not QUIVER_PIVOTS[pivot] then
     fail("polar quiver pivot must be 'tail', 'middle', or 'tip'")
@@ -4758,6 +4790,7 @@ function Figure:polar_quiver(theta, r, u, v, opts)
     scale = scale,
     pivot = pivot,
     pivots = pivots,
+    scales = scales,
     max_arrows = max_arrows,
     normalize = normalize,
     style = style,
@@ -5070,6 +5103,34 @@ function Figure:polar_heatmap(values, opts)
       end
     end
   end
+  local hatch
+  if opts.hatch ~= nil then
+    if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
+      fail("polar heatmap hatch must be /, \\, |, -, +, x, ., or o")
+    end
+    hatch = opts.hatch
+  end
+  local hatches_grid
+  if opts.hatches ~= nil then
+    if type(opts.hatches) ~= "table" or #opts.hatches ~= rows then
+      fail("polar heatmap hatches must match the value matrix shape")
+    end
+    hatches_grid = {}
+    for row = 1, rows do
+      local hatch_row = opts.hatches[row]
+      if type(hatch_row) ~= "table" or #hatch_row ~= cols then
+        fail("polar heatmap hatches must match the value matrix shape")
+      end
+      hatches_grid[row] = {}
+      for col = 1, cols do
+        local value = hatch_row[col]
+        if type(value) ~= "string" or not HATCH_TYPES[value] then
+          fail("polar heatmap hatches must be /, \\, |, -, +, x, ., or o")
+        end
+        hatches_grid[row][col] = value
+      end
+    end
+  end
   local colorbar = false
   if opts.colorbar ~= nil then
     util.check_boolean(opts.colorbar, "polar heatmap colorbar")
@@ -5158,6 +5219,7 @@ function Figure:polar_heatmap(values, opts)
     edgecolors = edgecolors_grid,
     edgealphas = edgealphas_grid,
     linestyles = linestyles_grid,
+    hatch = hatch, hatches = hatches_grid,
     edgecolor = edgecolor,
     linewidth = linewidth,
     edgealpha = edgealpha,
@@ -7694,6 +7756,13 @@ function Figure:hexbin(x, y, opts)
     end
   end
 
+  local hatch
+  if opts.hatch ~= nil then
+    if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
+      fail("hexbin hatch must be /, \\, |, -, +, x, ., or o")
+    end
+    hatch = opts.hatch
+  end
   local style = checked_style(self, opts, "hexbin")
   local edgecolor = opts.edgecolor
   if edgecolor ~= nil then
@@ -7730,6 +7799,7 @@ function Figure:hexbin(x, y, opts)
   self._colorbar = colorbar
   self._series[#self._series + 1] = {
     kind = "hexbin",
+    hatch = hatch,
     cells = cells,
     vmin = vmin,
     vmax = vmax,
