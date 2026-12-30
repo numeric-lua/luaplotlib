@@ -1200,6 +1200,9 @@ the shared heat palette.
 | `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `linewidth` | number ≥ 0 | `0.5` |
 | `linewidths` | `bins_y x bins_x` matrix, widths ≥ 0 | `linewidth` |
+| `corner` | number ≥ 0, cell corner radius | `0` |
+| `corners` | `bins_y x bins_x` matrix of corner radii ≥ 0 | `corner` |
+| `linestyles` | `bins_y x bins_x` matrix of `"solid"`, `"dashed"`, or `"dotted"` | `linestyle` |
 | `edgecolors` | `bins_y x bins_x` matrix of colors | `edgecolor` |
 | `edgealphas` | `bins_y x bins_x` matrix in [0, 1] | `edgealpha` |
 | `show_empty` | boolean | `false` |
@@ -1574,6 +1577,8 @@ the color range; `colorbar` defaults to true. Values must be finite.
 | `edgealpha` | number in [0, 1] | `1` |
 | `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
+| `corner` | number ≥ 0, cell corner radius | `0` |
+| `corners` | matrix matching `values` shape, radii ≥ 0 | `corner` |
 | `extent` | `{ left, right, bottom, top }` | `{0, cols, 0, rows}` |
 | `origin` | `"upper"` or `"lower"` | `"upper"` |
 

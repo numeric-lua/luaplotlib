@@ -1093,6 +1093,10 @@ local function render_image(series, map_x, map_y, buf)
           ' stroke="%s" stroke-width="%s"%s%s%s', edge_color,
           util.fmt(cell_edge_width), edge_opacity, cell_dash, cell_join)
       end
+      local cell_corner = series.corners and
+        series.corners[row][col] or series.corner or 0
+      local radius_attr = cell_corner > 0 and
+        string.format(' rx="%s"', util.fmt(cell_corner)) or ""
       local cell_opacity = opacity
       if series.alphas ~= nil then
         local cell_alpha = series.alphas[row][col]
@@ -1100,10 +1104,10 @@ local function render_image(series, map_x, map_y, buf)
           string.format(' fill-opacity="%s"', util.fmt(cell_alpha)) or ""
       end
       buf[#buf + 1] = string.format(
-        '   <rect class="heatmap-cell" x="%s" y="%s" width="%s" height="%s" fill="%s"%s%s%s/>',
+        '   <rect class="heatmap-cell" x="%s" y="%s" width="%s" height="%s" fill="%s"%s%s%s%s/>',
         util.fmt(left), util.fmt(top), util.fmt(math.abs(x1 - x0)),
         util.fmt(math.abs(y1 - y0)), color, cell_metadata, cell_opacity,
-        cell_edge_attr)
+        cell_edge_attr, radius_attr)
     end
   end
   buf[#buf + 1] = '  </g>'
@@ -2070,6 +2074,21 @@ local function render_hist2d(series, map_x, map_y, buf)
       string.format(' stroke-opacity="%s"', util.fmt(cell_edge_alpha)) or ""
     local cell_edge_width = series.linewidths and
       series.linewidths[cell.row][cell.column] or series.linewidth
+    local cell_dash_attr = cell_dash
+    if series.linestyles ~= nil then
+      local cell_style = series.linestyles[cell.row][cell.column]
+      if cell_style == "dashed" then
+        cell_dash_attr = ' stroke-dasharray="6 4"'
+      elseif cell_style == "dotted" then
+        cell_dash_attr = ' stroke-dasharray="2 3"'
+      else
+        cell_dash_attr = ""
+      end
+    end
+    local cell_corner = series.corners and
+      series.corners[cell.row][cell.column] or series.corner or 0
+    local radius_attr = cell_corner > 0 and
+      string.format(' rx="%s"', util.fmt(cell_corner)) or ""
     local cell_opacity = opacity
     if series.alphas ~= nil then
       local cell_alpha = series.alphas[cell.row][cell.column]
@@ -2077,7 +2096,7 @@ local function render_hist2d(series, map_x, map_y, buf)
         string.format(' fill-opacity="%s"', util.fmt(cell_alpha)) or ""
     end
     buf[#buf + 1] = string.format(
-      '   <rect class="hist2d-cell" data-row="%d" data-col="%d" data-count="%d" data-value="%s" data-x0="%s" data-x1="%s" data-y0="%s" data-y1="%s" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
+      '   <rect class="hist2d-cell" data-row="%d" data-col="%d" data-count="%d" data-value="%s" data-x0="%s" data-x1="%s" data-y0="%s" data-y1="%s" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s%s/>',
       cell.row, cell.column, cell.count, util.fmt(cell.value),
       util.fmt(cell.x0), util.fmt(cell.x1), util.fmt(cell.y0),
       util.fmt(cell.y1), util.fmt(left), util.fmt(top),
@@ -2085,7 +2104,8 @@ local function render_hist2d(series, map_x, map_y, buf)
       colors.heat(cell.color_value or cell.value,
         series.color_vmin or series.vmin, series.color_vmax or series.vmax),
       edge_color, util.fmt(cell_edge_width),
-      cell_opacity, cell_edge_opacity, cell_join, cell_cap, cell_dash)
+      cell_opacity, cell_edge_opacity, cell_join, cell_cap, cell_dash_attr,
+      radius_attr)
   end
   buf[#buf + 1] = '  </g>'
 end

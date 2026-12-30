@@ -547,6 +547,9 @@ local HIST2D_OPTIONS = {
   linecap = true,
   linealpha = true,
   linestyle = true,
+  linestyles = true,
+  corner = true,
+  corners = true,
   linewidth = true,
   linewidths = true,
   show_empty = true,
@@ -1129,6 +1132,8 @@ local IMAGE_OPTIONS = {
   linewidth = true,
   linewidths = true,
   edgealpha = true,
+  corner = true,
+  corners = true,
   edgealphas = true,
   linestyle = true,
   linejoin = true,
@@ -7297,6 +7302,47 @@ function Figure:hist2d(x, y, opts)
       end
     end
   end
+  local corner = 0
+  if opts.corner ~= nil then
+    corner = util.check_number(opts.corner, "hist2d corner", 0)
+  end
+  local corners_grid
+  if opts.corners ~= nil then
+    local corner_rows, corner_cols, corner_matrix = data.matrix(opts.corners,
+      "hist2d corners")
+    if corner_rows ~= bins_y or corner_cols ~= bins_x then
+      fail("hist2d corners must match the bins_y x bins_x grid")
+    end
+    corners_grid = {}
+    for row = 1, bins_y do
+      corners_grid[row] = {}
+      for col = 1, bins_x do
+        corners_grid[row][col] = util.check_number(corner_matrix[row][col],
+          string.format("hist2d corners[%d][%d]", row, col), 0)
+      end
+    end
+  end
+  local linestyles_grid
+  if opts.linestyles ~= nil then
+    if type(opts.linestyles) ~= "table" or #opts.linestyles ~= bins_y then
+      fail("hist2d linestyles must match the bins_y x bins_x grid")
+    end
+    linestyles_grid = {}
+    for row = 1, bins_y do
+      local style_row = opts.linestyles[row]
+      if type(style_row) ~= "table" or #style_row ~= bins_x then
+        fail("hist2d linestyles must match the bins_y x bins_x grid")
+      end
+      linestyles_grid[row] = {}
+      for col = 1, bins_x do
+        local value = style_row[col]
+        if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+          fail("hist2d linestyles must be solid, dashed, or dotted")
+        end
+        linestyles_grid[row][col] = value
+      end
+    end
+  end
   local alphas
   if opts.alphas ~= nil then
     local alpha_rows, alpha_cols, alpha_matrix = data.matrix(opts.alphas,
@@ -7354,6 +7400,8 @@ function Figure:hist2d(x, y, opts)
     linewidths = linewidths_grid,
     edgecolors = edgecolors_grid,
     edgealphas = edgealphas_grid,
+    corner = corner, corners = corners_grid,
+    linestyles = linestyles_grid,
     y = yv,
     cells = cells,
     edges_x = edges_x,
@@ -11605,11 +11653,32 @@ function Figure:imshow(values, opts)
       linejoin ~= "bevel" then
     fail("imshow linejoin must be miter, round, or bevel")
   end
+  local corner = 0
+  if opts.corner ~= nil then
+    corner = util.check_number(opts.corner, "imshow corner", 0)
+  end
+  local corners_grid
+  if opts.corners ~= nil then
+    local corner_rows, corner_cols, corner_matrix = data.matrix(opts.corners,
+      "imshow corners")
+    if corner_rows ~= rows or corner_cols ~= cols then
+      fail("imshow corners must match the value matrix shape")
+    end
+    corners_grid = {}
+    for r = 1, rows do
+      corners_grid[r] = {}
+      for c = 1, cols do
+        corners_grid[r][c] = util.check_number(corner_matrix[r][c],
+          string.format("imshow corners[%d][%d]", r, c), 0)
+      end
+    end
+  end
   self._colorbar = colorbar
   self._series[#self._series + 1] = {
     kind = "image", values = matrix, rows = rows, cols = cols, alphas = alphas,
     linewidths = linewidths_grid,
     edgecolors = edgecolors_grid, edgealphas = edgealphas_grid,
+    corner = corner, corners = corners_grid,
     vmin = minimum, vmax = maximum, extent = extent, origin = origin,
     colorbar_label = colorbar_label,
     colorbar_ticks = colorbar_ticks,

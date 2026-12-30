@@ -1132,6 +1132,19 @@ function M.from_figure(figure)
           copy.edgealphas[row] = copy_array(series.edgealphas[row])
         end
       end
+      copy.corner = series.corner or 0
+      if series.corners ~= nil then
+        copy.corners = {}
+        for row = 1, #series.corners do
+          copy.corners[row] = copy_array(series.corners[row])
+        end
+      end
+      if series.linestyles ~= nil then
+        copy.linestyles = {}
+        for row = 1, #series.linestyles do
+          copy.linestyles[row] = copy_array(series.linestyles[row])
+        end
+      end
 elseif series.kind == "hexbin" then
       copy.x = copy_array(series.x)
       copy.y = copy_array(series.y)
@@ -1442,6 +1455,13 @@ elseif series.kind == "hexbin" then
         copy.edgealphas = {}
         for row = 1, series.rows do
           copy.edgealphas[row] = copy_array(series.edgealphas[row])
+        end
+      end
+      copy.corner = series.corner or 0
+      if series.corners ~= nil then
+        copy.corners = {}
+        for row = 1, series.rows do
+          copy.corners[row] = copy_array(series.corners[row])
         end
       end
       copy.vmin = series.vmin

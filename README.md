@@ -889,8 +889,9 @@ boxplot/violin accept `widths`/`heights` aliases; bar/barh accept
 `linewidths` matrices, bar/barh/polar_bar accept `valueoffsets`, and hist value
 labels accept `valuecolors`/`valuesizes`/`valueweights`/`valueoffsets`, plot
 and reference lines accept `linecap`/`linejoin` (with reference `linecap` alias),
-spans accept `linewidth` as an `edgewidth` alias, and heatmaps accept
-`edgecolors`/`edgealphas` matrices. Figure
+spans accept `linewidth` as an `edgewidth` alias, heatmaps accept
+`edgecolors`/`edgealphas` matrices, imshow accepts `corner`/`corners`, and
+hist2d accepts `corner`/`corners`/`linestyles` matrices. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

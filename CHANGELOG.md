@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:imshow` accepts `corner`/`corners`; `fig:hist2d` accepts
+  `corner`/`corners`/`linestyles` matrices.
 - `fig:imshow`, `fig:hist2d`, and `fig:polar_heatmap` accept per-cell
   `edgecolors` and `edgealphas` matrices.
 - `fig:plot` accepts `linecap`/`linejoin`; reference lines accept
