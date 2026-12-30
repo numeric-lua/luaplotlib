@@ -48,6 +48,7 @@ fig:violinplot(samples, {
   width = 0.62,
   points = 80,
   bandwidths = { 0.3, 0.6, 0.4 },
+  hatches = { "|", "/", "." },
   alpha = 0.55,
   edgecolor = "#1f2937",
   linewidths = { 1, 2, 3 },

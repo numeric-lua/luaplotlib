@@ -442,6 +442,7 @@ local test_files = {
   "test_3d_plural_aliases_and_heatmap_linestyles.lua",
   "test_heatmap_hatches_and_quiver_pivots.lua",
   "test_quiver_scales_and_polar_hatches.lua",
+  "test_violin_box_polar_bar_hatch.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

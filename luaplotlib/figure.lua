@@ -123,6 +123,7 @@ local POLAR_BAR_OPTIONS = {
   width = true,
   widths = true,
   alpha = true,
+  hatch = true,
   alphas = true,
   edgecolor = true,
   edgecolors = true,
@@ -806,6 +807,8 @@ local VIOLIN_OPTIONS = {
   edgecolors = true,
   linewidth = true,
   linewidths = true,
+  hatch = true,
+  hatches = true,
   linestyle = true,
   linestyles = true,
   bodylinejoin = true,
@@ -1310,6 +1313,8 @@ local BOX_OPTIONS = {
   alpha = true,
   linewidth = true,
   linewidths = true,
+  hatch = true,
+  hatches = true,
   linestyle = true,
   linestyles = true,
   mediancolor = true,
@@ -3524,6 +3529,13 @@ function Figure:polar_bar(theta, r, opts)
     return width
   end
 
+  local hatch
+  if opts.hatch ~= nil then
+    if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
+      fail("polar bar hatch must be /, \\, |, -, +, x, ., or o")
+    end
+    hatch = opts.hatch
+  end
   local widths = {}
   local width_arg = opts.width
   if opts.widths ~= nil then width_arg = opts.widths end
@@ -3711,6 +3723,7 @@ function Figure:polar_bar(theta, r, opts)
   style.linewidth = linewidth
   style.linewidths = linewidths
   style.edgecolors = edgecolors
+  style.hatch = hatch
   style.alpha = alpha
   style.alphas = alphas
   style.linestyles = linestyles
@@ -12409,6 +12422,27 @@ function Figure:boxplot(values, opts)
   elseif opts.alpha ~= nil then
     alpha_value = util.check_alpha(opts.alpha, "boxplot alpha")
   end
+  local hatch
+  if opts.hatch ~= nil then
+    if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
+      fail("boxplot hatch must be /, \\, |, -, +, x, ., or o")
+    end
+    hatch = opts.hatch
+  end
+  local hatches
+  if opts.hatches ~= nil then
+    if type(opts.hatches) ~= "table" or #opts.hatches ~= #samples then
+      fail("boxplot hatches must match the number of samples")
+    end
+    hatches = {}
+    for index = 1, #samples do
+      local value = opts.hatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("boxplot hatches must be /, \\, |, -, +, x, ., or o")
+      end
+      hatches[index] = value
+    end
+  end
   local linewidths
   local linewidth = 1.5
   local linewidth_arg = opts.linewidth
@@ -12995,7 +13029,7 @@ function Figure:boxplot(values, opts)
       showbox = showbox, showwhiskers = showwhiskers, showcaps = showcaps,
       q1 = q1, median = median, q3 = q3,
       low = whisker_low, high = whisker_high, outliers = outliers,
-      style = { color = color_list and color_list[index] or color,
+      style = { hatch = hatches and hatches[index] or hatch, color = color_list and color_list[index] or color,
         edgecolor = edge_list and edge_list[index] or nil,
         label = opts.label,
         alpha = alpha_list and alpha_list[index] or alpha_value,
@@ -13235,6 +13269,27 @@ function Figure:violinplot(values, opts)
   local bodyalpha
   if opts.bodyalpha ~= nil then
     bodyalpha = util.check_alpha(opts.bodyalpha, "violinplot bodyalpha")
+  end
+  local hatch
+  if opts.hatch ~= nil then
+    if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
+      fail("violinplot hatch must be /, \\, |, -, +, x, ., or o")
+    end
+    hatch = opts.hatch
+  end
+  local hatches
+  if opts.hatches ~= nil then
+    if type(opts.hatches) ~= "table" or #opts.hatches ~= sample_count then
+      fail("violinplot hatches must match the number of samples")
+    end
+    hatches = {}
+    for index = 1, sample_count do
+      local value = opts.hatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("violinplot hatches must be /, \\, |, -, +, x, ., or o")
+      end
+      hatches[index] = value
+    end
   end
   local linewidths
   local linewidth = 1
@@ -13889,6 +13944,7 @@ function Figure:violinplot(values, opts)
     style.centerlinecap = centerlinecaps and
       centerlinecaps[index] or centerlinecap
     style.edgecolor = edgecolor
+    style.hatch = hatches and hatches[index] or hatch
 
     self._series[#self._series + 1] = {
       kind = "violin",

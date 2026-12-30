@@ -893,8 +893,8 @@ spans accept `linewidth` as an `edgewidth` alias, heatmaps accept
 `edgecolors`/`edgealphas` matrices, imshow accepts `corner`/`corners`/`linestyles`, hist2d accepts
 `corner`/`corners`/`linestyles`, polar heatmap accepts `linestyles`, and
 plot3/scatter3 accept `alphas`/`edgewidths` aliases, imshow/hist2d/polar heatmap accept
-`hatch`/`hatches`, hexbin accepts `hatch`, and quiver/polar_quiver accept
-per-vector `pivots`/`scales`. Figure
+`hatch`/`hatches`, hexbin accepts `hatch`, violin/boxplot accept `hatch`/`hatches`, polar_bar
+accepts `hatch`, and quiver/polar_quiver accept per-vector `pivots`/`scales`. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

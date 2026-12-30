@@ -32,6 +32,7 @@ fig:boxplot({
   edgecolors = { "#1e3a8a", "#7c2d12", "#14532d" },
   alpha = { 0.75, 0.6, 0.9 },
   widths = { 0.45, 0.62, 0.52 },
+  hatches = { "o", "+", "x" },
   showmeans = true,
   notch = true,
   whis = 1.0,

@@ -191,6 +191,8 @@ grep -q 'class="polar-bar"[^>]*stroke-linecap="round"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should round polar bar line caps"
 grep -q 'class="polar-bar"[^>]*stroke-opacity="0.55"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should apply polar bar line alpha"
+grep -q 'class="polar-bar"[^>]*fill="url(#polar-hatch' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should hatch polar bars"
 polar_bar_edges=$(grep -o 'class="polar-bar"[^>]*stroke="[^"]*"' "$POLAR_BARS" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_bar_edges" -ge 3 ] ||
@@ -1337,6 +1339,8 @@ grep -q 'data-showmeans="true"' "$BOX_H" ||
   fail "$BOX_H should advertise its mean markers"
 grep -q 'data-notch="true"' "$BOX_H" ||
   fail "$BOX_H should advertise notched boxes"
+grep -q 'class="box[^"]*"[^>]*fill="url(#hatch' "$BOX_H" ||
+  fail "$BOX_H should hatch box bodies"
 box_notches=$(grep -o 'class="box box-notch"' "$BOX_H" | wc -l | tr -d ' ')
 [ "$box_notches" -eq 3 ] ||
   fail "$BOX_H should draw three notched box polygons"
@@ -2392,6 +2396,8 @@ violin_means=$(grep -o 'class="violin-mean-line"' "$VIOLIN" | wc -l |
   fail "$VIOLIN should draw one mean line per violin"
 grep -q 'data-showmeans="true"' "$VIOLIN" ||
   fail "$VIOLIN should advertise its mean lines"
+grep -q 'class="violin-body"[^>]*fill="url(#hatch' "$VIOLIN" ||
+  fail "$VIOLIN should hatch violin bodies"
 if grep -Eqi 'nan|inf' "$VIOLIN"; then
   fail "$VIOLIN contains non-finite geometry"
 fi

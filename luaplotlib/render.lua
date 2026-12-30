@@ -3436,6 +3436,10 @@ local function render_violin(series, map_x, map_y, buf)
     style.centerlinecap ~= "butt" and
     string.format(' stroke-linecap="%s"', style.centerlinecap) or ""
   local body_opacity = style.bodyalpha or style.alpha
+  local body_fill = style.color
+  if style.hatch then
+    body_fill = "url(#" .. hatch_id(style.hatch, body_fill) .. ")"
+  end
   local median_color = style.mediancolor or style.edgecolor or style.color
   local mean_color = style.meanlinecolor or style.edgecolor or style.color
   local quartile_color = style.quartilecolor or style.edgecolor or style.color
@@ -3516,7 +3520,7 @@ local function render_violin(series, map_x, map_y, buf)
     horizontal and "horizontal" or "vertical", label)
   buf[#buf + 1] = string.format(
     '   <polygon class="violin-body" points="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s/>',
-    table.concat(points, " "), style.color, util.fmt(body_opacity),
+    table.concat(points, " "), body_fill, util.fmt(body_opacity),
     style.edgecolor or style.color, util.fmt(style.linewidth or 1), dash,
     body_join)
   local center = position_map(series.position)
@@ -3634,6 +3638,10 @@ local function render_box(series, map_x, map_y, buf)
   local edge = series.style.edgecolor or color
   local alpha = series.style.alpha or 1
   local body_opacity = series.style.boxalpha or 0.25 * alpha
+  local box_fill = color
+  if series.style.hatch then
+    box_fill = "url(#" .. hatch_id(series.style.hatch, box_fill) .. ")"
+  end
   local linewidth = series.style.linewidth
   local box_width = linewidth or 1.5
   local function line_dash(style_name)
@@ -3751,13 +3759,13 @@ local function render_box(series, map_x, map_y, buf)
       }
       buf[#buf + 1] = string.format(
         '   <polygon class="box box-notch" points="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s/>',
-        table.concat(notch_points, " "), color, util.fmt(body_opacity), edge,
+        table.concat(notch_points, " "), box_fill, util.fmt(body_opacity), edge,
         util.fmt(box_width), dash, box_join)
     else
       buf[#buf + 1] = string.format(
         '   <rect class="box" x="%s" y="%s" width="%s" height="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s/>',
         util.fmt(rect_left), util.fmt(rect_top), util.fmt(rect_width),
-        util.fmt(rect_height), color, util.fmt(body_opacity), edge,
+        util.fmt(rect_height), box_fill, util.fmt(body_opacity), edge,
         util.fmt(box_width), dash, box_join)
     end
   end

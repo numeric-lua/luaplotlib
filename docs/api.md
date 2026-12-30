@@ -376,7 +376,8 @@ Draw radial bar wedges. `theta` and `r` must be the same length; `r` values must
 be non-negative. `width`/`widths` is the angular span of each bar in radians and defaults
 to `0.8`; it may be a single number or an array with one width per bar. Widths
 must be greater than zero and at most `2*pi`; a full-turn bar is rendered as a
-disk. `colors` may provide one fill color per bar, while `color` and `label`
+disk. `colors` may provide one fill color per bar, `hatch` enables a shared hatch
+pattern, while `color` and `label`
 behave like Cartesian bars. `edgecolors`, `linewidth`/`linewidths`, `alpha`/`alphas`, `edgealpha`, and
 `edgealphas` may be one value or one per bar; `color` and `colors` cannot be combined.
 `show_values` labels each positive bar at its mid-angle. `valuecolor`,
@@ -1659,6 +1660,8 @@ names the samples; whiskers use 1.5×IQR and outliers are drawn separately.
 | `alpha` | number or one value per sample in [0, 1] | `1` |
 | `linewidth` | number ≥ 0 or one per sample | `1.5` bodies/whiskers, `2` caps |
 | `linewidths` | one body outline width per sample | `linewidth` |
+| `hatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `hatches` | one hatch pattern per sample | `hatch` |
 | `linestyle` | style or one per sample | `"solid"` |
 | `linestyles` | one body outline style per sample | `linestyle` |
 | `boxlinestyle` | style, overrides `linestyle` on box bodies | `linestyle` |
@@ -1782,6 +1785,8 @@ each sample's extrema and normalized to the widest body.
 | `edgecolors` | one outline color per sample | sample color |
 | `linewidth` | number ≥ 0 or one per sample | `1` |
 | `linewidths` | one body outline width per sample | `linewidth` |
+| `hatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `hatches` | one hatch pattern per sample | `hatch` |
 | `linestyle` | style or one per sample | `"solid"` |
 | `linestyles` | one body outline style per sample | `linestyle` |
 | `medianlinestyle` | style, overrides `linestyle` on medians | `"solid"` |

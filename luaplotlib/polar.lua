@@ -705,6 +705,10 @@ local function render_bar(series, figure, cfg, geom, buf)
       local bar_edge = style.edgecolors and style.edgecolors[index] or edge
       local bar_width = style.linewidths and style.linewidths[index] or
         style.linewidth or 1
+      local bar_fill = color
+      if style.hatch then
+        bar_fill = "url(#" .. hatch_id(style.hatch, color) .. ")"
+      end
       local bar_alpha = style.alphas and style.alphas[index] or style.alpha
       local fill_opacity = bar_alpha < 1 and
         string.format(' fill-opacity="%s"', util.fmt(bar_alpha)) or ""
@@ -735,7 +739,7 @@ local function render_bar(series, figure, cfg, geom, buf)
       if width >= 2 * math.pi - 1e-9 then
         buf[#buf + 1] = string.format(
           '   <circle class="polar-bar" cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
-          util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(radius), color,
+          util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(radius), bar_fill,
           bar_edge, util.fmt(bar_width), fill_opacity, stroke_opacity, dash,
           join, cap)
       else
@@ -747,7 +751,7 @@ local function render_bar(series, figure, cfg, geom, buf)
           '   <path class="polar-bar" d="M %s %s L %s %s A %s %s 0 %d %d %s %s Z" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s/>',
           util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(x1), util.fmt(y1),
           util.fmt(radius), util.fmt(radius), large, sweep, util.fmt(x2),
-          util.fmt(y2), color, bar_edge, util.fmt(bar_width), fill_opacity,
+          util.fmt(y2), bar_fill, bar_edge, util.fmt(bar_width), fill_opacity,
           stroke_opacity, dash, join, cap)
       end
       if series.show_values then
@@ -3960,6 +3964,29 @@ function M.to_svg(figure)
                 add('  </pattern>')
               end
             end
+          end
+        end
+      end
+    end
+  end
+  for _, series in ipairs(state.series) do
+    if series.kind == "bar" and series.style.hatch then
+      for index = 1, #series.theta do
+        local fill = series.colors and series.colors[index] or series.style.color
+        local key = series.style.hatch .. fill
+        if not hatch_seen[key] then
+          hatch_seen[key] = true
+          local spec = HATCH_PATTERNS[series.style.hatch]
+          if spec then
+            add(string.format(
+              '  <pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
+              hatch_id(series.style.hatch, fill),
+              spec.transform and
+                (' patternTransform="' .. spec.transform .. '"') or ""))
+            add('   <rect width="6" height="6" fill="' .. fill ..
+              '" fill-opacity="0.15"/>')
+            add('   ' .. spec.body)
+            add('  </pattern>')
           end
         end
       end
