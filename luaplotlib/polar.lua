@@ -965,8 +965,10 @@ local function render_quiver(series, figure, cfg, geom, buf)
       local ux, uy = dx / raw, dy / raw
       local length = magnitude * scale
       local x, y = M.point(figure, cfg, geom, theta, r)
-      local tail_x = x - ux * length * pivot
-      local tail_y = y - uy * length * pivot
+      local entry_pivot = QUIVER_PIVOTS[
+        series.pivots and series.pivots[index] or series.pivot] or 0
+      local tail_x = x - ux * length * entry_pivot
+      local tail_y = y - uy * length * entry_pivot
       local tip_x = tail_x + ux * length
       local tip_y = tail_y + uy * length
       local entry_head = style.heads and style.heads[index] or style.head
@@ -4928,6 +4930,7 @@ function M.to_scene(figure)
       copy.resolved_scale = resolved
       copy.scale_unit = "svg_user_units_per_magnitude"
       copy.pivot = series.pivot
+      copy.pivots = series.pivots and copy_array(series.pivots) or nil
       copy.max_arrows = series.max_arrows
       copy.normalize = series.normalize
       copy.stride = stride

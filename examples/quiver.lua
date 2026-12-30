@@ -43,6 +43,7 @@ local shaft_colors, head_colors = {}, {}
 local head_edges, head_edge_widths = {}, {}
 local shaft_alphas, head_fill_alphas, head_edge_alphas = {}, {}, {}
 local arrow_capstyles = {}
+local arrow_pivots = {}
 local index = 0
 for row = 0, 6 do
   for column = 0, 8 do
@@ -67,6 +68,7 @@ for row = 0, 6 do
     head_fill_alphas[index] = 0.6 + 0.1 * ((row + column) % 3)
     head_edge_alphas[index] = 0.7 + 0.1 * ((row + column) % 3)
     arrow_capstyles[index] = (row + column) % 2 == 0 and "round" or "square"
+    arrow_pivots[index] = ({ "middle", "tail", "tip" })[(index - 1) % 3 + 1]
   end
 end
 
@@ -74,7 +76,7 @@ local fig = plt.figure({ width = 820, height = 560 })
 fig:quiver(x, y, u, v, {
   label = "rotation field",
   colors = arrow_colors,
-  pivot = "middle",
+  pivots = arrow_pivots,
   heads = arrow_heads,
   headwidths = arrow_headwidths,
   linewidths = arrow_widths,

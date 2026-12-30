@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:imshow` and `fig:hist2d` accept `hatch`/`hatches`;
+  `fig:quiver` and `fig:polar_quiver` accept per-vector `pivots`.
 - `figure3d:plot` and `figure3d:scatter` accept `alphas`;
   `figure3d:scatter` accepts `edgewidths`; `fig:imshow` and
   `fig:polar_heatmap` accept `linestyles` matrices.

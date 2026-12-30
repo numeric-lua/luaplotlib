@@ -78,7 +78,7 @@ fig:hist2d(x, y, {
   linewidth = 0.45,
   alpha = 0.96, alphas = alpha_grid, linewidths = width_grid,
   edgecolors = edge_color_grid, edgealphas = edge_alpha_grid,
-  corners = corner_grid, linestyles = linestyle_grid,
+  corners = corner_grid, linestyles = linestyle_grid, hatch = "|",
 })
 fig:title("luaplotlib: rectangular 2-D histogram")
 fig:xlabel("x")

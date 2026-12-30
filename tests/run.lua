@@ -440,6 +440,7 @@ local test_files = {
   "test_heatmap_edge_matrices.lua",
   "test_heatmap_corners_and_linestyles.lua",
   "test_3d_plural_aliases_and_heatmap_linestyles.lua",
+  "test_heatmap_hatches_and_quiver_pivots.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

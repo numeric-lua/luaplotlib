@@ -1484,6 +1484,8 @@ grep -q 'class="heatmap-cell"[^>]*rx="2"' "$IMSHOW" ||
   fail "$IMSHOW should round heatmap cells"
 grep -q 'class="heatmap-cell"[^>]*stroke-dasharray="2 3"' "$IMSHOW" ||
   fail "$IMSHOW should vary per-cell line styles"
+grep -q 'class="heatmap-cell"[^>]*fill="url(#hatch' "$IMSHOW" ||
+  fail "$IMSHOW should hatch heatmap cells"
 grep -q 'class="colorbar-title-background"[^>]*stroke-linecap="square"' "$IMSHOW" ||
   fail "$IMSHOW should cap its colorbar title background"
 grep -q 'class="colorbar-label-background"[^>]*stroke-linecap="round"' "$IMSHOW" ||
@@ -2160,6 +2162,8 @@ grep -q 'class="hist2d-cell"[^>]*rx="2"' "$HIST2D" ||
   fail "$HIST2D should round heatmap cells"
 grep -q 'class="hist2d-cell"[^>]*stroke-dasharray="2 3"' "$HIST2D" ||
   fail "$HIST2D should vary per-cell line styles"
+grep -q 'class="hist2d-cell"[^>]*fill="url(#hatch' "$HIST2D" ||
+  fail "$HIST2D should hatch heatmap cells"
 grep -q 'class="colorbar hist2d-colorbar"' "$HIST2D" ||
   fail "$HIST2D has no hist2d colorbar"
 hist2d_ticks=$(grep -o 'data-ticks="[0-9]*"' "$HIST2D" | head -1 |

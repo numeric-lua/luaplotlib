@@ -1046,6 +1046,7 @@ function M.from_figure(figure)
       copy.scale_unit = "screen_multiplier"
       copy.auto_length = 18
       copy.pivot = series.pivot
+      copy.pivots = series.pivots and copy_array(series.pivots) or nil
       copy.max_arrows = series.max_arrows
       copy.normalize = series.normalize
       copy.angles = series.angles or "xy"
@@ -1143,6 +1144,13 @@ function M.from_figure(figure)
         copy.linestyles = {}
         for row = 1, #series.linestyles do
           copy.linestyles[row] = copy_array(series.linestyles[row])
+        end
+      end
+      copy.hatch = series.hatch
+      if series.hatches ~= nil then
+        copy.hatches = {}
+        for row = 1, #series.hatches do
+          copy.hatches[row] = copy_array(series.hatches[row])
         end
       end
 elseif series.kind == "hexbin" then
@@ -1468,6 +1476,13 @@ elseif series.kind == "hexbin" then
         copy.linestyles = {}
         for row = 1, series.rows do
           copy.linestyles[row] = copy_array(series.linestyles[row])
+        end
+      end
+      copy.hatch = series.hatch
+      if series.hatches ~= nil then
+        copy.hatches = {}
+        for row = 1, series.rows do
+          copy.hatches[row] = copy_array(series.hatches[row])
         end
       end
       copy.vmin = series.vmin

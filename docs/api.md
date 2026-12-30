@@ -642,7 +642,8 @@ field remains readable when the radial limit changes. `scale` is the glyph
 length in user units per unit of vector magnitude; omit it for an automatic
 scale whose longest arrow is 18 user units. `normalize = true` draws every
 non-zero vector at the same length (unit direction), which is useful for
-direction fields. `pivot` chooses the data point within the glyph:
+direction fields. `pivot` chooses the data point within the glyph (`pivots` accepts one entry
+per vector):
 `"tail"` (default), `"middle"`, or `"tip"`.
 
 | Option | Type | Default |
@@ -651,6 +652,7 @@ direction fields. `pivot` chooses the data point within the glyph:
 | `scale` | number > 0, SVG user units per magnitude | automatic (longest arrow 18 units) |
 | `normalize` | boolean | `false` |
 | `pivot` | `"tail"`, `"middle"`, or `"tip"` | `"tail"` |
+| `pivots` | per-vector `"tail"`, `"middle"`, or `"tip"` | `pivot` |
 | `max_arrows` | integer in [1, 4096] | `512` |
 | `color` | color string or per-vector array | next palette color |
 | `colors` | per-vector base colors | `color` |
@@ -1015,7 +1017,8 @@ to the mapped `colors` array.
 
 Draw one vector glyph per point. `u` and `v` are the components in data
 coordinates; the renderer projects them through the current x/y transforms so
-the arrows stay legible on linear and log axes.
+the arrows stay legible on linear and log axes. `pivots` may provide one
+`"tail"`/`"middle"`/`"tip"` anchor per vector.
 
 | Option | Type | Default |
 | --- | --- | --- |
@@ -1030,6 +1033,7 @@ the arrows stay legible on linear and log axes.
 | `headwidths` | per-vector head widths | `headwidth` |
 | `scale` | positive number | automatic |
 | `pivot` | `"tail"`, `"middle"`, or `"tip"` | `"tail"` |
+| `pivots` | per-vector `"tail"`, `"middle"`, or `"tip"` | `pivot` |
 | `max_arrows` | integer in [1, 4096] | `512` |
 | `normalize` | boolean | `false` |
 | `angles` | `"xy"` or `"uv"` | `"xy"` |
@@ -1201,6 +1205,8 @@ the shared heat palette.
 | `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `linewidth` | number ≥ 0 | `0.5` |
 | `linewidths` | `bins_y x bins_x` matrix, widths ≥ 0 | `linewidth` |
+| `hatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `hatches` | `bins_y x bins_x` matrix of hatch patterns | `hatch` |
 | `corner` | number ≥ 0, cell corner radius | `0` |
 | `corners` | `bins_y x bins_x` matrix of corner radii ≥ 0 | `corner` |
 | `linestyles` | `bins_y x bins_x` matrix of `"solid"`, `"dashed"`, or `"dotted"` | `linestyle` |
@@ -1571,6 +1577,8 @@ the color range; `colorbar` defaults to true. Values must be finite.
 | `alpha` | number in [0, 1] | `1` |
 | `alphas` | matrix matching `values` shape, values in [0, 1] | `alpha` |
 | `linewidths` | matrix matching `values` shape, widths ≥ 0 | `linewidth` |
+| `hatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `hatches` | matrix matching `values` shape of hatch patterns | `hatch` |
 | `edgecolors` | matrix matching `values` shape of colors | `edgecolor` |
 | `edgealphas` | matrix matching `values` shape in [0, 1] | `edgealpha` |
 | `edgecolor` | color string | no outline |

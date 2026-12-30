@@ -299,6 +299,7 @@ local POLAR_QUIVER_OPTIONS = {
   headwidths = true,
   scale = true,
   pivot = true,
+  pivots = true,
   max_arrows = true,
   normalize = true,
   degrees = true,
@@ -553,6 +554,8 @@ local HIST2D_OPTIONS = {
   corners = true,
   linewidth = true,
   linewidths = true,
+  hatch = true,
+  hatches = true,
   show_empty = true,
   label = true,
 }
@@ -1132,6 +1135,8 @@ local IMAGE_OPTIONS = {
   edgecolors = true,
   linewidth = true,
   linewidths = true,
+  hatch = true,
+  hatches = true,
   edgealpha = true,
   corner = true,
   corners = true,
@@ -1252,6 +1257,7 @@ local QUIVER_OPTIONS = {
   headwidths = true,
   scale = true,
   pivot = true,
+  pivots = true,
   max_arrows = true,
   normalize = true,
   angles = true,
@@ -2572,6 +2578,21 @@ function Figure:quiver(x, y, u, v, opts)
   if type(pivot) ~= "string" or not QUIVER_PIVOTS[pivot] then
     fail("quiver pivot must be 'tail', 'middle', or 'tip'")
   end
+  local pivots
+  if opts.pivots ~= nil then
+    if type(opts.pivots) ~= "table" or #opts.pivots ~= count then
+      fail("quiver pivots must match the number of vectors")
+    end
+    pivots = {}
+    for index = 1, count do
+      local value = opts.pivots[index]
+      if type(value) ~= "string" or not QUIVER_PIVOTS[value] then
+        fail("quiver pivots must be 'tail', 'middle', or 'tip'")
+      end
+      pivots[index] = value
+    end
+    pivot = pivots[1]
+  end
   local max_arrows = 512
   if opts.max_arrows ~= nil then
     max_arrows = util.check_integer(opts.max_arrows,
@@ -2827,6 +2848,7 @@ function Figure:quiver(x, y, u, v, opts)
     v = vv,
     scale = scale,
     pivot = pivot,
+    pivots = pivots,
     max_arrows = max_arrows,
     normalize = normalize,
     angles = angles,
@@ -4464,6 +4486,21 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   if type(pivot) ~= "string" or not QUIVER_PIVOTS[pivot] then
     fail("polar quiver pivot must be 'tail', 'middle', or 'tip'")
   end
+  local pivots
+  if opts.pivots ~= nil then
+    if type(opts.pivots) ~= "table" or #opts.pivots ~= count then
+      fail("polar quiver pivots must match the number of vectors")
+    end
+    pivots = {}
+    for index = 1, count do
+      local value = opts.pivots[index]
+      if type(value) ~= "string" or not QUIVER_PIVOTS[value] then
+        fail("polar quiver pivots must be 'tail', 'middle', or 'tip'")
+      end
+      pivots[index] = value
+    end
+    pivot = pivots[1]
+  end
   local max_arrows = 512
   if opts.max_arrows ~= nil then
     max_arrows = util.check_integer(opts.max_arrows,
@@ -4720,6 +4757,7 @@ function Figure:polar_quiver(theta, r, u, v, opts)
     v = vv,
     scale = scale,
     pivot = pivot,
+    pivots = pivots,
     max_arrows = max_arrows,
     normalize = normalize,
     style = style,
@@ -7326,6 +7364,34 @@ function Figure:hist2d(x, y, opts)
       end
     end
   end
+  local hatch
+  if opts.hatch ~= nil then
+    if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
+      fail("hist2d hatch must be /, \\, |, -, +, x, ., or o")
+    end
+    hatch = opts.hatch
+  end
+  local hatches_grid
+  if opts.hatches ~= nil then
+    if type(opts.hatches) ~= "table" or #opts.hatches ~= bins_y then
+      fail("hist2d hatches must match the bins_y x bins_x grid")
+    end
+    hatches_grid = {}
+    for row = 1, bins_y do
+      local hatch_row = opts.hatches[row]
+      if type(hatch_row) ~= "table" or #hatch_row ~= bins_x then
+        fail("hist2d hatches must match the bins_y x bins_x grid")
+      end
+      hatches_grid[row] = {}
+      for col = 1, bins_x do
+        local value = hatch_row[col]
+        if type(value) ~= "string" or not HATCH_TYPES[value] then
+          fail("hist2d hatches must be /, \\, |, -, +, x, ., or o")
+        end
+        hatches_grid[row][col] = value
+      end
+    end
+  end
   local corner = 0
   if opts.corner ~= nil then
     corner = util.check_number(opts.corner, "hist2d corner", 0)
@@ -7426,6 +7492,7 @@ function Figure:hist2d(x, y, opts)
     edgealphas = edgealphas_grid,
     corner = corner, corners = corners_grid,
     linestyles = linestyles_grid,
+    hatch = hatch, hatches = hatches_grid,
     y = yv,
     cells = cells,
     edges_x = edges_x,
@@ -11718,12 +11785,41 @@ function Figure:imshow(values, opts)
       end
     end
   end
+  local hatch
+  if opts.hatch ~= nil then
+    if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
+      fail("imshow hatch must be /, \\, |, -, +, x, ., or o")
+    end
+    hatch = opts.hatch
+  end
+  local hatches_grid
+  if opts.hatches ~= nil then
+    if type(opts.hatches) ~= "table" or #opts.hatches ~= rows then
+      fail("imshow hatches must match the value matrix shape")
+    end
+    hatches_grid = {}
+    for r = 1, rows do
+      local hatch_row = opts.hatches[r]
+      if type(hatch_row) ~= "table" or #hatch_row ~= cols then
+        fail("imshow hatches must match the value matrix shape")
+      end
+      hatches_grid[r] = {}
+      for c = 1, cols do
+        local value = hatch_row[c]
+        if type(value) ~= "string" or not HATCH_TYPES[value] then
+          fail("imshow hatches must be /, \\, |, -, +, x, ., or o")
+        end
+        hatches_grid[r][c] = value
+      end
+    end
+  end
   self._colorbar = colorbar
   self._series[#self._series + 1] = {
     kind = "image", values = matrix, rows = rows, cols = cols, alphas = alphas,
     linewidths = linewidths_grid,
     edgecolors = edgecolors_grid, edgealphas = edgealphas_grid,
     corner = corner, corners = corners_grid, linestyles = linestyles_grid,
+    hatch = hatch, hatches = hatches_grid,
     vmin = minimum, vmax = maximum, extent = extent, origin = origin,
     colorbar_label = colorbar_label,
     colorbar_ticks = colorbar_ticks,

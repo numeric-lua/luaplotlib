@@ -51,7 +51,7 @@ fig:imshow(matrix, {
   colorbar_tick_values = { 0, 0.25, 0.5, 0.75, 1 },
   alpha = 0.8, alphas = alpha_matrix, linewidths = width_grid,
   edgecolors = edge_color_grid, edgealphas = alpha_matrix,
-  corners = corner_grid, linestyles = linestyle_grid,
+  corners = corner_grid, linestyles = linestyle_grid, hatch = ".",
   edgecolor = "#334155", linewidth = 1.2, edgealpha = 0.5,
   linestyle = "dotted", linejoin = "round",
 })

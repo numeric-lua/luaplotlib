@@ -1075,6 +1075,12 @@ local function render_image(series, map_x, map_y, buf)
       local top = math.min(y0, y1)
       local color = colors.heat(series.values[row][col], series.vmin,
         series.vmax)
+      local cell_fill = color
+      local cell_hatch = series.hatches and series.hatches[row][col] or
+        series.hatch
+      if cell_hatch then
+        cell_fill = "url(#" .. hatch_id(cell_hatch, color) .. ")"
+      end
       local cell_metadata = ""
       if metadata ~= "" then
         cell_metadata = string.format(' data-row="%d" data-col="%d"', row, col)
@@ -1117,7 +1123,7 @@ local function render_image(series, map_x, map_y, buf)
       buf[#buf + 1] = string.format(
         '   <rect class="heatmap-cell" x="%s" y="%s" width="%s" height="%s" fill="%s"%s%s%s%s/>',
         util.fmt(left), util.fmt(top), util.fmt(math.abs(x1 - x0)),
-        util.fmt(math.abs(y1 - y0)), color, cell_metadata, cell_opacity,
+        util.fmt(math.abs(y1 - y0)), cell_fill, cell_metadata, cell_opacity,
         cell_edge_attr, radius_attr)
     end
   end
@@ -1589,9 +1595,11 @@ local function render_quiver(series, map_x, map_y, buf)
     local length = entry.length * scale
     local base_length = entry.length
     local ux, uy = entry.dx / base_length, entry.dy / base_length
+    local entry_pivot = QUIVER_PIVOT_FRACTIONS[
+      series.pivots and series.pivots[entry.index] or series.pivot] or 0
     local anchor_x, anchor_y = map_x(entry.x), map_y(entry.y)
-    local tail_x = anchor_x - ux * length * pivot
-    local tail_y = anchor_y - uy * length * pivot
+    local tail_x = anchor_x - ux * length * entry_pivot
+    local tail_y = anchor_y - uy * length * entry_pivot
     local tip_x = tail_x + ux * length
     local tip_y = tail_y + uy * length
     local entry_head = style.heads and style.heads[entry.index] or style.head
@@ -2075,6 +2083,13 @@ local function render_hist2d(series, map_x, map_y, buf)
     local y1 = map_y(cell.y1)
     local left = math.min(x0, x1)
     local top = math.min(y0, y1)
+    local cell_fill = colors.heat(cell.color_value or cell.value,
+      series.color_vmin or series.vmin, series.color_vmax or series.vmax)
+    local cell_hatch = series.hatches and
+      series.hatches[cell.row][cell.column] or series.hatch
+    if cell_hatch then
+      cell_fill = "url(#" .. hatch_id(cell_hatch, cell_fill) .. ")"
+    end
     local edge_color = series.edgecolors and
       series.edgecolors[cell.row][cell.column] or series.edgecolor
     local cell_edge_alpha = series.edgealphas and
@@ -2112,8 +2127,7 @@ local function render_hist2d(series, map_x, map_y, buf)
       util.fmt(cell.x0), util.fmt(cell.x1), util.fmt(cell.y0),
       util.fmt(cell.y1), util.fmt(left), util.fmt(top),
       util.fmt(math.abs(x1 - x0)), util.fmt(math.abs(y1 - y0)),
-      colors.heat(cell.color_value or cell.value,
-        series.color_vmin or series.vmin, series.color_vmax or series.vmax),
+      cell_fill,
       edge_color, util.fmt(cell_edge_width),
       cell_opacity, cell_edge_opacity, cell_join, cell_cap, cell_dash_attr,
       radius_attr)
@@ -3923,6 +3937,31 @@ local function hatch_defs(fig)
   end
   for _, series in ipairs(fig._series) do
     local style = series.style
+    if series.hatch or series.hatches then
+      local colors = require("luaplotlib.colors")
+      if series.kind == "image" then
+        for row = 1, series.rows do
+          for col = 1, series.cols do
+            local hatch = series.hatches and series.hatches[row][col] or
+              series.hatch
+            if hatch then
+              add(hatch, colors.heat(series.values[row][col], series.vmin,
+                series.vmax))
+            end
+          end
+        end
+      elseif series.kind == "hist2d" then
+        for _, cell in ipairs(series.cells) do
+          local hatch = series.hatches and
+            series.hatches[cell.row][cell.column] or series.hatch
+          if hatch then
+            add(hatch, colors.heat(cell.color_value or cell.value,
+              series.color_vmin or series.vmin,
+              series.color_vmax or series.vmax))
+          end
+        end
+      end
+    end
     if style and style.hatch then
       add(style.hatch, style.color)
       if series.bar_colors then
