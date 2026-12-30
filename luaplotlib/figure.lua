@@ -17,6 +17,8 @@ local PLOT_OPTIONS = {
   label = true,
   linewidth = true,
   linestyle = true,
+  linecap = true,
+  linejoin = true,
   marker = true,
   markers = true,
   markersize = true,
@@ -2245,6 +2247,14 @@ function Figure:plot(x, y, opts)
   if type(linestyle) ~= "string" or not LINESTYLES[linestyle] then
     fail("plot linestyle must be one of solid, dashed, dotted, or none")
   end
+  local linecap = opts.linecap or "butt"
+  if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
+    fail("plot linecap must be round, butt, or square")
+  end
+  local linejoin = opts.linejoin or "miter"
+  if linejoin ~= "miter" and linejoin ~= "round" and linejoin ~= "bevel" then
+    fail("plot linejoin must be miter, round, or bevel")
+  end
 
   local marker = checked_marker(opts.marker, "plot")
   local markersize = 4
@@ -2419,6 +2429,8 @@ function Figure:plot(x, y, opts)
   end
   style.linewidth = linewidth
   style.linestyle = linestyle
+  style.linecap = linecap
+  style.linejoin = linejoin
   style.marker = marker
   style.markers = markers
   style.markersize = markersize
@@ -15678,7 +15690,7 @@ end
 
 local REFERENCE_OPTIONS = {
   color = true, linewidth = true, linestyle = true, alpha = true, label = true,
-  capstyle = true,
+  capstyle = true, linecap = true, linejoin = true,
 }
 
 local function reference_style(figure, opts, name, extra_options)
@@ -15698,12 +15710,20 @@ local function reference_style(figure, opts, name, extra_options)
   if not LINESTYLES[style.linestyle] then
     fail(name .. " linestyle must be one of solid, dashed, dotted, or none")
   end
-  if opts.capstyle ~= nil then
-    if opts.capstyle ~= "round" and opts.capstyle ~= "butt" and
-        opts.capstyle ~= "square" then
+  local cap = opts.capstyle
+  if opts.linecap ~= nil then cap = opts.linecap end
+  if cap ~= nil then
+    if cap ~= "round" and cap ~= "butt" and cap ~= "square" then
       fail(name .. " capstyle must be round, butt, or square")
     end
-    style.capstyle = opts.capstyle
+    style.capstyle = cap
+  end
+  if opts.linejoin ~= nil then
+    if opts.linejoin ~= "miter" and opts.linejoin ~= "round" and
+        opts.linejoin ~= "bevel" then
+      fail(name .. " linejoin must be miter, round, or bevel")
+    end
+    style.linejoin = opts.linejoin
   end
   return style
 end
@@ -15733,7 +15753,7 @@ end
 
 local SPAN_OPTIONS = {
   color = true, alpha = true, label = true, hatch = true,
-  edgecolor = true, edgewidth = true, edgealpha = true,
+  edgecolor = true, edgewidth = true, linewidth = true, edgealpha = true,
   linealpha = true, linestyle = true, linejoin = true, linecap = true,
   corner = true,
 }
@@ -15755,6 +15775,9 @@ function Figure:axhspan(y1, y2, opts)
   local edgewidth = 1
   if opts.edgewidth ~= nil then
     edgewidth = util.check_number(opts.edgewidth, "axhspan edgewidth", 0)
+  end
+  if opts.linewidth ~= nil then
+    edgewidth = util.check_number(opts.linewidth, "axhspan linewidth", 0)
   end
   local edgealpha = 1
   if opts.edgealpha ~= nil then
@@ -15814,6 +15837,9 @@ function Figure:axvspan(x1, x2, opts)
   local edgewidth = 1
   if opts.edgewidth ~= nil then
     edgewidth = util.check_number(opts.edgewidth, "axvspan edgewidth", 0)
+  end
+  if opts.linewidth ~= nil then
+    edgewidth = util.check_number(opts.linewidth, "axvspan linewidth", 0)
   end
   local edgealpha = 1
   if opts.edgealpha ~= nil then

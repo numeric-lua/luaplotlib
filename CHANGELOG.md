@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:plot` accepts `linecap`/`linejoin`; reference lines accept
+  `linecap`/`linejoin` (with `linecap` as a `capstyle` alias); spans accept
+  `linewidth` as an `edgewidth` alias.
 - `fig:hist` value labels accept `valuecolors`, `valuesizes`,
   `valueweights`, `valueoffset`, and `valueoffsets`.
 - `fig:imshow`, `fig:hist2d`, and `fig:polar_heatmap` accept `linewidths`

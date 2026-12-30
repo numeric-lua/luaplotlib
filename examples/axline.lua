@@ -43,12 +43,12 @@ fig:axline(0, 0, 1, 1, {
   label = "y = x",
   color = "#d62728",
   linestyle = "dashed",
-  linewidth = 1.6,
+  linewidth = 1.6, linecap = "square", linejoin = "bevel",
 })
 fig:axline(0, 4, 1, 2, {
   label = "falling guide",
   color = "#2ca02c",
-  linestyle = "dotted",
+  linestyle = "dotted", linecap = "round", linejoin = "round",
 })
 fig:axhline(2, { label = "target", color = "#9467bd" })
 fig:axvline(2, { color = "#9467bd", label = "midpoint" })

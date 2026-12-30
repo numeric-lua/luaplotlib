@@ -62,13 +62,13 @@ fig:plot(x, signal, {
 })
 fig:axhspan(-0.18, 0.18, {
   color = "#fde68a", alpha = 0.35, hatch = ".", label = "neutral zone",
-  edgecolor = "#b45309", edgewidth = 2, edgealpha = 0.7,
+  edgecolor = "#b45309", linewidth = 2, edgealpha = 0.7,
   linealpha = 0.4, linecap = "square", corner = 6,
   linestyle = "dashed", linejoin = "round",
 })
 fig:axvspan(3.0, 3.6, {
   color = "#bbf7d0", alpha = 0.30, hatch = "|", label = "phase window",
-  edgecolor = "#047857", edgewidth = 2.5, edgealpha = 0.6,
+  edgecolor = "#047857", linewidth = 2.5, edgealpha = 0.6,
   linealpha = 0.5, linecap = "round", corner = 3,
   linestyle = "dotted", linejoin = "bevel",
 })
@@ -76,7 +76,7 @@ fig:axhline(0.75, {
   xmin = 0.06,
   xmax = 0.40,
   color = "#d62728",
-  linewidth = 1.6, capstyle = "round",
+  linewidth = 1.6, linecap = "round", linejoin = "bevel",
   label = "partial target",
 })
 fig:axvline(4.2, {
@@ -84,7 +84,7 @@ fig:axvline(4.2, {
   ymax = 0.82,
   color = "#9467bd",
   linewidth = 1.6,
-  linestyle = "dotted", capstyle = "square",
+  linestyle = "dotted", linecap = "square", linejoin = "round",
   label = "phase marker",
 })
 fig:title("luaplotlib: Cartesian controls")

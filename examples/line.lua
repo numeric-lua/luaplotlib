@@ -60,6 +60,7 @@ fig:plot(x, sin_x, {
   label = "sin(x)",
   color = "#1f77b4",
   linewidth = 2.5, linealpha = 0.55,
+  linecap = "round", linejoin = "bevel",
   markers = marker_shapes, markersizes = marker_sizes,
   markerangles = marker_angles,
   markerfillalphas = marker_fill_alphas,

@@ -76,6 +76,8 @@ Draw a connected line series.
 | `label` | string | no legend entry |
 | `linewidth` | number ≥ 0 | `2` |
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, `"none"` | `"solid"` |
+| `linecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
+| `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `marker` | marker name, `true`/`false`, or array of marker names | `false` |
 | `markersize` | number > 0 | `4` |
 | `markevery` | positive integer stride or table of 1-based point indices | draw every marker |
@@ -2050,7 +2052,8 @@ Formats x tick labels as calendar dates from Unix timestamps. `format` uses
 ### `fig:axhspan(y1, y2[, opts])` / `fig:axvspan(x1, x2[, opts])`
 
 Shade a horizontal or vertical data-coordinate band. Options: `color`,
-`alpha`, `label`, `hatch`, `edgecolor`, `edgewidth`, `edgealpha`, `linealpha`,
+`alpha`, `label`, `hatch`, `edgecolor`, `edgewidth`/`linewidth`, `edgealpha`,
+`linealpha`,
 `linestyle` (`solid`, `dashed`, or `dotted`), `linejoin` (`miter`, `round`, or
 `bevel`), `linecap` (`round`, `butt`, or `square`), and `corner` (corner
 radius). The span extends the reduced axis range and the resolved fill/hatch
@@ -2065,7 +2068,8 @@ both axes, `semilogx` sets x, and `semilogy` sets y.
 
 Draw a horizontal or vertical reference line in data coordinates. Options:
 `color`, `linewidth`, `linestyle` (`solid`, `dashed`, `dotted`, `none`),
-`capstyle` (`round`, `butt`, or `square`), `alpha`, and `label`. A horizontal line extends the y range; a vertical line
+`capstyle`/`linecap` (`round`, `butt`, or `square`), `linejoin` (`miter`,
+`round`, or `bevel`), `alpha`, and `label`. A horizontal line extends the y range; a vertical line
 extends the x range. `axhline` also accepts `xmin`/`xmax` and `axvline` accepts
 `ymin`/`ymax` as axes-fraction endpoints in `[0, 1]` (defaults `0` and `1`).
 The fractions only change the visible screen span; they do not change the data
@@ -2079,7 +2083,7 @@ with the data coordinate.
 
 Draw the infinite line through two distinct data points, clipped to the plot
 rectangle. Options are the same as `axhline`: `color`, `linewidth`,
-`linestyle`, `alpha`, and `label`. On logarithmic axes the line is straight in
+`linestyle`, `linecap`/`capstyle`, `linejoin`, `alpha`, and `label`. On logarithmic axes the line is straight in
 the transformed (screen) space. The two defining points participate in
 automatic ranging, but the clipped extensions do not.
 

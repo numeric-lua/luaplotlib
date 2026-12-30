@@ -1207,6 +1207,8 @@ local function render_reference(series, map_x, map_y, geom, buf)
     string.format(' stroke-opacity="%s"', util.fmt(style.alpha)) or ""
   local cap = style.capstyle ~= nil and
     string.format(' stroke-linecap="%s"', style.capstyle) or ""
+  local join = style.linejoin ~= nil and style.linejoin ~= "miter" and
+    string.format(' stroke-linejoin="%s"', style.linejoin) or ""
   local label = style.label and
     string.format(' data-label="%s"', attribute(style.label)) or ""
   if series.kind == "axhline" then
@@ -1219,9 +1221,9 @@ local function render_reference(series, map_x, map_y, geom, buf)
       '  <g class="series series-%s" data-xmin="%s" data-xmax="%s"%s>',
       series.kind, util.fmt(xmin), util.fmt(xmax), label)
     buf[#buf + 1] = string.format(
-      '   <line class="reference" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+      '   <line class="reference" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
       util.fmt(x1), util.fmt(y), util.fmt(x2), util.fmt(y),
-      style.color, util.fmt(style.linewidth), dash, opacity, cap)
+      style.color, util.fmt(style.linewidth), dash, opacity, cap, join)
   else
     local ymin = series.ymin or 0
     local ymax = series.ymax or 1
@@ -1232,9 +1234,9 @@ local function render_reference(series, map_x, map_y, geom, buf)
       '  <g class="series series-%s" data-ymin="%s" data-ymax="%s"%s>',
       series.kind, util.fmt(ymin), util.fmt(ymax), label)
     buf[#buf + 1] = string.format(
-      '   <line class="reference" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+      '   <line class="reference" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
       util.fmt(x), util.fmt(y1), util.fmt(x), util.fmt(y2),
-      style.color, util.fmt(style.linewidth), dash, opacity, cap)
+      style.color, util.fmt(style.linewidth), dash, opacity, cap, join)
   end
   buf[#buf + 1] = '  </g>'
 end
@@ -1301,10 +1303,12 @@ local function render_axline(series, map_x, map_y, geom, buf)
   if style.linestyle ~= "none" then
     local cap = style.capstyle ~= nil and
       string.format(' stroke-linecap="%s"', style.capstyle) or ""
+    local join = style.linejoin ~= nil and style.linejoin ~= "miter" and
+      string.format(' stroke-linejoin="%s"', style.linejoin) or ""
     buf[#buf + 1] = string.format(
-      '   <line class="reference axline" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
+      '   <line class="reference axline" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
       util.fmt(x0), util.fmt(y0), util.fmt(x1), util.fmt(y1), style.color,
-      util.fmt(style.linewidth), dash, opacity, cap)
+      util.fmt(style.linewidth), dash, opacity, cap, join)
   end
   buf[#buf + 1] = '  </g>'
 end

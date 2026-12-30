@@ -887,7 +887,9 @@ boxplot/violin accept `widths`/`heights` aliases; bar/barh accept
 `bottoms`/`lefts`, violin accepts `bandwidths`, pie accepts
 `labeldistances`/`pctdistances`, imshow/hist2d/polar heatmap accept
 `linewidths` matrices, bar/barh/polar_bar accept `valueoffsets`, and hist value
-labels accept `valuecolors`/`valuesizes`/`valueweights`/`valueoffsets`. Figure
+labels accept `valuecolors`/`valuesizes`/`valueweights`/`valueoffsets`, plot
+and reference lines accept `linecap`/`linejoin` (with reference `linecap` alias),
+and spans accept `linewidth` as an `edgewidth` alias. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

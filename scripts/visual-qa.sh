@@ -935,6 +935,8 @@ grep -q 'class="subplots-ylabel"[^>]*font-style="italic" fill-opacity="0.8"' "$S
 LINE=examples/output/line.svg
 grep -q 'data-markevery="true"' "$LINE" ||
   fail "$LINE should demonstrate markevery"
+grep -q 'class="line"[^>]*stroke-linecap="round" stroke-linejoin="bevel"' "$LINE" ||
+  fail "$LINE should style plot line caps and joins"
 grep -q 'data-marker-count="[0-9]*"' "$LINE" ||
   fail "$LINE is missing marker-count metadata"
 grep -q '<polygon class="marker"' "$LINE" ||
@@ -1769,6 +1771,8 @@ fill_hatched=$(grep -o 'class="fill-between"[^>]*fill="url(#hatch-' "$CONTROLS" 
   fail "$CONTROLS fill segments should use their hatch pattern"
 grep -q 'class="fill-between"[^>]*stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4" stroke-opacity="0.8" stroke-linejoin="round" stroke-linecap="square"' "$CONTROLS" ||
   fail "$CONTROLS should style its fill boundaries"
+grep -q 'class="reference"[^>]*stroke-linecap="round" stroke-linejoin="bevel"' "$CONTROLS" ||
+  fail "$CONTROLS should style reference line joins"
 span_hatched=$(grep -o 'class="span ax[hv]span"[^>]*fill="url(#hatch-' \
   "$CONTROLS" | wc -l | tr -d ' ')
 [ "$span_hatched" -eq 2 ] ||
