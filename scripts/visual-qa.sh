@@ -42,6 +42,8 @@ grep -q 'class="polar-heatmap-cell"[^>]*stroke-width="0.4"' "$POLAR_HEATMAP" ||
   fail "$POLAR_HEATMAP should vary per-cell outline width"
 grep -q 'class="polar-heatmap-cell"[^>]*stroke="#1e293b" stroke-width="0.4" stroke-opacity="0.3"' "$POLAR_HEATMAP" ||
   fail "$POLAR_HEATMAP should vary per-cell outline color and alpha"
+grep -q 'class="polar-heatmap-cell"[^>]*stroke-dasharray="2 3"' "$POLAR_HEATMAP" ||
+  fail "$POLAR_HEATMAP should vary per-cell line styles"
 
 for svg in "${POLAR_SVGS[@]}"; do
   [ -s "$svg" ] || fail "missing example output: $svg"
@@ -1480,6 +1482,8 @@ grep -q 'class="heatmap-cell"[^>]*stroke="#0f172a"' "$IMSHOW" ||
   fail "$IMSHOW should vary per-cell outline color"
 grep -q 'class="heatmap-cell"[^>]*rx="2"' "$IMSHOW" ||
   fail "$IMSHOW should round heatmap cells"
+grep -q 'class="heatmap-cell"[^>]*stroke-dasharray="2 3"' "$IMSHOW" ||
+  fail "$IMSHOW should vary per-cell line styles"
 grep -q 'class="colorbar-title-background"[^>]*stroke-linecap="square"' "$IMSHOW" ||
   fail "$IMSHOW should cap its colorbar title background"
 grep -q 'class="colorbar-label-background"[^>]*stroke-linecap="round"' "$IMSHOW" ||

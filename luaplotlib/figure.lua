@@ -350,6 +350,7 @@ local POLAR_HEATMAP_OPTIONS = {
   edgealpha = true,
   edgealphas = true,
   linestyle = true,
+  linestyles = true,
   linejoin = true,
   label = true,
   colorbar = true,
@@ -1136,6 +1137,7 @@ local IMAGE_OPTIONS = {
   corners = true,
   edgealphas = true,
   linestyle = true,
+  linestyles = true,
   linejoin = true,
 }
 
@@ -5009,6 +5011,27 @@ function Figure:polar_heatmap(values, opts)
       end
     end
   end
+  local linestyles_grid
+  if opts.linestyles ~= nil then
+    if type(opts.linestyles) ~= "table" or #opts.linestyles ~= rows then
+      fail("polar heatmap linestyles must match the value matrix shape")
+    end
+    linestyles_grid = {}
+    for row = 1, rows do
+      local style_row = opts.linestyles[row]
+      if type(style_row) ~= "table" or #style_row ~= cols then
+        fail("polar heatmap linestyles must match the value matrix shape")
+      end
+      linestyles_grid[row] = {}
+      for col = 1, cols do
+        local value = style_row[col]
+        if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+          fail("polar heatmap linestyles must be solid, dashed, or dotted")
+        end
+        linestyles_grid[row][col] = value
+      end
+    end
+  end
   local colorbar = false
   if opts.colorbar ~= nil then
     util.check_boolean(opts.colorbar, "polar heatmap colorbar")
@@ -5096,6 +5119,7 @@ function Figure:polar_heatmap(values, opts)
     linewidths = linewidths_grid,
     edgecolors = edgecolors_grid,
     edgealphas = edgealphas_grid,
+    linestyles = linestyles_grid,
     edgecolor = edgecolor,
     linewidth = linewidth,
     edgealpha = edgealpha,
@@ -11673,12 +11697,33 @@ function Figure:imshow(values, opts)
       end
     end
   end
+  local linestyles_grid
+  if opts.linestyles ~= nil then
+    if type(opts.linestyles) ~= "table" or #opts.linestyles ~= rows then
+      fail("imshow linestyles must match the value matrix shape")
+    end
+    linestyles_grid = {}
+    for r = 1, rows do
+      local style_row = opts.linestyles[r]
+      if type(style_row) ~= "table" or #style_row ~= cols then
+        fail("imshow linestyles must match the value matrix shape")
+      end
+      linestyles_grid[r] = {}
+      for c = 1, cols do
+        local value = style_row[c]
+        if value ~= "solid" and value ~= "dashed" and value ~= "dotted" then
+          fail("imshow linestyles must be solid, dashed, or dotted")
+        end
+        linestyles_grid[r][c] = value
+      end
+    end
+  end
   self._colorbar = colorbar
   self._series[#self._series + 1] = {
     kind = "image", values = matrix, rows = rows, cols = cols, alphas = alphas,
     linewidths = linewidths_grid,
     edgecolors = edgecolors_grid, edgealphas = edgealphas_grid,
-    corner = corner, corners = corners_grid,
+    corner = corner, corners = corners_grid, linestyles = linestyles_grid,
     vmin = minimum, vmax = maximum, extent = extent, origin = origin,
     colorbar_label = colorbar_label,
     colorbar_ticks = colorbar_ticks,

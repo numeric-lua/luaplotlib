@@ -23,13 +23,14 @@ local plt = require("luaplotlib")
 
 local rows, cols = 18, 26
 local matrix, alpha_matrix, width_grid, edge_color_grid = {}, {}, {}, {}
-local corner_grid = {}
+local corner_grid, linestyle_grid = {}, {}
 for row = 1, rows do
   matrix[row] = {}
   alpha_matrix[row] = {}
   width_grid[row] = {}
   edge_color_grid[row] = {}
   corner_grid[row] = {}
+  linestyle_grid[row] = {}
   for col = 1, cols do
     local x = (col - 1) / (cols - 1)
     local y = (row - 1) / (rows - 1)
@@ -38,6 +39,7 @@ for row = 1, rows do
     width_grid[row][col] = ((row + col) % 3 == 0) and 0.6 or 1.2
     edge_color_grid[row][col] = ((row + col) % 2 == 0) and "#334155" or "#0f172a"
     corner_grid[row][col] = ((row + col) % 3 == 0) and 2 or 5
+    linestyle_grid[row][col] = ((row + col) % 3 == 0) and "solid" or "dotted"
   end
 end
 
@@ -49,7 +51,7 @@ fig:imshow(matrix, {
   colorbar_tick_values = { 0, 0.25, 0.5, 0.75, 1 },
   alpha = 0.8, alphas = alpha_matrix, linewidths = width_grid,
   edgecolors = edge_color_grid, edgealphas = alpha_matrix,
-  corners = corner_grid,
+  corners = corner_grid, linestyles = linestyle_grid,
   edgecolor = "#334155", linewidth = 1.2, edgealpha = 0.5,
   linestyle = "dotted", linejoin = "round",
 })

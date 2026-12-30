@@ -1464,6 +1464,12 @@ elseif series.kind == "hexbin" then
           copy.corners[row] = copy_array(series.corners[row])
         end
       end
+      if series.linestyles ~= nil then
+        copy.linestyles = {}
+        for row = 1, series.rows do
+          copy.linestyles[row] = copy_array(series.linestyles[row])
+        end
+      end
       copy.vmin = series.vmin
       copy.vmax = series.vmax
       copy.origin = series.origin or "upper"

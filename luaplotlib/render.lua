@@ -1081,6 +1081,17 @@ local function render_image(series, map_x, map_y, buf)
       end
       local edge_color = series.edgecolors and
         series.edgecolors[row][col] or style.edgecolor
+      local cell_dash_attr = cell_dash
+      if series.linestyles ~= nil then
+        local cell_style = series.linestyles[row][col]
+        if cell_style == "dashed" then
+          cell_dash_attr = ' stroke-dasharray="6 4"'
+        elseif cell_style == "dotted" then
+          cell_dash_attr = ' stroke-dasharray="2 3"'
+        else
+          cell_dash_attr = ""
+        end
+      end
       local cell_edge_attr = ""
       if edge_color ~= nil then
         local cell_edge_alpha = series.edgealphas and
@@ -1091,7 +1102,7 @@ local function render_image(series, map_x, map_y, buf)
           series.linewidths[row][col] or style.linewidth or 1
         cell_edge_attr = string.format(
           ' stroke="%s" stroke-width="%s"%s%s%s', edge_color,
-          util.fmt(cell_edge_width), edge_opacity, cell_dash, cell_join)
+          util.fmt(cell_edge_width), edge_opacity, cell_dash_attr, cell_join)
       end
       local cell_corner = series.corners and
         series.corners[row][col] or series.corner or 0

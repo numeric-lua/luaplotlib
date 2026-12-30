@@ -139,6 +139,7 @@ function Axes3D:plot(x, y, z, opts)
   end
   local alphas
   local alpha = opts.alpha or 1
+  if opts.alphas ~= nil then alpha = opts.alphas end
   if type(alpha) == "table" then
     if #alpha ~= #xv then
       error("plot3 alpha must have one entry per point")
@@ -506,6 +507,7 @@ function Axes3D:scatter(x, y, z, opts)
   end
   local alphas
   local alpha = opts.alpha or 1
+  if opts.alphas ~= nil then alpha = opts.alphas end
   if type(alpha) == "table" then
     if #alpha ~= #xv then
       error("scatter3 alpha must have one entry per point")
@@ -532,6 +534,7 @@ function Axes3D:scatter(x, y, z, opts)
   end
   local edgewidths
   local edgewidth = opts.edgewidth or 1
+  if opts.edgewidths ~= nil then edgewidth = opts.edgewidths end
   if type(edgewidth) == "table" then
     if #edgewidth ~= #xv then
       error("scatter3 edgewidth must have one entry per point")

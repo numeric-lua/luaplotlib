@@ -1613,9 +1613,20 @@ local function render_heatmap(heatmap, figure, cfg, geom, buf)
         string.format(' stroke-opacity="%s"', util.fmt(edge_alpha)) or ""
       local cell_width = heatmap.linewidths and
         heatmap.linewidths[row][col] or heatmap.linewidth or 0.35
+      local cell_dash = dash
+      if heatmap.linestyles ~= nil then
+        local cell_style = heatmap.linestyles[row][col]
+        if cell_style == "dashed" then
+          cell_dash = ' stroke-dasharray="6 4"'
+        elseif cell_style == "dotted" then
+          cell_dash = ' stroke-dasharray="2 3"'
+        else
+          cell_dash = ""
+        end
+      end
       local cell_stroke = string.format(
         ' stroke="%s" stroke-width="%s"%s%s%s', edge_color,
-        util.fmt(cell_width), edge_opacity, dash, join)
+        util.fmt(cell_width), edge_opacity, cell_dash, join)
       local shape
       if full_turn then
         if inner_radius <= 0.0005 then
@@ -4721,6 +4732,8 @@ function M.to_scene(figure)
         copy_matrix(heatmap.edgecolors) or nil,
       edgealphas = heatmap.edgealphas and
         copy_matrix(heatmap.edgealphas) or nil,
+      linestyles = heatmap.linestyles and
+        copy_matrix(heatmap.linestyles) or nil,
       edgecolor = heatmap.edgecolor,
       linewidth = heatmap.linewidth or 0.35,
       edgealpha = heatmap.edgealpha or heatmap.alpha,

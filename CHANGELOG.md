@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `figure3d:plot` and `figure3d:scatter` accept `alphas`;
+  `figure3d:scatter` accepts `edgewidths`; `fig:imshow` and
+  `fig:polar_heatmap` accept `linestyles` matrices.
 - `fig:imshow` accepts `corner`/`corners`; `fig:hist2d` accepts
   `corner`/`corners`/`linestyles` matrices.
 - `fig:imshow`, `fig:hist2d`, and `fig:polar_heatmap` accept per-cell

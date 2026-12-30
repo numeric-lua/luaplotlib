@@ -428,6 +428,7 @@ the grid. Cells use the same viridis-like palette as Cartesian heatmaps.
 | `linewidth` | number ≥ 0 | `0.35` |
 | `edgealpha` | number in [0, 1] | `alpha` |
 | `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `linestyles` | matrix matching `values` shape of line styles | `linestyle` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `label` | string | no legend entry |
 | `colorbar` | boolean | `false` |
@@ -1576,6 +1577,7 @@ the color range; `colorbar` defaults to true. Values must be finite.
 | `linewidth` | number ≥ 0 | `1` |
 | `edgealpha` | number in [0, 1] | `1` |
 | `linestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
+| `linestyles` | matrix matching `values` shape of line styles | `linestyle` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `corner` | number ≥ 0, cell corner radius | `0` |
 | `corners` | matrix matching `values` shape, radii ≥ 0 | `corner` |
@@ -3049,15 +3051,16 @@ limits; larger values zoom out. `opts.box_aspect` is a three-element table of
 positive x/y/z scale factors. `opts.nticks` (2–10, default `5`) controls the
 tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `plot` accepts `linewidth`/`linestyle`/`linecap`/`linejoin` plus per-point `colors`, `linewidths`,
-`linestyles`, `linecaps`, `linejoins`, `linealpha`, `linealphas`, `alpha`, `marker`, `markers`, `markersize`, `markersizes`, `sizes`,
+`linestyles`, `linecaps`, `linejoins`, `linealpha`, `linealphas`, `alpha`,
+`alphas`, `marker`, `markers`, `markersize`, `markersizes`, `sizes`,
 `markerfacecolor`, `markerfacecolors`, `markerfillalpha`, `markerfillalphas`,
 `markeralpha`, `markeralphas`, `markeredgecolor`, `markeredgecolors`,
 `markeredgewidths`, `markeredgealpha`, `markeredgealphas`,
 `markeredgejoin`, `markeredgejoins`, `markeredgecap`, `markeredgecaps`,
 `markeredgelinestyle`,
 `markeredgelinestyles`, `markerangle`, and `markerangles`;
-`scatter` accepts `markersize`, `markersizes`, `marker`, `colors`, `markerfacecolor`, `markerfacecolors`, `sizes`, `markers`, `alpha`, `markerfillalpha`, `markerfillalphas`,
-`edgecolor`, `edgecolors`, `edgewidth`, `edgealpha`, `edgealphas`,
+`scatter` accepts `markersize`, `markersizes`, `marker`, `colors`, `markerfacecolor`, `markerfacecolors`, `sizes`, `markers`, `alpha`, `alphas`, `markerfillalpha`, `markerfillalphas`,
+`edgecolor`, `edgecolors`, `edgewidth`, `edgewidths`, `edgealpha`, `edgealphas`,
 `edgejoin`, `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`,
 `edgelinestyles`, `fillalpha`,
 `fillalphas`, `markerangle`, and `markerangles`, and
