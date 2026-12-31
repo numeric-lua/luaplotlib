@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:stem` and `fig:ecdf` accept `markerhatch`/`markerhatches`;
+  `fig:stem` accepts `capstyles`.
 - `fig:plot` and `fig:errorbar` (and polar siblings) accept
   `markerhatch`/`markerhatches`; `figure3d:scatter` accepts `hatches`.
 - `fig:scatter` and `fig:polar_scatter` accept `hatch`/`hatches`;

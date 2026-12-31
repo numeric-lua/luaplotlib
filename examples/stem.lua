@@ -70,6 +70,8 @@ fig:stem(x, y, {
     "dotted", "dashed", "dotted", "dashed", "dotted",
   },
   capstyle = "round",
+  capstyles = { "round", "square", "butt", "round", "square", "butt", "round", "square", "butt", "round" },
+  markerhatch = "/",
   linewidths = { 1, 1.4, 1.8, 2.2, 2.6, 2.2, 1.8, 1.4, 1, 0.8 },
   linestyles = {
     "solid", "dashed", "dotted", "solid", "dashed",

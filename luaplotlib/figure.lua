@@ -720,6 +720,8 @@ local ECDF_OPTIONS = {
   markeredgewidths = true,
   markerangle = true,
   markerangles = true,
+  markerhatch = true,
+  markerhatches = true,
   markeredgejoin = true,
   markeredgejoins = true,
   markeredgecap = true,
@@ -739,6 +741,7 @@ local STEM_OPTIONS = {
   linewidths = true,
   linestyle = true,
   capstyle = true,
+  capstyles = true,
   marker = true,
   markersize = true,
   markersizes = true,
@@ -760,6 +763,8 @@ local STEM_OPTIONS = {
   markerfillalphas = true,
   markerangle = true,
   markerangles = true,
+  markerhatch = true,
+  markerhatches = true,
   colors = true,
   linestyles = true,
   markers = true,
@@ -6543,6 +6548,25 @@ function Figure:ecdf(values, opts)
     ys[i] = complementary and (count - i + 1) / count or i / count
   end
   local style = checked_style(self, opts, "ecdf")
+  if opts.markerhatch ~= nil then
+    if type(opts.markerhatch) ~= "string" or not HATCH_TYPES[opts.markerhatch] then
+      fail("ecdf markerhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    style.markerhatch = opts.markerhatch
+  end
+  if opts.markerhatches ~= nil then
+    if type(opts.markerhatches) ~= "table" or #opts.markerhatches ~= count then
+      fail("ecdf markerhatches must match the number of points")
+    end
+    style.markerhatches = {}
+    for index = 1, count do
+      local value = opts.markerhatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("ecdf markerhatches must be /, \\, |, -, +, x, ., or o")
+      end
+      style.markerhatches[index] = value
+    end
+  end
   style.linewidth = opts.linewidth or 2
   if opts.linecap ~= nil then
     if opts.linecap ~= "round" and opts.linecap ~= "butt" and
@@ -9833,6 +9857,20 @@ function Figure:stem(x, y, opts)
     end
     capstyle = opts.capstyle
   end
+  local capstyles
+  if opts.capstyles ~= nil then
+    if type(opts.capstyles) ~= "table" or #opts.capstyles ~= #xv then
+      fail("stem capstyles must match the number of points")
+    end
+    capstyles = {}
+    for index = 1, #xv do
+      local value = opts.capstyles[index]
+      if value ~= "round" and value ~= "butt" and value ~= "square" then
+        fail("stem capstyles must be round, butt, or square")
+      end
+      capstyles[index] = value
+    end
+  end
   local markerfillalpha
   if opts.markerfillalpha ~= nil then
     markerfillalpha = util.check_alpha(opts.markerfillalpha,
@@ -9894,6 +9932,25 @@ function Figure:stem(x, y, opts)
       "stem baselinealpha")
   end
   local style = checked_style(self, style_opts, "stem")
+  if opts.markerhatch ~= nil then
+    if type(opts.markerhatch) ~= "string" or not HATCH_TYPES[opts.markerhatch] then
+      fail("stem markerhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    style.markerhatch = opts.markerhatch
+  end
+  if opts.markerhatches ~= nil then
+    if type(opts.markerhatches) ~= "table" or #opts.markerhatches ~= #xv then
+      fail("stem markerhatches must match the number of points")
+    end
+    style.markerhatches = {}
+    for index = 1, #xv do
+      local value = opts.markerhatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("stem markerhatches must be /, \\, |, -, +, x, ., or o")
+      end
+      style.markerhatches[index] = value
+    end
+  end
   if opts.linealpha ~= nil then
     style.linealpha = util.check_alpha(opts.linealpha, "stem linealpha")
   end
@@ -9914,6 +9971,7 @@ function Figure:stem(x, y, opts)
   style.markeredgecaps = markeredgecaps
   style.markeredgelinestyles = markeredgelinestyles
   style.capstyle = capstyle
+  style.capstyles = capstyles
   style.markerfillalpha = markerfillalpha
   style.markerfillalphas = markerfillalphas
   style.markerangle = markerangle

@@ -60,6 +60,7 @@ fig:ecdf(values, {
   markeredgewidth = ecdf_widths, markerangles = ecdf_angles,
   markeredgealpha = 0.8, markeredgealphas = ecdf_edge_alphas,
   markerfillalpha = 0.85, markerfillalphas = ecdf_fill_alphas,
+  markerhatch = ".",
 })
 fig:title("Complementary empirical CDF")
 fig:xlabel("x")

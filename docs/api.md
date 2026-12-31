@@ -1370,6 +1370,8 @@ scenes export `ecdf` and `complementary` on the step series.
 | `markeredgecaps` | per-point outline caps | `markeredgecap` |
 | `markeredgelinestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `markeredgelinestyles` | per-point outline styles | `markeredgelinestyle` |
+| `markerhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `markerhatches` | one marker hatch pattern per point | `markerhatch` |
 | `linealpha` | number in [0, 1] | `alpha` |
 | `linecap` | `"round"`, `"butt"`, or `"square"` | `"round"` |
 | `linejoin` | `"miter"`, `"round"`, or `"bevel"` | `"round"` |
@@ -1471,6 +1473,7 @@ Stem plot with vertical lines and markers at each point.
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `linestyles` | per-point line styles | `linestyle` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
+| `capstyles` | one line cap style per point | `capstyle` |
 | `linewidth` | number ≥ 0 or one value per point | `1.5` |
 | `linewidths` | one line width per point | `linewidth` |
 | `color` | color string | next palette color |

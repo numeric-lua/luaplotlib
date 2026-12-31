@@ -1702,10 +1702,12 @@ grep -q 'class="marker"[^>]*stroke-linecap="round"' "$ECDF" ||
   fail "$ECDF should cap marker outlines"
 grep -q 'class="marker"[^>]*stroke-dasharray="6 4"' "$ECDF" ||
   fail "$ECDF should dash marker outlines"
-grep -q 'class="marker"[^>]*fill="#ffffff"' "$ECDF" ||
+grep -q 'class="marker"[^>]*fill="url(#hatch-2e-ffffff)"' "$ECDF" ||
   fail "$ECDF markers should use a white face"
-grep -q 'class="marker"[^>]*fill="#fef3c7"' "$ECDF" ||
+grep -q 'class="marker"[^>]*fill="url(#hatch-2e-fef3c7)"' "$ECDF" ||
   fail "$ECDF markers should vary face colors"
+grep -q '<pattern id="hatch-2e-fef3c7"' "$ECDF" ||
+  fail "$ECDF should hatch marker faces"
 grep -q 'class="marker"[^>]*stroke="#991b1b" stroke-width="2"' "$ECDF" ||
   fail "$ECDF markers should use a styled outline"
 grep -q 'class="marker"[^>]*stroke-opacity="0.5"' "$ECDF" ||
@@ -1880,6 +1882,8 @@ stem_fills=$(grep -o 'class="stem-marker"[^>]*fill="[^"]*"' "$STEM" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$stem_fills" -ge 2 ] ||
   fail "$STEM should vary marker face colors"
+grep -q 'class="stem-marker"[^>]*fill="url(#hatch' "$STEM" ||
+  fail "$STEM should hatch marker faces"
 grep -q 'stroke-dasharray="6 4"' "$STEM" ||
   fail "$STEM should use the dashed stem style"
 grep -q 'class="stem-marker"[^>]*stroke-opacity="0.4"' "$STEM" ||
@@ -1906,7 +1910,7 @@ stem_edges=$(grep -o 'class="stem-marker"[^>]*stroke="#[0-9a-f]*"' "$STEM" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$stem_edges" -ge 2 ] ||
   fail "$STEM should vary stem marker edge colors"
-grep -q '<polygon class="stem-marker"[^>]*fill="#ffffff"[^>]*stroke="#8c564b"' \
+grep -q '<polygon class="stem-marker"[^>]*fill="url(#hatch-2f-ffffff)"[^>]*stroke="#8c564b"' \
   "$STEM" || fail "$STEM should style its diamond markers"
 
 # Horizontal stems grow along x and expose their orientation.

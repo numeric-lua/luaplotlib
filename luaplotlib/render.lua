@@ -3250,8 +3250,10 @@ local function render_stem(series, map_x, map_y, geom, buf)
       else
         x1, y1, x2, y2 = position, baseline, position, value
       end
-      local line_cap = style.capstyle ~= nil and
-        string.format(' stroke-linecap="%s"', style.capstyle) or ""
+      local stem_cap = style.capstyles and style.capstyles[i] or
+        style.capstyle
+      local line_cap = stem_cap ~= nil and
+        string.format(' stroke-linecap="%s"', stem_cap) or ""
       buf[#buf + 1] = string.format(
         '   <line class="stem-line" x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"%s%s%s/>',
         util.fmt(x1), util.fmt(y1), util.fmt(x2), util.fmt(y2), color,
@@ -3264,6 +3266,11 @@ local function render_stem(series, map_x, map_y, geom, buf)
         style.markersize or 4
       local point_fill = style.markerfacecolors and
         style.markerfacecolors[i] or style.markerfacecolor or color
+      local marker_hatch = style.markerhatches and
+        style.markerhatches[i] or style.markerhatch
+      if marker_hatch then
+        point_fill = "url(#" .. hatch_id(marker_hatch, point_fill) .. ")"
+      end
       local fill_alpha = style.markerfillalphas and
         style.markerfillalphas[i] or style.markerfillalpha or alpha
       local edge_alpha = style.markeredgealphas and
@@ -3990,7 +3997,8 @@ local function hatch_defs(fig)
       end
     end
     if style and (style.markerhatch or style.markerhatches) and
-        (series.kind == "line" or series.kind == "errorbar") then
+        (series.kind == "line" or series.kind == "errorbar" or
+          series.kind == "stem" or series.kind == "step") then
       for index = 1, #series.x do
         local hatch = style.markerhatches and style.markerhatches[index] or
           style.markerhatch

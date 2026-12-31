@@ -446,6 +446,7 @@ local test_files = {
   "test_polar_bar_and_quiver_head_hatches.lua",
   "test_scatter_hatches.lua",
   "test_marker_hatches_and_scatter3_hatches.lua",
+  "test_stem_ecdf_marker_hatches.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",
