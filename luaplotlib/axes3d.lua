@@ -422,21 +422,25 @@ function Axes3D:plot(x, y, z, opts)
       markeredgelinestyles[index] = value
     end
   end
+  local markerhatch_arg = opts.markerhatch
+  if markerhatch_arg == nil then markerhatch_arg = opts.hatch end
   local markerhatch
-  if opts.markerhatch ~= nil then
-    if type(opts.markerhatch) ~= "string" or not HATCH_PATTERNS[opts.markerhatch] then
+  if markerhatch_arg ~= nil then
+    if type(markerhatch_arg) ~= "string" or not HATCH_PATTERNS[markerhatch_arg] then
       error("plot3 markerhatch must be /, \\, |, -, +, x, ., or o")
     end
-    markerhatch = opts.markerhatch
+    markerhatch = markerhatch_arg
   end
+  local markerhatches_arg = opts.markerhatches
+  if markerhatches_arg == nil then markerhatches_arg = opts.hatches end
   local markerhatches
-  if opts.markerhatches ~= nil then
-    if #opts.markerhatches ~= #xv then
+  if markerhatches_arg ~= nil then
+    if #markerhatches_arg ~= #xv then
       error("plot3 markerhatches must have one entry per point")
     end
     markerhatches = {}
     for index = 1, #xv do
-      local value = opts.markerhatches[index]
+      local value = markerhatches_arg[index]
       if type(value) ~= "string" or not HATCH_PATTERNS[value] then
         error("plot3 markerhatches must be /, \\, |, -, +, x, ., or o")
       end

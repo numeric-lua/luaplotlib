@@ -23,6 +23,11 @@ test("plot3 and pie shadow accept hatching options", function()
   assert_error("must be /", function()
     plt.figure3d():plot({1,2},{1,2},{1,2},{ marker = "circle", markerhatch = "?" })
   end)
+  local alias = plt.figure3d({ width = 480, height = 360 })
+  alias:plot({ 1, 2 }, { 1, 2 }, { 1, 2 }, {
+    marker = "circle", hatches = { "o", "x" },
+  })
+  assert_match(alias:to_svg(), 'class="line3d%-marker"[^>]*fill="url%(#hatch3d%-6f%-')
 
   local pie = plt.figure()
   pie:pie({ 1, 2 }, { shadow = true, shadow_hatch = "." })

@@ -3098,7 +3098,7 @@ tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `markeredgejoin`, `markeredgejoins`, `markeredgecap`, `markeredgecaps`,
 `markeredgelinestyle`,
 `markeredgelinestyles`, `markerangle`, `markerangles`, `markerhatch`, and
-`markerhatches`;
+`markerhatches` (`hatch`/`hatches` are aliases for marker hatching);
 `scatter` accepts `markersize`, `markersizes`, `marker`, `colors`, `markerfacecolor`, `markerfacecolors`, `sizes`, `markers`, `alpha`, `alphas`, `markerfillalpha`, `markerfillalphas`,
 `edgecolor`, `edgecolors`, `edgewidth`, `edgewidths`, `edgealpha`, `edgealphas`, `hatch`, `hatches`,
 `edgejoin`, `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`,

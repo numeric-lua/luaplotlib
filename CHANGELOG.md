@@ -1,6 +1,7 @@
 ## Unreleased
 
-- `figure3d:plot` accepts `markerhatch`/`markerhatches`; `fig:pie` accepts
+- `figure3d:plot` accepts `markerhatch`/`markerhatches` (with
+  `hatch`/`hatches` aliases); `fig:pie` accepts
   `shadow_hatch`/`shadow_hatches`.
 - `fig:stem` and `fig:ecdf` accept `markerhatch`/`markerhatches`;
   `fig:stem` accepts `capstyles`.
