@@ -26,6 +26,8 @@ fig:bar({ 1, 2, 3, 4 }, { 3.2, 4.6, 2.8, 5.1 }, {
   bottoms = { 0.5, 1.2, 0.2, 0.9 },
   show_values = true,
   valueoffsets = { 2, 6, 4, 8 },
+  valuesizes = { 9, 12, 10, 14 },
+  valueweights = { "normal", "bold", "normal", "bold" },
   align = "edge",
   color = "#2f6f9f",
   edgecolor = "#12354d",

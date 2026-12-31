@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:bar`, `fig:barh`, and `fig:polar_bar` accept
+  `valuesizes`/`valueweights`.
 - `figure3d:plot` accepts `markerhatch`/`markerhatches` (with
   `hatch`/`hatches` aliases); `fig:pie` accepts
   `shadow_hatch`/`shadow_hatches`.

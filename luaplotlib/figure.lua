@@ -149,8 +149,11 @@ local POLAR_BAR_OPTIONS = {
   show_values = true,
   valuecolor = true,
   valuecolors = true,
+  valuecolors = true,
   valuesize = true,
+  valuesizes = true,
   valueweight = true,
+  valueweights = true,
   valueformat = true,
   valuealpha = true,
   valueoffset = true,
@@ -598,8 +601,11 @@ local BAR_OPTIONS = {
   bar_colors = true,
   show_values = true,
   valuecolor = true,
+  valuecolors = true,
   valuesize = true,
+  valuesizes = true,
   valueweight = true,
+  valueweights = true,
   valueoffset = true,
   valueoffsets = true,
   valueformat = true,
@@ -1074,8 +1080,11 @@ local BARH_OPTIONS = {
   bar_colors = true,
   show_values = true,
   valuecolor = true,
+  valuecolors = true,
   valuesize = true,
+  valuesizes = true,
   valueweight = true,
+  valueweights = true,
   valueoffset = true,
   valueoffsets = true,
   valueformat = true,
@@ -3874,6 +3883,33 @@ function Figure:polar_bar(theta, r, opts)
     end
     valueweight = opts.valueweight
   end
+  local valuesizes
+  if opts.valuesizes ~= nil then
+    if type(opts.valuesizes) ~= "table" or #opts.valuesizes ~= #tv then
+      fail("polar bar valuesizes must match the number of bars")
+    end
+    valuesizes = {}
+    for index = 1, #tv do
+      valuesizes[index] = util.check_number(opts.valuesizes[index],
+        "polar bar valuesizes[" .. index .. "]", 0.1)
+    end
+    valuesize = valuesizes[1]
+  end
+  local valueweights
+  if opts.valueweights ~= nil then
+    if type(opts.valueweights) ~= "table" or #opts.valueweights ~= #tv then
+      fail("polar bar valueweights must match the number of bars")
+    end
+    valueweights = {}
+    for index = 1, #tv do
+      local weight = opts.valueweights[index]
+      if weight ~= "normal" and weight ~= "bold" then
+        fail("polar bar valueweights must be 'normal' or 'bold'")
+      end
+      valueweights[index] = weight
+    end
+    valueweight = valueweights[1]
+  end
   local valueformat = opts.valueformat
   if valueformat ~= nil then
     if type(valueformat) ~= "string" and type(valueformat) ~= "function" then
@@ -4057,6 +4093,7 @@ function Figure:polar_bar(theta, r, opts)
     valuealpha = valuealpha,
     valueoffset = valueoffset,
       valueoffsets = valueoffsets,
+    valuesizes = valuesizes, valueweights = valueweights,
     valuerotation = valuerotation,
     valuebackgroundcolor = valuebackgroundcolor,
     valuebackgroundalpha = valuebackgroundalpha,
@@ -8599,6 +8636,33 @@ function Figure:bar(labels_or_x, values, opts, ...)
     end
     valueoffset = valueoffsets[1]
   end
+  local valuesizes
+  if opts.valuesizes ~= nil then
+    if type(opts.valuesizes) ~= "table" or #opts.valuesizes ~= #xv then
+      fail("bar valuesizes must match the number of bars")
+    end
+    valuesizes = {}
+    for index = 1, #xv do
+      valuesizes[index] = util.check_number(opts.valuesizes[index],
+        "bar valuesizes[" .. index .. "]", 0.1)
+    end
+    valuesize = valuesizes[1]
+  end
+  local valueweights
+  if opts.valueweights ~= nil then
+    if type(opts.valueweights) ~= "table" or #opts.valueweights ~= #xv then
+      fail("bar valueweights must match the number of bars")
+    end
+    valueweights = {}
+    for index = 1, #xv do
+      local weight = opts.valueweights[index]
+      if weight ~= "normal" and weight ~= "bold" then
+        fail("bar valueweights must be 'normal' or 'bold'")
+      end
+      valueweights[index] = weight
+    end
+    valueweight = valueweights[1]
+  end
   local valueformat = opts.valueformat
   if valueformat ~= nil then
     if type(valueformat) ~= "string" and type(valueformat) ~= "function" then
@@ -9007,6 +9071,7 @@ function Figure:bar(labels_or_x, values, opts, ...)
       valuecolor = valuecolor, valuesize = valuesize,
       valueweight = valueweight, valueoffset = valueoffset,
       valueoffsets = valueoffsets,
+      valuesizes = valuesizes, valueweights = valueweights,
       valueformat = valueformat,
       valuerotation = valuerotation,
       valuebackgroundcolor = valuebackgroundcolor,
@@ -11404,6 +11469,33 @@ function Figure:barh(labels_or_y, values, opts)
     end
     valueoffset = valueoffsets[1]
   end
+  local valuesizes
+  if opts.valuesizes ~= nil then
+    if type(opts.valuesizes) ~= "table" or #opts.valuesizes ~= #values_v then
+      fail("barh valuesizes must match the number of bars")
+    end
+    valuesizes = {}
+    for index = 1, #values_v do
+      valuesizes[index] = util.check_number(opts.valuesizes[index],
+        "barh valuesizes[" .. index .. "]", 0.1)
+    end
+    valuesize = valuesizes[1]
+  end
+  local valueweights
+  if opts.valueweights ~= nil then
+    if type(opts.valueweights) ~= "table" or #opts.valueweights ~= #values_v then
+      fail("barh valueweights must match the number of bars")
+    end
+    valueweights = {}
+    for index = 1, #values_v do
+      local weight = opts.valueweights[index]
+      if weight ~= "normal" and weight ~= "bold" then
+        fail("barh valueweights must be 'normal' or 'bold'")
+      end
+      valueweights[index] = weight
+    end
+    valueweight = valueweights[1]
+  end
   local valueformat = opts.valueformat
   if valueformat ~= nil then
     if type(valueformat) ~= "string" and type(valueformat) ~= "function" then
@@ -11758,6 +11850,7 @@ function Figure:barh(labels_or_y, values, opts)
     valuecolor = valuecolor, valuesize = valuesize,
     valueweight = valueweight, valueoffset = valueoffset,
       valueoffsets = valueoffsets,
+    valuesizes = valuesizes, valueweights = valueweights,
     valueformat = valueformat,
     valuerotation = valuerotation,
     valuebackgroundcolor = valuebackgroundcolor,

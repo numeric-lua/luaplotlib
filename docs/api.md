@@ -385,7 +385,8 @@ or per-bar hatch patterns, while `color` and `label`
 behave like Cartesian bars. `edgecolors`, `linewidth`/`linewidths`, `alpha`/`alphas`, `edgealpha`, and
 `edgealphas` may be one value or one per bar; `color` and `colors` cannot be combined.
 `show_values` labels each positive bar at its mid-angle. `valuecolor`,
-`valuesize`, and `valueweight` style those labels; `valueformat` accepts a
+`valuesize`/`valuesizes`, and `valueweight`/`valueweights` style those labels;
+`valueformat` accepts a
 `string.format` pattern or a function. `valuecolors`, `valuealpha`, and
 `valueoffset`/`valueoffsets` vary label color/opacity per bar and move labels radially in SVG
 units. `valuerotation`, `valuebackgroundcolor`, `valuebackgroundalpha`,
@@ -856,6 +857,7 @@ figure that already has Cartesian series or annotations.
 Horizontal bars for a single numeric series. Category labels are placed on the
 y axis; `bar_colors` (or its `colors` alias), `edgecolors` (one outline color
 per bar), `show_values`, `valueoffset`/`valueoffsets`,
+`valuesizes`/`valueweights`,
 `linewidth` and `height`/`heights` (one value per bar), `left`/`lefts` (one
 origin per bar), and
 `align = "center" | "edge"` behave like `bar`. `xerr` adds horizontal error
@@ -1984,7 +1986,9 @@ fig:bar({ "Q1", "Q2" }, {
 | `show_values` | boolean | `false` |
 | `valuecolor` | color string | `#222222` |
 | `valuesize` | number > 0 | `10` |
+| `valuesizes` | one label size per bar | `valuesize` |
 | `valueweight` | `"normal"` or `"bold"` | `"normal"` |
+| `valueweights` | one label weight per bar | `valueweight` |
 | `valueoffset` | number ≥ 0, SVG user units | `4` |
 | `valueoffsets` | one label offset per bar | `valueoffset` |
 | `valueformat` | `string.format` pattern or function | tick formatting |

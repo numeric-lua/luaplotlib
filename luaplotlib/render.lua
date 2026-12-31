@@ -2649,12 +2649,15 @@ local function bar_value_text(series, value)
 end
 
 local function bar_value_attrs(series, entry_index)
-  local weight = (series.valueweight or "normal") ~= "normal" and
-    string.format(' font-weight="%s"', series.valueweight) or ""
+  local label_weight = series.valueweights and
+    series.valueweights[entry_index] or series.valueweight or "normal"
+  local weight = label_weight ~= "normal" and
+    string.format(' font-weight="%s"', label_weight) or ""
   local offset = series.valueoffsets and series.valueoffsets[entry_index] or
     series.valueoffset or 4
-  return series.valuecolor or TEXT_COLOR, series.valuesize or 10,
-    offset, weight
+  local size = series.valuesizes and series.valuesizes[entry_index] or
+    series.valuesize or 10
+  return series.valuecolor or TEXT_COLOR, size, offset, weight
 end
 
 local function bar_value_transform(series, x, y)

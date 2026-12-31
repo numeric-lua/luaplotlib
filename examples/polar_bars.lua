@@ -39,6 +39,7 @@ local edge_colors, line_widths, alphas = {}, {}, {}
 local line_styles, edge_alphas, line_alphas, value_colors = {}, {}, {}, {}
 local value_rotations, value_bg_colors, value_bg_alphas = {}, {}, {}
 local value_offsets = {}
+local value_sizes, value_weights = {}, {}
 local bar_hatches = {}
 local value_bg_pads, value_bg_corners = {}, {}
 local value_bg_edges, value_bg_edge_widths, value_bg_edge_alphas = {}, {}, {}
@@ -54,6 +55,8 @@ for i = 1, sectors do
   line_widths[i] = 1 + ((i - 1) % 3)
   alphas[i] = 0.65 + 0.35 * ((i - 1) % 4) / 3
   value_offsets[i] = 2 + (i - 1) % 3
+  value_sizes[i] = (i % 3 == 0) and 10 or 9
+  value_weights[i] = (i % 4 == 0) and "normal" or "bold"
   bar_hatches[i] = ({ ".", "o", "|" })[(i - 1) % 3 + 1]
   line_styles[i] = ({ "solid", "dashed", "dotted" })[(i - 1) % 3 + 1]
   edge_alphas[i] = 0.55 + 0.45 * ((i - 1) % 3) / 2
@@ -105,8 +108,8 @@ fig:polar_bar(theta, radius, {
   valuehalocolors = value_halo_colors, valuehalowidths = value_halo_widths,
   valuehaloalphas = value_halo_alphas, valuehaloalpha = 0.8,
   valuecolor = "#1f2937",
-  valuesize = 9,
-  valueweight = "bold",
+  valuesizes = value_sizes,
+  valueweights = value_weights,
   valueformat = "%.1f",
 })
 fig:title("luaplotlib: polar bars")

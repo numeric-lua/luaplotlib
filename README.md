@@ -897,7 +897,8 @@ plot3/scatter3 accept `alphas`/`edgewidths` aliases, imshow/hist2d/polar heatmap
 accepts `hatch`/`hatches`, quiver heads accept `headhatch`/`headhatches`, and scatter/polar scatter accept
 `hatch`/`hatches`, 3-D scatter accepts `hatch`/`hatches`, and plot/errorbar/stem/ecdf/plot3 markers accept `markerhatch`/`markerhatches`
 (plot3 also accepts `hatch`/`hatches` aliases),
-stem accepts `capstyles`, and pie shadows accept `shadow_hatch`/`shadow_hatches`. and quiver/polar_quiver accept per-vector `pivots`/`scales`. Figure
+stem accepts `capstyles`, pie shadows accept `shadow_hatch`/`shadow_hatches`,
+and bar/barh/polar_bar accept `valuesizes`/`valueweights`. and quiver/polar_quiver accept per-vector `pivots`/`scales`. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

@@ -1553,6 +1553,10 @@ elseif series.kind == "hexbin" then
       copy.valueoffset = series.valueoffset or 4
       copy.valueoffsets = series.valueoffsets and
         copy_array(series.valueoffsets) or nil
+      copy.valuesizes = series.valuesizes and
+        copy_array(series.valuesizes) or nil
+      copy.valueweights = series.valueweights and
+        copy_array(series.valueweights) or nil
       copy.valueformat = series.valueformat
       copy.valuerotation = series.valuerotation or 0
       copy.valuebackgroundcolor = series.valuebackgroundcolor
@@ -1782,6 +1786,10 @@ elseif series.kind == "hexbin" then
       copy.valueoffset = series.valueoffset or 4
       copy.valueoffsets = series.valueoffsets and
         copy_array(series.valueoffsets) or nil
+      copy.valuesizes = series.valuesizes and
+        copy_array(series.valuesizes) or nil
+      copy.valueweights = series.valueweights and
+        copy_array(series.valueweights) or nil
       copy.valueformat = series.valueformat
       copy.valuerotation = series.valuerotation or 0
       copy.valuebackgroundcolor = series.valuebackgroundcolor
@@ -1892,6 +1900,10 @@ elseif series.kind == "hexbin" then
       copy.valueoffset = series.valueoffset or 4
       copy.valueoffsets = series.valueoffsets and
         copy_array(series.valueoffsets) or nil
+      copy.valuesizes = series.valuesizes and
+        copy_array(series.valuesizes) or nil
+      copy.valueweights = series.valueweights and
+        copy_array(series.valueweights) or nil
       copy.valueformat = series.valueformat
       copy.valuerotation = series.valuerotation or 0
       copy.valuebackgroundcolor = series.valuebackgroundcolor

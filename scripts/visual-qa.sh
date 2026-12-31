@@ -223,6 +223,8 @@ polar_bar_value_bg_colors=$(grep -o 'class="polar-bar-value-background"[^>]*fill
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_bar_value_bg_colors" -ge 3 ] ||
   fail "$POLAR_BARS should vary value-label backgrounds"
+grep -q 'class="polar-bar-value"[^>]*font-size="10"' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should vary value label sizes"
 grep -q 'class="polar-bar-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.8"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should halo its value labels"
 grep -q 'class="polar-bar-value-background"[^>]*stroke="#0c4a6e" stroke-width="1" stroke-opacity="0.75"' "$POLAR_BARS" ||
@@ -2481,6 +2483,8 @@ barh_value_colors=$(grep -o 'class="barh-value"[^>]*fill="#[0-9a-f]*"' "$BARH_HA
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$barh_value_colors" -eq 4 ] ||
   fail "$BARH_HATCH should vary value label colors"
+grep -q 'class="barh-value"[^>]*font-size="12"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should vary value label sizes"
 grep -q 'class="barh-value-background"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should back its value labels"
 grep -q 'class="barh-value"[^>]*transform="rotate(8 ' "$BARH_HATCH" ||
