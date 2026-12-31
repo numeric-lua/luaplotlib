@@ -26,6 +26,8 @@ local PLOT_OPTIONS = {
   markevery = true,
   markerangle = true,
   markerangles = true,
+  markerhatch = true,
+  markerhatches = true,
   markerfacecolor = true,
   markerfacecolors = true,
   markeredgecolor = true,
@@ -61,6 +63,8 @@ local POLAR_LINE_OPTIONS = {
   s = true,
   markerangle = true,
   markerangles = true,
+  markerhatch = true,
+  markerhatches = true,
   markerfacecolor = true,
   markerfacecolors = true,
   markeredgecolor = true,
@@ -238,6 +242,8 @@ local POLAR_ERRORBAR_OPTIONS = {
   markerfillalpha = true,
   markerfillalphas = true,
   markerangles = true,
+  markerhatch = true,
+  markerhatches = true,
   linealpha = true,
   alpha = true,
   capsize = true,
@@ -1411,6 +1417,8 @@ local ERRORBAR_OPTIONS = {
   markerfillalpha = true,
   markerfillalphas = true,
   markerangles = true,
+  markerhatch = true,
+  markerhatches = true,
   linealpha = true,
   alpha = true,
   capsize = true,
@@ -2447,6 +2455,25 @@ function Figure:plot(x, y, opts)
   local markeredgelinestyles = checked_marker_linestyles(
     opts.markeredgelinestyles, #xv, "plot", "markeredgelinestyles")
   local style = checked_style(self, opts, "plot")
+  if opts.markerhatch ~= nil then
+    if type(opts.markerhatch) ~= "string" or not HATCH_TYPES[opts.markerhatch] then
+      fail("plot markerhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    style.markerhatch = opts.markerhatch
+  end
+  if opts.markerhatches ~= nil then
+    if type(opts.markerhatches) ~= "table" or #opts.markerhatches ~= #xv then
+      fail("plot markerhatches must match the number of points")
+    end
+    style.markerhatches = {}
+    for index = 1, #xv do
+      local value = opts.markerhatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("plot markerhatches must be /, \\, |, -, +, x, ., or o")
+      end
+      style.markerhatches[index] = value
+    end
+  end
   local marker_opts = opts
   if markerfacecolors ~= nil or markeredgecolors ~= nil or
       markeredgewidths ~= nil then
@@ -3213,6 +3240,25 @@ function Figure:polar(theta, r, opts)
   local markeredgelinestyles = checked_marker_linestyles(
     opts.markeredgelinestyles, #tv, "polar", "markeredgelinestyles")
   local style = checked_style(self, opts, "polar")
+  if opts.markerhatch ~= nil then
+    if type(opts.markerhatch) ~= "string" or not HATCH_TYPES[opts.markerhatch] then
+      fail("polar markerhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    style.markerhatch = opts.markerhatch
+  end
+  if opts.markerhatches ~= nil then
+    if type(opts.markerhatches) ~= "table" or #opts.markerhatches ~= #tv then
+      fail("polar markerhatches must match the number of points")
+    end
+    style.markerhatches = {}
+    for index = 1, #tv do
+      local value = opts.markerhatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("polar markerhatches must be /, \\, |, -, +, x, ., or o")
+      end
+      style.markerhatches[index] = value
+    end
+  end
   if opts.linealpha ~= nil then
     style.linealpha = util.check_alpha(opts.linealpha, "polar linealpha")
   end
@@ -4416,6 +4462,25 @@ function Figure:polar_errorbar(theta, r, rerr, opts)
       return value
     end)
   local style = checked_style(self, style_opts, "polar errorbar")
+  if opts.markerhatch ~= nil then
+    if type(opts.markerhatch) ~= "string" or not HATCH_TYPES[opts.markerhatch] then
+      fail("polar errorbar markerhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    style.markerhatch = opts.markerhatch
+  end
+  if opts.markerhatches ~= nil then
+    if type(opts.markerhatches) ~= "table" or #opts.markerhatches ~= #tv then
+      fail("polar errorbar markerhatches must match the number of points")
+    end
+    style.markerhatches = {}
+    for index = 1, #tv do
+      local value = opts.markerhatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("polar errorbar markerhatches must be /, \\, |, -, +, x, ., or o")
+      end
+      style.markerhatches[index] = value
+    end
+  end
   if opts.linealpha ~= nil then
     style.linealpha = util.check_alpha(opts.linealpha,
       "polar errorbar linealpha")
@@ -14462,6 +14527,25 @@ function Figure:errorbar(x, y, yerr, xerr, opts)
     style_opts.markeredgecolor = markeredgecolors[1]
   end
   local style = checked_style(self, style_opts, "errorbar")
+  if opts.markerhatch ~= nil then
+    if type(opts.markerhatch) ~= "string" or not HATCH_TYPES[opts.markerhatch] then
+      fail("errorbar markerhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    style.markerhatch = opts.markerhatch
+  end
+  if opts.markerhatches ~= nil then
+    if type(opts.markerhatches) ~= "table" or #opts.markerhatches ~= #xv then
+      fail("errorbar markerhatches must match the number of points")
+    end
+    style.markerhatches = {}
+    for index = 1, #xv do
+      local value = opts.markerhatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("errorbar markerhatches must be /, \\, |, -, +, x, ., or o")
+      end
+      style.markerhatches[index] = value
+    end
+  end
   if opts.linealpha ~= nil then
     style.linealpha = util.check_alpha(opts.linealpha, "errorbar linealpha")
   end

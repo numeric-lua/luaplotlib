@@ -1399,6 +1399,11 @@ local function render_line(series, map_x, map_y, buf)
         style.markersize
       local marker_fill = style.markerfacecolors and
         style.markerfacecolors[i] or style.markerfacecolor or color
+      local marker_hatch = style.markerhatches and
+        style.markerhatches[i] or style.markerhatch
+      if marker_hatch then
+        marker_fill = "url(#" .. hatch_id(marker_hatch, marker_fill) .. ")"
+      end
       local marker_edge = style.markeredgecolors and
         style.markeredgecolors[i] or style.markeredgecolor
       local marker_outline = ""
@@ -3981,6 +3986,19 @@ local function hatch_defs(fig)
               series.color_vmin or series.vmin,
               series.color_vmax or series.vmax))
           end
+        end
+      end
+    end
+    if style and (style.markerhatch or style.markerhatches) and
+        (series.kind == "line" or series.kind == "errorbar") then
+      for index = 1, #series.x do
+        local hatch = style.markerhatches and style.markerhatches[index] or
+          style.markerhatch
+        if hatch then
+          local color = style.markerfacecolors and
+            style.markerfacecolors[index] or style.markerfacecolor or
+            style.colors and style.colors[index] or style.color
+          add(hatch, color)
         end
       end
     end

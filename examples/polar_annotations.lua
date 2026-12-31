@@ -69,7 +69,7 @@ fig:polar_errorbar(marks, values, { 0.35, 0.4, 0.3 }, {
   markeredgecolors = { "#b45309", "#1d4ed8", "#15803d" },
   markeredgewidths = { 1.5, 1.5, 1.5 },
   markers = { "diamond", "square", "diamond" },
-  markeredgealpha = 0.8, markeredgecap = "square",
+  markeredgealpha = 0.8, markerhatch = ".", markeredgecap = "square",
   markeredgealphas = { 0.4, 0.6, 0.9 },
   markerfillalphas = { 0.3, 0.5, 0.8 },
   markerangles = { 0, 15, 30 },

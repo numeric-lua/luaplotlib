@@ -963,7 +963,7 @@ grep -q 'class="line"[^>]*stroke-opacity="0.55"' "$LINE" ||
   fail "$LINE should fade its line independently"
 grep -q 'class="marker"[^>]*stroke-linejoin="round"' "$LINE" ||
   fail "$LINE should join plot markers"
-grep -q 'class="marker"[^>]*fill="#fef3c7"' "$LINE" ||
+grep -q 'class="marker"[^>]*fill="url(#hatch-2f-fef3c7)"' "$LINE" ||
   fail "$LINE should vary plot marker face colors"
 grep -q 'class="marker"[^>]*stroke="#b45309" stroke-width="2.2"' "$LINE" ||
   fail "$LINE should vary plot marker edge colors and widths"
@@ -1070,7 +1070,7 @@ grep -q 'font-style="italic"[^>]*>sin(x)</text>' "$LINE" ||
   fail "$LINE should italicize its legend labels"
 marker_line=$(grep -o '<circle class="marker"[^>]*/>' "$LINE" | head -1)
 [ -n "$marker_line" ] || fail "$LINE has no circle markers"
-printf '%s\n' "$marker_line" | grep -q 'fill="#ffffff"' ||
+printf '%s\n' "$marker_line" | grep -q 'fill="url(#hatch-2f-ffffff)"' ||
   fail "$LINE markers should have a white face"
 printf '%s\n' "$marker_line" | grep -q 'stroke="#1f77b4"' ||
   fail "$LINE markers should have a blue edge"
@@ -1605,8 +1605,10 @@ errorbar_lines=$(grep -o 'class="errorbar"' "$ERRORBAR" | wc -l | tr -d ' ')
   fail "$ERRORBAR should draw six error-bar segments for three points"
 errorbar_marker=$(grep -o '<circle class="marker"[^>]*/>' "$ERRORBAR" | head -1)
 [ -n "$errorbar_marker" ] || fail "$ERRORBAR has no markers"
-printf '%s\n' "$errorbar_marker" | grep -q 'fill="#ffffff"' ||
+printf '%s\n' "$errorbar_marker" | grep -q 'fill="url(#hatch-2e-ffffff)"' ||
   fail "$ERRORBAR markers should have a white face"
+grep -q '<pattern id="hatch-2e-ffffff"' "$ERRORBAR" ||
+  fail "$ERRORBAR should hatch marker faces"
 printf '%s\n' "$errorbar_marker" | grep -q 'stroke="#1f77b4"' ||
   fail "$ERRORBAR markers should have a blue edge"
 grep -q 'class="marker"[^>]*stroke-opacity="0.4"' "$ERRORBAR" ||

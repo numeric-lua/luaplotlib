@@ -563,6 +563,11 @@ local function render_line(series, figure, cfg, geom, buf)
         style.marker or "circle"
       local marker_fill = style.markerfacecolors and
         style.markerfacecolors[index] or style.markerfacecolor or style.color
+      local marker_hatch = style.markerhatches and
+        style.markerhatches[index] or style.markerhatch
+      if marker_hatch then
+        marker_fill = "url(#" .. hatch_id(marker_hatch, marker_fill) .. ")"
+      end
       local fill_alpha = style.markerfillalphas and
         style.markerfillalphas[index] or style.markerfillalpha or style.alpha
       local marker_opacity = fill_alpha < 1 and
@@ -2194,6 +2199,11 @@ local function render_errorbar(series, figure, cfg, geom, buf)
         style.markersize or 4
       local marker_fill = style.markerfacecolors and
         style.markerfacecolors[index] or style.markerfacecolor or style.color
+      local marker_hatch = style.markerhatches and
+        style.markerhatches[index] or style.markerhatch
+      if marker_hatch then
+        marker_fill = "url(#" .. hatch_id(marker_hatch, marker_fill) .. ")"
+      end
       local marker_edge = style.markeredgecolors and
         style.markeredgecolors[index] or style.markeredgecolor
       local marker_outline = ""
@@ -4006,6 +4016,36 @@ function M.to_svg(figure)
           end
         end
       end
+    elseif (series.kind == "line" or series.kind == "errorbar") and
+        series.style and (series.style.markerhatch or
+          series.style.markerhatches) then
+      for index = 1, #series.theta do
+        local hatch = series.style.markerhatches and
+          series.style.markerhatches[index] or series.style.markerhatch
+        if hatch then
+          local fill = series.style.markerfacecolors and
+            series.style.markerfacecolors[index] or
+            series.style.markerfacecolor or
+            series.style.colors and series.style.colors[index] or
+            series.style.color
+          local key = hatch .. fill
+          if not hatch_seen[key] then
+            hatch_seen[key] = true
+            local spec = HATCH_PATTERNS[hatch]
+            if spec then
+              add(string.format(
+                '  <pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
+                hatch_id(hatch, fill),
+                spec.transform and
+                  (' patternTransform="' .. spec.transform .. '"') or ""))
+              add('   <rect width="6" height="6" fill="' .. fill ..
+                '" fill-opacity="0.15"/>')
+              add('   ' .. spec.body)
+              add('  </pattern>')
+            end
+          end
+        end
+      end
     elseif series.kind == "scatter" and
         (series.style.hatch or series.style.hatches) then
       for index = 1, #series.theta do
@@ -4181,6 +4221,9 @@ local function copy_style(style)
     edgelinestyles = style.edgelinestyles and
       copy_array(style.edgelinestyles) or nil,
     markerangles = style.markerangles and copy_array(style.markerangles) or nil,
+    markerhatch = style.markerhatch,
+    markerhatches = style.markerhatches and
+      copy_array(style.markerhatches) or nil,
     headwidth = style.headwidth,
     headwidths = style.headwidths and copy_array(style.headwidths) or nil,
     heads = style.heads and copy_array(style.heads) or nil,

@@ -97,6 +97,8 @@ Draw a connected line series.
 | `markeredgelinestyles` | one outline style per point | `markeredgelinestyle` |
 | `markerangle` | number, degrees | `0` |
 | `markerangles` | one angle per point, degrees | `markerangle` |
+| `markerhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `markerhatches` | one marker hatch pattern per point | `markerhatch` |
 | `markeredgealpha` | number in [0, 1] | `alpha` |
 | `markeredgealphas` | one outline opacity per point | `markeredgealpha` |
 | `markerfillalpha` | number in [0, 1] | `alpha` |
@@ -593,6 +595,8 @@ circle around the data point. `capsize = 0` suppresses the end caps.
 | `markerfillalpha` | number in [0, 1] | `alpha` |
 | `markerfillalphas` | per-point fill opacity | `markerfillalpha` |
 | `markerangles` | per-point marker rotations, degrees | `0` |
+| `markerhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `markerhatches` | one marker hatch pattern per point | `markerhatch` |
 | `linealpha` | number in [0, 1] | `alpha` |
 | `alpha` | number in [0, 1] | `1` |
 | `capsize` | number ≥ 0 or per-point array | `4` |
@@ -901,6 +905,8 @@ upper sides.
 | `markerfillalpha` | number in [0, 1] | `alpha` |
 | `markerfillalphas` | per-point fill opacity | `markerfillalpha` |
 | `markerangles` | per-point marker rotations, degrees | `0` |
+| `markerhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `markerhatches` | one marker hatch pattern per point | `markerhatch` |
 | `linealpha` | number in [0, 1] | `alpha` |
 | `alpha` | number in [0, 1] | `1` |
 | `capsize` | number ≥ 0 or per-point array, in SVG user units | `4` |
@@ -975,6 +981,8 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | `markers` | one marker name per point | `marker` |
 | `markerangle` | number or one angle per point, degrees | `0` |
 | `markerangles` | one angle per point, degrees | `markerangle` |
+| `markerhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `markerhatches` | one marker hatch pattern per point | `markerhatch` |
 | `size` | number > 0 or array of numbers | `4` |
 | `sizes` | one marker radius per point | `size` |
 | `markersize` | number > 0 | alias/precedence after `size` |
@@ -1458,6 +1466,8 @@ Stem plot with vertical lines and markers at each point.
 | `markerfillalphas` | per-point fill opacity | `markerfillalpha` |
 | `markerangle` | number, degrees | `0` |
 | `markerangles` | per-point marker rotations | `markerangle` |
+| `markerhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `markerhatches` | one marker hatch pattern per point | `markerhatch` |
 | `linestyle` | `"solid"`, `"dashed"`, `"dotted"`, or `"none"` | `"solid"` |
 | `linestyles` | per-point line styles | `linestyle` |
 | `capstyle` | `"round"`, `"butt"`, or `"square"` | SVG default |
@@ -3084,7 +3094,7 @@ tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `markeredgelinestyle`,
 `markeredgelinestyles`, `markerangle`, and `markerangles`;
 `scatter` accepts `markersize`, `markersizes`, `marker`, `colors`, `markerfacecolor`, `markerfacecolors`, `sizes`, `markers`, `alpha`, `alphas`, `markerfillalpha`, `markerfillalphas`,
-`edgecolor`, `edgecolors`, `edgewidth`, `edgewidths`, `edgealpha`, `edgealphas`, `hatch`,
+`edgecolor`, `edgecolors`, `edgewidth`, `edgewidths`, `edgealpha`, `edgealphas`, `hatch`, `hatches`,
 `edgejoin`, `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`,
 `edgelinestyles`, `fillalpha`,
 `fillalphas`, `markerangle`, and `markerangles`, and

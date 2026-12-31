@@ -53,6 +53,7 @@ fig:errorbar(x, y, yerr, xerr, {
   },
   capsizes = { 4, 6, 5, 8, 4, 7 },
   markers = { "circle", "square", "diamond", "circle", "square", "diamond" },
+  markerhatch = ".",
   markersizes = { 4, 6, 5, 7, 4, 6 },
   elinewidths = { 1, 1, 2, 2, 3, 3 },
   markerfacecolors = {

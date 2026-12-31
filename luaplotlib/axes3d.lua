@@ -702,8 +702,22 @@ function Axes3D:scatter(x, y, z, opts)
     end
     hatch = opts.hatch
   end
+  local hatches
+  if opts.hatches ~= nil then
+    if #opts.hatches ~= #xv then
+      error("scatter3 hatches must have one entry per point")
+    end
+    hatches = {}
+    for index = 1, #xv do
+      local value = opts.hatches[index]
+      if type(value) ~= "string" or not HATCH_PATTERNS[value] then
+        error("scatter3 hatches must be /, \\, |, -, +, x, ., or o")
+      end
+      hatches[index] = value
+    end
+  end
   self._series[#self._series + 1] = { kind = "scatter", x = xv, y = yv,
-    hatch = hatch,
+    hatch = hatch, hatches = hatches,
     z = zv, color = opts.color or "#ff7f0e", label = opts.label,
     markersize = markersize, markersizes = markersizes, marker = marker,
     markers = markers, colors = colors,
@@ -1412,24 +1426,27 @@ function Axes3D:to_svg()
   local hatch_seen = {}
   local hatch_defs = {}
   for _, s in ipairs(self._series) do
-    if s.kind == "scatter" and s.hatch then
+    if s.kind == "scatter" and (s.hatch or s.hatches) then
       for i = 1, #s.x do
-        local fill = s.markerfacecolors and s.markerfacecolors[i] or
-          s.markerfacecolor or s.colors and s.colors[i] or s.color
-        local key = s.hatch .. fill
-        if not hatch_seen[key] then
-          hatch_seen[key] = true
-          local spec = HATCH_PATTERNS[s.hatch]
-          if spec then
-            hatch_defs[#hatch_defs + 1] = string.format(
-              '<pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
-              hatch_id(s.hatch, fill),
-              spec.transform and
-                (' patternTransform="' .. spec.transform .. '"') or "")
-            hatch_defs[#hatch_defs + 1] = ' <rect width="6" height="6" fill="' ..
-              fill .. '" fill-opacity="0.15"/>'
-            hatch_defs[#hatch_defs + 1] = ' ' .. spec.body
-            hatch_defs[#hatch_defs + 1] = '</pattern>'
+        local hatch = s.hatches and s.hatches[i] or s.hatch
+        if hatch then
+          local fill = s.markerfacecolors and s.markerfacecolors[i] or
+            s.markerfacecolor or s.colors and s.colors[i] or s.color
+          local key = hatch .. fill
+          if not hatch_seen[key] then
+            hatch_seen[key] = true
+            local spec = HATCH_PATTERNS[hatch]
+            if spec then
+              hatch_defs[#hatch_defs + 1] = string.format(
+                '<pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
+                hatch_id(hatch, fill),
+                spec.transform and
+                  (' patternTransform="' .. spec.transform .. '"') or "")
+              hatch_defs[#hatch_defs + 1] = ' <rect width="6" height="6" fill="' ..
+                fill .. '" fill-opacity="0.15"/>'
+              hatch_defs[#hatch_defs + 1] = ' ' .. spec.body
+              hatch_defs[#hatch_defs + 1] = '</pattern>'
+            end
           end
         end
       end
@@ -1624,8 +1641,9 @@ function Axes3D:to_svg()
       if s.kind=="scatter" then
         local color = s.markerfacecolors and s.markerfacecolors[i] or
           s.markerfacecolor or s.colors and s.colors[i] or s.color
-        if s.hatch then
-          color = "url(#" .. hatch_id(s.hatch, color) .. ")"
+        local hatch = s.hatches and s.hatches[i] or s.hatch
+        if hatch then
+          color = "url(#" .. hatch_id(hatch, color) .. ")"
         end
         local size = s.markersizes and s.markersizes[i] or s.markersize or 3
         local marker = s.markers and s.markers[i] or s.marker or "circle"
@@ -1980,6 +1998,7 @@ function Axes3D:to_scene()
       fillalphas = item.fillalphas and copy1d(item.fillalphas) or nil,
       markersizes = item.markersizes and copy1d(item.markersizes) or nil,
       hatch = item.hatch,
+      hatches = item.hatches and copy1d(item.hatches) or nil,
       markerangle = item.markerangle or 0,
       markerangles = item.markerangles and copy1d(item.markerangles) or nil,
       markeredgecolor = item.markeredgecolor,

@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:plot` and `fig:errorbar` (and polar siblings) accept
+  `markerhatch`/`markerhatches`; `figure3d:scatter` accepts `hatches`.
 - `fig:scatter` and `fig:polar_scatter` accept `hatch`/`hatches`;
   `figure3d:scatter` accepts `hatch`.
 - `fig:polar_bar` accepts `hatches`; `fig:quiver` and `fig:polar_quiver`
