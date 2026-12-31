@@ -141,6 +141,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `shadow_dy` | number, SVG user units | `4` |
 | `shadow_colors` | one shadow color per slice | `shadow_color` |
 | `shadow_alphas` | one opacity per slice | `shadow_alpha` |
+| `shadow_hatch` | shared hatch pattern for shadows | none |
+| `shadow_hatches` | one shadow hatch pattern per slice | `shadow_hatch` |
 | `shadow_offsets` | one `{dx, dy}` per slice | `shadow_dx`/`shadow_dy` |
 | `shadow_edgecolor` | color string | no outline |
 | `shadow_edgewidth` | number ≥ 0 | `0` |
@@ -3095,7 +3097,8 @@ tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `markeredgewidths`, `markeredgealpha`, `markeredgealphas`,
 `markeredgejoin`, `markeredgejoins`, `markeredgecap`, `markeredgecaps`,
 `markeredgelinestyle`,
-`markeredgelinestyles`, `markerangle`, and `markerangles`;
+`markeredgelinestyles`, `markerangle`, `markerangles`, `markerhatch`, and
+`markerhatches`;
 `scatter` accepts `markersize`, `markersizes`, `marker`, `colors`, `markerfacecolor`, `markerfacecolors`, `sizes`, `markers`, `alpha`, `alphas`, `markerfillalpha`, `markerfillalphas`,
 `edgecolor`, `edgecolors`, `edgewidth`, `edgewidths`, `edgealpha`, `edgealphas`, `hatch`, `hatches`,
 `edgejoin`, `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`,

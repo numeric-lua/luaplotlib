@@ -422,7 +422,29 @@ function Axes3D:plot(x, y, z, opts)
       markeredgelinestyles[index] = value
     end
   end
+  local markerhatch
+  if opts.markerhatch ~= nil then
+    if type(opts.markerhatch) ~= "string" or not HATCH_PATTERNS[opts.markerhatch] then
+      error("plot3 markerhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    markerhatch = opts.markerhatch
+  end
+  local markerhatches
+  if opts.markerhatches ~= nil then
+    if #opts.markerhatches ~= #xv then
+      error("plot3 markerhatches must have one entry per point")
+    end
+    markerhatches = {}
+    for index = 1, #xv do
+      local value = opts.markerhatches[index]
+      if type(value) ~= "string" or not HATCH_PATTERNS[value] then
+        error("plot3 markerhatches must be /, \\, |, -, +, x, ., or o")
+      end
+      markerhatches[index] = value
+    end
+  end
   self._series[#self._series + 1] = { kind = "line", x = xv, y = yv, z = zv,
+    markerhatch = markerhatch, markerhatches = markerhatches,
     color = opts.color or "#1f77b4", label = opts.label,
     linewidth = linewidth, linestyle = linestyle, linecap = linecap,
     linejoin = linejoin, linecaps = linecaps, linejoins = linejoins, colors = colors, linewidths = linewidths, linestyles = linestyles,
@@ -1426,12 +1448,25 @@ function Axes3D:to_svg()
   local hatch_seen = {}
   local hatch_defs = {}
   for _, s in ipairs(self._series) do
-    if s.kind == "scatter" and (s.hatch or s.hatches) then
+    local has_hatch = (s.kind == "scatter" and (s.hatch or s.hatches)) or
+      (s.kind == "line" and (s.markerhatch or s.markerhatches))
+    if has_hatch then
       for i = 1, #s.x do
-        local hatch = s.hatches and s.hatches[i] or s.hatch
+        local hatch
+        if s.kind == "scatter" then
+          hatch = s.hatches and s.hatches[i] or s.hatch
+        else
+          hatch = s.markerhatches and s.markerhatches[i] or s.markerhatch
+        end
         if hatch then
-          local fill = s.markerfacecolors and s.markerfacecolors[i] or
-            s.markerfacecolor or s.colors and s.colors[i] or s.color
+          local fill
+          if s.kind == "scatter" then
+            fill = s.markerfacecolors and s.markerfacecolors[i] or
+              s.markerfacecolor or s.colors and s.colors[i] or s.color
+          else
+            fill = s.markerfacecolors and s.markerfacecolors[i] or
+              s.markerfacecolor or s.colors and s.colors[i] or s.color
+          end
           local key = hatch .. fill
           if not hatch_seen[key] then
             hatch_seen[key] = true
@@ -1745,6 +1780,11 @@ function Axes3D:to_svg()
           end
           local marker_fill = s.markerfacecolors and
             s.markerfacecolors[i] or s.markerfacecolor or color
+          local marker_hatch = s.markerhatches and
+            s.markerhatches[i] or s.markerhatch
+          if marker_hatch then
+            marker_fill = "url(#" .. hatch_id(marker_hatch, marker_fill) .. ")"
+          end
           add(markers.svg(s.markers and s.markers[i] or s.marker,
             "line3d-marker", px, py,
             marker_size, marker_fill, fill_opacity, outline,
@@ -1999,6 +2039,9 @@ function Axes3D:to_scene()
       markersizes = item.markersizes and copy1d(item.markersizes) or nil,
       hatch = item.hatch,
       hatches = item.hatches and copy1d(item.hatches) or nil,
+      markerhatch = item.markerhatch,
+      markerhatches = item.markerhatches and
+        copy1d(item.markerhatches) or nil,
       markerangle = item.markerangle or 0,
       markerangles = item.markerangles and copy1d(item.markerangles) or nil,
       markeredgecolor = item.markeredgecolor,

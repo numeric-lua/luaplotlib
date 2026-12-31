@@ -823,6 +823,9 @@ function M.from_figure(figure)
         copy_array(figure._pie.shadow_colors) or nil,
       shadow_alphas = figure._pie.shadow_alphas and
         copy_array(figure._pie.shadow_alphas) or nil,
+      shadow_hatch = figure._pie.shadow_hatch,
+      shadow_hatches = figure._pie.shadow_hatches and
+        copy_array(figure._pie.shadow_hatches) or nil,
       shadow_offsets = figure._pie.shadow_offsets and
         copy_array(figure._pie.shadow_offsets) or nil,
       shadow_edgecolor = figure._pie.shadow_edgecolor,

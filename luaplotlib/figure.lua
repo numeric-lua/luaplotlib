@@ -926,6 +926,8 @@ local PIE_OPTIONS = {
   shadow_dy = true,
   shadow_colors = true,
   shadow_alphas = true,
+  shadow_hatch = true,
+  shadow_hatches = true,
   shadow_offsets = true,
   shadow_edgecolor = true,
   shadow_edgewidth = true,
@@ -10355,6 +10357,27 @@ function Figure:pie(values, opts)
     util.check_color)
   local shadow_alphas = shadow_array(opts.shadow_alphas, "shadow_alphas",
     util.check_alpha)
+  local shadow_hatch
+  if opts.shadow_hatch ~= nil then
+    if type(opts.shadow_hatch) ~= "string" or not HATCH_TYPES[opts.shadow_hatch] then
+      fail("pie shadow_hatch must be /, \\, |, -, +, x, ., or o")
+    end
+    shadow_hatch = opts.shadow_hatch
+  end
+  local shadow_hatches
+  if opts.shadow_hatches ~= nil then
+    if type(opts.shadow_hatches) ~= "table" or #opts.shadow_hatches ~= #values_v then
+      fail("pie shadow_hatches must have one entry per slice")
+    end
+    shadow_hatches = {}
+    for index = 1, #values_v do
+      local value = opts.shadow_hatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("pie shadow_hatches must be /, \\, |, -, +, x, ., or o")
+      end
+      shadow_hatches[index] = value
+    end
+  end
   local shadow_offsets = shadow_array(opts.shadow_offsets, "shadow_offsets",
     function(value, name)
       if type(value) ~= "table" or #value ~= 2 then
@@ -11140,6 +11163,7 @@ function Figure:pie(values, opts)
     shadow_color = shadow_color, shadow_alpha = shadow_alpha,
     shadow_dx = shadow_dx, shadow_dy = shadow_dy,
     shadow_colors = shadow_colors, shadow_alphas = shadow_alphas,
+    shadow_hatch = shadow_hatch, shadow_hatches = shadow_hatches,
     shadow_offsets = shadow_offsets,
     shadow_edgecolor = shadow_edgecolor, shadow_edgewidth = shadow_edgewidth,
     shadow_edgealpha = shadow_edgealpha,

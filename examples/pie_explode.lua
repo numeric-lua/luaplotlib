@@ -28,6 +28,7 @@ fig:pie({ 34, 26, 22, 18 }, {
   radius = 0.24,
   explode = { 0.08, 0.04, 0.0, 0.12 },
   shadow = { true, true, false, true },
+  shadow_hatches = { ".", "o", "/", "|" },
   shadow_color = "#334155", shadow_alpha = 0.25,
   shadow_dx = 6, shadow_dy = 6,
   shadow_colors = { "#0f172a", "#334155", "#475569", "#1e293b" },

@@ -753,7 +753,7 @@ grep -q 'class="xlabel"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="
   fail "$AXES3D should halo its axis labels"
 grep -q 'class="line3d-marker"[^>]*stroke="#7f1d1d" stroke-width="1.5" stroke-opacity="0.6"' "$AXES3D" ||
   fail "$AXES3D should style 3-D line markers"
-grep -q 'class="line3d-marker"[^>]*fill="#fca5a5" fill-opacity="0.4"' "$AXES3D" ||
+grep -q 'class="line3d-marker"[^>]*fill="url(#hatch3d-2e-fca5a5)" fill-opacity="0.4"' "$AXES3D" ||
   fail "$AXES3D should style 3-D marker faces"
 grep -q 'paint-order="stroke" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.7"' "$AXES3D" ||
   fail "$AXES3D should halo its ticks"
@@ -785,7 +785,7 @@ grep -q 'stroke-width="4"' "$AXES3D" ||
   fail "$AXES3D should vary curve widths"
 grep -q '<rect class="scatter3d-marker"[^>]*width="10" height="10"' "$AXES3D" ||
   fail "$AXES3D should use per-point scatter sizes"
-grep -q 'class="line3d-marker"[^>]*fill="#fecaca" fill-opacity="0.5"' "$AXES3D" ||
+grep -q 'class="line3d-marker"[^>]*fill="url(#hatch3d-2e-fecaca)" fill-opacity="0.5"' "$AXES3D" ||
   fail "$AXES3D should use per-point marker face colors and alphas"
 grep -q 'class="scatter3d-marker"[^>]*fill="#7c2d12" fill-opacity="0.6"' "$AXES3D" ||
   fail "$AXES3D should use scatter marker face colors"
@@ -2736,6 +2736,8 @@ pie_slices=$(grep -o 'class="pie-slice"' "$PIE_EXPLODE" | wc -l | tr -d ' ')
 pie_shadows=$(grep -o 'class="pie-shadow"' "$PIE_EXPLODE" | wc -l | tr -d ' ')
 [ "$pie_slices" -eq 4 ] && [ "$pie_shadows" -eq 3 ] ||
   fail "$PIE_EXPLODE should draw four slices and three shadows"
+grep -q 'class="pie-shadow"[^>]*fill="url(#hatch' "$PIE_EXPLODE" ||
+  fail "$PIE_EXPLODE should hatch shadow slices"
 grep -q 'data-explode="0"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should keep at least one slice unshifted"
 grep -q 'class="pie-label-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.85" stroke="#0f172a" stroke-width="1"' "$PIE_EXPLODE" ||
@@ -2803,7 +2805,7 @@ pie_pct_bg_colors=$(grep -o 'class="pie-percent-background"[^>]*fill="[^"]*"' "$
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$pie_pct_bg_colors" -ge 3 ] ||
   fail "$PIE_EXPLODE should vary percentage background colors"
-grep -q 'class="pie-shadow"[^>]*fill="#0f172a" fill-opacity="0.2" stroke="#020617" stroke-width="1" stroke-opacity="0.6"' "$PIE_EXPLODE" ||
+grep -q 'class="pie-shadow"[^>]*fill="url(#hatch-2e-0f172a)" fill-opacity="0.2" stroke="#020617" stroke-width="1" stroke-opacity="0.6"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should style its shadows"
 pie_shadow_colors=$(grep -o 'class="pie-shadow"[^>]*fill="[^"]*"' "$PIE_EXPLODE" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
@@ -2826,8 +2828,8 @@ pie_edges=$(grep -o 'class="pie-slice"[^>]*stroke="[^"]*"' "$PIE_EXPLODE" |
 [ "$pie_edges" -ge 3 ] ||
   fail "$PIE_EXPLODE should vary slice outline colors"
 pie_patterns=$(grep -o '<pattern id="hatch-' "$PIE_EXPLODE" | wc -l | tr -d ' ')
-[ "$pie_patterns" -eq 4 ] ||
-  fail "$PIE_EXPLODE should define one hatch pattern per slice"
+[ "$pie_patterns" -ge 4 ] ||
+  fail "$PIE_EXPLODE should define hatch patterns for slices and shadows"
 pie_hatched=$(grep -o 'class="pie-slice"[^>]*fill="url(#hatch-' "$PIE_EXPLODE" |
   wc -l | tr -d ' ')
 [ "$pie_hatched" -eq 4 ] ||
