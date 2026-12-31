@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:scatter` and `fig:polar_scatter` accept `hatch`/`hatches`;
+  `figure3d:scatter` accepts `hatch`.
 - `fig:polar_bar` accepts `hatches`; `fig:quiver` and `fig:polar_quiver`
   accept `headhatch`/`headhatches`.
 - `fig:violinplot` and `fig:boxplot` accept `hatch`/`hatches`;

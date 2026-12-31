@@ -350,8 +350,8 @@ may be a single color or an array with one fill color per point; `alpha`,
 `fillalpha`, `fillalphas`, `edgealpha`, `edgealphas`, `edgecolor`, `edgecolors`,
 `colors`, `linewidths`, `edgejoin`,
 `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`, `edgelinestyles`,
-`markers`, `markerangles`, `markersizes`, `sizes`, and `linewidth` behave like
-Cartesian `scatter`. Sizes and color
+`markers`, `markerangles`, `markersizes`, `sizes`, `linewidth`, `hatch`, and
+`hatches` behave like Cartesian `scatter`. Sizes and color
 arrays must match the number of points. `degrees`/`theta_unit` are accepted as
 in `fig:polar`.
 
@@ -982,6 +982,8 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | `s` | number > 0 | additional size alias |
 | `alpha` | number or per-point array in [0, 1] | `1` |
 | `alphas` | one opacity per point in [0, 1] | `alpha` |
+| `hatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `hatches` | one hatch pattern per point | `hatch` |
 | `fillalpha` | number in [0, 1] | `alpha` |
 | `fillalphas` | one fill opacity per point | `fillalpha` |
 | `edgealpha` | number in [0, 1] | `alpha` |
@@ -3082,7 +3084,7 @@ tick count on all axes, and `opts.showbox = false` hides the box and ticks.
 `markeredgelinestyle`,
 `markeredgelinestyles`, `markerangle`, and `markerangles`;
 `scatter` accepts `markersize`, `markersizes`, `marker`, `colors`, `markerfacecolor`, `markerfacecolors`, `sizes`, `markers`, `alpha`, `alphas`, `markerfillalpha`, `markerfillalphas`,
-`edgecolor`, `edgecolors`, `edgewidth`, `edgewidths`, `edgealpha`, `edgealphas`,
+`edgecolor`, `edgecolors`, `edgewidth`, `edgewidths`, `edgealpha`, `edgealphas`, `hatch`,
 `edgejoin`, `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`,
 `edgelinestyles`, `fillalpha`,
 `fillalphas`, `markerangle`, and `markerangles`, and

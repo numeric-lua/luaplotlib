@@ -8,6 +8,24 @@ local MARKERS = {
 }
 local LINESTYLES = { solid = true, dashed = true, dotted = true }
 
+local HATCH_PATTERNS = {
+  ["/"] = { transform = "rotate(45)", body = '<line x1="0" y1="0" x2="0" y2="6" stroke="#333" stroke-width="1"/>' },
+  ["\\"] = { transform = "rotate(-45)", body = '<line x1="0" y1="0" x2="0" y2="6" stroke="#333" stroke-width="1"/>' },
+  ["|"] = { body = '<line x1="0" y1="0" x2="0" y2="6" stroke="#333" stroke-width="1"/>' },
+  ["-"] = { body = '<line x1="0" y1="3" x2="6" y2="3" stroke="#333" stroke-width="1"/>' },
+  ["+"] = { body = '<line x1="0" y1="3" x2="6" y2="3" stroke="#333" stroke-width="1"/><line x1="3" y1="0" x2="3" y2="6" stroke="#333" stroke-width="1"/>' },
+  x = { body = '<path d="M0,0 L6,6 M6,0 L0,6" stroke="#333" stroke-width="1"/>' },
+  ["."] = { body = '<circle cx="3" cy="3" r="1" fill="#333"/>' },
+  o = { body = '<circle cx="3" cy="3" r="2" fill="none" stroke="#333" stroke-width="1"/>' },
+}
+
+local function hatch_id(hatch, color)
+  local token = hatch:gsub(".", function(character)
+    return string.format("%02x", string.byte(character))
+  end)
+  return "hatch3d-" .. token .. "-" .. color:gsub("[^%w]", "")
+end
+
 local Axes3D = {}
 Axes3D.__index = Axes3D
 
@@ -677,7 +695,15 @@ function Axes3D:scatter(x, y, z, opts)
     end
     fillalpha = fillalphas[1]
   end
+  local hatch
+  if opts.hatch ~= nil then
+    if type(opts.hatch) ~= "string" or not HATCH_PATTERNS[opts.hatch] then
+      error("scatter3 hatch must be /, \\, |, -, +, x, ., or o")
+    end
+    hatch = opts.hatch
+  end
   self._series[#self._series + 1] = { kind = "scatter", x = xv, y = yv,
+    hatch = hatch,
     z = zv, color = opts.color or "#ff7f0e", label = opts.label,
     markersize = markersize, markersizes = markersizes, marker = marker,
     markers = markers, colors = colors,
@@ -1383,6 +1409,35 @@ function Axes3D:to_svg()
     self.width, self.height, self.width, self.height,
     util.escape_xml(self._title or "3-D plot")))
   add('<rect class="background" width="'..self.width..'" height="'..self.height..'" fill="'..util.escape_xml(self._facecolor or "#ffffff")..'"/>')
+  local hatch_seen = {}
+  local hatch_defs = {}
+  for _, s in ipairs(self._series) do
+    if s.kind == "scatter" and s.hatch then
+      for i = 1, #s.x do
+        local fill = s.markerfacecolors and s.markerfacecolors[i] or
+          s.markerfacecolor or s.colors and s.colors[i] or s.color
+        local key = s.hatch .. fill
+        if not hatch_seen[key] then
+          hatch_seen[key] = true
+          local spec = HATCH_PATTERNS[s.hatch]
+          if spec then
+            hatch_defs[#hatch_defs + 1] = string.format(
+              '<pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
+              hatch_id(s.hatch, fill),
+              spec.transform and
+                (' patternTransform="' .. spec.transform .. '"') or "")
+            hatch_defs[#hatch_defs + 1] = ' <rect width="6" height="6" fill="' ..
+              fill .. '" fill-opacity="0.15"/>'
+            hatch_defs[#hatch_defs + 1] = ' ' .. spec.body
+            hatch_defs[#hatch_defs + 1] = '</pattern>'
+          end
+        end
+      end
+    end
+  end
+  if #hatch_defs > 0 then
+    add('<defs>' .. table.concat(hatch_defs) .. '</defs>')
+  end
   if self._title then
     local weight = (self._title_fontweight or "normal") ~= "normal" and
       string.format(' font-weight="%s"', self._title_fontweight) or ""
@@ -1569,6 +1624,9 @@ function Axes3D:to_svg()
       if s.kind=="scatter" then
         local color = s.markerfacecolors and s.markerfacecolors[i] or
           s.markerfacecolor or s.colors and s.colors[i] or s.color
+        if s.hatch then
+          color = "url(#" .. hatch_id(s.hatch, color) .. ")"
+        end
         local size = s.markersizes and s.markersizes[i] or s.markersize or 3
         local marker = s.markers and s.markers[i] or s.marker or "circle"
         local alpha = s.alphas and s.alphas[i] or s.alpha or 1
@@ -1921,6 +1979,7 @@ function Axes3D:to_scene()
       fillalpha = item.fillalpha or 1,
       fillalphas = item.fillalphas and copy1d(item.fillalphas) or nil,
       markersizes = item.markersizes and copy1d(item.markersizes) or nil,
+      hatch = item.hatch,
       markerangle = item.markerangle or 0,
       markerangles = item.markerangles and copy1d(item.markerangles) or nil,
       markeredgecolor = item.markeredgecolor,

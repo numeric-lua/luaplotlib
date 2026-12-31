@@ -45,6 +45,7 @@ local marker_angles = {}
 local width_names = { 0.5, 1.2 }
 local markers, alphas, edges, widths, marker_sizes = {}, {}, {}, {}, {}
 local fill_alphas, edge_alphas = {}, {}
+local scatter_hatches = {}
 for index = 1, #x do
   markers[index] = marker_names[(index - 1) % #marker_names + 1]
   alphas[index] = 0.35 + 0.65 * (((index - 1) % 10) / 9)
@@ -54,6 +55,7 @@ for index = 1, #x do
   marker_angles[index] = ((index - 1) % 8) * 15
   fill_alphas[index] = ({ 0.35, 0.55, 0.75, 0.95 })[(index - 1) % 4 + 1]
   edge_alphas[index] = ({ 0.4, 0.6, 0.8 })[(index - 1) % 3 + 1]
+  scatter_hatches[index] = ({ "/", "\\", "+", "." })[(index - 1) % 4 + 1]
 end
 
 local fig = plt.figure({ width = 800, height = 540 })
@@ -64,7 +66,7 @@ fig:scatter(x, y, {
   size = 5.2,
   markers = markers,
   sizes = marker_sizes,
-  alphas = alphas,
+  alphas = alphas, hatches = scatter_hatches,
   fillalpha = 0.9, fillalphas = fill_alphas,
   edgealpha = 0.5, edgealphas = edge_alphas,
   markerangles = marker_angles,

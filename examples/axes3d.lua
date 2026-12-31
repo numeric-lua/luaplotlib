@@ -178,7 +178,7 @@ local clean = plt.figure3d({
 clean:title("3-D series without the box")
 clean:plot(hx, hy, hz, { color = "#0f766e", linewidth = 3 })
 clean:scatter({ 0 }, { 0 }, { 1.1 }, {
-  color = "#be123c", markersize = 9, marker = "diamond",
+  color = "#be123c", markersize = 9, marker = "diamond", hatch = ".",
 })
 local clean_path = root .. "/examples/output/axes3d-clean.svg"
 clean:savefig(clean_path)

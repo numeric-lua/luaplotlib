@@ -94,6 +94,8 @@ local POLAR_SCATTER_OPTIONS = {
   markersizes = true,
   alpha = true,
   alphas = true,
+  hatch = true,
+  hatches = true,
   edgealpha = true,
   edgealphas = true,
   fillalpha = true,
@@ -438,6 +440,8 @@ local SCATTER_OPTIONS = {
   markersizes = true,
   alpha = true,
   alphas = true,
+  hatch = true,
+  hatches = true,
   edgealpha = true,
   edgealphas = true,
   fillalpha = true,
@@ -3491,6 +3495,25 @@ function Figure:polar_scatter(theta, r, opts)
   local edgelinestyles = checked_marker_linestyles(opts.edgelinestyles, #tv,
     "polar scatter", "edgelinestyles")
   local style = checked_style(self, style_opts, "polar scatter")
+  if opts.hatch ~= nil then
+    if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
+      fail("polar scatter hatch must be /, \\, |, -, +, x, ., or o")
+    end
+    style.hatch = opts.hatch
+  end
+  if opts.hatches ~= nil then
+    if type(opts.hatches) ~= "table" or #opts.hatches ~= #tv then
+      fail("polar scatter hatches must match the number of points")
+    end
+    style.hatches = {}
+    for index = 1, #tv do
+      local value = opts.hatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("polar scatter hatches must be /, \\, |, -, +, x, ., or o")
+      end
+      style.hatches[index] = value
+    end
+  end
   local marker_list, marker
   if opts.markers ~= nil then
     marker_list, marker = checked_markers(opts.markers, #tv, "polar scatter")
@@ -6137,6 +6160,25 @@ function Figure:scatter(x, y, opts)
   local edgelinestyles = checked_marker_linestyles(opts.edgelinestyles, #xv,
     "scatter", "edgelinestyles")
   local style = checked_style(self, style_opts, "scatter")
+  if opts.hatch ~= nil then
+    if type(opts.hatch) ~= "string" or not HATCH_TYPES[opts.hatch] then
+      fail("scatter hatch must be /, \\, |, -, +, x, ., or o")
+    end
+    style.hatch = opts.hatch
+  end
+  if opts.hatches ~= nil then
+    if type(opts.hatches) ~= "table" or #opts.hatches ~= #xv then
+      fail("scatter hatches must match the number of points")
+    end
+    style.hatches = {}
+    for index = 1, #xv do
+      local value = opts.hatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("scatter hatches must be /, \\, |, -, +, x, ., or o")
+      end
+      style.hatches[index] = value
+    end
+  end
   local marker_list, marker
   if opts.markers ~= nil then
     marker_list, marker = checked_markers(opts.markers, #xv, "scatter")

@@ -1459,6 +1459,9 @@ local function render_scatter(series, map_x, map_y, buf)
   for i = 1, #series.x do
     local radius = style.radii and style.radii[i] or style.radius
     local color = style.colors and style.colors[i] or style.color
+    local fill = color
+    local hatch = style.hatches and style.hatches[i] or style.hatch
+    if hatch then fill = "url(#" .. hatch_id(hatch, color) .. ")" end
     local marker = style.markers and style.markers[i] or style.marker
     local alpha = style.alphas and style.alphas[i] or style.alpha
     local edge = style.edgecolors and style.edgecolors[i] or style.edgecolor
@@ -1495,7 +1498,7 @@ local function render_scatter(series, map_x, map_y, buf)
     end
     local angle = style.markerangles and style.markerangles[i] or 0
     buf[#buf + 1] = markers.svg(marker, "point",
-      map_x(series.x[i]), map_y(series.y[i]), radius, color, fade,
+      map_x(series.x[i]), map_y(series.y[i]), radius, fill, fade,
       point_outline, angle)
   end
   buf[#buf + 1] = '  </g>'

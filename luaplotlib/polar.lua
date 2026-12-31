@@ -620,6 +620,9 @@ local function render_scatter(series, figure, cfg, geom, buf)
   for index = 1, #series.theta do
     local radius = style.radii and style.radii[index] or style.radius
     local color = style.colors and style.colors[index] or style.color
+    local fill = color
+    local hatch = style.hatches and style.hatches[index] or style.hatch
+    if hatch then fill = "url(#" .. hatch_id(hatch, color) .. ")" end
     local x, y = M.point(figure, cfg, geom, series.theta[index],
       series.r[index])
     local marker = style.markers and style.markers[index] or style.marker
@@ -658,7 +661,7 @@ local function render_scatter(series, figure, cfg, geom, buf)
         string.format(' stroke-opacity="%s"', util.fmt(edge_alpha))
     end
     local angle = style.markerangles and style.markerangles[index] or 0
-    buf[#buf + 1] = markers.svg(marker, "point", x, y, radius, color,
+    buf[#buf + 1] = markers.svg(marker, "point", x, y, radius, fill,
       fade, point_outline, angle)
   end
   buf[#buf + 1] = '  </g>'
@@ -3984,6 +3987,32 @@ function M.to_svg(figure)
           series.style.hatches[index] or series.style.hatch
         if hatch then
           local fill = series.colors and series.colors[index] or
+            series.style.color
+          local key = hatch .. fill
+          if not hatch_seen[key] then
+            hatch_seen[key] = true
+            local spec = HATCH_PATTERNS[hatch]
+            if spec then
+              add(string.format(
+                '  <pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
+                hatch_id(hatch, fill),
+                spec.transform and
+                  (' patternTransform="' .. spec.transform .. '"') or ""))
+              add('   <rect width="6" height="6" fill="' .. fill ..
+                '" fill-opacity="0.15"/>')
+              add('   ' .. spec.body)
+              add('  </pattern>')
+            end
+          end
+        end
+      end
+    elseif series.kind == "scatter" and
+        (series.style.hatch or series.style.hatches) then
+      for index = 1, #series.theta do
+        local hatch = series.style.hatches and series.style.hatches[index] or
+          series.style.hatch
+        if hatch then
+          local fill = series.style.colors and series.style.colors[index] or
             series.style.color
           local key = hatch .. fill
           if not hatch_seen[key] then

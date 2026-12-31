@@ -70,7 +70,7 @@ grep -q 'rotate(45 ' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should rotate polar scatter markers"
 grep -q 'class="point"[^>]*r="3"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should vary polar scatter marker sizes"
-grep -q 'class="point"[^>]*fill="#1d4ed8"' "$POLAR_BASIC" ||
+grep -q 'class="point"[^>]*fill="url(#polar-hatch-2e-1d4ed8)"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should vary polar scatter marker colors"
 grep -q 'class="point"[^>]*stroke-width="2"' "$POLAR_BASIC" ||
   fail "$POLAR_BASIC should vary polar scatter outline widths"
@@ -909,6 +909,8 @@ grep -q 'class="series series-surface"' "$AXES3D" ||
 AXES3D_CLEAN=examples/output/axes3d-clean.svg
 grep -q 'data-showbox="false"' "$AXES3D_CLEAN" ||
   fail "$AXES3D_CLEAN should hide its box"
+grep -q 'class="scatter3d-marker"[^>]*fill="url(#hatch3d-2e-' "$AXES3D_CLEAN" ||
+  fail "$AXES3D_CLEAN should hatch scatter markers"
 if grep -q 'class="axes3d-ticks"' "$AXES3D_CLEAN"; then
   fail "$AXES3D_CLEAN should hide its ticks with the box"
 fi
@@ -2199,6 +2201,8 @@ scatter_fills=$(grep -o 'class="point"[^>]*fill="[^"]*"' "$SCATTER_COLORS" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$scatter_fills" -gt 1 ] ||
   fail "$SCATTER_COLORS maps every point to the same color"
+grep -q 'class="point"[^>]*fill="url(#hatch' "$SCATTER_COLORS" ||
+  fail "$SCATTER_COLORS should hatch points"
 scatter_shapes=$(grep -oE '<(circle|rect|polygon) class="point"' "$SCATTER_COLORS" |
   sed -E 's/<([a-z]+).*/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$scatter_shapes" -eq 3 ] ||
