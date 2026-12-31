@@ -39,6 +39,7 @@ local edge_colors, line_widths, alphas = {}, {}, {}
 local line_styles, edge_alphas, line_alphas, value_colors = {}, {}, {}, {}
 local value_rotations, value_bg_colors, value_bg_alphas = {}, {}, {}
 local value_offsets = {}
+local bar_hatches = {}
 local value_bg_pads, value_bg_corners = {}, {}
 local value_bg_edges, value_bg_edge_widths, value_bg_edge_alphas = {}, {}, {}
 local value_halo_colors, value_halo_widths, value_halo_alphas = {}, {}, {}
@@ -53,6 +54,7 @@ for i = 1, sectors do
   line_widths[i] = 1 + ((i - 1) % 3)
   alphas[i] = 0.65 + 0.35 * ((i - 1) % 4) / 3
   value_offsets[i] = 2 + (i - 1) % 3
+  bar_hatches[i] = ({ ".", "o", "|" })[(i - 1) % 3 + 1]
   line_styles[i] = ({ "solid", "dashed", "dotted" })[(i - 1) % 3 + 1]
   edge_alphas[i] = 0.55 + 0.45 * ((i - 1) % 3) / 2
   line_alphas[i] = edge_alphas[i]
@@ -73,7 +75,7 @@ end
 local fig = plt.figure({ width = 620, height = 620, dpi = 100 })
 fig:polar_bar(theta, radius, {
   widths = 2 * math.pi / sectors * 0.9,
-  hatch = ".",
+  hatches = bar_hatches,
   colors = colors,
   label = "radial bars",
   edgecolors = edge_colors,

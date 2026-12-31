@@ -80,6 +80,7 @@ fig:quiver(x, y, u, v, {
   colors = arrow_colors,
   pivots = arrow_pivots,
   scales = arrow_scales,
+  headhatch = "/",
   heads = arrow_heads,
   headwidths = arrow_headwidths,
   linewidths = arrow_widths,

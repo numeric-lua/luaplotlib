@@ -1592,6 +1592,12 @@ local function render_quiver(series, map_x, map_y, buf)
       string.format(' fill-opacity="%s"', util.fmt(head_fill_alpha)) or ""
     local head_edge_opacity = head_edge_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(head_edge_alpha)) or ""
+    local head_paint = head_color
+    local entry_head_hatch = style.headhatches and
+      style.headhatches[entry.index] or style.headhatch
+    if entry_head_hatch then
+      head_paint = "url(#" .. hatch_id(entry_head_hatch, head_color) .. ")"
+    end
     local entry_scale = series.scales and series.scales[entry.index] or 1
     local length = entry.length * scale * entry_scale
     local base_length = entry.length
@@ -1662,7 +1668,7 @@ local function render_quiver(series, map_x, map_y, buf)
         util.fmt(tip_x), util.fmt(tip_y),
         util.fmt(neck_x + px), util.fmt(neck_y + py),
         util.fmt(neck_x - px), util.fmt(neck_y - py),
-        head_color, head_fill, head_outline)
+        head_paint, head_fill, head_outline)
     end
     buf[#buf + 1] = '   </g>'
   end
@@ -3972,6 +3978,19 @@ local function hatch_defs(fig)
               series.color_vmin or series.vmin,
               series.color_vmax or series.vmax))
           end
+        end
+      end
+    end
+    if series.kind == "quiver" and style and
+        (style.headhatch or style.headhatches) then
+      for index = 1, #series.x do
+        local hatch = style.headhatches and style.headhatches[index] or
+          style.headhatch
+        if hatch then
+          local color = style.headcolors and style.headcolors[index] or
+            style.headcolor or style.colors and style.colors[index] or
+            style.color
+          add(hatch, color)
         end
       end
     end

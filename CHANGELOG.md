@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:polar_bar` accepts `hatches`; `fig:quiver` and `fig:polar_quiver`
+  accept `headhatch`/`headhatches`.
 - `fig:violinplot` and `fig:boxplot` accept `hatch`/`hatches`;
   `fig:polar_bar` accepts `hatch`.
 - `fig:quiver` and `fig:polar_quiver` accept per-vector `scales`;

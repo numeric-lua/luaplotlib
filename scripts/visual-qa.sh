@@ -193,6 +193,8 @@ grep -q 'class="polar-bar"[^>]*stroke-opacity="0.55"' "$POLAR_BARS" ||
   fail "$POLAR_BARS should apply polar bar line alpha"
 grep -q 'class="polar-bar"[^>]*fill="url(#polar-hatch' "$POLAR_BARS" ||
   fail "$POLAR_BARS should hatch polar bars"
+grep -q 'class="polar-bar"[^>]*fill="url(#polar-hatch-6f-' "$POLAR_BARS" ||
+  fail "$POLAR_BARS should vary polar bar hatches"
 polar_bar_edges=$(grep -o 'class="polar-bar"[^>]*stroke="[^"]*"' "$POLAR_BARS" |
   sed -E 's/.*stroke="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$polar_bar_edges" -ge 3 ] ||
@@ -1942,6 +1944,8 @@ grep -q 'data-scale-mode="auto"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should advertise its automatic scale"
 grep -q 'data-pivot="middle"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should advertise its middle pivot"
+grep -q 'class="quiver-head"[^>]*fill="url(#hatch' "$QUIVER_CART" ||
+  fail "$QUIVER_CART should hatch quiver heads"
 grep -q 'data-headwidth="0.7"' "$QUIVER_CART" ||
   fail "$QUIVER_CART should expose its first head width"
 quiver_colors=$(grep -o 'class="quiver-shaft"[^>]*stroke="[^"]*"' "$QUIVER_CART" |

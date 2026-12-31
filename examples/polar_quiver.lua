@@ -84,6 +84,7 @@ fig:polar_quiver(theta, r, u, v, {
   linewidths = arrow_widths,
   pivots = arrow_pivots,
   scales = arrow_scales,
+  headhatch = "o",
   heads = arrow_heads,
   headwidths = arrow_headwidths,
   alphas = arrow_alphas,

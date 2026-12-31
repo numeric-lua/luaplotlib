@@ -124,6 +124,7 @@ local POLAR_BAR_OPTIONS = {
   widths = true,
   alpha = true,
   hatch = true,
+  hatches = true,
   alphas = true,
   edgecolor = true,
   edgecolors = true,
@@ -278,6 +279,8 @@ local POLAR_QUIVER_OPTIONS = {
   headedgecolors = true,
   headedgewidth = true,
   headedgewidths = true,
+  headhatch = true,
+  headhatches = true,
   headlinejoin = true,
   headlinejoins = true,
   headlinestyle = true,
@@ -1242,6 +1245,8 @@ local QUIVER_OPTIONS = {
   headedgecolors = true,
   headedgewidth = true,
   headedgewidths = true,
+  headhatch = true,
+  headhatches = true,
   headlinejoin = true,
   headlinejoins = true,
   headlinestyle = true,
@@ -2584,6 +2589,27 @@ function Figure:quiver(x, y, u, v, opts)
       fail("quiver scale must be positive")
     end
   end
+  local headhatch
+  if opts.headhatch ~= nil then
+    if type(opts.headhatch) ~= "string" or not HATCH_TYPES[opts.headhatch] then
+      fail("quiver headhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    headhatch = opts.headhatch
+  end
+  local headhatches
+  if opts.headhatches ~= nil then
+    if type(opts.headhatches) ~= "table" or #opts.headhatches ~= count then
+      fail("quiver headhatches must match the number of vectors")
+    end
+    headhatches = {}
+    for index = 1, count do
+      local value = opts.headhatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("quiver headhatches must be /, \\, |, -, +, x, ., or o")
+      end
+      headhatches[index] = value
+    end
+  end
   local scales
   if opts.scales ~= nil then
     if type(opts.scales) ~= "table" or #opts.scales ~= count then
@@ -2856,6 +2882,8 @@ function Figure:quiver(x, y, u, v, opts)
   style.headedgecolors = headedgecolors
   style.headedgewidth = headedgewidth
   style.headedgewidths = headedgewidths
+  style.headhatch = headhatch
+  style.headhatches = headhatches
   style.headfillalpha = headfillalpha
   style.headfillalphas = headfillalphas
   style.headedgealpha = headedgealpha
@@ -3536,6 +3564,20 @@ function Figure:polar_bar(theta, r, opts)
     end
     hatch = opts.hatch
   end
+  local hatches
+  if opts.hatches ~= nil then
+    if type(opts.hatches) ~= "table" or #opts.hatches ~= #tv then
+      fail("polar bar hatches must match the number of bars")
+    end
+    hatches = {}
+    for index = 1, #tv do
+      local value = opts.hatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("polar bar hatches must be /, \\, |, -, +, x, ., or o")
+      end
+      hatches[index] = value
+    end
+  end
   local widths = {}
   local width_arg = opts.width
   if opts.widths ~= nil then width_arg = opts.widths end
@@ -3724,6 +3766,7 @@ function Figure:polar_bar(theta, r, opts)
   style.linewidths = linewidths
   style.edgecolors = edgecolors
   style.hatch = hatch
+  style.hatches = hatches
   style.alpha = alpha
   style.alphas = alphas
   style.linestyles = linestyles
@@ -4514,6 +4557,27 @@ function Figure:polar_quiver(theta, r, u, v, opts)
       fail("polar quiver scale must be positive")
     end
   end
+  local headhatch
+  if opts.headhatch ~= nil then
+    if type(opts.headhatch) ~= "string" or not HATCH_TYPES[opts.headhatch] then
+      fail("polar quiver headhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    headhatch = opts.headhatch
+  end
+  local headhatches
+  if opts.headhatches ~= nil then
+    if type(opts.headhatches) ~= "table" or #opts.headhatches ~= count then
+      fail("polar quiver headhatches must match the number of vectors")
+    end
+    headhatches = {}
+    for index = 1, count do
+      local value = opts.headhatches[index]
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("polar quiver headhatches must be /, \\, |, -, +, x, ., or o")
+      end
+      headhatches[index] = value
+    end
+  end
   local scales
   if opts.scales ~= nil then
     if type(opts.scales) ~= "table" or #opts.scales ~= count then
@@ -4786,6 +4850,8 @@ function Figure:polar_quiver(theta, r, u, v, opts)
   style.headedgecolors = headedgecolors
   style.headedgewidth = headedgewidth
   style.headedgewidths = headedgewidths
+  style.headhatch = headhatch
+  style.headhatches = headhatches
   style.headfillalpha = headfillalpha
   style.headfillalphas = headfillalphas
   style.headedgealpha = headedgealpha

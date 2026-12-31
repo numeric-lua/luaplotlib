@@ -706,8 +706,9 @@ local function render_bar(series, figure, cfg, geom, buf)
       local bar_width = style.linewidths and style.linewidths[index] or
         style.linewidth or 1
       local bar_fill = color
-      if style.hatch then
-        bar_fill = "url(#" .. hatch_id(style.hatch, color) .. ")"
+      local bar_hatch = style.hatches and style.hatches[index] or style.hatch
+      if bar_hatch then
+        bar_fill = "url(#" .. hatch_id(bar_hatch, color) .. ")"
       end
       local bar_alpha = style.alphas and style.alphas[index] or style.alpha
       local fill_opacity = bar_alpha < 1 and
@@ -973,6 +974,12 @@ local function render_quiver(series, figure, cfg, geom, buf)
       string.format(' fill-opacity="%s"', util.fmt(head_fill_alpha)) or ""
     local head_edge_opacity = head_edge_alpha < 1 and
       string.format(' stroke-opacity="%s"', util.fmt(head_edge_alpha)) or ""
+    local head_paint = head_color
+    local entry_head_hatch = style.headhatches and
+      style.headhatches[index] or style.headhatch
+    if entry_head_hatch then
+      head_paint = "url(#" .. hatch_id(entry_head_hatch, head_color) .. ")"
+    end
     local u, v = series.u[index], series.v[index]
     local raw = math.sqrt(u * u + v * v)
     if raw > 1e-12 then
@@ -1054,7 +1061,7 @@ local function render_quiver(series, figure, cfg, geom, buf)
           util.fmt(tip_x), util.fmt(tip_y),
           util.fmt(neck_x + px), util.fmt(neck_y + py),
           util.fmt(neck_x - px), util.fmt(neck_y - py),
-          head_color, head_fill, head_outline)
+          head_paint, head_fill, head_outline)
       end
       buf[#buf + 1] = '   </g>'
     end
@@ -3970,23 +3977,57 @@ function M.to_svg(figure)
     end
   end
   for _, series in ipairs(state.series) do
-    if series.kind == "bar" and series.style.hatch then
+    if series.kind == "bar" and
+        (series.style.hatch or series.style.hatches) then
       for index = 1, #series.theta do
-        local fill = series.colors and series.colors[index] or series.style.color
-        local key = series.style.hatch .. fill
-        if not hatch_seen[key] then
-          hatch_seen[key] = true
-          local spec = HATCH_PATTERNS[series.style.hatch]
-          if spec then
-            add(string.format(
-              '  <pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
-              hatch_id(series.style.hatch, fill),
-              spec.transform and
-                (' patternTransform="' .. spec.transform .. '"') or ""))
-            add('   <rect width="6" height="6" fill="' .. fill ..
-              '" fill-opacity="0.15"/>')
-            add('   ' .. spec.body)
-            add('  </pattern>')
+        local hatch = series.style.hatches and
+          series.style.hatches[index] or series.style.hatch
+        if hatch then
+          local fill = series.colors and series.colors[index] or
+            series.style.color
+          local key = hatch .. fill
+          if not hatch_seen[key] then
+            hatch_seen[key] = true
+            local spec = HATCH_PATTERNS[hatch]
+            if spec then
+              add(string.format(
+                '  <pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
+                hatch_id(hatch, fill),
+                spec.transform and
+                  (' patternTransform="' .. spec.transform .. '"') or ""))
+              add('   <rect width="6" height="6" fill="' .. fill ..
+                '" fill-opacity="0.15"/>')
+              add('   ' .. spec.body)
+              add('  </pattern>')
+            end
+          end
+        end
+      end
+    elseif series.kind == "quiver" and series.style and
+        (series.style.headhatch or series.style.headhatches) then
+      for index = 1, #series.theta do
+        local hatch = series.style.headhatches and
+          series.style.headhatches[index] or series.style.headhatch
+        if hatch then
+          local fill = series.style.headcolors and
+            series.style.headcolors[index] or series.style.headcolor or
+            series.style.colors and series.style.colors[index] or
+            series.style.color
+          local key = hatch .. fill
+          if not hatch_seen[key] then
+            hatch_seen[key] = true
+            local spec = HATCH_PATTERNS[hatch]
+            if spec then
+              add(string.format(
+                '  <pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
+                hatch_id(hatch, fill),
+                spec.transform and
+                  (' patternTransform="' .. spec.transform .. '"') or ""))
+              add('   <rect width="6" height="6" fill="' .. fill ..
+                '" fill-opacity="0.15"/>')
+              add('   ' .. spec.body)
+              add('  </pattern>')
+            end
           end
         end
       end
@@ -4195,6 +4236,9 @@ local function copy_style(style)
     elinewidths = style.elinewidths and copy_array(style.elinewidths) or nil,
     ecolors = style.ecolors and copy_array(style.ecolors) or nil,
     hatch = style.hatch,
+    hatches = style.hatches and copy_array(style.hatches) or nil,
+    headhatch = style.headhatch,
+    headhatches = style.headhatches and copy_array(style.headhatches) or nil,
     radius = style.radius,
     elinewidth = style.elinewidth,
     ecolor = style.ecolor,

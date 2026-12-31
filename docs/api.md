@@ -376,8 +376,8 @@ Draw radial bar wedges. `theta` and `r` must be the same length; `r` values must
 be non-negative. `width`/`widths` is the angular span of each bar in radians and defaults
 to `0.8`; it may be a single number or an array with one width per bar. Widths
 must be greater than zero and at most `2*pi`; a full-turn bar is rendered as a
-disk. `colors` may provide one fill color per bar, `hatch` enables a shared hatch
-pattern, while `color` and `label`
+disk. `colors` may provide one fill color per bar, `hatch`/`hatches` enable shared
+or per-bar hatch patterns, while `color` and `label`
 behave like Cartesian bars. `edgecolors`, `linewidth`/`linewidths`, `alpha`/`alphas`, `edgealpha`, and
 `edgealphas` may be one value or one per bar; `color` and `colors` cannot be combined.
 `show_values` labels each positive bar at its mid-angle. `valuecolor`,
@@ -680,6 +680,8 @@ per vector):
 | `headedgecolors` | per-vector head outlines | no outline |
 | `headedgewidth` | number ≥ 0 or per-vector array | `1` |
 | `headedgewidths` | per-vector head outline widths | `headedgewidth` |
+| `headhatch` | shared hatch pattern for arrow heads | none |
+| `headhatches` | per-vector head hatch patterns | `headhatch` |
 | `shaftalphas` | per-vector shaft opacity | `alpha` |
 | `headfillalpha` | number in [0, 1] | `alpha` |
 | `headfillalphas` | per-vector head fill opacity | `headfillalpha` |
@@ -747,6 +749,8 @@ would retrace earlier coverage.
 | `headedgecolor` | color string | no outline |
 | `headedgewidth` | number ≥ 0 | `1` |
 | `headedgewidths` | per-vector head outline widths | `headedgewidth` |
+| `headhatch` | shared hatch pattern for arrow heads | none |
+| `headhatches` | per-vector head hatch patterns | `headhatch` |
 | `headlinejoin` | `"miter"`, `"round"`, or `"bevel"` for arrowheads | `"miter"` |
 | `headedgealpha` | number in [0, 1] | `arrowalpha` |
 | `headlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `"solid"` |
