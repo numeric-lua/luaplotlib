@@ -1,5 +1,8 @@
 ## Unreleased
 
+- 3-D title/label/tick styles accept `backgroundhatch`; polar axis tick
+  backgrounds accept `tick_backgroundhatch`/`theta_tick_backgroundhatch`/
+  `r_tick_backgroundhatch`.
 - `fig:pie` label/percent backgrounds accept
   `labelbackgroundhatch`/`labelbackgroundhatches` and
   `pctbackgroundhatch`/`pctbackgroundhatches`; `fig:legend` accepts

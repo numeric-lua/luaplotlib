@@ -15022,6 +15022,7 @@ function Figure:polar_axes_style(opts)
     theta_grid_linestyle = true, r_grid_linestyle = true,
     tick_color = true, tick_fontsize = true,
     tick_weight = true, tick_backgroundcolor = true,
+    tick_backgroundhatch = true,
     tick_backgroundalpha = true, tick_backgroundpad = true,
     tick_backgroundcorner = true, tick_backgroundedgecolor = true,
     tick_backgroundedgewidth = true, tick_backgroundedgealpha = true,
@@ -15030,7 +15031,9 @@ function Figure:polar_axes_style(opts)
     theta_tick_backgroundedgealpha = true,
     r_tick_backgroundedgealpha = true,
     theta_tick_backgroundcolor = true,
+    theta_tick_backgroundhatch = true,
     r_tick_backgroundcolor = true,
+    r_tick_backgroundhatch = true,
     theta_tick_backgroundalpha = true,
     r_tick_backgroundalpha = true,
     theta_tick_backgroundlinestyle = true,
@@ -15226,6 +15229,13 @@ function Figure:polar_axes_style(opts)
     self._polar_axes_style.tick_backgroundcolor = util.check_color(
       opts.tick_backgroundcolor, "polar tick_backgroundcolor")
   end
+  if opts.tick_backgroundhatch ~= nil then
+    if type(opts.tick_backgroundhatch) ~= "string" or
+        not HATCH_TYPES[opts.tick_backgroundhatch] then
+      fail("polar tick_backgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    self._polar_axes_style.tick_backgroundhatch = opts.tick_backgroundhatch
+  end
   if opts.tick_backgroundalpha ~= nil then
     self._polar_axes_style.tick_backgroundalpha = util.check_alpha(
       opts.tick_backgroundalpha, "polar tick_backgroundalpha")
@@ -15291,9 +15301,25 @@ function Figure:polar_axes_style(opts)
     self._polar_axes_style.theta_tick_backgroundcolor = util.check_color(
       opts.theta_tick_backgroundcolor, "polar theta_tick_backgroundcolor")
   end
+  if opts.theta_tick_backgroundhatch ~= nil then
+    if type(opts.theta_tick_backgroundhatch) ~= "string" or
+        not HATCH_TYPES[opts.theta_tick_backgroundhatch] then
+      fail("polar theta_tick_backgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    self._polar_axes_style.theta_tick_backgroundhatch =
+      opts.theta_tick_backgroundhatch
+  end
   if opts.r_tick_backgroundcolor ~= nil then
     self._polar_axes_style.r_tick_backgroundcolor = util.check_color(
       opts.r_tick_backgroundcolor, "polar r_tick_backgroundcolor")
+  end
+  if opts.r_tick_backgroundhatch ~= nil then
+    if type(opts.r_tick_backgroundhatch) ~= "string" or
+        not HATCH_TYPES[opts.r_tick_backgroundhatch] then
+      fail("polar r_tick_backgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    self._polar_axes_style.r_tick_backgroundhatch =
+      opts.r_tick_backgroundhatch
   end
   if opts.theta_tick_backgroundalpha ~= nil then
     self._polar_axes_style.theta_tick_backgroundalpha = util.check_alpha(

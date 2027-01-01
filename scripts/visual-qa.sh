@@ -364,7 +364,7 @@ grep -q 'class="r-tick"[^>]*fill="#b45309"[^>]*fill-opacity="0.75"' "$POLAR_ANNO
 polar_tick_bg=$(grep -o 'class="theta-tick-background"' "$POLAR_ANNOT" | wc -l | tr -d ' ')
 [ "$polar_tick_bg" -ge 4 ] ||
   fail "$POLAR_ANNOT should back its theta ticks"
-grep -q 'class="theta-tick-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.5"' "$POLAR_ANNOT" ||
+grep -q 'class="theta-tick-background"[^>]*rx="3" fill="url(#polar-hatch-2f-f8fafc)" fill-opacity="0.85" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.5"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style polar tick backgrounds"
 grep -q 'class="theta-tick"[^>]*paint-order="stroke" stroke="#f8fafc" stroke-width="2" stroke-opacity="0.65"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should halo its polar theta ticks"
@@ -398,11 +398,11 @@ grep -q 'class="theta-tick-background"[^>]*stroke-opacity="0.5"' "$POLAR_ANNOT" 
   fail "$POLAR_ANNOT should fade theta tick box outlines"
 grep -q 'class="r-tick-background"[^>]*stroke-opacity="0.9"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade r tick box outlines"
-grep -q 'class="theta-tick-background"[^>]*fill="#f8fafc" fill-opacity="0.85"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
+grep -q 'class="theta-tick-background"[^>]*fill="url(#polar-hatch-2f-f8fafc)" fill-opacity="0.85"[^>]*stroke-dasharray="6 4"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style theta tick boxes per axis"
-grep -q 'class="r-tick-background"[^>]*fill="#fef3c7" fill-opacity="0.75"[^>]*stroke-dasharray="2 3"' "$POLAR_ANNOT" ||
+grep -q 'class="r-tick-background"[^>]*fill="url(#polar-hatch-7c-fef3c7)" fill-opacity="0.75"[^>]*stroke-dasharray="2 3"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should style r tick boxes per axis"
-grep -q 'class="r-tick-background"[^>]*rx="5" fill="#fef3c7" fill-opacity="0.75"[^>]*stroke-width="2"' "$POLAR_ANNOT" ||
+grep -q 'class="r-tick-background"[^>]*rx="5" fill="url(#polar-hatch-7c-fef3c7)" fill-opacity="0.75"[^>]*stroke-width="2"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should size r tick boxes per axis"
 grep -q 'class="r-tick-background"[^>]*stroke="#b45309"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should color r tick box outlines"
@@ -751,7 +751,7 @@ grep -q '<rect[^>]*height="6"[^>]*stroke-linejoin="round"' examples/output/bars-
 AXES3D=examples/output/axes3d.svg
 grep -q 'data-dist="1.5"' "$AXES3D" ||
   fail "$AXES3D should expose its camera distance"
-grep -q 'class="title-background"[^>]*rx="6" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1.5"' "$AXES3D" ||
+grep -q 'class="title-background"[^>]*rx="6" fill="url(#hatch3d-2e-f8fafc)" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1.5"' "$AXES3D" ||
   fail "$AXES3D should back its title"
 grep -q '<text x="[^"]*" y="28"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.9"' "$AXES3D" ||
   fail "$AXES3D should halo its title"
@@ -766,12 +766,12 @@ grep -q 'paint-order="stroke" stroke="#ffffff" stroke-width="1.5" stroke-opacity
 axes3d_tick_bg=$(grep -o 'class="tick-label-background"' "$AXES3D" | wc -l | tr -d ' ')
 [ "$axes3d_tick_bg" -ge 9 ] ||
   fail "$AXES3D should back its tick labels"
-grep -q 'class="tick-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0.85"' "$AXES3D" ||
+grep -q 'class="tick-label-background"[^>]*rx="2" fill="url(#hatch3d-7c-f8fafc)" fill-opacity="0.85"' "$AXES3D" ||
   fail "$AXES3D should style tick backgrounds"
 axes3d_label_bg=$(grep -o 'class="axis-label-background"' "$AXES3D" | wc -l | tr -d ' ')
 [ "$axes3d_label_bg" -eq 3 ] ||
   fail "$AXES3D should back its three axis labels"
-grep -q 'class="axis-label-background"[^>]*rx="4" fill="#f8fafc" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.8"' "$AXES3D" ||
+grep -q 'class="axis-label-background"[^>]*rx="4" fill="url(#hatch3d-2f-f8fafc)" fill-opacity="0.9" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.8"' "$AXES3D" ||
   fail "$AXES3D should style axis label backgrounds"
 grep -q 'class="title-background"[^>]*stroke-linecap="round"' "$AXES3D" ||
   fail "$AXES3D should cap its title background"

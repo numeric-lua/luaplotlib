@@ -101,6 +101,8 @@ fig:polar_axes_style({
   theta_tick_color = "#0f766e", r_tick_color = "#b45309",
   tick_alpha = 0.85, theta_tick_alpha = 0.95, r_tick_alpha = 0.75,
   tick_backgroundcolor = "#f8fafc", tick_backgroundalpha = 0.85,
+  tick_backgroundhatch = ".", theta_tick_backgroundhatch = "/",
+  r_tick_backgroundhatch = "|",
   tick_backgroundpad = 2, tick_backgroundcorner = 3,
   tick_backgroundedgecolor = "#94a3b8", tick_backgroundedgewidth = 1,
   tick_backgroundedgealpha = 0.7, tick_backgroundlinestyle = "dashed",

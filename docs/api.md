@@ -3039,6 +3039,7 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `theta_tick_alpha` | number in [0, 1] | `tick_alpha` |
 | `r_tick_alpha` | number in [0, 1] | `tick_alpha` |
 | `tick_backgroundcolor` | color string | no background |
+| `tick_backgroundhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
 | `tick_backgroundalpha` | number in [0, 1] | `0.9` |
 | `tick_backgroundpad` | number ≥ 0 | `2` |
 | `tick_backgroundcorner` | number ≥ 0 | `2` |
@@ -3052,6 +3053,8 @@ Major tick length and the corresponding label offsets use `ticklength`;
 | `r_tick_backgroundedgealpha` | number in [0, 1] | `tick_backgroundedgealpha` |
 | `theta_tick_backgroundcolor` | color string | `tick_backgroundcolor` |
 | `r_tick_backgroundcolor` | color string | `tick_backgroundcolor` |
+| `theta_tick_backgroundhatch` | hatch pattern | `tick_backgroundhatch` |
+| `r_tick_backgroundhatch` | hatch pattern | `tick_backgroundhatch` |
 | `theta_tick_backgroundalpha` | number in [0, 1] | `tick_backgroundalpha` |
 | `r_tick_backgroundalpha` | number in [0, 1] | `tick_backgroundalpha` |
 | `theta_tick_backgroundlinestyle` | `"solid"`, `"dashed"`, or `"dotted"` | `tick_backgroundlinestyle` |
@@ -3174,22 +3177,25 @@ and the resolved arrays.
 
 - `title(text, { fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
-  backgroundedgecolor, backgroundedgewidth, backgroundedgealpha,
-  backgroundlinestyle, backgroundlinejoin, backgroundlinecap,
+  backgroundhatch, backgroundedgecolor, backgroundedgewidth,
+  backgroundedgealpha, backgroundlinestyle, backgroundlinejoin,
+  backgroundlinecap,
   halocolor, halowidth, haloalpha })` styles the title, its
   optional background box, and text halo.
 - `axes_label_style({ fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
-  backgroundedgecolor, backgroundedgewidth, backgroundedgealpha,
-  backgroundlinestyle, backgroundlinejoin, backgroundlinecap,
+  backgroundhatch, backgroundedgecolor, backgroundedgewidth,
+  backgroundedgealpha, backgroundlinestyle, backgroundlinejoin,
+  backgroundlinecap,
   halocolor, halowidth, haloalpha })` styles all axis
   labels, background boxes, and halos.
 - `box_style({ color, linewidth, linestyle, alpha, capstyle, linejoin })`
   styles the 3-D box.
 - `tick_style({ fontsize, color, fontweight, fontstyle, alpha,
   backgroundcolor, backgroundalpha, backgroundpad, backgroundcorner,
-  backgroundedgecolor, backgroundedgewidth, backgroundedgealpha,
-  backgroundlinestyle, backgroundlinejoin, backgroundlinecap,
+  backgroundhatch, backgroundedgecolor, backgroundedgewidth,
+  backgroundedgealpha, backgroundlinestyle, backgroundlinejoin,
+  backgroundlinecap,
   halocolor, halowidth, haloalpha })` styles tick marks,
   labels, backgrounds, and halos.
 - `facecolor(color)` sets the SVG canvas background.

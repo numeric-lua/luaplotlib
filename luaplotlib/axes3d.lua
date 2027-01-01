@@ -1042,6 +1042,7 @@ function Axes3D:title(text, opts)
       fontsize = true, color = true, fontweight = true,
       fontstyle = true, alpha = true, backgroundcolor = true,
       backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
+      backgroundhatch = true,
       backgroundedgecolor = true, backgroundedgewidth = true,
       backgroundedgealpha = true, backgroundlinestyle = true,
       backgroundlinejoin = true, backgroundlinecap = true,
@@ -1075,6 +1076,13 @@ function Axes3D:title(text, opts)
   if opts ~= nil and opts.backgroundcolor ~= nil then
     self._title_backgroundcolor = util.check_color(opts.backgroundcolor,
       "figure3d title backgroundcolor")
+  end
+  if opts ~= nil and opts.backgroundhatch ~= nil then
+    if type(opts.backgroundhatch) ~= "string" or
+        not HATCH_PATTERNS[opts.backgroundhatch] then
+      error("figure3d title backgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    self._title_backgroundhatch = opts.backgroundhatch
   end
   if opts ~= nil and opts.backgroundalpha ~= nil then
     self._title_backgroundalpha = util.check_alpha(opts.backgroundalpha,
@@ -1147,7 +1155,8 @@ function Axes3D:axes_label_style(opts)
   opts = util.check_options(opts, { fontsize = true, color = true,
       fontstyle = true, fontweight = true, alpha = true,
       backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
-      backgroundcorner = true, backgroundedgecolor = true,
+      backgroundcorner = true, backgroundhatch = true,
+      backgroundedgecolor = true,
       backgroundedgewidth = true, backgroundedgealpha = true,
       backgroundlinestyle = true, backgroundlinejoin = true,
       backgroundlinecap = true,
@@ -1180,6 +1189,13 @@ function Axes3D:axes_label_style(opts)
   if opts.backgroundcolor ~= nil then
     self._label_backgroundcolor = util.check_color(opts.backgroundcolor,
       "figure3d label backgroundcolor")
+  end
+  if opts.backgroundhatch ~= nil then
+    if type(opts.backgroundhatch) ~= "string" or
+        not HATCH_PATTERNS[opts.backgroundhatch] then
+      error("figure3d label backgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    self._label_backgroundhatch = opts.backgroundhatch
   end
   if opts.backgroundalpha ~= nil then
     self._label_backgroundalpha = util.check_alpha(opts.backgroundalpha,
@@ -1286,7 +1302,8 @@ function Axes3D:tick_style(opts)
   opts = util.check_options(opts, { fontsize = true, color = true,
       fontstyle = true, fontweight = true, alpha = true,
       backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
-      backgroundcorner = true, backgroundedgecolor = true,
+      backgroundcorner = true, backgroundhatch = true,
+      backgroundedgecolor = true,
       backgroundedgewidth = true, backgroundedgealpha = true,
       backgroundlinestyle = true, backgroundlinejoin = true,
       backgroundlinecap = true,
@@ -1319,6 +1336,13 @@ function Axes3D:tick_style(opts)
   if opts.backgroundcolor ~= nil then
     self._tick_backgroundcolor = util.check_color(opts.backgroundcolor,
       "figure3d tick backgroundcolor")
+  end
+  if opts.backgroundhatch ~= nil then
+    if type(opts.backgroundhatch) ~= "string" or
+        not HATCH_PATTERNS[opts.backgroundhatch] then
+      error("figure3d tick backgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    self._tick_backgroundhatch = opts.backgroundhatch
   end
   if opts.backgroundalpha ~= nil then
     self._tick_backgroundalpha = util.check_alpha(opts.backgroundalpha,
@@ -1491,6 +1515,31 @@ function Axes3D:to_svg()
       end
     end
   end
+  for _, item in ipairs({
+    { self._title_backgroundhatch, self._title_backgroundcolor },
+    { self._label_backgroundhatch, self._label_backgroundcolor },
+    { self._tick_backgroundhatch, self._tick_backgroundcolor },
+  }) do
+    local hatch, fill = item[1], item[2]
+    if hatch and fill then
+      local key = hatch .. fill
+      if not hatch_seen[key] then
+        hatch_seen[key] = true
+        local spec = HATCH_PATTERNS[hatch]
+        if spec then
+          hatch_defs[#hatch_defs + 1] = string.format(
+            '<pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
+            hatch_id(hatch, fill),
+            spec.transform and
+              (' patternTransform="' .. spec.transform .. '"') or "")
+          hatch_defs[#hatch_defs + 1] = ' <rect width="6" height="6" fill="' ..
+            fill .. '" fill-opacity="0.15"/>'
+          hatch_defs[#hatch_defs + 1] = ' ' .. spec.body
+          hatch_defs[#hatch_defs + 1] = '</pattern>'
+        end
+      end
+    end
+  end
   if #hatch_defs > 0 then
     add('<defs>' .. table.concat(hatch_defs) .. '</defs>')
   end
@@ -1538,12 +1587,17 @@ function Axes3D:to_svg()
           util.fmt(self._title_backgroundedgewidth or 1), edge_opacity,
           bg_dash, bg_join, bg_cap)
       end
+      local title_fill = self._title_backgroundcolor
+      if self._title_backgroundhatch then
+        title_fill = "url(#" ..
+          hatch_id(self._title_backgroundhatch, title_fill) .. ")"
+      end
       add(string.format('<rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(cx - text_width / 2 - pad),
         util.fmt(28 - title_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(title_size + 2 * pad),
         util.fmt(self._title_backgroundcorner or 3),
-        self._title_backgroundcolor,
+        title_fill,
         util.fmt(self._title_backgroundalpha or 0.9), edge))
     end
     add(string.format('<text x="%s" y="28" font-size="%s" fill="%s" text-anchor="middle"%s%s%s%s>%s</text>',
@@ -1865,11 +1919,16 @@ function Axes3D:to_svg()
         util.fmt(self._tick_backgroundedgewidth or 1), edge_opacity,
         bg_dash, bg_join, bg_cap)
     end
+    local tick_fill = self._tick_backgroundcolor
+    if self._tick_backgroundhatch then
+      tick_fill = "url(#" ..
+        hatch_id(self._tick_backgroundhatch, tick_fill) .. ")"
+    end
     add(string.format('<rect class="tick-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
       util.fmt(box_left), util.fmt(y - tick_size + 2 - pad),
       util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
       util.fmt(self._tick_backgroundcorner or 2),
-      self._tick_backgroundcolor,
+      tick_fill,
       util.fmt(self._tick_backgroundalpha or 0.9), edge))
   end
   for _, value in ipairs(ticks_for(b.minx, b.maxx)) do
@@ -1944,12 +2003,17 @@ function Axes3D:to_svg()
         util.fmt(self._label_backgroundedgewidth or 1), edge_opacity,
         bg_dash, bg_join, bg_cap)
     end
+    local label_fill = self._label_backgroundcolor
+    if self._label_backgroundhatch then
+      label_fill = "url(#" ..
+        hatch_id(self._label_backgroundhatch, label_fill) .. ")"
+    end
     add(string.format('<rect class="axis-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
       util.fmt(x - text_width / 2 - pad),
       util.fmt(y - label_size + 2 - pad),
       util.fmt(text_width + 2 * pad), util.fmt(label_size + 2 * pad),
       util.fmt(self._label_backgroundcorner or 2),
-      self._label_backgroundcolor,
+      label_fill,
       util.fmt(self._label_backgroundalpha or 0.9), edge))
   end
   local xlabel_text = self._xlabel or "x"
@@ -2119,6 +2183,7 @@ function Axes3D:to_scene()
     title_fontstyle = self._title_fontstyle or "normal",
     title_alpha = self._title_alpha or 1,
     title_backgroundcolor = self._title_backgroundcolor,
+    title_backgroundhatch = self._title_backgroundhatch,
     title_backgroundalpha = self._title_backgroundalpha or 0.9,
     title_backgroundpad = self._title_backgroundpad or 3,
     title_backgroundcorner = self._title_backgroundcorner or 3,
@@ -2137,6 +2202,7 @@ function Axes3D:to_scene()
     label_fontweight = self._label_fontweight or "normal",
     label_alpha = self._label_alpha or 1,
     label_backgroundcolor = self._label_backgroundcolor,
+    label_backgroundhatch = self._label_backgroundhatch,
     label_backgroundalpha = self._label_backgroundalpha or 0.9,
     label_backgroundpad = self._label_backgroundpad or 2,
     label_backgroundcorner = self._label_backgroundcorner or 2,
@@ -2160,6 +2226,7 @@ function Axes3D:to_scene()
     tick_fontweight = self._tick_fontweight or "normal",
     tick_alpha = self._tick_alpha or 1,
     tick_backgroundcolor = self._tick_backgroundcolor,
+    tick_backgroundhatch = self._tick_backgroundhatch,
     tick_backgroundalpha = self._tick_backgroundalpha or 0.9,
     tick_backgroundpad = self._tick_backgroundpad or 2,
     tick_backgroundcorner = self._tick_backgroundcorner or 2,

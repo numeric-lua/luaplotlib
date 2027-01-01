@@ -2405,14 +2405,21 @@ local function render_theta_labels(figure, cfg, geom, buf)
             axes_style.tick_backgroundedgewidth or 1), edge_opacity,
           bg_dash, bg_join, bg_cap)
       end
+      local theta_bg_fill = axes_style.theta_tick_backgroundcolor or
+        axes_style.tick_backgroundcolor
+      local theta_hatch = axes_style.theta_tick_backgroundhatch or
+        axes_style.tick_backgroundhatch
+      if theta_hatch and theta_bg_fill then
+        theta_bg_fill = "url(#" ..
+          hatch_id(theta_hatch, theta_bg_fill) .. ")"
+      end
       buf[#buf + 1] = string.format(
         '   <rect class="theta-tick-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(box_left), util.fmt(y - tick_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
         util.fmt(axes_style.theta_tick_backgroundcorner or
           axes_style.tick_backgroundcorner or 2),
-        axes_style.theta_tick_backgroundcolor or
-          axes_style.tick_backgroundcolor,
+        theta_bg_fill,
         util.fmt(axes_style.theta_tick_backgroundalpha or
           axes_style.tick_backgroundalpha or 0.9), bg_edge)
     end
@@ -2509,13 +2516,20 @@ local function render_radius_labels(figure, cfg, geom, buf)
             axes_style.tick_backgroundedgewidth or 1), edge_opacity,
           bg_dash, bg_join, bg_cap)
       end
+      local r_bg_fill = axes_style.r_tick_backgroundcolor or
+        axes_style.tick_backgroundcolor
+      local r_hatch = axes_style.r_tick_backgroundhatch or
+        axes_style.tick_backgroundhatch
+      if r_hatch and r_bg_fill then
+        r_bg_fill = "url(#" .. hatch_id(r_hatch, r_bg_fill) .. ")"
+      end
       buf[#buf + 1] = string.format(
         '   <rect class="r-tick-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(geom.cx + 6 - pad), util.fmt(y - tick_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
         util.fmt(axes_style.r_tick_backgroundcorner or
           axes_style.tick_backgroundcorner or 2),
-        axes_style.r_tick_backgroundcolor or axes_style.tick_backgroundcolor,
+        r_bg_fill,
         util.fmt(axes_style.r_tick_backgroundalpha or
           axes_style.tick_backgroundalpha or 0.9), bg_edge)
     end
@@ -3997,6 +4011,38 @@ function M.to_svg(figure)
     '  <clipPath id="%s"><circle cx="%s" cy="%s" r="%s"/></clipPath>',
     clip_id, util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(geom.radius)))
   local hatch_seen = {}
+  local pas = figure._polar_axes_style or {}
+  local tick_hatch_items = {
+    { pas.tick_backgroundhatch, pas.tick_backgroundcolor },
+    { pas.theta_tick_backgroundhatch, pas.theta_tick_backgroundcolor or
+      pas.tick_backgroundcolor },
+    { pas.r_tick_backgroundhatch, pas.r_tick_backgroundcolor or
+      pas.tick_backgroundcolor },
+    { pas.tick_backgroundhatch, pas.theta_tick_backgroundcolor or
+      pas.tick_backgroundcolor },
+    { pas.tick_backgroundhatch, pas.r_tick_backgroundcolor or
+      pas.tick_backgroundcolor },
+  }
+  for _, item in ipairs(tick_hatch_items) do
+    local hatch, fill = item[1], item[2]
+    if hatch and fill then
+      local key = hatch .. fill
+      if not hatch_seen[key] then
+        hatch_seen[key] = true
+        local spec = HATCH_PATTERNS[hatch]
+        if spec then
+          add(string.format(
+            '  <pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
+            hatch_id(hatch, fill),
+            spec.transform and (' patternTransform="' .. spec.transform .. '"') or ""))
+          add('   <rect width="6" height="6" fill="' .. fill ..
+            '" fill-opacity="0.15"/>')
+          add('   ' .. spec.body)
+          add('  </pattern>')
+        end
+      end
+    end
+  end
   for _, annotation in ipairs((figure._polar and figure._polar.annotations) or {}) do
     local bg = annotation.background
     if bg and bg.hatch and bg.color then
@@ -4684,6 +4730,9 @@ function M.to_scene(figure)
       theta_tick_alpha = (figure._polar_axes_style or {}).theta_tick_alpha,
       r_tick_alpha = (figure._polar_axes_style or {}).r_tick_alpha,
       tick_backgroundcolor = (figure._polar_axes_style or {}).tick_backgroundcolor,
+      tick_backgroundhatch = (figure._polar_axes_style or {}).tick_backgroundhatch,
+      theta_tick_backgroundhatch = (figure._polar_axes_style or {}).theta_tick_backgroundhatch,
+      r_tick_backgroundhatch = (figure._polar_axes_style or {}).r_tick_backgroundhatch,
       tick_backgroundalpha = (figure._polar_axes_style or {}).tick_backgroundalpha or 0.9,
       tick_backgroundpad = (figure._polar_axes_style or {}).tick_backgroundpad or 2,
       tick_backgroundcorner = (figure._polar_axes_style or {}).tick_backgroundcorner or 2,

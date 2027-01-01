@@ -906,7 +906,8 @@ accept `backgroundhatch`, and `axis_label_style` accepts `backgroundhatch`; anno
 `tickbackgroundhatch`/`tickbackgroundhatches`; pie label/percent backgrounds
 accept `labelbackgroundhatch`/`labelbackgroundhatches` and
 `pctbackgroundhatch`/`pctbackgroundhatches`, and legend frames accept
-`framehatch`. and quiver/polar_quiver accept per-vector `pivots`/`scales`. Figure
+`framehatch`; 3-D title/label/tick backgrounds and polar axis tick
+backgrounds accept `backgroundhatch` / tick background hatches. and quiver/polar_quiver accept per-vector `pivots`/`scales`. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis
