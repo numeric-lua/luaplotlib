@@ -444,6 +444,8 @@ grep -q 'class="marker"[^>]*stroke-linecap="square"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should cap polar errorbar markers"
 grep -q 'class="marker"[^>]*fill-opacity="0.3"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade polar marker fills"
+grep -q 'class="annotation-background"[^>]*fill="url(#polar-hatch-2e-' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should hatch annotation backgrounds"
 grep -q 'rotate(30 ' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should rotate polar markers"
 
@@ -1143,6 +1145,10 @@ grep -q 'data-minorticks="both"' "$MINOR_SUB" ||
   fail "$MINOR_SUB should enable minor ticks"
 grep -q 'data-grid-zorder="front"' "$MINOR_SUB" ||
   fail "$MINOR_SUB should place its grid in front"
+grep -q 'class="xlabel-background"[^>]*fill="url(#hatch-2e-' "$MINOR_SUB" ||
+  fail "$MINOR_SUB should hatch its xlabel background"
+grep -q 'class="ylabel-background"[^>]*fill="url(#hatch-2e-' "$MINOR_SUB" ||
+  fail "$MINOR_SUB should hatch its ylabel background"
 minor_marks=$(grep -o 'class="minor-tick-mark"' "$MINOR_SUB" | wc -l |
   tr -d ' ')
 [ "$minor_marks" -gt 0 ] || fail "$MINOR_SUB has no minor tick marks"
@@ -1731,7 +1737,7 @@ grep -q 'class="annotation-background"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS has no annotation background"
 grep -q 'class="annotation-text"[^>]*font-weight="bold"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should render a bold annotation"
-grep -q 'class="annotation-background" x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" rx="8" fill="#ffffff" fill-opacity="0.9" stroke="#d62728" stroke-width="2" stroke-dasharray="6 4"' \
+grep -q 'class="annotation-background" x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" rx="8" fill="url(#hatch-2f-ffffff)" fill-opacity="0.9" stroke="#d62728" stroke-width="2" stroke-dasharray="6 4"' \
   "$ANNOTATIONS" || fail "$ANNOTATIONS background styling is incomplete"
 grep -q 'class="annotation-background"[^>]*stroke="#d62728" stroke-width="2" stroke-dasharray="6 4" stroke-opacity="0.8"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should fade its annotation outline"
@@ -2253,9 +2259,9 @@ grep -q 'class="legend-frame"[^>]*stroke-dasharray="6 4"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should dash its legend frame"
 grep -q 'class="legend-title"[^>]*font-style="italic"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should italicize its legend title"
-grep -q 'class="legend-title-background"[^>]*rx="4" fill="#fef3c7" fill-opacity="0.8" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.75"' "$SCATTER_COLORS" ||
+grep -q 'class="legend-title-background"[^>]*rx="4" fill="url(#hatch-2e-fef3c7)" fill-opacity="0.8" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.75"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should back its legend title"
-grep -q 'class="legend-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0.8"' "$SCATTER_COLORS" ||
+grep -q 'class="legend-label-background"[^>]*rx="2" fill="url(#hatch-2f-f8fafc)" fill-opacity="0.8"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should back its legend labels"
 grep -q '<circle [^>]*stroke="#0f172a" stroke-width="2" stroke-opacity="0.6"' "$SCATTER_COLORS" ||
   fail "$SCATTER_COLORS should style legend swatch outlines"

@@ -174,6 +174,7 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelfontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `labelalpha` | number in [0, 1] | `1` |
 | `labelbackgroundcolor` | color string | no background |
+| `labelbackgroundhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
 | `labelbackgroundalpha` | number in [0, 1] | `0.9` |
 | `labelbackgroundpad` | number ≥ 0 | `2` |
 | `labelbackgroundcorner` | number ≥ 0 | `2` |
@@ -2208,7 +2209,8 @@ accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
 background box through `backgroundcolor`, `backgroundalpha`,
 `backgroundpad`, `backgroundcorner`, `backgroundhatch`, `backgroundedgecolor`,
 `backgroundedgewidth`, `backgroundedgealpha`, `backgroundlinestyle`,
-`backgroundlinejoin`, and `backgroundlinecap`. Calling
+`backgroundlinejoin`, `backgroundlinecap`, and `backgroundhatch` (also
+accepted by `axis_label_style`). Calling
 `title(text)` without options keeps the last alignment. Scenes export the
 resolved `title_align`. `fontsize` (number > 0), `color`,
 `fontweight = "normal" | "bold"`, `fontstyle = "normal" | "italic"`, and
@@ -2228,6 +2230,7 @@ accept the same `fontstyle` and `alpha` options, exported as
 | `fontstyle` | `"normal"` or `"italic"` | current style (`"normal"`) |
 | `alpha` | number in [0, 1] | current opacity (`1`) |
 | `backgroundcolor` | color string | no background |
+| `backgroundhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
 | `backgroundalpha` | number in [0, 1] | `0.9` |
 | `backgroundpad` | number ≥ 0 | `2` |
 | `backgroundcorner` | number ≥ 0 | `2` |
@@ -2252,6 +2255,7 @@ calls can override either side.
 | `fontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `alpha` | number in [0, 1] | `1` |
 | `backgroundcolor` | color string | no background |
+| `backgroundhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
 | `backgroundalpha` | number in [0, 1] | `0.9` |
 | `backgroundpad` | number ≥ 0 | `2` |
 | `backgroundcorner` | number ≥ 0 | `2` |
@@ -2303,6 +2307,7 @@ Annotations are rendered above the series and clipped to the plot rectangle.
 | `align` | `"left"`, `"center"`, or `"right"` | `"left"` |
 | `arrow` | boolean or options table | no arrow |
 | `backgroundcolor` | color string | no background |
+| `backgroundhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
 | `backgroundedgecolor` | color string | no border |
 | `backgroundalpha` | number in [0, 1] | `1` |
 | `backgroundpad` | number ≥ 0 | `3` |
@@ -2507,6 +2512,7 @@ No options are required.
 | `title_fontweight` | `"normal"` or `"bold"` | `"bold"` |
 | `title_fontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `title_backgroundcolor` | color string | no background |
+| `title_backgroundhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
 | `title_backgroundalpha` | number in [0, 1] | `0.9` |
 | `title_backgroundpad` | number ≥ 0 | `2` |
 | `title_backgroundcorner` | number ≥ 0 | `2` |

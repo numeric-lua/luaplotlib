@@ -334,6 +334,7 @@ local function copy_annotation(annotation)
       linewidth = annotation.background.linewidth or 1,
       linejoin = annotation.background.linejoin or "miter",
       linecap = annotation.background.linecap or "butt",
+      hatch = annotation.background.hatch,
     }
   end
 
@@ -685,6 +686,7 @@ function M.from_figure(figure)
       framecorner = opts.framecorner or 3,
       title_fontstyle = opts.title_fontstyle or "normal",
       title_backgroundcolor = opts.title_backgroundcolor,
+      title_backgroundhatch = opts.title_backgroundhatch,
       title_backgroundalpha = opts.title_backgroundalpha or 0.9,
       title_backgroundpad = opts.title_backgroundpad or 2,
       title_backgroundcorner = opts.title_backgroundcorner or 2,
@@ -737,6 +739,7 @@ function M.from_figure(figure)
       handleedgewidths = opts.handleedgewidths and
         copy_array(opts.handleedgewidths) or nil,
       labelbackgroundcolor = opts.labelbackgroundcolor,
+      labelbackgroundhatch = opts.labelbackgroundhatch,
       labelbackgroundalpha = opts.labelbackgroundalpha or 0.9,
       labelbackgroundpad = opts.labelbackgroundpad or 2,
       labelbackgroundcorner = opts.labelbackgroundcorner or 2,

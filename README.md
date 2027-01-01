@@ -900,7 +900,8 @@ accepts `hatch`/`hatches`, quiver heads accept `headhatch`/`headhatches`, and sc
 stem accepts `capstyles`, pie shadows accept `shadow_hatch`/`shadow_hatches`,
 bar/barh/polar_bar accept `valuesizes`/`valueweights`, and bar/barh accept
 `valuealpha`/`valuealphas` (polar_bar accepts `valuealphas`), hist accepts
-`valuealpha`/`valuealphas`, and title/xlabel/ylabel accept `backgroundhatch`. and quiver/polar_quiver accept per-vector `pivots`/`scales`. Figure
+`valuealpha`/`valuealphas`, title/xlabel/ylabel/annotations/legend backgrounds
+accept `backgroundhatch`, and `axis_label_style` accepts `backgroundhatch`. and quiver/polar_quiver accept per-vector `pivots`/`scales`. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis

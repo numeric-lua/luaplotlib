@@ -205,6 +205,7 @@ local POLAR_ANNOTATE_OPTIONS = {
   backgroundalpha = true,
   backgroundpad = true,
   backgroundradius = true,
+  backgroundhatch = true,
   backgroundlinestyle = true,
   backgroundlinewidth = true,
   backgroundlinejoin = true,
@@ -1485,6 +1486,7 @@ local ANNOTATE_OPTIONS = {
   backgroundalpha = true,
   backgroundpad = true,
   backgroundradius = true,
+  backgroundhatch = true,
   backgroundlinestyle = true,
   backgroundlinewidth = true,
   backgroundlinejoin = true,
@@ -1972,6 +1974,7 @@ local function checked_annotation_background(opts, context)
     if opts.backgroundedgecolor ~= nil or
         opts.backgroundedgealpha ~= nil or opts.backgroundalpha ~= nil or
         opts.backgroundpad ~= nil or opts.backgroundradius ~= nil or
+        opts.backgroundhatch ~= nil or
         opts.backgroundlinestyle ~= nil or opts.backgroundlinewidth ~= nil then
       fail(context .. " background options require backgroundcolor")
     end
@@ -2025,9 +2028,18 @@ local function checked_annotation_background(opts, context)
   if linecap ~= "round" and linecap ~= "butt" and linecap ~= "square" then
     fail(context .. " backgroundlinecap must be round, butt, or square")
   end
+  local hatch
+  if opts.backgroundhatch ~= nil then
+    if type(opts.backgroundhatch) ~= "string" or
+        not HATCH_TYPES[opts.backgroundhatch] then
+      fail(context .. " backgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    hatch = opts.backgroundhatch
+  end
   return { color = color, edgecolor = edgecolor, edgealpha = edgealpha,
     alpha = alpha, pad = pad, radius = radius, linestyle = linestyle,
-    linewidth = linewidth, linejoin = linejoin, linecap = linecap }
+    linewidth = linewidth, linejoin = linejoin, linecap = linecap,
+    hatch = hatch }
 end
 
 local function checked_limit_flags(value, count, name)
@@ -16430,7 +16442,7 @@ function Figure:axis_label_style(opts)
     fontsize = true, color = true, fontweight = true,
     fontstyle = true, alpha = true,
     backgroundcolor = true, backgroundalpha = true,
-    backgroundpad = true, backgroundcorner = true,
+    backgroundpad = true, backgroundcorner = true, backgroundhatch = true,
     backgroundedgecolor = true, backgroundedgewidth = true,
     backgroundedgealpha = true, backgroundlinestyle = true,
     backgroundlinejoin = true, backgroundlinecap = true,
@@ -16495,6 +16507,14 @@ function Figure:axis_label_style(opts)
       "axis_label_style backgroundcorner", 0)
     self._xlabel_backgroundcorner = bg_corner
     self._ylabel_backgroundcorner = bg_corner
+  end
+  if opts.backgroundhatch ~= nil then
+    if type(opts.backgroundhatch) ~= "string" or
+        not HATCH_TYPES[opts.backgroundhatch] then
+      fail("axis_label_style backgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    self._xlabel_backgroundhatch = opts.backgroundhatch
+    self._ylabel_backgroundhatch = opts.backgroundhatch
   end
   if opts.backgroundedgecolor ~= nil then
     local bg_edge = util.check_color(opts.backgroundedgecolor,
@@ -17065,6 +17085,7 @@ function Figure:legend(opts)
       handleedgealphas = true,
       handleedgewidths = true,
       labelbackgroundcolor = true,
+      labelbackgroundhatch = true,
       labelbackgroundalpha = true,
       labelbackgroundpad = true,
       labelbackgroundcorner = true,
@@ -17101,6 +17122,7 @@ function Figure:legend(opts)
       title_fontweight = true,
       title_fontstyle = true,
       title_backgroundcolor = true,
+      title_backgroundhatch = true,
       title_backgroundalpha = true,
       title_backgroundpad = true,
       title_backgroundcorner = true,
@@ -17265,6 +17287,14 @@ function Figure:legend(opts)
     if opts.labelbackgroundcolor ~= nil then
       labelbackgroundcolor = util.check_color(opts.labelbackgroundcolor,
         "legend labelbackgroundcolor")
+    end
+    local labelbackgroundhatch = self._legend_opts.labelbackgroundhatch
+    if opts.labelbackgroundhatch ~= nil then
+      if type(opts.labelbackgroundhatch) ~= "string" or
+          not HATCH_TYPES[opts.labelbackgroundhatch] then
+        fail("legend labelbackgroundhatch must be /, \\, |, -, +, x, ., or o")
+      end
+      labelbackgroundhatch = opts.labelbackgroundhatch
     end
     local labelbackgroundalpha = self._legend_opts.labelbackgroundalpha or 0.9
     if opts.labelbackgroundalpha ~= nil then
@@ -17594,6 +17624,14 @@ function Figure:legend(opts)
       title_backgroundcolor = util.check_color(opts.title_backgroundcolor,
         "legend title_backgroundcolor")
     end
+    local title_backgroundhatch = self._legend_opts.title_backgroundhatch
+    if opts.title_backgroundhatch ~= nil then
+      if type(opts.title_backgroundhatch) ~= "string" or
+          not HATCH_TYPES[opts.title_backgroundhatch] then
+        fail("legend title_backgroundhatch must be /, \\, |, -, +, x, ., or o")
+      end
+      title_backgroundhatch = opts.title_backgroundhatch
+    end
     local title_backgroundalpha = self._legend_opts.title_backgroundalpha or
       0.9
     if opts.title_backgroundalpha ~= nil then
@@ -17718,6 +17756,7 @@ function Figure:legend(opts)
       handleedgealphas = handleedgealphas,
       handleedgewidths = handleedgewidths,
       labelbackgroundcolor = labelbackgroundcolor,
+      labelbackgroundhatch = labelbackgroundhatch,
       labelbackgroundalpha = labelbackgroundalpha,
       labelbackgroundpad = labelbackgroundpad,
       labelbackgroundcorner = labelbackgroundcorner,
@@ -17757,6 +17796,7 @@ function Figure:legend(opts)
       title_fontweight = title_fontweight,
       title_fontstyle = title_fontstyle,
       title_backgroundcolor = title_backgroundcolor,
+      title_backgroundhatch = title_backgroundhatch,
       title_backgroundalpha = title_backgroundalpha,
       title_backgroundpad = title_backgroundpad,
       title_backgroundcorner = title_backgroundcorner,

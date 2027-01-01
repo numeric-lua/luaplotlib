@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:axis_label_style`, `fig:annotate`, and `fig:polar_annotate` accept
+  `backgroundhatch`; `fig:legend` accepts `title_backgroundhatch` and
+  `labelbackgroundhatch`.
 - `fig:title`, `fig:xlabel`, and `fig:ylabel` accept `backgroundhatch`;
   `fig:hist` accepts `valuealpha`/`valuealphas`.
 - `fig:bar` and `fig:barh` accept `valuealpha`/`valuealphas`;

@@ -878,6 +878,11 @@ local function render_legend(fig, geom, buf)
           util.fmt(opts.title_backgroundedgewidth or 1), edge_opacity,
           title_dash, title_join, title_cap)
       end
+      local title_fill = opts.title_backgroundcolor
+      if opts.title_backgroundhatch then
+        title_fill = "url(#" ..
+          hatch_id(opts.title_backgroundhatch, title_fill) .. ")"
+      end
       buf[#buf + 1] = string.format(
         '  <rect class="legend-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(box_left),
@@ -885,7 +890,7 @@ local function render_legend(fig, geom, buf)
         util.fmt(text_width + 2 * pad),
         util.fmt(title_size + 2 * pad),
         util.fmt(opts.title_backgroundcorner or 2),
-        opts.title_backgroundcolor,
+        title_fill,
         util.fmt(opts.title_backgroundalpha or 0.9), edge)
     end
     local title_style = (opts.title_fontstyle or "normal") ~= "normal" and
@@ -953,12 +958,17 @@ local function render_legend(fig, geom, buf)
         opts.labelbackgroundalphas[entry_index] or opts.labelbackgroundalpha or 0.9
       local corner = opts.labelbackgroundcorners and
         opts.labelbackgroundcorners[entry_index] or opts.labelbackgroundcorner or 2
+      local label_fill = color
+      if opts.labelbackgroundhatch then
+        label_fill = "url(#" ..
+          hatch_id(opts.labelbackgroundhatch, label_fill) .. ")"
+      end
       buf[#buf + 1] = string.format(
         '  <rect class="legend-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(text_x - pad),
         util.fmt(entry_y + fontsize * 0.36 - fontsize + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(fontsize + 2 * pad),
-        util.fmt(corner), color, util.fmt(alpha), edge)
+        util.fmt(corner), label_fill, util.fmt(alpha), edge)
     end
     if opts.markerfirst == false then
       local weight_attr = (opts.fontweight or "normal") ~= "normal" and
@@ -3980,6 +3990,28 @@ local function hatch_defs(fig)
     out[#out + 1] = '   ' .. spec.body
     out[#out + 1] = '  </pattern>'
   end
+  for _, annotation in ipairs(fig._annotations or {}) do
+    local bg = annotation.background
+    if bg and bg.hatch and bg.color then add(bg.hatch, bg.color) end
+  end
+  local legend_opts = fig._legend_opts
+  if legend_opts then
+    if legend_opts.title_backgroundhatch and
+        legend_opts.title_backgroundcolor then
+      add(legend_opts.title_backgroundhatch,
+        legend_opts.title_backgroundcolor)
+    end
+    if legend_opts.labelbackgroundhatch then
+      if type(legend_opts.labelbackgroundcolors) == "table" then
+        for _, color in ipairs(legend_opts.labelbackgroundcolors) do
+          add(legend_opts.labelbackgroundhatch, color)
+        end
+      elseif legend_opts.labelbackgroundcolor then
+        add(legend_opts.labelbackgroundhatch,
+          legend_opts.labelbackgroundcolor)
+      end
+    end
+  end
   if fig._title_backgroundhatch and fig._title_backgroundcolor then
     add(fig._title_backgroundhatch, fig._title_backgroundcolor)
   end
@@ -4341,11 +4373,15 @@ local function render_annotation(annotation, index, map_x, map_y, xscale, yscale
         background.edgecolor, util.fmt(background.linewidth or 1), dash,
         edge_opacity, join, cap)
     end
+    local bg_fill = background.color
+    if background.hatch then
+      bg_fill = "url(#" .. hatch_id(background.hatch, bg_fill) .. ")"
+    end
     buf[#buf + 1] = string.format(
       '    <rect class="annotation-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
       util.fmt(box.x - pad), util.fmt(box.y - pad),
       util.fmt(box.width + 2 * pad), util.fmt(box.height + 2 * pad),
-      util.fmt(background.radius or 2), background.color,
+      util.fmt(background.radius or 2), bg_fill,
       util.fmt(background.alpha), stroke)
   end
   if annotation.arrow ~= nil then

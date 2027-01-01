@@ -82,6 +82,7 @@ fig:polar_annotate("maximum", math.pi / 2, 4.2, {
   color = "#d62728",
   fontsize = 13,
   arrow = { color = "#d62728", linewidth = 1.5, head = 9 },
+  backgroundcolor = "#fef3c7", backgroundhatch = ".",
 })
 
 fig:polar_axes_style({
