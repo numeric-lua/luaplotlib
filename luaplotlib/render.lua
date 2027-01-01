@@ -2657,7 +2657,9 @@ local function bar_value_attrs(series, entry_index)
     series.valueoffset or 4
   local size = series.valuesizes and series.valuesizes[entry_index] or
     series.valuesize or 10
-  return series.valuecolor or TEXT_COLOR, size, offset, weight
+  local alpha = series.valuealphas and series.valuealphas[entry_index] or
+    series.valuealpha or 1
+  return series.valuecolor or TEXT_COLOR, size, offset, weight, alpha
 end
 
 local function bar_value_transform(series, x, y)
@@ -2853,11 +2855,13 @@ local function render_barh(series, map_x, map_y, baseline, buf)
     end
     if series.show_values then
       local endpoint = start + value
-      local value_color, value_size, value_offset, value_weight =
-        bar_value_attrs(series, i)
+      local value_color, value_size, value_offset, value_weight,
+        value_alpha = bar_value_attrs(series, i)
       if series.style.valuecolors ~= nil then
         value_color = series.style.valuecolors[i]
       end
+      local value_opacity = value_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(value_alpha)) or ""
       local text_x = endpoint >= 0 and (value_x + value_offset) or
         (value_x - value_offset)
       local anchor = endpoint >= 0 and "start" or "end"
@@ -2880,9 +2884,9 @@ local function render_barh(series, map_x, map_y, baseline, buf)
           halo_color, util.fmt(halo_width), halo_opacity)
       end
       buf[#buf + 1] = string.format(
-        '   <text class="barh-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s%s%s>%s</text>',
+        '   <text class="barh-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s%s%s%s>%s</text>',
         util.fmt(text_x), util.fmt(center + 3), util.fmt(value_size),
-        anchor, value_color, value_weight, transform, halo_attr,
+        anchor, value_color, value_opacity, value_weight, transform, halo_attr,
         util.escape_xml(label))
     end
   end
@@ -4210,11 +4214,13 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
     if series.show_values then
       local center_x = (x1 + x2) / 2
       local value_y = value_y or top
-      local value_color, value_size, value_offset, value_weight =
-        bar_value_attrs(series, i)
+      local value_color, value_size, value_offset, value_weight,
+        value_alpha = bar_value_attrs(series, i)
       if series.style.valuecolors ~= nil then
         value_color = series.style.valuecolors[i]
       end
+      local value_opacity = value_alpha < 1 and
+        string.format(' fill-opacity="%s"', util.fmt(value_alpha)) or ""
       local text_y = top - value_offset
       if top > base_y then text_y = top + value_offset + value_size end
       local label = bar_value_text(series, value)
@@ -4236,9 +4242,9 @@ local function render_bar(series, map_x, map_y, baseline, yscale, buf)
           halo_color, util.fmt(halo_width), halo_opacity)
       end
       buf[#buf + 1] = string.format(
-        '   <text class="bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s%s%s>%s</text>',
+        '   <text class="bar-value" x="%s" y="%s" font-size="%s" text-anchor="middle" fill="%s"%s%s%s%s>%s</text>',
         util.fmt(center_x), util.fmt(text_y), util.fmt(value_size),
-        value_color, value_weight, transform, halo_attr,
+        value_color, value_opacity, value_weight, transform, halo_attr,
         util.escape_xml(label))
     end
   end

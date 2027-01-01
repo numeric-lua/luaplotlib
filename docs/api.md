@@ -857,7 +857,7 @@ figure that already has Cartesian series or annotations.
 Horizontal bars for a single numeric series. Category labels are placed on the
 y axis; `bar_colors` (or its `colors` alias), `edgecolors` (one outline color
 per bar), `show_values`, `valueoffset`/`valueoffsets`,
-`valuesizes`/`valueweights`,
+`valuesizes`/`valueweights`/`valuealpha`/`valuealphas`,
 `linewidth` and `height`/`heights` (one value per bar), `left`/`lefts` (one
 origin per bar), and
 `align = "center" | "edge"` behave like `bar`. `xerr` adds horizontal error
@@ -1985,6 +1985,8 @@ fig:bar({ "Q1", "Q2" }, {
 | `stacked` | boolean | `false` |
 | `show_values` | boolean | `false` |
 | `valuecolor` | color string | `#222222` |
+| `valuealpha` | number in [0, 1] | `1` |
+| `valuealphas` | one label opacity per bar | `valuealpha` |
 | `valuesize` | number > 0 | `10` |
 | `valuesizes` | one label size per bar | `valuesize` |
 | `valueweight` | `"normal"` or `"bold"` | `"normal"` |

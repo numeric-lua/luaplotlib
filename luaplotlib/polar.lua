@@ -788,7 +788,8 @@ local function render_bar(series, figure, cfg, geom, buf)
           string.format(' font-weight="%s"', label_weight) or ""
         local value_color = series.valuecolors and series.valuecolors[index] or
           series.valuecolor or TEXT_COLOR
-        local value_alpha = series.valuealpha or 1
+        local value_alpha = series.valuealphas and
+          series.valuealphas[index] or series.valuealpha or 1
         local value_opacity = value_alpha < 1 and
           string.format(' fill-opacity="%s"', util.fmt(value_alpha)) or ""
         local label_text = polar_bar_value_text(series, value)
@@ -5076,6 +5077,9 @@ function M.to_scene(figure)
       copy.valueformat = series.valueformat
       copy.valuecolors = series.valuecolors and
         copy_array(series.valuecolors) or nil
+      copy.valuealpha = series.valuealpha or 1
+      copy.valuealphas = series.valuealphas and
+        copy_array(series.valuealphas) or nil
       copy.valuealpha = series.valuealpha or 1
       copy.valueoffset = series.valueoffset or 0
       copy.valueoffsets = series.valueoffsets and

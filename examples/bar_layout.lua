@@ -28,6 +28,7 @@ fig:bar({ 1, 2, 3, 4 }, { 3.2, 4.6, 2.8, 5.1 }, {
   valueoffsets = { 2, 6, 4, 8 },
   valuesizes = { 9, 12, 10, 14 },
   valueweights = { "normal", "bold", "normal", "bold" },
+  valuealphas = { 0.45, 0.75, 0.6, 0.9 },
   align = "edge",
   color = "#2f6f9f",
   edgecolor = "#12354d",

@@ -41,6 +41,7 @@ fig:barh({ "Design", "Build", "Verify", "Ship" }, { 8, 14, 9, 5 }, {
   valueoffsets = { 2, 6, 3, 8 },
   valuesizes = { 8, 11, 9, 12 },
   valueweights = { "bold", "normal", "bold", "normal" },
+  valuealphas = { 0.5, 0.8, 0.65, 0.95 },
   valuecolors = { "#1e3a8a", "#7c2d12", "#14532d", "#581c87" },
   valuerotation = 8,
   valuebackgroundcolor = "#f8fafc", valuebackgroundalpha = 0.9,

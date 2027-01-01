@@ -2485,6 +2485,8 @@ barh_value_colors=$(grep -o 'class="barh-value"[^>]*fill="#[0-9a-f]*"' "$BARH_HA
   fail "$BARH_HATCH should vary value label colors"
 grep -q 'class="barh-value"[^>]*font-size="12"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should vary value label sizes"
+grep -q 'class="barh-value"[^>]*fill-opacity="0.95"' "$BARH_HATCH" ||
+  fail "$BARH_HATCH should vary value label opacity"
 grep -q 'class="barh-value-background"' "$BARH_HATCH" ||
   fail "$BARH_HATCH should back its value labels"
 grep -q 'class="barh-value"[^>]*transform="rotate(8 ' "$BARH_HATCH" ||
@@ -2675,6 +2677,8 @@ grep -q 'class="series series-bar"' "$BAR_LAYOUT" ||
   fail "$BAR_LAYOUT has no bar series"
 grep -q 'data-align="edge"' "$BAR_LAYOUT" ||
   fail "$BAR_LAYOUT should use edge alignment"
+grep -q 'class="bar-value"[^>]*fill-opacity="0.45"' "$BAR_LAYOUT" ||
+  fail "$BAR_LAYOUT should vary value label opacity"
 bar_layout_widths=$(grep -o 'class="bar" x="[^"]*" y="[^"]*" width="[^"]*"' "$BAR_LAYOUT" |
   sed -E 's/.*width="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')
 [ "$bar_layout_widths" -ge 3 ] ||

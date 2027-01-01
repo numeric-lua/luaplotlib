@@ -148,6 +148,8 @@ local POLAR_BAR_OPTIONS = {
   linealphas = true,
   show_values = true,
   valuecolor = true,
+  valuealpha = true,
+  valuealphas = true,
   valuecolors = true,
   valuecolors = true,
   valuesize = true,
@@ -601,6 +603,8 @@ local BAR_OPTIONS = {
   bar_colors = true,
   show_values = true,
   valuecolor = true,
+  valuealpha = true,
+  valuealphas = true,
   valuecolors = true,
   valuesize = true,
   valuesizes = true,
@@ -1080,6 +1084,8 @@ local BARH_OPTIONS = {
   bar_colors = true,
   show_values = true,
   valuecolor = true,
+  valuealpha = true,
+  valuealphas = true,
   valuecolors = true,
   valuesize = true,
   valuesizes = true,
@@ -3920,6 +3926,18 @@ function Figure:polar_bar(theta, r, opts)
   if opts.valuealpha ~= nil then
     valuealpha = util.check_alpha(opts.valuealpha, "polar bar valuealpha")
   end
+  local valuealphas
+  if opts.valuealphas ~= nil then
+    if type(opts.valuealphas) ~= "table" or #opts.valuealphas ~= #tv then
+      fail("polar bar valuealphas must match the number of bars")
+    end
+    valuealphas = {}
+    for index = 1, #tv do
+      valuealphas[index] = util.check_alpha(opts.valuealphas[index],
+        "polar bar valuealphas[" .. index .. "]")
+    end
+    valuealpha = valuealphas[1]
+  end
   local valueoffset = 0
   if opts.valueoffset ~= nil then
     valueoffset = util.check_number(opts.valueoffset,
@@ -4091,6 +4109,7 @@ function Figure:polar_bar(theta, r, opts)
     valueformat = valueformat,
     valuecolors = valuecolors,
     valuealpha = valuealpha,
+    valuealphas = valuealphas,
     valueoffset = valueoffset,
       valueoffsets = valueoffsets,
     valuesizes = valuesizes, valueweights = valueweights,
@@ -8663,6 +8682,22 @@ function Figure:bar(labels_or_x, values, opts, ...)
     end
     valueweight = valueweights[1]
   end
+  local valuealpha = 1
+  if opts.valuealpha ~= nil then
+    valuealpha = util.check_alpha(opts.valuealpha, "bar valuealpha")
+  end
+  local valuealphas
+  if opts.valuealphas ~= nil then
+    if type(opts.valuealphas) ~= "table" or #opts.valuealphas ~= #xv then
+      fail("bar valuealphas must match the number of bars")
+    end
+    valuealphas = {}
+    for index = 1, #xv do
+      valuealphas[index] = util.check_alpha(opts.valuealphas[index],
+        "bar valuealphas[" .. index .. "]")
+    end
+    valuealpha = valuealphas[1]
+  end
   local valueformat = opts.valueformat
   if valueformat ~= nil then
     if type(valueformat) ~= "string" and type(valueformat) ~= "function" then
@@ -9072,6 +9107,7 @@ function Figure:bar(labels_or_x, values, opts, ...)
       valueweight = valueweight, valueoffset = valueoffset,
       valueoffsets = valueoffsets,
       valuesizes = valuesizes, valueweights = valueweights,
+      valuealpha = valuealpha, valuealphas = valuealphas,
       valueformat = valueformat,
       valuerotation = valuerotation,
       valuebackgroundcolor = valuebackgroundcolor,
@@ -11496,6 +11532,22 @@ function Figure:barh(labels_or_y, values, opts)
     end
     valueweight = valueweights[1]
   end
+  local valuealpha = 1
+  if opts.valuealpha ~= nil then
+    valuealpha = util.check_alpha(opts.valuealpha, "barh valuealpha")
+  end
+  local valuealphas
+  if opts.valuealphas ~= nil then
+    if type(opts.valuealphas) ~= "table" or #opts.valuealphas ~= #values_v then
+      fail("barh valuealphas must match the number of bars")
+    end
+    valuealphas = {}
+    for index = 1, #values_v do
+      valuealphas[index] = util.check_alpha(opts.valuealphas[index],
+        "barh valuealphas[" .. index .. "]")
+    end
+    valuealpha = valuealphas[1]
+  end
   local valueformat = opts.valueformat
   if valueformat ~= nil then
     if type(valueformat) ~= "string" and type(valueformat) ~= "function" then
@@ -11851,6 +11903,7 @@ function Figure:barh(labels_or_y, values, opts)
     valueweight = valueweight, valueoffset = valueoffset,
       valueoffsets = valueoffsets,
     valuesizes = valuesizes, valueweights = valueweights,
+    valuealpha = valuealpha, valuealphas = valuealphas,
     valueformat = valueformat,
     valuerotation = valuerotation,
     valuebackgroundcolor = valuebackgroundcolor,

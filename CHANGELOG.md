@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:bar` and `fig:barh` accept `valuealpha`/`valuealphas`;
+  `fig:polar_bar` accepts `valuealphas`.
 - `fig:bar`, `fig:barh`, and `fig:polar_bar` accept
   `valuesizes`/`valueweights`.
 - `figure3d:plot` accepts `markerhatch`/`markerhatches` (with

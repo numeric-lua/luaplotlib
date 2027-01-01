@@ -40,6 +40,7 @@ local line_styles, edge_alphas, line_alphas, value_colors = {}, {}, {}, {}
 local value_rotations, value_bg_colors, value_bg_alphas = {}, {}, {}
 local value_offsets = {}
 local value_sizes, value_weights = {}, {}
+local value_alphas = {}
 local bar_hatches = {}
 local value_bg_pads, value_bg_corners = {}, {}
 local value_bg_edges, value_bg_edge_widths, value_bg_edge_alphas = {}, {}, {}
@@ -57,6 +58,7 @@ for i = 1, sectors do
   value_offsets[i] = 2 + (i - 1) % 3
   value_sizes[i] = (i % 3 == 0) and 10 or 9
   value_weights[i] = (i % 4 == 0) and "normal" or "bold"
+  value_alphas[i] = 0.55 + 0.1 * ((i - 1) % 4)
   bar_hatches[i] = ({ ".", "o", "|" })[(i - 1) % 3 + 1]
   line_styles[i] = ({ "solid", "dashed", "dotted" })[(i - 1) % 3 + 1]
   edge_alphas[i] = 0.55 + 0.45 * ((i - 1) % 3) / 2
@@ -90,7 +92,7 @@ fig:polar_bar(theta, radius, {
   alphas = alphas,
   show_values = true,
   valuecolors = value_colors,
-  valuealpha = 0.9,
+  valuealphas = value_alphas,
   valueoffsets = value_offsets,
   valuerotations = value_rotations,
   valuebackgroundcolors = value_bg_colors,
