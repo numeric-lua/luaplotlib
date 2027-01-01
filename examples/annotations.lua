@@ -55,6 +55,7 @@ fig:annotate("maximum", 2.5, 3.125, {
     headedgecolor = "#7f1d1d", headedgewidth = 1.5,
     headcolor = "#fca5a5", headalpha = 0.8,
     headfillalpha = 0.55, headedgealpha = 0.6, shaftalpha = 0.7,
+    headhatch = "/",
   },
   backgroundcolor = "#ffffff", backgroundhatch = "/",
   backgroundedgecolor = "#d62728",

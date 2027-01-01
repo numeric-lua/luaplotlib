@@ -354,6 +354,7 @@ local function copy_annotation(annotation)
       headlinejoin = annotation.arrow.headlinejoin or "miter",
       headlinestyle = annotation.arrow.headlinestyle or "solid",
       headcolor = annotation.arrow.headcolor,
+      headhatch = annotation.arrow.headhatch,
       headalpha = annotation.arrow.headalpha or 1,
       headfillalpha = annotation.arrow.headfillalpha or 1,
       headedgealpha = annotation.arrow.headedgealpha or 1,
@@ -413,6 +414,8 @@ function M.from_figure(figure)
       titlefontstyle = (figure._colorbar_style or {}).titlefontstyle or "normal",
       titlealpha = (figure._colorbar_style or {}).titlealpha or 1,
       titlebackgroundcolor = (figure._colorbar_style or {}).titlebackgroundcolor,
+      titlebackgroundhatch = (figure._colorbar_style or {}).titlebackgroundhatch,
+      titlebackgroundhatch = (figure._colorbar_style or {}).titlebackgroundhatch,
       titlebackgroundalpha = (figure._colorbar_style or {}).titlebackgroundalpha or 0.9,
       titlebackgroundpad = (figure._colorbar_style or {}).titlebackgroundpad or 2,
       titlebackgroundcorner = (figure._colorbar_style or {}).titlebackgroundcorner or 2,
@@ -426,6 +429,9 @@ function M.from_figure(figure)
       titlebackgroundlinecap =
         (figure._colorbar_style or {}).titlebackgroundlinecap or "butt",
       tickbackgroundcolor = (figure._colorbar_style or {}).tickbackgroundcolor,
+      tickbackgroundhatch = (figure._colorbar_style or {}).tickbackgroundhatch,
+      tickbackgroundhatches = (figure._colorbar_style or {}).tickbackgroundhatches and
+        copy_array((figure._colorbar_style or {}).tickbackgroundhatches) or nil,
       tickbackgroundalpha = (figure._colorbar_style or {}).tickbackgroundalpha or 0.9,
       tickbackgroundpad = (figure._colorbar_style or {}).tickbackgroundpad or 2,
       tickbackgroundcorner = (figure._colorbar_style or {}).tickbackgroundcorner or 2,

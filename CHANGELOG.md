@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Annotation arrows accept `headhatch`; `fig:colorbar_style` accepts
+  `titlebackgroundhatch` and `tickbackgroundhatch`/`tickbackgroundhatches`.
 - `fig:axis_label_style`, `fig:annotate`, and `fig:polar_annotate` accept
   `backgroundhatch`; `fig:legend` accepts `title_backgroundhatch` and
   `labelbackgroundhatch`.

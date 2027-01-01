@@ -2338,7 +2338,7 @@ accepts round/butt/square, `headlinejoin` accepts miter/round/bevel,
 `headlinestyle` accepts solid/dashed/dotted/none, and `alpha` fades the line
 and head, and `shrink` leaves
 a non-negative gap before the target point. `headedgecolor`/`headedgewidth`
-outline the arrow head; `headcolor`, `headalpha`, `headfillalpha`,
+outline the arrow head; `headcolor`, `headhatch`, `headalpha`, `headfillalpha`,
 `headedgealpha`, and `shaftalpha` independently style head fill/outline and
 shaft opacity. Text halos use `halocolor`/`halowidth`/`haloalpha`. Set
 `arrow = false` or omit it for plain text. If `arrow` is enabled without `xytext`, the label is offset slightly
@@ -2879,6 +2879,7 @@ the figure for chaining.
 | `titlefontstyle` | `"normal"` or `"italic"` | `"normal"` |
 | `titlealpha` | number in [0, 1] | `1` |
 | `titlebackgroundcolor` | color string | no background |
+| `titlebackgroundhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
 | `titlebackgroundalpha` | number in [0, 1] | `0.9` |
 | `titlebackgroundpad` | number ≥ 0 | `2` |
 | `titlebackgroundcorner` | number ≥ 0 | `2` |
@@ -2889,6 +2890,8 @@ the figure for chaining.
 | `titlebackgroundlinejoin` | `"miter"`, `"round"`, or `"bevel"` | `"miter"` |
 | `titlebackgroundlinecap` | `"round"`, `"butt"`, or `"square"` | `"butt"` |
 | `tickbackgroundcolor` | color string | no background |
+| `tickbackgroundhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `tickbackgroundhatches` | one hatch pattern per tick | `tickbackgroundhatch` |
 | `tickbackgroundalpha` | number in [0, 1] | `0.9` |
 | `tickbackgroundpad` | number ≥ 0 | `2` |
 | `tickbackgroundcorner` | number ≥ 0 | `2` |

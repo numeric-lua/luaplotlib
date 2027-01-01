@@ -1988,11 +1988,17 @@ local function render_value_colorbar(series, geom, buf, class_name,
         cb.tickbackgroundalphas[tick_index] or cb.tickbackgroundalpha or 0.9
       local bg_corner = cb.tickbackgroundcorners and
         cb.tickbackgroundcorners[tick_index] or cb.tickbackgroundcorner or 2
+      local bg_fill = bg_color
+      local tick_hatch = cb.tickbackgroundhatches and
+        cb.tickbackgroundhatches[tick_index] or cb.tickbackgroundhatch
+      if tick_hatch then
+        bg_fill = "url(#" .. hatch_id(tick_hatch, bg_fill) .. ")"
+      end
       buf[#buf + 1] = string.format(
         '   <rect class="colorbar-label-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s%s/>',
         util.fmt(label_x - pad), util.fmt(label_y - tick_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(tick_size + 2 * pad),
-        util.fmt(bg_corner), bg_color, util.fmt(bg_alpha), bg_edge,
+        util.fmt(bg_corner), bg_fill, util.fmt(bg_alpha), bg_edge,
         rotation_attr)
     end
     buf[#buf + 1] = string.format(
@@ -2034,13 +2040,18 @@ local function render_value_colorbar(series, geom, buf, class_name,
           util.fmt(cb.titlebackgroundedgewidth or 1), edge_opacity,
           title_dash, cb_title_join, cb_title_cap)
       end
+      local title_fill = cb.titlebackgroundcolor
+      if cb.titlebackgroundhatch then
+        title_fill = "url(#" ..
+          hatch_id(cb.titlebackgroundhatch, title_fill) .. ")"
+      end
       buf[#buf + 1] = string.format(
         '   <rect class="colorbar-title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',
         util.fmt(label_x - text_width / 2 - pad),
         util.fmt(label_y - title_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(title_size + 2 * pad),
         util.fmt(cb.titlebackgroundcorner or 2),
-        cb.titlebackgroundcolor,
+        title_fill,
         util.fmt(cb.titlebackgroundalpha or 0.9),
         util.fmt(label_x), util.fmt(label_y), edge)
     end
@@ -3993,6 +4004,30 @@ local function hatch_defs(fig)
   for _, annotation in ipairs(fig._annotations or {}) do
     local bg = annotation.background
     if bg and bg.hatch and bg.color then add(bg.hatch, bg.color) end
+    local arrow = annotation.arrow
+    if arrow and arrow.headhatch then
+      add(arrow.headhatch, arrow.headcolor or arrow.color or
+        annotation.color or "#222222")
+    end
+  end
+  local cbs = fig._colorbar_style
+  if cbs then
+    if cbs.titlebackgroundhatch and cbs.titlebackgroundcolor then
+      add(cbs.titlebackgroundhatch, cbs.titlebackgroundcolor)
+    end
+    if cbs.tickbackgroundhatch or cbs.tickbackgroundhatches then
+      if type(cbs.tickbackgroundcolors) == "table" then
+        for index, color in ipairs(cbs.tickbackgroundcolors) do
+          local hatch = cbs.tickbackgroundhatches and
+            cbs.tickbackgroundhatches[index] or cbs.tickbackgroundhatch
+          if hatch then add(hatch, color) end
+        end
+      elseif cbs.tickbackgroundcolor then
+        local hatch = cbs.tickbackgroundhatch or
+          (cbs.tickbackgroundhatches and cbs.tickbackgroundhatches[1])
+        if hatch then add(hatch, cbs.tickbackgroundcolor) end
+      end
+    end
   end
   local legend_opts = fig._legend_opts
   if legend_opts then
@@ -4418,6 +4453,10 @@ local function render_annotation(annotation, index, map_x, map_y, xscale, yscale
           string.format(' fill-opacity="%s"',
             util.fmt(head_fill_alpha)) or ""
         local head_fill_color = arrow.headcolor or arrow.color or color
+        if arrow.headhatch then
+          head_fill_color = "url(#" ..
+            hatch_id(arrow.headhatch, head_fill_color) .. ")"
+        end
         local head_stroke = ""
         local head_style = arrow.headlinestyle or "solid"
         if arrow.headedgecolor ~= nil and head_style ~= "none" then

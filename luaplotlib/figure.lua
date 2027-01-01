@@ -1511,6 +1511,7 @@ local ARROW_OPTIONS = {
   headlinejoin = true,
   headlinestyle = true,
   headcolor = true,
+  headhatch = true,
   headalpha = true,
   headfillalpha = true,
   headedgealpha = true,
@@ -1916,6 +1917,14 @@ local function checked_arrow(value, color)
     headcolor = util.check_color(value.headcolor,
       "annotate arrow headcolor")
   end
+  local headhatch
+  if value.headhatch ~= nil then
+    if type(value.headhatch) ~= "string" or
+        not HATCH_TYPES[value.headhatch] then
+      fail("annotate arrow headhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    headhatch = value.headhatch
+  end
   local headalpha
   if value.headalpha ~= nil then
     headalpha = util.check_alpha(value.headalpha,
@@ -1951,6 +1960,7 @@ local function checked_arrow(value, color)
     headlinejoin = headlinejoin,
     headlinestyle = headlinestyle,
     headcolor = headcolor,
+    headhatch = headhatch,
     headalpha = headalpha,
     headfillalpha = headfillalpha,
     headedgealpha = headedgealpha,
@@ -15485,12 +15495,14 @@ function Figure:colorbar_style(opts)
     titlefontstyle = true, titlealpha = true, framelinestyle = true,
     framelinejoin = true, framelinecap = true, framecorner = true,
     titlebackgroundcolor = true, titlebackgroundalpha = true,
+    titlebackgroundhatch = true,
     titlebackgroundpad = true, titlebackgroundcorner = true,
     titlebackgroundedgecolor = true, titlebackgroundedgewidth = true,
     titlebackgroundedgealpha = true, titlebackgroundlinestyle = true,
     titlebackgroundlinejoin = true,
     titlebackgroundlinecap = true,
     tickbackgroundcolor = true, tickbackgroundalpha = true,
+    tickbackgroundhatch = true, tickbackgroundhatches = true,
     tickbackgroundpad = true, tickbackgroundcorner = true,
     tickbackgroundedgecolor = true, tickbackgroundedgewidth = true,
     tickbackgroundcolors = true, tickbackgroundalphas = true,
@@ -15628,6 +15640,13 @@ function Figure:colorbar_style(opts)
     self._colorbar_style.titlebackgroundcolor = util.check_color(
       opts.titlebackgroundcolor, "colorbar titlebackgroundcolor")
   end
+  if opts.titlebackgroundhatch ~= nil then
+    if type(opts.titlebackgroundhatch) ~= "string" or
+        not HATCH_TYPES[opts.titlebackgroundhatch] then
+      fail("colorbar titlebackgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    self._colorbar_style.titlebackgroundhatch = opts.titlebackgroundhatch
+  end
   if opts.titlebackgroundalpha ~= nil then
     self._colorbar_style.titlebackgroundalpha = util.check_alpha(
       opts.titlebackgroundalpha, "colorbar titlebackgroundalpha")
@@ -15683,6 +15702,13 @@ function Figure:colorbar_style(opts)
     self._colorbar_style.tickbackgroundcolor = util.check_color(
       opts.tickbackgroundcolor, "colorbar tickbackgroundcolor")
   end
+  if opts.tickbackgroundhatch ~= nil then
+    if type(opts.tickbackgroundhatch) ~= "string" or
+        not HATCH_TYPES[opts.tickbackgroundhatch] then
+      fail("colorbar tickbackgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    self._colorbar_style.tickbackgroundhatch = opts.tickbackgroundhatch
+  end
   if opts.tickbackgroundalpha ~= nil then
     self._colorbar_style.tickbackgroundalpha = util.check_alpha(
       opts.tickbackgroundalpha, "colorbar tickbackgroundalpha")
@@ -15719,6 +15745,17 @@ function Figure:colorbar_style(opts)
     opts.tickbackgroundcolors, "tickbackgroundcolors", util.check_color)
   if tickbackgroundcolors ~= nil then
     self._colorbar_style.tickbackgroundcolors = tickbackgroundcolors
+  end
+  local tickbackgroundhatches = colorbar_tick_array(
+    opts.tickbackgroundhatches, "tickbackgroundhatches",
+    function(value, name)
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("colorbar " .. name .. " must be /, \\, |, -, +, x, ., or o")
+      end
+      return value
+    end)
+  if tickbackgroundhatches ~= nil then
+    self._colorbar_style.tickbackgroundhatches = tickbackgroundhatches
   end
   local tickbackgroundalphas = colorbar_tick_array(
     opts.tickbackgroundalphas, "tickbackgroundalphas", util.check_alpha)

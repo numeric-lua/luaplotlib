@@ -446,6 +446,8 @@ grep -q 'class="marker"[^>]*fill-opacity="0.3"' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should fade polar marker fills"
 grep -q 'class="annotation-background"[^>]*fill="url(#polar-hatch-2e-' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should hatch annotation backgrounds"
+grep -q 'class="annotation-arrow-head"[^>]*fill="url(#polar-hatch-2f-' "$POLAR_ANNOT" ||
+  fail "$POLAR_ANNOT should hatch annotation arrow heads"
 grep -q 'rotate(30 ' "$POLAR_ANNOT" ||
   fail "$POLAR_ANNOT should rotate polar markers"
 
@@ -1484,7 +1486,7 @@ imshow_labels=$(grep -o 'class="colorbar-label"' "$IMSHOW" | wc -l |
   fail "$IMSHOW has five ticks but $imshow_labels labels"
 grep -q 'class="colorbar-title"' "$IMSHOW" ||
   fail "$IMSHOW has no colorbar title"
-grep -q 'class="colorbar-title-background"[^>]*rx="5" fill="#f8fafc" fill-opacity="0.9" transform="rotate(-90 ' "$IMSHOW" ||
+grep -q 'class="colorbar-title-background"[^>]*rx="5" fill="url(#hatch-2e-f8fafc)" fill-opacity="0.9" transform="rotate(-90 ' "$IMSHOW" ||
   fail "$IMSHOW should back its colorbar title"
 grep -q 'class="colorbar-title-background"[^>]*stroke="#94a3b8" stroke-width="1.5" stroke-opacity="0.8"' "$IMSHOW" ||
   fail "$IMSHOW should outline its colorbar title background"
@@ -1519,9 +1521,9 @@ grep -q 'class="colorbar-label-background"[^>]*stroke-linejoin="bevel"' "$IMSHOW
 imshow_tick_bg=$(grep -o 'class="colorbar-label-background"' "$IMSHOW" | wc -l | tr -d ' ')
 [ "$imshow_tick_bg" -eq 5 ] ||
   fail "$IMSHOW should back every colorbar tick label"
-grep -q 'class="colorbar-label-background"[^>]*rx="2" fill="#f8fafc" fill-opacity="0.85"' "$IMSHOW" ||
+grep -q 'class="colorbar-label-background"[^>]*rx="2" fill="url(#hatch-2e-f8fafc)" fill-opacity="0.85"' "$IMSHOW" ||
   fail "$IMSHOW should style colorbar tick backgrounds"
-grep -q 'class="colorbar-label-background"[^>]*rx="6" fill="#dcfce7" fill-opacity="0.45" stroke="#047857"' "$IMSHOW" ||
+grep -q 'class="colorbar-label-background"[^>]*rx="6" fill="url(#hatch-2e-dcfce7)" fill-opacity="0.45" stroke="#047857"' "$IMSHOW" ||
   fail "$IMSHOW should vary colorbar tick background arrays"
 grep -q 'class="colorbar-title"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="2" stroke-opacity="0.85"' "$IMSHOW" ||
   fail "$IMSHOW should halo its colorbar title"
@@ -1765,7 +1767,7 @@ grep -q 'class="annotation-text"[^>]*paint-order="stroke" stroke="#ffffff" strok
   fail "$ANNOTATIONS should halo its annotated text"
 grep -q 'class="annotation-arrow-head"[^>]*stroke="#7f1d1d" stroke-width="1.5"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should outline its arrow head"
-grep -q 'class="annotation-arrow-head"[^>]*fill="#fca5a5" fill-opacity="0.55" stroke="#7f1d1d" stroke-width="1.5" stroke-opacity="0.6"' "$ANNOTATIONS" ||
+grep -q 'class="annotation-arrow-head"[^>]*fill="url(#hatch-2f-fca5a5)" fill-opacity="0.55" stroke="#7f1d1d" stroke-width="1.5" stroke-opacity="0.6"' "$ANNOTATIONS" ||
   fail "$ANNOTATIONS should fade its arrow head independently"
 
 # axline must be clipped, omit polar output, and rotate y tick labels.
