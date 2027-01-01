@@ -3721,6 +3721,10 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
     util.fmt(opts.titlepad or 0))
   local framealpha = opts.framealpha or 0.92
   local facecolor = opts.facecolor or "#ffffff"
+  local frame_fill = facecolor
+  if opts.framehatch then
+    frame_fill = "url(#" .. hatch_id(opts.framehatch, frame_fill) .. ")"
+  end
   local edgecolor = opts.edgecolor or "#bbbbbb"
   local title_opacity = (opts.titlealpha or 1) < 1 and
     string.format(' fill-opacity="%s"', util.fmt(opts.titlealpha)) or ""
@@ -3753,7 +3757,7 @@ local function render_legend(figure, cfg, geom, buf, extra_boxes)
     buf[#buf + 1] = string.format(
       '   <rect class="legend-frame" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s"%s%s%s%s/>',
       util.fmt(x), util.fmt(y), util.fmt(plan.width), util.fmt(plan.height),
-      util.fmt(opts.framecorner or 3), facecolor, util.fmt(framealpha),
+      util.fmt(opts.framecorner or 3), frame_fill, util.fmt(framealpha),
       edgecolor, util.fmt(opts.framelinewidth or 1), frame_dash,
       frame_edge_opacity, frame_join, frame_cap)
   end
@@ -4081,6 +4085,10 @@ function M.to_svg(figure)
   local legend_opts = figure._legend_opts
   if legend_opts then
     local hats = {}
+    if legend_opts.framehatch then
+      hats[#hats + 1] = { legend_opts.framehatch,
+        legend_opts.facecolor or "#ffffff" }
+    end
     if legend_opts.title_backgroundhatch and
         legend_opts.title_backgroundcolor then
       hats[#hats + 1] = { legend_opts.title_backgroundhatch,

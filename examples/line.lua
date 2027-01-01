@@ -127,7 +127,7 @@ fig:legend({
   loc = "upper center",
   framealpha = 0.85,
   frameedgealpha = 0.7,
-  facecolor = "#f8fafc",
+  facecolor = "#f8fafc", framehatch = ".",
   edgecolor = "#94a3b8",
   borderpad = 11,
   handlelength = 26,

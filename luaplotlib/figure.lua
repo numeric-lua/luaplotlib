@@ -986,6 +986,8 @@ local PIE_OPTIONS = {
   labelbackgroundlinecap = true,
   labelbackgroundlinecaps = true,
   labelbackgroundcolors = true,
+  labelbackgroundhatch = true,
+  labelbackgroundhatches = true,
   labelbackgroundalphas = true,
   labelbackgroundpads = true,
   labelbackgroundcorners = true,
@@ -999,6 +1001,8 @@ local PIE_OPTIONS = {
   pctbackgroundedgecolor = true,
   pctbackgroundedgewidth = true,
   pctbackgroundcolors = true,
+  pctbackgroundhatch = true,
+  pctbackgroundhatches = true,
   pctbackgroundalphas = true,
   pctbackgroundpads = true,
   pctbackgroundcorners = true,
@@ -10776,6 +10780,22 @@ function Figure:pie(values, opts)
     util.check_color)
   local labelbackgroundcolors = pie_halo_array(opts.labelbackgroundcolors,
     "labelbackgroundcolors", util.check_color)
+  local labelbackgroundhatch
+  if opts.labelbackgroundhatch ~= nil then
+    if type(opts.labelbackgroundhatch) ~= "string" or
+        not HATCH_TYPES[opts.labelbackgroundhatch] then
+      fail("pie labelbackgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    labelbackgroundhatch = opts.labelbackgroundhatch
+  end
+  local labelbackgroundhatches = pie_halo_array(
+    opts.labelbackgroundhatches, "labelbackgroundhatches",
+    function(value, name)
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("pie " .. name .. " must be /, \\, |, -, +, x, ., or o")
+      end
+      return value
+    end)
   local labelbackgroundalphas = pie_halo_array(opts.labelbackgroundalphas,
     "labelbackgroundalphas", util.check_alpha)
   local labelbackgroundpads = pie_halo_array(opts.labelbackgroundpads,
@@ -10803,6 +10823,22 @@ function Figure:pie(values, opts)
     end)
   local pcthalocolors = pie_halo_array(opts.pcthalocolors,
     "pcthalocolors", util.check_color)
+  local pctbackgroundhatch
+  if opts.pctbackgroundhatch ~= nil then
+    if type(opts.pctbackgroundhatch) ~= "string" or
+        not HATCH_TYPES[opts.pctbackgroundhatch] then
+      fail("pie pctbackgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    pctbackgroundhatch = opts.pctbackgroundhatch
+  end
+  local pctbackgroundhatches = pie_halo_array(
+    opts.pctbackgroundhatches, "pctbackgroundhatches",
+    function(value, name)
+      if type(value) ~= "string" or not HATCH_TYPES[value] then
+        fail("pie " .. name .. " must be /, \\, |, -, +, x, ., or o")
+      end
+      return value
+    end)
   local pcthalowidths = pie_halo_array(opts.pcthalowidths,
     "pcthalowidths", function(value, name)
       return util.check_number(value, name, 0)
@@ -11330,6 +11366,7 @@ function Figure:pie(values, opts)
     labelbackgroundedgecolor = labelbackgroundedgecolor,
     labelbackgroundedgewidth = labelbackgroundedgewidth,
     labelbackgroundcolors = labelbackgroundcolors,
+    labelbackgroundhatch = labelbackgroundhatch, labelbackgroundhatches = labelbackgroundhatches,
     labelbackgroundalphas = labelbackgroundalphas,
     labelbackgroundpads = labelbackgroundpads,
     labelbackgroundcorners = labelbackgroundcorners,
@@ -11358,6 +11395,7 @@ function Figure:pie(values, opts)
     pctbackgroundlinecap = pctbackgroundlinecap,
     pctbackgroundlinecaps = pctbackgroundlinecaps,
     pctbackgroundcolors = pctbackgroundcolors,
+    pctbackgroundhatch = pctbackgroundhatch, pctbackgroundhatches = pctbackgroundhatches,
     pctbackgroundalphas = pctbackgroundalphas,
     pctbackgroundpads = pctbackgroundpads,
     pctbackgroundcorners = pctbackgroundcorners,
@@ -17084,6 +17122,7 @@ function Figure:legend(opts)
       framealpha = true,
       frameedgealpha = true,
       facecolor = true,
+      framehatch = true,
       edgecolor = true,
       borderpad = true,
       handlelength = true,
@@ -17204,6 +17243,14 @@ function Figure:legend(opts)
     local facecolor = self._legend_opts.facecolor or "#ffffff"
     if opts.facecolor ~= nil then
       facecolor = util.check_color(opts.facecolor, "legend facecolor")
+    end
+    local framehatch = self._legend_opts.framehatch
+    if opts.framehatch ~= nil then
+      if type(opts.framehatch) ~= "string" or
+          not HATCH_TYPES[opts.framehatch] then
+        fail("legend framehatch must be /, \\, |, -, +, x, ., or o")
+      end
+      framehatch = opts.framehatch
     end
     local edgecolor = self._legend_opts.edgecolor or "#bbbbbb"
     if opts.edgecolor ~= nil then
@@ -17751,6 +17798,7 @@ function Figure:legend(opts)
       framealpha = framealpha,
       frameedgealpha = frameedgealpha,
       facecolor = facecolor,
+      framehatch = framehatch,
       edgecolor = edgecolor,
       borderpad = borderpad,
       handlelength = handlelength,

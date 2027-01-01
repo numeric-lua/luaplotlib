@@ -453,6 +453,7 @@ local test_files = {
   "test_title_label_hatches_and_hist_value_alpha.lua",
   "test_axis_annotation_legend_background_hatches.lua",
   "test_arrow_and_colorbar_background_hatches.lua",
+  "test_pie_background_hatches_and_legend_frame_hatch.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

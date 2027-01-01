@@ -998,6 +998,8 @@ grep -q 'data-labelspacing="14" data-columnspacing="24" data-handletextpad="12" 
   "$LINE" || fail "$LINE should expose legend spacing controls"
 grep -q 'fill="#f8fafc" fill-opacity="0.85" stroke="#94a3b8"' "$LINE" ||
   fail "$LINE should style its legend frame"
+grep -q 'class="legend-frame"[^>]*fill="url(#hatch-2e-f8fafc)"' "$LINE" ||
+  fail "$LINE should hatch its legend frame"
 grep -q 'class="legend-frame"[^>]*stroke="#94a3b8" stroke-width="2" stroke-opacity="0.7" stroke-linejoin="round"' "$LINE" ||
   fail "$LINE should use a two-pixel legend frame"
 grep -q '<line[^>]*stroke-linecap="square"' "$LINE" ||
@@ -2758,7 +2760,7 @@ grep -q 'class="pie-shadow"[^>]*fill="url(#hatch' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should hatch shadow slices"
 grep -q 'data-explode="0"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should keep at least one slice unshifted"
-grep -q 'class="pie-label-background"[^>]*rx="3" fill="#f8fafc" fill-opacity="0.85" stroke="#0f172a" stroke-width="1"' "$PIE_EXPLODE" ||
+grep -q 'class="pie-label-background"[^>]*rx="3" fill="url(#hatch-2e-f8fafc)" fill-opacity="0.85" stroke="#0f172a" stroke-width="1"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should back its labels"
 grep -q 'class="pie-label-background"[^>]*stroke="#6d28d9" stroke-width="4"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should vary label background edge widths"
@@ -2817,7 +2819,7 @@ pie_halo_widths=$(grep -o 'class="pie-label"[^>]*stroke-width="[^"]*"' "$PIE_EXP
 pie_pct_bg=$(grep -o 'class="pie-percent-background"' "$PIE_EXPLODE" | wc -l | tr -d ' ')
 [ "$pie_pct_bg" -eq 4 ] ||
   fail "$PIE_EXPLODE should back every percentage"
-grep -q 'class="pie-percent-background"[^>]*rx="2" fill="#0f172a" fill-opacity="0.55"' "$PIE_EXPLODE" ||
+grep -q 'class="pie-percent-background"[^>]*rx="2" fill="url(#hatch-2f-0f172a)" fill-opacity="0.55"' "$PIE_EXPLODE" ||
   fail "$PIE_EXPLODE should style percentage backgrounds"
 pie_pct_bg_colors=$(grep -o 'class="pie-percent-background"[^>]*fill="[^"]*"' "$PIE_EXPLODE" |
   sed -E 's/.*fill="([^"]*)"/\1/' | sort -u | wc -l | tr -d ' ')

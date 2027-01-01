@@ -664,6 +664,7 @@ function M.from_figure(figure)
       framealpha = opts.framealpha or 0.92,
       frameedgealpha = opts.frameedgealpha or 1,
       facecolor = opts.facecolor or "#ffffff",
+      framehatch = opts.framehatch,
       edgecolor = opts.edgecolor or "#bbbbbb",
       borderpad = opts.borderpad or 8,
       handlelength = opts.handlelength or 20,
@@ -887,6 +888,9 @@ function M.from_figure(figure)
       labelbackgroundedgewidth = figure._pie.labelbackgroundedgewidth or 1,
       labelbackgroundcolors = figure._pie.labelbackgroundcolors and
         copy_array(figure._pie.labelbackgroundcolors) or nil,
+      labelbackgroundhatch = figure._pie.labelbackgroundhatch,
+      labelbackgroundhatches = figure._pie.labelbackgroundhatches and
+        copy_array(figure._pie.labelbackgroundhatches) or nil,
       labelbackgroundalphas = figure._pie.labelbackgroundalphas and
         copy_array(figure._pie.labelbackgroundalphas) or nil,
       labelbackgroundpads = figure._pie.labelbackgroundpads and
@@ -930,6 +934,9 @@ function M.from_figure(figure)
       pctbackgroundedgewidth = figure._pie.pctbackgroundedgewidth or 1,
       pctbackgroundcolors = figure._pie.pctbackgroundcolors and
         copy_array(figure._pie.pctbackgroundcolors) or nil,
+      pctbackgroundhatch = figure._pie.pctbackgroundhatch,
+      pctbackgroundhatches = figure._pie.pctbackgroundhatches and
+        copy_array(figure._pie.pctbackgroundhatches) or nil,
       pctbackgroundalphas = figure._pie.pctbackgroundalphas and
         copy_array(figure._pie.pctbackgroundalphas) or nil,
       pctbackgroundpads = figure._pie.pctbackgroundpads and

@@ -1,5 +1,9 @@
 ## Unreleased
 
+- `fig:pie` label/percent backgrounds accept
+  `labelbackgroundhatch`/`labelbackgroundhatches` and
+  `pctbackgroundhatch`/`pctbackgroundhatches`; `fig:legend` accepts
+  `framehatch`.
 - Annotation arrows accept `headhatch`; `fig:colorbar_style` accepts
   `titlebackgroundhatch` and `tickbackgroundhatch`/`tickbackgroundhatches`.
 - `fig:axis_label_style`, `fig:annotate`, and `fig:polar_annotate` accept

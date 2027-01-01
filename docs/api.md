@@ -175,6 +175,7 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelalpha` | number in [0, 1] | `1` |
 | `labelbackgroundcolor` | color string | no background |
 | `labelbackgroundhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `labelbackgroundhatches` | one hatch pattern per slice | `labelbackgroundhatch` |
 | `labelbackgroundalpha` | number in [0, 1] | `0.9` |
 | `labelbackgroundpad` | number ≥ 0 | `2` |
 | `labelbackgroundcorner` | number ≥ 0 | `2` |
@@ -222,6 +223,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `labelfontstyles` | one style per slice | `labelfontstyle` |
 | `labelalphas` | one opacity per slice | `labelalpha` |
 | `labelbackgroundcolor` | color string | no background |
+| `labelbackgroundhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `labelbackgroundhatches` | one hatch pattern per slice | `labelbackgroundhatch` |
 | `labelbackgroundalpha` | number in [0, 1] | `0.9` |
 | `labelbackgroundpad` | number ≥ 0 | `2` |
 | `labelbackgroundcorner` | number ≥ 0 | `2` |
@@ -235,6 +238,8 @@ Pie and donut charts. Values must be non-negative with a positive total.
 | `pctfontstyles` | one style per slice | `pctfontstyle` |
 | `pctalphas` | one opacity per slice | `pctalpha` |
 | `pctbackgroundcolor` | color string | no background |
+| `pctbackgroundhatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
+| `pctbackgroundhatches` | one hatch pattern per slice | `pctbackgroundhatch` |
 | `pctbackgroundalpha` | number in [0, 1] | `0.9` |
 | `pctbackgroundpad` | number ≥ 0 | `2` |
 | `pctbackgroundcorner` | number ≥ 0 | `2` |
@@ -2482,6 +2487,7 @@ No options are required.
 | `framealpha` | number in [0, 1] | `0.92` |
 | `frameedgealpha` | number in [0, 1] | `1` |
 | `facecolor` | color string | `#ffffff` |
+| `framehatch` | hatch pattern, `/`, `\`, `|`, `-`, `+`, `x`, `.` or `o` | none |
 | `edgecolor` | color string | `#bbbbbb` |
 | `borderpad` | number ≥ 0 | `8` |
 | `handlelength` | number ≥ 0 | `20` |
