@@ -907,7 +907,10 @@ accept `backgroundhatch`, and `axis_label_style` accepts `backgroundhatch`; anno
 accept `labelbackgroundhatch`/`labelbackgroundhatches` and
 `pctbackgroundhatch`/`pctbackgroundhatches`, and legend frames accept
 `framehatch`; 3-D title/label/tick backgrounds and polar axis tick
-backgrounds accept `backgroundhatch` / tick background hatches. and quiver/polar_quiver accept per-vector `pivots`/`scales`. Figure
+backgrounds accept `backgroundhatch` / tick background hatches; hist accepts
+`rwidth`/`rwidths`, hist2d accepts `norm`, hexbin accepts `color_norm`, and
+scatter/polar scatter accept `markerfacecolor`/`markerfacecolors` aliases;
+quiver/polar_quiver accept per-vector `pivots`/`scales`. Figure
 titles and axis labels accept `halocolor`, `halowidth`, and `haloalpha` text
 halos. Titles and axis labels accept `fontweight = "normal" | "bold"`; figure
 titles and axis
