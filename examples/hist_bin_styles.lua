@@ -46,6 +46,7 @@ fig:hist({ 1.1, 1.3, 1.6, 2.2, 2.4, 3.1, 3.4, 3.8, 4.2, 4.8, 5.2 },
     valuesizes = { 11, 10, 12, 10, 11 },
     valueweights = { "bold", "normal", "bold", "normal", "bold" },
     valuealphas = { 0.45, 0.8, 0.55, 0.9, 0.35 },
+    rwidths = { 0.6, 0.75, 0.85, 0.7, 1 },
     valueoffsets = { 4, 6, 4, 8, 5 },
     valuerotations = { 0, -10, 10, -20, 20 },
     valuebackgroundcolors = {

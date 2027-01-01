@@ -360,8 +360,9 @@ may be a single color or an array with one fill color per point; `alpha`,
 `fillalpha`, `fillalphas`, `edgealpha`, `edgealphas`, `edgecolor`, `edgecolors`,
 `colors`, `linewidths`, `edgejoin`,
 `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`, `edgelinestyles`,
-`markers`, `markerangles`, `markersizes`, `sizes`, `linewidth`, `hatch`, and
-`hatches` behave like Cartesian `scatter`. Sizes and color
+`markers`, `markerangles`, `markersizes`, `sizes`, `linewidth`, `hatch`,
+`hatches`, and the `markerfacecolor`/`markerfacecolors` aliases behave like
+Cartesian `scatter`. Sizes and color
 arrays must match the number of points. `degrees`/`theta_unit` are accepted as
 in `fig:polar`.
 
@@ -986,6 +987,7 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | --- | --- | --- |
 | `color` | color string | next palette color |
 | `colors` | one fill color per point | `color` |
+| `markerfacecolor` / `markerfacecolors` | aliases for `color` / `colors` | — |
 | `label` | string | no legend entry |
 | `marker` | marker name, or array of marker names | `"circle"` |
 | `markers` | one marker name per point | `marker` |
@@ -1109,6 +1111,8 @@ Draw a histogram as adjacent filled rectangles.
 | `range` | `{ min, max }` with `min < max` | data min/max |
 | `orientation` | `"vertical"` or `"horizontal"` | `"vertical"` |
 | `histtype` | `"bar"`, `"step"`, or `"stepfilled"` | `"bar"` |
+| `rwidth` | relative bar width in (0, 1] | `1` |
+| `rwidths` | one relative bar width per bin | `rwidth` |
 | `linewidth` | number or one value per bin for bar outlines | `1` (`1.5` for step) |
 | `linewidths` | one outline width per bin | `linewidth` |
 | `hatch` | shared hatch pattern string | no hatch |
@@ -1221,7 +1225,7 @@ the shared heat palette.
 | `range` | `{ xmin, xmax, ymin, ymax }` with ordered limits | data min/max |
 | `density` | boolean | `false` |
 | `vmin` / `vmax` | finite numbers with `vmax > vmin` | value range |
-| `color_norm` | `"linear"` or `"log"` | `"linear"` |
+| `color_norm` / `norm` | `"linear"` or `"log"` | `"linear"` |
 | `colorbar` | boolean | `true` |
 | `colorbar_label` | string | no title |
 | `colorbar_ticks` | integer in [2, 10] | `3` |
@@ -1278,7 +1282,7 @@ by its point count.
 | `gridsize` | integer in [2, 200] | `20` |
 | `mincnt` | integer ≥ 1 | `1` |
 | `vmin` / `vmax` | finite numbers with `vmax > vmin` | count range |
-| `norm` | `"linear"` or `"log"` | `"linear"` |
+| `norm` / `color_norm` | `"linear"` or `"log"` | `"linear"` |
 | `colorbar` | boolean | `true` |
 | `colorbar_label` | string | no title |
 | `colorbar_ticks` | integer in [2, 10] | `3` |

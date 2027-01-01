@@ -1912,6 +1912,8 @@ elseif series.kind == "hexbin" then
       copy.counts = copy_array(series.counts)
       copy.orientation = series.orientation or "vertical"
       copy.histtype = series.histtype or "bar"
+      copy.rwidth = series.rwidth
+      copy.rwidths = series.rwidths and copy_array(series.rwidths) or nil
       copy.show_values = series.show_values and true or false
       copy.valuecolor = series.valuecolor or "#222222"
       copy.valuesize = series.valuesize or 10

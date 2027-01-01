@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `fig:hist` accepts `rwidth`/`rwidths`; `fig:hist2d` accepts `norm` and
+  `fig:hexbin` accepts `color_norm` as aliases; `fig:scatter`/`fig:polar_scatter`
+  accept `markerfacecolor`/`markerfacecolors` aliases.
 - 3-D title/label/tick styles accept `backgroundhatch`; polar axis tick
   backgrounds accept `tick_backgroundhatch`/`theta_tick_backgroundhatch`/
   `r_tick_backgroundhatch`.

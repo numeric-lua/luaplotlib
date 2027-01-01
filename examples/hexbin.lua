@@ -49,7 +49,7 @@ fig:hexbin(x, y, {
   colorbar = true,
   colorbar_label = "points per cell",
   colorbar_ticks = 5,
-  norm = "log",
+  color_norm = "log",
   edgecolor = "#ffffff", edgealpha = 0.55, linejoin = "round",
   linealpha = 0.45, linecap = "round", linestyle = "dotted",
   linewidth = 0.6,

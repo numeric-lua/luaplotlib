@@ -71,7 +71,7 @@ fig:hist2d(x, y, {
   colorbar = true,
   colorbar_label = "samples per bin",
   colorbar_ticks = 5,
-  color_norm = "log",
+  norm = "log",
   show_empty = true,
   edgecolor = "#f8fafc", edgealpha = 0.55, linejoin = "round",
   linealpha = 0.4, linecap = "square", linestyle = "dashed",

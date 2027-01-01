@@ -2542,7 +2542,11 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
           local y2 = map_y(series.edges[i + 1])
           local value_x = map_x(count)
           local left = math.min(x_baseline, value_x)
-          local top = math.min(y1, y2)
+          local rwidth = series.rwidths and series.rwidths[i] or
+            series.rwidth or 1
+          local y_center = (y1 + y2) / 2
+          local bar_height = math.abs(y2 - y1) * rwidth
+          local top = y_center - bar_height / 2
           local fill = style.colors and style.colors[i] or style.color
           local hatch = style.hatch
           if style.hatches ~= nil then hatch = style.hatches[i] end
@@ -2589,19 +2593,25 @@ local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
             '   <rect class="hist-bin" x="%s" y="%s" width="%s" height="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s%s%s%s/>',
             util.fmt(left), util.fmt(top),
             util.fmt(math.abs(value_x - x_baseline)),
-            util.fmt(math.abs(y2 - y1)), fill, point_edge,
+            util.fmt(bar_height), fill, point_edge,
             util.fmt(point_width), point_fill_opacity, point_stroke_opacity,
             point_dash, point_join, point_cap, radius_attr)
           if series.show_values then
             local label_offset = series.valueoffsets and
               series.valueoffsets[i] or series.valueoffset or 4
             hist_value_label(series, buf, hist_value_text(series, count),
-              value_x + label_offset, top + height / 2 + 3, "start",
+              value_x + label_offset, top + bar_height / 2 + 3, "start",
               series.valuesize or 10, i)
           end
         else
           local x1 = map_x(series.edges[i])
           local x2 = map_x(series.edges[i + 1])
+          local rwidth = series.rwidths and series.rwidths[i] or
+            series.rwidth or 1
+          local x_center = (x1 + x2) / 2
+          local bar_width = math.abs(x2 - x1) * rwidth
+          x1 = x_center - bar_width / 2
+          x2 = x_center + bar_width / 2
           local top = map_y(count)
           local fill = style.colors and style.colors[i] or style.color
           local hatch = style.hatch

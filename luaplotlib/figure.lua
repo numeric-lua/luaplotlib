@@ -90,6 +90,8 @@ local POLAR_LINE_OPTIONS = {
 local POLAR_SCATTER_OPTIONS = {
   color = true,
   colors = true,
+  markerfacecolor = true,
+  markerfacecolors = true,
   label = true,
   size = true,
   sizes = true,
@@ -444,6 +446,8 @@ local POLAR_CONTOUR_OPTIONS = {
 local SCATTER_OPTIONS = {
   color = true,
   colors = true,
+  markerfacecolor = true,
+  markerfacecolors = true,
   label = true,
   size = true,
   sizes = true,
@@ -483,6 +487,8 @@ local SCATTER_OPTIONS = {
 
 local HIST_OPTIONS = {
   bins = true,
+  rwidth = true,
+  rwidths = true,
   color = true,
   label = true,
   alpha = true,
@@ -560,6 +566,7 @@ local HIST2D_OPTIONS = {
   vmin = true,
   vmax = true,
   color_norm = true,
+  norm = true,
   colorbar = true,
   colorbar_label = true,
   colorbar_ticks = true,
@@ -1252,6 +1259,7 @@ local HEXBIN_OPTIONS = {
   vmin = true,
   vmax = true,
   norm = true,
+  color_norm = true,
   colorbar = true,
   colorbar_label = true,
   colorbar_ticks = true,
@@ -3350,6 +3358,8 @@ end
 -- colors may be a single value or one value per point.
 function Figure:polar_scatter(theta, r, opts)
   opts = util.check_options(opts, POLAR_SCATTER_OPTIONS, "polar scatter")
+  if opts.markerfacecolors ~= nil then opts.colors = opts.markerfacecolors end
+  if opts.markerfacecolor ~= nil then opts.color = opts.markerfacecolor end
   local tv = checked_theta_values(theta, opts, "polar scatter theta")
   local rv = data.sequence(r, "polar scatter r")
   if #tv ~= #rv then
@@ -6036,6 +6046,8 @@ end
 
 function Figure:scatter(x, y, opts)
   opts = util.check_options(opts, SCATTER_OPTIONS, "scatter")
+  if opts.markerfacecolors ~= nil then opts.colors = opts.markerfacecolors end
+  if opts.markerfacecolor ~= nil then opts.color = opts.markerfacecolor end
   local xv = data.sequence(x, "scatter x")
   local yv = data.sequence(y, "scatter y")
   if #xv ~= #yv then
@@ -6945,6 +6957,31 @@ function Figure:hist(values, opts)
   if histtype ~= "bar" and histtype ~= "step" and histtype ~= "stepfilled" then
     fail("hist histtype must be 'bar', 'step', or 'stepfilled'")
   end
+  local rwidth
+  if opts.rwidth ~= nil then
+    if histtype ~= "bar" then
+      fail("hist rwidth requires histtype bar")
+    end
+    rwidth = util.check_number(opts.rwidth, "hist rwidth", 0, 1)
+    if rwidth <= 0 then fail("hist rwidth must be positive") end
+  end
+  local rwidths
+  if opts.rwidths ~= nil then
+    if histtype ~= "bar" then
+      fail("hist rwidths require histtype bar")
+    end
+    if type(opts.rwidths) ~= "table" or #opts.rwidths ~= bins then
+      fail("hist rwidths must have one entry per bin")
+    end
+    rwidths = {}
+    for index = 1, bins do
+      local value = util.check_number(opts.rwidths[index],
+        "hist rwidths[" .. index .. "]", 0, 1)
+      if value <= 0 then fail("hist rwidths must be positive") end
+      rwidths[index] = value
+    end
+    rwidth = rwidths[1]
+  end
   local linewidths
   local linewidth = histtype == "step" and 1.5 or 1
   local linewidth_arg = opts.linewidth
@@ -7433,6 +7470,7 @@ function Figure:hist(values, opts)
     cumulative = cumulative,
     orientation = orientation,
     histtype = histtype,
+    rwidth = rwidth, rwidths = rwidths,
     show_values = show_values,
     valuecolor = valuecolor,
     valuesize = valuesize,
@@ -7664,7 +7702,7 @@ function Figure:hist2d(x, y, opts)
 
   if maximum_value == 0 then maximum_value = 1 end
   local vmin, vmax = checked_value_range(opts, 0, maximum_value, "hist2d")
-  local color_norm = opts.color_norm or "linear"
+  local color_norm = opts.color_norm or opts.norm or "linear"
   if color_norm ~= "linear" and color_norm ~= "log" then
     fail("hist2d color_norm must be 'linear' or 'log'")
   end
@@ -8022,7 +8060,7 @@ function Figure:hexbin(x, y, opts)
   if vmax <= vmin then
     fail("hexbin vmax must be greater than vmin")
   end
-  local norm = opts.norm or "linear"
+  local norm = opts.norm or opts.color_norm or "linear"
   if norm ~= "linear" and norm ~= "log" then
     fail("hexbin norm must be 'linear' or 'log'")
   end
