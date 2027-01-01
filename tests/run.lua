@@ -450,6 +450,7 @@ local test_files = {
   "test_plot3_marker_hatches_and_pie_shadow_hatches.lua",
   "test_bar_value_size_weight_arrays.lua",
   "test_bar_value_alpha_arrays.lua",
+  "test_title_label_hatches_and_hist_value_alpha.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

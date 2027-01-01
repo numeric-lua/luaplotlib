@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:title`, `fig:xlabel`, and `fig:ylabel` accept `backgroundhatch`;
+  `fig:hist` accepts `valuealpha`/`valuealphas`.
 - `fig:bar` and `fig:barh` accept `valuealpha`/`valuealphas`;
   `fig:polar_bar` accepts `valuealphas`.
 - `fig:bar`, `fig:barh`, and `fig:polar_bar` accept

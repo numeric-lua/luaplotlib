@@ -520,6 +520,7 @@ function M.from_figure(figure)
     title_fontstyle = figure._title_fontstyle or "normal",
     title_alpha = figure._title_alpha or 1,
     title_backgroundcolor = figure._title_backgroundcolor,
+    title_backgroundhatch = figure._title_backgroundhatch,
     title_backgroundalpha = figure._title_backgroundalpha or 0.9,
     title_backgroundpad = figure._title_backgroundpad or 3,
     title_backgroundcorner = figure._title_backgroundcorner or 3,
@@ -547,6 +548,7 @@ function M.from_figure(figure)
     xlabel_alpha = figure._xlabel_alpha or 1,
     ylabel_alpha = figure._ylabel_alpha or 1,
     xlabel_backgroundcolor = figure._xlabel_backgroundcolor,
+    xlabel_backgroundhatch = figure._xlabel_backgroundhatch,
     xlabel_backgroundalpha = figure._xlabel_backgroundalpha or 0.9,
     xlabel_backgroundpad = figure._xlabel_backgroundpad or 2,
     xlabel_backgroundcorner = figure._xlabel_backgroundcorner or 2,
@@ -560,6 +562,7 @@ function M.from_figure(figure)
     xlabel_halowidth = figure._xlabel_halowidth or 2.5,
     xlabel_haloalpha = figure._xlabel_haloalpha or 1,
     ylabel_backgroundcolor = figure._ylabel_backgroundcolor,
+    ylabel_backgroundhatch = figure._ylabel_backgroundhatch,
     ylabel_backgroundalpha = figure._ylabel_backgroundalpha or 0.9,
     ylabel_backgroundpad = figure._ylabel_backgroundpad or 2,
     ylabel_backgroundcorner = figure._ylabel_backgroundcorner or 2,
@@ -1909,13 +1912,6 @@ elseif series.kind == "hexbin" then
       copy.valueoffset = series.valueoffset or 4
       copy.valueoffsets = series.valueoffsets and
         copy_array(series.valueoffsets) or nil
-      copy.valuesizes = series.valuesizes and
-        copy_array(series.valuesizes) or nil
-      copy.valueweights = series.valueweights and
-        copy_array(series.valueweights) or nil
-      copy.valuealpha = series.valuealpha or 1
-      copy.valuealphas = series.valuealphas and
-        copy_array(series.valuealphas) or nil
       copy.valueformat = series.valueformat
       copy.valuerotation = series.valuerotation or 0
       copy.valuebackgroundcolor = series.valuebackgroundcolor

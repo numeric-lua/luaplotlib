@@ -2427,6 +2427,10 @@ local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
   end
   local label_weight = series.valueweights and
     series.valueweights[bin_index] or series.valueweight or "normal"
+  local value_alpha = series.valuealphas and
+    series.valuealphas[bin_index] or series.valuealpha or 1
+  local value_opacity = value_alpha < 1 and
+    string.format(' fill-opacity="%s"', util.fmt(value_alpha)) or ""
   local weight = label_weight ~= "normal" and
     string.format(' font-weight="%s"', label_weight) or ""
   local halo_color = series.valuehalocolors and
@@ -2444,11 +2448,11 @@ local function hist_value_label(series, buf, text, x, y, anchor, fontsize,
       halo_color, util.fmt(halo_width), halo_opacity)
   end
   buf[#buf + 1] = string.format(
-    '   <text class="hist-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s%s%s>%s</text>',
+    '   <text class="hist-value" x="%s" y="%s" font-size="%s" text-anchor="%s" fill="%s"%s%s%s%s>%s</text>',
     util.fmt(x), util.fmt(y), util.fmt(fontsize), anchor,
     series.valuecolors and series.valuecolors[bin_index] or
-      series.valuecolor or TEXT_COLOR, weight, transform, halo_attr,
-    util.escape_xml(text))
+      series.valuecolor or TEXT_COLOR, value_opacity, weight, transform,
+    halo_attr, util.escape_xml(text))
 end
 
 local function render_hist(series, map_x, map_y, y_baseline, x_baseline, buf)
@@ -3976,6 +3980,15 @@ local function hatch_defs(fig)
     out[#out + 1] = '   ' .. spec.body
     out[#out + 1] = '  </pattern>'
   end
+  if fig._title_backgroundhatch and fig._title_backgroundcolor then
+    add(fig._title_backgroundhatch, fig._title_backgroundcolor)
+  end
+  if fig._xlabel_backgroundhatch and fig._xlabel_backgroundcolor then
+    add(fig._xlabel_backgroundhatch, fig._xlabel_backgroundcolor)
+  end
+  if fig._ylabel_backgroundhatch and fig._ylabel_backgroundcolor then
+    add(fig._ylabel_backgroundhatch, fig._ylabel_backgroundcolor)
+  end
   for _, series in ipairs(fig._series) do
     local style = series.style
     if series.hatch or series.hatches then
@@ -4557,11 +4570,15 @@ function M.to_pie_svg(fig)
           util.fmt(fig._title_backgroundedgewidth or 1), edge_opacity,
           bg_dash, bg_join, bg_cap)
       end
+      local bg_fill = fig._title_backgroundcolor
+      if fig._title_backgroundhatch then
+        bg_fill = "url(#" .. hatch_id(fig._title_backgroundhatch, bg_fill) .. ")"
+      end
       add(string.format(' <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(box_left), util.fmt(28 - title_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(title_size + 2 * pad),
         util.fmt(fig._title_backgroundcorner or 3),
-        fig._title_backgroundcolor,
+        bg_fill,
         util.fmt(fig._title_backgroundalpha or 0.9), edge))
     end
     add(string.format(' <text class="title" x="%s" y="28" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s>%s</text>',
@@ -5811,12 +5828,16 @@ function M.to_svg(fig)
           util.fmt(fig._xlabel_backgroundedgewidth or 1), edge_opacity,
           bg_dash, bg_join, bg_cap)
       end
+      local bg_fill = fig._xlabel_backgroundcolor
+      if fig._xlabel_backgroundhatch then
+        bg_fill = "url(#" .. hatch_id(fig._xlabel_backgroundhatch, bg_fill) .. ")"
+      end
       printf('   <rect class="xlabel-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(geom.left + geom.plot_width / 2 - text_width / 2 - pad),
         util.fmt(geom.height - 14 - label_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(label_size + 2 * pad),
         util.fmt(fig._xlabel_backgroundcorner or 2),
-        fig._xlabel_backgroundcolor,
+        bg_fill,
         util.fmt(fig._xlabel_backgroundalpha or 0.9), edge)
     end
     printf('   <text class="xlabel" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="middle"%s%s%s%s>%s</text>',
@@ -5873,12 +5894,16 @@ function M.to_svg(fig)
           util.fmt(fig._ylabel_backgroundedgewidth or 1), edge_opacity,
           bg_dash, bg_join, bg_cap)
       end
+      local bg_fill = fig._ylabel_backgroundcolor
+      if fig._ylabel_backgroundhatch then
+        bg_fill = "url(#" .. hatch_id(fig._ylabel_backgroundhatch, bg_fill) .. ")"
+      end
       printf('   <rect class="ylabel-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s" transform="rotate(-90 %s %s)"%s/>',
         util.fmt(x - text_width / 2 - pad),
         util.fmt(center_y - label_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(label_size + 2 * pad),
         util.fmt(fig._ylabel_backgroundcorner or 2),
-        fig._ylabel_backgroundcolor,
+        bg_fill,
         util.fmt(fig._ylabel_backgroundalpha or 0.9),
         util.fmt(x), util.fmt(center_y), edge)
     end
@@ -5947,11 +5972,15 @@ function M.to_svg(fig)
           util.fmt(fig._title_backgroundedgewidth or 1), edge_opacity,
           bg_dash, bg_join, bg_cap)
       end
+      local bg_fill = fig._title_backgroundcolor
+      if fig._title_backgroundhatch then
+        bg_fill = "url(#" .. hatch_id(fig._title_backgroundhatch, bg_fill) .. ")"
+      end
       printf('   <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
         util.fmt(box_left), util.fmt(title_baseline - title_size + 2 - pad),
         util.fmt(text_width + 2 * pad), util.fmt(title_size + 2 * pad),
         util.fmt(fig._title_backgroundcorner or 3),
-        fig._title_backgroundcolor,
+        bg_fill,
         util.fmt(fig._title_backgroundalpha or 0.9), edge)
     end
     printf('   <text class="title" x="%s" y="%s" font-size="%s" fill="%s" text-anchor="%s"%s%s%s%s>%s</text>',

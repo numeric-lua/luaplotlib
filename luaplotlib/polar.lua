@@ -3075,12 +3075,16 @@ local function render_title(figure, geom, buf)
         util.fmt(figure._title_backgroundedgewidth or 1), edge_opacity,
         bg_dash, title_join, title_cap)
     end
+    local bg_fill = figure._title_backgroundcolor
+    if figure._title_backgroundhatch then
+      bg_fill = "url(#" .. hatch_id(figure._title_backgroundhatch, bg_fill) .. ")"
+    end
     buf[#buf + 1] = string.format(
       '  <rect class="title-background" x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" fill-opacity="%s"%s/>',
       util.fmt(box_left), util.fmt(30 - title_size + 2 - pad),
       util.fmt(text_width + 2 * pad), util.fmt(title_size + 2 * pad),
       util.fmt(figure._title_backgroundcorner or 3),
-      figure._title_backgroundcolor,
+      bg_fill,
       util.fmt(figure._title_backgroundalpha or 0.9), edge)
   end
   buf[#buf + 1] = string.format(
@@ -3963,6 +3967,23 @@ function M.to_svg(figure)
     '  <clipPath id="%s"><circle cx="%s" cy="%s" r="%s"/></clipPath>',
     clip_id, util.fmt(geom.cx), util.fmt(geom.cy), util.fmt(geom.radius)))
   local hatch_seen = {}
+  if figure._title_backgroundhatch and figure._title_backgroundcolor then
+    local hatch = figure._title_backgroundhatch
+    local fill = figure._title_backgroundcolor
+    local key = hatch .. fill
+    hatch_seen[key] = true
+    local spec = HATCH_PATTERNS[hatch]
+    if spec then
+      add(string.format(
+        '  <pattern id="%s" patternUnits="userSpaceOnUse" width="6" height="6"%s>',
+        hatch_id(hatch, fill),
+        spec.transform and (' patternTransform="' .. spec.transform .. '"') or ""))
+      add('   <rect width="6" height="6" fill="' .. fill ..
+        '" fill-opacity="0.15"/>')
+      add('   ' .. spec.body)
+      add('  </pattern>')
+    end
+  end
   for _, heatmap in ipairs(state.heatmaps or {}) do
     if heatmap.hatch or heatmap.hatches then
       for row = 1, heatmap.rows do

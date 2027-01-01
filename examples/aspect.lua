@@ -46,9 +46,11 @@ fig:plot(x, y, {
 })
 fig:axhline(0, { color = "#888888", linewidth = 1, linestyle = "dashed" })
 fig:axvline(0, { color = "#888888", linewidth = 1, linestyle = "dashed" })
-fig:title("luaplotlib: equal aspect")
-fig:xlabel("x")
-fig:ylabel("y")
+fig:title("luaplotlib: equal aspect", {
+  backgroundcolor = "#f8fafc", backgroundhatch = ".",
+})
+fig:xlabel("x", { backgroundcolor = "#fef3c7", backgroundhatch = "/" })
+fig:ylabel("y", { backgroundcolor = "#dbeafe", backgroundhatch = "|" })
 fig:xlim(-1.25, 1.25)
 fig:ylim(-1.25, 1.25)
 fig:aspect("equal")

@@ -2201,12 +2201,12 @@ margin and move the axis label away from the plot box; `fontsize` (number >
 `loc = "left"`, `"center"` (default), or `"right"` and aligns the title to the
 axes box (Cartesian), canvas (pie/polar), or outer grid (subplots). Axis labels
 accept `backgroundcolor`, `backgroundalpha`, `backgroundpad`,
-`backgroundcorner`, `backgroundedgecolor`, `backgroundedgewidth`, and
+`backgroundcorner`, `backgroundhatch`, `backgroundedgecolor`, `backgroundedgewidth`, and
 `backgroundedgealpha`, `backgroundlinestyle`, `backgroundlinejoin`, and
 `backgroundlinecap`. Titles and axis labels accept
 `halocolor`, `halowidth`, and `haloalpha` text halos. Titles can also carry a
 background box through `backgroundcolor`, `backgroundalpha`,
-`backgroundpad`, `backgroundcorner`, `backgroundedgecolor`,
+`backgroundpad`, `backgroundcorner`, `backgroundhatch`, `backgroundedgecolor`,
 `backgroundedgewidth`, `backgroundedgealpha`, `backgroundlinestyle`,
 `backgroundlinejoin`, and `backgroundlinecap`. Calling
 `title(text)` without options keeps the last alignment. Scenes export the

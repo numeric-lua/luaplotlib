@@ -512,6 +512,8 @@ local HIST_OPTIONS = {
   edgealphas = true,
   show_values = true,
   valuecolor = true,
+  valuealpha = true,
+  valuealphas = true,
   valuecolors = true,
   valuesize = true,
   valuesizes = true,
@@ -7198,6 +7200,22 @@ function Figure:hist(values, opts)
       valueweights[index] = weight
     end
   end
+  local valuealpha = 1
+  if opts.valuealpha ~= nil then
+    valuealpha = util.check_alpha(opts.valuealpha, "hist valuealpha")
+  end
+  local valuealphas
+  if opts.valuealphas ~= nil then
+    if type(opts.valuealphas) ~= "table" or #opts.valuealphas ~= bins then
+      fail("hist valuealphas must have one entry per bin")
+    end
+    valuealphas = {}
+    for index = 1, bins do
+      valuealphas[index] = util.check_alpha(opts.valuealphas[index],
+        "hist valuealphas[" .. index .. "]")
+    end
+    valuealpha = valuealphas[1]
+  end
   local valueoffset = 4
   if opts.valueoffset ~= nil then
     valueoffset = util.check_number(opts.valueoffset, "hist valueoffset", 0)
@@ -7396,6 +7414,8 @@ function Figure:hist(values, opts)
     valuecolors = valuecolors,
     valuesizes = valuesizes,
     valueweights = valueweights,
+    valuealpha = valuealpha,
+    valuealphas = valuealphas,
     valueoffset = valueoffset,
     valueoffsets = valueoffsets,
     valueformat = valueformat,
@@ -15972,6 +15992,7 @@ function Figure:title(text, opts)
       { loc = true, fontsize = true, color = true, fontweight = true,
         fontstyle = true, alpha = true, backgroundcolor = true,
         backgroundalpha = true, backgroundpad = true, backgroundcorner = true,
+        backgroundhatch = true,
         backgroundedgecolor = true, backgroundedgewidth = true,
         backgroundedgealpha = true, backgroundlinestyle = true,
         backgroundlinejoin = true, backgroundlinecap = true,
@@ -16009,6 +16030,14 @@ function Figure:title(text, opts)
   if opts ~= nil and opts.backgroundcolor ~= nil then
     backgroundcolor = util.check_color(opts.backgroundcolor,
       "title backgroundcolor")
+  end
+  local backgroundhatch = self._title_backgroundhatch
+  if opts ~= nil and opts.backgroundhatch ~= nil then
+    if type(opts.backgroundhatch) ~= "string" or
+        not HATCH_TYPES[opts.backgroundhatch] then
+      fail("title backgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    backgroundhatch = opts.backgroundhatch
   end
   local backgroundalpha = self._title_backgroundalpha or 0.9
   if opts ~= nil and opts.backgroundalpha ~= nil then
@@ -16084,6 +16113,7 @@ function Figure:title(text, opts)
   self._title_fontstyle = fontstyle
   self._title_alpha = alpha
   self._title_backgroundcolor = backgroundcolor
+  self._title_backgroundhatch = backgroundhatch
   self._title_backgroundalpha = backgroundalpha
   self._title_backgroundpad = backgroundpad
   self._title_backgroundcorner = backgroundcorner
@@ -16112,7 +16142,8 @@ function Figure:xlabel(text, opts)
       { labelpad = true, fontsize = true, color = true,
         fontweight = true, fontstyle = true, alpha = true,
         backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
-        backgroundcorner = true, backgroundedgecolor = true,
+        backgroundcorner = true, backgroundhatch = true,
+        backgroundedgecolor = true,
         backgroundedgewidth = true, backgroundedgealpha = true,
         backgroundlinestyle = true, backgroundlinejoin = true,
         backgroundlinecap = true,
@@ -16147,6 +16178,14 @@ function Figure:xlabel(text, opts)
   if opts ~= nil and opts.backgroundcolor ~= nil then
     backgroundcolor = util.check_color(opts.backgroundcolor,
       "xlabel backgroundcolor")
+  end
+  local backgroundhatch = self._xlabel_backgroundhatch
+  if opts ~= nil and opts.backgroundhatch ~= nil then
+    if type(opts.backgroundhatch) ~= "string" or
+        not HATCH_TYPES[opts.backgroundhatch] then
+      fail("xlabel backgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    backgroundhatch = opts.backgroundhatch
   end
   local backgroundalpha = self._xlabel_backgroundalpha or 0.9
   if opts ~= nil and opts.backgroundalpha ~= nil then
@@ -16222,6 +16261,7 @@ function Figure:xlabel(text, opts)
   self._xlabel_fontstyle = fontstyle
   self._xlabel_alpha = alpha
   self._xlabel_backgroundcolor = backgroundcolor
+  self._xlabel_backgroundhatch = backgroundhatch
   self._xlabel_backgroundalpha = backgroundalpha
   self._xlabel_backgroundpad = backgroundpad
   self._xlabel_backgroundcorner = backgroundcorner
@@ -16250,7 +16290,8 @@ function Figure:ylabel(text, opts)
       { labelpad = true, fontsize = true, color = true,
         fontweight = true, fontstyle = true, alpha = true,
         backgroundcolor = true, backgroundalpha = true, backgroundpad = true,
-        backgroundcorner = true, backgroundedgecolor = true,
+        backgroundcorner = true, backgroundhatch = true,
+        backgroundedgecolor = true,
         backgroundedgewidth = true, backgroundedgealpha = true,
         backgroundlinestyle = true, backgroundlinejoin = true,
         backgroundlinecap = true,
@@ -16285,6 +16326,14 @@ function Figure:ylabel(text, opts)
   if opts ~= nil and opts.backgroundcolor ~= nil then
     backgroundcolor = util.check_color(opts.backgroundcolor,
       "ylabel backgroundcolor")
+  end
+  local backgroundhatch = self._ylabel_backgroundhatch
+  if opts ~= nil and opts.backgroundhatch ~= nil then
+    if type(opts.backgroundhatch) ~= "string" or
+        not HATCH_TYPES[opts.backgroundhatch] then
+      fail("ylabel backgroundhatch must be /, \\, |, -, +, x, ., or o")
+    end
+    backgroundhatch = opts.backgroundhatch
   end
   local backgroundalpha = self._ylabel_backgroundalpha or 0.9
   if opts ~= nil and opts.backgroundalpha ~= nil then
@@ -16360,6 +16409,7 @@ function Figure:ylabel(text, opts)
   self._ylabel_fontstyle = fontstyle
   self._ylabel_alpha = alpha
   self._ylabel_backgroundcolor = backgroundcolor
+  self._ylabel_backgroundhatch = backgroundhatch
   self._ylabel_backgroundalpha = backgroundalpha
   self._ylabel_backgroundpad = backgroundpad
   self._ylabel_backgroundcorner = backgroundcorner

@@ -1299,10 +1299,12 @@ grep -q 'class="hist-bin"[^>]*stroke-dasharray="2 3"' "$HIST_BIN" ||
 hist_bin_values=$(grep -o 'class="hist-value"' "$HIST_BIN" | wc -l | tr -d ' ')
 [ "$hist_bin_values" -eq 5 ] ||
   fail "$HIST_BIN should label five bins"
-grep -q 'class="hist-value"[^>]*font-size="11"[^>]*fill="#1f2937" font-weight="bold"' "$HIST_BIN" ||
+grep -q 'class="hist-value"[^>]*font-size="11"[^>]*fill="#1f2937"[^>]*font-weight="bold"' "$HIST_BIN" ||
   fail "$HIST_BIN should style and format bin values"
 grep -q 'class="hist-value"[^>]*font-size="12"[^>]*fill="#047857"[^>]*font-weight="bold"' "$HIST_BIN" ||
   fail "$HIST_BIN should vary value label styles per bin"
+grep -q 'class="hist-value"[^>]*fill-opacity="0.9"' "$HIST_BIN" ||
+  fail "$HIST_BIN should vary value label opacity"
 grep -q 'class="hist-value"[^>]*transform="rotate(-20 ' "$HIST_BIN" ||
   fail "$HIST_BIN should rotate bin values"
 grep -q 'class="hist-value"[^>]*paint-order="stroke" stroke="#ffffff" stroke-width="1" stroke-opacity="0.8"' "$HIST_BIN" ||
@@ -2940,6 +2942,12 @@ aspect_height=$(grep -o 'data-plot-height="[0-9.]*"' "$ASPECT" | head -1 |
 awk -v width="$aspect_width" -v height="$aspect_height" \
   'BEGIN { difference = width - height; if (difference < 0) difference = -difference; exit difference > 0.002 }' ||
   fail "$ASPECT plot box should be square for equal data spans"
+grep -q 'class="title-background"[^>]*fill="url(#hatch-2e-' "$ASPECT" ||
+  fail "$ASPECT should hatch its title background"
+grep -q 'class="xlabel-background"[^>]*fill="url(#hatch-2f-' "$ASPECT" ||
+  fail "$ASPECT should hatch its xlabel background"
+grep -q 'class="ylabel-background"[^>]*fill="url(#hatch-7c-' "$ASPECT" ||
+  fail "$ASPECT should hatch its ylabel background"
 
 if ! command -v rsvg-convert >/dev/null 2>&1; then
   echo "rsvg-convert not found; polar SVGs are in examples/output/"
