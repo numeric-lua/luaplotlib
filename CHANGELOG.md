@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `fig:scatter` and `fig:polar_scatter` accept `edgewidth(s)`,
+  `markeredgecolor(s)`, and `markeredgewidth(s)` aliases.
 - `fig:hist` accepts `rwidth`/`rwidths`; `fig:hist2d` accepts `norm` and
   `fig:hexbin` accepts `color_norm` as aliases; `fig:scatter`/`fig:polar_scatter`
   accept `markerfacecolor`/`markerfacecolors` aliases.

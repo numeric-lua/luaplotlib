@@ -361,8 +361,9 @@ may be a single color or an array with one fill color per point; `alpha`,
 `colors`, `linewidths`, `edgejoin`,
 `edgejoins`, `edgecap`, `edgecaps`, `edgelinestyle`, `edgelinestyles`,
 `markers`, `markerangles`, `markersizes`, `sizes`, `linewidth`, `hatch`,
-`hatches`, and the `markerfacecolor`/`markerfacecolors` aliases behave like
-Cartesian `scatter`. Sizes and color
+`hatches`, and the `markerfacecolor`/`markerfacecolors`,
+`markeredgecolor`/`markeredgecolors`, `markeredgewidth`/`markeredgewidths`,
+and `edgewidth`/`edgewidths` aliases behave like Cartesian `scatter`. Sizes and color
 arrays must match the number of points. `degrees`/`theta_unit` are accepted as
 in `fig:polar`.
 
@@ -988,6 +989,9 @@ triangle, diamond, cross, or x, or a table with one marker name per point.
 | `color` | color string | next palette color |
 | `colors` | one fill color per point | `color` |
 | `markerfacecolor` / `markerfacecolors` | aliases for `color` / `colors` | — |
+| `markeredgecolor` / `markeredgecolors` | aliases for `edgecolor` / `edgecolors` | — |
+| `markeredgewidth` / `markeredgewidths` | aliases for `linewidth` / `linewidths` | — |
+| `edgewidth` / `edgewidths` | aliases for `linewidth` / `linewidths` | — |
 | `label` | string | no legend entry |
 | `marker` | marker name, or array of marker names | `"circle"` |
 | `markers` | one marker name per point | `marker` |

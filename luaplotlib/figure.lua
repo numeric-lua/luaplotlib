@@ -108,6 +108,10 @@ local POLAR_SCATTER_OPTIONS = {
   fillalphas = true,
   edgecolor = true,
   edgecolors = true,
+  markeredgecolor = true,
+  markeredgecolors = true,
+  markeredgewidth = true,
+  markeredgewidths = true,
   edgejoin = true,
   edgejoins = true,
   edgecap = true,
@@ -116,6 +120,8 @@ local POLAR_SCATTER_OPTIONS = {
   edgelinestyles = true,
   linewidth = true,
   linewidths = true,
+  edgewidth = true,
+  edgewidths = true,
   marker = true,
   markerangle = true,
   markerangles = true,
@@ -464,6 +470,10 @@ local SCATTER_OPTIONS = {
   fillalphas = true,
   edgecolor = true,
   edgecolors = true,
+  markeredgecolor = true,
+  markeredgecolors = true,
+  markeredgewidth = true,
+  markeredgewidths = true,
   edgejoin = true,
   edgejoins = true,
   edgecap = true,
@@ -472,6 +482,8 @@ local SCATTER_OPTIONS = {
   edgelinestyles = true,
   linewidth = true,
   linewidths = true,
+  edgewidth = true,
+  edgewidths = true,
   marker = true,
   markerangle = true,
   markerangles = true,
@@ -3358,6 +3370,12 @@ end
 -- colors may be a single value or one value per point.
 function Figure:polar_scatter(theta, r, opts)
   opts = util.check_options(opts, POLAR_SCATTER_OPTIONS, "polar scatter")
+  if opts.markeredgecolor ~= nil then opts.edgecolor = opts.markeredgecolor end
+  if opts.markeredgecolors ~= nil then opts.edgecolors = opts.markeredgecolors end
+  if opts.markeredgewidths ~= nil then opts.linewidths = opts.markeredgewidths
+  elseif opts.edgewidths ~= nil then opts.linewidths = opts.edgewidths end
+  if opts.markeredgewidth ~= nil then opts.linewidth = opts.markeredgewidth
+  elseif opts.edgewidth ~= nil then opts.linewidth = opts.edgewidth end
   if opts.markerfacecolors ~= nil then opts.colors = opts.markerfacecolors end
   if opts.markerfacecolor ~= nil then opts.color = opts.markerfacecolor end
   local tv = checked_theta_values(theta, opts, "polar scatter theta")
@@ -6046,6 +6064,12 @@ end
 
 function Figure:scatter(x, y, opts)
   opts = util.check_options(opts, SCATTER_OPTIONS, "scatter")
+  if opts.markeredgecolor ~= nil then opts.edgecolor = opts.markeredgecolor end
+  if opts.markeredgecolors ~= nil then opts.edgecolors = opts.markeredgecolors end
+  if opts.markeredgewidths ~= nil then opts.linewidths = opts.markeredgewidths
+  elseif opts.edgewidths ~= nil then opts.linewidths = opts.edgewidths end
+  if opts.markeredgewidth ~= nil then opts.linewidth = opts.markeredgewidth
+  elseif opts.edgewidth ~= nil then opts.linewidth = opts.edgewidth end
   if opts.markerfacecolors ~= nil then opts.colors = opts.markerfacecolors end
   if opts.markerfacecolor ~= nil then opts.color = opts.markerfacecolor end
   local xv = data.sequence(x, "scatter x")

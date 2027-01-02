@@ -456,6 +456,7 @@ local test_files = {
   "test_pie_background_hatches_and_legend_frame_hatch.lua",
   "test_3d_and_polar_axes_tick_background_hatches.lua",
   "test_hist_rwidth_norm_aliases_and_markerface_aliases.lua",
+  "test_scatter_edge_and_markeredge_aliases.lua",
   "test_title_axis_label_halo.lua",
   "test_axes3d_scatter_arrays.lua",
   "test_axes3d_line_arrays.lua",

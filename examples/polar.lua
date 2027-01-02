@@ -62,8 +62,8 @@ for i = 1, 8 do
 end
 fig:polar_scatter(mark_theta, mark_radius, {
   size = 5, label = "samples",
-  markerfacecolors = mark_colors, edgecolors = mark_edges,
-  linewidths = mark_widths,
+  markerfacecolors = mark_colors, markeredgecolors = mark_edges,
+  markeredgewidths = mark_widths,
   markers = mark_markers, sizes = mark_sizes,
   markerangles = mark_angles, alphas = mark_alphas,
   edgecap = "round", fillalpha = 0.7, edgealpha = 0.5, hatch = ".",
